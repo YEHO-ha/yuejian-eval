@@ -10,7 +10,7 @@ from pathlib import Path
 
 LABELS = ("supports", "refutes", "insufficient")
 SCHEMA_VERSION = "0.1"
-__version__ = "0.2.4"
+__version__ = "0.2.5"
 STATUSES = ("completed", "partial", "abstained", "failed", "missing")
 
 
@@ -368,6 +368,46 @@ def summary(samples, predictions):
     return result
 
 
+def calibration(predictions, samples):
+    """Confidence calibration + selective-prediction report from predictions carrying 'scores'.
+
+    Returns None when no completed row exposes a scores list of len(LABELS). ECE is 10-bin
+    multiclass confidence calibration error; selective = accuracy on top-confidence subset.
+    """
+    rows = []
+    for sid, sample in samples.items():
+        out = predictions.get(sid, {})
+        if out.get("status") != "completed":
+            continue
+        scores = out.get("scores")
+        if not (isinstance(scores, list) and len(scores) == len(LABELS)):
+            continue
+        order = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)
+        rows.append({"gold": sample["reference"]["relation"], "pred": out["relation"],
+                     "conf": scores[order[0]]})
+    if not rows:
+        return None
+    n = len(rows)
+    acc = sum(r["pred"] == r["gold"] for r in rows) / n
+    bins = 10
+    stats = [[0, 0.0, 0] for _ in range(bins)]
+    for r in rows:
+        i = min(bins - 1, int(r["conf"] * bins))
+        stats[i][0] += 1
+        stats[i][1] += r["conf"]
+        stats[i][2] += (r["pred"] == r["gold"])
+    ece = sum((cnt / n) * abs(correct / cnt - sum_conf / cnt)
+              for cnt, sum_conf, correct in stats if cnt)
+    ordered = sorted(rows, key=lambda r: r["conf"], reverse=True)
+    selective = {}
+    for cov in (1.0, 0.9, 0.8, 0.7, 0.5):
+        k = max(1, int(round(cov * n)))
+        subset = ordered[:k]
+        selective[str(cov)] = round(sum(r["pred"] == r["gold"] for r in subset) / k, 4)
+    return {"n": n, "accuracy": round(acc, 4), "ece": round(ece, 4),
+            "selective_by_confidence": selective}
+
+
 def render(result, samples, predictions, include_text, baseline=None):
     esc = html.escape
     names = {"supports": "支持", "refutes": "反驳", "insufficient": "证据不足",
@@ -410,6 +450,10 @@ small{color:#456378}</style><main><header>YUEJIAN / STUDIO　·　本地离线�
         parts = "，".join(f"{names.get(k, k)} {v}" for k, v in st.items() if v)
         lines.append("<small>状态分布：%s　·　最坏情况正常误报率 %s</small>"
                      % (esc(parts), pct(result.get("worst_case_normal_fpr"))))
+    cal = result.get("calibration")
+    if cal:
+        lines.append("<small>校准 ECE %s　·　50%%覆盖准确率 %s</small>"
+                     % (esc(str(cal.get("ece"))), pct((cal.get("selective_by_confidence") or {}).get("0.5"))))
     pc = result.get("per_class") or {}
     if pc:
         lines.append("<h2>分类别指标（三态）</h2><div style='overflow:auto'><table>"
@@ -550,6 +594,9 @@ def main():
                 for key, out in predictions.items():
                     stream.write(json.dumps({"id": key, **out}, ensure_ascii=False) + "\n")
         result = summary(samples, predictions)
+        cal = calibration(predictions, samples)
+        if cal:
+            result["calibration"] = cal
         result["schema_version"] = SCHEMA_VERSION
         result["audit"] = audit(samples)
         result["demo"] = args.demo or (args.predictions is not None and args.predictions.name in ("demo-a.jsonl", "demo-b.jsonl"))
