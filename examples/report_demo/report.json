@@ -1,0 +1,86 @@
+{
+  "title": "YUEJIAN Eval — 离线报告示例",
+  "subtitle": "均衡证据压力测试 + 版本回归（真实 g05 v4 D40K dev）",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "结论",
+      "text": "均衡压力集 macro-F1 0.9733（imbalanced=False）；版本回归 baseline 0.4945 → new 0.9613（fixed=1867 / regressed=0）。"
+    },
+    {
+      "type": "bars",
+      "title": "均衡压力集 per-label F1",
+      "max": 1.0,
+      "data": {
+        "supports": 0,
+        "refutes": 0,
+        "insufficient": 0
+      }
+    },
+    {
+      "type": "table",
+      "title": "per-label P/R/F1",
+      "columns": [
+        "label",
+        "precision",
+        "recall",
+        "f1"
+      ],
+      "rows": [
+        [
+          "supports",
+          null,
+          null,
+          null
+        ],
+        [
+          "refutes",
+          null,
+          null,
+          null
+        ],
+        [
+          "insufficient",
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "type": "bars",
+      "title": "版本回归 accuracy",
+      "max": 1.0,
+      "data": {
+        "baseline(first)": 0.4945,
+        "new(rule)": 0.9613
+      }
+    },
+    {
+      "type": "table",
+      "title": "版本回归转移",
+      "columns": [
+        "metric",
+        "value"
+      ],
+      "rows": [
+        [
+          "n",
+          4000
+        ],
+        [
+          "fixed",
+          1867
+        ],
+        [
+          "regressed",
+          0
+        ],
+        [
+          "persistent",
+          155
+        ]
+      ]
+    }
+  ]
+}
