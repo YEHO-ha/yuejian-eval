@@ -10,7 +10,7 @@ from pathlib import Path
 
 LABELS = ("supports", "refutes", "insufficient")
 SCHEMA_VERSION = "0.1"
-__version__ = "0.2.7"
+__version__ = "0.2.8"
 STATUSES = ("completed", "partial", "abstained", "failed", "missing")
 
 
@@ -491,6 +491,11 @@ small{color:#456378}</style><main><header>YUEJIAN / STUDIO　·　本地离线�
     if cal:
         lines.append("<small>校准 ECE %s　·　50%%覆盖准确率 %s</small>"
                      % (esc(str(cal.get("ece"))), pct((cal.get("selective_by_confidence") or {}).get("0.5"))))
+    sp = result.get("selective_policy")
+    if sp:
+        t7 = (sp.get("by_threshold") or {}).get("0.7") or {}
+        lines.append("<small>弃判@0.7 覆盖 %s　·　自动准确率 %s　·　捕获错误 %s</small>"
+                     % (pct(t7.get("coverage")), pct(t7.get("auto_accuracy")), pct(t7.get("error_deferral"))))
     pc = result.get("per_class") or {}
     if pc:
         lines.append("<h2>分类别指标（三态）</h2><div style='overflow:auto'><table>"
@@ -559,6 +564,12 @@ def export_report(result, fmt="json", share=False):
         if cal:
             lines += ["", "## calibration", f"- ECE: {cal.get('ece')}",
                       f"- selective_by_confidence: {cal.get('selective_by_confidence')}"]
+        sp = data.get("selective_policy")
+        if sp:
+            lines += ["", "## selective_policy (by confidence threshold)"]
+            for t, v in (sp.get("by_threshold") or {}).items():
+                lines.append(f"- t={t}: coverage {v.get('coverage')} auto_acc {v.get('auto_accuracy')} "
+                             f"err_def {v.get('error_deferral')}")
         return "\n".join(lines) + "\n"
     if fmt == "csv":
         import csv as _csv
