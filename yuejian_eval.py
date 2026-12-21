@@ -235,6 +235,101 @@ def stress(samples, edits):
     return probes
 
 
+STRESS_EXPECTED = {"entity": "refutes", "number": "refutes", "time": "refutes",
+                   "negation": "refutes", "remove": "insufficient", "distractor": "insufficient"}
+STRESS_KINDS = tuple(STRESS_EXPECTED)
+DISTRACTOR_TEXT = {"zh": "该活动改期安排将在稍后另行公告。",
+                   "yue": "該活動改期安排將於稍後另行公告。",
+                   "en": "The event may be rescheduled to a later date."}
+
+
+def _make_pair(samples, edit, index):
+    from copy import deepcopy
+    key, kind = edit["id"], edit["kind"]
+    check(kind in STRESS_EXPECTED, "unknown stress type")
+    check(key in samples, "unknown sample")
+    parent = samples[key]
+    row = deepcopy(parent)
+    reference = parent.get("reference")
+    parent_relation = reference.get("relation") if reference else None
+    original_evidence = deepcopy(row.get("evidence", []))
+    ev = row["evidence"]
+    target = next((e for e in ev if e["id"] == edit.get("evidence_id")), None)
+    check(target is not None, "unknown evidence")
+    if kind == "distractor":
+        target["text"] = DISTRACTOR_TEXT.get(row.get("lang"), DISTRACTOR_TEXT["zh"])
+    elif kind == "remove":
+        ev.remove(target)
+    else:
+        a, b = edit["before"], edit["after"]
+        check(string(a) and isinstance(b, str) and a != b and target["text"].count(a) == 1,
+              "edit must match once and change the text")
+        target["text"] = target["text"].replace(a, b)
+        check(string(target["text"]), "empty evidence")
+    return {"pair_id": f"{key}--{kind}-{index}", "parent_id": key, "kind": kind,
+            "lang": row.get("lang"), "group_id": row.get("group_id"),
+            "question": row["question"], "answer": row["answer"],
+            "evidence": deepcopy(ev), "original_evidence": original_evidence,
+            "expected_relation": STRESS_EXPECTED[kind], "parent_relation": parent_relation}
+
+
+def stress_pairs(samples, edits):
+    """Paired probes whose expected relation is defined by the edit construction,
+    NOT inferred from any model. Probe rows carry no gold reference."""
+    return [_make_pair(samples, edit, i) for i, edit in enumerate(edits)]
+
+
+def build_stress_pairs(samples, manual_edits=None, include_auto=True):
+    """Auto-generate remove+distractor probes for every sample with evidence, plus manual
+    edits, yielding >=30 multilingual pairs for paired stress evaluation."""
+    pairs = []
+    if include_auto:
+        for key in samples:
+            evidence = samples[key].get("evidence") or []
+            if not evidence:
+                continue
+            first = evidence[0]["id"]
+            pairs.append(_make_pair(samples, {"id": key, "kind": "remove", "evidence_id": first}, len(pairs)))
+            pairs.append(_make_pair(samples, {"id": key, "kind": "distractor", "evidence_id": first}, len(pairs)))
+    for edit in manual_edits or []:
+        pairs.append(_make_pair(samples, edit, len(pairs)))
+    return pairs
+
+
+def evaluate_stress(pairs, backend):
+    """Run a backend on each probe and on its parent; report stress accuracy (probe relation
+    matches construction-expected) and hold accuracy (parent keeps its gold relation)."""
+    def run(fields):
+        try:
+            output = backend.predict(dict(fields))
+            return output.get("relation") if output.get("status") == "completed" else None
+        except Exception:
+            return None
+
+    by_kind = defaultdict(lambda: {"n": 0, "ok": 0})
+    stress_ok = hold_ok = hold_n = 0
+    items = []
+    for pair in pairs:
+        pred = run({k: pair[k] for k in ("question", "answer", "evidence", "lang")})
+        ok = pred == pair["expected_relation"]
+        stress_ok += ok
+        by_kind[pair["kind"]]["n"] += 1
+        by_kind[pair["kind"]]["ok"] += ok
+        hold = None
+        if pair["parent_relation"]:
+            pred0 = run({k: pair[k] for k in ("question", "answer", "lang")} | {"evidence": pair["original_evidence"]})
+            hold = pred0 == pair["parent_relation"]
+            hold_n += 1
+            hold_ok += hold
+        items.append({"pair_id": pair["pair_id"], "kind": pair["kind"], "pred": pred,
+                      "expected": pair["expected_relation"], "stress_ok": ok, "hold_ok": hold})
+    n = len(pairs)
+    return {"pairs": n, "stress_correct": stress_ok, "stress_acc": ratio(stress_ok, n),
+            "hold_total": hold_n, "hold_correct": hold_ok, "hold_acc": ratio(hold_ok, hold_n),
+            "by_kind": {k: {"n": v["n"], "stress_acc": ratio(v["ok"], v["n"])} for k, v in by_kind.items()},
+            "items": items}
+
+
 def summary(samples, predictions):
     result = evaluate(samples, predictions)
     result["by_language"] = {}
