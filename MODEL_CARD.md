@@ -48,3 +48,16 @@ See `LICENSE_INVENTORY.md`. Code MIT; base encoder mDeBERTa-v3 (MIT); data CC BY
 
 ## 8. Provenance
 Research repo `yuejian-v7-archive` (private), artifacts under `deepseek_build_v81/EVID_SENS_20261220/service_integration/` (V6_PAIRWISE_MULTI, V7_CLI_MULTISEED, V7_GENERALIZE, V7_STRENGTH_*). Workbench software (private) branch `codex/public-eval-cli`.
+
+## 9. Label-order registry (r59 bug guard)
+
+Two classes of checkpoints exist; pick the right `--label-order`:
+
+| checkpoint class | config.id2label | true order | flag |
+|---|---|---|---|
+| g05 v4 / v5 (deberta-v2 tristate) | **STALE** (entail/neutral/contradiction) | **POSITIONAL** `[supports, refutes, insufficient]` | `--label-order supports,refutes,insufficient` (default; do **not** use auto) |
+| q15 (mDeBERTa-v3, CFEVER) | trustworthy entail/neutral/contradiction | `[supports, insufficient, refutes]` | `--label-order auto` (or explicit) |
+| g09 mixed (mDeBERTa, D40K canto) | trustworthy entail/neutral/contradiction | `[supports, insufficient, refutes]` | `--label-order auto` |
+| g10 zh-canto mixed (mDeBERTa) | trustworthy entail/neutral/contradiction | `[supports, insufficient, refutes]` | `--label-order auto` |
+
+`--label-order auto` derives positional order from config **names** (verified: q15/mixed CLI acc matches offline). It is **wrong** for stale-config v4/v5 (auto gives acc .333 vs .97 with explicit positional). The CLI default is positional, which is the safe choice for v4/v5.
