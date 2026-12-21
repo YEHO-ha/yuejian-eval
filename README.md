@@ -5,7 +5,25 @@ Evaluate evidence-grounded answers in English, Chinese and Cantonese. The projec
 粤鉴 AI 面向知识库问答开发者。我们希望让开发者能从一条可疑回答追溯到原始证据，检查模型标出的字符，并看清误报、漏报和未完成的样本。
 
 **Project status · 预览阶段**  
-This repository currently contains the project brief and proposed interfaces. There is no installable release yet. 当前尚无可安装版本。以下示例用于讨论接口，未运行模型。
+This repository currently contains documentation, synthetic data and a fixture checker. There is no installable release yet. 当前尚无可安装版本。以下示例用于讨论接口，未运行模型。
+
+## Start here · 从这里开始
+
+**[下载中英粤示例集 · 36 条 JSONL](data/examples.jsonl)** · [数据卡与署名](data/README.md) · [外部数据来源](data/SOURCES.md)
+
+The public fixture contains four fictional scenarios in three languages. Change the evidence while keeping the answer fixed. The fixture is available under CC BY 4.0. The software license is pending.
+
+先看同一回答在三种证据下的变化，再用 Python 3 标准库验证样本。无需下载模型。
+
+```bash
+git clone https://github.com/YEHO-ha/yuejian-eval.git
+cd yuejian-eval
+python tools/check_examples.py
+```
+
+这条命令只检查示例结构和坐标，不执行模型推理。
+
+[格式与指标](docs/FORMAT.md) · [开发计划与验收](docs/ROADMAP.md) · [参与贡献](CONTRIBUTING.md) · [安全反馈](SECURITY.md)
 
 ## Example · 接口示例
 
