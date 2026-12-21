@@ -501,11 +501,16 @@ def main():
     parser.add_argument("--plan", action="store_true", help="print run fingerprint and dataset shape, do not run")
     parser.add_argument("--report", type=Path, help="write a summary report (json/csv/md)")
     parser.add_argument("--report-format", choices=("json", "csv", "md"), default="json")
+    parser.add_argument("--local-model", type=Path, help="run a local HF tristate model dir (needs torch/transformers)")
+    parser.add_argument("--label-order", default="supports,refutes,insufficient",
+                        help="positional class order of the local model outputs")
+    parser.add_argument("--max-length", type=int, default=512)
+    parser.add_argument("--device", default=None, help="cpu / cuda / cuda:0 (default: auto)")
     args = parser.parse_args()
     try:
         samples = load(args.samples)
         if args.plan:
-            check(not (args.predictions or args.html or args.baseline or args.include_text or args.stress),
+            check(not (args.predictions or args.html or args.baseline or args.include_text or args.stress or args.local_model),
                   "--plan is standalone")
             print(json.dumps({"plan": fingerprint(samples, config={"cmd": "plan"}),
                               "n": len(samples),
@@ -513,21 +518,32 @@ def main():
                               "statuses": list(STATUSES)}, indent=2))
             return
         if args.stress:
-            check(not (args.predictions or args.html or args.baseline or args.include_text), "stress runs separately")
+            check(not (args.predictions or args.html or args.baseline or args.include_text or args.local_model), "stress runs separately")
             edits = json.loads(args.stress.read_text(encoding="utf-8-sig"))
             check(isinstance(edits, list) and edits, "expected nonempty edit list")
             for row in stress(samples, edits).values():
                 print(json.dumps(row, ensure_ascii=True))
             return
-        if not args.predictions:
-            check(not (args.html or args.baseline or args.include_text), "supply --predictions")
+        if args.local_model and args.predictions:
+            parser.error("--predictions and --local-model are mutually exclusive")
+        if not (args.predictions or args.local_model):
+            check(not (args.html or args.baseline or args.include_text), "supply --predictions or --local-model")
             print(json.dumps(audit(samples), indent=2))
             return
-        predictions = load(args.predictions, samples)
+        if args.local_model:
+            from local_backend import LocalRelationAdapter
+            order = tuple(x.strip() for x in args.label_order.split(",") if x.strip())
+            check(len(order) == 3, "--label-order needs 3 comma-separated labels")
+            adapter = LocalRelationAdapter(str(args.local_model), label_order=order,
+                                           max_length=args.max_length, device=args.device)
+            predictions = {out["id"]: {k: v for k, v in out.items() if k != "id"}
+                           for out in infer(samples, adapter)}
+        else:
+            predictions = load(args.predictions, samples)
         result = summary(samples, predictions)
         result["schema_version"] = SCHEMA_VERSION
         result["audit"] = audit(samples)
-        result["demo"] = args.demo or args.predictions.name in ("demo-a.jsonl", "demo-b.jsonl")
+        result["demo"] = args.demo or (args.predictions is not None and args.predictions.name in ("demo-a.jsonl", "demo-b.jsonl"))
         result["sha256"] = {k: hashlib.sha256(v.read_bytes()).hexdigest()
                             for k,v in vars(args).items() if k in ("samples","predictions","baseline") and v}
         baseline = None
