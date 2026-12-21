@@ -29,6 +29,7 @@ yuejian samples.jsonl \
 - `--pairwise-threshold`：Stage-1 insuff 阈值（.3–.8 实测平稳）。
 - `--baseline-local-model`：可选，给出则输出**版本回归**（保持/修复/退化/持续错误）。
 - 报告含 **macro-F1 / 逐类 P·R·F1 / ECE 校准 / selective 覆盖-准确率 / 弃判策略 / 回归**。
+- 也可用 **profile** 一次性加载：`--profile profiles/v7_pairwise.json`（stage1/stage2/threshold/max_length 路径相对 profile 文件解析）。
 
 ## 4. Python API
 ```python
@@ -48,7 +49,8 @@ out = adapter.predict({"answer": "claim text", "evidence": [{"id": "e0", "text":
 
 ## 7. 自检（无需 ML 依赖）
 ```bash
-python tools/quickstart_check.py     # 打印 PASS 即环境与核心逻辑就绪
+python tools/quickstart_check.py     # 核心逻辑自检（无 ML 依赖）
+python tools/smoke_ci.py             # 端到端评测流水线冒烟（用随附样例，无 ML 依赖，CI 用）
 ```
 
 ## 8. 边界

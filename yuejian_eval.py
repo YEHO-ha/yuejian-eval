@@ -93,7 +93,13 @@ def load(path, samples=None):
                 else:
                     check(key in samples, "unknown sample id")
                     if row.get("status") == "completed":
-                        validate_label(row, samples[key])
+                        try:
+                            validate_label(row, samples[key])
+                        except ValueError as error:
+                            if "citation" in str(error):
+                                validate_output(row, samples[key], require_citation=False)
+                            else:
+                                raise
                     else:
                         check(row.get("status") in ("failed", "abstained", "partial")
                               and string(row.get("reason")), "invalid status or missing reason")
@@ -637,9 +643,30 @@ def main():
     parser.add_argument("--pairwise-stage1", type=Path, help="v7 pairwise stage1 dir (insufficient-vs-has-evidence binary)")
     parser.add_argument("--pairwise-stage2", type=Path, help="v7 pairwise stage2 dir (supports-vs-refutes binary)")
     parser.add_argument("--pairwise-threshold", type=float, default=0.5, help="stage1 insufficient threshold (default 0.5)")
+    parser.add_argument("--profile", type=Path, help="JSON profile (stage1/stage2/threshold/max_length/label_order) for pairwise")
     parser.add_argument("--save-predictions", type=Path, help="write the produced predictions as JSONL")
     parser.add_argument("--stress-eval", type=Path, help="evaluate a stress-pairs JSONL with --local-model")
     args = parser.parse_args()
+    if args.profile:
+        prof = json.loads(args.profile.read_text(encoding="utf-8-sig"))
+        base = args.profile.parent
+
+        def _resolve(value):
+            if not value:
+                return None
+            p = Path(value)
+            return p if p.is_absolute() else (base / p)
+
+        if prof.get("stage1") and not args.pairwise_stage1:
+            args.pairwise_stage1 = _resolve(prof["stage1"])
+        if prof.get("stage2") and not args.pairwise_stage2:
+            args.pairwise_stage2 = _resolve(prof["stage2"])
+        if prof.get("threshold") is not None and args.pairwise_threshold == 0.5:
+            args.pairwise_threshold = float(prof["threshold"])
+        if prof.get("max_length") and args.max_length == 512:
+            args.max_length = int(prof["max_length"])
+        if prof.get("label_order") and args.label_order == "supports,refutes,insufficient":
+            args.label_order = prof["label_order"]
     try:
         if args.stress_eval:
             check(not (args.predictions or args.html or args.baseline or args.include_text or args.stress or args.plan

@@ -1,0 +1,11 @@
+{
+  "name": "v7_pairwise",
+  "description": "YuJian v7 two-stage relation profile: Stage-1 insufficient-vs-has-evidence + Stage-2 supports-vs-refutes. Paths are resolved relative to this profile file.",
+  "stage1": "stage1",
+  "stage2": "stage2",
+  "threshold": 0.5,
+  "max_length": 256,
+  "label_order": "supports,refutes,insufficient",
+  "baseline": null,
+  "notes": "Put trained stage1/ and stage2/ dirs next to this file, then: yuejian samples.jsonl --profile profiles/v7_pairwise.json --report r.json"
+}

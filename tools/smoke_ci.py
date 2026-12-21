@@ -1,0 +1,49 @@
+"""Torch-free CI smoke test: validate the eval pipeline end-to-end on the shipped v7 example.
+
+Uses only the packaged predictions (examples/v7_pairwise/predictions_v7.jsonl + samples.jsonl),
+so it runs in CI with no ML dependencies. Verifies the report/metrics path is wired correctly
+and reproduces the documented v7 canto numbers within tolerance.
+
+Run: python tools/smoke_ci.py
+"""
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from yuejian_eval import calibration, load, selective_policy, summary  # noqa: E402
+
+EX = ROOT / "examples" / "v7_pairwise"
+EXPECT_MACRO = 0.8208
+EXPECT_N = 123
+
+
+def main():
+    samples = load(EX / "samples.jsonl")
+    predictions = load(EX / "predictions_v7.jsonl", samples)
+    assert len(predictions) == EXPECT_N, f"expected {EXPECT_N} preds, got {len(predictions)}"
+    print(f"PASS loaded samples+predictions (n={EXPECT_N})")
+
+    result = summary(samples, predictions)
+    macro = result.get("macro_f1")
+    assert macro is not None, "summary missing macro_f1"
+    assert abs(macro - EXPECT_MACRO) < 0.02, f"macro {macro} deviates from {EXPECT_MACRO}"
+    print(f"PASS macro_f1={macro:.4f} ~ {EXPECT_MACRO} (tolerance 0.02)")
+
+    cal = calibration(predictions, samples)
+    assert cal and "ece" in cal and "accuracy" in cal, "calibration missing"
+    assert 0.0 <= cal["ece"] <= 0.5, f"ece out of range: {cal['ece']}"
+    print(f"PASS calibration acc={cal['accuracy']:.4f} ece={cal['ece']:.4f}")
+
+    sel = selective_policy(predictions, samples)
+    assert sel and "by_threshold" in sel, "selective_policy missing"
+    print(f"PASS selective_policy thresholds={list(sel['by_threshold'].keys())[:3]}")
+
+    assert "per_class" in result and "insufficient" in result["per_class"], "per_class missing"
+    print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
