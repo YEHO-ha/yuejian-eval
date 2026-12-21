@@ -26,5 +26,8 @@ Research-plugin integration + reproducibility hardening.
 ### Balanced stress reporting (Issue#6 P2)
 - `tools/stress_report.py`: torch-free per-label P/R/F1 + macro-F1 + Wilson CI + confusion + explicit imbalance flag + `--min-macro` CI gate, so an insufficient-heavy auto-stress set cannot pass as high robustness. `examples/stress_balanced_report.jsonl` (balanced 4/4/4) + `test_stress_report` (5 tests).
 
+### Upstream rule-based evidence selector (research plugin, Issue#1 remediation)
+- `tools/rule_select.py`: deterministic applicable-record selection from rule-tagged evidence (`修訂次數N` / `其他地區適用|本區適用` / `仍然有效|已經失效`) by question rule; `audit()` reports per-rule selection accuracy. Verified **4000/4000** on D40K dev. `test_rule_select` (5 tests). Rationale: bypasses model region-localisation blindness (region gold recall ≈ .0007).
+
 ## 0.3.0 — baseline
 - Unified eval CLI: samples/predictions, `--local-model` adapter, calibration (ECE), selective abstain policy, HTML/JSON reports, data audit, mock adapters.
