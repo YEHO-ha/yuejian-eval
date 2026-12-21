@@ -30,5 +30,8 @@ Research-plugin integration + reproducibility hardening.
 - `tools/rule_select.py`: deterministic applicable-record selection from rule-tagged evidence (`修訂次數N` / `其他地區適用|本區適用` / `仍然有效|已經失效`) by question rule; `audit()` reports per-rule selection accuracy. Verified **4000/4000** on D40K dev. `test_rule_select` (5 tests). Rationale: bypasses model region-localisation blindness (region gold recall ≈ .0007).
 - `rule_select --filter IN OUT`: pre-filter each sample's `evidence` to the rule-applicable record before model inference (workbench pipeline step; `examples/rule_select_demo.jsonl`).
 
+### Version regression (generic, torch-free)
+- `tools/version_regression.py`: compare two prediction runs (`id/predicted/gold[/policy]`) → accuracy, macro-F1, transitions (kept/fixed/regressed/persistent), per-policy; exits non-zero on regression. Demo on real g05 v4 D40K dev: `examples/regionsel/` (rule .9613 vs first .4945; fixed 1867, regressed 0). `test_version_regression` (3 tests).
+
 ## 0.3.0 — baseline
 - Unified eval CLI: samples/predictions, `--local-model` adapter, calibration (ECE), selective abstain policy, HTML/JSON reports, data audit, mock adapters.

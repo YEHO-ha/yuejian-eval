@@ -1,0 +1,30 @@
+{
+  "n": 4000,
+  "base_acc": 0.4945,
+  "new_acc": 0.9613,
+  "base_macro": 0.4789,
+  "new_macro": 0.9564,
+  "transitions": {
+    "kept": 1978,
+    "fixed": 1867,
+    "regressed": 0,
+    "persistent": 155
+  },
+  "per_policy": {
+    "expiry": {
+      "n": 1336,
+      "base_acc": 0.4903,
+      "new_acc": 0.9618
+    },
+    "region": {
+      "n": 1362,
+      "base_acc": 0.4963,
+      "new_acc": 0.9545
+    },
+    "revision": {
+      "n": 1302,
+      "base_acc": 0.4969,
+      "new_acc": 0.9677
+    }
+  }
+}
