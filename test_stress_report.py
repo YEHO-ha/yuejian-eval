@@ -1,0 +1,45 @@
+"""Balanced stress report tests (Issue#6 P2). python -m unittest test_stress_report"""
+import unittest
+
+from tools.stress_report import stress_report, wilson
+
+
+def row(e, p, kind="hold", lang="zh"):
+    return {"id": f"{e}-{p}-{kind}", "expected": e, "predicted": p, "kind": kind, "lang": lang}
+
+
+class StressReportTest(unittest.TestCase):
+    def test_perfect_balanced(self):
+        rows = [row("supports", "supports"), row("refutes", "refutes"), row("insufficient", "insufficient")]
+        r = stress_report(rows)
+        self.assertEqual(r["accuracy"], 1.0)
+        self.assertEqual(r["macro_F1"], 1.0)
+        self.assertFalse(r["imbalanced"])
+
+    def test_insufficient_bias_detected(self):
+        # a set dominated by insufficient (legacy auto-stress) is flagged imbalanced
+        rows = [row("insufficient", "insufficient") for _ in range(8)] + [row("refutes", "refutes")]
+        r = stress_report(rows)
+        self.assertTrue(r["imbalanced"])
+        self.assertGreater(r["imbalance_ratio"], 1.5)
+
+    def test_macro_not_fooled_by_majority(self):
+        # always-insufficient trivially scores high accuracy on insufficient-heavy set, but macro low
+        rows = [row("insufficient", "insufficient") for _ in range(9)] + [row("supports", "insufficient")]
+        r = stress_report(rows)
+        self.assertGreater(r["accuracy"], 0.8)
+        self.assertLess(r["macro_F1"], 0.6)
+
+    def test_wilson_bounds(self):
+        lo, hi = wilson(8, 10)
+        self.assertTrue(0 <= lo <= 0.8 <= hi <= 1.0)
+
+    def test_by_kind_split(self):
+        rows = [row("refutes", "refutes", "negation"), row("refutes", "insufficient", "negation")]
+        r = stress_report(rows)
+        self.assertEqual(r["by_kind"]["negation"]["n"], 2)
+        self.assertEqual(r["by_kind"]["negation"]["acc"], 0.5)
+
+
+if __name__ == "__main__":
+    unittest.main()

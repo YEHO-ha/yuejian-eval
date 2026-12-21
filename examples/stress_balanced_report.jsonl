@@ -1,0 +1,12 @@
+{"id":"bs01","expected":"supports","predicted":"supports","kind":"hold","lang":"yue"}
+{"id":"bs02","expected":"supports","predicted":"refutes","kind":"hold","lang":"yue"}
+{"id":"bs03","expected":"supports","predicted":"supports","kind":"hold","lang":"zh"}
+{"id":"bs04","expected":"supports","predicted":"supports","kind":"hold","lang":"en"}
+{"id":"bs05","expected":"refutes","predicted":"refutes","kind":"negation","lang":"yue"}
+{"id":"bs06","expected":"refutes","predicted":"refutes","kind":"number","lang":"zh"}
+{"id":"bs07","expected":"refutes","predicted":"insufficient","kind":"time","lang":"en"}
+{"id":"bs08","expected":"refutes","predicted":"refutes","kind":"entity","lang":"yue"}
+{"id":"bs09","expected":"insufficient","predicted":"insufficient","kind":"remove","lang":"zh"}
+{"id":"bs10","expected":"insufficient","predicted":"insufficient","kind":"distractor","lang":"yue"}
+{"id":"bs11","expected":"insufficient","predicted":"insufficient","kind":"remove","lang":"en"}
+{"id":"bs12","expected":"insufficient","predicted":"refutes","kind":"distractor","lang":"zh"}

@@ -23,5 +23,8 @@ Research-plugin integration + reproducibility hardening.
 - `LICENSE_INVENTORY.md` (code MIT, demo CC BY 4.0, deps, model/data licenses; redistribution status).
 - Export `__version__` in `local_backend` (and `yuejian_eval`); `pyproject.toml` bumped to 0.3.1 (fixes Issue#6 P6 "venv prints n/a").
 
+### Balanced stress reporting (Issue#6 P2)
+- `tools/stress_report.py`: torch-free per-label P/R/F1 + macro-F1 + Wilson CI + confusion + explicit imbalance flag + `--min-macro` CI gate, so an insufficient-heavy auto-stress set cannot pass as high robustness. `examples/stress_balanced_report.jsonl` (balanced 4/4/4) + `test_stress_report` (5 tests).
+
 ## 0.3.0 — baseline
 - Unified eval CLI: samples/predictions, `--local-model` adapter, calibration (ECE), selective abstain policy, HTML/JSON reports, data audit, mock adapters.
