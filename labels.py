@@ -8,7 +8,10 @@ Two legal orderings exist in this project:
 
 `resolve_order(spec, model_dir)`:
 - spec == "auto": read config.json id2label and map by recognized names when all three are
-  recognised, else fall back to POSITIONAL.
+  recognised, else fall back to POSITIONAL.  WARNING: only use "auto" when the model's config
+  id2label is TRUTHFUL. g05 v4/v5 have a STALE config (entail/neutral/contradiction) but a true
+  POSITIONAL order, so auto would mis-resolve them -> pass the explicit positional order instead
+  (the CLI default 'supports,refutes,insufficient' is correct for v4/v5).
 - spec == "supports,refutes,insufficient" (or any 3 labels): explicit positional override.
 """
 import json
