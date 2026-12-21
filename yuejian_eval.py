@@ -10,7 +10,7 @@ from pathlib import Path
 
 LABELS = ("supports", "refutes", "insufficient")
 SCHEMA_VERSION = "0.1"
-__version__ = "0.2.5"
+__version__ = "0.2.6"
 STATUSES = ("completed", "partial", "abstained", "failed", "missing")
 
 
@@ -518,6 +518,10 @@ def export_report(result, fmt="json", share=False):
         for k in LABELS:
             v = (result.get("per_class") or {}).get(k, {})
             lines.append(f"| {k} | {v.get('precision')} | {v.get('recall')} | {v.get('f1')} |")
+        cal = data.get("calibration")
+        if cal:
+            lines += ["", "## calibration", f"- ECE: {cal.get('ece')}",
+                      f"- selective_by_confidence: {cal.get('selective_by_confidence')}"]
         return "\n".join(lines) + "\n"
     if fmt == "csv":
         import csv as _csv
@@ -536,7 +540,7 @@ def export_report(result, fmt="json", share=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("samples", type=Path)
+    parser.add_argument("samples", type=Path, nargs="?")
     parser.add_argument("--predictions", type=Path)
     parser.add_argument("--baseline", type=Path)
     parser.add_argument("--html", type=Path)
@@ -553,8 +557,28 @@ def main():
     parser.add_argument("--device", default=None, help="cpu / cuda / cuda:0 (default: auto)")
     parser.add_argument("--baseline-local-model", type=Path, help="run a second local model as baseline for regression")
     parser.add_argument("--save-predictions", type=Path, help="write the produced predictions as JSONL")
+    parser.add_argument("--stress-eval", type=Path, help="evaluate a stress-pairs JSONL with --local-model")
     args = parser.parse_args()
     try:
+        if args.stress_eval:
+            check(not (args.predictions or args.html or args.baseline or args.include_text or args.stress or args.plan
+                       or args.baseline_local_model or args.save_predictions), "--stress-eval runs alone")
+            check(args.local_model, "--stress-eval needs --local-model")
+            from local_backend import LocalRelationAdapter
+            order = tuple(x.strip() for x in args.label_order.split(",") if x.strip())
+            check(len(order) == 3, "--label-order needs 3 comma-separated labels")
+            pairs = [json.loads(line) for line in
+                     args.stress_eval.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
+            check(isinstance(pairs, list) and pairs, "empty stress-eval pairs")
+            adapter = LocalRelationAdapter(str(args.local_model), label_order=order,
+                                           max_length=args.max_length, device=args.device)
+            report = evaluate_stress(pairs, adapter)
+            report.pop("items", None)
+            if args.report:
+                args.report.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+            print(json.dumps(report, ensure_ascii=True, indent=2))
+            return
+        check(args.samples is not None, "supply a samples file (or use --stress-eval)")
         samples = load(args.samples)
         if args.plan:
             check(not (args.predictions or args.html or args.baseline or args.include_text or args.stress or args.local_model

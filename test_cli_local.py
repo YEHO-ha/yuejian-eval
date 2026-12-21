@@ -91,6 +91,40 @@ class CliLocalModelTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             y.main()
 
+    def _write_pairs(self):
+        pairs = [{"pair_id": "p1", "kind": "remove", "lang": "zh", "question": "q", "answer": "a",
+                  "evidence": [{"id": "E1", "text": "x"}],
+                  "original_evidence": [{"id": "E1", "text": "x"}],
+                  "parent_relation": "supports", "expected_relation": "insufficient"}]
+        path = os.path.join(tempfile.mkdtemp(), "pairs.jsonl")
+        with open(path, "w", encoding="utf-8") as fh:
+            for p in pairs:
+                fh.write(json.dumps(p, ensure_ascii=False) + "\n")
+        return path
+
+    def test_stress_eval(self):
+        local_backend.LocalRelationAdapter = lambda *a, **k: StubAdapter([0, 0, 5])
+        pairs = self._write_pairs()
+        sys.argv = ["yuejian", "--stress-eval", pairs, "--local-model", "d"]
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            y.main()
+        rep = json.loads(buf.getvalue())
+        self.assertEqual(rep["pairs"], 1)
+        self.assertEqual(rep["stress_acc"], 1.0)
+        self.assertEqual(rep["hold_acc"], 0.0)
+
+    def test_stress_eval_requires_model(self):
+        pairs = self._write_pairs()
+        sys.argv = ["yuejian", "--stress-eval", pairs]
+        with self.assertRaises(SystemExit):
+            y.main()
+
+    def test_no_samples_errors(self):
+        sys.argv = ["yuejian"]
+        with self.assertRaises(SystemExit):
+            y.main()
+
 
 if __name__ == "__main__":
     unittest.main()
