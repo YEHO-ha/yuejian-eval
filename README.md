@@ -4,7 +4,7 @@ Evaluate evidence-grounded answers in English, Chinese and Cantonese. The projec
 
 粤鉴 AI 面向知识库问答开发者。我们希望让开发者能从一条可疑回答追溯到原始证据，检查模型标出的字符，并看清误报、漏报和未完成的样本。
 
-**v0.1.0 · 离线评测工具**  Python 3.10+，运行时仅用标准库。可检查数据、导入外部预测、计算指标、比较同一批样本的两版预测，生成可离线阅读的 HTML。没有内置模型或在线服务。
+**v0.3.0 · 离线评测工具**  Python 3.10+，运行时仅用标准库。可检查数据、导入外部预测、计算指标、比较同一批样本的两版预测，生成可离线阅读的 HTML。没有内置模型或在线服务。
 
 Audit JSONL, score external predictions and compare two runs locally. The demo predictions are synthetic. No model runs in this package.
 
@@ -60,6 +60,28 @@ A fictional example with two competing records. The answer uses the time from th
 ```
 
 A reviewer should be able to inspect the conflicting phrase `下午五點`, its original character offsets, and the relevant record `E1`. Missing evidence should remain distinguishable from an execution error.
+
+## 本地模型、集成与证据压力测试（v0.3+）
+
+可选：直接对本地 HuggingFace 三态模型（supports / refutes / insufficient）评测，需自行安装 `torch`/`transformers`；工具不联网、不内置权重。
+
+```bash
+# 单模型评测（位置序由 --label-order 给出，不是 config.id2label 名字）
+yuejian samples.jsonl --local-model ./model_v4 --label-order supports,refutes,insufficient \
+  --max-length 256 --report report.md --report-format md
+
+# 两模型概率集成（平均 softmax）
+yuejian samples.jsonl --local-model ./model_v4 --ensemble-local-model ./model_v5 \
+  --max-length 256 --report ens.md --report-format md
+
+# 证据压力测试（对 stress 对做真实评估；可加 --ensemble-local-model）
+yuejian --stress-eval stress_pairs.jsonl --local-model ./model_v4 --report stress.json
+
+# 版本回归（v5 与 v4 对比）
+yuejian samples.jsonl --local-model ./model_v5 --baseline-local-model ./model_v4
+```
+
+报告在基础指标外，还给出**校准 ECE**、按置信覆盖的 **selective 准确率**，以及**弃判策略**（覆盖率 / 自动准确率 / 错误捕获率 / refutes↔insufficient 混淆错误捕获率），均基于预测 `scores`。`--label-order` 是模型输出**位置序**，请按训练时的标签顺序填写；搞错会把 refutes 与 insufficient 颠倒。
 
 ## Scope · 目标范围（真实模型适配、分区查重及 AP 待开发）
 
