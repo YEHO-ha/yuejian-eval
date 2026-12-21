@@ -85,6 +85,7 @@ yuejian samples.jsonl --pairwise-stage1 ./m_stage1 --pairwise-stage2 ./m_stage2 
   --pairwise-threshold 0.5 --max-length 256 --report v7.md --report-format md
 # 两阶段约为单模型 2× 延迟（两次前向）；stage1 阈值 0.3–0.8 表现平稳
 ```
+详细上手/复现与 Python API 见 [docs/V7_PAIRWISE_QUICKSTART.md](docs/V7_PAIRWISE_QUICKSTART.md)；自检 `python tools/quickstart_check.py`。
 
 报告在基础指标外，还给出**校准 ECE**、按置信覆盖的 **selective 准确率**，以及**弃判策略**（覆盖率 / 自动准确率 / 错误捕获率 / refutes↔insufficient 混淆错误捕获率），均基于预测 `scores`。`--label-order` 是模型输出**位置序**，请按训练时的标签顺序填写；搞错会把 refutes 与 insufficient 颠倒。
 
