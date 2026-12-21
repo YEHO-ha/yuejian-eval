@@ -9,6 +9,12 @@ from collections import Counter
 from pathlib import Path
 
 LABELS = ("supports", "refutes", "insufficient")
+SCHEMA_VERSION = "0.1"
+STATUSES = ("completed", "partial", "abstained", "failed", "missing")
+
+
+def _reject_constant(value):
+    raise ValueError(f"NaN/Infinity not allowed: {value}")
 
 
 def check(ok, message):
@@ -46,7 +52,7 @@ def load(path, samples=None):
     with open(path, encoding="utf-8-sig") as stream:
         for number, line in enumerate(stream, 1):
             try:
-                row = json.loads(line)
+                row = json.loads(line, parse_constant=_reject_constant)
                 check(isinstance(row, dict) and string(row.get("id")), "missing id")
                 key = row["id"]
                 check(key not in rows, "duplicate id")
@@ -67,7 +73,7 @@ def load(path, samples=None):
                     if row.get("status") == "completed":
                         validate_label(row, samples[key])
                     else:
-                        check(row.get("status") in ("failed", "abstained")
+                        check(row.get("status") in ("failed", "abstained", "partial")
                               and string(row.get("reason")), "invalid status or missing reason")
                 rows[key] = row
             except ValueError as error:
@@ -78,6 +84,23 @@ def load(path, samples=None):
 
 def ratio(a, b):
     return a / b if b else None
+
+
+def _hash(obj):
+    blob = json.dumps(obj, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(blob).hexdigest()
+
+
+def fingerprint(samples, predictions=None, config=None):
+    """Stable run fingerprint for resume/cache. Never include secrets in config."""
+    fields = ("id", "question", "answer", "evidence", "lang", "group_id", "split")
+    inp = _hash([{k: s.get(k) for k in fields} for s in samples.values()])
+    ref = _hash([s.get("reference") for s in samples.values()])
+    man = _hash(sorted((s["id"], s.get("group_id") or "", s.get("split") or "") for s in samples.values()))
+    cfg = _hash(config or {})
+    run_id = hashlib.sha256((inp + ref + cfg).encode("utf-8")).hexdigest()[:16]
+    return {"input_hash": inp, "reference_hash": ref, "group_manifest": man,
+            "config_hash": cfg, "run_id": run_id, "schema_version": SCHEMA_VERSION}
 
 
 def evaluate(samples, predictions):
@@ -301,9 +324,18 @@ def main():
     parser.add_argument("--include-text", action="store_true")
     parser.add_argument("--stress", type=Path, help="JSON edit list, output unlabeled JSONL")
     parser.add_argument("--demo", action="store_true", help="mark synthetic runs")
+    parser.add_argument("--plan", action="store_true", help="print run fingerprint and dataset shape, do not run")
     args = parser.parse_args()
     try:
         samples = load(args.samples)
+        if args.plan:
+            check(not (args.predictions or args.html or args.baseline or args.include_text or args.stress),
+                  "--plan is standalone")
+            print(json.dumps({"plan": fingerprint(samples, config={"cmd": "plan"}),
+                              "n": len(samples),
+                              "languages": sorted({v["lang"] for v in samples.values()}),
+                              "statuses": list(STATUSES)}, indent=2))
+            return
         if args.stress:
             check(not (args.predictions or args.html or args.baseline or args.include_text), "stress runs separately")
             edits = json.loads(args.stress.read_text(encoding="utf-8-sig"))
@@ -317,7 +349,7 @@ def main():
             return
         predictions = load(args.predictions, samples)
         result = summary(samples, predictions)
-        result["schema_version"] = "0.1"
+        result["schema_version"] = SCHEMA_VERSION
         result["audit"] = audit(samples)
         result["demo"] = args.demo or args.predictions.name in ("demo-a.jsonl", "demo-b.jsonl")
         result["sha256"] = {k: hashlib.sha256(v.read_bytes()).hexdigest()
