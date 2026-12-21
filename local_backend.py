@@ -82,3 +82,73 @@ class LocalRelationAdapter:
         relation = relation_from_logits(logits, self.label_order)
         return {"status": "completed", "relation": relation,
                 "evidence_ids": [], "spans": [], "scores": softmax(logits)}
+
+
+def combine_pairwise_scores(p_insufficient, p_sup_given_evid, p_ref_given_evid):
+    """Combine a Stage-1 insufficient probability with Stage-2 sup/ref distribution
+    (given has-evidence) into a 3-class score vector in order [supports, refutes, insufficient].
+    p_sup_given_evid + p_ref_given_evid should sum to ~1."""
+    p_sup = (1.0 - p_insufficient) * p_sup_given_evid
+    p_ref = (1.0 - p_insufficient) * p_ref_given_evid
+    return [p_sup, p_ref, p_insufficient]
+
+
+def pairwise_relation(p_insufficient, p_sup_given_evid, p_ref_given_evid, threshold=0.5):
+    """Stage-1 threshold route: >= threshold -> insufficient, else Stage-2 sup-vs-ref argmax."""
+    if p_insufficient >= threshold:
+        return "insufficient"
+    return "supports" if p_sup_given_evid >= p_ref_given_evid else "refutes"
+
+
+class PairwiseTwoStageAdapter:
+    """Two-stage adapter (YuJian v7 candidate): Stage-1 insufficient-vs-has-evidence binary,
+    Stage-2 supports-vs-refutes binary. Reduces sup->ref confusion vs single 3-class.
+    Positional assumption: stage1 probs[1]=P(insufficient); stage2 probs[0]=P(supports), probs[1]=P(refutes).
+    No localization/citation capability -> citation=False. Lazy import of torch/transformers."""
+
+    def __init__(self, stage1_dir, stage2_dir, threshold=0.5, max_length=256, device=None, format_fn=None):
+        self.stage1_dir = stage1_dir
+        self.stage2_dir = stage2_dir
+        self.threshold = threshold
+        self.max_length = max_length
+        self.device = device
+        self.format_fn = format_fn
+        self._m1 = self._m2 = self._tok = self._torch = None
+
+    def capabilities(self):
+        return {"relation": True, "localization": False, "citation": False,
+                "continuous_scores": True, "source": "local-pairwise", "two_stage": True}
+
+    def _load(self):
+        import torch
+        from transformers import AutoModelForSequenceClassification, AutoTokenizer
+        self._tok = AutoTokenizer.from_pretrained(self.stage1_dir)
+        self._m1 = AutoModelForSequenceClassification.from_pretrained(self.stage1_dir).eval()
+        self._m2 = AutoModelForSequenceClassification.from_pretrained(self.stage2_dir).eval()
+        self._torch = torch
+        self.device = self.device or ("cuda" if torch.cuda.is_available() else "cpu")
+        self._m1.to(self.device); self._m2.to(self.device)
+
+    @staticmethod
+    def _default_format(sample):
+        premise = " ".join(e.get("text", "") for e in sample.get("evidence", []))
+        return premise, sample["answer"]
+
+    def _probs(self, model, premise, hypothesis):
+        enc = self._tok(premise, hypothesis, truncation=True, max_length=self.max_length,
+                        return_tensors="pt")
+        enc = {k: v.to(self.device) for k, v in enc.items()}
+        with self._torch.no_grad():
+            return softmax(model(**enc).logits[0].tolist())
+
+    def predict(self, sample):
+        if self._m1 is None:
+            self._load()
+        premise, hypothesis = (self.format_fn or self._default_format)(sample)
+        p1 = self._probs(self._m1, premise, hypothesis)   # [has_evidence, insufficient]
+        p2 = self._probs(self._m2, premise, hypothesis)   # [supports, refutes]
+        p_ins = p1[1]
+        relation = pairwise_relation(p_ins, p2[0], p2[1], self.threshold)
+        scores = combine_pairwise_scores(p_ins, p2[0], p2[1])
+        return {"status": "completed", "relation": relation,
+                "evidence_ids": [], "spans": [], "scores": scores}
