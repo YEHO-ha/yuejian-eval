@@ -1,8 +1,22 @@
 # YueJian Eval · 粤鉴 AI
 
-Evaluate evidence-grounded answers in English, Chinese and Cantonese. The project aims to show **which words may contradict the evidence**, how often correct answers are flagged, and which examples could not be evaluated.
+**面向中文、粤语和英文知识库问答的证据评测工具。** YueJian Eval 帮助开发者在更换检索器、提示词或模型后，检查哪些回答开始出错、哪些正确内容被误报，以及哪些请求没有完成。
 
-粤鉴 AI 面向知识库问答开发者。我们希望让开发者能从一条可疑回答追溯到原始证据，检查模型标出的字符，并看清误报、漏报和未完成的样本。
+YueJian Eval is a project for testing evidence-grounded answers in Chinese, Cantonese and English. It aims to help developers trace a flagged phrase back to a source and compare two runs without losing failed or unanswered cases.
+
+## 为什么做这个工具 · Motivation
+
+假设知识库里有两场讲座，海棠场下午三点开始，松林场下午五点开始。系统回答“海棠場嗰場係下午五點開始”。时间确实出现在材料里，却属于另一场讲座。开发者需要知道模型引用了哪条记录，哪几个字和公告冲突，以及更新前后这个问题有没有解决。
+
+我们希望让知识库开发者、模型评测人员和开源贡献者能在本地完成三件事。
+
+| 使用场景 | 要回答的问题 | 计划提供的结果 |
+|---|---|---|
+| 核对单条回答 | 材料支持、反驳，还是没有提到？ | 并排查看回答、证据引用和疑点位置 |
+| 评估一批回答 | 正常回答被误报了多少？失败样本是否漏计？ | 按语言列出覆盖率、误报、漏检、弃判和运行失败 |
+| 对比两个版本 | 总分没变，具体哪些样本变好了或变差了？ | 按样本编号列出修复、新增错误和缺失结果 |
+
+项目只评估回答与**给定证据**之间的关系。证据缺失不能直接判为虚假。没有参考标注时，版本比较只能描述预测变化。
 
 **Project status · 预览阶段**  
 This repository currently contains documentation, synthetic data and a fixture checker. There is no installable release yet. 当前尚无可安装版本。以下示例用于讨论接口，未运行模型。
