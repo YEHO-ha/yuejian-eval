@@ -51,6 +51,21 @@ class CalibrationTests(unittest.TestCase):
         self.assertAlmostEqual(out["x"]["scores"][1], 0.5)
         self.assertEqual(out["x"]["relation"], "refutes")
 
+    def test_ensemble_backend(self):
+        class _S:
+            def __init__(self, rel, scores):
+                self.rel, self.scores = rel, scores
+
+            def predict(self, fields):
+                return {"status": "completed", "relation": self.rel, "scores": self.scores}
+
+        eb = y._EnsembleBackend(_S("supports", [0.6, 0.3, 0.1]),
+                                _S("refutes", [0.2, 0.7, 0.1]),
+                                ("supports", "refutes", "insufficient"))
+        out = eb.predict({})
+        self.assertEqual(out["relation"], "refutes")
+        self.assertAlmostEqual(out["scores"][0], 0.4)
+
 
 if __name__ == "__main__":
     unittest.main()

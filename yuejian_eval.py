@@ -10,7 +10,7 @@ from pathlib import Path
 
 LABELS = ("supports", "refutes", "insufficient")
 SCHEMA_VERSION = "0.1"
-__version__ = "0.2.9"
+__version__ = "0.3.0"
 STATUSES = ("completed", "partial", "abstained", "failed", "missing")
 
 
@@ -462,6 +462,18 @@ def ensemble_predictions(preds_a, preds_b, label_order):
     return out
 
 
+class _EnsembleBackend:
+    """Backend adapter that averages two local adapters' probabilities (for stress-eval etc.)."""
+
+    def __init__(self, a, b, label_order):
+        self.a, self.b, self.order = a, b, label_order
+
+    def predict(self, fields):
+        merged = ensemble_predictions({"_": self.a.predict(fields)},
+                                      {"_": self.b.predict(fields)}, self.order)
+        return merged.get("_", {"status": "failed"})
+
+
 def render(result, samples, predictions, include_text, baseline=None):
     esc = html.escape
     names = {"supports": "支持", "refutes": "反驳", "insufficient": "证据不足",
@@ -628,7 +640,7 @@ def main():
     try:
         if args.stress_eval:
             check(not (args.predictions or args.html or args.baseline or args.include_text or args.stress or args.plan
-                       or args.baseline_local_model or args.save_predictions or args.ensemble_local_model), "--stress-eval runs alone")
+                       or args.baseline_local_model or args.save_predictions), "--stress-eval runs alone")
             check(args.local_model, "--stress-eval needs --local-model")
             from local_backend import LocalRelationAdapter
             order = tuple(x.strip() for x in args.label_order.split(",") if x.strip())
@@ -638,6 +650,10 @@ def main():
             check(isinstance(pairs, list) and pairs, "empty stress-eval pairs")
             adapter = LocalRelationAdapter(str(args.local_model), label_order=order,
                                            max_length=args.max_length, device=args.device)
+            if args.ensemble_local_model:
+                adapter2 = LocalRelationAdapter(str(args.ensemble_local_model), label_order=order,
+                                                max_length=args.max_length, device=args.device)
+                adapter = _EnsembleBackend(adapter, adapter2, order)
             report = evaluate_stress(pairs, adapter)
             report.pop("items", None)
             if args.report:
