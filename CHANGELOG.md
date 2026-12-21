@@ -32,6 +32,7 @@ Research-plugin integration + reproducibility hardening.
 
 ### Version regression (generic, torch-free)
 - `tools/version_regression.py`: compare two prediction runs (`id/predicted/gold[/policy]`) → accuracy, macro-F1, transitions (kept/fixed/regressed/persistent), per-policy; exits non-zero on regression. Demo on real g05 v4 D40K dev: `examples/regionsel/` (rule .9613 vs first .4945; fixed 1867, regressed 0). `test_version_regression` (3 tests).
+- `tools/smoke_ci.py` now gates both new tools: version_regression on `examples/regionsel/` (acc≥.95, regressed=0) and balanced stress_report on `examples/stress_balanced_real/` (imbalanced=False, macro≥.90).
 
 ## 0.3.0 — baseline
 - Unified eval CLI: samples/predictions, `--local-model` adapter, calibration (ECE), selective abstain policy, HTML/JSON reports, data audit, mock adapters.

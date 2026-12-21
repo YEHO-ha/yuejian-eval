@@ -52,6 +52,22 @@ def main():
             bands[b] = bands.get(b, 0) + 1
         assert sum(bands.values()) == len(scored), "band count mismatch"
         print(f"PASS soft_band distribution={bands}")
+
+    # version-regression gate: shipped real g05-v4 D40K demo (rule vs first)
+    from tools.version_regression import compare as vr_compare, load as vr_load
+    EXR = ROOT / "examples" / "regionsel"
+    reg = vr_compare(vr_load(EXR / "preds_first.jsonl"), vr_load(EXR / "preds_rule.jsonl"))
+    assert reg["n"] == 4000, f"regionsel n={reg['n']} != 4000"
+    assert reg["new_acc"] >= 0.95 and reg["transitions"]["regressed"] == 0, reg
+    print(f"PASS version_regression rule acc={reg['new_acc']:.4f} regressed={reg['transitions']['regressed']}")
+
+    # balanced-stress gate: real D40K 3-class 900 (must be balanced + macro reported)
+    from tools.stress_report import load as sr_load, stress_report
+    rep = stress_report(sr_load(ROOT / "examples" / "stress_balanced_real" / "preds_balanced.jsonl"))
+    assert rep["imbalanced"] is False and rep["label_counts"]["insufficient"] == 300, rep["label_counts"]
+    assert rep["macro_F1"] >= 0.90, f"balanced stress macro_F1={rep['macro_F1']}"
+    print(f"PASS balanced_stress macro_F1={rep['macro_F1']:.4f} imbalanced={rep['imbalanced']}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 
