@@ -634,6 +634,9 @@ def main():
     parser.add_argument("--device", default=None, help="cpu / cuda / cuda:0 (default: auto)")
     parser.add_argument("--baseline-local-model", type=Path, help="run a second local model as baseline for regression")
     parser.add_argument("--ensemble-local-model", type=Path, help="probability-average with --local-model (two-model ensemble)")
+    parser.add_argument("--pairwise-stage1", type=Path, help="v7 pairwise stage1 dir (insufficient-vs-has-evidence binary)")
+    parser.add_argument("--pairwise-stage2", type=Path, help="v7 pairwise stage2 dir (supports-vs-refutes binary)")
+    parser.add_argument("--pairwise-threshold", type=float, default=0.5, help="stage1 insufficient threshold (default 0.5)")
     parser.add_argument("--save-predictions", type=Path, help="write the produced predictions as JSONL")
     parser.add_argument("--stress-eval", type=Path, help="evaluate a stress-pairs JSONL with --local-model")
     args = parser.parse_args()
@@ -679,16 +682,29 @@ def main():
             for row in stress(samples, edits).values():
                 print(json.dumps(row, ensure_ascii=True))
             return
+        pairwise_active = bool(args.pairwise_stage1 or args.pairwise_stage2)
+        if pairwise_active:
+            check(args.pairwise_stage1 and args.pairwise_stage2,
+                  "--pairwise-stage1 and --pairwise-stage2 must be given together")
+            check(not (args.local_model or args.ensemble_local_model or args.predictions),
+                  "--pairwise-* cannot be combined with --local-model/--ensemble-local-model/--predictions")
         if args.local_model and args.predictions:
             parser.error("--predictions and --local-model are mutually exclusive")
         if args.ensemble_local_model:
             check(args.local_model, "--ensemble-local-model requires --local-model")
             check(not args.predictions, "--ensemble-local-model not with --predictions")
-        if not (args.predictions or args.local_model):
+        if not (args.predictions or args.local_model or pairwise_active):
             check(not (args.html or args.baseline or args.include_text), "supply --predictions or --local-model")
             print(json.dumps(audit(samples), indent=2))
             return
-        if args.local_model:
+        if pairwise_active:
+            from local_backend import PairwiseTwoStageAdapter
+            adapter = PairwiseTwoStageAdapter(str(args.pairwise_stage1), str(args.pairwise_stage2),
+                                              threshold=args.pairwise_threshold,
+                                              max_length=args.max_length, device=args.device)
+            predictions = {out["id"]: {k: v for k, v in out.items() if k != "id"}
+                           for out in infer(samples, adapter)}
+        elif args.local_model:
             from local_backend import LocalRelationAdapter
             order = tuple(x.strip() for x in args.label_order.split(",") if x.strip())
             check(len(order) == 3, "--label-order needs 3 comma-separated labels")

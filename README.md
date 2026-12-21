@@ -79,6 +79,10 @@ yuejian --stress-eval stress_pairs.jsonl --local-model ./model_v4 --report stres
 
 # 版本回归（v5 与 v4 对比）
 yuejian samples.jsonl --local-model ./model_v5 --baseline-local-model ./model_v4
+
+# 两阶段 pairwise（v7 候选：Stage1 insuff-vs-有证据 + Stage2 sup-vs-ref）
+yuejian samples.jsonl --pairwise-stage1 ./m_stage1 --pairwise-stage2 ./m_stage2 \
+  --pairwise-threshold 0.5 --max-length 256 --report v7.md --report-format md
 ```
 
 报告在基础指标外，还给出**校准 ECE**、按置信覆盖的 **selective 准确率**，以及**弃判策略**（覆盖率 / 自动准确率 / 错误捕获率 / refutes↔insufficient 混淆错误捕获率），均基于预测 `scores`。`--label-order` 是模型输出**位置序**，请按训练时的标签顺序填写；搞错会把 refutes 与 insufficient 颠倒。
