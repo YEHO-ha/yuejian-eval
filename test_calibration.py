@@ -34,6 +34,15 @@ class CalibrationTests(unittest.TestCase):
             out.pop("scores")
         self.assertIsNone(y.calibration(preds, samples))
 
+    def test_selective_policy(self):
+        samples, preds = fixtures()
+        sp = y.selective_policy(preds, samples, thresholds=(0.5, 0.85))
+        self.assertEqual(sp["n"], 3)
+        self.assertAlmostEqual(sp["by_threshold"]["0.5"]["coverage"], 1.0)
+        self.assertEqual(sp["by_threshold"]["0.5"]["auto_accuracy"], 1.0)
+        # confidences .9/.8/.9: at t=0.85 only the two .9 rows are covered
+        self.assertAlmostEqual(sp["by_threshold"]["0.85"]["coverage"], round(2 / 3, 4))
+
 
 if __name__ == "__main__":
     unittest.main()

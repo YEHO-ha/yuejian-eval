@@ -10,7 +10,7 @@ from pathlib import Path
 
 LABELS = ("supports", "refutes", "insufficient")
 SCHEMA_VERSION = "0.1"
-__version__ = "0.2.6"
+__version__ = "0.2.7"
 STATUSES = ("completed", "partial", "abstained", "failed", "missing")
 
 
@@ -408,6 +408,43 @@ def calibration(predictions, samples):
             "selective_by_confidence": selective}
 
 
+def selective_policy(predictions, samples, thresholds=(0.5, 0.6, 0.7, 0.8, 0.9)):
+    """Per-confidence-threshold routing policy: coverage, auto-accuracy on covered rows,
+    how many total errors and refutes<->insufficient confusion errors get deferred to a human.
+    Returns None when no completed prediction exposes scores."""
+    rows = []
+    for sid, sample in samples.items():
+        out = predictions.get(sid, {})
+        if out.get("status") != "completed":
+            continue
+        scores = out.get("scores")
+        if not (isinstance(scores, list) and len(scores) == len(LABELS)):
+            continue
+        gold = sample["reference"]["relation"]
+        err = out["relation"] != gold
+        ri = (out["relation"] in ("refutes", "insufficient")
+              and gold in ("refutes", "insufficient") and err)
+        rows.append({"conf": max(scores), "err": err, "ri": ri})
+    if not rows:
+        return None
+    n = len(rows)
+    total_err = sum(r["err"] for r in rows)
+    ri_err = sum(r["ri"] for r in rows)
+    by = {}
+    for t in thresholds:
+        covered = [r for r in rows if r["conf"] >= t]
+        deferred = [r for r in rows if r["conf"] < t]
+        auto = (sum(not r["err"] for r in covered) / len(covered)) if covered else None
+        by[str(t)] = {
+            "coverage": round(len(covered) / n, 4),
+            "auto_accuracy": (round(auto, 4) if auto is not None else None),
+            "deferred": len(deferred),
+            "error_deferral": (round(sum(r["err"] for r in deferred) / total_err, 4) if total_err else None),
+            "refins_error_deferral": (round(sum(r["ri"] for r in deferred) / ri_err, 4) if ri_err else None),
+        }
+    return {"n": n, "total_errors": total_err, "refins_errors": ri_err, "by_threshold": by}
+
+
 def render(result, samples, predictions, include_text, baseline=None):
     esc = html.escape
     names = {"supports": "支持", "refutes": "反驳", "insufficient": "证据不足",
@@ -621,6 +658,9 @@ def main():
         cal = calibration(predictions, samples)
         if cal:
             result["calibration"] = cal
+        sp = selective_policy(predictions, samples)
+        if sp:
+            result["selective_policy"] = sp
         result["schema_version"] = SCHEMA_VERSION
         result["audit"] = audit(samples)
         result["demo"] = args.demo or (args.predictions is not None and args.predictions.name in ("demo-a.jsonl", "demo-b.jsonl"))
