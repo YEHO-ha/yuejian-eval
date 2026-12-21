@@ -83,6 +83,8 @@ yuejian samples.jsonl --local-model ./model_v5 --baseline-local-model ./model_v4
 
 报告在基础指标外，还给出**校准 ECE**、按置信覆盖的 **selective 准确率**，以及**弃判策略**（覆盖率 / 自动准确率 / 错误捕获率 / refutes↔insufficient 混淆错误捕获率），均基于预测 `scores`。`--label-order` 是模型输出**位置序**，请按训练时的标签顺序填写；搞错会把 refutes 与 insufficient 颠倒。
 
+> 数据合法性提示：`insufficient` 必须是**同页异句（缺必要信息）**的真实“不足”；**不得**用无关页面的 donor 句冒充，否则会把三态指标虚高（本项目已因此作废一批粤语 dev 数字）。
+
 ## Scope · 目标范围（真实模型适配、分区查重及 AP 待开发）
 
 | Area | Expected behavior |
