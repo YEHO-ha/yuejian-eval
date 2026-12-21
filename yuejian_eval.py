@@ -404,6 +404,20 @@ small{color:#456378}</style><main><header>YUEJIAN / STUDIO　·　本地离线�
         if part is not None:
             lines.append("<tr><th>"+esc(name)+"</th>"+metric(part)+"</tr>")
     lines.append("</table></div><small>— 表示不可计算。修复与退化按三态判断统计。未完成样本单列。</small>")
+    st = result.get("status") or {}
+    if st:
+        parts = "，".join(f"{names.get(k, k)} {v}" for k, v in st.items() if v)
+        lines.append("<small>状态分布：%s　·　最坏情况正常误报率 %s</small>"
+                     % (esc(parts), pct(result.get("worst_case_normal_fpr"))))
+    pc = result.get("per_class") or {}
+    if pc:
+        lines.append("<h2>分类别指标（三态）</h2><div style='overflow:auto'><table>"
+                     "<tr><th>关系</th><th>精确率</th><th>召回率</th><th>F1</th></tr>")
+        for lab in LABELS:
+            m = pc.get(lab, {})
+            lines.append("<tr><th>" + esc(names.get(lab, lab)) + "</th>" +
+                         "".join("<td>" + pct(m.get(k)) + "</td>" for k in ("precision", "recall", "f1")) + "</tr>")
+        lines.append("</table></div>")
     tags = Counter()
     cards = []
     for key, item in result["items"].items():
