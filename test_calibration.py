@@ -43,6 +43,14 @@ class CalibrationTests(unittest.TestCase):
         # confidences .9/.8/.9: at t=0.85 only the two .9 rows are covered
         self.assertAlmostEqual(sp["by_threshold"]["0.85"]["coverage"], round(2 / 3, 4))
 
+    def test_ensemble_predictions(self):
+        a = {"x": {"status": "completed", "relation": "supports", "scores": [0.6, 0.3, 0.1]}}
+        b = {"x": {"status": "completed", "relation": "refutes", "scores": [0.2, 0.7, 0.1]}}
+        out = y.ensemble_predictions(a, b, ("supports", "refutes", "insufficient"))
+        self.assertAlmostEqual(out["x"]["scores"][0], 0.4)
+        self.assertAlmostEqual(out["x"]["scores"][1], 0.5)
+        self.assertEqual(out["x"]["relation"], "refutes")
+
 
 if __name__ == "__main__":
     unittest.main()

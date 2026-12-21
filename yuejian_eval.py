@@ -10,7 +10,7 @@ from pathlib import Path
 
 LABELS = ("supports", "refutes", "insufficient")
 SCHEMA_VERSION = "0.1"
-__version__ = "0.2.8"
+__version__ = "0.2.9"
 STATUSES = ("completed", "partial", "abstained", "failed", "missing")
 
 
@@ -445,6 +445,23 @@ def selective_policy(predictions, samples, thresholds=(0.5, 0.6, 0.7, 0.8, 0.9))
     return {"n": n, "total_errors": total_err, "refins_errors": ri_err, "by_threshold": by}
 
 
+def ensemble_predictions(preds_a, preds_b, label_order):
+    """Probability-average two models' completed predictions whose scores align by label_order."""
+    out = {}
+    for sid, pa in preds_a.items():
+        pb = preds_b.get(sid)
+        if not pb or pa.get("status") != "completed" or pb.get("status") != "completed":
+            continue
+        sa, sb = pa.get("scores"), pb.get("scores")
+        if not (isinstance(sa, list) and isinstance(sb, list) and len(sa) == len(sb) == len(label_order)):
+            continue
+        avg = [(x + y) / 2.0 for x, y in zip(sa, sb)]
+        best = max(range(len(avg)), key=lambda j: avg[j])
+        out[sid] = {"status": "completed", "relation": label_order[best],
+                    "evidence_ids": [], "spans": [], "scores": avg}
+    return out
+
+
 def render(result, samples, predictions, include_text, baseline=None):
     esc = html.escape
     names = {"supports": "支持", "refutes": "反驳", "insufficient": "证据不足",
@@ -604,13 +621,14 @@ def main():
     parser.add_argument("--max-length", type=int, default=512)
     parser.add_argument("--device", default=None, help="cpu / cuda / cuda:0 (default: auto)")
     parser.add_argument("--baseline-local-model", type=Path, help="run a second local model as baseline for regression")
+    parser.add_argument("--ensemble-local-model", type=Path, help="probability-average with --local-model (two-model ensemble)")
     parser.add_argument("--save-predictions", type=Path, help="write the produced predictions as JSONL")
     parser.add_argument("--stress-eval", type=Path, help="evaluate a stress-pairs JSONL with --local-model")
     args = parser.parse_args()
     try:
         if args.stress_eval:
             check(not (args.predictions or args.html or args.baseline or args.include_text or args.stress or args.plan
-                       or args.baseline_local_model or args.save_predictions), "--stress-eval runs alone")
+                       or args.baseline_local_model or args.save_predictions or args.ensemble_local_model), "--stress-eval runs alone")
             check(args.local_model, "--stress-eval needs --local-model")
             from local_backend import LocalRelationAdapter
             order = tuple(x.strip() for x in args.label_order.split(",") if x.strip())
@@ -630,7 +648,7 @@ def main():
         samples = load(args.samples)
         if args.plan:
             check(not (args.predictions or args.html or args.baseline or args.include_text or args.stress or args.local_model
-                       or args.baseline_local_model or args.save_predictions),
+                       or args.baseline_local_model or args.save_predictions or args.ensemble_local_model),
                   "--plan is standalone")
             print(json.dumps({"plan": fingerprint(samples, config={"cmd": "plan"}),
                               "n": len(samples),
@@ -639,7 +657,7 @@ def main():
             return
         if args.stress:
             check(not (args.predictions or args.html or args.baseline or args.include_text or args.local_model
-                       or args.baseline_local_model or args.save_predictions), "stress runs separately")
+                       or args.baseline_local_model or args.save_predictions or args.ensemble_local_model), "stress runs separately")
             edits = json.loads(args.stress.read_text(encoding="utf-8-sig"))
             check(isinstance(edits, list) and edits, "expected nonempty edit list")
             for row in stress(samples, edits).values():
@@ -647,6 +665,9 @@ def main():
             return
         if args.local_model and args.predictions:
             parser.error("--predictions and --local-model are mutually exclusive")
+        if args.ensemble_local_model:
+            check(args.local_model, "--ensemble-local-model requires --local-model")
+            check(not args.predictions, "--ensemble-local-model not with --predictions")
         if not (args.predictions or args.local_model):
             check(not (args.html or args.baseline or args.include_text), "supply --predictions or --local-model")
             print(json.dumps(audit(samples), indent=2))
@@ -659,6 +680,12 @@ def main():
                                            max_length=args.max_length, device=args.device)
             predictions = {out["id"]: {k: v for k, v in out.items() if k != "id"}
                            for out in infer(samples, adapter)}
+            if args.ensemble_local_model:
+                adapter2 = LocalRelationAdapter(str(args.ensemble_local_model), label_order=order,
+                                                max_length=args.max_length, device=args.device)
+                preds2 = {out["id"]: {k: v for k, v in out.items() if k != "id"}
+                          for out in infer(samples, adapter2)}
+                predictions = ensemble_predictions(predictions, preds2, order)
         else:
             predictions = load(args.predictions, samples)
         if args.save_predictions:
