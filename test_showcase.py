@@ -36,6 +36,15 @@ class ShowcaseTests(unittest.TestCase):
         doc = build_html(results)
         self.assertIn("v4", doc)
 
+    def test_build_html_with_ensemble(self):
+        results, calib = fixtures()
+        ensemble = {"yue_dev": {"ensemble": {"macro_f1": 0.9228, "ece": 0.0278, "sel50": 1.0}},
+                    "zh_dev": {"ensemble": {"macro_f1": 0.9056, "ece": 0.0234}}}
+        stress_ens = {"stress_acc": 0.9091, "hold_acc": 0.7922}
+        doc = build_html(results, calib, ensemble=ensemble, stress_ensemble=stress_ens)
+        self.assertIn("ensemble", doc)
+        self.assertIn("92.3%", doc)   # ensemble yue macro
+
     def test_pct(self):
         self.assertEqual(pct(0.902), "90.2%")
         self.assertEqual(pct(None), "—")

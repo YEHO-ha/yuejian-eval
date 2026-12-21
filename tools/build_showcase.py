@@ -17,11 +17,30 @@ def _num(x, fmt="%.3f"):
     return "—" if x is None else (fmt % x)
 
 
-def build_html(results, calib=None, regression=None):
+def build_html(results, calib=None, regression=None, ensemble=None, stress_ensemble=None):
     esc = html.escape
     models = [m for m in ("v4", "v5") if m in results]
+    if ensemble and (ensemble.get("yue_dev", {}).get("ensemble")):
+        models.append("ensemble")
 
     def cell(model, key):
+        if model == "ensemble":
+            ens = ensemble or {}
+            if key == "dev":
+                return pct((ens.get("yue_dev", {}).get("ensemble") or {}).get("macro_f1"))
+            if key == "zh":
+                return pct((ens.get("zh_dev", {}).get("ensemble") or {}).get("macro_f1"))
+            if key == "ece_yue":
+                return _num((ens.get("yue_dev", {}).get("ensemble") or {}).get("ece"))
+            if key == "ece_zh":
+                return _num((ens.get("zh_dev", {}).get("ensemble") or {}).get("ece"))
+            if key == "sel50":
+                return pct((ens.get("yue_dev", {}).get("ensemble") or {}).get("sel50"))
+            if key == "stress":
+                return pct((stress_ensemble or {}).get("stress_acc"))
+            if key == "hold":
+                return pct((stress_ensemble or {}).get("hold_acc"))
+            return "—"
         r = results.get(model, {})
         c = (calib or {}).get(model, {})
         if key == "dev":
@@ -84,10 +103,13 @@ def main():
     parser.add_argument("--results", required=True)
     parser.add_argument("--calib")
     parser.add_argument("--regression")
+    parser.add_argument("--ensemble", help="ENSEMBLE_RESULTS json (adds ensemble column)")
+    parser.add_argument("--stress-ensemble", help="stress-eval ensemble json (stress/hold for ensemble)")
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
     load = lambda p: json.load(open(p, encoding="utf-8")) if p else None
-    doc = build_html(load(args.results), load(args.calib), load(args.regression))
+    doc = build_html(load(args.results), load(args.calib), load(args.regression),
+                     load(args.ensemble), load(args.stress_ensemble))
     with open(args.out, "w", encoding="utf-8") as fh:
         fh.write(doc)
     print("WROTE", args.out)
