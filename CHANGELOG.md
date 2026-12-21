@@ -16,7 +16,12 @@ Research-plugin integration + reproducibility hardening.
 - Replaying predictions from models **without citation capability** (pairwise/API) previously failed schema validation. `load()` now falls back to `validate_output(require_citation=False)` on a citation error for completed predictions, while still validating evidence ids and spans.
 
 ### Tests
-- 87 unit tests (was 84): `test_pairwise_adapter` (5), `test_soft_band` (3).
+- 87 unit tests (was 84): `test_pairwise_adapter` (5), `test_soft_band` (3). Now 90 with `test_version` (2).
+
+### Docs / release (Issue#3, #6)
+- `MODEL_CARD.md` (architecture, data provenance, controlled metrics, intended use, limitations, licenses).
+- `LICENSE_INVENTORY.md` (code MIT, demo CC BY 4.0, deps, model/data licenses; redistribution status).
+- Export `__version__` in `local_backend` (and `yuejian_eval`); `pyproject.toml` bumped to 0.3.1 (fixes Issue#6 P6 "venv prints n/a").
 
 ## 0.3.0 — baseline
 - Unified eval CLI: samples/predictions, `--local-model` adapter, calibration (ECE), selective abstain policy, HTML/JSON reports, data audit, mock adapters.

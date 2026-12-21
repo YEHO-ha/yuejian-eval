@@ -1,0 +1,50 @@
+# Model Card — YueJian v7 pairwise evidence-relation model
+
+> Internal research model used by the YUEJIAN Eval workbench. **Controlled synthetic evaluation only. Not for automated truth adjudication.**
+
+## 1. Overview
+- **Name / version**: YueJian v7 pairwise evidence-relation (workbench v0.3.1).
+- **Architecture**: two-stage binary decomposition over a multilingual encoder (base `mDeBERTa-v3-base-mnli-xnli`).
+  - Stage-1: `insufficient` vs `has-evidence` (probs[1] = P(insufficient)).
+  - Stage-2: `supports` vs `refutes` (given has-evidence).
+  - Combine: `p_sup=(1-p_ins)·p2[sup]`, `p_ref=(1-p_ins)·p2[ref]`, `p_ins=p_ins`.
+  - Routing: `p_ins ≥ threshold` → insufficient, else Stage-2 argmax. Optional auxiliary soft band (`partially_supported`/`partially_refutes`/`abstain`) from continuous scores — annotation only, does not change gold 3-class metrics.
+- **Labels (positional, fixed)**: `[supports, refutes, insufficient]` — never map by `config.id2label` (stale in legacy checkpoints).
+
+## 2. Input / Output
+- Input: `answer` (claim / hypothesis) + `evidence` (premise text). One sample = one claim–evidence pair.
+- Output: relation ∈ {supports, refutes, insufficient}; continuous 3-class score vector; optional band.
+- No citation/span capability in this model (relation only). Spans localisation is a separate model line.
+
+## 3. Training data
+- Controlled **synthetic** Cantonese tristate derived from the CFEVER relation pool (17,558 claims) and `n05_canto_train` splits.
+- support/refute rows from canto train splits; **legal insufficient** built from the *same page, different sentence* (char-3gram Jaccard vs claim ≤ 0.10, len ≥ 10) — NOT donor-swap.
+- K1 ≈ 1,104 insuff rows; seed 17; ~6 epochs; per-batch max_length 256.
+- Machine weak labels, **not human natural gold**; source Wikipedia (zh-yue) snapshot derivate, CC BY-SA 3.0.
+
+## 4. Evaluation (controlled, non-natural)
+| Set | macro-F1 | insuff recall | note |
+|---|---|---|---|
+| legal Cantonese dev n=123 (multi-seed 17/29/43) | **.8379 ± .0181** | .8929 ± .0292 | vs single 3-class v6 .7758±.0275 |
+| Chinese n03_v2 (multi-seed) | **.8276 ± .0063** | .903 | cross-lingual |
+| CLI end-to-end canto vs v4 baseline (.6378) | **+20pp** | — | ECE .065, cost ≈2.02× |
+| held-out canto split3 dev n=1513 | .7886 | .832 | vs in-domain .7941 (gap −0.55pp) |
+
+Evidence-strength ladder (both axes, incl. Chinese) is monotone: weaker evidence monotonically lowers p(main) and raises p(insufficient) → continuous scores encode graded evidence strength (supports a partially-supported tier; formal 4-class needs human κ≥0.6).
+
+## 5. Intended use
+- Offline research / evaluation in the YUEJIAN Eval workbench: evidence-relation verification, calibration, stress testing, version regression.
+- Human-in-the-loop triage: flag potentially unsupported/contradicted claims for review.
+
+## 6. Out-of-scope / limitations
+- **Not** an automated truth adjudicator; do not use to decide real-world truth, authorship, or AI-generation.
+- No natural Cantonese gold (粤语正式合格 = 0); natural R09 = BLOCKED.
+- Controlled synthetic data, machine weak labels; `refutes↔insufficient` boundary remains (structural, not fixed by post-hoc).
+- Soft bands are auxiliary annotations, not a validated 4-class model.
+- Hard invariants unchanged: 六数 40000/40000/14154/5600/3750; EN1·粤0.
+
+## 7. Licenses
+See `LICENSE_INVENTORY.md`. Code MIT; base encoder mDeBERTa-v3 (MIT); data CC BY-SA 3.0. Model weights are internal and not publicly redistributed without rights confirmation.
+
+## 8. Provenance
+Research repo `yuejian-v7-archive` (private), artifacts under `deepseek_build_v81/EVID_SENS_20261220/service_integration/` (V6_PAIRWISE_MULTI, V7_CLI_MULTISEED, V7_GENERALIZE, V7_STRENGTH_*). Workbench software (private) branch `codex/public-eval-cli`.

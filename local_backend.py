@@ -9,6 +9,9 @@ Input formatting is pluggable via `format_fn(sample) -> (premise, hypothesis)`. 
 premise = space-joined evidence texts, hypothesis = answer, which matches the G05 tristate
 training template `tokenizer(premise=evidence, hypothesis=claim, max_length=256)`.
 """
+
+__version__ = "0.3.1"
+
 LABEL_ORDER_DEFAULT = ("supports", "refutes", "insufficient")
 
 

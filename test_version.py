@@ -1,0 +1,28 @@
+import pathlib
+import re
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parent
+
+
+def _pyproject_version():
+    text = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    m = re.search(r'^version\s*=\s*"([^"]+)"', text, re.M)
+    return m.group(1)
+
+
+class VersionExportTest(unittest.TestCase):
+    def test_module_versions_exported_and_match_pyproject(self):
+        import yuejian_eval
+        import local_backend
+        v = _pyproject_version()
+        self.assertEqual(yuejian_eval.__version__, v)
+        self.assertEqual(local_backend.__version__, v)
+
+    def test_version_is_semver(self):
+        import yuejian_eval
+        self.assertRegex(yuejian_eval.__version__, r"^\d+\.\d+\.\d+$")
+
+
+if __name__ == "__main__":
+    unittest.main()
