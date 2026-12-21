@@ -34,5 +34,8 @@ Research-plugin integration + reproducibility hardening.
 - `tools/version_regression.py`: compare two prediction runs (`id/predicted/gold[/policy]`) → accuracy, macro-F1, transitions (kept/fixed/regressed/persistent), per-policy; exits non-zero on regression. Demo on real g05 v4 D40K dev: `examples/regionsel/` (rule .9613 vs first .4945; fixed 1867, regressed 0). `test_version_regression` (3 tests).
 - `tools/smoke_ci.py` now gates both new tools: version_regression on `examples/regionsel/` (acc≥.95, regressed=0) and balanced stress_report on `examples/stress_balanced_real/` (imbalanced=False, macro≥.90).
 
+### Label-order resolution (r59 mismatch guard)
+- `labels.py` + `--label-order auto`: derive positional class order from `config.id2label` names when all three are recognised (mDeBERTa: entail/neutral/contradict → supports/insufficient/refutes), else fall back to positional [supports,refutes,insufficient] (g05 v4/v5 stale-config case). Prevents insufficient↔refutes swaps. `test_labels` (6 tests).
+
 ## 0.3.0 — baseline
 - Unified eval CLI: samples/predictions, `--local-model` adapter, calibration (ECE), selective abstain policy, HTML/JSON reports, data audit, mock adapters.

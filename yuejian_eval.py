@@ -635,7 +635,7 @@ def main():
     parser.add_argument("--report-format", choices=("json", "csv", "md"), default="json")
     parser.add_argument("--local-model", type=Path, help="run a local HF tristate model dir (needs torch/transformers)")
     parser.add_argument("--label-order", default="supports,refutes,insufficient",
-                        help="positional class order of the local model outputs")
+                        help="positional class order of the local model outputs, or 'auto' to derive from config id2label names")
     parser.add_argument("--max-length", type=int, default=512)
     parser.add_argument("--device", default=None, help="cpu / cuda / cuda:0 (default: auto)")
     parser.add_argument("--baseline-local-model", type=Path, help="run a second local model as baseline for regression")
@@ -682,8 +682,8 @@ def main():
                        or args.baseline_local_model or args.save_predictions), "--stress-eval runs alone")
             check(args.local_model, "--stress-eval needs --local-model")
             from local_backend import LocalRelationAdapter
-            order = tuple(x.strip() for x in args.label_order.split(",") if x.strip())
-            check(len(order) == 3, "--label-order needs 3 comma-separated labels")
+            from labels import resolve_order
+            order = resolve_order(args.label_order, args.local_model)
             pairs = [json.loads(line) for line in
                      args.stress_eval.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
             check(isinstance(pairs, list) and pairs, "empty stress-eval pairs")
@@ -742,8 +742,8 @@ def main():
                            for out in infer(samples, adapter)}
         elif args.local_model:
             from local_backend import LocalRelationAdapter
-            order = tuple(x.strip() for x in args.label_order.split(",") if x.strip())
-            check(len(order) == 3, "--label-order needs 3 comma-separated labels")
+            from labels import resolve_order
+            order = resolve_order(args.label_order, args.local_model)
             adapter = LocalRelationAdapter(str(args.local_model), label_order=order,
                                            max_length=args.max_length, device=args.device)
             predictions = {out["id"]: {k: v for k, v in out.items() if k != "id"}
@@ -791,8 +791,8 @@ def main():
             baseline = load(args.baseline, samples)
         elif args.baseline_local_model:
             from local_backend import LocalRelationAdapter
-            border = tuple(x.strip() for x in args.label_order.split(",") if x.strip())
-            check(len(border) == 3, "--label-order needs 3 comma-separated labels")
+            from labels import resolve_order
+            border = resolve_order(args.label_order, args.baseline_local_model)
             base_adapter = LocalRelationAdapter(str(args.baseline_local_model), label_order=border,
                                                 max_length=args.max_length, device=args.device)
             baseline = {out["id"]: {k: v for k, v in out.items() if k != "id"}
