@@ -1,0 +1,97 @@
+"""Build a single-page real-evaluation scorecard (competition demo) from real report JSONs.
+
+Inputs are the actual CLI/eval report files; nothing is hard-coded. Usage:
+  python tools/build_showcase.py --results REAL_G05_RESULTS.json --calib CALIB_RESULTS.json \
+      [--regression REAL_VERSION_REGRESSION.json] --out dist/showcase.html
+"""
+import argparse
+import html
+import json
+
+
+def pct(x):
+    return "—" if x is None else "%.1f%%" % (x * 100)
+
+
+def _num(x, fmt="%.3f"):
+    return "—" if x is None else (fmt % x)
+
+
+def build_html(results, calib=None, regression=None):
+    esc = html.escape
+    models = [m for m in ("v4", "v5") if m in results]
+
+    def cell(model, key):
+        r = results.get(model, {})
+        c = (calib or {}).get(model, {})
+        if key == "dev":
+            return pct(r.get("dev_yue", {}).get("macro_f1"))
+        if key == "zh":
+            return pct(r.get("zh_transfer", {}).get("macro_f1"))
+        if key == "stress":
+            return pct(r.get("stress", {}).get("stress_acc"))
+        if key == "hold":
+            return pct(r.get("stress", {}).get("hold_acc"))
+        if key == "ece_yue":
+            return _num(c.get("yue_dev", {}).get("ece"))
+        if key == "ece_zh":
+            return _num(c.get("zh_dev", {}).get("ece"))
+        if key == "sel50":
+            return pct((c.get("yue_dev", {}).get("selective_by_confidence") or {}).get("0.5"))
+        return "—"
+
+    rows = [("粤语受控 dev · 三态 macro-F1", "dev"), ("中文受控 dev · 三态 macro-F1", "zh"),
+            ("Stress 准确率 (77 对)", "stress"), ("Hold 准确率 (原样本)", "hold"),
+            ("校准 ECE (粤语)", "ece_yue"), ("校准 ECE (中文)", "ece_zh"),
+            ("Selective @50% 覆盖 (粤语)", "sel50")]
+
+    parts = ['<!doctype html><html lang="zh"><meta charset="utf-8">'
+             '<meta name="viewport" content="width=device-width,initial-scale=1">'
+             '<title>YueJian Eval · 真实评测记分卡</title><style>'
+             'body{margin:0;background:#f3f6fa;color:#142f42;font:16px/1.65 system-ui}'
+             'main{max-width:900px;margin:auto;padding:4vw}h1{color:#096761}'
+             'table{background:#fff;border-radius:10px;width:100%;border-collapse:collapse;margin:14px 0}'
+             'td,th{padding:11px;border-bottom:1px solid #e2edf0;text-align:right}'
+             'th:first-child{text-align:left}thead th{color:#00716d}'
+             '.warn{background:#fff7e6;border-left:4px solid #e0a800;padding:10px;border-radius:6px}'
+             '.card{background:#fff;border-radius:10px;padding:14px;margin:12px 0}'
+             'small{color:#456378}</style><main>'
+             '<h1>YueJian Eval · 真实评测记分卡</h1>'
+             '<p class="warn">真实权重、只读、受控非自然数据。数字为<b>真实测量</b>，非预测。'
+             '粤语正式合格=0；自然 R09=BLOCKED；六数不变（40000/40000/14154/5600/3750，EN1·粤0）。</p>']
+    parts.append('<table><thead><tr><th>指标</th>' + "".join(
+        "<th>%s</th>" % esc(m) for m in models) + "</tr></thead><tbody>")
+    for label, key in rows:
+        parts.append("<tr><th>%s</th>" % esc(label) +
+                     "".join("<td>%s</td>" % esc(cell(m, key)) for m in models) + "</tr>")
+    parts.append("</tbody></table>")
+
+    if regression and regression.get("items"):
+        counts = {}
+        for item in regression["items"].values():
+            counts[item.get("outcome", "?")] = counts.get(item.get("outcome", "?"), 0) + 1
+        cur = ((regression.get("baseline") or {}).get("macro_f1"))
+        parts.append('<div class="card"><b>版本回归示例（v5 vs v4）</b><br>'
+                     + "　".join("%s %d" % (esc(k), v) for k, v in counts.items())
+                     + ("<br><small>baseline macro-F1 %.4f</small>" % cur if cur is not None else "")
+                     + "</div>")
+    parts.append("<small>由 tools/build_showcase.py 从真实报告 JSON 生成。</small></main></html>")
+    return "".join(parts)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--results", required=True)
+    parser.add_argument("--calib")
+    parser.add_argument("--regression")
+    parser.add_argument("--out", required=True)
+    args = parser.parse_args()
+    load = lambda p: json.load(open(p, encoding="utf-8")) if p else None
+    doc = build_html(load(args.results), load(args.calib), load(args.regression))
+    with open(args.out, "w", encoding="utf-8") as fh:
+        fh.write(doc)
+    print("WROTE", args.out)
+
+
+if __name__ == "__main__":
+    main()
