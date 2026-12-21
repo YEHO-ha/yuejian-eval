@@ -135,12 +135,17 @@ def evaluate(samples, predictions):
     macro = None
     if all(gold[k] for k in LABELS):
         macro = sum(2 * hits[k] / (gold[k] + pred[k]) for k in LABELS) / 3
+    per_class = {k: {"precision": ratio(hits[k], pred[k]),
+                     "recall": ratio(hits[k], gold[k]),
+                     "f1": ratio(2 * hits[k], gold[k] + pred[k])} for k in LABELS}
     return {"total": len(samples), "status": dict(counts),
             "coverage": ratio(counts["completed"], len(samples)),
             "scored": sum(gold.values()), "class_counts": dict(gold),
             "char_precision": ratio(tp, guessed), "char_recall": ratio(tp, actual),
             "macro_f1": macro, "char_f1": ratio(2 * tp, actual + guessed),
+            "per_class": per_class,
             "normal_fpr": ratio(false_alarms, gold["supports"]),
+            "worst_case_normal_fpr": ratio(false_alarms + unprocessed, gold["supports"]),
             "unfinished_normal": unprocessed, "items": details}
 
 
@@ -315,6 +320,39 @@ document.addEventListener('input',filterRows);document.addEventListener('change'
 </script></html>"""
 
 
+def export_report(result, fmt="json", share=False):
+    """Render a summary report (json/csv/md). share=True omits per-item detail from JSON."""
+    data = {k: v for k, v in result.items() if k != "items"}
+    if fmt == "json":
+        payload = dict(data)
+        if not share:
+            payload["items"] = result.get("items", {})
+        return json.dumps(payload, ensure_ascii=False, indent=2)
+    if fmt == "md":
+        keys = ("schema_version", "total", "coverage", "scored", "macro_f1", "char_f1",
+                "char_precision", "char_recall", "normal_fpr", "worst_case_normal_fpr")
+        lines = ["# YueJian Eval report", "", "| field | value |", "|---|---|"]
+        lines += [f"| {k} | {data.get(k)} |" for k in keys]
+        lines += ["", "## per-class", "| class | precision | recall | f1 |", "|---|---|---|---|"]
+        for k in LABELS:
+            v = (result.get("per_class") or {}).get(k, {})
+            lines.append(f"| {k} | {v.get('precision')} | {v.get('recall')} | {v.get('f1')} |")
+        return "\n".join(lines) + "\n"
+    if fmt == "csv":
+        import csv as _csv
+        import io
+        buf = io.StringIO()
+        writer = _csv.writer(buf)
+        writer.writerow(["id", "status", "lang", "prediction", "reference",
+                         "relation_ok", "span_ok", "citation_ok", "outcome"])
+        for sid, item in result.get("items", {}).items():
+            writer.writerow([sid, item.get("status"), item.get("lang"), item.get("prediction"),
+                             item.get("reference"), item.get("relation_ok"), item.get("span_ok"),
+                             item.get("citation_ok"), item.get("outcome", "")])
+        return buf.getvalue()
+    raise ValueError("unknown report format: %s" % fmt)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("samples", type=Path)
@@ -325,6 +363,8 @@ def main():
     parser.add_argument("--stress", type=Path, help="JSON edit list, output unlabeled JSONL")
     parser.add_argument("--demo", action="store_true", help="mark synthetic runs")
     parser.add_argument("--plan", action="store_true", help="print run fingerprint and dataset shape, do not run")
+    parser.add_argument("--report", type=Path, help="write a summary report (json/csv/md)")
+    parser.add_argument("--report-format", choices=("json", "csv", "md"), default="json")
     args = parser.parse_args()
     try:
         samples = load(args.samples)
@@ -363,6 +403,8 @@ def main():
         if args.html:
             with args.html.open("x", encoding="utf-8") as stream:
                 stream.write(render(result, samples, predictions, args.include_text, baseline))
+        if args.report:
+            args.report.write_text(export_report(result, args.report_format), encoding="utf-8")
         print(json.dumps(result, ensure_ascii=True, indent=2))
     except (ValueError, OSError, KeyError, TypeError) as error:
         parser.error(str(error))
