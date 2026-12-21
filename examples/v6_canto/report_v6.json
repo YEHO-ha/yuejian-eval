@@ -1,0 +1,1690 @@
+{
+  "total": 123,
+  "status": {
+    "completed": 123
+  },
+  "coverage": 1.0,
+  "scored": 123,
+  "class_counts": {
+    "supports": 47,
+    "refutes": 48,
+    "insufficient": 28
+  },
+  "char_precision": null,
+  "char_recall": 0.0,
+  "macro_f1": 0.7548429132816158,
+  "char_f1": 0.0,
+  "per_class": {
+    "supports": {
+      "precision": 0.868421052631579,
+      "recall": 0.7021276595744681,
+      "f1": 0.7764705882352941
+    },
+    "refutes": {
+      "precision": 0.6440677966101694,
+      "recall": 0.7916666666666666,
+      "f1": 0.7102803738317757
+    },
+    "insufficient": {
+      "precision": 0.8076923076923077,
+      "recall": 0.75,
+      "f1": 0.7777777777777778
+    }
+  },
+  "normal_fpr": 0.0,
+  "worst_case_normal_fpr": 0.0,
+  "unfinished_normal": 0,
+  "by_language": {
+    "yue": {
+      "total": 123,
+      "status": {
+        "completed": 123
+      },
+      "coverage": 1.0,
+      "scored": 123,
+      "class_counts": {
+        "supports": 47,
+        "refutes": 48,
+        "insufficient": 28
+      },
+      "char_precision": null,
+      "char_recall": 0.0,
+      "macro_f1": 0.7548429132816158,
+      "char_f1": 0.0,
+      "per_class": {
+        "supports": {
+          "precision": 0.868421052631579,
+          "recall": 0.7021276595744681,
+          "f1": 0.7764705882352941
+        },
+        "refutes": {
+          "precision": 0.6440677966101694,
+          "recall": 0.7916666666666666,
+          "f1": 0.7102803738317757
+        },
+        "insufficient": {
+          "precision": 0.8076923076923077,
+          "recall": 0.75,
+          "f1": 0.7777777777777778
+        }
+      },
+      "normal_fpr": 0.0,
+      "worst_case_normal_fpr": 0.0,
+      "unfinished_normal": 0
+    }
+  },
+  "calibration": {
+    "n": 123,
+    "accuracy": 0.748,
+    "ece": 0.0816,
+    "selective_by_confidence": {
+      "1.0": 0.748,
+      "0.9": 0.8018,
+      "0.8": 0.8163,
+      "0.7": 0.8256,
+      "0.5": 0.9194
+    }
+  },
+  "selective_policy": {
+    "n": 123,
+    "total_errors": 31,
+    "refins_errors": 12,
+    "by_threshold": {
+      "0.5": {
+        "coverage": 0.9675,
+        "auto_accuracy": 0.7731,
+        "deferred": 4,
+        "error_deferral": 0.129,
+        "refins_error_deferral": 0.1667
+      },
+      "0.6": {
+        "coverage": 0.8293,
+        "auto_accuracy": 0.8137,
+        "deferred": 21,
+        "error_deferral": 0.3871,
+        "refins_error_deferral": 0.4167
+      },
+      "0.7": {
+        "coverage": 0.6992,
+        "auto_accuracy": 0.8256,
+        "deferred": 37,
+        "error_deferral": 0.5161,
+        "refins_error_deferral": 0.5833
+      },
+      "0.8": {
+        "coverage": 0.4878,
+        "auto_accuracy": 0.9167,
+        "deferred": 63,
+        "error_deferral": 0.8387,
+        "refins_error_deferral": 0.75
+      },
+      "0.9": {
+        "coverage": 0.1463,
+        "auto_accuracy": 1.0,
+        "deferred": 105,
+        "error_deferral": 1.0,
+        "refins_error_deferral": 1.0
+      }
+    }
+  },
+  "schema_version": "0.1",
+  "audit": {
+    "languages": {
+      "yue": 123
+    },
+    "relations": {
+      "supports": 47,
+      "refutes": 48,
+      "insufficient": 28
+    },
+    "duplicate_inputs": [],
+    "label_conflicts": [],
+    "cross_split_groups": []
+  },
+  "demo": false,
+  "sha256": {
+    "samples": "05b5b70dd5e88f385547084197925ee7c0c7b16d92b4fef1bd6eaa6f6382c52e"
+  },
+  "regression": {
+    "保持正确": 73,
+    "退化": 16,
+    "修复": 19,
+    "持续错误": 15
+  },
+  "baseline": {
+    "total": 123,
+    "status": {
+      "completed": 123
+    },
+    "coverage": 1.0,
+    "scored": 123,
+    "class_counts": {
+      "supports": 47,
+      "refutes": 48,
+      "insufficient": 28
+    },
+    "char_precision": null,
+    "char_recall": 0.0,
+    "macro_f1": 0.643736488988795,
+    "char_f1": 0.0,
+    "per_class": {
+      "supports": {
+        "precision": 0.86,
+        "recall": 0.9148936170212766,
+        "f1": 0.8865979381443299
+      },
+      "refutes": {
+        "precision": 0.6060606060606061,
+        "recall": 0.8333333333333334,
+        "f1": 0.7017543859649122
+      },
+      "insufficient": {
+        "precision": 0.8571428571428571,
+        "recall": 0.21428571428571427,
+        "f1": 0.34285714285714286
+      }
+    },
+    "normal_fpr": 0.0,
+    "worst_case_normal_fpr": 0.0,
+    "unfinished_normal": 0,
+    "by_language": {
+      "yue": {
+        "total": 123,
+        "status": {
+          "completed": 123
+        },
+        "coverage": 1.0,
+        "scored": 123,
+        "class_counts": {
+          "supports": 47,
+          "refutes": 48,
+          "insufficient": 28
+        },
+        "char_precision": null,
+        "char_recall": 0.0,
+        "macro_f1": 0.643736488988795,
+        "char_f1": 0.0,
+        "per_class": {
+          "supports": {
+            "precision": 0.86,
+            "recall": 0.9148936170212766,
+            "f1": 0.8865979381443299
+          },
+          "refutes": {
+            "precision": 0.6060606060606061,
+            "recall": 0.8333333333333334,
+            "f1": 0.7017543859649122
+          },
+          "insufficient": {
+            "precision": 0.8571428571428571,
+            "recall": 0.21428571428571427,
+            "f1": 0.34285714285714286
+          }
+        },
+        "normal_fpr": 0.0,
+        "worst_case_normal_fpr": 0.0,
+        "unfinished_normal": 0
+      }
+    }
+  },
+  "items": {
+    "N03::4922::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::24844::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::31002::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::9322::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::29190::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [
+        "prediction: supports → refutes",
+        "relation_ok: True → False"
+      ],
+      "outcome": "退化"
+    },
+    "N03::2335::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::4860::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::27202::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::1492::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::5169::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::10911::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [
+        "prediction: supports → refutes",
+        "relation_ok: True → False"
+      ],
+      "outcome": "退化"
+    },
+    "N03::3079::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [
+        "prediction: refutes → supports",
+        "relation_ok: False → True"
+      ],
+      "outcome": "修复"
+    },
+    "N03::11215::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::13404::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::26401::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [
+        "prediction: supports → refutes",
+        "relation_ok: True → False"
+      ],
+      "outcome": "退化"
+    },
+    "N03::7884::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [
+        "prediction: supports → refutes",
+        "relation_ok: True → False"
+      ],
+      "outcome": "退化"
+    },
+    "N03::25957::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::517::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::27921::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "持续错误"
+    },
+    "N03::4730::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [
+        "prediction: supports → refutes",
+        "relation_ok: True → False"
+      ],
+      "outcome": "退化"
+    },
+    "N03::15110::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::29131::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [
+        "prediction: supports → refutes",
+        "relation_ok: True → False"
+      ],
+      "outcome": "退化"
+    },
+    "N03::1605::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [
+        "prediction: supports → refutes",
+        "relation_ok: True → False"
+      ],
+      "outcome": "退化"
+    },
+    "N03::3014::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::21628::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::1558::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [
+        "prediction: supports → refutes",
+        "relation_ok: True → False"
+      ],
+      "outcome": "退化"
+    },
+    "N03::18891::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::5423::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::3865::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::11881::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::27104::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::17047::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::14883::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::28082::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::6457::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::17337::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::24094::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::1174::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "持续错误"
+    },
+    "N03::24831::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::10562::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [
+        "prediction: supports → refutes",
+        "relation_ok: True → False"
+      ],
+      "outcome": "退化"
+    },
+    "N03::7057::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::28625::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::11274::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [
+        "prediction: supports → refutes",
+        "relation_ok: True → False"
+      ],
+      "outcome": "退化"
+    },
+    "N03::19287::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [
+        "prediction: supports → refutes",
+        "relation_ok: True → False"
+      ],
+      "outcome": "退化"
+    },
+    "N03::20497::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::25256::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "持续错误"
+    },
+    "N03::25536::supports::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::3838::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::14058::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::31980::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::29818::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::14332::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::18387::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "insufficient",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [
+        "prediction: refutes → insufficient",
+        "relation_ok: True → False"
+      ],
+      "outcome": "退化"
+    },
+    "N03::11747::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::22422::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::31886::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::23810::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::522::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "supports",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "持续错误"
+    },
+    "N03::20383::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::1874::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::7936::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::17679::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::25482::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "insufficient",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [
+        "prediction: refutes → insufficient",
+        "relation_ok: True → False"
+      ],
+      "outcome": "退化"
+    },
+    "N03::274::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "insufficient",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [
+        "prediction: refutes → insufficient",
+        "relation_ok: True → False"
+      ],
+      "outcome": "退化"
+    },
+    "N03::21984::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::5536::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [
+        "prediction: supports → refutes",
+        "relation_ok: False → True"
+      ],
+      "outcome": "修复"
+    },
+    "N03::14648::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::9209::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::27925::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::16526::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::8059::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [
+        "prediction: supports → refutes",
+        "relation_ok: False → True"
+      ],
+      "outcome": "修复"
+    },
+    "N03::26854::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::15252::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "insufficient",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [
+        "prediction: refutes → insufficient",
+        "relation_ok: True → False"
+      ],
+      "outcome": "退化"
+    },
+    "N03::28713::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::20707::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [
+        "prediction: supports → refutes",
+        "relation_ok: False → True"
+      ],
+      "outcome": "修复"
+    },
+    "N03::25253::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::6711::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::21890::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::1625::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::1601::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::25960::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "supports",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "持续错误"
+    },
+    "N03::7345::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "supports",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "持续错误"
+    },
+    "N03::14898::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::3078::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::28497::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::6869::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::26403::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "insufficient",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "持续错误"
+    },
+    "N03::18128::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::1622::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::20031::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "supports",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [
+        "prediction: refutes → supports",
+        "relation_ok: True → False"
+      ],
+      "outcome": "退化"
+    },
+    "N03::31058::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::28783::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::23909::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::1552::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::1586::refutes::yue": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "supports",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": false,
+      "citation_ok": false,
+      "changes": [],
+      "outcome": "持续错误"
+    },
+    "N03::4922::supports::yue::ins": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": true,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::29190::supports::yue::ins": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": true,
+      "changes": [
+        "prediction: refutes → insufficient",
+        "relation_ok: False → True"
+      ],
+      "outcome": "修复"
+    },
+    "N03::2335::supports::yue::ins": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": true,
+      "changes": [
+        "prediction: refutes → insufficient",
+        "relation_ok: False → True"
+      ],
+      "outcome": "修复"
+    },
+    "N03::4860::supports::yue::ins": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "insufficient",
+      "relation_ok": false,
+      "span_ok": true,
+      "citation_ok": true,
+      "changes": [],
+      "outcome": "持续错误"
+    },
+    "N03::1492::supports::yue::ins": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": true,
+      "changes": [
+        "prediction: refutes → insufficient",
+        "relation_ok: False → True"
+      ],
+      "outcome": "修复"
+    },
+    "N03::10911::supports::yue::ins": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": true,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::13404::supports::yue::ins": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": true,
+      "changes": [
+        "prediction: refutes → insufficient",
+        "relation_ok: False → True"
+      ],
+      "outcome": "修复"
+    },
+    "N03::26401::supports::yue::ins": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": true,
+      "changes": [
+        "prediction: refutes → insufficient",
+        "relation_ok: False → True"
+      ],
+      "outcome": "修复"
+    },
+    "N03::7884::supports::yue::ins": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": true,
+      "changes": [
+        "prediction: refutes → insufficient",
+        "relation_ok: False → True"
+      ],
+      "outcome": "修复"
+    },
+    "N03::517::supports::yue::ins": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": true,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::27921::supports::yue::ins": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "insufficient",
+      "relation_ok": false,
+      "span_ok": true,
+      "citation_ok": true,
+      "changes": [],
+      "outcome": "持续错误"
+    },
+    "N03::4730::supports::yue::ins": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "insufficient",
+      "relation_ok": false,
+      "span_ok": true,
+      "citation_ok": true,
+      "changes": [],
+      "outcome": "持续错误"
+    },
+    "N03::15110::supports::yue::ins": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": true,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::1605::supports::yue::ins": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": true,
+      "changes": [
+        "prediction: refutes → insufficient",
+        "relation_ok: False → True"
+      ],
+      "outcome": "修复"
+    },
+    "N03::21628::supports::yue::ins": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "insufficient",
+      "relation_ok": false,
+      "span_ok": true,
+      "citation_ok": true,
+      "changes": [],
+      "outcome": "持续错误"
+    },
+    "N03::1558::supports::yue::ins": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": true,
+      "changes": [
+        "prediction: refutes → insufficient",
+        "relation_ok: False → True"
+      ],
+      "outcome": "修复"
+    },
+    "N03::11881::supports::yue::ins": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": true,
+      "changes": [
+        "prediction: refutes → insufficient",
+        "relation_ok: False → True"
+      ],
+      "outcome": "修复"
+    },
+    "N03::14883::supports::yue::ins": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": true,
+      "changes": [],
+      "outcome": "保持正确"
+    },
+    "N03::17337::supports::yue::ins": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "insufficient",
+      "relation_ok": false,
+      "span_ok": true,
+      "citation_ok": true,
+      "changes": [],
+      "outcome": "持续错误"
+    },
+    "N03::24094::supports::yue::ins": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": true,
+      "changes": [
+        "prediction: refutes → insufficient",
+        "relation_ok: False → True"
+      ],
+      "outcome": "修复"
+    },
+    "N03::1174::supports::yue::ins": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": true,
+      "changes": [
+        "prediction: refutes → insufficient",
+        "relation_ok: False → True"
+      ],
+      "outcome": "修复"
+    },
+    "N03::24831::supports::yue::ins": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": true,
+      "changes": [
+        "prediction: refutes → insufficient",
+        "relation_ok: False → True"
+      ],
+      "outcome": "修复"
+    },
+    "N03::10562::supports::yue::ins": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "insufficient",
+      "relation_ok": false,
+      "span_ok": true,
+      "citation_ok": true,
+      "changes": [],
+      "outcome": "持续错误"
+    },
+    "N03::28625::supports::yue::ins": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "refutes",
+      "reference": "insufficient",
+      "relation_ok": false,
+      "span_ok": true,
+      "citation_ok": true,
+      "changes": [],
+      "outcome": "持续错误"
+    },
+    "N03::19287::supports::yue::ins": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": true,
+      "changes": [
+        "prediction: refutes → insufficient",
+        "relation_ok: False → True"
+      ],
+      "outcome": "修复"
+    },
+    "N03::25256::supports::yue::ins": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": true,
+      "changes": [
+        "prediction: refutes → insufficient",
+        "relation_ok: False → True"
+      ],
+      "outcome": "修复"
+    },
+    "N03::25536::supports::yue::ins": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": true,
+      "changes": [
+        "prediction: refutes → insufficient",
+        "relation_ok: False → True"
+      ],
+      "outcome": "修复"
+    },
+    "N03::31980::refutes::yue::ins": {
+      "status": "completed",
+      "lang": "yue",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": true,
+      "citation_ok": true,
+      "changes": [],
+      "outcome": "保持正确"
+    }
+  }
+}
