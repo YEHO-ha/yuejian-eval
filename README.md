@@ -4,24 +4,29 @@ Evaluate evidence-grounded answers in English, Chinese and Cantonese. The projec
 
 粤鉴 AI 面向知识库问答开发者。我们希望让开发者能从一条可疑回答追溯到原始证据，检查模型标出的字符，并看清误报、漏报和未完成的样本。
 
-**Project status · 预览阶段**  
-This repository currently contains documentation, synthetic data and a fixture checker. There is no installable release yet. 当前尚无可安装版本。以下示例用于讨论接口，未运行模型。
+**v0.1.0 · 离线评测工具**  Python 3.10+，运行时仅用标准库。可检查数据、导入外部预测、计算指标、比较同一批样本的两版预测，生成可离线阅读的 HTML。没有内置模型或在线服务。
+
+Audit JSONL, score external predictions and compare two runs locally. The demo predictions are synthetic. No model runs in this package.
 
 ## Start here · 从这里开始
 
 **[下载中英粤示例集 · 36 条 JSONL](data/examples.jsonl)** · [数据卡与署名](data/README.md) · [外部数据来源](data/SOURCES.md)
 
-The public fixture contains four fictional scenarios in three languages. Change the evidence while keeping the answer fixed. The fixture is available under CC BY 4.0. The software license is pending.
+The public fixture contains four fictional scenarios in three languages. Change the evidence while keeping the answer fixed. The fixture is available under CC BY 4.0. Software and docs: [MIT](LICENSE).
 
 先看同一回答在三种证据下的变化，再用 Python 3 标准库验证样本。无需下载模型。
 
 ```bash
 git clone https://github.com/YEHO-ha/yuejian-eval.git
 cd yuejian-eval
-python tools/check_examples.py
+python -m pip install .
+yuejian data/examples.jsonl
+yuejian data/examples.jsonl --predictions data/demo-b.jsonl --baseline data/demo-a.jsonl --html review.html --include-text
 ```
 
-这条命令只检查示例结构和坐标，不执行模型推理。
+打开 review.html。两组演示预测是从参考标签构造的模拟输出，故意让一例修复、一例退化。总分相同也要看 changes。每次使用新报告文件名，避免覆盖已有结果。无需安装也可用 python yuejian_eval.py 替代 yuejian。
+
+默认报告隐藏原文，但保留 ID，请使用匿名 ID。--include-text 会将回答、证据和失败原因写进 HTML，仅用于本地复查。标准输出为 JSON，可重定向到文件。
 
 [格式与指标](docs/FORMAT.md) · [开发计划与验收](docs/ROADMAP.md) · [参与贡献](CONTRIBUTING.md) · [安全反馈](SECURITY.md)
 
@@ -43,7 +48,7 @@ A fictional example with two competing records. The answer uses the time from th
 
 A reviewer should be able to inspect the conflicting phrase `下午五點`, its original character offsets, and the relevant record `E1`. Missing evidence should remain distinguishable from an execution error.
 
-## Planned capabilities · 开发范围
+## Scope · 目标范围（真实模型适配、分区查重及 AP 待开发）
 
 | Area | Expected behavior |
 | --- | --- |

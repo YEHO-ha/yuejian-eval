@@ -2,7 +2,7 @@
 
 [Download JSONL](https://raw.githubusercontent.com/YEHO-ha/yuejian-eval/main/data/examples.jsonl) · [字段与指标](../docs/FORMAT.md) · [上游数据](SOURCES.md)
 
-36 synthetic examples for testing evidence changes and Unicode offsets. **CC BY 4.0 applies only to examples.jsonl.**
+36 synthetic examples for testing evidence changes and Unicode offsets. **CC BY 4.0 applies to examples.jsonl and the two derived demo prediction files.**
 
 本次为仓库新编的 AI 辅助合成样例。4 个虚构场景 × 3 种语言 × 3 种证据关系。中文、粤语、英文各 12 条。每个场景固定问题和回答，只更换证据。每种语言含支持、反驳、证据不足各 4 条。最后一组用 📚 检查 UTF-16 与码点坐标差异。
 
@@ -15,3 +15,4 @@
 ## 署名
 
 YueJian Eval Mini v0.1，YEHO-ha / YueJian Eval，https://github.com/YEHO-ha/yuejian-eval/tree/main/data ，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。再分发时保留署名、来源和许可链接，注明改动。详见 [LICENSE](LICENSE.md)。
+demo-a.jsonl 和 demo-b.jsonl 是根据 examples.jsonl 生成的模拟预测，沿用相同署名和 CC BY 4.0 许可。
