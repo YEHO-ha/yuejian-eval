@@ -1,4 +1,7 @@
 """YueJian Eval: offline evaluation of external predictions."""
+from collections import defaultdict
+from typing import Protocol
+import hashlib
 import argparse
 import html
 import json
@@ -49,7 +52,7 @@ def load(path, samples=None):
                 check(key not in rows, "duplicate id")
                 if samples is None:
                     check(all(string(row.get(k)) for k in ("question", "answer", "group_id"))
-                          and row.get("lang") in ("zh", "yue", "en"), "invalid sample fields")
+                          and string(row.get("lang")), "invalid sample fields")
                     ev = row.get("evidence")
                     check(isinstance(ev, list) and all(isinstance(e, dict) and string(e.get("id"))
                           and string(e.get("text")) for e in ev), "invalid evidence")
@@ -112,6 +115,7 @@ def evaluate(samples, predictions):
     return {"total": len(samples), "status": dict(counts),
             "coverage": ratio(counts["completed"], len(samples)),
             "scored": sum(gold.values()), "class_counts": dict(gold),
+            "char_precision": ratio(tp, guessed), "char_recall": ratio(tp, actual),
             "macro_f1": macro, "char_f1": ratio(2 * tp, actual + guessed),
             "normal_fpr": ratio(false_alarms, gold["supports"]),
             "unfinished_normal": unprocessed, "items": details}
@@ -125,37 +129,167 @@ def compare(old, new):
             if prior.get(field) != item.get(field):
                 changes.append(f"{field}: {prior.get(field)} → {item.get(field)}")
         item["changes"] = changes
+        if prior["status"] != "completed" or item["status"] != "completed":
+            outcome = "未完成"
+        elif "relation_ok" not in item:
+            outcome = "预测变化" if changes else "预测不变"
+        else:
+            outcome = {(True, True): "保持正确", (False, True): "修复",
+                       (True, False): "退化", (False, False): "持续错误"}[
+                           prior["relation_ok"], item["relation_ok"]]
+        item["outcome"] = outcome
+    new["regression"] = dict(Counter(v["outcome"] for v in new["items"].values()))
 
 
-def render(result, samples, predictions, include_text):
+class Adapter(Protocol):
+    def predict(self, sample: dict) -> dict: ...
+
+
+def infer(samples, backend: Adapter):
+    """Model adapters only receive inference fields. No gold labels or IDs."""
+    from copy import deepcopy
+    for key, row in samples.items():
+        try:
+            output = backend.predict(deepcopy({k: row[k] for k in ("question", "answer", "evidence", "lang")}))
+            if output.get("status") == "completed":
+                validate_label(output, row)
+            else:
+                check(output.get("status") in ("failed", "abstained") and string(output.get("reason")), "invalid output")
+            yield {**output, "id": key}
+        except Exception as exc:
+            yield {"id": key, "status": "failed", "reason": type(exc).__name__}
+
+
+def audit(samples):
+    labels, languages = Counter(), Counter()
+    groups, contents, splits = defaultdict(set), defaultdict(set), defaultdict(set)
+    for key, row in samples.items():
+        relation = row.get("reference", {}).get("relation", "unlabeled")
+        labels[relation] += 1
+        languages[row["lang"]] += 1
+        body = json.dumps([row["question"], row["answer"], row["evidence"]], sort_keys=True)
+        groups[body].add(key)
+        contents[body].add(relation)
+        if "split" in row:
+            check(string(row["split"]), "invalid split")
+            splits[row["group_id"]].add(row["split"])
+    return {"languages": dict(languages), "relations": dict(labels),
+            "duplicate_inputs": [sorted(ids) for ids in groups.values() if len(ids) > 1],
+            "label_conflicts": [sorted(groups[k]) for k, v in contents.items() if len(v - {"unlabeled"}) > 1],
+            "cross_split_groups": sorted(k for k, v in splits.items() if len(v) > 1)}
+
+
+def stress(samples, edits):
+    """Create unlabeled probes with explicit edits; never infer expected truth."""
+    from copy import deepcopy
+    probes = {}
+    for i, edit in enumerate(edits):
+        key, kind = edit["id"], edit["kind"]
+        check(kind in ("entity", "number", "time", "negation", "remove"), "unknown stress type")
+        check(key in samples, "unknown sample")
+        row = deepcopy(samples[key])
+        row.pop("reference", None)
+        row.pop("split", None)
+        row["id"] = f"{key}--{kind}-{i}"
+        row["parent_id"], row["perturbation"] = key, kind
+        ev = row["evidence"]
+        target = next((e for e in ev if e["id"] == edit["evidence_id"]), None)
+        check(target is not None, "unknown evidence")
+        if kind == "remove":
+            ev.remove(target)
+        else:
+            a, b = edit["before"], edit["after"]
+            check(string(a) and isinstance(b, str) and a != b and target["text"].count(a) == 1,
+                  "edit must match once and change the text")
+            target["text"] = target["text"].replace(a, b)
+            check(string(target["text"]), "empty evidence")
+        probes[row["id"]] = row
+    return probes
+
+
+def summary(samples, predictions):
+    result = evaluate(samples, predictions)
+    result["by_language"] = {}
+    for lang in sorted({v["lang"] for v in samples.values()}):
+        part = evaluate({k: v for k, v in samples.items() if v["lang"] == lang}, predictions)
+        part.pop("items")
+        result["by_language"][lang] = part
+    return result
+
+
+def render(result, samples, predictions, include_text, baseline=None):
     esc = html.escape
-    lines = ['<!doctype html><meta charset="utf-8"><title>YueJian Eval</title>',
-             '<style>body{font:16px/1.6 system-ui;margin:4% auto;max-width:980px;color:#163651}'
-             'summary{padding:10px;cursor:pointer;border-bottom:1px solid #ddd}'
-             'pre{white-space:pre-wrap;overflow-wrap:anywhere}mark{background:#ffd597}</style>',
-             '<h1>YueJian Eval · 证据评测</h1><p>展开查看详情。null 表示不可计算。</p>',
-             '<pre>' + esc(json.dumps({k: v for k, v in result.items() if k != "items"},
-                                      ensure_ascii=False, indent=2)) + '</pre>']
+    names = {"supports": "支持", "refutes": "反驳", "insufficient": "证据不足",
+             "missing": "缺失", "abstained": "弃判", "failed": "失败"}
+    def status(row):
+        return names.get(row.get("relation") if row.get("status") == "completed"
+                         else row.get("status"), "缺失")
+    def pct(n):
+        return "—" if n is None else f"{n:.1%}"
+    def metric(row):
+        return "".join(f"<td>{val}</td>" for val in [row["total"], row["scored"],
+                       *[pct(row[k]) for k in ("coverage", "macro_f1", "char_f1", "normal_fpr")]])
+    def show(row, out):
+        if out.get("status") != "completed":
+            return esc(str(out.get("reason", "缺失")))
+        pts = positions(out)
+        return "".join("<mark>"+esc(c)+"</mark>" if i in pts else esc(c)
+                       for i,c in enumerate(row["answer"])) + " · " + esc(", ".join(out["evidence_ids"]))
+    lines = ["""<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YueJian Studio</title><style>
+body{margin:0;background:#f3f6fa;color:#142f42;font:16px/1.65 system-ui}
+main{max-width:1050px;margin:auto;padding:4vw}header{color:#096761;font-weight:700}
+table,details{background:white;border-radius:8px;width:100%;margin:10px 0}
+td,th{padding:10px;border-bottom:1px solid #dfebee;text-align:right;white-space:nowrap}
+th:first-child{text-align:left}summary{padding:13px;cursor:pointer}
+summary b{color:#00716d}details p{padding:0 15px;overflow-wrap:anywhere}
+details[data-tag=退化] b{color:#b43430}mark{background:#ffda98}
+input,select{padding:9px;border:1px solid #9cb3c3;border-radius:5px;font:inherit}
+small{color:#456378}</style><main><header>YUEJIAN / STUDIO　·　本地离线报告</header>
+<h1>证据核验与版本回归</h1>"""]
+    if result.get("demo"):
+        lines.append("<b>模拟预测演示 · 所有数字仅用于核对评测程序，不代表模型性能。</b>")
+    lines.append("<div style='overflow:auto'><table><tr><th>范围</th><th>总数</th><th>已评分</th><th>完成率</th><th>三态 F1</th><th>字符 F1</th><th>正常误报率</th></tr>")
+    for name, part in [("当前", result), ("基线", result.get("baseline")), *result.get("by_language", {}).items()]:
+        if part is not None:
+            lines.append("<tr><th>"+esc(name)+"</th>"+metric(part)+"</tr>")
+    lines.append("</table></div><small>— 表示不可计算。修复与退化按三态判断统计。未完成样本单列。</small>")
+    tags = Counter()
+    cards = []
     for key, item in result["items"].items():
-        row = samples[key]
-        pred = predictions.get(key, {})
-        errors = [k + "=false" for k, v in item.items() if v is False]
-        title = ' · '.join([key, item["status"], item.get("prediction", ""), *errors])
-        lines.append('<details><summary>' + esc(title) + '</summary>')
-        lines.append('<pre>' + esc(json.dumps(item, ensure_ascii=False, indent=2)) + '</pre>')
+        row, out = samples[key], predictions.get(key, {})
+        prev = (baseline or {}).get(key, {})
+        tag = item.get("outcome", "未完成" if item["status"] != "completed" else "已完成")
+        tags[tag] += 1
+        pair = status(prev)+" → " if baseline is not None else ""
+        issues = " · ".join(label for field,label in [("span_ok","位置不符"),("citation_ok","引用不符"),("relation_ok","关系不符")] if item.get(field) is False)
+        cards.append(f'<details data-tag="{tag}" data-lang="{esc(row["lang"])}"><summary><b>{tag}</b>　{esc(key)}　{pair}{status(out)}　{issues}</summary>')
+        if "reference" in item:
+            cards.append("<p>参考判断 · "+names[item["reference"]]+"</p>")
         if include_text:
-            lines.append('<p>' + esc(row["question"]) + '</p>')
-            for label, obj in [('参考', row.get('reference')), ('预测', pred if item["status"] == 'completed' else None)]:
-                if obj:
-                    points = positions(obj)
-                    text = ''.join('<mark>' + esc(c) + '</mark>' if i in points else esc(c)
-                                   for i, c in enumerate(row["answer"]))
-                    lines.append('<p>' + label + ' ' + text + ' · ' + esc(', '.join(obj["evidence_ids"])) + '</p>')
+            cards.append("<p>"+esc(row["question"])+"</p>")
             for e in row["evidence"]:
-                lines.append('<p>' + esc(e["id"] + ' ' + e["text"]) + '</p>')
-            lines.append('<p>' + esc(str(pred.get("reason", ""))) + '</p>')
-        lines.append('</details>')
-    return ''.join(lines)
+                cards.append("<p>"+esc(e["id"]+" · "+e["text"])+"</p>")
+            if baseline is not None:
+                cards.append("<p>基线 · "+show(row,prev)+"</p>")
+            cards.append("<p>当前 · "+show(row,out)+"</p>")
+            if "reference" in row:
+                cards.append("<p>参考 · "+show(row,dict(row["reference"],status="completed"))+"</p>")
+        else:
+            cards.append("<p>原文已隐藏。仅在可信环境启用 --include-text。</p>")
+        cards.append("</details>")
+    lines.append('<h2>逐条复核</h2><input id="query" placeholder="搜索编号或内容"> ')
+    for field, title, options in [("tag","全部结果",tags),("lang","全部语言",Counter(r["lang"] for r in samples.values()))]:
+        lines.append(f'<select id="{field}"><option value="">{title}</option>')
+        lines.extend(f'<option value="{esc(k)}">{esc(k)} ({v})</option>' for k,v in options.items())
+        lines.append('</select> ')
+    return ''.join(lines+cards)+"""</main><script>
+const el=id=>document.getElementById(id);
+function filterRows(){for(const d of document.querySelectorAll('details')){
+d.hidden=['tag','lang'].some(k=>el(k).value && d.dataset[k]!==el(k).value)||
+!d.textContent.toLowerCase().includes(el('query').value.toLowerCase())}}
+document.addEventListener('input',filterRows);document.addEventListener('change',filterRows)
+</script></html>"""
 
 
 def main():
@@ -165,24 +299,40 @@ def main():
     parser.add_argument("--baseline", type=Path)
     parser.add_argument("--html", type=Path)
     parser.add_argument("--include-text", action="store_true")
+    parser.add_argument("--stress", type=Path, help="JSON edit list, output unlabeled JSONL")
+    parser.add_argument("--demo", action="store_true", help="mark synthetic runs")
     args = parser.parse_args()
     try:
         samples = load(args.samples)
+        if args.stress:
+            check(not (args.predictions or args.html or args.baseline or args.include_text), "stress runs separately")
+            edits = json.loads(args.stress.read_text(encoding="utf-8-sig"))
+            check(isinstance(edits, list) and edits, "expected nonempty edit list")
+            for row in stress(samples, edits).values():
+                print(json.dumps(row, ensure_ascii=True))
+            return
         if not args.predictions:
             check(not (args.html or args.baseline or args.include_text), "supply --predictions")
-            print(f"OK: {len(samples)} samples")
+            print(json.dumps(audit(samples), indent=2))
             return
         predictions = load(args.predictions, samples)
-        result = evaluate(samples, predictions)
+        result = summary(samples, predictions)
+        result["schema_version"] = "0.1"
+        result["audit"] = audit(samples)
+        result["demo"] = args.demo or args.predictions.name in ("demo-a.jsonl", "demo-b.jsonl")
+        result["sha256"] = {k: hashlib.sha256(v.read_bytes()).hexdigest()
+                            for k,v in vars(args).items() if k in ("samples","predictions","baseline") and v}
+        baseline = None
         if args.baseline:
-            old = evaluate(samples, load(args.baseline, samples))
+            baseline = load(args.baseline, samples)
+            old = summary(samples, baseline)
             compare(old, result)
             result["baseline"] = {k: v for k, v in old.items() if k != "items"}
         if args.html:
             with args.html.open("x", encoding="utf-8") as stream:
-                stream.write(render(result, samples, predictions, args.include_text))
+                stream.write(render(result, samples, predictions, args.include_text, baseline))
         print(json.dumps(result, ensure_ascii=True, indent=2))
-    except (ValueError, OSError) as error:
+    except (ValueError, OSError, KeyError, TypeError) as error:
         parser.error(str(error))
 
 

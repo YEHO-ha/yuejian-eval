@@ -56,3 +56,33 @@ class Evaluation(unittest.TestCase):
         r = y.evaluate(self.s, self.p)
         self.assertNotIn("private", y.render(r, self.s, self.p, False))
         self.assertIn("&lt;script&gt;", y.render(r, self.s, self.p, True))
+
+    def test_stress(self):
+        edits = json.loads(Path("data/edits.json").read_text(encoding="utf-8"))
+        probes = y.stress(self.s, edits)
+        self.assertEqual(len(probes), 5)
+        for r in probes.values():
+            parent = self.s[r["parent_id"]]
+            self.assertNotIn("reference", r)
+            self.assertEqual(r["answer"], parent["answer"])
+            self.assertNotEqual(r["evidence"], parent["evidence"])
+
+    def test_outcomes(self):
+        a = y.summary(self.s, y.load("data/demo-a.jsonl", self.s))
+        b = y.summary(self.s, self.p)
+        y.compare(a,b)
+        self.assertEqual(b["regression"], {"修复":1,"退化":1,"保持正确":32,"未完成":2})
+        self.assertEqual(b["by_language"]["zh"]["total"],12)
+
+    def test_group_leak(self):
+        self.s["g01-en-1"]["split"] = "train"
+        self.s["g01-zh-1"]["split"] = "test"
+        self.assertEqual(y.audit(self.s)["cross_split_groups"], ["g01"])
+
+    def test_adapter(self):
+        class Stub:
+            def predict(self, row):
+                if "reference" in row or "id" in row:
+                    raise RuntimeError()
+                return {"status":"abstained","reason":"example"}
+        self.assertTrue(all(p["status"]=="abstained" for p in y.infer(self.s,Stub())))

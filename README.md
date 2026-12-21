@@ -1,4 +1,4 @@
-# YueJian Eval · 粤鉴 AI
+# YueJian Eval · 多语言 AI 应用的证据核验与可靠性测试工作台
 
 Evaluate evidence-grounded answers in English, Chinese and Cantonese. The project aims to show **which words may contradict the evidence**, how often correct answers are flagged, and which examples could not be evaluated.
 
@@ -29,6 +29,19 @@ yuejian data/examples.jsonl --predictions data/demo-b.jsonl --baseline data/demo
 默认报告隐藏原文，但保留 ID，请使用匿名 ID。--include-text 会将回答、证据和失败原因写进 HTML，仅用于本地复查。标准输出为 JSON，可重定向到文件。
 
 [格式与指标](docs/FORMAT.md) · [开发计划与验收](docs/ROADMAP.md) · [参与贡献](CONTRIBUTING.md) · [安全反馈](SECURITY.md)
+
+## YueJian Studio · 本地交互报告
+
+打开上一步生成的 review.html，可按语言、编号、修复或退化筛选，展开原文与两版定位。模拟示例中两版三态总分相同，各有一个修复和退化。当前支持同一份输入文件；请勿混用不同输入。修复统计按关系判断，位置与引用另列。
+
+生成无标签的压力测试输入（Python 3.10+），将五种显式证据改动交给自己的模型后再导入预测：
+
+```bash
+python yuejian_eval.py data/examples.jsonl --stress data/edits.json > probes.jsonl
+python yuejian_eval.py probes.jsonl
+```
+
+变体不继承参考标签。没有人工或可信参考时不能评估翻转是否正确。数据审计支持可选 split 的同组跨区检查，尚未支持语义查重。SDK 可通过 infer(samples, backend) 接收实现 predict(sample) 的本地适配器，仅传问题、回答、证据和语言。真实模型需自行配置，工具不联网调用。
 
 ## Example · 接口示例
 
