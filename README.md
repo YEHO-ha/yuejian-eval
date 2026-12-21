@@ -1,6 +1,6 @@
 # YueJian Eval · 粤鉴 AI
 
-**面向中文、粤语和英文知识库问答的证据评测工具。** YueJian Eval 帮助开发者在更换检索器、提示词或模型后，检查哪些回答开始出错、哪些正确内容被误报，以及哪些请求没有完成。
+**面向多语言 AI 应用的证据核验与可靠性测试工作台。** YueJian Eval 帮助开发者在更换检索器、提示词或模型后，检查哪些回答开始出错、哪些正确内容被误报，以及哪些请求没有完成。
 
 YueJian Eval is a project for testing evidence-grounded answers in Chinese, Cantonese and English. It aims to help developers trace a flagged phrase back to a source and compare two runs without losing failed or unanswered cases.
 
@@ -57,14 +57,11 @@ A fictional example with two competing records. The answer uses the time from th
 
 A reviewer should be able to inspect the conflicting phrase `下午五點`, its original character offsets, and the relevant record `E1`. Missing evidence should remain distinguishable from an execution error.
 
-## Planned capabilities · 开发范围
+## 产品路线 · Evidence-grounded AI Reliability Toolkit
 
-| Area | Expected behavior |
-| --- | --- |
-| Audit · 数据审计 | Check split overlap, Unicode offsets and span boundaries. |
-| Eval · 评测 | Compare predicted and reference spans. Report character precision, recall, F1, average precision where available, false alarms and coverage. |
-| Detect · 推理适配 | Connect a replaceable model backend and compare its output against native inference. |
-| Review · 结果复核 | Keep evidence references and highlight potential conflicts in a local report. |
+通用核心优先支持离线导入、数据审计、分语言评测和版本比较。可选模型插件负责定位、关系判断和多模型协作。YueJian Studio 计划提供证据压力测试和逐条复核界面。
+
+[查看八个模块、版本计划与验收标准](docs/ROADMAP.md) · [开发任务](https://github.com/YEHO-ha/yuejian-eval/issues/1)
 
 ## Feedback · 反馈
 
