@@ -2,8 +2,12 @@
 
 Torch/transformers are imported lazily so `import local_backend` never requires ML libs.
 The core label mapping is positional: model output index -> label_order[index].
-This is intentional (see project memory: g05 v4/v5 config.id2label is stale; true order is
+This is intentional (project memory: g05 v4/v5 config.id2label is stale; true order is
 positional [supports, refutes, insufficient]).
+
+Input formatting is pluggable via `format_fn(sample) -> (premise, hypothesis)`. The default
+premise = space-joined evidence texts, hypothesis = answer, which matches the G05 tristate
+training template `tokenizer(premise=evidence, hypothesis=claim, max_length=256)`.
 """
 LABEL_ORDER_DEFAULT = ("supports", "refutes", "insufficient")
 
@@ -29,15 +33,17 @@ def softmax(logits):
 class LocalRelationAdapter:
     """Wrap a HuggingFace sequence-classification model that outputs three relation classes.
 
-    The model has no localization/citation capability, so outputs carry evidence_ids=[] and
-    spans=[]; `capabilities()['citation']=False` lets validate_output accept that legally.
+    No localization/citation capability -> evidence_ids=[] and spans=[]; `capabilities()`
+    reports citation=False so validate_output accepts it legally.
     """
 
-    def __init__(self, model_dir, label_order=LABEL_ORDER_DEFAULT, max_length=512, device=None):
+    def __init__(self, model_dir, label_order=LABEL_ORDER_DEFAULT, max_length=512,
+                 device=None, format_fn=None):
         self.model_dir = model_dir
         self.label_order = tuple(label_order)
         self.max_length = max_length
         self.device = device
+        self.format_fn = format_fn
         self._model = None
         self._tok = None
         self._torch = None
@@ -56,20 +62,23 @@ class LocalRelationAdapter:
         self.device = self.device or ("cuda" if torch.cuda.is_available() else "cpu")
         self._model.to(self.device)
 
-    def _text(self, sample):
-        evidence = " ".join(e.get("text", "") for e in sample.get("evidence", []))
-        return "问题：%s\n证据：%s\n回答：%s" % (sample["question"], evidence, sample["answer"])
+    @staticmethod
+    def _default_format(sample):
+        premise = " ".join(e.get("text", "") for e in sample.get("evidence", []))
+        return premise, sample["answer"]
 
-    def _infer_logits(self, text):
+    def _infer_logits(self, sample):
         if self._model is None:
             self._load()
-        encoded = self._tok(text, truncation=True, max_length=self.max_length, return_tensors="pt")
+        premise, hypothesis = (self.format_fn or self._default_format)(sample)
+        encoded = self._tok(premise, hypothesis, truncation=True, max_length=self.max_length,
+                            return_tensors="pt")
         encoded = {k: v.to(self.device) for k, v in encoded.items()}
         with self._torch.no_grad():
             return self._model(**encoded).logits[0].tolist()
 
     def predict(self, sample):
-        logits = self._infer_logits(self._text(sample))
+        logits = self._infer_logits(sample)
         relation = relation_from_logits(logits, self.label_order)
         return {"status": "completed", "relation": relation,
                 "evidence_ids": [], "spans": [], "scores": softmax(logits)}

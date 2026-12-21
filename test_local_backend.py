@@ -12,7 +12,7 @@ class StubAdapter(LocalRelationAdapter):
         super().__init__("unused-model-dir")
         self._logits = list(logits)
 
-    def _infer_logits(self, text):
+    def _infer_logits(self, sample):
         return list(self._logits)
 
 
