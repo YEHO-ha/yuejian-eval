@@ -82,12 +82,51 @@ def load(p):
         return [json.loads(x) for x in fh if x.strip()]
 
 
+def _texts(evidence):
+    return [e['text'] if isinstance(e, dict) else e for e in evidence]
+
+
+def filter_samples(samples):
+    """Pre-filter each sample's evidence list to the rule-applicable record.
+
+    Sample needs 'evidence' (list of str or {'id','text'}) and optional 'question'. Returns
+    new samples with evidence narrowed to the applicable record when a rule + match is found.
+    """
+    out = []
+    kept = 0
+    for s in samples:
+        ev = s.get('evidence')
+        if not ev:
+            out.append(s)
+            continue
+        texts = _texts(ev)
+        idx = select_by_question(s.get('question', ''), texts)
+        if idx is not None and len(texts) > 1:
+            new = dict(s)
+            new['evidence'] = [ev[idx]]
+            out.append(new)
+            kept += 1
+        else:
+            out.append(s)
+    return out, kept
+
+
 def main(argv=None):
-    ap = argparse.ArgumentParser(description='Rule-based applicable-record selector + audit.')
-    ap.add_argument('jsonl', help="rows with context (tagged) and optional question/target_index")
-    ap.add_argument('--out', help='write audit JSON here')
+    ap = argparse.ArgumentParser(description='Rule-based applicable-record selector + audit / evidence filter.')
+    ap.add_argument('jsonl', help="rows with context (tagged) and optional question/target_index, OR samples with evidence/question when --filter")
+    ap.add_argument('--out', help='write audit JSON here (audit mode)')
+    ap.add_argument('--filter', dest='filter_out',
+                    help='prefilter evidence to rule-applicable record and write JSONL to this path')
     a = ap.parse_args(argv)
-    rep = audit(load(a.jsonl))
+    rows = load(a.jsonl)
+    if a.filter_out:
+        filtered, kept = filter_samples(rows)
+        with open(a.filter_out, 'w', encoding='utf-8') as fh:
+            for s in filtered:
+                fh.write(json.dumps(s, ensure_ascii=False) + '\n')
+        print(json.dumps({'n': len(rows), 'filtered': kept, 'out': a.filter_out}, ensure_ascii=False))
+        return 0
+    rep = audit(rows)
     print(json.dumps(rep, ensure_ascii=False, indent=2))
     if a.out:
         with open(a.out, 'w', encoding='utf-8') as fh:

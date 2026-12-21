@@ -28,6 +28,7 @@ Research-plugin integration + reproducibility hardening.
 
 ### Upstream rule-based evidence selector (research plugin, Issue#1 remediation)
 - `tools/rule_select.py`: deterministic applicable-record selection from rule-tagged evidence (`修訂次數N` / `其他地區適用|本區適用` / `仍然有效|已經失效`) by question rule; `audit()` reports per-rule selection accuracy. Verified **4000/4000** on D40K dev. `test_rule_select` (5 tests). Rationale: bypasses model region-localisation blindness (region gold recall ≈ .0007).
+- `rule_select --filter IN OUT`: pre-filter each sample's `evidence` to the rule-applicable record before model inference (workbench pipeline step; `examples/rule_select_demo.jsonl`).
 
 ## 0.3.0 — baseline
 - Unified eval CLI: samples/predictions, `--local-model` adapter, calibration (ECE), selective abstain policy, HTML/JSON reports, data audit, mock adapters.
