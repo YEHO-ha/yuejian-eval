@@ -47,6 +47,27 @@ def validate_label(record, sample):
               and answer[a:b] == s.get("text"), "invalid Unicode span")
 
 
+def validate_output(output, sample, require_citation=True):
+    """Validate a MODEL output (not gold). When the adapter declares no citation capability
+    (require_citation=False), a supports/refutes prediction may omit evidence_ids; any ids it
+    *does* provide must still be valid. Spans are always checked against the answer."""
+    check(isinstance(output, dict) and output.get("relation") in LABELS, "invalid relation")
+    ids = output.get("evidence_ids") or []
+    valid = {e["id"] for e in sample.get("evidence", [])}
+    check(isinstance(ids, list) and all(string(x) and x in valid for x in ids)
+          and len(ids) == len(set(ids)), "invalid citation")
+    if require_citation:
+        check(bool(ids) == (output["relation"] != "insufficient"), "citation required or unexpected")
+    spans = output.get("spans")
+    check(isinstance(spans, list), "expected spans list")
+    answer = sample["answer"]
+    for s in spans:
+        check(isinstance(s, dict), "invalid span")
+        a, b = s.get("start"), s.get("end")
+        check(type(a) is int and type(b) is int and 0 <= a < b <= len(answer)
+              and answer[a:b] == s.get("text"), "invalid Unicode span")
+
+
 def load(path, samples=None):
     rows = {}
     with open(path, encoding="utf-8-sig") as stream:
@@ -176,13 +197,19 @@ class Adapter(Protocol):
 def infer(samples, backend: Adapter):
     """Model adapters only receive inference fields. No gold labels or IDs."""
     from copy import deepcopy
+    try:
+        caps = backend.capabilities() or {}
+    except Exception:
+        caps = {}
+    require_citation = caps.get("citation", True)
     for key, row in samples.items():
         try:
             output = backend.predict(deepcopy({k: row[k] for k in ("question", "answer", "evidence", "lang")}))
             if output.get("status") == "completed":
-                validate_label(output, row)
+                validate_output(output, row, require_citation=require_citation)
             else:
-                check(output.get("status") in ("failed", "abstained") and string(output.get("reason")), "invalid output")
+                check(output.get("status") in ("failed", "abstained", "partial")
+                      and string(output.get("reason")), "invalid output")
             yield {**output, "id": key}
         except Exception as exc:
             yield {"id": key, "status": "failed", "reason": type(exc).__name__}

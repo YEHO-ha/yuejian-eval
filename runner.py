@@ -31,6 +31,11 @@ class Runner:
         self.max_attempts = max_attempts
         self.cancel = cancel
         self.resume = resume
+        try:
+            caps = self.adapter.capabilities() or {}
+        except Exception:
+            caps = {}
+        self._require_citation = caps.get("citation", True)
 
     def _load_checkpoint(self):
         if not (self.resume and os.path.exists(self.checkpoint_path)):
@@ -74,7 +79,7 @@ class Runner:
             reason = str(out.get("reason", ""))
             if status == "completed":
                 try:
-                    y.validate_label(out, sample)
+                    y.validate_output(out, sample, require_citation=self._require_citation)
                 except ValueError as exc:
                     out = {"status": "failed", "reason": "invalid_output:" + str(exc)}
                     status, reason = "failed", out["reason"]
