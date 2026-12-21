@@ -93,6 +93,24 @@ def combine_pairwise_scores(p_insufficient, p_sup_given_evid, p_ref_given_evid):
     return [p_sup, p_ref, p_insufficient]
 
 
+def soft_band(scores, hi=0.70, lo=0.30):
+    """Optional 4-band soft annotation over combined 3-class scores [sup, ref, insuff].
+    Evidence-strength ladder shows support weakens continuously, so expose a 'partially_supported'
+    band instead of a hard 3-way cut. Returns one of:
+    supports / refutes / insufficient / partially_supported / abstain.
+    NOTE: an auxiliary, experimental annotation - it does not change gold 3-class metrics."""
+    p_sup, p_ref, p_ins = scores[0], scores[1], scores[2]
+    if p_ins >= hi:
+        return "insufficient"
+    if p_sup >= hi:
+        return "supports"
+    if p_ref >= hi:
+        return "refutes"
+    if p_sup >= lo and p_sup >= p_ref and p_sup >= p_ins:
+        return "partially_supported"
+    return "abstain"
+
+
 def pairwise_relation(p_insufficient, p_sup_given_evid, p_ref_given_evid, threshold=0.5):
     """Stage-1 threshold route: >= threshold -> insufficient, else Stage-2 sup-vs-ref argmax."""
     if p_insufficient >= threshold:

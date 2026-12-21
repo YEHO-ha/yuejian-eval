@@ -13,6 +13,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from yuejian_eval import calibration, load, selective_policy, summary  # noqa: E402
+from local_backend import soft_band  # noqa: E402
 
 EX = ROOT / "examples" / "v7_pairwise"
 EXPECT_MACRO = 0.8208
@@ -41,6 +42,16 @@ def main():
     print(f"PASS selective_policy thresholds={list(sel['by_threshold'].keys())[:3]}")
 
     assert "per_class" in result and "insufficient" in result["per_class"], "per_class missing"
+    print("PASS per_class present")
+
+    scored = [p for p in predictions.values() if p.get("scores") and len(p["scores"]) == 3]
+    if scored:
+        bands = {}
+        for p in scored:
+            b = soft_band(p["scores"])
+            bands[b] = bands.get(b, 0) + 1
+        assert sum(bands.values()) == len(scored), "band count mismatch"
+        print(f"PASS soft_band distribution={bands}")
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

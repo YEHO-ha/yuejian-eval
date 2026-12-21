@@ -644,6 +644,9 @@ def main():
     parser.add_argument("--pairwise-stage2", type=Path, help="v7 pairwise stage2 dir (supports-vs-refutes binary)")
     parser.add_argument("--pairwise-threshold", type=float, default=0.5, help="stage1 insufficient threshold (default 0.5)")
     parser.add_argument("--profile", type=Path, help="JSON profile (stage1/stage2/threshold/max_length/label_order) for pairwise")
+    parser.add_argument("--soft-band", action="store_true", help="annotate a 4-band label (incl partially_supported) from continuous scores")
+    parser.add_argument("--soft-band-hi", type=float, default=0.70, help="strong-band threshold (default 0.70)")
+    parser.add_argument("--soft-band-lo", type=float, default=0.30, help="partial-band lower threshold (default 0.30)")
     parser.add_argument("--save-predictions", type=Path, help="write the produced predictions as JSONL")
     parser.add_argument("--stress-eval", type=Path, help="evaluate a stress-pairs JSONL with --local-model")
     args = parser.parse_args()
@@ -667,6 +670,11 @@ def main():
             args.max_length = int(prof["max_length"])
         if prof.get("label_order") and args.label_order == "supports,refutes,insufficient":
             args.label_order = prof["label_order"]
+        if prof.get("soft_band"):
+            args.soft_band = True
+            if isinstance(prof["soft_band"], dict):
+                args.soft_band_hi = float(prof["soft_band"].get("hi", args.soft_band_hi))
+                args.soft_band_lo = float(prof["soft_band"].get("lo", args.soft_band_lo))
     try:
         if args.stress_eval:
             check(not (args.predictions or args.html or args.baseline or args.include_text or args.stress or args.plan
@@ -752,6 +760,18 @@ def main():
                 for key, out in predictions.items():
                     stream.write(json.dumps({"id": key, **out}, ensure_ascii=False) + "\n")
         result = summary(samples, predictions)
+        if args.soft_band:
+            from local_backend import soft_band
+            counts = {}
+            for out in predictions.values():
+                sc = out.get("scores")
+                if sc and len(sc) == 3:
+                    band = soft_band(sc, hi=args.soft_band_hi, lo=args.soft_band_lo)
+                    out["band"] = band
+                    counts[band] = counts.get(band, 0) + 1
+            if counts:
+                result["soft_band"] = {"hi": args.soft_band_hi, "lo": args.soft_band_lo, "counts": counts,
+                                       "note": "auxiliary experimental annotation; gold 3-class metrics unchanged"}
         cal = calibration(predictions, samples)
         if cal:
             result["calibration"] = cal

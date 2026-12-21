@@ -6,6 +6,7 @@
   "threshold": 0.5,
   "max_length": 256,
   "label_order": "supports,refutes,insufficient",
+  "soft_band": {"hi": 0.70, "lo": 0.30},
   "baseline": null,
   "notes": "Put trained stage1/ and stage2/ dirs next to this file, then: yuejian samples.jsonl --profile profiles/v7_pairwise.json --report r.json"
 }
