@@ -91,6 +91,21 @@ yuejian samples.jsonl --pairwise-stage1 ./m_stage1 --pairwise-stage2 ./m_stage2 
 
 > 数据合法性提示：`insufficient` 必须是**同页异句（缺必要信息）**的真实“不足”；**不得**用无关页面的 donor 句冒充，否则会把三态指标虚高（本项目已因此作废一批粤语 dev 数字）。
 
+## Tools 索引（`tools/`，均为 stdlib-only、可离线）
+
+| 工具 | 作用 |
+| --- | --- |
+| `smoke_ci.py` | 端到端自检门：评测流水线 + version_regression 门 + 均衡 stress 门 + offline report 门（`PASS offline_report inline_svg=True no_network=True`）。 |
+| `report_html.py` | JSON spec → **单文件离线 HTML**（内联 SVG 柱状图 + 表格，无 CDN/JS/网络，HTML 转义）。 |
+| `gen_report_demo.py` | 用真实示例指标生成 `examples/report_demo/`。 |
+| `stress_report.py` | 证据压力集 per-label P/R/F1 + macro + Wilson CI + 失衡标记。 |
+| `version_regression.py` | 两版预测对比：acc/macro、转移（fixed/regressed）、策略分层。 |
+| `rule_select.py` | 带规则/标签化版本记录（修訂次數/其他地區·本區/仍然有效·失效）确定性选适用记录（`--filter`）。 |
+| `regression_summary.py` | 汇总多组版本回归为表。 |
+| `quickstart_check.py` / `check_examples.py` | 上手自检、示例完整性检查。 |
+
+示例：`examples/report_demo/`（评测+回归离线报告）、`examples/report_research/`（科研结果离线报告）、`examples/stress_balanced_real/`（真实 D40K 均衡 900）、`examples/regionsel/`（真实 region 规则回归）。
+
 ## Scope · 目标范围（真实模型适配、分区查重及 AP 待开发）
 
 | Area | Expected behavior |

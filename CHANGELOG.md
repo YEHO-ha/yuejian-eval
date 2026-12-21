@@ -5,6 +5,7 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 ## 0.3.1 — 2026-12-22
 ### Offline HTML report (visualisation)
 - `tools/report_html.py`: render a self-contained offline .html (inline SVG bars + tables, no CDN/JS/network) from a small JSON spec. `tools/gen_report_demo.py` builds `examples/report_demo/` from real balanced-stress + version-regression metrics. `test_report_html` (4 tests).
+- `examples/report_research/`: research-results offline report (v4/q15/g09/g10 main table + bars); README now has a `Tools 索引` listing every tool and its role.
 
 Research-plugin integration + reproducibility hardening.
 
