@@ -647,6 +647,7 @@ def main():
     parser.add_argument("--soft-band", action="store_true", help="annotate a 4-band label (incl partially_supported) from continuous scores")
     parser.add_argument("--soft-band-hi", type=float, default=0.70, help="strong-band threshold (default 0.70)")
     parser.add_argument("--soft-band-lo", type=float, default=0.30, help="partial-band lower threshold (default 0.30)")
+    parser.add_argument("--soft-band-weak-refutes", action="store_true", help="also emit the symmetric partially_refutes band")
     parser.add_argument("--save-predictions", type=Path, help="write the produced predictions as JSONL")
     parser.add_argument("--stress-eval", type=Path, help="evaluate a stress-pairs JSONL with --local-model")
     args = parser.parse_args()
@@ -766,7 +767,7 @@ def main():
             for out in predictions.values():
                 sc = out.get("scores")
                 if sc and len(sc) == 3:
-                    band = soft_band(sc, hi=args.soft_band_hi, lo=args.soft_band_lo)
+                    band = soft_band(sc, hi=args.soft_band_hi, lo=args.soft_band_lo, weak_refutes=args.soft_band_weak_refutes)
                     out["band"] = band
                     counts[band] = counts.get(band, 0) + 1
             if counts:

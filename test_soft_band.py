@@ -18,6 +18,13 @@ class SoftBandTest(unittest.TestCase):
         self.assertEqual(soft_band([0.6, 0.2, 0.2], hi=0.55), "supports")
         self.assertEqual(soft_band([0.25, 0.2, 0.2], lo=0.2, hi=0.7), "partially_supported")
 
+    def test_weak_refutes_symmetric(self):
+        # off by default -> abstain; on -> partially_refutes
+        self.assertEqual(soft_band([0.25, 0.55, 0.20]), "abstain")
+        self.assertEqual(soft_band([0.25, 0.55, 0.20], weak_refutes=True), "partially_refutes")
+        # support-leaning still wins the support band
+        self.assertEqual(soft_band([0.55, 0.25, 0.20], weak_refutes=True), "partially_supported")
+
 
 if __name__ == "__main__":
     unittest.main()

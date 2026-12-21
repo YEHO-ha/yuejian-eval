@@ -30,7 +30,7 @@ yuejian samples.jsonl \
 - `--baseline-local-model`：可选，给出则输出**版本回归**（保持/修复/退化/持续错误）。
 - 报告含 **macro-F1 / 逐类 P·R·F1 / ECE 校准 / selective 覆盖-准确率 / 弃判策略 / 回归**。
 - 也可用 **profile** 一次性加载：`--profile profiles/v7_pairwise.json`（stage1/stage2/threshold/max_length 路径相对 profile 文件解析）。
-- 可选 **软分档**：`--soft-band`（或 profile `soft_band`）在硬三类之外附加 `partially_supported`/`abstain` 辅助标注（依据证据强度阶梯：p_sup≥.7 支持、.3–.7 部分支持、p_insuff≥.7 不足）。**仅辅助标注，不改变金标三类指标**。
+- 可选 **软分档**：`--soft-band`（或 profile `soft_band`）在硬三类之外附加 `partially_supported`/`abstain` 辅助标注（依据证据强度阶梯：p_sup≥.7 支持、.3–.7 部分支持、p_insuff≥.7 不足）。`--soft-band-weak-refutes` 追加对称的 `partially_refutes`。**仅辅助标注，不改变金标三类指标**。
 
 ## 4. Python API
 ```python

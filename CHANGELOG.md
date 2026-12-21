@@ -8,7 +8,7 @@ Research-plugin integration + reproducibility hardening.
 ### Added
 - **Pairwise two-stage backend** (`PairwiseTwoStageAdapter`) + `--pairwise-stage1/--pairwise-stage2/--pairwise-threshold` for the YuJian v7 evidence-relation model (Stage-1 insufficient-vs-has-evidence + Stage-2 supports-vs-refutes). `local_backend.combine_pairwise_scores`, `pairwise_relation`.
 - **Profile presets**: `--profile profiles/v7_pairwise.json` loads stage dirs / threshold / max_length / label_order / soft_band in one flag.
-- **Soft-band annotation**: `--soft-band` (or profile `soft_band`) adds an auxiliary 4-band label (`partially_supported` / `abstain`) derived from continuous scores; does **not** change gold 3-class metrics.
+- **Soft-band annotation**: `--soft-band` (or profile `soft_band`) adds an auxiliary 4-band label (`partially_supported` / `abstain`) derived from continuous scores; does **not** change gold 3-class metrics. `--soft-band-weak-refutes` adds the symmetric `partially_refutes` band.
 - **Torch-free CI**: `tools/smoke_ci.py` (end-to-end eval pipeline, reproduces macro .8208), `tools/quickstart_check.py`, `tools/regression_summary.py` (version-regression table vs baseline).
 - `docs/V7_PAIRWISE_QUICKSTART.md`; `examples/v7_pairwise/` (samples, predictions, report_v7, report_v7_bands).
 
