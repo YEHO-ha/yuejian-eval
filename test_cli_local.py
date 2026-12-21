@@ -52,6 +52,33 @@ class CliLocalModelTests(unittest.TestCase):
         self.assertEqual(result["total"], 3)
         self.assertEqual(result["status"].get("completed"), 3)
 
+    def test_baseline_regression(self):
+        def factory(model_dir, *a, **k):
+            return StubAdapter([5, 0, 0]) if "base" in str(model_dir) else StubAdapter([0, 0, 5])
+        local_backend.LocalRelationAdapter = factory
+        path = write_samples()
+        sys.argv = ["yuejian", path, "--local-model", "cur", "--baseline-local-model", "base"]
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            y.main()
+        result = json.loads(buf.getvalue())
+        self.assertIn("baseline", result)
+        self.assertTrue(any("outcome" in it for it in result["items"].values()))
+
+    def test_save_predictions(self):
+        local_backend.LocalRelationAdapter = lambda *a, **k: StubAdapter([0, 0, 5])
+        path = write_samples()
+        outp = os.path.join(tempfile.mkdtemp(), "preds.jsonl")
+        sys.argv = ["yuejian", path, "--local-model", "d", "--save-predictions", outp]
+        with contextlib.redirect_stdout(io.StringIO()):
+            y.main()
+        lines = [l for l in open(outp, encoding="utf-8") if l.strip()]
+        self.assertEqual(len(lines), 3)
+        self.assertEqual(json.loads(lines[0])["status"], "completed")
+
+    def test_version_attr(self):
+        self.assertRegex(y.__version__, r"^\d+\.\d+\.\d+$")
+
     def test_mutually_exclusive(self):
         path = write_samples()
         sys.argv = ["yuejian", path, "--local-model", "dummy", "--predictions", "whatever.jsonl"]

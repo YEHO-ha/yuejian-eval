@@ -10,6 +10,7 @@ from pathlib import Path
 
 LABELS = ("supports", "refutes", "insufficient")
 SCHEMA_VERSION = "0.1"
+__version__ = "0.2.4"
 STATUSES = ("completed", "partial", "abstained", "failed", "missing")
 
 
@@ -506,11 +507,14 @@ def main():
                         help="positional class order of the local model outputs")
     parser.add_argument("--max-length", type=int, default=512)
     parser.add_argument("--device", default=None, help="cpu / cuda / cuda:0 (default: auto)")
+    parser.add_argument("--baseline-local-model", type=Path, help="run a second local model as baseline for regression")
+    parser.add_argument("--save-predictions", type=Path, help="write the produced predictions as JSONL")
     args = parser.parse_args()
     try:
         samples = load(args.samples)
         if args.plan:
-            check(not (args.predictions or args.html or args.baseline or args.include_text or args.stress or args.local_model),
+            check(not (args.predictions or args.html or args.baseline or args.include_text or args.stress or args.local_model
+                       or args.baseline_local_model or args.save_predictions),
                   "--plan is standalone")
             print(json.dumps({"plan": fingerprint(samples, config={"cmd": "plan"}),
                               "n": len(samples),
@@ -518,7 +522,8 @@ def main():
                               "statuses": list(STATUSES)}, indent=2))
             return
         if args.stress:
-            check(not (args.predictions or args.html or args.baseline or args.include_text or args.local_model), "stress runs separately")
+            check(not (args.predictions or args.html or args.baseline or args.include_text or args.local_model
+                       or args.baseline_local_model or args.save_predictions), "stress runs separately")
             edits = json.loads(args.stress.read_text(encoding="utf-8-sig"))
             check(isinstance(edits, list) and edits, "expected nonempty edit list")
             for row in stress(samples, edits).values():
@@ -540,6 +545,10 @@ def main():
                            for out in infer(samples, adapter)}
         else:
             predictions = load(args.predictions, samples)
+        if args.save_predictions:
+            with args.save_predictions.open("w", encoding="utf-8") as stream:
+                for key, out in predictions.items():
+                    stream.write(json.dumps({"id": key, **out}, ensure_ascii=False) + "\n")
         result = summary(samples, predictions)
         result["schema_version"] = SCHEMA_VERSION
         result["audit"] = audit(samples)
@@ -547,8 +556,19 @@ def main():
         result["sha256"] = {k: hashlib.sha256(v.read_bytes()).hexdigest()
                             for k,v in vars(args).items() if k in ("samples","predictions","baseline") and v}
         baseline = None
+        if args.baseline and args.baseline_local_model:
+            parser.error("--baseline and --baseline-local-model are mutually exclusive")
         if args.baseline:
             baseline = load(args.baseline, samples)
+        elif args.baseline_local_model:
+            from local_backend import LocalRelationAdapter
+            border = tuple(x.strip() for x in args.label_order.split(",") if x.strip())
+            check(len(border) == 3, "--label-order needs 3 comma-separated labels")
+            base_adapter = LocalRelationAdapter(str(args.baseline_local_model), label_order=border,
+                                                max_length=args.max_length, device=args.device)
+            baseline = {out["id"]: {k: v for k, v in out.items() if k != "id"}
+                        for out in infer(samples, base_adapter)}
+        if baseline is not None:
             old = summary(samples, baseline)
             compare(old, result)
             result["baseline"] = {k: v for k, v in old.items() if k != "items"}
