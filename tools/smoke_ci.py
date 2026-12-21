@@ -68,6 +68,22 @@ def main():
     assert rep["macro_F1"] >= 0.90, f"balanced stress macro_F1={rep['macro_F1']}"
     print(f"PASS balanced_stress macro_F1={rep['macro_F1']:.4f} imbalanced={rep['imbalanced']}")
 
+    # offline-report gate: render self-contained HTML (inline SVG, no network) and verify it
+    from tools.report_html import render_report
+    report_spec = {
+        "title": "smoke report",
+        "blocks": [
+            {"type": "bars", "title": "balanced stress", "max": 1.0, "data": {"macro_F1": rep["macro_F1"]}},
+            {"type": "table", "title": "version regression", "columns": ["metric", "value"],
+             "rows": [["new_acc", reg["new_acc"]], ["regressed", reg["transitions"]["regressed"]]]},
+        ],
+    }
+    html_text = render_report(report_spec)
+    assert "<svg" in html_text and "<rect" in html_text, "offline report missing inline SVG"
+    for bad in ("http://", "https://", "<script"):
+        assert bad not in html_text.lower(), f"offline report not self-contained: {bad}"
+    print("PASS offline_report inline_svg=True no_network=True")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 
