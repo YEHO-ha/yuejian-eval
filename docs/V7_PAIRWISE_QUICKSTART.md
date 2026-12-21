@@ -52,6 +52,7 @@ out = adapter.predict({"answer": "claim text", "evidence": [{"id": "e0", "text":
 ```bash
 python tools/quickstart_check.py     # 核心逻辑自检（无 ML 依赖）
 python tools/smoke_ci.py             # 端到端评测流水线冒烟（用随附样例，无 ML 依赖，CI 用）
+python tools/regression_summary.py   # 版本回归摘要（对比基线 macro/acc/ECE，漂移超 ±0.02 报红）
 ```
 
 ## 8. 边界

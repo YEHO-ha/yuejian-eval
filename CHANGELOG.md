@@ -1,0 +1,22 @@
+# Changelog
+
+All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
+
+## 0.3.1 — 2026-12-22
+Research-plugin integration + reproducibility hardening.
+
+### Added
+- **Pairwise two-stage backend** (`PairwiseTwoStageAdapter`) + `--pairwise-stage1/--pairwise-stage2/--pairwise-threshold` for the YuJian v7 evidence-relation model (Stage-1 insufficient-vs-has-evidence + Stage-2 supports-vs-refutes). `local_backend.combine_pairwise_scores`, `pairwise_relation`.
+- **Profile presets**: `--profile profiles/v7_pairwise.json` loads stage dirs / threshold / max_length / label_order / soft_band in one flag.
+- **Soft-band annotation**: `--soft-band` (or profile `soft_band`) adds an auxiliary 4-band label (`partially_supported` / `abstain`) derived from continuous scores; does **not** change gold 3-class metrics.
+- **Torch-free CI**: `tools/smoke_ci.py` (end-to-end eval pipeline, reproduces macro .8208), `tools/quickstart_check.py`, `tools/regression_summary.py` (version-regression table vs baseline).
+- `docs/V7_PAIRWISE_QUICKSTART.md`; `examples/v7_pairwise/` (samples, predictions, report_v7, report_v7_bands).
+
+### Fixed
+- Replaying predictions from models **without citation capability** (pairwise/API) previously failed schema validation. `load()` now falls back to `validate_output(require_citation=False)` on a citation error for completed predictions, while still validating evidence ids and spans.
+
+### Tests
+- 87 unit tests (was 84): `test_pairwise_adapter` (5), `test_soft_band` (3).
+
+## 0.3.0 — baseline
+- Unified eval CLI: samples/predictions, `--local-model` adapter, calibration (ECE), selective abstain policy, HTML/JSON reports, data audit, mock adapters.
