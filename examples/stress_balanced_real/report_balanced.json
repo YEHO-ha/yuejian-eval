@@ -1,0 +1,51 @@
+{
+  "n": 900,
+  "accuracy": 0.9733,
+  "accuracy_wilson95": [
+    0.9606,
+    0.982
+  ],
+  "macro_F1": 0.9733,
+  "per_label": {
+    "supports": {
+      "n": 300,
+      "P": 0.9464,
+      "R": 1.0,
+      "F1": 0.9724
+    },
+    "refutes": {
+      "n": 300,
+      "P": 0.9792,
+      "R": 0.94,
+      "F1": 0.9592
+    },
+    "insufficient": {
+      "n": 300,
+      "P": 0.9966,
+      "R": 0.98,
+      "F1": 0.9882
+    }
+  },
+  "label_counts": {
+    "supports": 300,
+    "refutes": 300,
+    "insufficient": 300
+  },
+  "imbalance_ratio": 1.0,
+  "imbalanced": false,
+  "by_kind": {
+    "ins": {
+      "n": 300,
+      "acc": 0.98
+    },
+    "ref": {
+      "n": 300,
+      "acc": 0.94
+    },
+    "sup": {
+      "n": 300,
+      "acc": 1.0
+    }
+  },
+  "note": "Report macro-F1 + per-label + Wilson CI; a single accuracy on an imbalanced set over-estimates robustness."
+}
