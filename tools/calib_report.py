@@ -72,8 +72,88 @@ def _rows(pairs, preds):
         order = _order(out, scores)
         pred = out.get("relation") or order[max(range(len(scores)), key=lambda i: scores[i])]
         rows.append({"id": pair["id"], "shape": pair.get("shape") or pair.get("task"), "lang": pair.get("lang", "?"),
+                     "source": pair.get("source", "?"),
                      "gold": pair["expected"], "pred": pred, "conf": max(scores), "scores": scores, "order": order})
     return rows
+
+
+def _fit_one(rows, target, grid):
+    """Lowest threshold whose covered subset reaches `target` accuracy, with the widest coverage.
+
+    Ties are broken by higher coverage, then by the lower threshold, so the answer is stable.
+    Returns the best threshold, or the highest grid value when no threshold reaches the target.
+    """
+    best = None
+    for t in grid:
+        covered = [r for r in rows if r["conf"] >= t]
+        if len(covered) < 5:
+            continue
+        acc = sum(r["pred"] == r["gold"] for r in covered) / len(covered)
+        if acc >= target:
+            cand = (len(covered), t)
+            if best is None or cand > best[0]:
+                best = (cand, t)
+    if best:
+        return best[1]
+    return max(grid)
+
+
+def fit_policy(rows, target=0.90, per_shape=True, grid=(0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, 0.92, 0.95)):
+    """Choose confidence thresholds so that auto-archived rows reach `target` accuracy.
+
+    per_shape=True fits one threshold per shape (accuracies are close across shapes but calibration
+    is not, so the same threshold buys different precision per shape); False fits a single global one.
+    """
+    fitted = {}
+    if per_shape:
+        for shape in sorted({r["shape"] for r in rows}):
+            part = [r for r in rows if r["shape"] == shape]
+            if part:
+                fitted[shape] = _fit_one(part, target, grid)
+    else:
+        fitted["*"] = _fit_one(rows, target, grid)
+    return {"target_accuracy": target, "per_shape": per_shape, "thresholds": fitted}
+
+
+def apply_policy(rows, thresholds):
+    """Route by `thresholds` (per-shape dict or {'*': t}) and report what the operator gets."""
+    kept, deferred = [], []
+    for r in rows:
+        t = thresholds.get(r["shape"], thresholds.get("*"))
+        (kept if r["conf"] >= t else deferred).append(r)
+    n = len(rows)
+    total_err = sum(r["pred"] != r["gold"] for r in rows)
+    ri_err = sum(r["pred"] in ("refutes", "insufficient") and r["gold"] in ("refutes", "insufficient")
+                 and r["pred"] != r["gold"] for r in rows)
+
+    def share(sub, pred):
+        return round(sum(1 for r in sub if pred(r)) / total_err, 4) if total_err else None
+
+    def ri(r):
+        return r["pred"] in ("refutes", "insufficient") and r["gold"] in ("refutes", "insufficient") \
+            and r["pred"] != r["gold"]
+
+    def err(r):
+        return r["pred"] != r["gold"]
+
+    return {
+        "n": n,
+        "coverage": round(len(kept) / n, 4) if n else None,
+        "auto_accuracy": round(sum(r["pred"] == r["gold"] for r in kept) / len(kept), 4) if kept else None,
+        "deferred": len(deferred),
+        "error_deferral": (round(sum(1 for r in deferred if err(r)) / total_err, 4) if total_err else None),
+        "refins_error_deferral": (round(sum(1 for r in deferred if ri(r)) / ri_err, 4) if ri_err else None),
+        "by_shape": {shape: {
+            "n": len([r for r in rows if r["shape"] == shape]),
+            "threshold": thresholds.get(shape, thresholds.get("*")),
+            "coverage": round(len([r for r in kept if r["shape"] == shape]) /
+                              max(1, len([r for r in rows if r["shape"] == shape])), 4),
+            "auto_accuracy": (round(sum(r["pred"] == r["gold"] for r in kept if r["shape"] == shape) /
+                                    max(1, len([r for r in kept if r["shape"] == shape])), 4)
+                              if [r for r in kept if r["shape"] == shape] else None),
+        } for shape in sorted({r["shape"] for r in rows})},
+    }
+
 
 
 def _block(rows, bins=10):
@@ -167,16 +247,60 @@ def markdown(rep):
     return "\n".join(lines)
 
 
+def markdown_fit(rep):
+    fit, ev = rep["fit"], rep["eval"]
+    lines = ["### Threshold fit: fit on `%s` (n=%d), eval on `%s` (n=%d), target %.2f" % (
+        fit["source"], fit["n"], ev["source"], ev["n"], fit["policy"]["target_accuracy"]), "",
+        "fitted thresholds: " + ", ".join("%s=%.2f" % (k, v) for k, v in fit["policy"]["thresholds"].items()),
+        "", "| policy | coverage | auto accuracy | deferred | error deferral | ref<->ins deferral |",
+        "|---|---|---|---|---|---|"]
+    for name, key in (("per-shape (fit)", "with_per_shape_policy"), ("single global (fit)", "with_fit_global_policy")):
+        v = ev[key]
+        lines.append("| %s | %.3f | %s | %d | %s | %s |" % (
+            name, v["coverage"], ("%.3f" % v["auto_accuracy"]) if v["auto_accuracy"] is not None else "-",
+            v["deferred"],
+            ("%.3f" % v["error_deferral"]) if v["error_deferral"] is not None else "-",
+            ("%.3f" % v["refins_error_deferral"]) if v["refins_error_deferral"] is not None else "-"))
+    lines += ["", "| shape | n | threshold | coverage | auto acc |", "|---|---|---|---|---|"]
+    for shape, b in ev["with_per_shape_policy"]["by_shape"].items():
+        lines.append("| %s | %d | %.2f | %.3f | %s |" % (
+            shape, b["n"], b["threshold"], b["coverage"],
+            ("%.3f" % b["auto_accuracy"]) if b["auto_accuracy"] is not None else "-"))
+    return "\n".join(lines)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="calibration + selective prediction report for a task-stress run")
     ap.add_argument("pairs")
     ap.add_argument("preds")
     ap.add_argument("--thresholds", default="0.5,0.6,0.7,0.8,0.9")
     ap.add_argument("--markdown", action="store_true")
+    ap.add_argument("--fit-on", metavar="SOURCE",
+                    help="fit thresholds on rows whose source equals this value, then apply them to the rest")
+    ap.add_argument("--eval-on", metavar="SOURCE", help="source value to evaluate the fitted policy on (default: everything else)")
+    ap.add_argument("--target", type=float, default=0.90, help="target auto-archive accuracy when fitting (default .90)")
+    ap.add_argument("--global-policy", action="store_true", help="also fit a single global threshold for comparison")
     args = ap.parse_args(argv[1:] if argv else sys.argv[1:])
     pairs = _load(args.pairs)
     preds = _load(args.preds)
     ths = tuple(float(x) for x in args.thresholds.split(",") if x.strip())
+    if args.fit_on:
+        rows = _rows(pairs, preds)
+        fit = [r for r in rows if r["source"] == args.fit_on]
+        ev = [r for r in rows if r["source"] == args.eval_on] if args.eval_on else \
+            [r for r in rows if r["source"] != args.fit_on]
+        if not fit or not ev:
+            print("fit/eval split empty (sources: %s)" % sorted({r["source"] for r in rows}))
+            return 2
+        per = fit_policy(fit, target=args.target, per_shape=True)
+        glob = fit_policy(fit, target=args.target, per_shape=False)
+        rep = {"fit": {"source": args.fit_on, "n": len(fit), "policy": per,
+                       "global_policy": glob, "in_sample": _block(fit)},
+               "eval": {"source": args.eval_on or "rest", "n": len(ev), "out_of_sample": _block(ev),
+                        "with_per_shape_policy": apply_policy(ev, per["thresholds"]),
+                        "with_fit_global_policy": apply_policy(ev, glob["thresholds"])}}
+        print(markdown_fit(rep) if args.markdown else json.dumps(rep, ensure_ascii=False, indent=2))
+        return 0
     rep = report(pairs, preds, ths)
     if rep is None:
         print("no completed predictions with scores")

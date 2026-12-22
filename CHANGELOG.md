@@ -194,3 +194,17 @@ Research-plugin integration + reproducibility hardening.
   **ECE .026**, and conf>=0.80 auto-archives **61.7% at .892** while deferring **65.8% of all errors**
   (53.1% of ref<->ins confusions). Per-shape ECE: qa .056 / summary .079 / table .050.
 - 6 new tests (332 total) + 32nd smoke gate.
+
+## 0.4.2 — 2026-12-23
+### `tools/calib_report.py --fit-on/--eval-on/--target` — fit a routing policy on one split, score on another
+- Fits per-shape or single-global confidence thresholds so covered rows reach `--target` accuracy
+  (`fit_policy` / `apply_policy` / `markdown_fit`), then reports coverage, auto accuracy, deferred count and
+  the share of all errors / ref<->ins confusions that reach the human queue **on the held-out split**.
+- Result on the 600-pair set (`calib_report_600_g25s17`): fitting per shape on CFEVER-dev and scoring on
+  CFEVER-test looks like a win at target .90 (.511 coverage vs .388 for a global threshold) but loses at .85
+  (.761 vs .851) and reverses when fitting test->dev (.502 vs .675). A 400x half-split bootstrap puts the
+  coverage difference at **+4.4pp, 95% CI [-17.5, +28.2]** with per-shape auto accuracy .887 < target .90.
+- Verdict recorded in W13: **per-shape thresholds are not supported at this sample size** (58-142 rows per
+  shape); the global threshold from W12 stands. The tool exists so this claim can be re-tested when the
+  per-shape sample grows, and so fitting never silently grades itself on its own rows.
+- 6 new tests (338 total) + 33rd smoke gate.

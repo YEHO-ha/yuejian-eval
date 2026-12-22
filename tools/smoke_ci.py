@@ -449,6 +449,20 @@ def main():
     assert "ref<->ins deferral" in _cr.markdown(_rep)
     print(f"PASS calib_report n={_o['n']} acc={_o['accuracy']} ece={_o['ece']} sel50={_sel['0.5']}")
 
+    # --- gate: fit a routing policy on one split, score it on another ---
+    _rows = _cr._rows(_pairs, _preds)
+    _fit = [r for r in _rows if r["source"] == "CFEVER-dev"]
+    _ev = [r for r in _rows if r["source"] == "CFEVER-test"]
+    _per = _cr.fit_policy(_fit, target=0.90, per_shape=True)["thresholds"]
+    _glob = _cr.fit_policy(_fit, target=0.90, per_shape=False)["thresholds"]
+    assert set(_per) == {"qa_short", "summary_para", "table_kv"}, _per
+    _a = _cr.apply_policy(_ev, _per)
+    _b = _cr.apply_policy(_ev, _glob)
+    assert 0.0 < _a["coverage"] <= 1.0 and _a["auto_accuracy"] is not None, _a
+    assert _b["auto_accuracy"] >= 0.85, _b
+    print(f"PASS threshold_fit per_shape={{{', '.join('%s:%.2f' % (k, v) for k, v in _per.items())}}} "
+          f"eval_cov={_a['coverage']} eval_acc={_a['auto_accuracy']} global_cov={_b['coverage']}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

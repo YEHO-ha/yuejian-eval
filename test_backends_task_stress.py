@@ -355,6 +355,66 @@ class CalibReportTest(unittest.TestCase):
         self.assertIn("ref<->ins deferral", md)
 
 
+class ThresholdFitTest(unittest.TestCase):
+    """Fitting a routing policy on one split and scoring it on another (the only honest way)."""
+
+    DIR = os.path.join(HERE, "examples", "stress_tasks")
+
+    def _rows(self):
+        import calib_report as cr
+        return cr, cr._rows(cr._load(os.path.join(self.DIR, "task_pairs_600.jsonl")),
+                            cr._load(os.path.join(self.DIR, "task_preds_600_g25s17.jsonl")))
+
+    def test_per_shape_fit_produces_one_threshold_per_shape(self):
+        cr, rows = self._rows()
+        fit = [r for r in rows if r["source"] == "CFEVER-dev"]
+        pol = cr.fit_policy(fit, target=0.90, per_shape=True)
+        self.assertEqual(set(pol["thresholds"]), {"qa_short", "summary_para", "table_kv"})
+        for v in pol["thresholds"].values():
+            self.assertTrue(0.0 <= v <= 1.0)
+
+    def test_global_fit_uses_star_key(self):
+        cr, rows = self._rows()
+        pol = cr.fit_policy(rows, target=0.90, per_shape=False)
+        self.assertEqual(set(pol["thresholds"]), {"*"})
+
+    def test_apply_policy_matches_manual_filter(self):
+        cr, rows = self._rows()
+        r = cr.apply_policy(rows, {"*": 0.80})
+        kept = [x for x in rows if x["conf"] >= 0.80]
+        self.assertAlmostEqual(r["coverage"], round(len(kept) / len(rows), 4), places=4)
+        self.assertAlmostEqual(r["auto_accuracy"],
+                               round(sum(x["pred"] == x["gold"] for x in kept) / len(kept), 4), places=4)
+        self.assertEqual(r["deferred"], len(rows) - len(kept))
+
+    def test_apply_policy_with_per_shape_thresholds(self):
+        cr, rows = self._rows()
+        r = cr.apply_policy(rows, {"qa_short": 0.7, "summary_para": 0.9, "table_kv": 0.5})
+        self.assertEqual(r["n"], len(rows))
+        self.assertEqual(set(r["by_shape"]), {"qa_short", "summary_para", "table_kv"})
+        for shape, b in r["by_shape"].items():
+            self.assertEqual(b["threshold"], {"qa_short": 0.7, "summary_para": 0.9, "table_kv": 0.5}[shape])
+
+    def test_fit_is_deterministic(self):
+        cr, rows = self._rows()
+        a = cr.fit_policy(rows, target=0.90)
+        b = cr.fit_policy(rows, target=0.90)
+        self.assertEqual(a, b)
+
+    def test_markdown_fit_renders(self):
+        cr, rows = self._rows()
+        fit = [r for r in rows if r["source"] == "CFEVER-dev"]
+        ev = [r for r in rows if r["source"] == "CFEVER-test"]
+        per = cr.fit_policy(fit, target=0.90, per_shape=True)
+        rep = {"fit": {"source": "dev", "n": len(fit), "policy": per},
+               "eval": {"source": "test", "n": len(ev),
+                        "with_per_shape_policy": cr.apply_policy(ev, per["thresholds"]),
+                        "with_fit_global_policy": cr.apply_policy(ev, cr.fit_policy(fit, target=0.90, per_shape=False)["thresholds"])}}
+        md = cr.markdown_fit(rep)
+        self.assertIn("Threshold fit", md)
+        self.assertIn("per-shape (fit)", md)
+
+
 class PowerSetTest(unittest.TestCase):
     """600 pairs (dev+test pages): n big enough that a 4pp effect is ~2.5 SE, not 1 SE."""
 
