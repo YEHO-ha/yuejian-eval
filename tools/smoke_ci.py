@@ -208,6 +208,18 @@ def main():
     assert total == len([r for r in s_probs if r.get("order")]), f"strata n={total} != rows"
     print(f"PASS stratified_eval strata={len(srep['strata'])} total={total}")
 
+    # multi-seed acceptance gate: per-seed metrics + mean/std + offline HTML with inline SVG
+    from tools.acceptance import acceptance as ac_accept, render_spec_mixed as ac_spec
+    HL = ROOT / "examples" / "human_loop_demo" / "probs.jsonl"
+    accrep = ac_accept({"S": [str(HL), str(HL)]}, conf=0.9, margin=0.5)
+    s = accrep["scenarios"]["S"]
+    assert s["n_seeds"] == 2 and s["mean"]["coverage"] is not None, accrep
+    assert s["std"]["coverage"] == 0.0, "identical seeds must have zero std"
+    from tools.report_html import render_report as rr2
+    html2 = rr2(ac_spec(accrep, "acc", notes="caveat"))
+    assert "<svg" in html2 and "<table" in html2, "acceptance html missing blocks"
+    print(f"PASS acceptance seeds={s['n_seeds']} cov={s['mean']['coverage']:.4f} html_ok=True")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 
