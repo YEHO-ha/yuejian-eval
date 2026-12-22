@@ -639,6 +639,63 @@ class ConfigRunTest(unittest.TestCase):
         self.assertEqual(got["xbinary"]["mode"], "binary")
 
 
+class CounterfactualBuildTest(unittest.TestCase):
+    """Controlled counterfactuals must be provable, paired with a control, and never silently off-target."""
+
+    def setUp(self):
+        import counterfactual_build as cb
+        self.cb = cb
+
+    def test_number_perturbation_changes_the_value(self):
+        cb = self.cb
+        self.assertEqual(cb.perturb_number("2011年超過190億隻", "190"), "2011年超過380億隻")
+        self.assertEqual(cb.perturb_number("增長了百分之三", "三"), "增長了百分之四")
+        self.assertIsNone(cb.perturb_number("沒有數字", "190"))
+        self.assertIsNone(cb.perturb_number("只有190", "191"))
+
+    def test_direction_flip_requires_the_same_proposition(self):
+        cb = self.cb
+        claim = "雞的總數量超過190億隻，高於世界上其他鳥類的總和"
+        ev = "據統計，雞的總數於2011年超過190億隻，高於世界上其他鳥類的總和。"
+        got = cb.flip_direction(claim, ev)
+        self.assertIsNotNone(got)
+        new_ev, token = got
+        self.assertIn("低於", new_ev)
+        self.assertNotIn("高於世界上", new_ev)
+        # a direction word inside a sentence that is NOT the claim's proposition must not be flipped
+        far_claim = "本文介紹養殖業的歷史發展與地區分佈情況"
+        self.assertIsNone(cb.flip_direction(far_claim, ev))
+
+    def test_build_emits_paired_control_and_alter(self):
+        cb = self.cb
+        rows = [{"id": "r1", "claim": "雞的總數量超過190億隻", "evidence": "雞的總數超過190億隻。", "label": "supports"},
+                {"id": "r2", "claim": "產量增長三成", "evidence": "產量增長三成。", "label": "supports"}]
+        pairs = cb.build(rows, kinds=["number"], per_kind=10)
+        shapes = [p["shape"] for p in pairs]
+        self.assertEqual(shapes.count("number_control"), shapes.count("number_alter"))
+        self.assertGreaterEqual(shapes.count("number_alter"), 1)
+        by_uid = {}
+        for p in pairs:
+            by_uid.setdefault(p["uid"], []).append(p)
+        for uid, ps in by_uid.items():
+            exp = {p["shape"]: p["expected"] for p in ps}
+            self.assertEqual(exp.get("number_control"), "supports")
+            self.assertEqual(exp.get("number_alter"), "refutes")
+
+    def test_audit_reports_the_paired_gap(self):
+        cb = self.cb
+        pairs = [{"id": "c1", "shape": "number_control", "expected": "supports"},
+                 {"id": "a1", "shape": "number_alter", "expected": "refutes"},
+                 {"id": "c2", "shape": "number_control", "expected": "supports"},
+                 {"id": "a2", "shape": "number_alter", "expected": "refutes"}]
+        preds = {"c1": {"relation": "supports"}, "a1": {"relation": "refutes"},
+                 "c2": {"relation": "supports"}, "a2": {"relation": "supports"}}
+        rep = cb.audit(pairs, preds)
+        self.assertEqual(rep["arms"]["number_control"]["accuracy"], 1.0)
+        self.assertEqual(rep["arms"]["number_alter"]["accuracy"], 0.5)
+        self.assertEqual(rep["paired_gap"]["number"]["detection_gap_pp"], -50.0)
+
+
 class PowerSetTest(unittest.TestCase):
     """600 pairs (dev+test pages): n big enough that a 4pp effect is ~2.5 SE, not 1 SE."""
 

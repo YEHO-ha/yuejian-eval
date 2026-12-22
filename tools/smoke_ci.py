@@ -510,6 +510,20 @@ def main():
     print(f"PASS binary_projection dropped={_bdrop} binary_acc={_brep['model_acc']} tristate_acc={_trep['model_acc']} "
           f"auto_acc@.80={_brep['auto']['auto_acc']}")
 
+    # --- gate: controlled counterfactuals are paired, provable and audited ---
+    import counterfactual_build as _cb
+    _cf = _cb.build([{"id": "g1", "claim": "雞的總數量超過190億隻", "evidence": "雞的總數超過190億隻。", "label": "supports"},
+                     {"id": "g2", "claim": "產量增長三成", "evidence": "產量增長三成。", "label": "supports"}],
+                    kinds=["number"], per_kind=10)
+    _cshape = {}
+    for p in _cf:
+        _cshape[p["shape"]] = _cshape.get(p["shape"], 0) + 1
+    assert _cshape.get("number_control") == _cshape.get("number_alter") >= 1, _cshape
+    _cpreds = {p["id"]: {"relation": ("refutes" if p["shape"].endswith("_alter") else "supports")} for p in _cf}
+    _caud = _cb.audit(_cf, _cpreds)
+    assert _caud["paired_gap"]["number"]["detection_gap_pp"] == 0.0, _caud["paired_gap"]
+    print(f"PASS counterfactual pairs={_cshape} gap={_caud['paired_gap']['number']['detection_gap_pp']}pp")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

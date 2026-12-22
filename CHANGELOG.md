@@ -278,3 +278,17 @@ Research-plugin integration + reproducibility hardening.
 - 4 new tests (360 total) + 37th smoke gate (`binary_projection dropped=150 binary_acc=.8556 tristate=.805`),
   including a test that a config file run equals the direct command line. Shipped example
   `examples/stress_tasks/service_config_600.json` (6 scenarios, one command).
+
+## 0.4.8 — 2026-12-23
+### `tools/counterfactual_build.py`: provable counterfactual stress sets + paired audit (W19)
+- `build CORPUS OUT [--kinds number,direction] [--per-kind N]` turns gold-SUPPORTS pairs into
+  **paired control/alter** rows: change one number in the evidence, or flip one direction word (增长<->下降...)
+  inside the evidence sentence that actually carries the claim's proposition (guards: word occurs once in
+  claim and sentence, antonym absent, char-bigram overlap >= .5). Output is explicitly synthetic.
+- `audit PAIRS PREDS` reports per-arm accuracy, prediction distribution and the paired
+  `detection_gap_pp` (alter minus control) - the number that says whether the model notices the contradiction.
+- Measured with g25: numeric alter **.8246** vs its own control **.8289** (-0.4pp), direction 8/8 (tiny n).
+  So the model *does* detect explicit contradictions; the real weakness is **over-flagging numeric claims as
+  refutes** (35/228 control false refutes), i.e. natural refutes .781 is a false-positive problem, not a
+  detection problem. Next training should add numeric-consistency POSITIVES, not more contradiction rows.
+- 4 new tests (364 total) + 38th smoke gate; sample set shipped in examples.
