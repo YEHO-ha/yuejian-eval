@@ -386,3 +386,16 @@ Research-plugin integration + reproducibility hardening.
 - Every number is paired with the exact reproduce command; a test asserts the warning and the reproduce section
   survive (a review pack without its warning is worse than none).
 - 7 new tests (409 total), 45th smoke gate, `docs/REVIEW_PACK.md` documents the rules.
+
+## 0.5.6 — 2026-12-23
+### Cross-language slice in the review pack: `--xling NAME=probs.jsonl`
+- `review_pack.build(xling=[...])` adds a "3b. 跨语言切片" table with tristate accuracy, binary projection
+  coverage/accuracy and the auto-archive band per language, so the Chinese numbers and the Cantonese numbers sit
+  side by side and the degradation is visible instead of implied.
+- Ships a real Cantonese fixture (`examples/canto_legal/`, also packaged): 360 rows, g18 tristate probabilities on
+  **translated** Cantonese claims over Chinese evidence. Measured: Cantonese tristate .6806, binary .825 coverage
+  @ .8249, but at the same conf>=.90 threshold the auto-archive band is 16 items @ .6875 versus 210 @ .9333 on the
+  Chinese slice - the calibrated threshold does not transfer, which is exactly why the pack must show both.
+- 2 new tests (411 total), 46th smoke gate pins the direction (`zh auto_acc > yue auto_acc`),
+  `docs/CROSS_LANGUAGE.md` records what may and may not be said (Cantonese tristate pass is still 0; the data is
+  translated, not natural).

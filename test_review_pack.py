@@ -63,6 +63,29 @@ class BuildTest(unittest.TestCase):
             self.assertIn("不得宣称", html)
 
 
+class XlingTest(unittest.TestCase):
+    def test_cross_language_section_reports_both_slices(self):
+        yue = os.path.join(HERE, "examples", "canto_legal", "canto_test360_probs.jsonl")
+        if not os.path.exists(yue):
+            self.skipTest("cantonese fixture not shipped")
+        pack = rp.build(xling=["zh600=" + PROBS, "yue360=" + yue])
+        xs = pack["sections"]["xling"]
+        self.assertEqual([x["name"] for x in xs], ["zh600", "yue360"])
+        zh, yue_row = xs
+        self.assertEqual(zh["n"], 600)
+        self.assertEqual(yue_row["n"], 360)
+        # the whole point: a Chinese-calibrated threshold must not look healthy on Cantonese
+        self.assertGreater(zh["auto_acc"], yue_row["auto_acc"])
+        self.assertGreater(zh["auto_coverage"], yue_row["auto_coverage"])
+        html = rp.to_html(pack)
+        self.assertIn("跨语言切片", html)
+        self.assertIn("yue360", html)
+
+    def test_xling_absent_when_not_requested(self):
+        pack = rp.build(probs_path=PROBS)
+        self.assertNotIn("xling", pack["sections"])
+
+
 class HtmlTest(unittest.TestCase):
     def test_html_is_self_contained_and_warns(self):
         pack = rp.build(probs_path=PROBS, data_path=DATA)

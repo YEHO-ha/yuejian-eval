@@ -71,6 +71,41 @@ def _pilot(pilot_dir):
     return out
 
 
+def _xling(specs, conf_min=0.90, margin_min=0.50):
+    """Cross-language table: one row per language/slice, so a Chinese-validated threshold cannot pose as universal."""
+    import service_pipeline as sp
+    out = []
+    for spec in specs:
+        name, _, path = spec.partition("=")
+        if not path:
+            continue
+        rows = _load(path)
+        rep = sp.run(rows, conf_min=conf_min, margin_min=margin_min)
+        n = len(rows)
+        bin_tot = bin_ok = insuff = 0
+        for r in rows:
+            order, probs = r.get("order"), r.get("probs")
+            if not probs:
+                continue
+            top = max(range(len(probs)), key=lambda i: probs[i])
+            pred, gold = order[top], r.get("gold")
+            if pred == "insufficient":
+                insuff += 1
+                continue
+            if gold == "insufficient":
+                continue                      # W18: drop 3-class gold from a binary projection
+            bin_tot += 1
+            if pred == gold:
+                bin_ok += 1
+        out.append({"name": name, "n": n, "model_acc": rep.get("model_acc"),
+                    "predicted_insufficient": insuff,
+                    "binary_coverage": round(bin_tot / n, 4) if n else None,
+                    "binary_accuracy": round(bin_ok / bin_tot, 4) if bin_tot else None,
+                    "auto_n": rep["auto"]["auto_n"], "auto_coverage": round(rep["auto"]["coverage"], 4),
+                    "auto_acc": rep["auto"].get("auto_acc"), "conf_min": conf_min})
+    return out
+
+
 def _audit(audit_json):
     if not audit_json or not os.path.exists(audit_json):
         return {"present": False}
@@ -81,13 +116,15 @@ def _audit(audit_json):
 
 
 def build(probs_path=None, data_path=None, pilot_dir=None, audit_json=None, subjects=None,
-          conf_min=0.90, margin_min=0.50):
+          conf_min=0.90, margin_min=0.50, xling=None):
     pack = {"generated": datetime.date.today().isoformat(), "subjects": subjects or [],
             "sections": {}, "unverified": UNVERIFIED, "falsified_mechanisms": FALSIFIED}
     if probs_path:
         pack["sections"]["routing"] = _routing(_load(probs_path), conf_min, margin_min)
     pack["sections"]["pilot"] = _pilot(pilot_dir)
     pack["sections"]["audit"] = _audit(audit_json)
+    if xling:
+        pack["sections"]["xling"] = _xling(xling, conf_min, margin_min)
     cmds = []
     if probs_path:
         cmds.append("python tools/service_pipeline.py --probs %s --conf %.2f --margin %.2f" % (probs_path, conf_min, margin_min))
@@ -117,6 +154,7 @@ def to_html(pack):
     arow = [["难度分层受支持", "是" if a.get("monotone") else ("否" if a.get("present") else "未提供")],
             ["easy−hard 差", ("%.2fpp" % a["spread_pp"]) if a.get("spread_pp") is not None else "-"],
             ["工具判定", (a.get("verdict") or "-") if a.get("present") else "-"]]
+
     h = ['<!doctype html><html lang="zh"><head><meta charset="utf-8">',
          '<title>YueJian Eval 评审包</title>',
          '<style>body{font-family:system-ui,sans-serif;margin:24px;max-width:980px}',
@@ -135,6 +173,15 @@ def to_html(pack):
              "".join("<tr><td>%s</td><td>%s</td></tr>" % (k, v) for k, v in prow) + "</table>")
     h.append("<h2>3. 数据审计</h2><table><tr><th>项</th><th>值</th></tr>" +
              "".join("<tr><td>%s</td><td>%s</td></tr>" % (k, v) for k, v in arow) + "</table>")
+    xl = pack["sections"].get("xling")
+    if xl:
+        h.append("<h3>3b. 跨语言切片（阈值须按语言各自标定）</h3>")
+        h.append("<table><tr><th>切片</th><th>n</th><th>tristate 准确率</th><th>二分类覆盖</th><th>二分类准确率</th>" +
+                 "<th>自动归档</th><th>覆盖</th><th>自动归档准确率</th></tr>" +
+                 "".join("<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>" %
+                          (x["name"], x["n"], x["model_acc"], x["binary_coverage"], x["binary_accuracy"],
+                           x["auto_n"], "%.1f%%" % (x["auto_coverage"] * 100), x["auto_acc"]) for x in xl) +
+                 "</table>")
     h.append("<h2>4. 未达成清单（不得宣称）</h2><table><tr><th>项</th><th>状态</th><th>原因</th></tr>" +
              "".join("<tr><td>%s</td><td>%s</td><td>%s</td></tr>" % (u["item"], u["status"], u["why"]) for u in pack["unverified"]) +
              "</table>")
@@ -153,9 +200,10 @@ def main(argv=None):
     ap.add_argument("--subject", action="append", default=[])
     ap.add_argument("--conf", type=float, default=0.90)
     ap.add_argument("--margin", type=float, default=0.50)
+    ap.add_argument("--xling", action="append", default=[], help="NAME=probs.jsonl cross-language slice (repeatable)")
     ap.add_argument("--out-dir", default="review")
     ns = ap.parse_args(argv)
-    pack = build(ns.probs, ns.data, ns.pilot, ns.audit, ns.subject, ns.conf, ns.margin)
+    pack = build(ns.probs, ns.data, ns.pilot, ns.audit, ns.subject, ns.conf, ns.margin, ns.xling)
     os.makedirs(ns.out_dir, exist_ok=True)
     jp = os.path.join(ns.out_dir, "review_pack.json")
     hp = os.path.join(ns.out_dir, "review_pack.html")
@@ -167,6 +215,7 @@ def main(argv=None):
                       "routing": pack["sections"].get("routing"),
                       "pilot_present": pack["sections"]["pilot"].get("present"),
                       "audit_present": pack["sections"]["audit"].get("present"),
+                      "xling": [x["name"] for x in pack["sections"].get("xling", [])],
                       "unverified": len(pack["unverified"])}, ensure_ascii=False, indent=2))
     return 0
 

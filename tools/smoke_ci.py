@@ -637,6 +637,23 @@ def main():
     print(f"PASS review_pack n={_pack['sections']['routing']['n']} "
           f"unverified={len(_pack['unverified'])} falsified={len(_pack['falsified_mechanisms'])} html=ok")
 
+    # --- gate: cross-language slice must expose that a Chinese threshold does not carry over ---
+    _yue = None
+    for _cand in (os.path.join("examples", "canto_legal", "canto_test360_probs.jsonl"),
+                  os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "canto_legal", "canto_test360_probs.jsonl")):
+        if os.path.exists(_cand):
+            _yue = _cand
+            break
+    if _yue:
+        _xp = _rp.build(xling=["zh=" + os.path.join("examples", "stress_tasks", "probs600.jsonl"),
+                               "yue=" + _yue])
+        _xs = {x["name"]: x for x in _xp["sections"]["xling"]}
+        assert _xs["zh"]["n"] == 600 and _xs["yue"]["n"] == 360, _xs
+        assert _xs["zh"]["auto_acc"] > _xs["yue"]["auto_acc"], _xs
+        assert "跨语言切片" in _rp.to_html(_xp)
+        print(f"PASS xling zh_auto={_xs['zh']['auto_n']}@{_xs['zh']['auto_acc']} "
+              f"yue_auto={_xs['yue']['auto_n']}@{_xs['yue']['auto_acc']}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 
