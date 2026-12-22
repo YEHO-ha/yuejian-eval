@@ -27,17 +27,19 @@ def _pred(row, labels):
     return order[max(range(len(probs)), key=lambda i: probs[i])]
 
 
-def compare_conditions(rows_a, rows_b, labels=DEFAULT_LABELS):
+def compare_conditions(rows_a, rows_b, labels=DEFAULT_LABELS, groups=None):
+    """groups: optional {id: group_name}; when given, the report also splits every metric by group."""
     a = {r["id"]: r for r in rows_a}
     b = {r["id"]: r for r in rows_b}
     ids = [i for i in a if i in b]
     if not ids:
         raise ValueError("no shared ids between the two prediction files")
 
-    def side(d):
-        pred = {i: _pred(d[i], labels) for i in ids}
-        gold = {i: (d[i].get("gold") or d[i].get("expected")) for i in ids}
-        known = [i for i in ids if gold[i] in labels]
+    def side(d, subset=None):
+        subset = ids if subset is None else subset
+        pred = {i: _pred(d[i], labels) for i in subset}
+        gold = {i: (d[i].get("gold") or d[i].get("expected")) for i in subset}
+        known = [i for i in subset if gold[i] in labels]
         acc = round(sum(pred[i] == gold[i] for i in known) / len(known), 4) if known else None
         per = {}
         for c in labels:
@@ -54,7 +56,7 @@ def compare_conditions(rows_a, rows_b, labels=DEFAULT_LABELS):
         "a_wrong_b_right": sum(1 for i in known if pa[i] != ga[i] == pb[i]),
         "both_wrong": sum(1 for i in known if pa[i] != ga[i] and pb[i] != gb[i]),
     }
-    return {
+    rep = {
         "n_common": len(ids),
         "a": sa,
         "b": sb,
@@ -63,6 +65,23 @@ def compare_conditions(rows_a, rows_b, labels=DEFAULT_LABELS):
         "transitions": trans,
         "asymmetry": trans["a_right_b_wrong"] - trans["a_wrong_b_right"],
     }
+    if groups:
+        by = {}
+        for g in sorted({groups.get(i) for i in ids}):
+            if g is None:
+                continue
+            sub = [i for i in ids if groups.get(i) == g]
+            _, _, ga2 = side(a, sub)
+            _, _, gb2 = side(b, sub)
+            by[str(g)] = {
+                "n": ga2["n"], "a_acc": ga2["acc"], "b_acc": gb2["acc"],
+                "delta_pp": round((gb2["acc"] - ga2["acc"]) * 100, 2)
+                if ga2["acc"] is not None and gb2["acc"] is not None else None,
+                "a_right_b_wrong": sum(1 for i in sub if pa[i] == ga[i] != pb[i]),
+                "a_wrong_b_right": sum(1 for i in sub if pa[i] != ga[i] == pb[i]),
+            }
+        rep["by_group"] = by
+    return rep
 
 
 def render_md(rep, title="跨条件一致性探针"):
@@ -81,6 +100,14 @@ def render_md(rep, title="跨条件一致性探针"):
         "转移表：两边都对 %d / A 对 B 错 **%d** / A 错 B 对 **%d** / 两边都错 %d" % (
             t["both_right"], t["a_right_b_wrong"], t["a_wrong_b_right"], t["both_wrong"]), "",
         "> 读法：不对称度显著为正说明「换条件后单向掉分」，不是随机波动。"]
+    if rep.get("by_group"):
+        lines += ["", "| 分组 | n | A 准确率 | B 准确率 | Δ pp | A 对 B 错 | A 错 B 对 |",
+                  "|---|---:|---:|---:|---:|---:|---:|"]
+        for g, v in rep["by_group"].items():
+            f = lambda x: "—" if x is None else "%.4f" % x
+            d = "—" if v["delta_pp"] is None else "%+.2f" % v["delta_pp"]
+            lines.append("| %s | %d | %s | %s | %s | %d | %d |" % (
+                g, v["n"], f(v["a_acc"]), f(v["b_acc"]), d, v["a_right_b_wrong"], v["a_wrong_b_right"]))
     return "\n".join(lines) + "\n"
 
 
@@ -91,8 +118,12 @@ def main(argv=None):
     ap.add_argument("--out")
     ap.add_argument("--md")
     ap.add_argument("--title", default="跨条件一致性探针")
+    ap.add_argument("--meta", help="optional JSONL {id, group} to break every metric down by group")
     args = ap.parse_args(argv)
-    rep = compare_conditions(_load(args.a), _load(args.b))
+    groups = None
+    if args.meta:
+        groups = {r["id"]: r.get("group") for r in _load(args.meta) if r.get("id")}
+    rep = compare_conditions(_load(args.a), _load(args.b), groups=groups)
     print(json.dumps(rep, ensure_ascii=False, indent=2))
     if args.out:
         json.dump(rep, open(args.out, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
