@@ -2,6 +2,26 @@
 
 一行一件实物；只记录**真实构建并实际验证过**的产物。回执文件在 `dist/`（不入库，SHA 见下）。
 
+## 0.3.5 — 2026-12-22（W02 真实 Span 适配）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.3.5（`pyproject.toml` / `yuejian_eval.__version__`） |
+| 单元测试 | **280 passed**（本机 CPython 3.12） |
+| smoke | **25 门全绿**（新增 span-probe 门） |
+| wheel | `yuejian_eval-0.3.5-py3-none-any.whl`，**109,961 B** |
+| wheel SHA256 | `abd0b1d52d3402726ebd77cd7284bb017a7b3cf6f41336d1ffcc0fdef7850ad1` |
+| 干净 venv 安装 | `%TEMP%\w035venv`，`pip install --no-index --no-deps --find-links dist yuejian-eval` → `version 0.3.5`；`span_probe score` 在**未安装 torch** 的环境跑通（torch 为可选依赖，惰性导入） |
+
+### 内容（W02）
+- 新增 `span_backend.py`（`HFCharSpanBackend` + `char_span_prf` + `validate_spans` + `merge_token_predictions`），
+  输出**原文 Unicode code point 半开**字符坐标，`answer[start:end] == text` 逐条断言；失败显式 `status="failed"`，不猜。
+- 新增 `tools/span_probe.py`（`check` / `score`）：固定分母、unknown/failed 单列、**clean 行误报行数**单列、按 source 分组。
+- 新增 `examples/span_w02/`（30 条工程样本：19 条注入错误 + 11 条干净；zh 27 / yue 3）与中文 QA prompt 模板。
+- 真实模型验证：`lettucedect-v2-mmbert-base`（`ModernBertForTokenClassification`）30/30 completed、0 failed、
+  micro **P .9365 / R .8082 / F1 .8676**、clean 误报 **0/11**、最弱=短数字跨度（R .476）。详见 `docs/CASE_STUDIES.md §20`。
+- 限制：样本是**工程构造**（注入错误片段），非自然/人工金标；单模型单次；只证明工作台**接入与坐标正确性**，不代表自然中文定位已解决。
+
 ## 0.3.4 — 2026-12-22
 
 | 项 | 值 |

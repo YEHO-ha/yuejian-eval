@@ -310,6 +310,21 @@ def main():
     assert all(r["n"] >= 5 for r in srep["per_category"]), srep
     print(f"PASS stress_kit pairs={vrep['n_pairs']} cats={len(vrep['per_category'])} unknown={srep['unknown']}")
 
+    # W02 gate: shipped real-span sample set is valid, and char-span scoring keeps a fixed denominator
+    from span_backend import char_span_prf, validate_spans
+    from tools import span_probe as sp_mod
+    span_rows = sp_mod._load(ROOT / "examples" / "span_w02" / "spans_w02_samples.jsonl")
+    srep2 = sp_mod.check(span_rows)
+    assert srep2["ok"], srep2["problems"]
+    assert len(span_rows) >= 30, len(span_rows)
+    preds = {r["id"]: {"status": "completed",
+                       "spans": [{"start": s, "end": e, "text": r["answer"][s:e]}
+                                 for s, e in r["gold_spans"]]} for r in span_rows[:-1]}
+    pout = char_span_prf(span_rows, preds)
+    assert pout["n_rows"] == len(span_rows) and pout["unknown"] == 1, pout
+    assert pout["precision"] == 1.0, pout
+    print(f"PASS span_probe rows={srep2['n_rows']} sources={len(srep2['sources'])} unknown={pout['unknown']} f1={pout['f1']}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

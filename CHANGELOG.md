@@ -2,6 +2,14 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.3.5 — 2026-12-22
+### Real span localization (W02)
+- `span_backend.py`: `HFCharSpanBackend` — optional-dependency (lazy torch/transformers) adapter for any HF token-classification model; emits **character spans on the original answer in Unicode code point half-open** coordinates, always validated (`answer[start:end] == text`, in-range, sorted, non-overlapping); failures are `status="failed"` with a reason, never guessed. `char_span_prf` gives character-level micro P/R/F1 with a **fixed denominator**, `unknown`/`failed` and **clean-row false alarms** broken out, plus per-source stats.
+- `tools/span_probe.py`: `check` (gold set validation: ids, bounds, codepoint text match, whitespace spans) and `score` commands.
+- `examples/span_w02/`: 30 engineered samples (19 with injected number/entity/time/negation errors, 11 clean; zh 27 / yue 3) + the Chinese QA prompt template.
+- Verified with a real model (`lettucedect-v2-mmbert-base` = `ModernBertForTokenClassification`): 30/30 completed, 0 failed, micro **P .937 / R .808 / F1 .868**, clean false-alarm **0/11**; weakest = short numeric spans (recall .476).
+- 13 new tests (280 total); `smoke_ci.py` gains a **span-probe gate** (25 gates). `docs/CASE_STUDIES.md §20`.
+
 ## 0.3.4 — 2026-12-22
 ### Annotation kit (human 3-class gold)
 - `tools/annotate_kit.py`: `sample` (stratified by label, uncertainty-first when `--probs` given), `check` (completeness/confidence validation), `kappa` (Cohen's κ + per-class agreement + interpretation). `docs/ANNOTATION_PROTOCOL.md` with decision-order rules and κ thresholds. 7 tests (140 total).

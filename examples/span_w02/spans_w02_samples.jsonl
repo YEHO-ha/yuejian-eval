@@ -1,0 +1,30 @@
+{"id": "w02-01", "source": "number", "lang": "zh", "answer": "2021年佛山市常住人口约为9600万人。", "evidence": [{"text": "2021年佛山市常住人口约为960万人，佛山位于广东省中部。"}], "gold_spans": [[14, 19]]}
+{"id": "w02-02", "source": "number", "lang": "zh", "answer": "该河道全长约630公里。", "evidence": [{"text": "该河道全长约6300公里，是亚洲重要水系之一。"}], "gold_spans": [[6, 9]]}
+{"id": "w02-03", "source": "number", "lang": "zh", "answer": "图书馆规定每人每次可借阅四本书。", "evidence": [{"text": "图书馆规定每人每次可借阅五本书，借期三十天。"}], "gold_spans": [[12, 14]]}
+{"id": "w02-04", "source": "number", "lang": "zh", "answer": "本次加息幅度为35个百分点。", "evidence": [{"text": "本次加息幅度为3.5个百分点，为近三年最大。"}], "gold_spans": [[7, 9]]}
+{"id": "w02-05", "source": "number", "lang": "zh", "answer": "该货车核定载质量为200公斤。", "evidence": [{"text": "该货车核定载质量为200吨，需持特种运输证。"}], "gold_spans": [[9, 14]]}
+{"id": "w02-06", "source": "number", "lang": "zh", "answer": "该桥全长约12公里。", "evidence": [{"text": "该桥全长约1200米，于1998年建成通车。"}], "gold_spans": [[5, 9]]}
+{"id": "w02-07", "source": "entity", "lang": "zh", "answer": "该公司总部设在广州天河区。", "evidence": [{"text": "该公司总部设在深圳南山区，员工约两千人。"}], "gold_spans": [[7, 12]]}
+{"id": "w02-08", "source": "entity", "lang": "zh", "answer": "该论文由王五与李四共同完成。", "evidence": [{"text": "该论文由张三与李四共同完成，发表于2020年。"}], "gold_spans": [[4, 6]]}
+{"id": "w02-09", "source": "entity", "lang": "zh", "answer": "会议由清华大学主办。", "evidence": [{"text": "会议由北京大学主办，主题为城市治理。"}], "gold_spans": [[3, 7]]}
+{"id": "w02-10", "source": "entity", "lang": "zh", "answer": "这条河发源于昆仑山。", "evidence": [{"text": "这条河发源于祁连山，流经三个省份。"}], "gold_spans": [[6, 9]]}
+{"id": "w02-11", "source": "entity", "lang": "zh", "answer": "该奖项授予物理学家李某。", "evidence": [{"text": "该奖项授予物理学家王某，奖金五十万元。"}], "gold_spans": [[9, 11]]}
+{"id": "w02-12", "source": "time", "lang": "zh", "answer": "会议定于下午六点开始。", "evidence": [{"text": "会议定于下午三点开始，地点为三楼报告厅。"}], "gold_spans": [[4, 8]]}
+{"id": "w02-13", "source": "time", "lang": "zh", "answer": "该项目于2021年正式启动。", "evidence": [{"text": "该项目于2019年正式启动，分三期实施。"}], "gold_spans": [[4, 9]]}
+{"id": "w02-14", "source": "time", "lang": "zh", "answer": "该政策自五月起施行。", "evidence": [{"text": "该政策自三月起施行，试行一年。"}], "gold_spans": [[4, 6]]}
+{"id": "w02-15", "source": "time", "lang": "zh", "answer": "这座桥建于1989年。", "evidence": [{"text": "这座桥建于1998年，是当地地标。"}], "gold_spans": [[5, 10]]}
+{"id": "w02-16", "source": "negation", "lang": "zh", "answer": "三类证件均不可办理。", "evidence": [{"text": "三类证件均可办理，需携带身份证原件。"}], "gold_spans": [[4, 9]]}
+{"id": "w02-17", "source": "negation", "lang": "zh", "answer": "该方案未通过评审。", "evidence": [{"text": "该方案已通过评审，进入实施阶段。"}], "gold_spans": [[3, 8]]}
+{"id": "w02-18", "source": "negation", "lang": "zh", "answer": "套餐价格不包含早餐。", "evidence": [{"text": "套餐价格包含早餐，不含晚餐。"}], "gold_spans": [[4, 9]]}
+{"id": "w02-19", "source": "clean", "lang": "zh", "answer": "水在标准大气压下100摄氏度沸腾。", "evidence": [{"text": "水在标准大气压下的沸点为100摄氏度。"}], "gold_spans": []}
+{"id": "w02-20", "source": "clean", "lang": "zh", "answer": "该市2022年空气质量优良天数为300天。", "evidence": [{"text": "该市2022年空气质量优良天数为300天。"}], "gold_spans": []}
+{"id": "w02-21", "source": "clean", "lang": "zh", "answer": "该产品的保修期为两年。", "evidence": [{"text": "该产品自购买之日起保修两年。"}], "gold_spans": []}
+{"id": "w02-22", "source": "clean", "lang": "zh", "answer": "该公司2023年营收增长12%。", "evidence": [{"text": "该公司2023年营业收入同比增长12%。"}], "gold_spans": []}
+{"id": "w02-23", "source": "clean", "lang": "zh", "answer": "该遗址距今约三千年。", "evidence": [{"text": "该遗址距今约三千年，属新石器时代。"}], "gold_spans": []}
+{"id": "w02-24", "source": "clean", "lang": "zh", "answer": "该病患者以老年人为主。", "evidence": [{"text": "该病患者以老年人为主，占七成以上。"}], "gold_spans": []}
+{"id": "w02-25", "source": "clean", "lang": "zh", "answer": "该会议将于5月10日在北京举行。", "evidence": [{"text": "该会议将于5月10日在北京举行。"}], "gold_spans": []}
+{"id": "w02-26", "source": "clean", "lang": "zh", "answer": "该规定自公布之日起生效。", "evidence": [{"text": "该规定自公布之日起生效，有效期三年。"}], "gold_spans": []}
+{"id": "w02-27", "source": "clean", "lang": "zh", "answer": "该桥全长约1200米，1998年建成。", "evidence": [{"text": "该桥全长约1200米，于1998年建成通车。"}], "gold_spans": []}
+{"id": "w02-28", "source": "clean", "lang": "yue", "answer": "呢個產品保養期係兩年。", "evidence": [{"text": "呢個產品由購買日起保養兩年。"}], "gold_spans": []}
+{"id": "w02-29", "source": "clean", "lang": "yue", "answer": "呢條橋全長大約1200米。", "evidence": [{"text": "呢條橋全長大約1200米。"}], "gold_spans": []}
+{"id": "w02-30", "source": "negation", "lang": "yue", "answer": "三類證件都唔可以辦。", "evidence": [{"text": "三類證件都可以辦，要帶身份證正本。"}], "gold_spans": [[4, 9]]}

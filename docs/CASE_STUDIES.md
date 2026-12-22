@@ -354,3 +354,36 @@ flip on wording), while **dropping a necessary limiting clause is still read as 
 same insufficiency weakness seen on the relation line, now reproduced on controlled probes. Caveats: engineered
 fixtures (not a natural reference), one model/one seed, 6 pairs per class (one pair = 16.7pp), and no human labels
 so it does not substitute for the G5 κ work.
+
+## 20. Real span localization: optional native backend + codepoint-safe scoring (`span_backend.py`, `tools/span_probe.py`)
+`span_backend.HFCharSpanBackend` wraps any HF **token-classification** model (verified on `lettucedect-v2-mmbert-base`,
+i.e. `ModernBertForTokenClassification`) and turns token predictions into **character spans on the original answer**
+in Unicode **code point half-open** coordinates. torch/transformers stay an optional dependency (lazy `_load()`), so a
+CPU-only offline install still imports and runs everything else. Spans are always validated (`answer[start:end] == text`,
+in range, sorted, non-overlapping); a sample the model cannot process is `status="failed"` with a reason — never a
+guessed span. Adjacent positive tokens merge when their ranges touch.
+
+Scoring (`tools/span_probe.py score`) is character-level micro P/R/F1 with a **fixed denominator** (every gold row),
+`unknown` (no prediction) and `failed` reported separately, plus `clean_rows` / `clean_false_alarm_rows` so a
+"no-error" answer cannot be scored as free precision. Also reports per-`source` breakdown.
+
+Verification on this machine (30 engineered Chinese samples, 19 with an injected error, 11 clean; zh 27 / yue 3):
+real H0 inference on GPU, 30/30 completed, 0 failed, 17 spans:
+
+| source | n | gold chars | pred chars | P | R | F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| number | 6 | 21 | 10 | 1.000 | .476 | .645 |
+| entity | 5 | 16 | 16 | .813 | .813 | .813 |
+| time | 4 | 16 | 16 | 1.000 | 1.000 | 1.000 |
+| negation | 4 | 20 | 21 | .952 | 1.000 | .976 |
+| clean | 11 | 0 | 0 | — | — | — (false-alarm rows 0/11) |
+| **micro** | 30 | 73 | 63 | **.937** | **.808** | **.868** |
+
+Reading: date/time and polarity errors are localized well, entity swaps partly, and **short numeric errors are the weak
+spot (recall .48)** — consistent with the relation line's number-blindness. No span was emitted on any of the 11 clean
+answers (false-alarm rate 0/11). This also proves the codepoint path end to end: every returned span satisfies
+`answer[start:end] == span.text`, including a Cantonese sample.
+
+Caveats: samples are **engineered** (injected error strings), not a natural/gold annotation set; one model, one run,
+30 rows, 5 source buckets; the localizer's own English benchmark numbers are a different task. The adapter is a
+*capability* proof for the workbench, not a claim that natural Chinese character localization is solved.
