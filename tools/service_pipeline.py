@@ -384,7 +384,7 @@ def main(argv=None):
     ap.add_argument("--plan", action="store_true", help="print ranked operating plans")
     ap.add_argument("--target", type=float, help="accuracy target for --plan")
     ap.add_argument("--budget", type=float, help="max human work fraction for --plan")
-    ap.add_argument("--sweep", action="store_true", help="print coverage-accuracy frontier at 90/95/97/98% targets")
+    ap.add_argument("--sweep", action="store_true", help="print coverage-accuracy frontier at 90/95/97/98%% targets")
     ap.add_argument("--config", help="scenario config JSON (see tools/service_config.py); runs every scenario instead of --probs")
     ap.add_argument("--out-dir", help="with --config: write one JSON (+ HTML when --html) per scenario here")
     ap.add_argument("--data", help="raw rows JSONL (id/claim/evidence) for --conflict-queue")
