@@ -89,7 +89,7 @@ No single checkpoint wins in every regime. Measured (real GPU, official CFEVER t
 
 | Scenario | Model | How | Result |
 |---|---|---|---|
-| **Tristate** (must detect insufficient) | **g18b** (semi-natural, insuff 35%) | raw argmax | semi-natural tristate acc **.696±.007**, macro .656 |
+| **Tristate** (must detect insufficient) | **g22** (all 13451 rel + 10078 legal insuff, 39%) | raw argmax; optional `prior_adjust --priors .333,.231,.435 --tau 1.5` | dev2 semi-natural **.828±.006** (g18b .806); n03_v2 .861±.009; n03_v1 .852±.009; n03_v2b .773±.008 |
 | Tristate, Cantonese legal-insuff priority | **g18** (insuff 50%) | raw argmax | canto hard legal **.848±.015** |
 | **Binary** relation (best) | **g17** | `tools/prior_adjust.py --insuff-prior 0.1` | test acc **.8752±.0065** (+1.74pp over v4) |
 | Binary, single model for both | g18b | `--insuff-prior 0.05` | test acc .859±.004 |
@@ -97,6 +97,8 @@ No single checkpoint wins in every regime. Measured (real GPU, official CFEVER t
 | Multi-language | per-language model | `tools/compose.py` | compose demo acc .9201 |
 
 Caveats: semi-natural tristate dev (same-page real alternate sentences, Jaccard≤.10, 75.2% coverage) is **constructed pairing**, not human tristate gold; single domain (zh Wikipedia); no natural Cantonese gold. **Do not claim beyond-native or Cantonese qualification.** Binary/tristate numbers are official-test (real) and semi-natural respectively — keep the distinction.
+
+Tristate scaling note (r154/r155): moving from g18b (10.9k rows) to g22 (25.6k rows: **all** 13451 rel + 10078 legal insuff, 39% insuff, 1370 steps) improved **all four** tristate devs (+1.7–2.4pp, 3 seeds) and binary (+0.5pp). Raising the insuff share to 45% (g23) **hurt** every tristate set (−1 to −2pp) — do not go past ~40%. Longer training (g24, 2000 steps) was mixed (+0.6pp dev2, +1.7pp n03_v2b, −0.5pp n03_v1) and still single-seed. Residual error is supports/refutes confusion, not insufficient detection (insuff recall 92–97%).
 
 ## 13. Decoding mode matters (r148/r149) — read before reporting any accuracy
 
