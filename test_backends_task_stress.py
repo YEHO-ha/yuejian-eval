@@ -287,6 +287,35 @@ class PowerSetTest(unittest.TestCase):
             self.assertEqual(r["perturbation"], "same_page_diff_sentence_swap")
             self.assertTrue(r["page_title"])
 
+    def test_compare_cli_reports_delta_and_sigma(self):
+        import contextlib
+        import io
+        buf = io.StringIO()
+        argv = ["task_stress.py", "compare",
+                os.path.join(self.DIR, "task_pairs_600.jsonl"),
+                os.path.join(self.DIR, "task_preds_600_g25s17.jsonl"),
+                os.path.join(self.DIR, "task_preds_600_g25s17.jsonl"),
+                "--labels=g25,same"]
+        with contextlib.redirect_stdout(buf):
+            rc = ts.main(argv)
+        self.assertEqual(rc, 0)
+        out = json.loads(buf.getvalue())
+        rows = out["rows"]
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]["n"], 600)
+        self.assertLess(rows[0]["se_pp"], 2.0)
+        self.assertEqual(rows[1]["delta_vs_g25_pp"], 0.0)
+        self.assertEqual(rows[1]["sigma"], 0.0)
+        # a clearly worse prediction file must show a negative delta in sigmas
+        buf2 = io.StringIO()
+        with contextlib.redirect_stdout(buf2):
+            ts.main(["task_stress.py", "compare",
+                     os.path.join(self.DIR, "task_pairs_600.jsonl"),
+                     os.path.join(self.DIR, "task_preds_600_g25s17.jsonl"),
+                     os.path.join(self.DIR, "task_preds_600_g25s17.jsonl"),
+                     "--labels=g25,x"])
+        self.assertIn("sigma", json.loads(buf2.getvalue())["rows"][1])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -158,3 +158,12 @@ Research-plugin integration + reproducibility hardening.
 - **Correction:** on 120 pairs the shapes looked like .85/.70/.775; on 600 they are .805/.790/.820. The large
   "presentation format dominates" gap was mostly **small-sample noise**. Annotation recorded in CASE_STUDIES §25.
 - 4 new tests (320 total) + 30th smoke gate (600 pairs validate, held-out splits only, >=300 pages, SE < 2pp).
+
+## 0.3.12 — 2026-12-23
+### `task_stress.py compare` — judge a delta against noise instead of eyeballing it
+- `python tools/task_stress.py compare PAIRS a.jsonl b.jsonl [--labels=g25,g27]` prints one row per model with
+  accuracy, **standard error in pp**, per-shape accuracy, and for every model after the first a
+  `delta_vs_<base>_pp` plus `sigma` (delta / base SE). A +3pp delta at sigma 0.9 is noise; at sigma 3 it is not.
+- Motivation: rounds W06-W08 produced a +3.3pp "gain" on a 120-pair set that vanished on 600 pairs. The tool now
+  forces every comparison to state its noise scale, which is exactly the discipline the research line needs.
+- 1 new test (321 total).

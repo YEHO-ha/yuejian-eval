@@ -2,7 +2,7 @@
 
   python tools/task_stress.py check  examples/stress_tasks/task_pairs.jsonl
   python tools/task_stress.py score  examples/stress_tasks/task_pairs.jsonl preds.jsonl
-  python tools/task_stress.py run    examples/stress_tasks/task_pairs.jsonl --backend cfg.json --out preds.jsonl
+  python tools/task_stress.py run    examples/stress_tasks/task_pairs.jsonl --backend cfg.json --out preds.jsonl`n  python tools/task_stress.py compare examples/stress_tasks/task_pairs_600.jsonl a.jsonl b.jsonl --labels=g25,g27
 
 `check` validates the pair set (ids, required fields, allowed labels, per-task coverage).
 `score` reports **per-task accuracy with a fixed denominator**: every pair counts, predictions
@@ -11,6 +11,7 @@ that are missing or `failed` are reported separately and count as wrong — neve
 one prediction record per pair, including failures with their reason.
 """
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -131,6 +132,35 @@ def main(argv=None):
             return 2
         preds = {r["id"]: r for r in _load(argv[3])}
         print(json.dumps(score(pairs, preds), ensure_ascii=False, indent=2))
+        return 0
+    if cmd == "compare":
+        # compare PAIRS preds1.jsonl [preds2.jsonl ...] [--labels name1,name2...]
+        # One row per model, plus the standard error so a delta can be judged against noise.
+        files, names = [], []
+        for a in argv[3:]:
+            if a.startswith("--labels="):
+                names = [n.strip() for n in a.split("=", 1)[1].split(",") if n.strip()]
+            elif a.startswith("--labels"):
+                continue
+            else:
+                files.append(a)
+        if not files:
+            print("compare needs at least one predictions jsonl")
+            return 2
+        names = names or [os.path.splitext(os.path.basename(f))[0] for f in files]
+        rows = []
+        for name, f in zip(names, files):
+            rep = score(pairs, {r["id"]: r for r in _load(f)})
+            n = rep["n"] or 1
+            se = (rep["accuracy"] * (1 - rep["accuracy"]) / n) ** 0.5
+            rows.append({"model": name, "accuracy": rep["accuracy"], "correct": rep["correct"], "n": rep["n"],
+                         "se_pp": round(se * 100, 2),
+                         "per_task": {k: v["accuracy"] for k, v in rep["per_task"].items()}})
+        base = rows[0]
+        for r in rows[1:]:
+            r["delta_vs_" + base["model"] + "_pp"] = round((r["accuracy"] - base["accuracy"]) * 100, 2)
+            r["sigma"] = round((r["accuracy"] - base["accuracy"]) / (base["se_pp"] / 100), 2) if base["se_pp"] else None
+        print(json.dumps({"pairs": pairs[0].get("id", "")[:0] or len(pairs), "rows": rows}, ensure_ascii=False, indent=2))
         return 0
     if cmd == "run":
         backend, out = None, None

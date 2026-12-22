@@ -137,3 +137,11 @@
 | 新增数据 | `examples/stress_tasks/task_pairs_600.jsonl`：600 对（每形态 200；sup240/ref210/insuff150），**CFEVER dev+test 页**（412/188），363 个页面，与 train 页集不相交 |
 | 基线 | g25 s17：**总体 .805（483/600）**，SE 1.62pp；qa .805 / summary .790 / table .820 |
 | 更正 | n=120 时看到的 .85/.70/.775 形态差，在 n=600 下收敛为 .805/.790/.820 —— 大差距主要是小样本噪声 |
+## 0.3.12 — 2026-12-23（compare：把增益放到噪声尺度上看）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.3.12 |
+| 单元测试 | **321 passed**；smoke 30 门不变 |
+| 新增 | `task_stress.py compare PAIRS a.jsonl b.jsonl [--labels=a,b]`：每模型一行 accuracy / **SE(pp)** / 逐形态，非基准模型另给 `delta_vs_<base>_pp` 与 **sigma**（delta÷基准SE） |
+| 由来 | W06–W08 曾在 120 对集上得到 +3.3pp「增益」，600 对下消失；工具强制每次比较都报噪声尺度 |
