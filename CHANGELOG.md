@@ -2,6 +2,10 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.3.4 — 2026-12-22
+### Annotation kit (human 3-class gold)
+- `tools/annotate_kit.py`: `sample` (stratified by label, uncertainty-first when `--probs` given), `check` (completeness/confidence validation), `kappa` (Cohen's κ + per-class agreement + interpretation). `docs/ANNOTATION_PROTOCOL.md` with decision-order rules and κ thresholds. 7 tests (140 total).
+
 ## 0.3.3 — 2026-12-22
 ### Data audit tool
 - `tools/audit_data.py`: duplicate ids, missing fields, label balance/imbalance, evidence-length stats, near-duplicate (3-gram signature) detection, one-line `verdict`; handles `evidence` as string or list-of-{text}. `test_audit_data` (6 tests). `tools/smoke_ci.py` gains a **data-audit gate** (8 gates total).

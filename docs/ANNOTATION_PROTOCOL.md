@@ -1,0 +1,48 @@
+# 三态证据关系人工标注协议（V1）
+
+用于构建「支持 / 反驳 / 不足」三分类的**人工金标**。目的：解决自动构造（重叠度、模型判定）在 supports↔insufficient 边界上的失败（V9 r114/r115/r119/r120）。
+
+## 1. 任务定义
+给定 `claim`（声明）与 `evidence`（证据句/段），判断证据对声明的支持状态：
+
+| 标签 | 定义 | 判据 |
+|---|---|---|
+| `supports` | 证据足以**推出/印证**声明的主要事实 | 覆盖声明核心谓词与关键实体；无需外部常识补足 |
+| `refutes` | 证据足以**否定**声明的主要事实 | 与声明核心事实矛盾（数值、主体、时间、方向等） |
+| `insufficient` | 证据**不足以**判定成立与否 | 只涉部分实体/部分信息、主题相关但未覆盖核心事实、或完全不相关 |
+
+## 2. 判定顺序（必须按序，避免歧义）
+1. 先找声明**核心事实**（主体 + 谓词 + 关键限定：时间/数值/方向）。
+2. 若证据与该核心事实**矛盾** → `refutes`。
+3. 若证据**完整覆盖**核心事实并可据此确认 → `supports`。
+4. 其余一律 `insufficient`（含「部分支撑」「相关但未覆盖核心」「无从判断」）。
+
+## 3. 边界规则（重点）
+- **部分支撑 ≠ 支持**：证据只覆盖声明的部分要素（如只说了主体，没说事件）→ `insufficient`。
+- **主题相关 ≠ 支持**：同页、同主题但不涉声明事实 → `insufficient`。
+- **推断链 ≤ 1 步**：需要两步以上常识或外部知识才能判定 → `insufficient`（不要脑补）。
+- 数值/日期/正反方向只要有一处与声明不符且涉及核心事实 → `refutes`。
+- 证据含声明的核心事实但缺少关键限定（如「某年」没说）→ 视缺失限定是否影响成立：影响 → `insufficient`；不影响 → `supports`。
+
+## 4. 置信度
+每条给 `confidence`：1=勉强、2=较确定、3=确定。用于后续分歧仲裁与加权。
+
+## 5. 标注格式（JSONL，一行一条）
+```json
+{"id":"...","claim":"...","evidence":"...","gold":"supports|refutes|insufficient（可选）","label":null,"confidence":null,"note":"","annotator":""}
+```
+- 只填 `label/confidence/note/annotator`，**不要改 claim/evidence**。
+- 完成后 `label` 必填，`confidence` 建议填。
+
+## 6. 质量流程
+1. 抽样：`python tools/annotate_kit.py sample --data X.jsonl --n 200 --probs probs.jsonl --out pilot.jsonl`
+   （有 `--probs` 时优先抽**模型最不确定**的样本，直击边界）。
+2. 双人独立标注 A/B。
+3. `python tools/annotate_kit.py kappa --a A.jsonl --b B.jsonl`
+   - κ ≥ 0.8 良好；0.6–0.8 可接受；< 0.6 需修订协议后重标。
+4. `python tools/annotate_kit.py check --file A.jsonl` 检查完整性。
+5. 分歧仲裁：第三人裁决或协议讨论，记录 `note`。
+
+## 7. 验收门槛（试点）
+- 试点 n=200：κ ≥ 0.6 才扩量；扩量后再训三态模型，与 g18b（.696±.007）对比。
+- 评测集与训练集**必须同一「不足」定义**（这是 r120 的核心教训）。

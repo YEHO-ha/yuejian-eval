@@ -1,0 +1,163 @@
+"""Human-annotation kit for 3-class evidence relation (supports / refutes / insufficient).
+
+Three subcommands:
+  sample   --data samples.jsonl --n 200 --seed 17 --out pilot.jsonl [--probs probs.jsonl]
+           Stratified sampling by gold label; if --probs given, prefer *uncertain* items
+           (small top-2 probability margin) so the pilot targets the real boundary.
+  check    --file annotation.jsonl    Validate completeness + list missing labels.
+  kappa    --a annotator_a.jsonl --b annotator_b.jsonl   Cohen's kappa + per-class agreement.
+
+Annotation record: {"id","claim","evidence","gold"(optional),"label"(null|supports|refutes|insufficient),
+                    "confidence"(1-3 optional),"note"(optional),"annotator"(optional)}
+Torch-free. See docs/ANNOTATION_PROTOCOL.md for the labeling rules.
+"""
+import argparse
+import collections
+import json
+import random
+
+LABELS = ("supports", "refutes", "insufficient")
+
+
+def _load(path):
+    rows = []
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if line:
+                rows.append(json.loads(line))
+    return rows
+
+
+def _gold(r):
+    if r.get("gold"):
+        return r["gold"]
+    if r.get("label"):  # unlabeled gold in some inputs
+        return r["label"]
+    ref = r.get("reference") or {}
+    return ref.get("relation") if isinstance(ref, dict) else None
+
+
+def sample(rows, n=200, seed=17, probs=None, uncertain_frac=0.5):
+    """Return n sampled rows; half (by default) chosen from the most uncertain items if probs given."""
+    rnd = random.Random(seed)
+    by_label = collections.defaultdict(list)
+    for r in rows:
+        by_label[_gold(r) or "<none>"].append(r)
+    picked = []
+    if probs:
+        pmap = {p["id"]: p.get("probs") for p in probs}
+        def margin(r):
+            p = pmap.get(r.get("id"))
+            if not p or len(p) < 2:
+                return 1.0
+            s = sorted(p, reverse=True)
+            return s[0] - s[1]
+        uncertain = sorted([r for r in rows if r.get("id") in pmap], key=margin)
+        k = int(round(n * uncertain_frac))
+        picked.extend(uncertain[:k])
+    remain = n - len(picked)
+    labels = list(by_label)
+    rnd.shuffle(labels)
+    i = 0
+    while len(picked) < n and any(by_label.values()):
+        lab = labels[i % len(labels)]
+        bucket = by_label[lab]
+        if bucket:
+            picked.append(bucket.pop(rnd.randrange(len(bucket))))
+        i += 1
+    ids = {r.get("id") for r in picked}
+    # de-dup preserve order
+    out, seen = [], set()
+    for r in picked:
+        key = r.get("id") or id(r)
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(dict(r))
+    return out[:n]
+
+
+def check(rows):
+    missing = [r.get("id") for r in rows if r.get("label") not in LABELS]
+    bad_conf = [r.get("id") for r in rows if r.get("confidence") is not None and r["confidence"] not in (1, 2, 3)]
+    dist = collections.Counter(r.get("label") or "<none>" for r in rows)
+    return {"n": len(rows), "missing_or_invalid": len(missing), "bad_confidence": len(bad_conf),
+            "label_counts": dict(dist), "complete": not missing and not bad_conf}
+
+
+def _cohen(a_labels, b_labels):
+    n = len(a_labels)
+    if n == 0:
+        return 0.0
+    obs = sum(1 for x, y in zip(a_labels, b_labels) if x == y) / n
+    ca, cb = collections.Counter(a_labels), collections.Counter(b_labels)
+    exp = sum((ca[k] / n) * (cb[k] / n) for k in set(ca) | set(cb))
+    if exp >= 1.0:
+        return 1.0
+    return (obs - exp) / (1 - exp)
+
+
+def kappa(a, b):
+    amap = {r.get("id"): r.get("label") for r in a}
+    bmap = {r.get("id"): r.get("label") for r in b}
+    common = [i for i in amap if i in bmap and amap[i] in LABELS and bmap[i] in LABELS]
+    la = [amap[i] for i in common]
+    lb = [bmap[i] for i in common]
+    per = {}
+    for c in LABELS:
+        denom = sum(1 for x, y in zip(la, lb) if x == c or y == c)
+        agree = sum(1 for x, y in zip(la, lb) if x == y == c)
+        per[c] = round(agree / denom, 3) if denom else None
+    return {"n_common": len(common),
+            "observed_agreement": round(sum(1 for x, y in zip(la, lb) if x == y) / len(common), 4) if common else 0.0,
+            "cohen_kappa": round(_cohen(la, lb), 4),
+            "per_class_agreement": per,
+            "interpretation": _interpret(_cohen(la, lb)) if common else "no_overlap"}
+
+
+def _interpret(k):
+    if k >= 0.8:
+        return "good"
+    if k >= 0.6:
+        return "substantial"
+    if k >= 0.4:
+        return "moderate"
+    return "poor"
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="3-class relation annotation kit (sample/check/kappa).")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("sample")
+    s.add_argument("--data", required=True)
+    s.add_argument("--n", type=int, default=200)
+    s.add_argument("--seed", type=int, default=17)
+    s.add_argument("--probs")
+    s.add_argument("--out", required=True)
+    c = sub.add_parser("check")
+    c.add_argument("--file", required=True)
+    k = sub.add_parser("kappa")
+    k.add_argument("--a", required=True)
+    k.add_argument("--b", required=True)
+    args = ap.parse_args(argv)
+
+    if args.cmd == "sample":
+        rows = _load(args.data)
+        probs = _load(args.probs) if args.probs else None
+        picked = sample(rows, args.n, args.seed, probs)
+        for r in picked:
+            r.setdefault("label", None)
+        with open(args.out, "w", encoding="utf-8") as fh:
+            for r in picked:
+                fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+        print(json.dumps({"sampled": len(picked), "out": args.out}, ensure_ascii=False))
+    elif args.cmd == "check":
+        print(json.dumps(check(_load(args.file)), ensure_ascii=False, indent=2))
+    else:
+        print(json.dumps(kappa(_load(args.a), _load(args.b)), ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
