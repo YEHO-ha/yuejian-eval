@@ -288,6 +288,16 @@ def main():
     assert st2["verdict"] == "KAPPA_READY" and st2["pairwise_kappa"], st2
     print(f"PASS annotate_status empty={st['verdict']} filled={st2['verdict']}")
 
+    # cross-condition probe gate: one-sided degradation must be reported as positive asymmetry
+    from tools import xling_probe as xp_mod
+    pa = [{"id": "1", "probs": [0.9, 0.05, 0.05], "gold": "supports"},
+          {"id": "2", "probs": [0.1, 0.85, 0.05], "gold": "refutes"}]
+    pb = [{"id": "1", "probs": [0.9, 0.05, 0.05], "gold": "supports"},
+          {"id": "2", "probs": [0.8, 0.1, 0.1], "gold": "refutes"}]
+    xrep = xp_mod.compare_conditions(pa, pb)
+    assert xrep["delta_pp"] < 0 and xrep["asymmetry"] == 1, xrep
+    print(f"PASS xling_probe delta={xrep['delta_pp']}pp asym={xrep['asymmetry']}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 
