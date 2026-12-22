@@ -164,11 +164,13 @@ def pick_plan(rep, target, budget=None, rows=None):
     return fea[0] if fea else None
 
 
-def frontier(rows, targets=(0.9, 0.95, 0.97, 0.98)):
+def frontier(rows, targets=(0.9, 0.95, 0.97, 0.98), mode="argmax", table=None):
     """Coverage–accuracy frontier: max auto-archive coverage whose accuracy still meets each target.
 
     Rows are ranked by top-1 confidence (ties broken by margin); the best prefix accuracy is what an
-    auto-archive threshold buys. Returns {"targets": {...}, "grid": [[conf, coverage, acc], ...]}.
+    auto-archive threshold buys. `targets` walk the *sorted prefixes* (exact frontier); the optional
+    returned `table` is the discrete threshold grid produced by `archive_sweep.sweep`, so both tools
+    report the same two views (grid = deployable thresholds, prefixes = upper bound).
     """
     labeled = []
     for r in rows:
@@ -192,7 +194,12 @@ def frontier(rows, targets=(0.9, 0.95, 0.97, 0.98)):
                     res[str(t)] = {"coverage": round(cov, 4), "acc": round(acc, 4), "conf": round(c, 4)}
     for t in targets:
         res.setdefault(str(t), {"coverage": 0.0, "acc": None, "conf": None})
-    return {"n": n, "targets": res, "grid": grid[:: max(1, n // 50)]}
+    out = {"n": n, "targets": res, "grid": grid[:: max(1, n // 50)]}
+    if table is None:
+        from archive_sweep import sweep as _sweep
+        table = _sweep([r for r in rows if r.get("gold")], mode)["table"]
+    out["table"] = table
+    return out
 
 
 def _run_config(a):
@@ -216,7 +223,7 @@ def _run_config(a):
         rep.update({"mode": sc["mode"], "conf": sc["conf"], "margin": sc["margin"],
                     "tau": sc["tau"] if sc["priors"] else None, "title": sc["title"]})
         if a.sweep:
-            rep["frontier"] = frontier(rows)
+            rep["frontier"] = frontier(rows, mode=sc["mode"])
         combined["scenarios"][name] = rep
         au = rep["auto"]
         blocks.append({"type": "table", "title": sc["title"], "columns": ["指标", "数值"], "rows": [
@@ -289,7 +296,7 @@ def main(argv=None):
         if a.target is not None:
             rep["recommended"] = pick_plan(rep, a.target, a.budget, rows)
     if a.sweep:
-        rep["frontier"] = frontier(rows)
+        rep["frontier"] = frontier(rows, mode=a.mode)
     print(json.dumps(rep, ensure_ascii=False, indent=2))
     if a.out:
         with open(a.out, "w", encoding="utf-8") as fh:
