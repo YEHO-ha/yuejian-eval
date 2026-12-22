@@ -10,7 +10,7 @@ Audit JSONL, score external predictions and compare two runs locally. The demo p
 
 ## Start here · 从这里开始
 
-**[下载中英粤示例集 · 36 条 JSONL](data/examples.jsonl)** · [数据卡与署名](data/README.md) · [外部数据来源](data/SOURCES.md)
+**[下载中英粤示例集 · 36 条 JSONL](data/examples.jsonl)** · [数据卡与署名](data/README.md) · [外部数据来源](data/SOURCES.md) · **[10 分钟 Demo](docs/DEMO.md)** · [真实数据案例研究](docs/CASE_STUDIES.md)
 
 The public fixture contains four fictional scenarios in three languages. Change the evidence while keeping the answer fixed. The fixture is available under CC BY 4.0. Software and docs: [MIT](LICENSE).
 
