@@ -178,6 +178,15 @@ def main():
     assert dec(("supports", "refutes", "insufficient"), [0.2, 0.3, 0.5], "binary") == "refutes"
     print(f"PASS decode_consistency argmax={a_arg} binary={a_bin} n={len(drows)}")
 
+    # archive-sweep gate: coverage must fall as confidence rises; recommend() must be self-consistent
+    from tools.archive_sweep import sweep as as_sweep, recommend as as_rec
+    asw = as_sweep(list(_load_jsonl(EXH / "probs.jsonl")), "argmax")
+    covs = [r["coverage"] for r in asw["table"]]
+    assert covs == sorted(covs, reverse=True), "archive sweep coverage not monotone"
+    rec = as_rec(asw, 0.5)
+    assert rec is None or rec["auto_acc"] >= 0.5, "archive sweep recommend inconsistent"
+    print(f"PASS archive_sweep n={asw['n']} top_cov={covs[0]:.4f} recommended={rec is not None}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 
