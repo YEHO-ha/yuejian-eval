@@ -98,6 +98,13 @@ yuejian samples.jsonl --pairwise-stage1 ./m_stage1 --pairwise-stage2 ./m_stage2 
 | `smoke_ci.py` | 端到端自检门：评测流水线 + version_regression 门 + 均衡 stress 门 + offline report 门（`PASS offline_report inline_svg=True no_network=True`）。 |
 | `report_html.py` | JSON spec → **单文件离线 HTML**（内联 SVG 柱状图 + 表格，无 CDN/JS/网络，HTML 转义）。 |
 | `compose.py` | **按语种组合推理**：按样本 `lang` 路由到各单语种模型预测并统一评测（`--pred key=path --lang-map zh=zh,yue=yue`）。 |
+
+## Model routing guidance (from measured evidence, controlled synthetic)
+
+- **Single primary model is enough for most cases**: the zh-canto mixed model (g10) beats q15 on both general relation (acc 1.0 vs .966) and near-miss 3-class (acc .986 vs .773). **Do not add scenario/lang routing for its own sake** — it gives no general gain.
+- **Composition is capability-gap driven only**: use it when one language/metric is clearly weaker on a single model (e.g. q15 Cantonese hard-legal recall .59 → route Cantonese to g10/g11), or when inputs may be truncated/noisy (g11/g13 dominate partial/long evidence).
+- **No class-level/score stacking** (V7 decision: decision bias + overfit).
+- See `MODEL_CARD.md` §10–§11 for the checkpoint registry and composition usage.
 | `gen_report_demo.py` | 用真实示例指标生成 `examples/report_demo/`。 |
 | `stress_report.py` | 证据压力集 per-label P/R/F1 + macro + Wilson CI + 失衡标记。 |
 | `version_regression.py` | 两版预测对比：acc/macro、转移（fixed/regressed）、策略分层。 |
