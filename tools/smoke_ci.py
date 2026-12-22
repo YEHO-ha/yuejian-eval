@@ -281,6 +281,13 @@ def main():
     assert keyrec["gold"] == "supports", keyrec
     print("PASS annotate_blind blind_sheet=True key_separated=True")
 
+    # annotation-round status gate: empty sheets must report NEEDS_ANNOTATION with a blocker
+    st = ak_mod.status({"A": [{"id": "1", "label": None}], "B": [{"id": "1", "label": None}]})
+    assert st["verdict"] == "NEEDS_ANNOTATION" and st["blockers"], st
+    st2 = ak_mod.status({"A": [{"id": "1", "label": "supports"}], "B": [{"id": "1", "label": "supports"}]})
+    assert st2["verdict"] == "KAPPA_READY" and st2["pairwise_kappa"], st2
+    print(f"PASS annotate_status empty={st['verdict']} filled={st2['verdict']}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

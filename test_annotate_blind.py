@@ -94,6 +94,30 @@ class GoldFromBlindTest(unittest.TestCase):
         rep = json.load(open(o, encoding="utf-8"))
         self.assertEqual(sorted(rep["per_sheet"]), ["A", "B"])
         self.assertEqual(rep["per_sheet"]["B"]["observed_agreement"], 0.0)
+    def test_status_needs_annotation_then_ready(self):
+        empty = {"A": [{"id": "1", "label": None}], "B": [{"id": "1", "label": None}]}
+        rep = ak.status(empty)
+        self.assertEqual(rep["verdict"], "NEEDS_ANNOTATION")
+        self.assertTrue(rep["blockers"])
+        done = {"A": [{"id": "1", "label": "supports"}, {"id": "2", "label": "refutes"}],
+                "B": [{"id": "1", "label": "supports"}, {"id": "2", "label": "supports"}]}
+        rep2 = ak.status(done, [{"id": "1", "gold": "supports"}, {"id": "2", "gold": "refutes"}])
+        self.assertEqual(rep2["verdict"], "KAPPA_READY")
+        self.assertFalse(rep2["blockers"])
+        self.assertIn("A|B", rep2["pairwise_kappa"])
+        self.assertEqual(rep2["agreement_with_key"]["A"], 1.0)
+
+    def test_status_cli(self):
+        d = tempfile.mkdtemp(); sd = os.path.join(d, "s"); os.makedirs(sd)
+        k = os.path.join(d, "k.jsonl"); o = os.path.join(d, "st.json")
+        dump(k, [{"id": "1", "gold": "supports"}])
+        dump(os.path.join(sd, "A.jsonl"), [{"id": "1", "label": None}])
+        with contextlib.redirect_stdout(io.StringIO()):
+            rc = ak.main(["status", "--sheet-dir", sd, "--key", k, "--out", o])
+        self.assertEqual(rc, 0)
+        rep = json.load(open(o, encoding="utf-8"))
+        self.assertEqual(rep["verdict"], "NEEDS_ANNOTATION")
+        self.assertEqual(rep["sheets"]["A"]["filled_rate"], 0.0)
 
 
 if __name__ == "__main__":

@@ -262,6 +262,36 @@ def compare_many(sheets, key):
     return {"per_sheet": per, "pairwise_kappa": pairwise}
 
 
+def status(sheets, key=None):
+    """Round health check: how much is filled, whether kappa is computable, what is still blocking.
+
+    sheets: {name: rows}. key: optional reference rows (gold). Returns a report an operator can act on.
+    """
+    per = {}
+    for name, rows in sheets.items():
+        n = len(rows)
+        filled = sum(1 for r in rows if r.get("label") in LABELS)
+        per[name] = {"n": n, "filled": filled, "filled_rate": round(filled / n, 4) if n else 0.0,
+                     "complete": n > 0 and filled == n,
+                     "label_counts": dict(collections.Counter(r.get("label") for r in rows if r.get("label") in LABELS))}
+    ready = [k for k, v in per.items() if v["complete"]]
+    blockers = []
+    if len(ready) < 2:
+        blockers.append("need at least two COMPLETE sheets for pairwise kappa (have %d)" % len(ready))
+    kappas = {}
+    for i in range(len(ready)):
+        for j in range(i + 1, len(ready)):
+            a, b = ready[i], ready[j]
+            kappas["%s|%s" % (a, b)] = kappa(sheets[a], sheets[b])
+    key_agreement = {}
+    if key:
+        for name in ready:
+            key_agreement[name] = compare(sheets[name], key)["observed_agreement"]
+    return {"sheets": per, "ready_for_kappa": ready, "pairwise_kappa": kappas,
+            "agreement_with_key": key_agreement, "blockers": blockers,
+            "verdict": "KAPPA_READY" if len(ready) >= 2 else "NEEDS_ANNOTATION"}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="3-class relation annotation kit (sample/check/kappa).")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -293,6 +323,10 @@ def main(argv=None):
     cp.add_argument("--sheet-dir", help="batch mode: compare every *.jsonl in this dir against --key")
     cp.add_argument("--key", required=True)
     cp.add_argument("--out")
+    st = sub.add_parser("status", help="round health: fill rates, whether kappa is computable, blockers")
+    st.add_argument("--sheet-dir", required=True)
+    st.add_argument("--key")
+    st.add_argument("--out")
     args = ap.parse_args(argv)
 
     if args.cmd == "sample":
@@ -324,7 +358,6 @@ def main(argv=None):
         print(json.dumps(rep["stats"], ensure_ascii=False, indent=2))
     elif args.cmd == "compare":
         if args.sheet_dir:
-            import glob
             keyrows = _load(args.key)
             sheets = {}
             for p in sorted(glob.glob(os.path.join(args.sheet_dir, "*.jsonl"))):
@@ -334,6 +367,16 @@ def main(argv=None):
             if not args.sheet:
                 ap.error("compare needs --sheet or --sheet-dir")
             rep = compare(_load(args.sheet), _load(args.key))
+        print(json.dumps(rep, ensure_ascii=False, indent=2))
+        if args.out:
+            with open(args.out, "w", encoding="utf-8") as fh:
+                json.dump(rep, fh, ensure_ascii=False, indent=2)
+    elif args.cmd == "status":
+        sheets = {}
+        for p in sorted(glob.glob(os.path.join(args.sheet_dir, "*.jsonl"))):
+            sheets[os.path.splitext(os.path.basename(p))[0]] = _load(p)
+        keyrows = _load(args.key) if args.key else None
+        rep = status(sheets, keyrows)
         print(json.dumps(rep, ensure_ascii=False, indent=2))
         if args.out:
             with open(args.out, "w", encoding="utf-8") as fh:
