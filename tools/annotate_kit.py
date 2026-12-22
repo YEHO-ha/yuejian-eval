@@ -105,6 +105,38 @@ def sample(rows, n=200, seed=17, probs=None, uncertain_frac=0.5, suggest=False):
     return out
 
 
+def auto_archive(rows, conf_min=0.9, margin_min=0.5, labels=None):
+    """Split probability rows into auto-archivable vs human-review.
+
+    Each row: {"id", "order": [...], "probs": [...], optional "gold"}.
+    Returns {"stats": {...}, "auto": [...ids], "human": [...ids]}.
+    """
+    labels = labels or LABELS
+    auto, human, correct = [], [], 0
+    for r in rows:
+        order, probs = r.get("order"), r.get("probs")
+        if not order or not probs or len(order) != len(probs):
+            human.append(r.get("id"))
+            continue
+        ranked = sorted(zip(order, probs), key=lambda kv: kv[1], reverse=True)
+        top_c, second_c = ranked[0][1], (ranked[1][1] if len(ranked) > 1 else 0.0)
+        if top_c >= conf_min and (top_c - second_c) >= margin_min:
+            auto.append(r.get("id"))
+            if r.get("gold") and r["gold"] == ranked[0][0]:
+                correct += 1
+        else:
+            human.append(r.get("id"))
+    n = len(rows)
+    labeled = sum(1 for r in rows if r.get("gold"))
+    return {
+        "stats": {"n": n, "auto_n": len(auto), "human_n": len(human),
+                  "coverage": round(len(auto) / n, 4) if n else 0.0,
+                  "auto_acc": round(correct / len(auto), 4) if auto and labeled else None,
+                  "conf_min": conf_min, "margin_min": margin_min},
+        "auto": auto, "human": human,
+    }
+
+
 def check(rows):
     missing = [r.get("id") for r in rows if r.get("label") not in LABELS]
     bad_conf = [r.get("id") for r in rows if r.get("confidence") is not None and r["confidence"] not in (1, 2, 3)]
@@ -169,6 +201,11 @@ def main(argv=None):
     k = sub.add_parser("kappa")
     k.add_argument("--a", required=True)
     k.add_argument("--b", required=True)
+    aa = sub.add_parser("auto_archive")
+    aa.add_argument("--probs", required=True)
+    aa.add_argument("--conf", type=float, default=0.9)
+    aa.add_argument("--margin", type=float, default=0.5)
+    aa.add_argument("--out", help="write stats + split ids JSON here")
     args = ap.parse_args(argv)
 
     if args.cmd == "sample":
@@ -183,6 +220,12 @@ def main(argv=None):
         print(json.dumps({"sampled": len(picked), "out": args.out}, ensure_ascii=False))
     elif args.cmd == "check":
         print(json.dumps(check(_load(args.file)), ensure_ascii=False, indent=2))
+    elif args.cmd == "auto_archive":
+        rep = auto_archive(_load(args.probs), args.conf, args.margin)
+        if args.out:
+            with open(args.out, "w", encoding="utf-8") as fh:
+                json.dump(rep, fh, ensure_ascii=False, indent=2)
+        print(json.dumps(rep["stats"], ensure_ascii=False, indent=2))
     else:
         print(json.dumps(kappa(_load(args.a), _load(args.b)), ensure_ascii=False, indent=2))
     return 0

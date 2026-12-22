@@ -38,6 +38,18 @@ class AnnotateKitTest(unittest.TestCase):
         self.assertAlmostEqual(by["s0"]["suggested_margin"], 0.5)
         self.assertNotIn("label", [k for k in by["s0"] if by["s0"][k] in ak.LABELS])
 
+    def test_auto_archive_split(self):
+        rows = [
+            {"id": "a", "order": ak.LABELS, "probs": [0.95, 0.03, 0.02], "gold": "supports"},
+            {"id": "b", "order": ak.LABELS, "probs": [0.4, 0.35, 0.25], "gold": "refutes"},
+            {"id": "c", "order": ak.LABELS, "probs": [0.92, 0.05, 0.03], "gold": "refutes"},
+        ]
+        rep = ak.auto_archive(rows, 0.9, 0.5)
+        self.assertEqual(rep["stats"]["auto_n"], 2)          # a and c are confident
+        self.assertEqual(rep["auto"], ["a", "c"])
+        self.assertEqual(rep["stats"]["auto_acc"], 0.5)      # c is confidently wrong
+        self.assertEqual(rep["stats"]["human_n"], 1)
+
     def test_check_incomplete(self):
         rep = ak.check([r("a", label="supports"), r("b", label=None), r("c", label="bogus")])
         self.assertEqual(rep["missing_or_invalid"], 2)
