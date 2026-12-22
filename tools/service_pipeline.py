@@ -368,6 +368,72 @@ def _load(path):
     return rows
 
 
+def slot_report(rows, data_rows, conf_min=0.9, points=(0.1, 0.25, 0.5)):
+    """Are surface fact-slot flags a useful SECOND key for the human queue?
+
+    Question it answers honestly: the flags correlate with errors overall (low char-bigram overlap and
+    negation flips do carry signal), but a queue is only improved if re-ordering by flag finds the errors
+    FASTER. So this reports both halves: per-flag error rates, and the error-recall curve of
+    "confidence only" vs "flag first, then confidence". If the curves tie, the flag is explainability only.
+    """
+    from slot_features import extract
+
+    fmap = {r.get("id"): extract(r) for r in data_rows}
+    joined = []
+    for r in rows:
+        f = fmap.get(r.get("id"))
+        rk = _rank(r)
+        if not f or not rk:
+            continue
+        conf = rk[0][1]
+        margin = conf - (rk[1][1] if len(rk) > 1 else 0.0)
+        joined.append({"id": r.get("id"), "gold": r.get("gold"), "pred": rk[0][0],
+                       "conf": conf, "margin": margin,
+                       "miss_num": f["miss_num"], "overlap": f["overlap"], "neg_flip": f["neg_flip"],
+                       "flag": int(f["overlap"] < 0.5 or f["neg_flip"] == 1),
+                       "overlap_lo": int(f["overlap"] < 0.5)})
+    if not joined:
+        return {"n": 0, "note": "no rows with both probabilities and claim/evidence to score"}
+    q = [r for r in joined if r["conf"] < conf_min]
+
+    def rate(sel):
+        n = len(sel)
+        e = sum(1 for r in sel if r["pred"] != r["gold"])
+        return {"n": n, "err": e, "err_rate": round(e / n, 4) if n else None}
+
+    def curve(keyf):
+        s = sorted(q, key=keyf)
+        errs = [1 if r["pred"] != r["gold"] else 0 for r in s]
+        tot = sum(errs)
+        return {"%s" % ("recall@%d%%" % int(p * 100)): (round(sum(errs[:max(1, int(round(len(s) * p)))]) / tot, 4)
+                                                       if tot else None) for p in points}
+
+    conf_only = curve(lambda r: (r["conf"], -r["margin"]))
+    flag_first = curve(lambda r: (-r["flag"], r["conf"], -r["margin"]))
+    return {
+        "n": len(joined),
+        "overall": rate(joined),
+        "flags": {
+            "miss_num>=1": rate([r for r in joined if r["miss_num"] >= 1]),
+            "miss_num==0": rate([r for r in joined if r["miss_num"] == 0]),
+            "neg_flip": rate([r for r in joined if r["neg_flip"] == 1]),
+            "neg_flip=0": rate([r for r in joined if r["neg_flip"] == 0]),
+            "overlap<0.5": rate([r for r in joined if r["overlap_lo"] == 1]),
+            "overlap>=0.5": rate([r for r in joined if r["overlap_lo"] == 0]),
+        },
+        "queue": {"conf_min": conf_min, **rate(q)},
+        "queue_flags": {"flag": rate([r for r in q if r["flag"] == 1]),
+                        "no_flag": rate([r for r in q if r["flag"] == 0])},
+        "ordering": {"confidence_only": conf_only, "flag_first": flag_first,
+                     "delta_pp": {k: (round((flag_first[k] - conf_only[k]) * 100, 1)
+                                      if conf_only[k] is not None and flag_first[k] is not None else None)
+                                  for k in conf_only}},
+        "verdict": ("flag helps re-order the queue" if any((flag_first[k] or 0) > (conf_only[k] or 0) + 0.05
+                                                           for k in conf_only)
+                    else "no re-ordering gain: keep confidence as the only key"),
+    }
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="End-to-end auto-archive/human-review/audit pipeline.")
     ap.add_argument("--probs", help="probability dump JSONL (or use --config)")
@@ -390,6 +456,8 @@ def main(argv=None):
     ap.add_argument("--data", help="raw rows JSONL (id/claim/evidence) for --conflict-queue")
     ap.add_argument("--conflict-queue", action="store_true",
                     help="emit the human-review priority queue (rule hit + confidence below --conf)")
+    ap.add_argument("--slot-report", action="store_true",
+                    help="with --data: are surface fact-slot flags a useful second key for the queue?")
     a = ap.parse_args(argv)
     if a.config:
         return _run_config(a)
@@ -420,6 +488,10 @@ def main(argv=None):
         if not a.data:
             ap.error("--conflict-queue needs --data (raw rows with claim/evidence)")
         rep["conflict_queue"] = conflict_queue(rows, _load(a.data), a.conf, a.mode)
+    if a.slot_report:
+        if not a.data:
+            ap.error("--slot-report needs --data (raw rows with id/claim/evidence)")
+        rep["slot_report"] = slot_report(rows, _load(a.data), a.conf)
     print(json.dumps(rep, ensure_ascii=False, indent=2))
     if a.out:
         with open(a.out, "w", encoding="utf-8") as fh:

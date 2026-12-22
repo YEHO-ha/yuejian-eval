@@ -200,3 +200,12 @@
 | 新增 | `task_stress.py export-probs PAIRS PREDS OUT`：压力测试分数 → 服务流水线概率文件；保留每条预测自己的 `order`、带 `gold`/`shape`、**无分数行直接丢弃而非补零** |
 | 实测（600 对，g25，conf .70） | 自动归档 73.0% @ .8699；人工 162 条(27%)+抽样 22 条；期望准确率 **.8050 → .8956**（全部返工上限 .9000）→ **30.7% 人工换 99.5% 返工收益** |
 | 冲突队列实测 | 规则队列命中错误 .145、低置信队列 .658 → 规则只作排序，置信度才是主键（复现 r190 口径） |
+## 0.4.6 — 2026-12-23（--slot-report：槽位旗标能否当队列第二把钥匙）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.4.6 |
+| 单元测试 | **356 passed**；smoke **36 门** |
+| 新增 | `service_pipeline --slot-report`：逐旗标错误率（miss_num/neg_flip/overlap）+ 队列内分组 + **排序检验**（confidence_only vs flag_first 的错误召回@10/25/50%）+ 显式裁决字段 |
+| 实测（600 对，g25，conf<.80） | 旗标全局有信号（overlap<.5 .2425 vs ≥.5 .1353；neg_flip .2404 vs .1855）、队列内也分得开（.3815 vs .1930），但**排序无收益**（dev 50% +3.8pp，test 50% −8.0pp，方向不一致）→ `no re-ordering gain: keep confidence as the only key` |
+| 附带判据 | `compare` 类旗标跨 split 反转（dev .2885 / test .0800），明确标注不可入产品 |

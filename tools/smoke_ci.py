@@ -488,6 +488,16 @@ def main():
     print(f"PASS service_e2e coverage={_prep['auto']['coverage']} auto_acc={_prep['auto']['auto_acc']} "
           f"model_acc={_prep['model_acc']} detect_rework={_prep['strategies']['detect_then_rework']}")
 
+    # --- gate: fact-slot flags as a queue ordering key must report honestly ---
+    _sr = _sp.slot_report(_prow, [{"id": p["id"], "claim": p["claim"], "evidence": p["evidence"]} for p in _pairs], conf_min=0.80)
+    assert _sr["n"] == 600 and _sr["overall"]["err"] == 117, _sr["overall"]
+    assert _sr["flags"]["overlap<0.5"]["err_rate"] > _sr["flags"]["overlap>=0.5"]["err_rate"], _sr["flags"]
+    assert _sr["verdict"] in ("flag helps re-order the queue",
+                              "no re-ordering gain: keep confidence as the only key"), _sr["verdict"]
+    print(f"PASS slot_report n={_sr['n']} queue_err_rate={_sr['queue']['err_rate']} "
+          f"overlap_lo={_sr['flags']['overlap<0.5']['err_rate']} vs hi={_sr['flags']['overlap>=0.5']['err_rate']} "
+          f"verdict={_sr['verdict']!r}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

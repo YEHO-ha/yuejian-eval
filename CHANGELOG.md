@@ -249,3 +249,16 @@ Research-plugin integration + reproducibility hardening.
   (27%) + 22 audit samples, and lifts expected accuracy **.8050 -> .8956** against a full-rework ceiling of .9000
   (i.e. **99.5% of the rework value for 30.7% of the human work**). Conflict queue on the same data: rules catch
   only .145 of errors, the low-confidence queue catches .658 - rules are a sort key, confidence is the key.
+
+## 0.4.6 — 2026-12-23
+### `service_pipeline --slot-report`: are fact-slot flags a useful SECOND key for the queue? (W17)
+- New `slot_report(rows, data_rows, conf_min)` + CLI `--slot-report` (needs `--data`). For a labelled run it
+  prints per-flag error rates (miss_num / neg_flip / char-bigram overlap), the same split inside the queue,
+  and the honest ordering test: error-recall@10/25/50% for "confidence only" vs "flag first, then confidence",
+  plus an explicit verdict string.
+- Measured on the 600-pair set (g25, conf<0.80): flags do separate errors globally (overlap<0.5 .2425 vs
+  >=0.5 .1353; neg_flip .2404 vs .1855) and inside the queue (.3815 vs .1930), **but re-ordering gains
+  nothing** (dev +3.8pp at 50%, test -8.0pp) because the flags are already correlated with confidence.
+  Verdict: `no re-ordering gain: keep confidence as the only key`.
+- 3 new tests (356 total) + 36th smoke gate. `compare`-type flags were shown to reverse across splits and are
+  documented as not product-usable.

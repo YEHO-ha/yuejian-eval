@@ -515,6 +515,54 @@ class ExportProbsTest(unittest.TestCase):
         self.assertGreater(rep["auto"]["auto_acc"], rep["model_acc"])
 
 
+class SlotReportTest(unittest.TestCase):
+    """Slot flags may explain errors; they only EARN a place in the queue by finding them faster."""
+
+    DIR = os.path.join(HERE, "examples", "stress_tasks")
+
+    def test_structure_on_the_600_pairs(self):
+        import service_pipeline as sp
+        pairs = ts._load(os.path.join(self.DIR, "task_pairs_600.jsonl"))
+        preds = {r["id"]: r for r in ts._load(os.path.join(self.DIR, "task_preds_600_g25s17.jsonl"))}
+        rows, _ = ts.export_probs(pairs, preds)
+        data = [{"id": p["id"], "claim": p["claim"], "evidence": p["evidence"]} for p in pairs]
+        rep = sp.slot_report(rows, data, conf_min=0.80)
+        self.assertEqual(rep["n"], 600)
+        self.assertEqual(rep["overall"]["err"], 117)
+        for key in ("miss_num>=1", "miss_num==0", "neg_flip", "overlap<0.5", "overlap>=0.5"):
+            self.assertIn(key, rep["flags"])
+        self.assertIn("confidence_only", rep["ordering"])
+        self.assertIn("flag_first", rep["ordering"])
+        self.assertIn("verdict", rep)
+        # low-overlap rows really do carry more errors than high-overlap ones on this set
+        self.assertGreater(rep["flags"]["overlap<0.5"]["err_rate"],
+                           rep["flags"]["overlap>=0.5"]["err_rate"])
+
+    def test_zero_rows_is_explicit_not_a_crash(self):
+        import service_pipeline as sp
+        self.assertEqual(sp.slot_report([], [])["n"], 0)
+
+    def test_verdict_flips_when_the_flag_really_orders_errors(self):
+        """Construct a queue where confidence is uninformative and the flag is perfect."""
+        import service_pipeline as sp
+        rows, data = [], []
+        for i in range(40):
+            flagged = i % 2 == 0
+            gold = "supports"
+            if flagged:      # flag => model says refutes => wrong; identical confidence everywhere
+                order, probs = ["refutes", "supports", "insufficient"], [0.6, 0.4, 0.0]
+            else:
+                order, probs = ["supports", "refutes", "insufficient"], [0.6, 0.4, 0.0]
+            rows.append({"id": "r%d" % i, "order": order, "probs": probs, "gold": gold})
+            claim = "甲乙丙丁%d" % i if flagged else "完全一致的说法"
+            evidence = "毫不相干的内容" if flagged else "完全一致的说法"
+            data.append({"id": "r%d" % i, "claim": claim, "evidence": evidence})
+        rep = sp.slot_report(rows, data, conf_min=0.9)
+        self.assertEqual(rep["queue"]["err"], 20)
+        self.assertEqual(rep["verdict"], "flag helps re-order the queue")
+        self.assertGreater(rep["ordering"]["flag_first"]["recall@25%"], rep["ordering"]["confidence_only"]["recall@25%"])
+
+
 class PowerSetTest(unittest.TestCase):
     """600 pairs (dev+test pages): n big enough that a 4pp effect is ~2.5 SE, not 1 SE."""
 
