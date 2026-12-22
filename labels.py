@@ -61,3 +61,23 @@ def resolve_order(spec, model_dir=None):
     if len(parts) != 3:
         raise ValueError("--label-order needs 3 comma-separated labels or 'auto'")
     return parts
+
+
+def decode(order, probs, mode="argmax"):
+    """Decode a probability vector to a label.
+
+    mode="argmax"  -> three-class argmax over `order` (correct for tristate tasks).
+    mode="binary"  -> restrict to supports vs refutes and take the larger; use for tasks where
+                      `insufficient` is not an admissible answer.  Three-class argmax otherwise
+                      under-scores models that occasionally emit insufficient (r148: g17 .8547
+                      -> .8831 on official test; q15 .5474 -> .6991).
+    """
+    pairs = list(zip(order, probs))
+    if mode == "binary":
+        keep = [p for p in pairs if p[0] in ("supports", "refutes")]
+        if len(keep) != 2:
+            raise ValueError("binary decode needs both 'supports' and 'refutes' in order")
+        return max(keep, key=lambda p: p[1])[0]
+    if mode != "argmax":
+        raise ValueError("mode must be 'argmax' or 'binary'")
+    return max(pairs, key=lambda p: p[1])[0]

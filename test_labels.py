@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from labels import POSITIONAL, resolve, resolve_order
+from labels import POSITIONAL, decode, resolve, resolve_order
 
 
 class LabelOrderTest(unittest.TestCase):
@@ -34,6 +34,21 @@ class LabelOrderTest(unittest.TestCase):
     def test_auto_requires_dir(self):
         with self.assertRaises(ValueError):
             resolve_order("auto", None)
+
+    def test_decode_argmax_vs_binary(self):
+        order = ("supports", "refutes", "insufficient")
+        # insufficient is the largest -> argmax picks it, binary must not
+        probs = [0.20, 0.30, 0.50]
+        self.assertEqual(decode(order, probs, "argmax"), "insufficient")
+        self.assertEqual(decode(order, probs, "binary"), "refutes")
+        # binary picks supports when it beats refutes
+        self.assertEqual(decode(order, [0.55, 0.40, 0.05], "binary"), "supports")
+
+    def test_decode_binary_requires_both(self):
+        with self.assertRaises(ValueError):
+            decode(("supports", "insufficient", "neutral"), [0.1, 0.2, 0.7], "binary")
+        with self.assertRaises(ValueError):
+            decode(("supports", "refutes", "insufficient"), [0.1, 0.2, 0.7], "median")
 
 
 if __name__ == "__main__":
