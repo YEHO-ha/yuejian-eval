@@ -229,6 +229,17 @@ def main():
     assert "negation_polarity_opposite" in crep["by_reason"], crep["by_reason"]
     print(f"PASS conflict_audit flagged={crep['flagged']}/{crep['n']} reasons={sorted(crep['by_reason'])}")
 
+    # conflict-queue gate: rule hit + low confidence goes into the human queue, high confidence does not
+    from tools.service_pipeline import conflict_queue as sp_cq
+    qrows = [{"id": "q1", "order": ["supports", "refutes", "insufficient"], "probs": [0.55, 0.3, 0.15], "gold": "refutes"},
+             {"id": "q2", "order": ["supports", "refutes", "insufficient"], "probs": [0.95, 0.03, 0.02], "gold": "supports"}]
+    qdata = [{"id": "q1", "claim": "他不是醫生也不是老師", "evidence": "他是醫生"},
+             {"id": "q2", "claim": "他不是醫生也不是老師", "evidence": "他是醫生"}]
+    cq = sp_cq(qrows, qdata, conf_min=0.9)["stats"]
+    assert cq["queue_n"] == 1 and cq["queue_err_rate"] == 1.0, cq
+    assert cq["err_recall_in_queue"] == 1.0, cq
+    print(f"PASS conflict_queue n={cq['queue_n']} rate={cq['queue_rate']:.2f} err_recall={cq['err_recall_in_queue']:.2f}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

@@ -291,6 +291,24 @@ error rate — which is what a human-review queue wants. Note the methodological
 enrichment" from the failure catalogue is a *post-hoc* split by known error direction and must not be read
 as predictive power. The real errors (argument-role reversal, entity swap) are invisible to these rules.
 
+## 18. Audit queue: rule hit AND low confidence (`service_pipeline.py --conflict-queue`)
+`--conflict-queue` (with `--data` for the raw claim/evidence rows) emits the human-review priority queue:
+rows that trip a cheap rule **and** whose model confidence is below `--conf`. It reports queue volume, the
+error rate inside the queue and the share of the model's errors the queue catches.
+
+dev2, 3 seeds (g25, 2800 rows): queue 13.95%±0.71% of rows, error rate .2775±.0075, **error recall
+90.82%±1.62%**. Against confidence-only queues:
+
+| queue definition | human volume | error rate in queue | error recall |
+|---|---:|---:|---:|
+| confidence < .90 | 51.73% | .2994 | 89.66% |
+| confidence < .80 | 31.38% | .3684 | 66.64% |
+| **rule hit and confidence < .90** | **13.95%** | **.2775** | **90.82%** |
+
+Same ~90% error recall at **3.7× less human work** — the rules are valuable as a *filter*, not as a
+standalone detector (single rules were ≤2pp in §17). Recall means "flagged", not "corrected"; the ~9%
+missed errors are argument-role / entity swaps the rules cannot see.
+
 ## Caveats
 - Single-seed prediction files unless stated; small n per domain; semi-natural/synthetic sets are constructed, not human gold.
 - No claim of beyond-native ability or Cantonese qualification.

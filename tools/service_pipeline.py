@@ -128,6 +128,48 @@ def run(rows, conf_min=0.9, margin_min=0.5, assumed_err=None):
     return out
 
 
+def conflict_queue(rows, data_rows, conf_min=0.9, mode="argmax"):
+    """Human-review priority queue: rows that trip a cheap rule AND the model is under-confident.
+
+    The rules come from audit_data.conflict_signals (negation polarity / missing number / low overlap).
+    This is a *queue*, never a relabelling: it only says "look here first".
+    """
+    from audit_data import conflict_signals
+
+    dmap = {r.get("id"): r for r in data_rows}
+    queue, n = [], 0
+    total_err = queued_err = 0
+    for r in rows:
+        rk = _rank(r)
+        if not rk:
+            continue
+        n += 1
+        d = dmap.get(r.get("id"))
+        if not d:
+            continue
+        s = conflict_signals(d.get("claim"), d.get("evidence"))
+        flagged = (s["neg_mismatch"] == 1 and s["overlap"] < 0.3) or s["num_missing"] >= 2
+        if not flagged:
+            continue
+        pred, conf = rk[0]
+        gold = r.get("gold") or d.get("gold")
+        wrong = bool(gold) and pred != gold
+        if gold:
+            total_err += int(wrong)
+        if conf >= conf_min:
+            continue
+        if gold:
+            queued_err += int(wrong)
+        queue.append({"id": r.get("id"), "pred": pred, "conf": round(conf, 4),
+                      "gold": gold, "signals": {k: v for k, v in s.items() if k != "overlap"},
+                      "wrong": (bool(gold) and wrong) if gold else None})
+    stats = {"n": n, "queue_n": len(queue), "queue_rate": round(len(queue) / n, 4) if n else 0.0,
+             "queue_err_n": queued_err, "queue_err_rate": round(queued_err / len(queue), 4) if queue else None,
+             "total_err_n": total_err,
+             "err_recall_in_queue": round(queued_err / total_err, 4) if total_err else None}
+    return {"stats": stats, "items": queue[:200]}
+
+
 def to_spec(rep, title="服务流水线报告"):
     """Build an offline HTML report spec (see report_html) from a pipeline result."""
     a = rep["auto"]
@@ -297,6 +339,9 @@ def main(argv=None):
     ap.add_argument("--sweep", action="store_true", help="print coverage-accuracy frontier at 90/95/97/98% targets")
     ap.add_argument("--config", help="scenario config JSON (see tools/service_config.py); runs every scenario instead of --probs")
     ap.add_argument("--out-dir", help="with --config: write one JSON (+ HTML when --html) per scenario here")
+    ap.add_argument("--data", help="raw rows JSONL (id/claim/evidence) for --conflict-queue")
+    ap.add_argument("--conflict-queue", action="store_true",
+                    help="emit the human-review priority queue (rule hit + confidence below --conf)")
     a = ap.parse_args(argv)
     if a.config:
         return _run_config(a)
@@ -323,6 +368,10 @@ def main(argv=None):
             rep["recommended"] = pick_plan(rep, a.target, a.budget, rows)
     if a.sweep:
         rep["frontier"] = frontier(rows, mode=a.mode)
+    if a.conflict_queue:
+        if not a.data:
+            ap.error("--conflict-queue needs --data (raw rows with claim/evidence)")
+        rep["conflict_queue"] = conflict_queue(rows, _load(a.data), a.conf, a.mode)
     print(json.dumps(rep, ensure_ascii=False, indent=2))
     if a.out:
         with open(a.out, "w", encoding="utf-8") as fh:
