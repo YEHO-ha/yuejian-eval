@@ -13,7 +13,9 @@ Torch-free. See docs/ANNOTATION_PROTOCOL.md for the labeling rules.
 """
 import argparse
 import collections
+import glob
 import json
+import os
 import random
 
 LABELS = ("supports", "refutes", "insufficient")
@@ -240,6 +242,26 @@ def compare(sheet, key):
             "disagreements": [{"id": i, "key": g, "sheet": l} for g, l, i in pairs if g != l]}
 
 
+def compare_many(sheets, key):
+    """Batch reconciliation: several sheets (e.g. annotator A/B + a model) against one key.
+
+    Returns {"per_sheet": {name: compare(...)}, "pairwise_kappa": {"A|B": kappa(...)}} so a whole
+    round of annotation can be reviewed in one call.
+    """
+    per = {name: compare(rows, key) for name, rows in sheets.items()}
+    names = list(sheets)
+    pairwise = {}
+    for i in range(len(names)):
+        for j in range(i + 1, len(names)):
+            a, b = names[i], names[j]
+            try:
+                kk = kappa(sheets[a], sheets[b])
+            except ZeroDivisionError:
+                kk = {"n_common": 0, "cohen_kappa": None}
+            pairwise["%s|%s" % (a, b)] = kk
+    return {"per_sheet": per, "pairwise_kappa": pairwise}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="3-class relation annotation kit (sample/check/kappa).")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -267,7 +289,8 @@ def main(argv=None):
     aa.add_argument("--margin", type=float, default=0.5)
     aa.add_argument("--out", help="write stats + split ids JSON here")
     cp = sub.add_parser("compare", help="agreement of a filled sheet against the withheld key")
-    cp.add_argument("--sheet", required=True)
+    cp.add_argument("--sheet")
+    cp.add_argument("--sheet-dir", help="batch mode: compare every *.jsonl in this dir against --key")
     cp.add_argument("--key", required=True)
     cp.add_argument("--out")
     args = ap.parse_args(argv)
@@ -300,7 +323,17 @@ def main(argv=None):
                 json.dump(rep, fh, ensure_ascii=False, indent=2)
         print(json.dumps(rep["stats"], ensure_ascii=False, indent=2))
     elif args.cmd == "compare":
-        rep = compare(_load(args.sheet), _load(args.key))
+        if args.sheet_dir:
+            import glob
+            keyrows = _load(args.key)
+            sheets = {}
+            for p in sorted(glob.glob(os.path.join(args.sheet_dir, "*.jsonl"))):
+                sheets[os.path.splitext(os.path.basename(p))[0]] = _load(p)
+            rep = compare_many(sheets, keyrows)
+        else:
+            if not args.sheet:
+                ap.error("compare needs --sheet or --sheet-dir")
+            rep = compare(_load(args.sheet), _load(args.key))
         print(json.dumps(rep, ensure_ascii=False, indent=2))
         if args.out:
             with open(args.out, "w", encoding="utf-8") as fh:

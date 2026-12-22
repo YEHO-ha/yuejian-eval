@@ -72,6 +72,28 @@ class GoldFromBlindTest(unittest.TestCase):
             rc = ak.main(["compare", "--sheet", s, "--key", k, "--out", o])
         self.assertEqual(rc, 0)
         self.assertEqual(json.load(open(o, encoding="utf-8"))["observed_agreement"], 1.0)
+    def test_compare_many_batch(self):
+        d = tempfile.mkdtemp()
+        key = [{"id": "1", "gold": "supports"}, {"id": "2", "gold": "refutes"}]
+        sheets = {"A": [{"id": "1", "label": "supports"}, {"id": "2", "label": "refutes"}],
+                  "B": [{"id": "1", "label": "supports"}, {"id": "2", "label": "supports"}]}
+        rep = ak.compare_many(sheets, key)
+        self.assertEqual(rep["per_sheet"]["A"]["observed_agreement"], 1.0)
+        self.assertEqual(rep["per_sheet"]["B"]["observed_agreement"], 0.5)
+        self.assertIn("A|B", rep["pairwise_kappa"])
+
+    def test_compare_sheet_dir_cli(self):
+        d = tempfile.mkdtemp(); sd = os.path.join(d, "sheets"); os.makedirs(sd)
+        k = os.path.join(d, "key.jsonl"); o = os.path.join(d, "rep.json")
+        dump(k, [{"id": "1", "gold": "supports"}])
+        dump(os.path.join(sd, "A.jsonl"), [{"id": "1", "label": "supports"}])
+        dump(os.path.join(sd, "B.jsonl"), [{"id": "1", "label": "refutes"}])
+        with contextlib.redirect_stdout(io.StringIO()):
+            rc = ak.main(["compare", "--sheet-dir", sd, "--key", k, "--out", o])
+        self.assertEqual(rc, 0)
+        rep = json.load(open(o, encoding="utf-8"))
+        self.assertEqual(sorted(rep["per_sheet"]), ["A", "B"])
+        self.assertEqual(rep["per_sheet"]["B"]["observed_agreement"], 0.0)
 
 
 if __name__ == "__main__":
