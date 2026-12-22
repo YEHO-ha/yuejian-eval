@@ -2,6 +2,25 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.3.7 — 2026-12-22
+### Packaging fix + first real Linux verification (W01)
+- **Bug found by installing the wheel on Linux**: `studio_workbench build` and `smoke_ci` resolved example data
+  relative to the module path, so an installed wheel had no examples and crashed with `FileNotFoundError`.
+- New `span_backend.find_examples_root()`: resolves example data via explicit arg → `$YUEJIAN_EXAMPLES` →
+  `<pkg>/data` → `<pkg>/yuejian_tools/data` (wheel layout) → `<pkg parent>/examples` → `./examples` → `.`,
+  and only accepts a candidate that actually contains `span_w02/` or `v7_pairwise/` (an unrelated `data/` can never shadow it).
+- The wheel now ships the small Studio demo subset (`yuejian_tools/data/span_w02`, `data/stress_w03`, ~24 KB) so
+  `python -m yuejian_tools.studio_workbench build out.html` works right after `pip install`, offline.
+- `smoke_ci` stays a source-tree tool (it needs 8 example groups); it now prints actionable instructions instead of a
+  traceback, and importing the module no longer exits (the fatal check moved into `main()`).
+- `studio_workbench build --examples=DIR` to point at any example root.
+- Verified on **Linux (Python 3.10.12, glibc 2.35)**: wheel installs with `--no-index --no-deps`; all three module
+  versions 0.3.7; `studio_workbench build` → 60,364 B with span F1 .8676; `span_probe score` reproduces
+  P .9365 / R .8082 / F1 .8676 / clean-FA 0/11; **294 tests OK** on Linux (same count as Windows);
+  `smoke_ci` 26 gates pass when pointed at the source examples.
+- 3 new tests (294 total): packaged copies byte-identical to `examples/`, payload builds from the packaged dir alone,
+  `$YUEJIAN_EXAMPLES` resolution.
+
 ## 0.3.6 — 2026-12-22
 ### Studio local workbench (W04)
 - `tools/studio_workbench.py`: builds **one self-contained offline HTML** (no network, no server, no upload) with five panes — 概览 (KPI + per-class relation + char-span table), 样本 · 证据高亮 (per-sample card, predicted spans highlighted with `<mark>`, gold-vs-pred chips, failure reasons), 压力 (per-category stress accuracy + every pair with the probe prediction), 对照 (prediction A vs B with "only differences"), 脱敏导出 (JSON download + print/PDF).

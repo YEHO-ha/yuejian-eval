@@ -417,3 +417,35 @@ highlights and **31** sample cards, i.e. the JS actually ran.
 Caveats: relation numbers come from a 4-row fixture (interface check only); the browser import path and the print/PDF
 button are exercised manually, not in CI; no server-side sanitization guarantee for arbitrary imports beyond the tested
 `sanitize` CLI; the file is a workbench for local review, not a multi-user service.
+
+## 22. First real cross-platform verification, and the packaging bug it exposed (`span_backend.find_examples_root`, 0.3.7 / W01)
+Installing the wheel on Linux (Python 3.10.12, glibc 2.35, no network) did what Windows never did: it **failed**.
+`studio_workbench build` and `smoke_ci` resolved example data as `<module dir>/../examples`, which does not exist in
+site-packages, so both raised `FileNotFoundError`. That is exactly the class of defect a "works on my machine" check
+cannot see, and it is now fixed and covered.
+
+Fix: `span_backend.find_examples_root()` resolves in this order — explicit argument → `$YUEJIAN_EXAMPLES` → `<pkg>/data`
+→ `<pkg>/yuejian_tools/data` (wheel layout) → `<pkg parent>/examples` (source checkout) → `./examples` → `.` — and a
+candidate only counts if it actually contains `span_w02/` or `v7_pairwise/`, so a stray `data/` directory cannot shadow
+the real one (that happened during development and is now a test case). The wheel ships the small Studio demo subset
+(`yuejian_tools/data/{span_w02,stress_w03}`, ~24 KB, byte-identical copies guarded by a test); the 2.4 MB full example
+set stays out of the wheel, and `smoke_ci` prints actionable instructions instead of a traceback when run from a wheel.
+
+Linux results (same wheel, same data):
+
+| 检查 | 结果 |
+|---|---|
+| `pip install --no-index --no-deps --target` | Successfully installed 0.3.7 |
+| 三模块版本 | 0.3.7 / 0.3.7 / 0.3.7 |
+| `find_examples_root()` | `…/w037target/yuejian_tools/data` |
+| `studio_workbench build` | 60,364 B，span F1 .8676 |
+| `span_probe score` | P .9365 / R .8082 / F1 .8676 / clean-FA 0/11（与 Windows 完全一致） |
+| 单元测试 | **294 passed**（与 Windows 同数） |
+| `smoke_ci`（`YUEJIAN_EXAMPLES` 指向源码 examples） | 26 门全绿 |
+
+Reproducibility note: rebuilding from a fresh clone gives the same size and byte-identical code modules, but the wheel
+SHA differs from the shipped one because setuptools stamps file mtimes and we do not set `SOURCE_DATE_EPOCH`; only
+`LICENSE` line endings and `RECORD` differ. So "same SHA" is not yet a claim we make — "same content" is, and it is verified.
+
+Remaining W01 gaps: manylinux/actual `pip install` into a venv on Linux (we used `--target` because the box has no
+`python3-venv`), macOS untested, and PyPI-style metadata/licence audit.

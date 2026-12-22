@@ -22,7 +22,7 @@ import json
 import os
 from string import Template
 
-__version__ = "0.3.6"
+__version__ = "0.3.7"
 
 QUESTION_DEFAULT = "以下主张是否被给定段落支持？"
 PROMPT_PATH_DEFAULT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
@@ -242,3 +242,28 @@ def char_span_prf(gold_rows, pred_map):
 def load_preds(path):
     with open(path, encoding="utf-8") as fh:
         return {r["id"]: r for r in (json.loads(l) for l in fh if l.strip())}
+
+
+def find_examples_root(*hints):
+    """Locate the example-data root for both a source checkout and an installed wheel.
+
+    Order: explicit hints -> $YUEJIAN_EXAMPLES -> <pkg>/data (shipped in the wheel) ->
+    <pkg parent>/examples (source checkout) -> ./examples -> ./.
+    A candidate only counts if it actually holds example data (`span_w02/` or `v7_pairwise/`),
+    so an unrelated `data/` directory can never shadow the real one. Returns "" if none is usable.
+    """
+    cands = [h for h in hints if h]
+    env = os.environ.get("YUEJIAN_EXAMPLES")
+    if env:
+        cands.append(env)
+    here = os.path.dirname(os.path.abspath(__file__))
+    cands.append(os.path.join(here, "data"))
+    cands.append(os.path.join(here, "yuejian_tools", "data"))  # installed wheel layout
+    cands.append(os.path.join(os.path.dirname(here), "examples"))
+    cands.append(os.path.join(os.getcwd(), "examples"))
+    cands.append(os.getcwd())
+    for c in cands:
+        if c and os.path.isdir(c) and (os.path.isdir(os.path.join(c, "span_w02"))
+                                       or os.path.isdir(os.path.join(c, "v7_pairwise"))):
+            return c
+    return ""

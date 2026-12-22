@@ -145,5 +145,44 @@ class HtmlTest(unittest.TestCase):
                          {k: b[k] for k in ("char_tp", "char_fp", "char_fn", "unknown", "failed")})
 
 
+class PackagedDemoDataTest(unittest.TestCase):
+    """The wheel ships only tools/data (span_w02 + stress_w03); those copies must not drift."""
+
+    FILES = [("span_w02", "spans_w02_samples.jsonl"), ("span_w02", "w02_h0_preds.jsonl"),
+             ("span_w02", "prompt_qa_prompt_cn.txt"),
+             ("stress_w03", "stress_w03_pairs.jsonl"), ("stress_w03", "w03_probe_preds.jsonl")]
+
+    def test_copies_identical_to_repo_examples(self):
+        for sub, name in self.FILES:
+            a = os.path.join(HERE, "examples", sub, name)
+            b = os.path.join(HERE, "tools", "data", sub, name)
+            self.assertTrue(os.path.exists(b), b)
+            with open(a, "rb") as fh:
+                da = fh.read()
+            with open(b, "rb") as fh:
+                db = fh.read()
+            self.assertEqual(da, db, "packaged copy drifted: %s/%s" % (sub, name))
+
+    def test_build_payload_from_packaged_dir_only(self):
+        payload = sw.build_payload(os.path.join(HERE, "tools", "data"))
+        self.assertEqual(len(payload["span"]["samples"]), 30)
+        self.assertEqual(len(payload["stress"]["pairs"]), 42)
+        self.assertAlmostEqual(payload["metrics"]["span"]["f1"], 0.8676, places=4)
+        self.assertAlmostEqual(payload["metrics"]["stress"]["accuracy"], 39 / 42, places=4)
+
+    def test_env_var_resolution(self):
+        import span_backend as sbm
+        old = os.environ.get("YUEJIAN_EXAMPLES")
+        try:
+            os.environ["YUEJIAN_EXAMPLES"] = os.path.join(HERE, "examples")
+            self.assertEqual(os.path.realpath(sbm.find_examples_root()),
+                             os.path.realpath(os.path.join(HERE, "examples")))
+        finally:
+            if old is None:
+                os.environ.pop("YUEJIAN_EXAMPLES", None)
+            else:
+                os.environ["YUEJIAN_EXAMPLES"] = old
+
+
 if __name__ == "__main__":
     unittest.main()

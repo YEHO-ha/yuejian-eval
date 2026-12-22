@@ -2,6 +2,25 @@
 
 一行一件实物；只记录**真实构建并实际验证过**的产物。回执文件在 `dist/`（不入库，SHA 见下）。
 
+## 0.3.7 — 2026-12-22（W01 打包修复 + 首次 Linux 验证）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.3.7（`yuejian_eval` / `local_backend` / `span_backend` 一致） |
+| 单元测试 | **294 passed**（Windows CPython 3.12）；**294 passed on Linux CPython 3.10.12**（glibc 2.35） |
+| smoke | **26 门全绿**（源码树；wheel 内给可执行提示） |
+| wheel | `yuejian_eval-0.3.7-py3-none-any.whl`，**129,157 B**（含 `yuejian_tools/data` 约 24 KB 演示数据） |
+| wheel SHA256 | `00045f60bbaea9a03406717aa53fa363a1881299624b9d27dd109996f7510a22` |
+| Linux 安装 | `python3 -m pip install --no-index --no-deps --target w037target <whl>` → `Successfully installed`；三模块版本 0.3.7 |
+| Linux 运行 | `examples root → …/yuejian_tools/data`；`studio_workbench build` → **60,364 B**（span F1 .8676）；`span_probe score` → **P .9365 / R .8082 / F1 .8676 / clean-FA 0/11** |
+| 复现性 | 从提交源码**全新 clone 重建** wheel：同尺寸 120,237 B（0.3.6）/ 129,157 B（0.3.7）且所有代码模块字节一致；仅 `LICENSE`（CRLF）与 `RECORD`（构建元数据）不同 —— 未启用 `SOURCE_DATE_EPOCH` 确定性打包 |
+
+### 修复的真实缺陷
+- 已安装 wheel 里 `studio_workbench build` / `smoke_ci` 因按模块路径找 `examples/` 而 `FileNotFoundError`（本次 Linux 实测发现）。
+- 新增 `find_examples_root()`：显式参数 → `$YUEJIAN_EXAMPLES` → 包内 `data/` → `yuejian_tools/data/` → 源码树 `examples/` → `./examples`，
+  且只接受真正含 `span_w02/` 或 `v7_pairwise/` 的目录，避免无关 `data/` 目录抢占。
+- `smoke_ci` 的致命检查移入 `main()`（import 无副作用），并给出可照抄的提示而不是堆栈。
+
 ## 0.3.6 — 2026-12-22（W04 Studio 本地工作台）
 
 | 项 | 值 |

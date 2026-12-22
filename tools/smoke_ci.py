@@ -19,13 +19,36 @@ sys.path.insert(0, str(ROOT))
 
 from yuejian_eval import calibration, load, selective_policy, summary  # noqa: E402
 from local_backend import soft_band  # noqa: E402
+from span_backend import find_examples_root  # noqa: E402
+
+# Works from a source checkout (examples/ next to the repo) or from any directory when
+# $YUEJIAN_EXAMPLES points at an examples root. The wheel does NOT ship the full example set
+# (2.4 MB); only the small Studio demo subset lives in yuejian_tools/data/. Resolution happens
+# at import time (pure string work), the FATAL check only inside main() so importing is safe.
+_EX = find_examples_root()
+if _EX:
+    ROOT = pathlib.Path(_EX).resolve().parent if pathlib.Path(_EX).name == "examples" else pathlib.Path(_EX)
 
 EX = ROOT / "examples" / "v7_pairwise"
 EXPECT_MACRO = 0.8208
 EXPECT_N = 123
 
 
+def _require_examples():
+    if os.path.isdir(str(EX)):
+        return None
+    print("smoke_ci needs the repository example set.\n"
+          "  run it from the source checkout, e.g.  python tools/smoke_ci.py\n"
+          "  or point at a checkout:               YUEJIAN_EXAMPLES=/path/to/repo/examples python -m yuejian_tools.smoke_ci\n"
+          "The installed wheel only ships examples/span_w02 and examples/stress_w03 (Studio demo data).")
+    return 2
+
+
+
 def main():
+    _rc = _require_examples()
+    if _rc is not None:
+        return _rc
     samples = load(EX / "samples.jsonl")
     predictions = load(EX / "predictions_v7.jsonl", samples)
     assert len(predictions) == EXPECT_N, f"expected {EXPECT_N} preds, got {len(predictions)}"

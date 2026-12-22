@@ -133,9 +133,15 @@ def sanitize_report(samples, preds, span_samples=None, span_preds=None, extra=No
     return rep
 
 
-def build_payload(dist_dir=None):
-    """Built-in dataset: real W02 span run + real W03 stress run + a small relation fixture."""
-    ex = os.path.join(ROOT, "examples")
+def build_payload(examples_dir=None):
+    """Built-in dataset: real W02 span run + real W03 stress run + a small relation fixture.
+
+    Resolves example data from a source checkout (`examples/`) or an installed wheel
+    (`yuejian_tools/data/`); `examples_dir` / `$YUEJIAN_EXAMPLES` override."""
+    from span_backend import find_examples_root
+    ex = find_examples_root(examples_dir)
+    if not ex:
+        raise FileNotFoundError("找不到内置示例数据：请用 --examples 指定，或设置 YUEJIAN_EXAMPLES")
     span_samples = _load_jsonl(os.path.join(ex, "span_w02", "spans_w02_samples.jsonl"))
     span_preds = {}
     pred_path = os.path.join(ex, "span_w02", "w02_h0_preds.jsonl")
@@ -484,8 +490,14 @@ def main(argv=None):
         return 2
     cmd = argv[1]
     if cmd == "build":
-        out = argv[2] if len(argv) > 2 else os.path.join(ROOT, "dist", "studio_workbench.html")
-        payload = build_payload()
+        args = [a for a in argv[2:] if not a.startswith("--")]
+        opts = [a for a in argv[2:] if a.startswith("--")]
+        out = args[0] if args else os.path.join(ROOT, "dist", "studio_workbench.html")
+        examples_dir = None
+        for o in opts:
+            if o.startswith("--examples="):
+                examples_dir = o.split("=", 1)[1]
+        payload = build_payload(examples_dir)
         payload["hashes"] = {}
         p = build_html(payload, out)
         print(json.dumps({"wrote": p, "bytes": os.path.getsize(p),
