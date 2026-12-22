@@ -245,6 +245,30 @@ time. The oracle ceiling rises to .8752 (+2.45pp), which says the headroom is in
 retrieval**, not in the pooling rule. Bottom line for the workbench: ship per-evidence scoring and an
 explicit "insufficient / needs human" path; do **not** advertise multi-evidence aggregation as a gain.
 
+## 16. Multi-seed acceptance table (`acceptance.py`)
+A service promise ("auto-archive at conf≥.90 stays ≥.90 accurate") must hold **across seeds**, so
+`acceptance.py` takes one probability dump per seed per scenario and reports per-seed metrics plus
+mean±std, and can render the table as markdown:
+
+```bash
+python tools/acceptance.py \
+  --scenario "A=$S/s17.jsonl,$S/s29.jsonl,$S/s43.jsonl" \
+  --scenario "B=$S/b17.jsonl,$S/b29.jsonl,$S/b43.jsonl" \
+  --conf 0.9 --margin 0.5 --mode argmax --out acc.json --md acc.md
+```
+
+Real 3-seed run on the shipped models:
+
+| scenario | gate | accuracy | auto coverage | auto accuracy |
+|---|---|---:|---:|---:|
+| A tristate zh (dev2) | conf≥.90 & margin≥.50 | .8274±.0057 | 48.27%±2.00% | **.9632±.0043** |
+| A2 tristate zh (n03_v2b) | same | .7833±.0072 | 48.94%±1.40% | **.9354±.0038** |
+| B binary zh (official test) | conf≥.90 | .8881±.0039 | 88.78%±1.32% | **.9196±0.25%** |
+| C canto legal (T=.7) | conf≥.95 | .9238±.0073 | 73.00%±0.80% | **.9947±0.01%** |
+
+Every scenario keeps archived accuracy ≥.90 across seeds, so the gate is defensible; the caveats (C's gold
+is all insufficient, A/A2 are semi-natural, no cross-decoding comparisons) travel with the table.
+
 ## Caveats
 - Single-seed prediction files unless stated; small n per domain; semi-natural/synthetic sets are constructed, not human gold.
 - No claim of beyond-native ability or Cantonese qualification.

@@ -147,6 +147,7 @@ Real measured evidence for all of the above lives in [docs/CASE_STUDIES.md](docs
 | `archive_sweep.py` | 自动归档阈值扫描：覆盖率–准确率前沿 + 达标准确率下的最大覆盖（binary/argmax 两种解码）。 |
 | `stratified_eval.py` | 分层可靠性：按证据长度 / 证据条数 / 证据句数（`--by len\|count\|sent`）分层，报每层准确率、自动归档覆盖与归档准确率（与 probs 按 id 关联，免训练）。 |
 | `compare_models.py` | 多模型并排比较（acc/macro-F1/各类召回/自动归档覆盖与准确率），支持 binary、先验校正；用于 g22/g25 这类「场景选型」。 |
+| `acceptance.py` | **多 seed 验收表**：每个场景给多份概率 dump（每 seed 一份），输出准确率/归档覆盖/归档准确率的均值±std，并可渲染 markdown；一条命令产出可核对的验收页。 |
 | `rule_select.py` | 带规则/标签化版本记录（修訂次數/其他地區·本區/仍然有效·失效）确定性选适用记录（`--filter`）。 |
 | `regression_summary.py` | 汇总多组版本回归为表。 |
 | `quickstart_check.py` / `check_examples.py` | 上手自检、示例完整性检查。 |
