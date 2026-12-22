@@ -296,25 +296,31 @@ as predictive power. The real errors (argument-role reversal, entity swap) are i
 rows that trip a cheap rule **and** whose model confidence is below `--conf`. It reports queue volume, the
 error rate inside the queue and the share of the model's errors the queue catches.
 
-dev2, 3 seeds (g25, 2800 rows): queue 13.95%±0.71% of rows, error rate .2775±.0075, **error recall
-90.82%±1.62%**. Against confidence-only queues:
+> **Correction (2026-12-22, review finding).** Earlier revisions of this section reported 90.82% error
+> recall for this queue. That was a **denominator bug**: `total_err` was accumulated only over rows that
+> tripped a rule, so the ratio was `errors caught / errors among flagged rows`, not `errors caught / all
+> errors`. The function now counts every known-gold row once, reports `unknown` separately, and the
+> invariants (single denominator, subset monotonicity vs the confidence-only queue, rates ≤ 1) are pinned
+> by `test_queue_invariants.py`. Corrected numbers below; the old 90.8% / 33.2% figures are withdrawn.
 
-| queue definition | human volume | error rate in queue | error recall |
+dev2, 3 seeds (g25, 2800 rows, 3-class decode): total error rate **.1726±.0070** (461/497/492 errors);
+queue = **13.95%±0.88%** of rows, error rate inside the queue **.2775±.0092**, and **true error recall
+22.42%±0.95%**.
+
+| queue definition | human volume | error rate in queue | true error recall |
 |---|---:|---:|---:|
-| confidence < .90 | 51.73% | .2994 | 89.66% |
-| confidence < .80 | 31.38% | .3684 | 66.64% |
-| **rule hit and confidence < .90** | **13.95%** | **.2775** | **90.82%** |
+| confidence < .90 | 51.73% | .2994 | 89.66%±1.90% |
+| **rule hit and confidence < .90** | **13.95%** | **.2775** | **22.42%±0.95%** |
 
-Same ~90% error recall at **3.7× less human work** — the rules are valuable as a *filter*, not as a
-standalone detector (single rules were ≤2pp in §17). Recall means "flagged", not "corrected"; the ~9%
-missed errors are argument-role / entity swaps the rules cannot see.
+Read it as a **volume/recall trade-off, not a free win**: the rules cut the human pile by 3.7× but keep
+only ~22% of the errors (vs ~90% for confidence-only). If the goal is "catch most errors", use the
+confidence-only queue; if the goal is "spend few minutes and look at the most suspicious rows", use this.
 
-**Cross-set check (official test 1266, binary g17, 3 seeds) — the 90.8% does NOT transfer:** the model
-only makes ~15 errors there, the queue covers 1.68%±0.21% of rows and catches 33.15%±9.86% of those errors
-(confidence < .90 alone: 11.22% volume, 36.18% recall — same recall at 6.7× the volume). The dev2 recall
-was inflated by its construction noise (negation/number flips are exactly what the rules detect); on real
-data residual errors are argument/entity swaps. So E is a *pre-screen* only: never promise "catches most
-errors" on real data.
+**Cross-set check (official test 1266, binary g17, 3 seeds, binary decode)**: model error rate
+.1119±.0048 (148/141/136 errors, acc .8881±.0048); queue covers **1.68%±0.25%** of rows with error rate
+.2444 and **true recall 3.56%±1.47%** (confidence < .90 alone: 11.22% volume, 36.17%±2.69% recall). So the
+queue is a *pre-screen for a few suspicious rows*, never "catches most errors" — and it is strictly worse
+in recall than a plain confidence cut on both sets.
 
 ## Caveats
 - Single-seed prediction files unless stated; small n per domain; semi-natural/synthetic sets are constructed, not human gold.

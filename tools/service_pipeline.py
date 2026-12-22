@@ -83,11 +83,24 @@ def temperature(rows, temp=1.0):
     return out
 
 
-def _rank(row):
+def _rank(row, mode="argmax"):
+    """Ranked (label, prob) pairs under the requested decision rule.
+
+    mode="argmax"  -> all labels compete (3-class decode)
+    mode="binary"  -> only supports/refutes compete, probabilities renormalised;
+                      required whenever the reference labels are binary (never mix decodes).
+    """
     order, probs = row.get("order"), row.get("probs")
     if not order or not probs or len(order) != len(probs):
         return None
-    return sorted(zip(order, probs), key=lambda kv: kv[1], reverse=True)
+    pairs = list(zip(order, probs))
+    if mode == "binary":
+        b = [(k, v) for k, v in pairs if k in ("supports", "refutes")]
+        tot = sum(v for _, v in b)
+        if not b or tot <= 0:
+            return None
+        pairs = [(k, v / tot) for k, v in b]
+    return sorted(pairs, key=lambda kv: kv[1], reverse=True)
 
 
 def run(rows, conf_min=0.9, margin_min=0.5, assumed_err=None):
@@ -133,40 +146,68 @@ def conflict_queue(rows, data_rows, conf_min=0.9, mode="argmax"):
 
     The rules come from audit_data.conflict_signals (negation polarity / missing number / low overlap).
     This is a *queue*, never a relabelling: it only says "look here first".
+
+    Accounting invariants (each is covered by a test):
+      * every rate uses ONE denominator: total_err_n counts errors over ALL known-gold rows,
+        never only over the rows that happened to trip a rule (that mistake inflates recall);
+      * unknown (no gold / no data row) is reported separately and never counted as an error;
+      * the rule queue is a subset of the low-confidence queue, so its recall over all errors
+        can never exceed the recall of low confidence alone.
     """
     from audit_data import conflict_signals
 
     dmap = {r.get("id"): r for r in data_rows}
-    queue, n = [], 0
-    total_err = queued_err = 0
+    n = known = unknown = 0
+    wrong_total = 0
+    flagged_n = flagged_err = 0
+    lowconf_n = lowconf_err = 0
+    queue, queue_known, queue_wrong = [], 0, 0
     for r in rows:
-        rk = _rank(r)
+        rk = _rank(r, mode)
         if not rk:
             continue
         n += 1
         d = dmap.get(r.get("id"))
-        if not d:
+        gold = r.get("gold") or (d or {}).get("gold")
+        pred, conf = rk[0]
+        if not gold or not d:
+            unknown += 1  # no reference label, or no source text to run rules on
             continue
+        known += 1
+        wrong = pred != gold
+        wrong_total += int(wrong)
+        if conf < conf_min:
+            lowconf_n += 1
+            lowconf_err += int(wrong)
         s = conflict_signals(d.get("claim"), d.get("evidence"))
         flagged = (s["neg_mismatch"] == 1 and s["overlap"] < 0.3) or s["num_missing"] >= 2
         if not flagged:
             continue
-        pred, conf = rk[0]
-        gold = r.get("gold") or d.get("gold")
-        wrong = bool(gold) and pred != gold
-        if gold:
-            total_err += int(wrong)
+        flagged_n += 1
+        flagged_err += int(wrong)
         if conf >= conf_min:
             continue
-        if gold:
-            queued_err += int(wrong)
+        queue_known += 1
+        queue_wrong += int(wrong)
         queue.append({"id": r.get("id"), "pred": pred, "conf": round(conf, 4),
                       "gold": gold, "signals": {k: v for k, v in s.items() if k != "overlap"},
-                      "wrong": (bool(gold) and wrong) if gold else None})
-    stats = {"n": n, "queue_n": len(queue), "queue_rate": round(len(queue) / n, 4) if n else 0.0,
-             "queue_err_n": queued_err, "queue_err_rate": round(queued_err / len(queue), 4) if queue else None,
-             "total_err_n": total_err,
-             "err_recall_in_queue": round(queued_err / total_err, 4) if total_err else None}
+                      "wrong": wrong})
+
+    def _r(a, b):
+        return round(a / b, 4) if b else None
+
+    stats = {
+        "n": n, "known": known, "unknown": unknown,
+        "total_err_n": wrong_total, "total_err_rate": _r(wrong_total, known),
+        "queue_n": len(queue), "queue_rate": _r(len(queue), n),
+        "queue_known_n": queue_known, "queue_err_n": queue_wrong,
+        "queue_err_rate": _r(queue_wrong, queue_known),
+        "err_recall_in_queue": _r(queue_wrong, wrong_total),
+        "flagged_n": flagged_n, "flagged_err_n": flagged_err,
+        "flagged_recall": _r(flagged_err, wrong_total),
+        "lowconf_n": lowconf_n, "lowconf_err_n": lowconf_err,
+        "lowconf_err_recall": _r(lowconf_err, wrong_total),
+    }
     return {"stats": stats, "items": queue[:200]}
 
 
