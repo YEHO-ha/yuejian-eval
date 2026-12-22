@@ -31,6 +31,20 @@ class SlotFeaturesTest(unittest.TestCase):
         self.assertEqual(out["id"], "x")
         self.assertIn("overlap", out)
 
+    def test_negation_flip(self):
+        # claim negated, evidence not -> polarity mismatch
+        f = sf.features("他不是医生", "他是医生")
+        self.assertEqual(f["neg_claim"], 1)
+        self.assertEqual(f["neg_flip"], 1)
+        same = sf.features("他是医生", "他是医生")
+        self.assertEqual(same["neg_flip"], 0)
+
+    def test_direction_and_compare(self):
+        f = sf.features("人口增长到100万", "人口为100万")
+        self.assertEqual(f["direction"], 1)
+        self.assertEqual(sf.features("他是最年轻的", "他生于1950年")["compare"], 1)
+        self.assertEqual(sf.features("苹果是水果", "苹果是水果")["direction"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -147,6 +147,29 @@ python tools/service_config.py examples/service_configs_v9.json   # validate + r
 (the loader rejects unknown modes, non-positive priors and out-of-range thresholds; 197 unit tests cover
 the loader, the temperature transform and the frontier/table agreement.)
 
+## 13. Surface-feature diagnosis of supports↔refutes confusion (`slot_features.py`)
+The residual error of the tristate models is almost entirely supports↔refutes. Before paying for new
+training, we asked whether cheap surface slots explain it. On dev2 (1400 gold sup/ref rows) the model
+flips 13.2% to the wrong side and abstains 16.1%; **flips are asymmetric: supports→refutes 16.5% vs
+refutes→supports 8.8%**, the known cost of refutes oversampling.
+
+| feature (claim side unless noted) | rows hit | flip rate | lift vs 13.2% base |
+|---|---:|---:|---:|
+| negation polarity mismatch (claim vs evidence) | 192 | 15.6% | 1.18× |
+| negation only in claim | 96 | 13.5% | 1.02× |
+| direction words (increase/decrease/above/below…) | 11 | 27.3% | 2.06× (n too small) |
+| comparative words (most/more/among) | 206 | 13.1% | 0.99× |
+| claim number missing from evidence | 386 | 14.5% | 1.10× |
+
+Takeaway: surface slots explain almost nothing (1.0–1.2×), and the one feature that lifts (direction
+words) is too rare in these infobox-fragment evidences. So **don't bolt surface features onto the model**;
+the controllable lever is the class trade-off (g22 for supports recall, g25 for refutes recall, prior τ in
+between). Any real gain needs *paired* positive/negative evidence for the same claim or explicit
+direction/negation-scope annotation — a single-input probability margin was already falsified (research r168).
+
+The five new features (`neg_claim`, `neg_evidence`, `neg_flip`, `direction`, `compare`) ship in
+`tools/slot_features.py`, torch-free and explainable, so the same diagnosis can be re-run on any dump.
+
 ## Caveats
 - Single-seed prediction files unless stated; small n per domain; semi-natural/synthetic sets are constructed, not human gold.
 - No claim of beyond-native ability or Cantonese qualification.

@@ -17,6 +17,10 @@ import json
 import re
 
 NUM = re.compile(r"[0-9]+|[一二三四五六七八九十百千万亿零〇]+")
+NEG = ["不", "没", "无", "未", "非", "否", "勿", "莫", "缺乏", "无法", "并非", "不再"]
+DIRECTION = ["增加", "减少", "上升", "下降", "增长", "下跌", "提高", "降低", "扩大", "缩小",
+             "多于", "少于", "高于", "低于", "大于", "小于", "超过", "不足", "以上", "以下"]
+COMPARE = ["最", "更", "较", "相比", "相对", "之一", "唯一", "排名"]
 
 
 def numerals(text):
@@ -35,11 +39,22 @@ def _evidence_text(row):
     return ev or ""
 
 
+def _hits(words, text):
+    return sum(1 for w in words if w in (text or ""))
+
+
 def features(claim, evidence):
     c_bg, e_bg = char_bigrams(claim), char_bigrams(evidence)
+    nc, ne = _hits(NEG, claim), _hits(NEG, evidence)
     return {
         "miss_num": len(numerals(claim) - numerals(evidence)),
         "overlap": round(len(c_bg & e_bg) / max(1, len(c_bg)), 4),
+        # polarity/direction proxies: informative for supports-vs-refutes confusion (see CASE_STUDIES 13)
+        "neg_claim": nc,
+        "neg_evidence": ne,
+        "neg_flip": int((nc > 0) != (ne > 0)),
+        "direction": int(_hits(DIRECTION, claim) > 0),
+        "compare": int(_hits(COMPARE, claim) > 0),
     }
 
 
