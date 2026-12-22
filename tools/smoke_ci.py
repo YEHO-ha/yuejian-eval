@@ -187,6 +187,18 @@ def main():
     assert rec is None or rec["auto_acc"] >= 0.5, "archive sweep recommend inconsistent"
     print(f"PASS archive_sweep n={asw['n']} top_cov={covs[0]:.4f} recommended={rec is not None}")
 
+    # pair-audit + scenario-config gates: paired training data must be legal; shipped V9 config must load
+    from tools.pair_audit import audit as pair_audit
+    good_pairs = [{"claim": "c", "evidence": "e1", "label": "supports", "neg_evidence": "e2", "neg_label": "insufficient"},
+                  {"claim": "c2", "evidence": "e3", "label": "refutes", "neg_evidence": "e4", "neg_label": "insufficient"}]
+    bad_pairs = good_pairs + [{"claim": "c3", "evidence": "same", "label": "supports", "neg_evidence": "same", "neg_label": "insufficient"}]
+    assert pair_audit(good_pairs)["ok"] is True, "pair_audit rejected legal pairs"
+    assert pair_audit(bad_pairs)["ok"] is False, "pair_audit missed identical negative"
+    from tools.service_config import load as sc_load
+    cfg = sc_load(ROOT / "examples" / "service_configs_v9.json")
+    assert cfg["C_canto_legal"]["temp"] == 0.7 and cfg["A_tristate_zh"]["temp"] == 1.0, cfg
+    print(f"PASS pair_audit legal=ok illegal=flagged; service_config scenarios={sorted(cfg)}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 
