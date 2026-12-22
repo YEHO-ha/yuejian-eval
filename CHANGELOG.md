@@ -2,6 +2,12 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.3.2 — 2026-12-22
+### Scenario switching docs + CI gates
+- README: new "Scenario switching" section (binary / tristate / truncated / multi-language) mapping each regime to `prior_adjust` / `quality_route` / `compose`.
+- `tools/smoke_ci.py`: added gates for `quality_route` and `prior_adjust` (7 gates total, all pass with no ML deps).
+- `tools/prior_adjust.py` independently confirmed on real g17 official test (3 seeds): `--insuff-prior 0.1` → acc .8752±.0065 (+1.13pp vs tristate, +1.74pp vs v4).
+
 ## 0.3.1 — 2026-12-22
 ### Binary-mode prior adjustment (V8)
 - `tools/prior_adjust.py`: scale p(insufficient) by `--insuff-prior` before argmax to convert a tristate model to binary (supports/refutes) inference; input is a probability dump (`id/order/probs`); reports accuracy/macro-F1. `test_prior_adjust` (4 tests). Measured on real g17 test dump: w=.05 → acc .8697 (reproduces research).

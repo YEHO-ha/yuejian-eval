@@ -107,6 +107,19 @@ yuejian samples.jsonl --pairwise-stage1 ./m_stage1 --pairwise-stage2 ./m_stage2 
 - **Composition is capability-gap driven only**: use it when one language/metric is clearly weaker on a single model (e.g. q15 Cantonese hard-legal recall .59 → route Cantonese to g10/g11), or when inputs may be truncated/noisy (g11/g13 dominate partial/long evidence).
 - **No class-level/score stacking** (V7 decision: decision bias + overfit).
 - See `MODEL_CARD.md` §10–§11 for the checkpoint registry and composition usage.
+
+## Scenario switching (binary vs tristate vs truncated evidence)
+
+One model rarely wins in every regime; the workbench supports switching at inference time:
+
+| Regime | Choice | How |
+|---|---|---|
+| Complete evidence, **binary** (supports/refutes) | tristate model + prior down-weight | `tools/prior_adjust.py --insuff-prior 0.1` (measured +1.1pp vs raw, +1.7pp vs v4 on official test, 3 seeds) |
+| Complete evidence, **tristate** (need insufficient) | same model, raw | `--insuff-prior 1.0` |
+| Evidence may be **truncated / noisy** | partial-augmented model, route by length | `tools/quality_route.py --pred short=.. --pred long=.. --threshold N` |
+| **Multi-language** | per-language model | `tools/compose.py --pred zh=.. --pred yue=..` |
+
+These are separate, composable tools; `tools/smoke_ci.py` gates all of them.
 | `gen_report_demo.py` | 用真实示例指标生成 `examples/report_demo/`。 |
 | `stress_report.py` | 证据压力集 per-label P/R/F1 + macro + Wilson CI + 失衡标记。 |
 | `version_regression.py` | 两版预测对比：acc/macro、转移（fixed/regressed）、策略分层。 |
