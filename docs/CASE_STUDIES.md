@@ -59,6 +59,25 @@ On dev2 (n=2800, semi-natural tristate, g18b s17), sorting human review by model
 
 And a fixed high-confidence gate `conf≥.9 & margin≥.5` auto-archives **36.1%** of items at **98.4%** accuracy; the same gate gives 96.2% (n03) and 100% (Cantonese hard-legal). This is the operational "AI-first, human reviews the uncertain minority" workflow.
 
+## 8. Sampling QA and batch rework (`audit_plan.py` + `service_pipeline.py`)
+Random sample audits do not raise accuracy by themselves: on the official test set (989 auto-archived, 8.19% error) auditing 36 items only fixes ~3 errors (.8547 -> .8570). What matters is **detect-then-batch-rework**: 36 audits give ~95% detection; reworking the whole auto-archived batch lifts accuracy **.8547 -> .9157** (ideal full rework .9186).
+
+```bash
+python tools/audit_plan.py --auto-n 989 --err-rate 0.0819 --target 0.95 --audited 36
+python tools/service_pipeline.py --probs test_probs.jsonl --out pipeline.json --html pipeline.html
+```
+
+Rule of three: 300 zero-error samples bound the error rate at ~1% (95% confidence).
+
+## 9. Human-review budget to hit accuracy targets (`human_loop.py --targets`)
+| scenario | model-only | .90 | .93 | .95 |
+|---|---:|---|---|---|
+| official test (binary) | .855–.871 | ~7.6% | ~17.4% | ~25.0% |
+| dev2 (tristate) | .815 | 16.2% | 23.9% | >30% |
+| Cantonese hard-legal | .919–.934 | — | — | 6.2–7.8% |
+
+Harder scenarios need more human review; tristate costs ~8–9pp more review than binary at the same target. Combined with §7/§8: sampling QA governs the *batch*, budget planning governs the *item*.
+
 ## Caveats
 - Single-seed prediction files unless stated; small n per domain; semi-natural/synthetic sets are constructed, not human gold.
 - No claim of beyond-native ability or Cantonese qualification.
