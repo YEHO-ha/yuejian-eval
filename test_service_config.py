@@ -38,6 +38,13 @@ class ServiceConfigTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             sc.load(self.path)
 
+    def test_temp_parsed_and_default(self):
+        with open(self.path, "w", encoding="utf-8") as fh:
+            json.dump({"scenarios": {"A": {"probs": "a.jsonl", "temp": 0.7}, "B": {"probs": "b.jsonl"}}}, fh)
+        got = sc.load(self.path)
+        self.assertEqual(got["A"]["temp"], 0.7)
+        self.assertEqual(got["B"]["temp"], 1.0)
+
     def test_requires_scenarios(self):
         with open(self.path, "w", encoding="utf-8") as fh:
             json.dump({"foo": 1}, fh)
