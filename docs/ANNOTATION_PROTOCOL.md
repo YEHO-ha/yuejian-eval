@@ -85,3 +85,29 @@ python tools/agreement.py model --preds preds.jsonl --gold gold.jsonl
 
 **注意**：上述曲线由模拟生成（已知真值、按设定正答率生成两名标注者），用于**说明抽样噪声**，
 **不是**任何真实专家标注的结果；真实 κ 只能用真实双盲标注得到。
+
+## 10. 双盲试点包：`tools/pilot_pack.py`（v0.5.3）
+
+把"抽 80 条盲标"从口头约定变成可执行、可检查的动作：
+
+```bash
+# 1) 生成盲包（默认从 dev 抽，绝不动 test）：40 条模型最不确定 + 40 条随机
+python tools/pilot_pack.py make --data examples/stress_tasks/task_pairs_600.jsonl \
+    --probs examples/stress_tasks/probs600.jsonl --n 80 --split dev --out pilot/
+#   -> pilot/pilot_items.jsonl  发给标注者（只有 id/claim/evidence + 空标签）
+#   -> pilot/pilot_key.json     封印（gold / 模型预测 / margin），标注完成前不许打开
+#   -> pilot/pilot_README.md    说明与读法
+
+# 2) 发出前的泄漏闸（盲包里出现 gold/probs/pred 等一律拦下并返回非 0）
+python tools/pilot_pack.py check --items pilot/pilot_items.jsonl
+
+# 3) 回收后评分：κ + 分歧分诊 + 多数金标 + 专家 vs 封印真值 + 专家 vs 模型
+python tools/pilot_pack.py score --sheet A=a.jsonl --sheet B=b.jsonl --key pilot/pilot_key.json
+```
+
+规定：
+1. **盲包与答案键必须分文件**，键文件不得随包发出；`check` 是发出前的最后一道闸。
+2. 抽样只用 **dev**，test 一律不碰，保证 test 始终是干净的最终检验集。
+3. 封印键里的 `gold` 是**公开集金标**，不是专家金标；"专家 vs 封印真值"只表示与公开金标的一致率。
+4. 试点读法沿用 §9：80 条下限、并列不投票、报告须给 n/κ 类型/人数/unresolved。
+5. **没有任何真实专家标注之前，G5 记为空白**，不得表述为"专家一致性已达标"。

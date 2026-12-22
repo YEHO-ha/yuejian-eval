@@ -583,6 +583,32 @@ def main():
     print(f"PASS agreement fleiss={_fk['fleiss_kappa']} gold={len(_gold)} unresolved={len(_unres)} "
           f"plan_n={_pl['recommended_n']}")
 
+    # --- gate: blind pilot packet stays blind, key stays sealed, scoring path works ---
+    import pilot_pack as _pp
+    import tempfile as _tf
+    _pair = [{"id": "s1", "claim": "c", "evidence": [{"text": "e"}], "expected": "supports", "shape": "qa_short", "source": "dev"},
+             {"id": "s2", "claim": "c", "evidence": "e", "expected": "refutes", "shape": "table_kv", "source": "dev"}]
+    _prob = [{"id": "s1", "order": ["supports", "refutes", "insufficient"], "probs": [0.4, 0.35, 0.25]},
+             {"id": "s2", "order": ["supports", "refutes", "insufficient"], "probs": [0.9, 0.05, 0.05]}]
+    _items, _key, _nunc = _pp.select(_pair, _prob, n=2, seed=1)
+    assert all("gold" not in it and it["label"] is None for it in _items), _items
+    _td = _tf.mkdtemp(prefix="yjpilot_")
+    try:
+        _ip = os.path.join(_td, "items.jsonl")
+        with open(_ip, "w", encoding="utf-8") as _fh:
+            for _it in _items:
+                _fh.write(json.dumps(_it, ensure_ascii=False) + "\n")
+        _chk = _pp.check_items(_ip)
+        assert _chk["clean"], _chk
+        _rep = _pp.score({"A": {"s1": "supports", "s2": "refutes"},
+                          "B": {"s1": "supports", "s2": "insufficient"}}, {"items": _key})
+        assert _rep["gold"]["n"] == 1 and _rep["gold"]["unresolved"] == 1, _rep
+        print(f"PASS pilot_pack blind={_chk['clean']} gold={_rep['gold']['n']} "
+              f"unresolved={_rep['gold']['unresolved']} unc={_nunc}")
+    finally:
+        import shutil as _sh
+        _sh.rmtree(_td, ignore_errors=True)
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

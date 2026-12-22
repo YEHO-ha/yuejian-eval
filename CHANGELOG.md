@@ -347,3 +347,16 @@ Research-plugin integration + reproducibility hardening.
 - `model --preds --gold`: kappa plus per-class P/R/F1 between a model and expert gold.
 - 9 new tests (385 total) + 42nd smoke gate; `docs/ANNOTATION_PROTOCOL.md` section 9 documents the workflow and
   states plainly that the planning curve is simulated, not a real annotation result.
+
+## 0.5.3 — 2026-12-23
+### `tools/pilot_pack.py`: blind pilot packets that are actually blind (`make / check / score`)
+- `make --data ... --probs ... --n 80 --split dev`: half "model least certain" + half random, writes
+  `pilot_items.jsonl` (id/claim/evidence + empty label fields - this is what annotators get), a **sealed**
+  `pilot_key.json` (gold / model prediction / margin), and `pilot_README.md`.
+- `check --items`: leakage gate - refuses a sheet that carries `gold/probs/pred/expected/margin/relation`
+  (non-zero exit), so "we forgot to strip the answer key" cannot reach an annotator.
+- `score --sheet A=.. --sheet B=.. --key ..`: agreement + disagreement triage + majority gold + expert-vs-sealed-gold
+  + expert-vs-model (kappa with per-class P/R/F1).
+- `--split dev` keeps test untouched so it stays a clean final check set.
+- 8 new tests (393 total), 43rd smoke gate (`PASS pilot_pack blind=True gold=1 unresolved=1`),
+  `docs/ANNOTATION_PROTOCOL.md` section 10 documents the workflow and restates: no real annotation yet, so G5 is blank.
