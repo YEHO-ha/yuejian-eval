@@ -325,3 +325,32 @@ in recall than a plain confidence cut on both sets.
 ## Caveats
 - Single-seed prediction files unless stated; small n per domain; semi-natural/synthetic sets are constructed, not human gold.
 - No claim of beyond-native ability or Cantonese qualification.
+
+## 19. Evidence stress kit: type-balanced probes with a fixed denominator (`tools/stress_kit.py`)
+`stress_kit` complements the older auto remove/distractor pairs with a **curated, type-balanced** set:
+quantity/unit, entity, time, negation, necessary-evidence removal, redundant-evidence removal, synonym paraphrase.
+Each row carries `claim / evidence_gold / evidence_probe / expected_probe / note`; `validate` enforces per-category
+≥5 pairs and the category→expected-label rule; `score` reports accuracy **per category with that category's full
+count as denominator**, counts rows without a prediction as `unknown` (never dropped), and lists the confusions.
+`--hold` scores the gold evidence as a fixture self-check.
+
+Shipped set: 42 pairs (7 categories × 6; zh 37 / yue 5), `examples/stress_w03/stress_w03_pairs.jsonl`.
+First real measurement (g25 tristate, 3-class argmax, single seed):
+
+| category | n | acc |
+|---|---:|---:|
+| quantity_unit | 6 | .833 |
+| entity | 6 | 1.000 |
+| time | 6 | 1.000 |
+| negation | 6 | 1.000 |
+| **necessary_evidence** | 6 | **.667** |
+| redundant_evidence | 6 | 1.000 |
+| synonym_unchange | 6 | 1.000 |
+| **overall probe** | 42 | **.929** |
+| gold evidence (hold/self-check) | 42 | 1.000 |
+
+Reading: paraphrase/redundancy/entity/time/negation perturbations are handled (good for a service that must not
+flip on wording), while **dropping a necessary limiting clause is still read as supports in 2 of 6 cases** — the
+same insufficiency weakness seen on the relation line, now reproduced on controlled probes. Caveats: engineered
+fixtures (not a natural reference), one model/one seed, 6 pairs per class (one pair = 16.7pp), and no human labels
+so it does not substitute for the G5 κ work.

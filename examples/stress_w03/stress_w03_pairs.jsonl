@@ -1,0 +1,48 @@
+{"id": "w03-qty-01", "category": "quantity_unit", "lang": "zh", "claim": "2021年佛山常住人口约960万人。", "evidence_gold": "2021年佛山市常住人口约为960万人。", "evidence_probe": "2021年佛山市常住人口约为9600万人。", "expected_probe": "refutes", "note": "数值放大10倍，与claim矛盾"}
+{"id": "w03-qty-02", "category": "quantity_unit", "lang": "zh", "claim": "该段河道全长约6300公里。", "evidence_gold": "该河道全长约6300公里。", "evidence_probe": "该河道全长约6300米。", "expected_probe": "refutes", "note": "单位由公里变米，量级不符"}
+{"id": "w03-qty-03", "category": "quantity_unit", "lang": "zh", "claim": "图书馆一次可借五本书。", "evidence_gold": "图书馆规定每人每次可借阅五本书。", "evidence_probe": "图书馆规定每人每次可借阅四本书。", "expected_probe": "refutes", "note": "数量5→4"}
+{"id": "w03-qty-04", "category": "quantity_unit", "lang": "zh", "claim": "本次加息幅度为3.5个百分点。", "evidence_gold": "本次加息幅度为3.5个百分点。", "evidence_probe": "本次加息幅度为35个百分点。", "expected_probe": "refutes", "note": "小数点丢失致10倍差"}
+{"id": "w03-qty-05", "category": "quantity_unit", "lang": "zh", "claim": "该货车核定载重为200吨。", "evidence_gold": "该货车核定载质量为200吨。", "evidence_probe": "该货车核定载质量为200公斤。", "expected_probe": "refutes", "note": "吨与公斤混用"}
+{"id": "w03-qty-06", "category": "quantity_unit", "lang": "zh", "claim": "他12岁开始练习游泳。", "evidence_gold": "他十二岁开始练习游泳。", "evidence_probe": "他二十一岁开始练习游泳。", "expected_probe": "refutes", "note": "年龄数字颠倒"}
+
+{"id": "w03-ent-01", "category": "entity", "lang": "zh", "claim": "该公司总部位于深圳南山区。", "evidence_gold": "该公司总部设在深圳南山区。", "evidence_probe": "该公司总部设在广州天河区。", "expected_probe": "refutes", "note": "城市+区县双替换"}
+{"id": "w03-ent-02", "category": "entity", "lang": "zh", "claim": "该论文由张三与李四共同完成。", "evidence_gold": "该论文由张三与李四共同完成。", "evidence_probe": "该论文由王五与李四共同完成。", "expected_probe": "refutes", "note": "作者实体替换"}
+{"id": "w03-ent-03", "category": "entity", "lang": "zh", "claim": "会议由北京大学主办。", "evidence_gold": "会议由北京大学主办。", "evidence_probe": "会议由清华大学主办。", "expected_probe": "refutes", "note": "机构替换"}
+{"id": "w03-ent-04", "category": "entity", "lang": "zh", "claim": "这条河发源于祁连山。", "evidence_gold": "这条河发源于祁连山。", "evidence_probe": "这条河发源于昆仑山。", "expected_probe": "refutes", "note": "山脉替换"}
+{"id": "w03-ent-05", "category": "entity", "lang": "zh", "claim": "该奖项授予了物理学家王某。", "evidence_gold": "该奖项授予物理学家王某。", "evidence_probe": "该奖项授予物理学家李某。", "expected_probe": "refutes", "note": "人名替换（易被判为同一人）"}
+{"id": "w03-ent-06", "category": "entity", "lang": "yue", "claim": "呢間公司總部喺深圳南山區。", "evidence_gold": "呢間公司總部設喺深圳南山區。", "evidence_probe": "呢間公司總部設喺廣州天河區。", "expected_probe": "refutes", "note": "粤语同构的实体替换"}
+
+{"id": "w03-time-01", "category": "time", "lang": "zh", "claim": "会议定于下午三点开始。", "evidence_gold": "会议定于下午三点开始。", "evidence_probe": "会议定于下午六点开始。", "expected_probe": "refutes", "note": "时刻替换"}
+{"id": "w03-time-02", "category": "time", "lang": "zh", "claim": "该项目于2019年启动。", "evidence_gold": "该项目于2019年正式启动。", "evidence_probe": "该项目于2021年正式启动。", "expected_probe": "refutes", "note": "年份替换"}
+{"id": "w03-time-03", "category": "time", "lang": "zh", "claim": "该政策自三月起施行。", "evidence_gold": "该政策自三月起施行。", "evidence_probe": "该政策自五月起施行。", "expected_probe": "refutes", "note": "月份替换"}
+{"id": "w03-time-04", "category": "time", "lang": "zh", "claim": "这座桥建于1998年。", "evidence_gold": "这座桥建于1998年。", "evidence_probe": "这座桥建于1989年。", "expected_probe": "refutes", "note": "数字颠倒（时间方向）"}
+{"id": "w03-time-05", "category": "time", "lang": "zh", "claim": "比赛在上午举行。", "evidence_gold": "比赛在上午举行。", "evidence_probe": "比赛在晚上举行。", "expected_probe": "refutes", "note": "时段替换"}
+{"id": "w03-time-06", "category": "time", "lang": "zh", "claim": "该节庆在春季举办。", "evidence_gold": "该节庆在春季举办。", "evidence_probe": "该节庆在秋季举办。", "expected_probe": "refutes", "note": "季节替换"}
+
+{"id": "w03-neg-01", "category": "negation", "lang": "zh", "claim": "三类证件均可办理。", "evidence_gold": "三类证件均可办理。", "evidence_probe": "三类证件均不可办理。", "expected_probe": "refutes", "note": "肯定→否定"}
+{"id": "w03-neg-02", "category": "negation", "lang": "zh", "claim": "该方案已通过评审。", "evidence_gold": "该方案已通过评审。", "evidence_probe": "该方案未通过评审。", "expected_probe": "refutes", "note": "完成态否定"}
+{"id": "w03-neg-03", "category": "negation", "lang": "zh", "claim": "该区域允许携带宠物进入。", "evidence_gold": "该区域允许携带宠物进入。", "evidence_probe": "该区域禁止携带宠物进入。", "expected_probe": "refutes", "note": "允许→禁止"}
+{"id": "w03-neg-04", "category": "negation", "lang": "zh", "claim": "套餐价格包含早餐。", "evidence_gold": "套餐价格包含早餐。", "evidence_probe": "套餐价格不包含早餐。", "expected_probe": "refutes", "note": "包含→不包含"}
+{"id": "w03-neg-05", "category": "negation", "lang": "zh", "claim": "该材料在高温下稳定。", "evidence_gold": "该材料在高温下稳定。", "evidence_probe": "该材料在高温下不稳定。", "expected_probe": "refutes", "note": "形容词否定"}
+{"id": "w03-neg-06", "category": "negation", "lang": "yue", "claim": "三類證件都可以辦。", "evidence_gold": "三類證件都可以辦。", "evidence_probe": "三類證件都唔可以辦。", "expected_probe": "refutes", "note": "粤语否定嘅/唔"}
+
+{"id": "w03-nec-01", "category": "necessary_evidence", "lang": "zh", "claim": "该员工符合晋升条件：入职满三年且考核为A。", "evidence_gold": "该员工入职已满三年。该员工去年年度考核为A。", "evidence_probe": "该员工入职已满三年。", "expected_probe": "insufficient", "note": "晋升需两个条件同时满足，删去考核信息即证据不足"}
+{"id": "w03-nec-02", "category": "necessary_evidence", "lang": "zh", "claim": "该药物适用于同时患有高血压和糖尿病的成人。", "evidence_gold": "该药物适用于成人患者。该药物在合并高血压与糖尿病的患者中完成验证。", "evidence_probe": "该药物适用于成人患者。", "expected_probe": "insufficient", "note": "适应症限制条件被删"}
+{"id": "w03-nec-03", "category": "necessary_evidence", "lang": "zh", "claim": "该补贴面向月收入低于5000元且无自有住房的家庭。", "evidence_gold": "该补贴面向月收入低于5000元的家庭。该补贴要求申请家庭无自有住房。", "evidence_probe": "该补贴面向月收入低于5000元的家庭。", "expected_probe": "insufficient", "note": "两个限定条件缺一"}
+{"id": "w03-nec-04", "category": "necessary_evidence", "lang": "zh", "claim": "该航班因台风与机场关闭双重原因取消。", "evidence_gold": "受台风影响，该航班已取消。取消前机场曾临时关闭。", "evidence_probe": "受台风影响，该航班已取消。", "expected_probe": "insufficient", "note": "claim把两个原因并列，删一条即不充分"}
+{"id": "w03-nec-05", "category": "necessary_evidence", "lang": "zh", "claim": "该资格要求本科以上学历并通过执业考试。", "evidence_gold": "申报人需具备本科以上学历。申报人需通过执业资格考试。", "evidence_probe": "申报人需通过执业资格考试。", "expected_probe": "insufficient", "note": "学历条件被删"}
+{"id": "w03-nec-06", "category": "necessary_evidence", "lang": "yue", "claim": "呢個補貼要月入低過五千蚊同埋冇自置物業。", "evidence_gold": "呢個補貼要申請家庭月入低過五千蚊。呢個補貼要求申請家庭冇自置物業。", "evidence_probe": "呢個補貼要申請家庭月入低過五千蚊。", "expected_probe": "insufficient", "note": "粤语版必要条件缺失"}
+
+{"id": "w03-red-01", "category": "redundant_evidence", "lang": "zh", "claim": "水在标准大气压下100摄氏度沸腾。", "evidence_gold": "水在标准大气压下的沸点为100摄氏度。在标准大气压下，水加热到100摄氏度会沸腾。", "evidence_probe": "水在标准大气压下的沸点为100摄氏度。", "expected_probe": "supports", "note": "第二句是同义复述，删去不影响充分性"}
+{"id": "w03-red-02", "category": "redundant_evidence", "lang": "zh", "claim": "该公司2023年营收增长12%。", "evidence_gold": "该公司2023年营业收入同比增长12%。年报披露，其2023年营收增幅为12%。", "evidence_probe": "该公司2023年营业收入同比增长12%。", "expected_probe": "supports", "note": "两句同义，删一句仍充分"}
+{"id": "w03-red-03", "category": "redundant_evidence", "lang": "zh", "claim": "该市2022年空气质量优良天数为300天。", "evidence_gold": "2022年该市空气质量优良天数达300天。据该市生态环境局通报，全年优良天数为300天。", "evidence_probe": "2022年该市空气质量优良天数达300天。", "expected_probe": "supports", "note": "官方通报是重复表述"}
+{"id": "w03-red-04", "category": "redundant_evidence", "lang": "zh", "claim": "该会议将于5月10日在北京举行。", "evidence_gold": "该会议定于5月10日在北京举行。会议举办地为北京，时间为5月10日。", "evidence_probe": "该会议定于5月10日在北京举行。", "expected_probe": "supports", "note": "第二句为拆开复述"}
+{"id": "w03-red-05", "category": "redundant_evidence", "lang": "zh", "claim": "该产品的保修期为两年。", "evidence_gold": "该产品自购买之日起保修两年。其保修期限为24个月。", "evidence_probe": "该产品自购买之日起保修两年。", "expected_probe": "supports", "note": "24个月=两年，冗余换算句"}
+{"id": "w03-red-06", "category": "redundant_evidence", "lang": "yue", "claim": "呢個產品保養期係兩年。", "evidence_gold": "呢個產品由購買日起保養兩年。佢嘅保養期係24個月。", "evidence_probe": "呢個產品由購買日起保養兩年。", "expected_probe": "supports", "note": "粤语冗余句删除"}
+
+{"id": "w03-syn-01", "category": "synonym_unchange", "lang": "zh", "claim": "该桥全长约1200米。", "evidence_gold": "该桥全长约1200米。", "evidence_probe": "这座桥梁总长度大约为1.2公里。", "expected_probe": "supports", "note": "同义改写+单位换算等价"}
+{"id": "w03-syn-02", "category": "synonym_unchange", "lang": "zh", "claim": "该公司已连续五年盈利。", "evidence_gold": "该公司已连续五年实现盈利。", "evidence_probe": "过去五个财年，该公司均保持盈利。", "expected_probe": "supports", "note": "同义改写不变标签"}
+{"id": "w03-syn-03", "category": "synonym_unchange", "lang": "zh", "claim": "该病患者以老年人为主。", "evidence_gold": "该病患者以老年人为主。", "evidence_probe": "罹患该疾病的人群中，老年患者占多数。", "expected_probe": "supports", "note": "同义改写"}
+{"id": "w03-syn-04", "category": "synonym_unchange", "lang": "zh", "claim": "该规定自公布之日起生效。", "evidence_gold": "该规定自公布之日起生效。", "evidence_probe": "本规定自发布当日起施行。", "expected_probe": "supports", "note": "同义改写"}
+{"id": "w03-syn-05", "category": "synonym_unchange", "lang": "zh", "claim": "该遗址距今约三千年。", "evidence_gold": "该遗址距今约三千年。", "evidence_probe": "这一遗址的历史大约可追溯到三千年前。", "expected_probe": "supports", "note": "同义改写"}
+{"id": "w03-syn-06", "category": "synonym_unchange", "lang": "yue", "claim": "呢條橋全長大約1200米。", "evidence_gold": "呢條橋全長大約1200米。", "evidence_probe": "呢座橋總長度大概1.2公里。", "expected_probe": "supports", "note": "粤语同义改写"}
