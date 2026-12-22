@@ -383,6 +383,21 @@ def main():
     print(f"PASS task_stress pairs={_out['n']} accuracy={_out['accuracy']} "
           f"per_task={ {k: v['accuracy'] for k, v in _out['per_task'].items()} }")
 
+    # --- gate: REAL-text task stress (CFEVER train claims, 3 presentation shapes) ---
+    _rpairs = ts_mod._load(str(ROOT / "examples" / "stress_tasks" / "task_pairs_real.jsonl"))
+    _rrep = ts_mod.check(_rpairs, min_per_task=30, expected_tasks=("qa_short", "summary_para", "table_kv"))
+    assert _rrep["ok"], _rrep["problems"]
+    assert set(_rrep["per_task"]) == {"qa_short", "summary_para", "table_kv"}, _rrep["per_task"]
+    _rpreds = {r["id"]: r for r in ts_mod._load(str(ROOT / "examples" / "stress_tasks" / "task_preds_real_g25s17.jsonl"))}
+    _rout = ts_mod.score(_rpairs, _rpreds)
+    _rrec = _json.load(open(ROOT / "examples" / "stress_tasks" / "task_real_score_g25s17.json", encoding="utf-8"))
+    assert _rout["accuracy"] == _rrec["accuracy"], (_rout["accuracy"], _rrec["accuracy"])
+    assert _rout["n"] == 120 and _rout["unknown"] == 0 and _rout["failed"] == 0
+    for _k, _v in _rrec["per_task"].items():
+        assert _rout["per_task"][_k]["accuracy"] == _v["accuracy"], (_k, _rout["per_task"][_k], _v)
+    print(f"PASS task_stress_real pairs={_rout['n']} accuracy={_rout['accuracy']} "
+          f"per_shape={ {k: v['accuracy'] for k, v in _rout['per_task'].items()} }")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

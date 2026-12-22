@@ -481,3 +481,36 @@ produces, and it is the reason every eval must state its label order before it s
 
 Caveats: 24 constructed pairs, one model, one seed — this proves the harness and the interface work across task shapes,
 not that the model generalises to real QA/summary/table traffic. Real corpora for those shapes are the next step.
+
+## 24. Engineering 24 curated pairs is easy; real text tells a different story (120-pair real set, 0.3.9)
+The previous round's .9583 came from 24 pairs I wrote by hand. Curated pairs measure the harness; they do not measure
+the model. So this round built the same three-shape stress from **real CFEVER train text** — real claims, real evidence
+sentences, real human labels — and only changed the *presentation*:
+
+- `qa_short`: the claim's evidence as 1-2 sentences (short answer style)
+- `summary_para`: the same page rendered as a paragraph
+- `table_kv`: the same sentences rendered as `字段 | 值` rows, with the source sentence kept verbatim as `原文`
+
+120 pairs (40 per shape, 16 supports / 14 refutes / 10 insufficient), 113 distinct pages, all **train** split, each row
+carrying `perturbation` + `source_uid` so the label's provenance can be audited. `insufficient` uses the previously
+validated construction (same page, different real sentence, char-3gram Jaccard ≤ .10).
+
+Result (g25 seed 17, positional decoding, 120/120 completed): **overall .775 (93/120)** —
+`qa_short` **.850**, `summary_para` **.700**, `table_kv` **.775**. By label: supports 40/48 (.833), refutes 28/42
+(.667), insufficient 25/30 (.833). Weakest cell: `summary_para` refutes **8/14 (.571)**.
+
+Two things this note is deliberately honest about:
+
+1. **The numbers moved twice, because my corpus was wrong twice.** My first build gave .5917 and a dramatic
+   "table supports collapses to .125". Both were artifacts: (a) for some pages I presented a sentence that was *not*
+   the claim's evidence, which makes the gold label simply wrong; (b) I truncated **multi-sentence** gold evidence to
+   its first sentence, so a claim supported across two sentences looked unsupported. Fixing (a) → .7167; fixing (b) →
+   .775, with `table_kv` supports going 4/16 → 12/16. A less careful round would have shipped the .5917 headline.
+2. **.9583 → .775 is the real drop**, and it is a presentation effect, not a length effect: premise-length bins all
+   sit around .56–.63 in the bad build and the surviving gap tracks shape, not size. The model handles single-sentence
+   evidence (.850) better than a paragraph (.700), and structured rendering is still its weakest (.775 with the weakest
+   per-label cell), which is exactly the kind of supervision gap the "multi-type / structured evidence" data plan exists
+   to close.
+
+Caveats: traditional-Chinese CFEVER text, constructed `insufficient`, one model, one seed, no human spot-check of the
+120 labels beyond provenance. This is a real-text harness + an honest baseline, not a generalisation claim.

@@ -182,5 +182,45 @@ class TaskStressTest(unittest.TestCase):
             self.assertTrue(all(r["status"] == "completed" for r in rows))
 
 
+class RealTextTaskStressTest(unittest.TestCase):
+    """The 120-pair REAL-text set (CFEVER train claims, 3 presentation shapes)."""
+
+    PAIRS = os.path.join(HERE, "examples", "stress_tasks", "task_pairs_real.jsonl")
+    PREDS = os.path.join(HERE, "examples", "stress_tasks", "task_preds_real_g25s17.jsonl")
+    SCORE = os.path.join(HERE, "examples", "stress_tasks", "task_real_score_g25s17.json")
+
+    def test_pairs_are_real_text_from_train_only(self):
+        rows = ts._load(self.PAIRS)
+        self.assertEqual(len(rows), 120)
+        self.assertEqual({r["source"] for r in rows}, {"CFEVER-train"})
+        self.assertEqual({r["shape"] for r in rows}, {"qa_short", "summary_para", "table_kv"})
+        rep = ts.check(rows, min_per_task=30,
+                       expected_tasks=("qa_short", "summary_para", "table_kv"))
+        self.assertTrue(rep["ok"], rep["problems"])
+        # every pair carries a provenance field so a reader can audit how the label was formed
+        self.assertTrue(all(r.get("perturbation") and r.get("source_uid") for r in rows))
+
+    def test_score_matches_recorded_run(self):
+        pairs = ts._load(self.PAIRS)
+        preds = {r["id"]: r for r in ts._load(self.PREDS)}
+        out = ts.score(pairs, preds)
+        rec = json.load(open(self.SCORE, encoding="utf-8"))
+        self.assertEqual(out["accuracy"], rec["accuracy"])
+        self.assertEqual(out["unknown"], 0)
+        self.assertEqual(out["failed"], 0)
+        for shape, st in rec["per_task"].items():
+            self.assertEqual(out["per_task"][shape]["accuracy"], st["accuracy"], shape)
+        # the ranking across shapes is the finding: short single-sentence > kv table > paragraph
+        accs = {k: v["accuracy"] for k, v in out["per_task"].items()}
+        self.assertGreater(accs["qa_short"], accs["summary_para"])
+
+    def test_every_insufficient_pair_uses_a_different_page_sentence(self):
+        rows = [r for r in ts._load(self.PAIRS) if r["expected"] == "insufficient"]
+        self.assertTrue(rows)
+        for r in rows:
+            self.assertEqual(r["perturbation"], "same_page_diff_sentence_swap")
+            self.assertTrue(r["evidence"][0]["text"].strip())
+
+
 if __name__ == "__main__":
     unittest.main()

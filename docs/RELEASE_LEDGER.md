@@ -109,3 +109,13 @@
 | 真实测量 | g25 seed17，24/24 完成：**总体 .9583（23/24）**，qa 8/8、table 8/8、summary 7/8；唯一错例=summary 的 refutes 判成 supports |
 | 标签序坑（复发并纠正） | g25 `config.id2label`=entailment/neutral/contradiction，但派生模型**按位置序 [supports, refutes, insufficient] 解码**；按名映射得假 .375，按位置得真 .9583 |
 
+## 0.3.9 — 2026-12-22（真实文本多形态任务 Stress）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.3.9 |
+| 单元测试 | **313 passed**（Windows py3.12）；Linux py3.10.12 见下 |
+| smoke | **28 门全绿**（新增 task_stress_real 门） |
+| 新增数据 | `examples/stress_tasks/task_pairs_real.jsonl`：**120 条真实文本**（CFEVER **train** 句与人金标），三形态 qa_short/summary_para/table_kv 各 40；每对带 `perturbation`/`source_uid`/`page_title` 可审计 |
+| 真实测量 | g25 seed17（位置序解码），120/120 完成：**总体 .775（93/120）**；qa_short .850 / summary_para .700 / table_kv .775；supports .833、refutes .667、insufficient .833；最弱格 summary_para refutes 8/14=.571 |
+| 构建期修正的 2 个语料缺陷 | ① 曾把「非同证据句」当证据（标签错）；② 曾把多句金证据截成一句（table supports 假跌 12/16→4/16）。修正后 table_kv 由 .600 → .775 |

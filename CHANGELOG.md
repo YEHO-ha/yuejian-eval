@@ -124,3 +124,19 @@ Research-plugin integration + reproducibility hardening.
 - 16 new tests (310 total): command-backend contract/failures/no-leak, registry (unknown kind, inline key rejected),
   OpenAI adapter against the loopback mock, task-stress check/score/run end-to-end, packaged data parity.
 - 27th smoke gate: task-stress pairs validate, recorded g25 run reproduces .9583 with 0 unknown / 0 failed.
+
+## 0.3.9 — 2026-12-22
+### REAL-text multi-shape task stress (120 pairs from CFEVER train)
+- `examples/stress_tasks/task_pairs_real.jsonl`: **120 real-text pairs** — claims and evidence are REAL
+  CFEVER **train** sentences (human labels), presented in three shapes: `qa_short` (1-2 sentences),
+  `summary_para` (paragraph), `table_kv` (key-value rows that always keep the source sentence verbatim as 原文).
+  Every pair carries `perturbation` + `source_uid` + `page_title` so the label's provenance is auditable.
+  `insufficient` pairs are the validated construction (same page, different real sentence, char-3gram Jaccard ≤ .10).
+- `tools/task_stress.py`: `check(..., expected_tasks=...)` so the same scorer covers any shape vocabulary.
+- Real run (g25 seed 17, positional decoding, 120/120 completed): **overall .775 (93/120)**;
+  `qa_short` .850, `summary_para` .700, `table_kv` .775. supports 40/48 (**.833**), refutes 28/42 (.667),
+  insufficient 25/30 (.833). Weakest cell: `summary_para` refutes 8/14 (.571).
+- Two corpus bugs were found and fixed while building it (both recorded in the research note, both changed the
+  numbers): presenting page sentences that were **not** the claim's evidence (label error), and truncating
+  **multi-sentence** gold evidence to one sentence (fake collapse of table `supports` from 12/16 to 4/16).
+- 3 new tests (313 total) + 28th smoke gate (real pairs validate, recorded score reproduces, per-shape parity).

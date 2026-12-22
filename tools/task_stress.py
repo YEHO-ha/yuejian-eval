@@ -27,7 +27,7 @@ def _load(path):
         return [json.loads(l) for l in fh if l.strip()]
 
 
-def check(pairs, min_per_task=5):
+def check(pairs, min_per_task=5, expected_tasks=TASKS_EXPECTED):
     problems = []
     seen = set()
     per_task = {}
@@ -52,7 +52,7 @@ def check(pairs, min_per_task=5):
         if not (p.get("claim") or "").strip():
             problems.append("%s: empty claim" % pid)
         per_task[p.get("task", "na")] = per_task.get(p.get("task", "na"), 0) + 1
-    for t in TASKS_EXPECTED:
+    for t in expected_tasks:
         if per_task.get(t, 0) < min_per_task:
             problems.append("task %r has only %d pairs (min %d)" % (t, per_task.get(t, 0), min_per_task))
     return {"n_pairs": len(pairs), "per_task": per_task, "problems": problems, "ok": not problems}
