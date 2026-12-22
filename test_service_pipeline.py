@@ -46,5 +46,17 @@ class ServicePipelineTest(unittest.TestCase):
         self.assertGreater(s["p_detect"], 0.5)
 
 
+    def test_to_spec_blocks(self):
+        rows = [row("a", [0.95, 0.03, 0.02], "supports"),
+                row("b", [0.93, 0.04, 0.03], "refutes")]
+        spec = sp.to_spec(sp.run(rows))
+        self.assertEqual(spec["title"], "服务流水线报告")
+        types = [b["type"] for b in spec["blocks"]]
+        self.assertIn("table", types)
+        self.assertIn("bars", types)
+        bars = [b for b in spec["blocks"] if b["type"] == "bars"][0]["data"]
+        self.assertIn("抽检→整批重审", bars)
+
+
 if __name__ == "__main__":
     unittest.main()
