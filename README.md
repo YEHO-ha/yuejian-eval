@@ -122,6 +122,19 @@ One model rarely wins in every regime; the workbench supports switching at infer
 | **Multi-language** | per-language model | `tools/compose.py --pred zh=.. --pred yue=..` |
 
 These are separate, composable tools; `tools/smoke_ci.py` gates all of them.
+
+### CI gate examples · 门限示例
+```bash
+# fail the build if macro-F1 on the stress set drops below 0.80
+python tools/stress_report.py pairs.jsonl --min-macro 0.80 --out stress.json
+
+# fail if the new run regresses vs the base (acc drop beyond 0.5pp or more regressed than fixed)
+python tools/version_regression.py --base base.jsonl --new new.jsonl --tol 0.005 --out verreg.json
+
+# data health gate before upload
+python tools/audit_data.py --data samples.jsonl --out audit.json
+```
+Real measured evidence for all of the above lives in [docs/CASE_STUDIES.md](docs/CASE_STUDIES.md).
 | `gen_report_demo.py` | 用真实示例指标生成 `examples/report_demo/`。 |
 | `stress_report.py` | 证据压力集 per-label P/R/F1 + macro + Wilson CI + 失衡标记。 |
 | `version_regression.py` | 两版预测对比：acc/macro、转移（fixed/regressed）、策略分层。 |
