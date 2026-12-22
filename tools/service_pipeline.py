@@ -195,6 +195,50 @@ def frontier(rows, targets=(0.9, 0.95, 0.97, 0.98)):
     return {"n": n, "targets": res, "grid": grid[:: max(1, n // 50)]}
 
 
+def _run_config(a):
+    """Run every scenario in a config file and emit one combined report (+ optional per-scenario files)."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from service_config import load as load_cfg
+    from report_html import write_report
+    scenarios = load_cfg(a.config)
+    out_dir = a.out_dir
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
+    combined = {"config": os.path.abspath(a.config), "scenarios": {}}
+    blocks = []
+    for name, sc in scenarios.items():
+        rows = _load(sc["probs"])
+        if sc["mode"] == "binary":
+            rows = binarize(rows)
+        if sc["priors"]:
+            rows = apply_prior(rows, sc["priors"], sc["tau"])
+        rep = run(rows, sc["conf"], sc["margin"], a.assumed_err)
+        rep.update({"mode": sc["mode"], "conf": sc["conf"], "margin": sc["margin"],
+                    "tau": sc["tau"] if sc["priors"] else None, "title": sc["title"]})
+        if a.sweep:
+            rep["frontier"] = frontier(rows)
+        combined["scenarios"][name] = rep
+        au = rep["auto"]
+        blocks.append({"type": "table", "title": sc["title"], "columns": ["指标", "数值"], "rows": [
+            ["样本", str(rep["n"])],
+            ["解码/阈值", "%s / conf≥%.2f & margin≥%.2f" % (sc["mode"], sc["conf"], sc["margin"])],
+            ["模型准确率", str(rep.get("model_acc"))],
+            ["自动归档覆盖", "%.1f%%" % (au["coverage"] * 100)],
+            ["自动归档准确率", str(au.get("auto_acc"))],
+            ["人工复核条数", str(rep["human_n"])],
+        ]})
+        if out_dir:
+            with open(os.path.join(out_dir, name + ".json"), "w", encoding="utf-8") as fh:
+                json.dump(rep, fh, ensure_ascii=False, indent=2)
+    print(json.dumps(combined, ensure_ascii=False, indent=2))
+    if a.out:
+        with open(a.out, "w", encoding="utf-8") as fh:
+            json.dump(combined, fh, ensure_ascii=False, indent=2)
+    if a.html:
+        write_report({"title": "V9 服务场景报告", "subtitle": os.path.basename(a.config), "blocks": blocks}, a.html)
+    return 0
+
+
 def _load(path):
     rows = []
     with open(path, encoding="utf-8") as fh:
@@ -207,7 +251,7 @@ def _load(path):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="End-to-end auto-archive/human-review/audit pipeline.")
-    ap.add_argument("--probs", required=True)
+    ap.add_argument("--probs", help="probability dump JSONL (or use --config)")
     ap.add_argument("--mode", default="argmax", choices=["argmax", "binary"],
                     help="binary: drop insufficient and renormalise supports/refutes first")
     ap.add_argument("--conf", type=float, default=0.9)
@@ -221,7 +265,13 @@ def main(argv=None):
     ap.add_argument("--target", type=float, help="accuracy target for --plan")
     ap.add_argument("--budget", type=float, help="max human work fraction for --plan")
     ap.add_argument("--sweep", action="store_true", help="print coverage-accuracy frontier at 90/95/97/98% targets")
+    ap.add_argument("--config", help="scenario config JSON (see tools/service_config.py); runs every scenario instead of --probs")
+    ap.add_argument("--out-dir", help="with --config: write one JSON (+ HTML when --html) per scenario here")
     a = ap.parse_args(argv)
+    if a.config:
+        return _run_config(a)
+    if not a.probs:
+        ap.error("give --probs or --config")
     rows = _load(a.probs)
     if a.mode == "binary":
         rows = binarize(rows)
