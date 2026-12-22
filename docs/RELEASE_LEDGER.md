@@ -145,3 +145,12 @@
 | 单元测试 | **321 passed**；smoke 30 门不变 |
 | 新增 | `task_stress.py compare PAIRS a.jsonl b.jsonl [--labels=a,b]`：每模型一行 accuracy / **SE(pp)** / 逐形态，非基准模型另给 `delta_vs_<base>_pp` 与 **sigma**（delta÷基准SE） |
 | 由来 | W06–W08 曾在 120 对集上得到 +3.3pp「增益」，600 对下消失；工具强制每次比较都报噪声尺度 |
+## 0.4.0 — 2026-12-23（stress_build：把压力集构造器做成产品能力）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.4.0 |
+| 单元测试 | **326 passed**；smoke **31 门** |
+| 新增 | `tools/stress_build.py build/check`：从带标签语料按**已验证规则**生成三形态压力集；`page_pool` 字段支持「一行一 claim」语料提供同页 donor |
+| 规则固化 | 证据必含**全部**金句（不截断）；insufficient=同页不同真实句（len≥10、Jaccard≤.10、非金）；每形态每页最多一次；table_kv 原文整句保留 |
+| 夹具 | `examples/stress_tasks/corpus_dev_mini.jsonl`：50 条真实 CFEVER **dev** 行（带 page_pool），构建得 66 对（27/24/15），按 seed 可复现 |

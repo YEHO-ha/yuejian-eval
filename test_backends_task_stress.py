@@ -11,6 +11,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "tools"))
 import backends as bk  # noqa: E402
 import task_stress as ts  # noqa: E402
+import stress_build as sb  # noqa: E402
 
 SAMPLE = {"id": "s1", "question": "哪座城市是省会？", "answer": "广州是广东省省会",
           "evidence": [{"id": "E1", "text": "广州是广东省省会。"}], "lang": "zh", "task": "qa",
@@ -248,6 +249,53 @@ class HeldOutFormatStressTest(unittest.TestCase):
         tr = {r["page_title"] for r in ts._load(os.path.join(self.DIR, "task_pairs_real.jsonl"))}
         dv = {r["page_title"] for r in ts._load(os.path.join(self.DIR, "task_pairs_real_dev.jsonl"))}
         self.assertFalse(tr & dv, "train-page and dev-page stress sets must be disjoint")
+
+
+class StressBuildTest(unittest.TestCase):
+    """The stress-set constructor ships with the rules that were learned the hard way."""
+
+    DIR = os.path.join(HERE, "examples", "stress_tasks")
+
+    def _build(self, **kw):
+        rows = sb.load_corpus(os.path.join(self.DIR, "corpus_dev_mini.jsonl"))
+        pairs = sb.build(rows, per_shape=22, splits=("dev",), n_supports=9, n_refutes=8,
+                         n_insufficient=5, seed=kw.get("seed", 31))
+        return sb, pairs
+
+    def test_built_set_is_valid(self):
+        sb, pairs = self._build()
+        rep = sb.check(pairs)
+        self.assertTrue(rep["ok"], rep["problems"])
+        self.assertEqual(set(rep["per_shape"]), {"qa_short", "summary_para", "table_kv"})
+        self.assertGreater(rep["labels"].get("insufficient", 0), 0)
+
+    def test_insufficient_pairs_are_same_page_swaps(self):
+        _, pairs = self._build()
+        ins = [p for p in pairs if p["expected"] == "insufficient"]
+        self.assertTrue(ins)
+        for p in ins:
+            self.assertEqual(p["perturbation"], "same_page_diff_sentence_swap")
+            self.assertTrue(p["page_title"])
+            self.assertTrue(p["evidence"][0]["text"].strip())
+
+    def test_one_page_at_most_once_per_shape(self):
+        _, pairs = self._build()
+        for shape in ("qa_short", "summary_para", "table_kv"):
+            pages = [p["page_title"] for p in pairs if p["shape"] == shape]
+            self.assertEqual(len(pages), len(set(pages)), shape)
+
+    def test_deterministic_for_a_given_seed(self):
+        _, a = self._build()
+        _, b = self._build()
+        self.assertEqual([p["id"] for p in a], [p["id"] for p in b])
+        self.assertEqual([p["claim"] for p in a], [p["claim"] for p in b])
+
+    def test_table_kv_keeps_the_source_sentence_verbatim(self):
+        _, pairs = self._build()
+        for p in [p for p in pairs if p["shape"] == "table_kv"]:
+            body = p["evidence"][0]["text"]
+            self.assertTrue(body.startswith("字段 | 值"))
+            self.assertIn("原文1 |", body)
 
 
 class PowerSetTest(unittest.TestCase):

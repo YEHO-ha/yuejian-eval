@@ -425,6 +425,16 @@ def main():
     print(f"PASS task_stress_power pairs={_pout['n']} accuracy={_pout['accuracy']} "
           f"se_pp={round((_pout['accuracy'] * (1 - _pout['accuracy']) / _pout['n']) ** 0.5 * 100, 2)}")
 
+    # --- gate: stress-set CONSTRUCTOR (rules that were learned the hard way) ---
+    import stress_build as _sb
+    _corp = _sb.load_corpus(str(ROOT / "examples" / "stress_tasks" / "corpus_dev_mini.jsonl"))
+    _built = _sb.build(_corp, per_shape=22, splits=("dev",), n_supports=9, n_refutes=8, n_insufficient=5, seed=31)
+    _brep = _sb.check(_built)
+    assert _brep["ok"], _brep["problems"]
+    assert _brep["labels"].get("insufficient", 0) > 0, _brep["labels"]
+    assert set(_brep["per_shape"]) == {"qa_short", "summary_para", "table_kv"}, _brep["per_shape"]
+    print(f"PASS stress_build pairs={_brep['n']} labels={_brep['labels']}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

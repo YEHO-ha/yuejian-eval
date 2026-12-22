@@ -22,7 +22,7 @@ import json
 import os
 from string import Template
 
-__version__ = "0.3.12"
+__version__ = "0.4.0"
 
 QUESTION_DEFAULT = "以下主张是否被给定段落支持？"
 PROMPT_PATH_DEFAULT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),

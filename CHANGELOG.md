@@ -167,3 +167,16 @@ Research-plugin integration + reproducibility hardening.
 - Motivation: rounds W06-W08 produced a +3.3pp "gain" on a 120-pair set that vanished on 600 pairs. The tool now
   forces every comparison to state its noise scale, which is exactly the discipline the research line needs.
 - 1 new test (321 total).
+
+## 0.4.0 — 2026-12-23
+### `tools/stress_build.py` — ship the stress-set CONSTRUCTOR, not just the sets
+- `build CORPUS.jsonl OUT.jsonl --per-shape=N --splits=dev,test` and `check OUT.jsonl`.
+- Encodes the label rules that cost two rebuilds in W06: evidence always carries **every** gold sentence
+  (never truncated), `insufficient` is a **same-page different real sentence** (len>=10, char-3gram Jaccard <= .10,
+  never gold), one page at most once per shape, and three presentation shapes (qa_short / summary_para / table_kv,
+  where table_kv keeps the source sentence verbatim as `原文`).
+- A row may carry `page_pool` (all known sentences of its page) so a one-row-per-claim corpus can still supply
+  same-page donors - without it no honest `insufficient` pair can be built from that page.
+- `examples/stress_tasks/corpus_dev_mini.jsonl`: 50 real CFEVER **dev** rows with their page pools, used by the tests
+  and by the new smoke gate. Building from it yields 66 pairs (27 sup / 24 ref / 15 insuff), reproducible per seed.
+- 5 new tests (326 total) + 31st smoke gate.
