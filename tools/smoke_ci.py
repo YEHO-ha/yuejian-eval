@@ -199,6 +199,15 @@ def main():
     assert cfg["C_canto_legal"]["temp"] == 0.7 and cfg["A_tristate_zh"]["temp"] == 1.0, cfg
     print(f"PASS pair_audit legal=ok illegal=flagged; service_config scenarios={sorted(cfg)}")
 
+    # stratified-reliability gate: buckets must partition rows and archived accuracy be reported per bucket
+    from tools.stratified_eval import evaluate as se_eval
+    s_probs = list(_load_jsonl(EXH / "probs.jsonl"))
+    s_data = [{"id": r["id"], "evidence": r.get("evidence") or r.get("claim", "")} for r in s_probs]
+    srep = se_eval(s_probs, s_data, by="len", mode="argmax")
+    total = sum(v["n"] for v in srep["strata"].values())
+    assert total == len([r for r in s_probs if r.get("order")]), f"strata n={total} != rows"
+    print(f"PASS stratified_eval strata={len(srep['strata'])} total={total}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

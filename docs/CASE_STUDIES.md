@@ -170,6 +170,34 @@ direction/negation-scope annotation — a single-input probability margin was al
 The five new features (`neg_claim`, `neg_evidence`, `neg_flip`, `direction`, `compare`) ship in
 `tools/slot_features.py`, torch-free and explainable, so the same diagnosis can be re-run on any dump.
 
+## 14. Stratified reliability — accuracy and auto-archive by evidence length (`stratified_eval.py`)
+A single global accuracy hides which rows are safe to auto-archive. `stratified_eval.py` joins a probs
+dump with the raw rows and reports, per evidence-length bucket: accuracy, auto-archive coverage and
+auto-archive accuracy.
+
+```bash
+python tools/stratified_eval.py --probs g25_dev2.jsonl --data dev2.jsonl --by len \
+       --mode argmax --conf 0.9 --margin 0.5 --out strat.json
+```
+
+Real runs (3 seeds averaged for g25; g17 single seed):
+
+| set | len bucket | n | accuracy | auto coverage | auto accuracy |
+|---|---|---:|---:|---:|---:|
+| dev2 (g25) | 0–50 | 1784 | .8722±.0045 | 52.0% | .9774 |
+| dev2 (g25) | 50–100 | 722 | .7525±.0036 | 41.3% | .9304 |
+| dev2 (g25) | 100–200 | 237 | .7229±.0268 | 41.9% | .9333 |
+| test1266 (g17, binary) | 0–50 | 287 | .9129 | 88.5% | .9252 |
+| test1266 (g17, binary) | 50–100 | 475 | .8568 | 85.3% | .9012 |
+| test1266 (g17, binary) | 100–200 | 376 | .8963 | 87.0% | .9358 |
+
+Two findings: (a) the fixed gate conf≥.90 keeps **archived accuracy ≥.90 in every stratum with enough
+rows**, so the gate does not need per-length retuning for production; (b) the model's own accuracy is
+**much lower on 50–200 char evidence** in the semi-natural dev (12–15pp below the <50 char bucket, stable
+across seeds), so longer evidence deserves a higher audit rate. The official test shows a much smaller
+spread, so this is a property of the constructed dev, not a natural-distribution law. Strata with a
+handful of rows (e.g. 4 rows at 400–800 chars) must never be quoted as a result.
+
 ## Caveats
 - Single-seed prediction files unless stated; small n per domain; semi-natural/synthetic sets are constructed, not human gold.
 - No claim of beyond-native ability or Cantonese qualification.
