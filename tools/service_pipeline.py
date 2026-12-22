@@ -19,6 +19,28 @@ from annotate_kit import auto_archive  # noqa: E402
 from audit_plan import plan as audit_plan  # noqa: E402
 
 
+def binarize(rows):
+    """Project 3-class rows onto the binary supports/refutes task.
+
+    For binary tasks the canonical rule (see MODEL_CARD §13) is to drop `insufficient` and
+    renormalise the two remaining probabilities; otherwise a tristate model's large insufficient
+    mass needlessly drags confidence down and depresses both accuracy and auto-archive coverage.
+    """
+    out = []
+    for r in rows:
+        order, probs = r.get("order"), r.get("probs")
+        d = dict(zip(order or [], probs or []))
+        if "supports" in d and "refutes" in d:
+            s, f = d["supports"], d["refutes"]
+            t = s + f
+            if t > 0:
+                r = dict(r)
+                r["order"] = ["supports", "refutes"]
+                r["probs"] = [s / t, f / t]
+        out.append(r)
+    return out
+
+
 def _rank(row):
     order, probs = row.get("order"), row.get("probs")
     if not order or not probs or len(order) != len(probs):
@@ -133,6 +155,8 @@ def _load(path):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="End-to-end auto-archive/human-review/audit pipeline.")
     ap.add_argument("--probs", required=True)
+    ap.add_argument("--mode", default="argmax", choices=["argmax", "binary"],
+                    help="binary: drop insufficient and renormalise supports/refutes first")
     ap.add_argument("--conf", type=float, default=0.9)
     ap.add_argument("--margin", type=float, default=0.5)
     ap.add_argument("--assumed-err", type=float)
@@ -143,7 +167,10 @@ def main(argv=None):
     ap.add_argument("--budget", type=float, help="max human work fraction for --plan")
     a = ap.parse_args(argv)
     rows = _load(a.probs)
+    if a.mode == "binary":
+        rows = binarize(rows)
     rep = run(rows, a.conf, a.margin, a.assumed_err)
+    rep["mode"] = a.mode
     if a.plan:
         rep["plan_options"] = choose_plan(rep)
         if a.target is not None:
