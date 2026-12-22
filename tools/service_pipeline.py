@@ -41,6 +41,28 @@ def binarize(rows):
     return out
 
 
+def apply_prior(rows, priors, tau=1.0):
+    """Prior-correct probabilities and renormalise, so downstream conf/margin stay comparable.
+
+    p'_y = (p_y / prior_y**tau) / sum_j (p_j / prior_j**tau)
+    """
+    if not priors or tau == 0:
+        return rows
+    out = []
+    for r in rows:
+        order, probs = r.get("order"), r.get("probs")
+        if not order or not probs:
+            out.append(r); continue
+        adj = []
+        for lab, p in zip(order, probs):
+            pri = priors.get(lab)
+            adj.append(p / (pri ** tau) if pri and pri > 0 else p)
+        tot = sum(adj) or 1.0
+        nr = dict(r); nr["probs"] = [a / tot for a in adj]
+        out.append(nr)
+    return out
+
+
 def _rank(row):
     order, probs = row.get("order"), row.get("probs")
     if not order or not probs or len(order) != len(probs):
@@ -160,6 +182,8 @@ def main(argv=None):
     ap.add_argument("--conf", type=float, default=0.9)
     ap.add_argument("--margin", type=float, default=0.5)
     ap.add_argument("--assumed-err", type=float)
+    ap.add_argument("--priors", help="prior correction: supports,refutes,insufficient (positive), e.g. 0.333,0.231,0.435")
+    ap.add_argument("--prior-tau", type=float, default=1.0, help="strength of --priors correction (0=off)")
     ap.add_argument("--out")
     ap.add_argument("--html", help="also render an offline HTML report to this path")
     ap.add_argument("--plan", action="store_true", help="print ranked operating plans")
@@ -169,8 +193,15 @@ def main(argv=None):
     rows = _load(a.probs)
     if a.mode == "binary":
         rows = binarize(rows)
+    if a.priors:
+        vals = [float(x) for x in a.priors.split(",")]
+        if len(vals) != 3 or any(v <= 0 for v in vals):
+            ap.error("--priors needs three positive values")
+        rows = apply_prior(rows, dict(zip(["supports", "refutes", "insufficient"], vals)), a.prior_tau)
     rep = run(rows, a.conf, a.margin, a.assumed_err)
     rep["mode"] = a.mode
+    if a.priors:
+        rep["prior_tau"] = a.prior_tau
     if a.plan:
         rep["plan_options"] = choose_plan(rep)
         if a.target is not None:
