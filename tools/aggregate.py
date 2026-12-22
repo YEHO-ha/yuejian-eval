@@ -83,6 +83,24 @@ def group_by(items, key="label_group"):
     return groups
 
 
+def select_by(items, order, label="insufficient"):
+    """Return the single item with the LOWEST probability of `label` (a relevance proxy).
+
+    Empirically the max-probability ranking is useless for picking the relevant evidence, while
+    p(insufficient) is informative (see docs/CASE_STUDIES.md §15): irrelevant evidence is scored as
+    "does not address the claim" with high probability.
+    """
+    if not items:
+        return None
+    best, best_v = None, None
+    for it in items:
+        d = dict(zip(it["order"], it["probs"]))
+        v = d.get(label, 1.0)
+        if best_v is None or v < best_v:
+            best, best_v = it, v
+    return best
+
+
 def aggregate_file(items, strategy="mean", key="label_group", drop_prefix=None):
     out = []
     for gid, group in group_by(items, key).items():

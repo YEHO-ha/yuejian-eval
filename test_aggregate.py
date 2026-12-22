@@ -68,6 +68,13 @@ class AggregateTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             ag.pool([item("c1", [0.5, 0.3, 0.2])], "median")
 
+    def test_select_by_insufficient_picks_relevant(self):
+        items = [item("c1", [0.1, 0.05, 0.85]),   # irrelevant (high insufficient)
+                 item("c1", [0.7, 0.2, 0.1])]     # relevant
+        best = ag.select_by(items, ORDER)
+        self.assertEqual(best["probs"], [0.7, 0.2, 0.1])
+        self.assertIsNone(ag.select_by([], ORDER))
+
 
 if __name__ == "__main__":
     unittest.main()

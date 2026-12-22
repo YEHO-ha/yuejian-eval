@@ -224,6 +224,27 @@ candidates, so +0.16pp is an optimistic ceiling and must not be sold as a retrie
 the experiment does establish: (1) never pool unfiltered candidates; (2) `p(insufficient)` is a usable
 relevance score while max probability is not.
 
+**Re-run with realistic distractors (same wiki page / same topic) — the gain disappears.** We rebuilt the
+same experiment drawing the two distractors from *other claims on the same page* (166 groups, mean 7.6
+claims each), the closest thing to a real retrieval candidate set:
+
+| strategy | random distractors | same-page distractors |
+|---|---:|---:|
+| own evidence only | .8507 | .8507 |
+| mean | .0118 | .4352 |
+| max / top1 | .0829 | .5055 |
+| noisy_or / weighted | .0158 / .0126 | .4431 / .4431 |
+| distractor only | .0063 | .3171 |
+| oracle (any item correct) | .8523 | **.8752** |
+| selection R@1 (most confident = own) | .0821 | .3839 |
+| select least p(insufficient) then argmax | .8523 | **.8499** |
+
+So under realistic candidates: naive pooling still loses 35–41pp; the `p(insufficient)` selector no longer
+beats the single-evidence baseline (.8499 vs .8507, −0.08pp); the own evidence is picked only 38% of the
+time. The oracle ceiling rises to .8752 (+2.45pp), which says the headroom is in **evidence selection /
+retrieval**, not in the pooling rule. Bottom line for the workbench: ship per-evidence scoring and an
+explicit "insufficient / needs human" path; do **not** advertise multi-evidence aggregation as a gain.
+
 ## Caveats
 - Single-seed prediction files unless stated; small n per domain; semi-natural/synthetic sets are constructed, not human gold.
 - No claim of beyond-native ability or Cantonese qualification.
