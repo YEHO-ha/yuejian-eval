@@ -108,6 +108,45 @@ subset is, plus the largest coverage reaching each target.
 
 Harder scenario → less auto-archiving. In binary mode the margin gate is redundant (`margin = 2·conf − 1`), so `conf` alone drives the frontier.
 
+## 12. Scenario configuration + per-scenario calibration (`service_config.py` + `service_pipeline.py --config/--temp`)
+One JSON drives a whole deployment study: each scenario names its own probs dump, decode mode, thresholds,
+optional prior correction and optional temperature.
+
+```bash
+python tools/service_pipeline.py --config examples/service_configs_v9.json --sweep --out v9.json --html v9.html
+```
+
+Real numbers from the V9 study (single seed, probs produced by the research side):
+
+| scenario | mode | gate | temp | accuracy | auto-archived | archived acc | human |
+|---|---|---|---:|---:|---:|---:|---:|
+| 中文三态 g25 dev2 (n=2800) | argmax | conf≥.90 & margin≥.50 | 1.0 | .8354 | 48.1% | 96.6% | 1452 |
+| 中文三态 g25 n03_v2b (n=600) | argmax | conf≥.90 & margin≥.50 | 1.0 | .7867 | 48.5% | 93.5% | 309 |
+| 中文二分类 g17 test (n=1266) | binary | conf≥.90 | 1.0 | .8831 | 87.1% | 91.8% | 163 |
+| **粤语 legal g18 (n=258)** | argmax | **conf≥.95** | **0.7** | .9186 | **72.9%** | **99.5%** | **70** |
+| 粤语 legal g18, same rows | argmax | conf≥.90 | 1.0 | .9186 | 65.5% | 100% | 89 |
+
+**Why the temperature matters, and why only for Cantonese.** The Cantonese legal checker is
+*systematically under-confident*: its top-1 probability never exceeded **.9265** on that set (p99 .9256),
+so a raw `conf≥.95` gate auto-archives **0 of 258 rows** — a confidence ceiling, not a bad threshold.
+Held-out (2-fold, no leakage) NLL is minimised at **T≈0.7**; sharpening lifts `conf≥.95` coverage from
+0% to **72.9% @ 99.5%** without changing a single argmax decision. The Chinese tristate model needs the
+opposite: held-out NLL is already minimal at **T=1.0**, and sharpening drops archived accuracy from 96.3%
+to 88–93% — so it stays raw. **Temperature scaling is a per-scenario calibration decision, never a global
+toggle.**
+
+Also note the gate semantics: in binary mode `margin = 2·conf − 1`, so a margin gate adds nothing there;
+in tristate it is a real second constraint. `--sweep` prints both the exact prefix frontier (`targets`)
+and the deployable threshold grid (`table`, identical to `archive_sweep`), so the two tools can never
+disagree on the same rows.
+
+Verifying a config before trusting it:
+```bash
+python tools/service_config.py examples/service_configs_v9.json   # validate + resolved paths
+```
+(the loader rejects unknown modes, non-positive priors and out-of-range thresholds; 197 unit tests cover
+the loader, the temperature transform and the frontier/table agreement.)
+
 ## Caveats
 - Single-seed prediction files unless stated; small n per domain; semi-natural/synthetic sets are constructed, not human gold.
 - No claim of beyond-native ability or Cantonese qualification.

@@ -40,11 +40,33 @@ def load(path):
                 raise ValueError("scenario %r: priors must be three positive numbers" % name)
             priors = dict(zip(LABELS, [float(p) for p in priors]))
         conf = float(sc.get("conf", 0.9)); margin = float(sc.get("margin", 0.5))
+        temp = float(sc.get("temp", 1.0))
         if not (0 < conf <= 1) or not (0 <= margin <= 1):
             raise ValueError("scenario %r: conf/margin out of range" % name)
+        if not (0.05 <= temp <= 5.0):
+            raise ValueError("scenario %r: temp must be in [0.05, 5.0]" % name)
         out[name] = {"probs": probs if os.path.isabs(probs) else os.path.join(base, probs),
                      "mode": mode, "conf": conf, "margin": margin,
                      "priors": priors, "tau": float(sc.get("tau", 0.0)),
-                     "temp": float(sc.get("temp", 1.0)),
+                     "temp": temp,
                      "title": sc.get("title") or name}
     return out
+
+
+def main(argv=None):
+    import argparse, json, sys
+    ap = argparse.ArgumentParser(description="Validate a service pipeline scenario config and print resolved paths.")
+    ap.add_argument("config")
+    ap.add_argument("--check-paths", action="store_true", help="also require each probs file to exist")
+    a = ap.parse_args(argv)
+    got = load(a.config)
+    if a.check_paths:
+        missing = [v["probs"] for v in got.values() if not os.path.exists(v["probs"])]
+        if missing:
+            ap.error("missing probs files: " + ", ".join(missing))
+    print(json.dumps(got, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

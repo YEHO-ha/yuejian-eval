@@ -45,6 +45,24 @@ class ServiceConfigTest(unittest.TestCase):
         self.assertEqual(got["A"]["temp"], 0.7)
         self.assertEqual(got["B"]["temp"], 1.0)
 
+    def test_temp_out_of_range_rejected(self):
+        with open(self.path, "w", encoding="utf-8") as fh:
+            json.dump({"scenarios": {"A": {"probs": "a.jsonl", "temp": 9}}}, fh)
+        with self.assertRaises(ValueError):
+            sc.load(self.path)
+
+    def test_cli_prints_resolved(self):
+        with open(self.path, "w", encoding="utf-8") as fh:
+            json.dump({"scenarios": {"A": {"probs": "a.jsonl", "temp": 0.7}}}, fh)
+        import io, contextlib
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = sc.main([self.path])
+        self.assertEqual(rc, 0)
+        out = json.loads(buf.getvalue())
+        self.assertEqual(out["A"]["temp"], 0.7)
+        self.assertTrue(os.path.isabs(out["A"]["probs"]))
+
     def test_requires_scenarios(self):
         with open(self.path, "w", encoding="utf-8") as fh:
             json.dump({"foo": 1}, fh)
