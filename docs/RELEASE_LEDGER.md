@@ -328,3 +328,12 @@
 | 新增 | `paired_test --equal-coverage`（full/coverage/equal_coverage 三合一同报）+ 文档表 |
 | 实测 | 粤语 360：基线三态 .6806 vs g34 二分类臂 .8583（+17.8pp）；**等覆盖 297 题 .8249 vs .8687（+4.4pp, p=.035）** |
 | 意义 | 17.8pp 里约 13.4pp 只是"不再弃权"；判别力真实提升 4.4pp —— 报提升前必须先过等覆盖 |
+## 0.5.10 — 2026-12-23（scenario_sheet 场景可视化：一页出"哪个场景弱/多少可自动归档"）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.5.10 |
+| 单元测试 | **437 passed**；smoke **50 门** |
+| 新增 | `tools/scenario_sheet.py` + `docs/SCENARIO_SHEET.md`（总体/各场景条形/可靠度曲线+ECE/混淆/人工队列20条，纯内联 SVG，0 外链 0 脚本） |
+| 实测 | 600 对：acc .8050、ECE .0259、自动归档 164 条 27.33% @ **.9451**（弃权不计）；场景 table_kv .8200 / qa_short .8050 / summary_para .7900 |
+| 口径 | 与 service_pipeline 的 35% 不同：本页排除 insufficient 预测，故覆盖更低、归档准确率更高，**两数不可混用** |

@@ -433,3 +433,13 @@ Research-plugin integration + reproducibility hardening.
   abstain option, and the genuine discrimination gain is 4.4pp (p=.035). Pinned by a smoke gate so no report can
   quote the headline gain without the equal-coverage number beside it.
 - 3 new tests (431 total), 49th smoke gate, docs/PAIRED_TEST.md carries the table.
+
+## 0.5.10 — 2026-12-23
+### `tools/scenario_sheet.py`: one offline page for "which scenario is weak" and "how much can be auto-filed"
+- Renders from a probability dump: headline (accuracy, auto-file coverage and accuracy, human queue, ECE), a
+  per-shape table with bars, a reliability diagram with ECE, a gold-vs-prediction confusion table, and a preview of
+  the 20 least confident items for the human queue. Inline SVG/CSS only, no scripts, no external assets.
+- Measured on the 600-pair set (g25/s17): accuracy .8050, ECE .0259, auto-file 164 items = 27.33% at .9451 with
+  abstentions excluded from the band, per shape table_kv .8200 / qa_short .8050 / summary_para .7900.
+- States the口径 difference from `service_pipeline` (35% includes confident-but-abstaining rows) so the two numbers
+  are never mixed; 6 new tests (437 total), 50th smoke gate asserts per-shape output and zero external references.

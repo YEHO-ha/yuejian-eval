@@ -708,6 +708,26 @@ def main():
         print(f"PASS equal_coverage n={_ec['n']} full_diff={_ec['full']['diff']:.4f} "
               f"equal_cov_diff={_ec['equal_coverage']['diff']:.4f}")
 
+    # --- gate: the scenario sheet must show per-shape numbers and stay offline ---
+    import scenario_sheet as _ss
+    _pp = _mm = None
+    for _base in ("examples/stress_tasks", os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "stress_tasks")):
+        _a = os.path.join(_base, "probs600.jsonl")
+        _b = os.path.join(_base, "task_pairs_600.jsonl")
+        if os.path.exists(_a) and os.path.exists(_b):
+            _pp, _mm = _a, _b
+            break
+    if _pp:
+        import tempfile as _tf
+        _d = _tf.mkdtemp()
+        _out = _ss.run(_pp, _mm, 0.90, 0.50, _d)
+        assert _out["n"] == 600 and abs(_out["accuracy"] - 0.805) < 1e-3, _out
+        assert set(_out["per_shape"]) == {"qa_short", "summary_para", "table_kv"}, _out["per_shape"]
+        _h = open(_out["html"], encoding="utf-8").read()
+        assert "http" not in _h and "<script" not in _h, "scenario sheet must stay offline"
+        print(f"PASS scenario_sheet n={_out['n']} acc={_out['accuracy']} cov={_out['coverage']} "
+              f"auto={_out['auto_acc']} ece={_out['ece']}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 
