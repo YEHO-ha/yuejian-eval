@@ -220,6 +220,15 @@ def main():
     assert "<svg" in html2 and "<table" in html2, "acceptance html missing blocks"
     print(f"PASS acceptance seeds={s['n_seeds']} cov={s['mean']['coverage']:.4f} html_ok=True")
 
+    # conflict-audit gate: rule shortlist must flag the polarity-mismatch pair and leave clean rows alone
+    from tools.audit_data import conflict_report as ad_conflict
+    crows = [{"id": "c1", "claim": "他不是醫生", "evidence": "他是醫生", "label": "supports"},
+             {"id": "c2", "claim": "他在1955年出生", "evidence": "他在1955年出生", "label": "supports"}]
+    crep = ad_conflict(crows)
+    assert crep["flagged"] == 1 and crep["items"][0]["id"] == "c1", crep
+    assert "negation_polarity_opposite" in crep["by_reason"], crep["by_reason"]
+    print(f"PASS conflict_audit flagged={crep['flagged']}/{crep['n']} reasons={sorted(crep['by_reason'])}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

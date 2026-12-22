@@ -112,13 +112,72 @@ def _verdict(n, parse_errors, dup_ids, missing, imbalanced, neardup):
     return "OK" if not problems else "; ".join(problems)
 
 
+NEG = ("不", "沒", "没", "無", "无", "未", "非", "否", "缺乏", "無法", "无法", "並非", "并非", "不再")
+_NUM = re.compile(r"[0-9]+|[一二三四五六七八九十百千万亿零〇兩两]+")
+
+
+def conflict_signals(claim, evidence):
+    """Cheap 'this label may conflict with the text pair' signals. Does NOT judge truth."""
+    c = _norm(claim)
+    e = _norm(evidence)
+    nc = sum(1 for w in NEG if w in c)
+    ne = sum(1 for w in NEG if w in e)
+    nums_c = set(_NUM.findall(c))
+    nums_e = set(_NUM.findall(e))
+    cg = _tri(claim)
+    eg = _tri(evidence)
+    return {
+        "neg_mismatch": int((nc > 0) != (ne > 0)),
+        "num_missing": len(nums_c - nums_e),
+        "overlap": round(len(cg & eg) / max(1, len(cg)), 3),
+    }
+
+
+def conflict_report(rows, text_field="evidence", label_of=None):
+    """Rows whose text pair carries conflict signals — an audit shortlist, never a relabelling."""
+    lab_fn = label_of or _label_of
+    out = []
+    for r in rows:
+        if "__parse_error__" in r:
+            continue
+        s = conflict_signals(r.get("claim"), r.get(text_field))
+        reasons = []
+        if s["neg_mismatch"]:
+            reasons.append("negation_polarity_opposite")
+        if s["num_missing"]:
+            reasons.append("number_missing_from_evidence")
+        if s["overlap"] < 0.15:
+            reasons.append("low_lexical_overlap")
+        if not reasons:
+            continue
+        out.append({"id": r.get("id"), "label": lab_fn(r), "reasons": reasons, **s})
+    by_reason = {}
+    for x in out:
+        for rs in x["reasons"]:
+            by_reason[rs] = by_reason.get(rs, 0) + 1
+    return {"n": len(rows), "flagged": len(out), "flagged_rate": round(len(out) / len(rows), 4) if rows else 0.0,
+            "by_reason": by_reason, "items": out[:200]}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Audit a JSONL dataset (dups/balance/missing/length/near-dup).")
     ap.add_argument("--data", required=True)
     ap.add_argument("--text-field", default="evidence")
     ap.add_argument("--out")
+    ap.add_argument("--conflict-report", action="store_true",
+                    help="shortlist rows whose claim/evidence pair carries conflict signals (audit only, no relabel)")
+    ap.add_argument("--conflict-out")
     args = ap.parse_args(argv)
-    rep = audit(_load(args.data), args.text_field)
+    rows = _load(args.data)
+    if args.conflict_report:
+        rep = conflict_report(rows, args.text_field)
+        print(json.dumps({k: v for k, v in rep.items() if k != "items"}, ensure_ascii=False, indent=2))
+        print(json.dumps(rep["items"][:5], ensure_ascii=False, indent=2))
+        if args.conflict_out:
+            with open(args.conflict_out, "w", encoding="utf-8") as fh:
+                json.dump(rep, fh, ensure_ascii=False, indent=2)
+        return 0
+    rep = audit(rows, args.text_field)
     print(json.dumps(rep, ensure_ascii=False, indent=2))
     if args.out:
         with open(args.out, "w", encoding="utf-8") as fh:

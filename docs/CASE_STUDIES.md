@@ -269,6 +269,28 @@ Real 3-seed run on the shipped models:
 Every scenario keeps archived accuracy ≥.90 across seeds, so the gate is defensible; the caveats (C's gold
 is all insufficient, A/A2 are semi-natural, no cross-decoding comparisons) travel with the table.
 
+## 17. Conflict audit: cheap rules + low confidence as a review queue (`audit_data.py --conflict-report`)
+`--conflict-report` flags claim/evidence pairs with three explainable signals (negation polarity opposite,
+claim number missing from evidence, lexical overlap < .15). It **never relabels** (a unit test asserts the
+input file is byte-identical after the CLI runs).
+
+Measured on dev2 (g25 s17, 1175 sup/ref rows the model also called sup/ref, base accuracy .8426):
+
+| subset | n | accuracy |
+|---|---:|---:|
+| all rows (base) | 1175 | .8426 |
+| negation polarity opposite | 199 | .8241 |
+| number missing ≥1 | 319 | .8213 |
+| negation opposite **and** overlap < .30 | 113 | .8142 |
+| model confidence < .90 only | 709 | .7786 |
+| **rule hit and confidence < .90** | **79** | **.7468** |
+
+So single rules are nearly useless as error detectors (≤2pp). The usable form is the *combination*: rows
+that trip a rule **and** are low confidence cover 6.7% of cases with a 25.3% error rate — 1.6× the base
+error rate — which is what a human-review queue wants. Note the methodological point: the "2.3× negation
+enrichment" from the failure catalogue is a *post-hoc* split by known error direction and must not be read
+as predictive power. The real errors (argument-role reversal, entity swap) are invisible to these rules.
+
 ## Caveats
 - Single-seed prediction files unless stated; small n per domain; semi-natural/synthetic sets are constructed, not human gold.
 - No claim of beyond-native ability or Cantonese qualification.
