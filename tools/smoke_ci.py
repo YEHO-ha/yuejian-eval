@@ -12,6 +12,7 @@ import json
 import os
 import pathlib
 import sys
+import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -261,6 +262,24 @@ def main():
     q = combo["scenarios"]["E_audit_queue_zh"]["conflict_queue"]["stats"]
     assert "queue_rate" in q, q
     print(f"PASS service_config_demo scenarios={len(loaded)} queue_rate={q['queue_rate']:.3f}")
+
+    # blind pilot gate: --gold-from expected + --blind must yield an answer-free sheet and a separate key
+    from tools import annotate_kit as ak_mod
+    td = tempfile.mkdtemp()
+    dpath = os.path.join(td, "d.jsonl")
+    with open(dpath, "w", encoding="utf-8") as fh:
+        fh.write(json.dumps({"id": "z1", "claim": "c", "evidence": "e", "expected": "supports"}, ensure_ascii=False) + "\n")
+    sheet = os.path.join(td, "pilot.jsonl"); keyf = os.path.join(td, "key.jsonl")
+    buf2 = io.StringIO()
+    with contextlib.redirect_stdout(buf2):
+        rc = ak_mod.main(["sample", "--data", dpath, "--n", "1", "--out", sheet,
+                          "--gold-from", "expected", "--blind", "--key-out", keyf])
+    assert rc == 0, "annotate_kit blind sample failed"
+    rec = json.loads(open(sheet, encoding="utf-8").readline())
+    assert "gold" not in rec and "expected" not in rec and rec["label"] is None, rec
+    keyrec = json.loads(open(keyf, encoding="utf-8").readline())
+    assert keyrec["gold"] == "supports", keyrec
+    print("PASS annotate_blind blind_sheet=True key_separated=True")
 
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0

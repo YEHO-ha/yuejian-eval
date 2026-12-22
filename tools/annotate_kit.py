@@ -29,7 +29,9 @@ def _load(path):
     return rows
 
 
-def _gold(r):
+def _gold(r, field="gold"):
+    if field != "gold" and r.get(field):
+        return r[field]
     if r.get("gold"):
         return r["gold"]
     if r.get("label"):  # unlabeled gold in some inputs
@@ -38,14 +40,33 @@ def _gold(r):
     return ref.get("relation") if isinstance(ref, dict) else None
 
 
-def sample(rows, n=200, seed=17, probs=None, uncertain_frac=0.5, suggest=False):
+def blind_strip(rows, keep_gold=False):
+    """Remove anything that would leak the answer / model hint from an annotation sheet.
+
+    Strips label/suggested_* always, and gold/expected/reference (the reference label carriers)
+    unless keep_gold is set.
+    """
+    drop = ("label", "suggested_label", "suggested_conf", "suggested_margin")
+    answer_keys = ("gold", "expected", "reference")
+    out = []
+    for r in rows:
+        d = {k: v for k, v in r.items() if k not in drop and (keep_gold or k not in answer_keys)}
+        out.append(d)
+    return out
+
+
+def sample(rows, n=200, seed=17, probs=None, uncertain_frac=0.5, suggest=False, gold_field="gold"):
     """Return n sampled rows; half (by default) chosen from the most uncertain items if probs given.
     With suggest=True and probs given, each row also gets `suggested_label` / `suggested_conf`
     (a *hint* for the human annotator — the authoritative `label` stays null)."""
     rnd = random.Random(seed)
     by_label = collections.defaultdict(list)
     for r in rows:
-        by_label[_gold(r) or "<none>"].append(r)
+        g = _gold(r, gold_field)
+        if g and not r.get("gold"):
+            r = dict(r)
+            r["gold"] = g
+        by_label[g or "<none>"].append(r)
     picked = []
     if probs:
         pmap = {p["id"]: p.get("probs") for p in probs}
@@ -195,6 +216,11 @@ def main(argv=None):
     s.add_argument("--probs")
     s.add_argument("--suggest", action="store_true",
                    help="attach suggested_label/conf/margin (hints only; label stays null)")
+    s.add_argument("--gold-from", default="gold",
+                   help="field holding the reference label in --data (e.g. 'expected' for 粤鉴 dumps)")
+    s.add_argument("--blind", action="store_true",
+                   help="strip gold/label/suggested_* from --out so annotators cannot peek")
+    s.add_argument("--key-out", help="with --blind: write the stripped reference labels here (keep away from annotators)")
     s.add_argument("--out", required=True)
     c = sub.add_parser("check")
     c.add_argument("--file", required=True)
@@ -211,13 +237,22 @@ def main(argv=None):
     if args.cmd == "sample":
         rows = _load(args.data)
         probs = _load(args.probs) if args.probs else None
-        picked = sample(rows, args.n, args.seed, probs, suggest=args.suggest)
+        picked = sample(rows, args.n, args.seed, probs, suggest=args.suggest, gold_field=args.gold_from)
         for r in picked:
             r.setdefault("label", None)
+        if args.blind:
+            if args.key_out:
+                with open(args.key_out, "w", encoding="utf-8") as fh:
+                    for r in picked:
+                        fh.write(json.dumps({"id": r.get("id"), "gold": r.get("gold")}, ensure_ascii=False) + "\n")
+            picked = blind_strip(picked)
+            for r in picked:
+                r["label"] = None
         with open(args.out, "w", encoding="utf-8") as fh:
             for r in picked:
                 fh.write(json.dumps(r, ensure_ascii=False) + "\n")
-        print(json.dumps({"sampled": len(picked), "out": args.out}, ensure_ascii=False))
+        print(json.dumps({"sampled": len(picked), "out": args.out, "blind": bool(args.blind),
+                          "key_out": args.key_out if args.blind else None}, ensure_ascii=False))
     elif args.cmd == "check":
         print(json.dumps(check(_load(args.file)), ensure_ascii=False, indent=2))
     elif args.cmd == "auto_archive":

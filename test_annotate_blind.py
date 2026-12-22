@@ -1,0 +1,57 @@
+import contextlib
+import io
+import json
+import os
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools"))
+import annotate_kit as ak  # noqa: E402
+
+
+def dump(path, rows):
+    with open(path, "w", encoding="utf-8") as fh:
+        for r in rows:
+            fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+
+
+class GoldFromBlindTest(unittest.TestCase):
+    def test_gold_from_expected(self):
+        rows = [{"id": "a", "claim": "c", "evidence": "e", "expected": "supports"},
+                {"id": "b", "claim": "c", "evidence": "e", "expected": "refutes"}]
+        got = ak.sample(rows, n=2, gold_field="expected")
+        self.assertEqual({r["gold"] for r in got}, {"supports", "refutes"})
+
+    def test_blind_strips_answer_and_hint(self):
+        rows = [{"id": "a", "claim": "c", "evidence": "e", "expected": "supports"}]
+        out = ak.blind_strip(rows)
+        self.assertEqual(out[0], {"id": "a", "claim": "c", "evidence": "e"})
+
+    def test_cli_blind_writes_key_file(self):
+        d = tempfile.mkdtemp()
+        p = os.path.join(d, "d.jsonl"); out = os.path.join(d, "pilot.jsonl"); key = os.path.join(d, "key.jsonl")
+        dump(p, [{"id": "a", "claim": "c", "evidence": "e", "expected": "supports"}])
+        with contextlib.redirect_stdout(io.StringIO()):
+            rc = ak.main(["sample", "--data", p, "--n", "1", "--out", out,
+                          "--gold-from", "expected", "--blind", "--key-out", key])
+        self.assertEqual(rc, 0)
+        sheet = [json.loads(l) for l in open(out, encoding="utf-8") if l.strip()]
+        self.assertNotIn("gold", sheet[0])
+        self.assertNotIn("expected", sheet[0])
+        self.assertIsNone(sheet[0]["label"])
+        keys = [json.loads(l) for l in open(key, encoding="utf-8") if l.strip()]
+        self.assertEqual(keys[0]["gold"], "supports")
+
+    def test_kappa_on_filled_sheets(self):
+        d = tempfile.mkdtemp()
+        a = os.path.join(d, "a.jsonl"); b = os.path.join(d, "b.jsonl")
+        dump(a, [{"id": "1", "label": "supports"}, {"id": "2", "label": "refutes"}, {"id": "3", "label": "insufficient"}])
+        dump(b, [{"id": "1", "label": "supports"}, {"id": "2", "label": "supports"}, {"id": "3", "label": "insufficient"}])
+        rep = ak.kappa(ak._load(a), ak._load(b))
+        self.assertEqual(rep["n_common"], 3)
+        self.assertAlmostEqual(rep["observed_agreement"], 0.6667, places=3)
+
+
+if __name__ == "__main__":
+    unittest.main()
