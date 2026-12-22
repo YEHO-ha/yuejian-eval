@@ -84,6 +84,23 @@ def main():
         assert bad not in html_text.lower(), f"offline report not self-contained: {bad}"
     print("PASS offline_report inline_svg=True no_network=True")
 
+    # per-language composition gate: route zh->q15, yue->g11 and verify unified metrics wiring
+    from tools.compose import compose as cp_compose, load_lang, load_preds, metrics as cp_metrics, parse_lang_map
+    EXC = ROOT / "examples" / "compose_demo"
+    preds = {"zh": load_preds(EXC / "pred_zh.jsonl"), "yue": load_preds(EXC / "pred_yue.jsonl")}
+    lang = load_lang(EXC / "samples.jsonl")
+    gold = {}
+    from tools.compose import _load_jsonl
+    for r in _load_jsonl(EXC / "samples.jsonl"):
+        ref = r.get("reference") or {}
+        if "relation" in ref:
+            gold[r["id"]] = ref["relation"]
+    composed, missing = cp_compose(preds, lang, parse_lang_map("zh=zh,yue=yue"))
+    cm = cp_metrics(composed, gold)
+    assert cm["n"] == 488 and not missing, f"compose routed={cm['n']} missing={len(missing)}"
+    assert cm["accuracy"] >= 0.90, f"compose accuracy={cm['accuracy']}"
+    print(f"PASS compose routed={cm['n']} accuracy={cm['accuracy']:.4f} missing=0")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 
