@@ -164,6 +164,37 @@ def pick_plan(rep, target, budget=None, rows=None):
     return fea[0] if fea else None
 
 
+def frontier(rows, targets=(0.9, 0.95, 0.97, 0.98)):
+    """Coverage–accuracy frontier: max auto-archive coverage whose accuracy still meets each target.
+
+    Rows are ranked by top-1 confidence (ties broken by margin); the best prefix accuracy is what an
+    auto-archive threshold buys. Returns {"targets": {...}, "grid": [[conf, coverage, acc], ...]}.
+    """
+    labeled = []
+    for r in rows:
+        rk = _rank(r)
+        if rk and r.get("gold"):
+            labeled.append((rk[0][1], rk[0][0] == r["gold"]))
+    n = len(labeled)
+    if not n:
+        return {"note": "no gold labels"}
+    labeled.sort(key=lambda t: t[0], reverse=True)
+    ok = 0
+    res = {}
+    grid = []
+    for i, (c, good) in enumerate(labeled, 1):
+        ok += good
+        cov, acc = i / n, ok / i
+        grid.append([round(c, 4), round(cov, 4), round(acc, 4)])
+        for t in targets:
+            if acc >= t:
+                if str(t) not in res or cov > res[str(t)]["coverage"]:
+                    res[str(t)] = {"coverage": round(cov, 4), "acc": round(acc, 4), "conf": round(c, 4)}
+    for t in targets:
+        res.setdefault(str(t), {"coverage": 0.0, "acc": None, "conf": None})
+    return {"n": n, "targets": res, "grid": grid[:: max(1, n // 50)]}
+
+
 def _load(path):
     rows = []
     with open(path, encoding="utf-8") as fh:
@@ -189,6 +220,7 @@ def main(argv=None):
     ap.add_argument("--plan", action="store_true", help="print ranked operating plans")
     ap.add_argument("--target", type=float, help="accuracy target for --plan")
     ap.add_argument("--budget", type=float, help="max human work fraction for --plan")
+    ap.add_argument("--sweep", action="store_true", help="print coverage-accuracy frontier at 90/95/97/98% targets")
     a = ap.parse_args(argv)
     rows = _load(a.probs)
     if a.mode == "binary":
@@ -206,6 +238,8 @@ def main(argv=None):
         rep["plan_options"] = choose_plan(rep)
         if a.target is not None:
             rep["recommended"] = pick_plan(rep, a.target, a.budget, rows)
+    if a.sweep:
+        rep["frontier"] = frontier(rows)
     print(json.dumps(rep, ensure_ascii=False, indent=2))
     if a.out:
         with open(a.out, "w", encoding="utf-8") as fh:
