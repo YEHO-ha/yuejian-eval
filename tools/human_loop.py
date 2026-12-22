@@ -61,6 +61,28 @@ def curve(rows, steps=None, conf_min=0.9, margin_min=0.5):
     }
 
 
+def min_human_for_targets(rows, targets=(0.9, 0.93, 0.95)):
+    """Smallest human-review count/fraction reaching each accuracy target (uncertainty-first)."""
+    labeled = [r for r in rows if r.get("gold")]
+    if not labeled:
+        return {}
+    n = len(labeled)
+    ordered = sorted(labeled, key=_margin)
+    out = {}
+    model_correct_total = sum(1 for r in labeled if _rank(r) and _rank(r)[0][0] == r["gold"])
+    for t in targets:
+        best = None
+        for k in range(0, n + 1):
+            hs = {id(r) for r in ordered[:k]}
+            fixed = sum(1 for r in ordered[:k] if not (_rank(r) and _rank(r)[0][0] == r["gold"]))
+            acc = (model_correct_total + fixed) / n
+            if acc >= t:
+                best = {"human_n": k, "frac": round(k / n, 4), "acc": round(acc, 4)}
+                break
+        out[str(t)] = best
+    return out
+
+
 def _load(path):
     rows = []
     with open(path, encoding="utf-8") as fh:
@@ -77,10 +99,14 @@ def main(argv=None):
     ap.add_argument("--steps", help="comma-separated fractions, e.g. 0,0.1,0.2,0.3")
     ap.add_argument("--conf", type=float, default=0.9)
     ap.add_argument("--margin", type=float, default=0.5)
+    ap.add_argument("--targets", help="comma-separated accuracy targets to back-solve human budget, e.g. 0.9,0.93,0.95")
     ap.add_argument("--out")
     a = ap.parse_args(argv)
+    rows = _load(a.probs)
     steps = [float(x) for x in a.steps.split(",")] if a.steps else None
-    rep = curve(_load(a.probs), steps, a.conf, a.margin)
+    rep = curve(rows, steps, a.conf, a.margin)
+    if a.targets:
+        rep["targets"] = min_human_for_targets(rows, [float(x) for x in a.targets.split(",")])
     print(json.dumps(rep, ensure_ascii=False, indent=2))
     if a.out:
         with open(a.out, "w", encoding="utf-8") as fh:

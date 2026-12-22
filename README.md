@@ -138,7 +138,7 @@ Real measured evidence for all of the above lives in [docs/CASE_STUDIES.md](docs
 | `gen_report_demo.py` | 用真实示例指标生成 `examples/report_demo/`。 |
 | `stress_report.py` | 证据压力集 per-label P/R/F1 + macro + Wilson CI + 失衡标记。 |
 | `version_regression.py` | 两版预测对比：acc/macro、转移（fixed/regressed）、策略分层。 |
-| `human_loop.py` | 人机协同曲线：按不确定性排序，人工复核 top-k% 的混合准确率 + 高置信自动归档统计。 |
+| `human_loop.py` | 人机协同曲线：按不确定性排序，人工复核 top-k% 的混合准确率 + 高置信自动归档统计；`--targets` 反解目标准确率所需人工量。 |
 | `audit_plan.py` | 结果抽检计划：按错误率算 95% 检出所需样本量 + 零错误时的错误率上界（rule of three）。 |
 | `service_pipeline.py` | 端到端：概率→自动归档/人工划分→抽检计划→各策略（采信/抽检/整批重审）期望准确率。 |
 | `rule_select.py` | 带规则/标签化版本记录（修訂次數/其他地區·本區/仍然有效·失效）确定性选适用记录（`--filter`）。 |

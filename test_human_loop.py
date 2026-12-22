@@ -39,5 +39,13 @@ class HumanLoopTest(unittest.TestCase):
         self.assertEqual(rep["curve"][0]["hybrid_acc"], 1.0)
 
 
+    def test_min_human_for_targets(self):
+        rows = [row("a", [0.99, 0.005, 0.005], "supports"),
+                row("b", [0.5, 0.45, 0.05], "refutes")]
+        rep = hl.min_human_for_targets(rows, [0.99, 1.0])
+        self.assertEqual(rep["1.0"]["human_n"], 1)   # one review fixes the wrong item
+        self.assertEqual(rep["0.99"]["human_n"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()
