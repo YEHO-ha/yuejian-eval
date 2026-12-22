@@ -46,6 +46,19 @@ Shows the effect of partial-negative training (v4 never emits `insufficient`). R
 ## 6. Per-domain diagnostic (`V9_DOMAIN_TEST_20261222.json`)
 g17 gains on 文化 (+7.6pp) / 工程 (+5.6pp) but loses on 宗教 (−20.7pp) / 世界地理 (−8.9pp). **Do not auto-route by domain** — dev-derived per-domain routing scored .8468 < v4 .8578 on test (see `V9_DOMAIN_ROUTE_20261222.json`).
 
+## 7. Auto-archive + human-in-the-loop workload curve (`annotate_kit auto_archive`)
+On dev2 (n=2800, semi-natural tristate, g18b s17), sorting human review by model uncertainty (top1−top2 margin):
+
+| human review | hybrid accuracy |
+|---:|---:|
+| 0% (model only) | .815 |
+| 20% | .916 |
+| 30% | .947 |
+| 40% | .969 |
+| 100% | 1.000 |
+
+And a fixed high-confidence gate `conf≥.9 & margin≥.5` auto-archives **36.1%** of items at **98.4%** accuracy; the same gate gives 96.2% (n03) and 100% (Cantonese hard-legal). This is the operational "AI-first, human reviews the uncertain minority" workflow.
+
 ## Caveats
 - Single-seed prediction files unless stated; small n per domain; semi-natural/synthetic sets are constructed, not human gold.
 - No claim of beyond-native ability or Cantonese qualification.
