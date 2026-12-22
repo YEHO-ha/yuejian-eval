@@ -61,16 +61,18 @@ def parse_lang_map(spec):
     return out
 
 
-def compose(preds_by_model, sample_lang, lang_map):
-    """Return {id: pred} routing each sample to preds_by_model[lang_map[sample_lang]]."""
+def compose(preds_by_model, sample_lang, lang_map, default_model=None):
+    """Return ({id: pred}, missing) routing each sample to preds_by_model[lang_map[sample_lang]].
+
+    Samples whose language is absent from ``lang_map`` (or whose model produced no
+    prediction) fall back to ``default_model`` when it is provided; otherwise they are
+    reported in ``missing``.
+    """
     composed = {}
     missing = []
     for rid, lang in sample_lang.items():
-        key = lang_map.get(lang)
-        if key is None or key not in preds_by_model:
-            missing.append((rid, lang))
-            continue
-        p = preds_by_model[key].get(rid)
+        key = lang_map.get(lang, default_model)
+        p = preds_by_model.get(key, {}).get(rid) if key is not None else None
         if p is None:
             missing.append((rid, lang))
             continue
@@ -103,6 +105,9 @@ def main(argv=None):
     ap.add_argument("--samples", required=True, help="JSONL with id, lang, reference.relation (gold)")
     ap.add_argument("--pred", action="append", default=[], help="model_key=preds.jsonl (repeatable)")
     ap.add_argument("--lang-map", required=True, help="sample_lang=model_key,...")
+    ap.add_argument("--lang-key", default="lang", help="sample field holding the language (default: lang)")
+    ap.add_argument("--default", dest="default_model", default=None,
+                    help="model_key used for languages absent from --lang-map (optional fallback)")
     ap.add_argument("--out", help="optional composed predictions JSONL")
     args = ap.parse_args(argv)
 
@@ -116,12 +121,12 @@ def main(argv=None):
 
     sample_lang, gold = {}, {}
     for r in _load_jsonl(args.samples):
-        sample_lang[r["id"]] = r["lang"]
+        sample_lang[r["id"]] = r[args.lang_key]
         ref = r.get("reference") or {}
         if "relation" in ref:
             gold[r["id"]] = ref["relation"]
 
-    composed, missing = compose(preds_by_model, sample_lang, lang_map)
+    composed, missing = compose(preds_by_model, sample_lang, lang_map, args.default_model)
     result = metrics(composed, gold)
     result["routed"] = len(composed)
     result["missing"] = len(missing)

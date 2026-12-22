@@ -31,6 +31,24 @@ class ComposeTest(unittest.TestCase):
         self.assertAlmostEqual(m["accuracy"], 2 / 3, places=4)
         self.assertIn("macro_F1", m)
 
+    def test_default_fallback(self):
+        preds = {"zh": {"a": "supports", "b": "refutes"}}
+        lang = {"a": "zh", "b": "fr", "c": "ja"}
+        composed, missing = compose.compose(preds, lang, {"zh": "zh"}, default_model="zh")
+        self.assertEqual(composed, {"a": "supports", "b": "refutes"})
+        self.assertEqual(missing, [("c", "ja")])  # b fell back to zh; c has no pred anywhere
+
+    def test_cli_lang_key(self):
+        with tempfile.TemporaryDirectory() as d:
+            samples = os.path.join(d, "s.jsonl")
+            with open(samples, "w", encoding="utf-8") as fh:
+                fh.write(json.dumps({"id": "a", "locale": "yue", "reference": {"relation": "supports"}})+"\n")
+            yue = os.path.join(d, "yue.jsonl")
+            open(yue, "w", encoding="utf-8").write(json.dumps({"id": "a", "pred": "supports"})+"\n")
+            rc = compose.main(["--samples", samples, "--pred", "yue="+yue,
+                               "--lang-map", "yue=yue", "--lang-key", "locale"])
+            self.assertEqual(rc, 0)
+
     def test_cli_end_to_end(self):
         with tempfile.TemporaryDirectory() as d:
             samples = os.path.join(d, "s.jsonl")
