@@ -206,6 +206,40 @@ def _interpret(k):
     return "poor"
 
 
+def compare(sheet, key):
+    """Agreement of an annotation sheet against the withheld reference key.
+
+    Both files carry `id`; sheet holds `label`, key holds `gold`. Returns overall agreement,
+    a confusion matrix (key -> sheet) and the ids where they disagree.
+    """
+    kmap = {r.get("id"): r.get("gold") for r in key}
+    pairs, missing = [], []
+    for r in sheet:
+        i = r.get("id")
+        if i not in kmap:
+            missing.append(i)
+            continue
+        if r.get("label") not in LABELS:
+            missing.append(i)
+            continue
+        pairs.append((kmap[i], r["label"], i))
+    n = len(pairs)
+    agree = sum(1 for g, l, _ in pairs if g == l)
+    conf = {}
+    for g in LABELS:
+        for l in LABELS:
+            c = sum(1 for gg, ll, _ in pairs if gg == g and ll == l)
+            if c:
+                conf.setdefault(g, {})[l] = c
+    per_class = {}
+    for c in LABELS:
+        denom = sum(1 for g, l, _ in pairs if g == c or l == c)
+        per_class[c] = round(sum(1 for g, l, _ in pairs if g == l == c) / denom, 3) if denom else None
+    return {"n": n, "missing_or_unlabeled": missing, "observed_agreement": round(agree / n, 4) if n else 0.0,
+            "confusion_key_to_sheet": conf, "per_class_agreement": per_class,
+            "disagreements": [{"id": i, "key": g, "sheet": l} for g, l, i in pairs if g != l]}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="3-class relation annotation kit (sample/check/kappa).")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -232,6 +266,10 @@ def main(argv=None):
     aa.add_argument("--conf", type=float, default=0.9)
     aa.add_argument("--margin", type=float, default=0.5)
     aa.add_argument("--out", help="write stats + split ids JSON here")
+    cp = sub.add_parser("compare", help="agreement of a filled sheet against the withheld key")
+    cp.add_argument("--sheet", required=True)
+    cp.add_argument("--key", required=True)
+    cp.add_argument("--out")
     args = ap.parse_args(argv)
 
     if args.cmd == "sample":
@@ -261,6 +299,12 @@ def main(argv=None):
             with open(args.out, "w", encoding="utf-8") as fh:
                 json.dump(rep, fh, ensure_ascii=False, indent=2)
         print(json.dumps(rep["stats"], ensure_ascii=False, indent=2))
+    elif args.cmd == "compare":
+        rep = compare(_load(args.sheet), _load(args.key))
+        print(json.dumps(rep, ensure_ascii=False, indent=2))
+        if args.out:
+            with open(args.out, "w", encoding="utf-8") as fh:
+                json.dump(rep, fh, ensure_ascii=False, indent=2)
     else:
         print(json.dumps(kappa(_load(args.a), _load(args.b)), ensure_ascii=False, indent=2))
     return 0

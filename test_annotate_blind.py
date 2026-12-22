@@ -51,6 +51,27 @@ class GoldFromBlindTest(unittest.TestCase):
         rep = ak.kappa(ak._load(a), ak._load(b))
         self.assertEqual(rep["n_common"], 3)
         self.assertAlmostEqual(rep["observed_agreement"], 0.6667, places=3)
+    def test_compare_sheet_vs_key(self):
+        sheet = [{"id": "1", "label": "supports"}, {"id": "2", "label": "insufficient"},
+                 {"id": "3", "label": None}, {"id": "9", "label": "refutes"}]
+        key = [{"id": "1", "gold": "supports"}, {"id": "2", "gold": "refutes"}, {"id": "3", "gold": "supports"}]
+        rep = ak.compare(sheet, key)
+        self.assertEqual(rep["n"], 2)
+        self.assertEqual(rep["observed_agreement"], 0.5)
+        self.assertEqual(rep["confusion_key_to_sheet"]["refutes"]["insufficient"], 1)
+        self.assertEqual([d["id"] for d in rep["disagreements"]], ["2"])
+        self.assertIn("3", rep["missing_or_unlabeled"])
+        self.assertIn("9", rep["missing_or_unlabeled"])
+
+    def test_compare_cli_writes_json(self):
+        d = tempfile.mkdtemp()
+        s = os.path.join(d, "s.jsonl"); k = os.path.join(d, "k.jsonl"); o = os.path.join(d, "o.json")
+        dump(s, [{"id": "1", "label": "supports"}])
+        dump(k, [{"id": "1", "gold": "supports"}])
+        with contextlib.redirect_stdout(io.StringIO()):
+            rc = ak.main(["compare", "--sheet", s, "--key", k, "--out", o])
+        self.assertEqual(rc, 0)
+        self.assertEqual(json.load(open(o, encoding="utf-8"))["observed_agreement"], 1.0)
 
 
 if __name__ == "__main__":
