@@ -749,6 +749,18 @@ def main():
         print(f"PASS bundle n={_bo['n']} pipeline_cov={_bo['coverage']} sheet_cov={_bo['sheet_coverage']} "
               f"pages=4 offline=ok")
 
+    # --- gate: config matrix must flag cross-item-set differences as meaningless ---
+    import config_matrix as _cm
+    _cfg = "examples/service_configs_v9_matrix.json"
+    if os.path.exists(_cfg):
+        _m = _cm.build(_cfg)
+        assert len(_m["rows"]) == 3, len(_m["rows"])
+        assert len(_m["summary"]["warnings"]) == 2, _m["summary"]["warnings"]
+        _r = {x["scenario"]: x for x in _m["rows"]}
+        assert _r["C_canto_legal_g18"]["comparable_with"] == []
+        print(f"PASS config_matrix rows=3 warnings=2 A_cov={_r['A_tristate_zh_g25']['coverage']} "
+              f"B_cov={_r['B_binary_zh_proj']['coverage']}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

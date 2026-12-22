@@ -1,0 +1,35 @@
+{
+  "_comment": "Runnable A/B/C matrix (r223). A and B share one item set; C is a different item set and must not be compared.",
+  "scenarios": {
+    "A_tristate_zh_g25": {
+      "probs": "stress_tasks/probs600.jsonl",
+      "mode": "argmax",
+      "conf": 0.9,
+      "margin": 0.5,
+      "temp": 1.0,
+      "dataset": "CFEVER 600 对功效集（中文三态）",
+      "title": "A 中文三态 g25s17",
+      "note": "服务线默认（弃权送人工）；与 B 同题集可同行比较"
+    },
+    "B_binary_zh_proj": {
+      "probs": "stress_tasks/probs600.jsonl",
+      "mode": "binary",
+      "conf": 0.9,
+      "margin": 0.5,
+      "temp": 1.0,
+      "dataset": "CFEVER 600 对功效集（中文三态）",
+      "title": "B 同题二分类投影",
+      "note": "A 的同题二分类投影（弃 insuff 后重归一），覆盖升高、归档准确率下降，是取舍不是提升"
+    },
+    "C_canto_legal_g18": {
+      "probs": "canto_legal/canto_test360_probs.jsonl",
+      "mode": "binary",
+      "conf": 0.95,
+      "margin": 0.0,
+      "temp": 0.7,
+      "dataset": "粤语法律译写 360（二分类）",
+      "title": "C 粤语法律 g18 T=.7",
+      "note": "独立题集不可与 A/B 比较；conf .95 得 49.44%@.9101，conf .90 得 68.06%@.8612"
+    }
+  }
+}

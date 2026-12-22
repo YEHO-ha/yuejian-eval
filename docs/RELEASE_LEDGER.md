@@ -346,3 +346,13 @@
 | 新增 | `tools/bundle.py` + `--bundle/--meta/--pilot/--audit/--xling`（index + review_pack + scenario_sheet + pipeline.json，全离线） |
 | 实测 | 600 对：n600/.8050；**35.00% @ .9333（系统口径）** 与 **27.33% @ .9451（排除弃权）并列**；ECE .0259；未达成 6 项；已证伪 9 条 |
 | 纪律 | 索引必须同时印两套覆盖率（第 51 门锁死）；包内 0 外链 0 脚本；无概率文件直接报错 |
+## 0.5.12 — 2026-12-23（config_matrix：A/B/C 三配置同表 + 禁止跨题集排名）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.5.12 |
+| 单元测试 | **447 passed**；smoke **52 门** |
+| 新增 | `tools/config_matrix.py` + `examples/service_configs_v9_matrix.json`（可运行）+ `docs/CONFIG_MATRIX.md` |
+| 实测 | A 600 对 35.00%@.9333（人工 390）｜B 同题二分类投影 49.67%@.8691（取舍非提升）｜C 粤语 360 49.44%@.9101（独立题集） |
+| 纪律 | 仅同 dataset 且同 n 可比较；异题集差值显式标"无意义"；第 52 门 smoke 锁死 |
+| 更正 | "C 粤语法律 72.87%@99.47%" 无法用随包 canto_test360_probs 复现（该文件为 g18 三态，二分类 .7917），引用须注明模型与 probs 来源 |

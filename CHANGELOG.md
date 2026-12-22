@@ -455,3 +455,17 @@ Research-plugin integration + reproducibility hardening.
 - 5 new tests (442 total), 51st smoke gate builds the bundle and asserts four offline pages with both coverage
   values; `docs/SERVICE_BUNDLE.md` documents the layout and the rule. `--pilot/--audit/--xling` pass through so a
   submission folder can carry the pilot status, audit verdict and cross-language slice in the same run.
+
+## 0.5.12 — 2026-12-23
+### `tools/config_matrix.py`: run A/B/C together, and block cross-item-set ranking
+- Builds one table for every service configuration in a `service_config` file and attaches a comparability verdict
+  per row, plus an explicit warning for each pair whose item sets differ, because printing three configs in one table
+  invites readers to rank rows that were measured on different questions.
+- Measured: A (Chinese tristate, 600 pairs) 35.00% at .9333; B (same 600, binary projection) 49.67% at .8691 - more
+  coverage at lower accuracy, a tradeoff rather than a gain; C (Cantonese legal 360) 49.44% at .9101, declared
+  incomparable with A/B.
+- Records an asset correction: the previously quoted "Cantonese legal 72.87% @ 99.47%" cannot be reproduced from the
+  shipped `canto_test360_probs.jsonl` (it holds g18 tristate probabilities; its binary projection scores .7917), so
+  that figure now requires naming the model and probs source or is treated as unreproducible.
+- 5 new tests (447 total), 52nd smoke gate asserts three rows, two "meaningless difference" warnings and an empty
+  comparability list for the Cantonese row; `examples/service_configs_v9_matrix.json` ships as a runnable config.
