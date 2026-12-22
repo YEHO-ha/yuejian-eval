@@ -317,3 +317,19 @@ Research-plugin integration + reproducibility hardening.
 - Measured on the 600-pair set: the dev-selected tau=.30 looked like +0.25pp but that was **one** row
   (3 fired of 412); on the 188 test pages it went **-0.53pp** (3 fired, net -1). Eighth mechanism closed.
 - 4 new tests (372 total) + 40th smoke gate; rows shipped as `examples/stress_tasks/numeric_rule_rows_600.jsonl`.
+
+## 0.5.1 — 2026-12-23
+### Release readiness: the quick start now actually works from a wheel (W22)
+- **Doc bug fixed**: the README quick start began with `git clone https://github.com/YEHO-ha/yuejian-eval.git`,
+  a repository that is private and not published - so the first instruction could not work for anyone outside.
+  It now installs a wheel and runs the bundled demo, and says plainly that this is private / not on PyPI yet.
+- **`python -m yuejian_tools.demo`**: one command, offline, no model - scores the two synthetic prediction
+  files against the 36-sample en/zh/yue fixture and writes an offline HTML review
+  (36 samples, both runs .9167, one row fixed / one broken by construction). The fixtures ship **inside** the
+  package (`--paths` prints them), so an installed copy needs no repository checkout.
+- **`yuejian --version`** added (it used to print usage and exit non-zero).
+- **`docs/RELEASE.md`**: pre-release checklist, what has actually been verified (Windows 3.12 + Ubuntu 3.10),
+  what has NOT (macOS), and the five claims that must not be made before a real PyPI upload.
+- Verified: wheel **and** sdist build; sdist contains `tools/`, `pyproject.toml`, `README.md`, `LICENSE` and the
+  packaged data; a **clean venv** install runs `--version` and the demo from site-packages.
+- 3 demo tests + 1 version test (376 total), 41st smoke gate (`PASS demo n=36 acc=.9167 fixed=1 broke=1`).

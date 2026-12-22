@@ -25,6 +25,15 @@ class VersionExportTest(unittest.TestCase):
         import yuejian_eval
         self.assertRegex(yuejian_eval.__version__, r"^\d+\.\d+\.\d+$")
 
+    def test_cli_reports_its_version(self):
+        import subprocess
+        import sys
+        out = subprocess.run([sys.executable, str(ROOT / "yuejian_eval.py"), "--version"],
+                             capture_output=True, text=True)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertIn("yuejian-eval", out.stdout)
+        self.assertIn(_pyproject_version(), out.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

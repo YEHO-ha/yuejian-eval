@@ -17,12 +17,17 @@ The public fixture contains four fictional scenarios in three languages. Change 
 先看同一回答在三种证据下的变化，再用 Python 3 标准库验证样本。无需下载模型。
 
 ```bash
-git clone https://github.com/YEHO-ha/yuejian-eval.git
-cd yuejian-eval
-python -m pip install .
-yuejian data/examples.jsonl
-yuejian data/examples.jsonl --predictions data/demo-b.jsonl --baseline data/demo-a.jsonl --html review.html --include-text
+# 1) install the workbench (offline, zero runtime deps; only model backends need torch/transformers)
+python -m pip install yuejian_eval-0.5.1-py3-none-any.whl
+# 2) one command runs the bundled demo: 36 en/zh/yue samples, two synthetic prediction files, offline HTML
+python -m yuejian_tools.demo
+# 3) your own data (external prediction JSONL; pass both to compare two runs)
+yuejian samples.jsonl --predictions preds.jsonl --baseline base.jsonl --html review.html --include-text
 ```
+
+> This repository is **private and not published on PyPI yet**, so there is no `git clone` quick start:
+> install the wheel above, or run `python -m pip install .` inside the source tree. The demo fixtures ship
+> **inside** the package (`python -m yuejian_tools.demo --paths` prints their location) - no network, no model.
 
 打开 review.html。两组演示预测是从参考标签构造的模拟输出，故意让一例修复、一例退化。总分相同也要看 changes。每次使用新报告文件名，避免覆盖已有结果。无需安装也可用 python yuejian_eval.py 替代 yuejian。
 

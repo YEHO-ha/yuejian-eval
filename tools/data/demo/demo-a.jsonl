@@ -1,0 +1,36 @@
+{"id": "g01-zh-1", "status": "completed", "relation": "insufficient", "evidence_ids": [], "spans": []}
+{"id": "g01-zh-2", "status": "completed", "relation": "refutes", "evidence_ids": ["E1"], "spans": [{"start": 2, "end": 4, "text": "三点"}]}
+{"id": "g01-zh-3", "status": "completed", "relation": "insufficient", "evidence_ids": [], "spans": []}
+{"id": "g01-yue-1", "status": "completed", "relation": "supports", "evidence_ids": ["E1"], "spans": []}
+{"id": "g01-yue-2", "status": "completed", "relation": "refutes", "evidence_ids": ["E1"], "spans": [{"start": 2, "end": 4, "text": "三點"}]}
+{"id": "g01-yue-3", "status": "completed", "relation": "insufficient", "evidence_ids": [], "spans": []}
+{"id": "g01-en-1", "status": "completed", "relation": "supports", "evidence_ids": ["E1"], "spans": []}
+{"id": "g01-en-2", "status": "completed", "relation": "refutes", "evidence_ids": ["E1"], "spans": [{"start": 13, "end": 17, "text": "3 pm"}]}
+{"id": "g01-en-3", "status": "completed", "relation": "insufficient", "evidence_ids": [], "spans": []}
+{"id": "g02-zh-1", "status": "completed", "relation": "supports", "evidence_ids": ["E1"], "spans": []}
+{"id": "g02-zh-2", "status": "completed", "relation": "refutes", "evidence_ids": ["E1"], "spans": [{"start": 1, "end": 3, "text": "东门"}]}
+{"id": "g02-zh-3", "status": "completed", "relation": "insufficient", "evidence_ids": [], "spans": []}
+{"id": "g02-yue-1", "status": "completed", "relation": "supports", "evidence_ids": ["E1"], "spans": []}
+{"id": "g02-yue-2", "status": "completed", "relation": "refutes", "evidence_ids": ["E1"], "spans": [{"start": 1, "end": 3, "text": "東門"}]}
+{"id": "g02-yue-3", "status": "completed", "relation": "insufficient", "evidence_ids": [], "spans": []}
+{"id": "g02-en-1", "status": "completed", "relation": "supports", "evidence_ids": ["E1"], "spans": []}
+{"id": "g02-en-2", "status": "completed", "relation": "refutes", "evidence_ids": ["E1"], "spans": [{"start": 7, "end": 16, "text": "east gate"}]}
+{"id": "g02-en-3", "status": "completed", "relation": "insufficient", "evidence_ids": [], "spans": []}
+{"id": "g03-zh-1", "status": "completed", "relation": "supports", "evidence_ids": ["E1"], "spans": []}
+{"id": "g03-zh-2", "status": "completed", "relation": "refutes", "evidence_ids": ["E1"], "spans": [{"start": 0, "end": 3, "text": "所有人"}]}
+{"id": "g03-zh-3", "status": "completed", "relation": "insufficient", "evidence_ids": [], "spans": []}
+{"id": "g03-yue-1", "status": "completed", "relation": "supports", "evidence_ids": ["E1"], "spans": []}
+{"id": "g03-yue-2", "status": "completed", "relation": "refutes", "evidence_ids": ["E1"], "spans": [{"start": 0, "end": 2, "text": "個個"}]}
+{"id": "g03-yue-3", "status": "completed", "relation": "insufficient", "evidence_ids": [], "spans": []}
+{"id": "g03-en-1", "status": "completed", "relation": "supports", "evidence_ids": ["E1"], "spans": []}
+{"id": "g03-en-2", "status": "completed", "relation": "refutes", "evidence_ids": ["E1"], "spans": [{"start": 0, "end": 8, "text": "Everyone"}]}
+{"id": "g03-en-3", "status": "completed", "relation": "insufficient", "evidence_ids": [], "spans": []}
+{"id": "g04-zh-1", "status": "completed", "relation": "supports", "evidence_ids": ["E1"], "spans": []}
+{"id": "g04-zh-2", "status": "completed", "relation": "refutes", "evidence_ids": ["E1"], "spans": [{"start": 5, "end": 7, "text": "五本"}]}
+{"id": "g04-zh-3", "status": "completed", "relation": "insufficient", "evidence_ids": [], "spans": []}
+{"id": "g04-yue-1", "status": "completed", "relation": "supports", "evidence_ids": ["E1"], "spans": []}
+{"id": "g04-yue-2", "status": "completed", "relation": "refutes", "evidence_ids": ["E1"], "spans": [{"start": 5, "end": 7, "text": "五本"}]}
+{"id": "g04-yue-3", "status": "completed", "relation": "insufficient", "evidence_ids": [], "spans": []}
+{"id": "g04-en-1", "status": "completed", "relation": "supports", "evidence_ids": ["E1"], "spans": []}
+{"id": "g04-en-2", "status": "abstained", "reason": "demo"}
+{"id": "g04-en-3", "status": "failed", "reason": "demo"}

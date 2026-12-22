@@ -555,6 +555,20 @@ def main():
     print(f"PASS decision_rule fit_acc={_aud['fit_accuracy']} net={_aud['fit_net']} "
           f"holdout_acc={_aud['holdout_accuracy']} net={_aud['holdout_net']} promote=False")
 
+    # --- gate: the packaged one-command demo still reproduces the documented numbers ---
+    import demo as _demo
+    _tmpd = tempfile.mkdtemp(prefix="yjdemo_")
+    try:
+        _sum = _demo.run_demo(_tmpd)
+        assert _sum["n_samples"] == 36, _sum
+        assert (_sum["fixed"], _sum["broke"]) == (1, 1), _sum
+        assert os.path.exists(_sum["html"]), _sum
+        print(f"PASS demo n={_sum['n_samples']} acc={_sum['accuracy_a']} fixed={_sum['fixed']} "
+              f"broke={_sum['broke']} html=ok")
+    finally:
+        import shutil as _sh
+        _sh.rmtree(_tmpd, ignore_errors=True)
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

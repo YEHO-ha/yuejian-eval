@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "yuejian-eval"
-version = "0.5.0"
+version = "0.5.1"
 description = "Offline audit, evaluation and reliability workbench for evidence-grounded answers"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -45,4 +45,4 @@ packages = ["yuejian_tools"]
 yuejian_tools = "tools"
 
 [tool.setuptools.package-data]
-yuejian_tools = ["data/span_w02/*", "data/stress_w03/*", "data/stress_tasks/*", "data/README.md"]
+yuejian_tools = ["data/span_w02/*", "data/stress_w03/*", "data/stress_tasks/*", "data/demo/*", "data/README.md"]

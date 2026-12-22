@@ -245,3 +245,13 @@
 | 新增 | `tools/decision_rule.py`：`sweep`（内置 `revert_low_margin`：pred=refutes 且"数字旗标"成立且 top1 边际 < tau → 取次优）/ `apply` / `audit` |
 | 关键护栏 | 表格逐条报 **fired/fixed/broke/net**；`audit()` 在留出集净收益 <3 条时**拒绝晋级**（"too few flips to trust"） |
 | 实测（600 对） | dev 选 tau=.30 看似 +0.25pp，实为**1 条**样本（412 条只触发 3 条）；test 188 页 **−0.53pp**（触发 3 条、净 −1）→ 第八个机制关闭 |
+## 0.5.1 — 2026-12-23（发布就绪：wheel 装完即可跑通 demo）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.5.1 |
+| 单元测试 | **376 passed**；smoke **41 门** |
+| 修文档缺陷 | README 原以 `git clone <私有仓>` 开头（私有且未发布，外部无法执行）→ 改为"装 wheel + 一条命令跑 demo"，并明确写"私有、未上 PyPI" |
+| 新增 | `python -m yuejian_tools.demo`（离线、无模型、样本随包）：36 条样本、两跑均 .9167、fixed 1 / broke 1、生成 HTML；`yuejian --version` |
+| 新增文档 | `docs/RELEASE.md`：发布清单 + 已验平台（Win3.12/Ubuntu3.10）+ **未验 macOS** + 5 条不得宣称的口径 |
+| 构建验证 | wheel + sdist 均产出；sdist 含 `tools/`、`pyproject.toml`、`README.md`、`LICENSE` 及打包数据；**干净 venv 安装**后 `--version` 与 demo 正常 |

@@ -10,7 +10,7 @@ from pathlib import Path
 
 LABELS = ("supports", "refutes", "insufficient")
 SCHEMA_VERSION = "0.1"
-__version__ = "0.5.0"
+__version__ = "0.5.1"
 STATUSES = ("completed", "partial", "abstained", "failed", "missing")
 
 
@@ -623,6 +623,7 @@ def export_report(result, fmt="json", share=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", action="version", version="yuejian-eval " + __version__)
     parser.add_argument("samples", type=Path, nargs="?")
     parser.add_argument("--predictions", type=Path)
     parser.add_argument("--baseline", type=Path)

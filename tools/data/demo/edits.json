@@ -1,0 +1,7 @@
+[
+ {"id":"g01-zh-1","kind":"time","evidence_id":"E1","before":"三点","after":"六点"},
+ {"id":"g02-zh-1","kind":"entity","evidence_id":"E1","before":"东门","after":"北门"},
+ {"id":"g03-zh-1","kind":"negation","evidence_id":"E1","before":"均可","after":"均不可"},
+ {"id":"g04-zh-1","kind":"number","evidence_id":"E1","before":"五本","after":"四本"},
+ {"id":"g01-zh-1","kind":"remove","evidence_id":"E1"}
+]
