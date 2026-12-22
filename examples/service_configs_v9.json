@@ -1,0 +1,29 @@
+{
+  "_comment": "V9 final service config (verified 2026-12-22). Chinese tristate uses raw probs; Cantonese legal uses T=0.7 calibration. Edit 'probs' paths to your own dumps.",
+  "scenarios": {
+    "A_tristate_zh": {
+      "probs": "probs_tristate.jsonl",
+      "mode": "argmax",
+      "conf": 0.9,
+      "margin": 0.5,
+      "temp": 1.0,
+      "title": "A 中文三态（g25，原始概率；conf≥.90 & margin≥.50）"
+    },
+    "B_binary_zh": {
+      "probs": "probs_binary.jsonl",
+      "mode": "binary",
+      "conf": 0.9,
+      "margin": 0.5,
+      "temp": 1.0,
+      "title": "B 中文二分类（g17，二分类解码；conf≥.90）"
+    },
+    "C_canto_legal": {
+      "probs": "probs_canto_legal.jsonl",
+      "mode": "argmax",
+      "conf": 0.95,
+      "margin": 0.5,
+      "temp": 0.7,
+      "title": "C 粤语 legal（g18，T=0.7 校准后 conf≥.95）"
+    }
+  }
+}

@@ -60,6 +60,15 @@ python tools/compare_models.py --model g22=a.jsonl --model g25=b.jsonl --mode ar
 # -> 并排比较（acc / macro-F1 / 各类召回 / 自动归档），用于场景选型
 ```
 
+用真实场景参数（中文三态原始概率、中文二分类、粤语 legal 校准）：
+```bash
+python tools/service_pipeline.py --config examples/service_configs_v9.json \
+       --sweep --out v9.json --html v9.html
+# 粤语 legal 场景带 "temp": 0.7 —— 该模型系统性过度保守（最高置信仅 .93），
+# 锐化后 conf≥.95 的自动归档覆盖从 0% 升到 ~73%@99.5%（argmax 不变，纯校准）。
+# 中文三态/T=1.0 已校准，不要加温度；中文三态用 conf≥.90 & margin≥.50。
+```
+
 ## 5. 标注工具链（试点 → κ）
 ```bash
 python tools/annotate_kit.py sample --data examples/samples.jsonl --n 20 --seed 17 --out pilot.jsonl
