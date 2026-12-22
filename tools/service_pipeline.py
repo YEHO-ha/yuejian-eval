@@ -63,6 +63,26 @@ def apply_prior(rows, priors, tau=1.0):
     return out
 
 
+def temperature(rows, temp=1.0):
+    """Temperature-scale probabilities (p^(1/T), renormalised) before archiving.
+
+    T<1 sharpens (use when a model is systematically under-confident, e.g. the Cantonese legal
+    checker whose max confidence never exceeded .9265); T>1 softens. Argmax is unchanged.
+    """
+    if not temp or temp == 1.0:
+        return rows
+    out = []
+    for r in rows:
+        order, probs = r.get("order"), r.get("probs")
+        if not order or not probs:
+            out.append(r); continue
+        z = [max(0.0, p) ** (1.0 / temp) for p in probs]
+        tot = sum(z) or 1.0
+        nr = dict(r); nr["probs"] = [x / tot for x in z]
+        out.append(nr)
+    return out
+
+
 def _rank(row):
     order, probs = row.get("order"), row.get("probs")
     if not order or not probs or len(order) != len(probs):
@@ -219,9 +239,11 @@ def _run_config(a):
             rows = binarize(rows)
         if sc["priors"]:
             rows = apply_prior(rows, sc["priors"], sc["tau"])
+        rows = temperature(rows, sc.get("temp") or 1.0)
         rep = run(rows, sc["conf"], sc["margin"], a.assumed_err)
         rep.update({"mode": sc["mode"], "conf": sc["conf"], "margin": sc["margin"],
-                    "tau": sc["tau"] if sc["priors"] else None, "title": sc["title"]})
+                    "tau": sc["tau"] if sc["priors"] else None,
+                    "temp": sc.get("temp") or 1.0, "title": sc["title"]})
         if a.sweep:
             rep["frontier"] = frontier(rows, mode=sc["mode"])
         combined["scenarios"][name] = rep
@@ -266,6 +288,7 @@ def main(argv=None):
     ap.add_argument("--assumed-err", type=float)
     ap.add_argument("--priors", help="prior correction: supports,refutes,insufficient (positive), e.g. 0.333,0.231,0.435")
     ap.add_argument("--prior-tau", type=float, default=1.0, help="strength of --priors correction (0=off)")
+    ap.add_argument("--temp", type=float, default=1.0, help="temperature scaling before archiving (<1 sharpens under-confident models)")
     ap.add_argument("--out")
     ap.add_argument("--html", help="also render an offline HTML report to this path")
     ap.add_argument("--plan", action="store_true", help="print ranked operating plans")
@@ -287,8 +310,11 @@ def main(argv=None):
         if len(vals) != 3 or any(v <= 0 for v in vals):
             ap.error("--priors needs three positive values")
         rows = apply_prior(rows, dict(zip(["supports", "refutes", "insufficient"], vals)), a.prior_tau)
+    rows = temperature(rows, a.temp)
     rep = run(rows, a.conf, a.margin, a.assumed_err)
     rep["mode"] = a.mode
+    if a.temp and a.temp != 1.0:
+        rep["temp"] = a.temp
     if a.priors:
         rep["prior_tau"] = a.prior_tau
     if a.plan:

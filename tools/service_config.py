@@ -45,5 +45,6 @@ def load(path):
         out[name] = {"probs": probs if os.path.isabs(probs) else os.path.join(base, probs),
                      "mode": mode, "conf": conf, "margin": margin,
                      "priors": priors, "tau": float(sc.get("tau", 0.0)),
+                     "temp": float(sc.get("temp", 1.0)),
                      "title": sc.get("title") or name}
     return out
