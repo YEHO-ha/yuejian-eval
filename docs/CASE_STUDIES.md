@@ -514,3 +514,26 @@ Two things this note is deliberately honest about:
 
 Caveats: traditional-Chinese CFEVER text, constructed `insufficient`, one model, one seed, no human spot-check of the
 120 labels beyond provenance. This is a real-text harness + an honest baseline, not a generalisation claim.
+
+## 25. The shape gap shrinks when you actually count (600 pairs, 0.3.11)
+Sections 23-24 reported .85 / .70 / .775 across qa_short / summary_para / table_kv and I framed it as "presentation
+format dominates". Building a 600-pair set (200 per shape, CFEVER **dev+test** pages, 363 pages, page-disjoint from
+everything a training arm has seen) changes that conclusion:
+
+| n | qa_short | summary_para | table_kv | overall |
+|---|---|---|---|---|
+| 120 (train pages) | .850 | .700 | .775 | .775 |
+| 120 (dev pages) | .825 | .700 | .750 | .7583 |
+| **600 (dev+test)** | **.805** | **.790** | **.820** | **.805** |
+
+At n=120 each shape cell holds 40 pairs, so one pair moves a cell by 2.5pp and the SE is ~3.8pp; the "14pp gap" was
+inside the noise band. At n=600 the three shapes are within 3pp of each other and the SE is 1.6pp. So the honest
+statement is: **the model is roughly equally mediocre on all three renderings (~.80)**; format is not the dominant axis I
+claimed it was, and any mechanism credited with fixing it must be measured on >=600 pairs.
+
+Per-label at n=600: supports 202/240 (.842), refutes 164/210 (.781), insufficient 117/150 (.780) - refutes and
+insufficient are the two weak classes, consistently, which is the same insuff<->refutes confusion seen since Q15.
+
+Method note: this set changes nothing about how labels are built (all gold evidence sentences rendered, insufficient =
+same-page different-sentence swap), so the revision is about **evaluation power**, not about label quality. 320 tests,
+30 smoke gates; the power gate asserts n=600, held-out splits, >=300 pages and SE < 2pp.

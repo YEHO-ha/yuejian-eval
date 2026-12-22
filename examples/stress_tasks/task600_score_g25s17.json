@@ -1,0 +1,47 @@
+{
+  "n": 600,
+  "unknown": 0,
+  "failed": 0,
+  "correct": 483,
+  "per_task": {
+    "qa_short": {
+      "n": 200,
+      "correct": 161,
+      "unknown": 0,
+      "failed": 0,
+      "accuracy": 0.805
+    },
+    "summary_para": {
+      "n": 200,
+      "correct": 158,
+      "unknown": 0,
+      "failed": 0,
+      "accuracy": 0.79
+    },
+    "table_kv": {
+      "n": 200,
+      "correct": 164,
+      "unknown": 0,
+      "failed": 0,
+      "accuracy": 0.82
+    }
+  },
+  "confusion": {
+    "supports": {
+      "supports": 202,
+      "insufficient": 18,
+      "refutes": 20
+    },
+    "refutes": {
+      "refutes": 164,
+      "supports": 32,
+      "insufficient": 14
+    },
+    "insufficient": {
+      "insufficient": 117,
+      "refutes": 18,
+      "supports": 15
+    }
+  },
+  "accuracy": 0.805
+}

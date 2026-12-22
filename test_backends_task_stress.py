@@ -250,5 +250,43 @@ class HeldOutFormatStressTest(unittest.TestCase):
         self.assertFalse(tr & dv, "train-page and dev-page stress sets must be disjoint")
 
 
+class PowerSetTest(unittest.TestCase):
+    """600 pairs (dev+test pages): n big enough that a 4pp effect is ~2.5 SE, not 1 SE."""
+
+    DIR = os.path.join(HERE, "examples", "stress_tasks")
+
+    def test_shape_and_split_distribution(self):
+        rows = ts._load(os.path.join(self.DIR, "task_pairs_600.jsonl"))
+        self.assertEqual(len(rows), 600)
+        for shape in ("qa_short", "summary_para", "table_kv"):
+            self.assertEqual(sum(1 for r in rows if r["shape"] == shape), 200)
+        self.assertTrue({r["source"] for r in rows} <= {"CFEVER-dev", "CFEVER-test"})
+        self.assertGreaterEqual(len({r["page_title"] for r in rows}), 300)
+
+    def test_no_page_overlap_with_training_stress_set(self):
+        tr = {r["page_title"] for r in ts._load(os.path.join(self.DIR, "task_pairs_real.jsonl"))}
+        pp = {r["page_title"] for r in ts._load(os.path.join(self.DIR, "task_pairs_600.jsonl"))}
+        self.assertFalse(tr & pp)
+
+    def test_power_record_reproduces(self):
+        pairs = ts._load(os.path.join(self.DIR, "task_pairs_600.jsonl"))
+        preds = {r["id"]: r for r in ts._load(os.path.join(self.DIR, "task_preds_600_g25s17.jsonl"))}
+        out = ts.score(pairs, preds)
+        rec = json.load(open(os.path.join(self.DIR, "task600_score_g25s17.json"), encoding="utf-8"))
+        self.assertEqual(out["accuracy"], rec["accuracy"])
+        self.assertEqual(out["unknown"], 0)
+        self.assertEqual(out["failed"], 0)
+        se = (out["accuracy"] * (1 - out["accuracy"]) / out["n"]) ** 0.5
+        self.assertLess(se, 0.02, "n=600 must give SE < 2pp")
+
+    def test_insufficient_rows_are_swaps_within_the_same_page(self):
+        rows = [r for r in ts._load(os.path.join(self.DIR, "task_pairs_600.jsonl"))
+                if r["expected"] == "insufficient"]
+        self.assertEqual(len(rows), 150)
+        for r in rows:
+            self.assertEqual(r["perturbation"], "same_page_diff_sentence_swap")
+            self.assertTrue(r["page_title"])
+
+
 if __name__ == "__main__":
     unittest.main()

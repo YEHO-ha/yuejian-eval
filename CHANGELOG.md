@@ -148,3 +148,13 @@ Research-plugin integration + reproducibility hardening.
   **overall .7583 (91/120)**, `qa_short` .825 / `summary_para` .700 / `table_kv` .750.
 - The train-page set scored .775 and the dev-page set .7583 — close enough that the earlier finding is not memorisation.
 - 3 new tests (316 total) + 29th smoke gate (held-out pairs validate, source is `CFEVER-dev`, recorded score reproduces).
+
+## 0.3.11 — 2026-12-23
+### 600-pair POWER stress set — and a correction to the format-effect claim
+- `examples/stress_tasks/task_pairs_600.jsonl`: **600 pairs** (200 per shape; 240 sup / 210 ref / 150 insuff) from
+  **CFEVER dev+test pages** (412 dev / 188 test), **363 distinct pages**, page-disjoint from the train-page set.
+  At n=600 the standard error is **1.6pp**, so a 4pp mechanism effect is ~2.5 SE - measurable, unlike at n=120.
+- g25 seed 17 baseline: **overall .805 (483/600)**; `qa_short` .805, `summary_para` .790, `table_kv` .820.
+- **Correction:** on 120 pairs the shapes looked like .85/.70/.775; on 600 they are .805/.790/.820. The large
+  "presentation format dominates" gap was mostly **small-sample noise**. Annotation recorded in CASE_STUDIES §25.
+- 4 new tests (320 total) + 30th smoke gate (600 pairs validate, held-out splits only, >=300 pages, SE < 2pp).

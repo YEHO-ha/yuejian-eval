@@ -411,6 +411,20 @@ def main():
     print(f"PASS task_stress_heldout pairs={_dout['n']} accuracy={_dout['accuracy']} "
           f"per_shape={ {k: v['accuracy'] for k, v in _dout['per_task'].items()} }")
 
+    # --- gate: 600-pair POWER set (dev+test pages) — n large enough to detect a 4pp effect ---
+    _ppairs = ts_mod._load(str(ROOT / "examples" / "stress_tasks" / "task_pairs_600.jsonl"))
+    _prep = ts_mod.check(_ppairs, min_per_task=150, expected_tasks=("qa_short", "summary_para", "table_kv"))
+    assert _prep["ok"], _prep["problems"]
+    assert {p["source"] for p in _ppairs} <= {"CFEVER-dev", "CFEVER-test"}, "power set must be held-out splits"
+    assert len({p["page_title"] for p in _ppairs}) >= 300, "power set must not reuse a handful of pages"
+    _ppreds = {r["id"]: r for r in ts_mod._load(str(ROOT / "examples" / "stress_tasks" / "task_preds_600_g25s17.jsonl"))}
+    _pout = ts_mod.score(_ppairs, _ppreds)
+    _prec = _json.load(open(ROOT / "examples" / "stress_tasks" / "task600_score_g25s17.json", encoding="utf-8"))
+    assert _pout["accuracy"] == _prec["accuracy"], (_pout["accuracy"], _prec["accuracy"])
+    assert _pout["n"] == 600 and _pout["unknown"] == 0 and _pout["failed"] == 0
+    print(f"PASS task_stress_power pairs={_pout['n']} accuracy={_pout['accuracy']} "
+          f"se_pp={round((_pout['accuracy'] * (1 - _pout['accuracy']) / _pout['n']) ** 0.5 * 100, 2)}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 
