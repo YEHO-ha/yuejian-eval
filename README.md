@@ -141,6 +141,7 @@ Real measured evidence for all of the above lives in [docs/CASE_STUDIES.md](docs
 | `human_loop.py` | 人机协同曲线：按不确定性排序，人工复核 top-k% 的混合准确率 + 高置信自动归档统计；`--targets` 反解目标准确率所需人工量。 |
 | `audit_plan.py` | 结果抽检计划：按错误率算 95% 检出所需样本量 + 零错误时的错误率上界（rule of three）。 |
 | `service_pipeline.py` | 端到端：概率→自动归档/人工划分→抽检计划→各策略（采信/抽检/整批重审）期望准确率。 |
+| `slot_features.py` | 事实槽位一致性表面特征：claim 数字缺失数 + 字符 bigram 覆盖率（可解释、免训练）。 |
 | `rule_select.py` | 带规则/标签化版本记录（修訂次數/其他地區·本區/仍然有效·失效）确定性选适用记录（`--filter`）。 |
 | `regression_summary.py` | 汇总多组版本回归为表。 |
 | `quickstart_check.py` / `check_examples.py` | 上手自检、示例完整性检查。 |
