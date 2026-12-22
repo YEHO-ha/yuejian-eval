@@ -89,7 +89,8 @@ No single checkpoint wins in every regime. Measured (real GPU, official CFEVER t
 
 | Scenario | Model | How | Result |
 |---|---|---|---|
-| **Tristate** (must detect insufficient) | **g22** (all 13451 rel + 10078 legal insuff, 39%) | raw argmax; optional `prior_adjust --priors .333,.231,.435 --tau 1.5` | dev2 semi-natural **.828±.006** (g18b .806); n03_v2 .861±.009; n03_v1 .852±.009; n03_v2b .773±.008 |
+| **Tristate** (must detect insufficient) | **g25** (refutes-oversampled, 28.2k, 39% insuff) | raw argmax; optional `prior_adjust --priors .333,.231,.435 --tau 1.5` | dev2 **.827±.006**; n03_v2 .867±.004; n03_v1 .878±.005; n03_v2b .783±.007 (3 seeds) |
+| Tristate, supports recall priority | g22 (no refutes oversampling) | raw argmax | dev2 .828±.006; supports recall 4pp higher, refutes recall 6–11pp lower |
 | Tristate, Cantonese legal-insuff priority | **g18** (insuff 50%) | raw argmax | canto hard legal **.848±.015** |
 | **Tristate, refutes-heavy audit (high recall)** | **g25** (refutes oversampled) | raw argmax | refutes recall .798/.733/.790 (dev2/n03_v2/v2b) but supports recall −4~6pp; accuracy flat |
 | **Binary** relation (best) | **g17** | `tools/prior_adjust.py --insuff-prior 0.1` | test acc **.8752±.0065** (+1.74pp over v4) |
