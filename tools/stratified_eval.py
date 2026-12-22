@@ -15,6 +15,7 @@ Usage:
 """
 import argparse
 import json
+import re
 
 LABELS = ("supports", "refutes", "insufficient")
 
@@ -41,6 +42,15 @@ def evidence_count(ev):
     return 1 if (ev or "").strip() else 0
 
 
+_SPLIT = r"[。！？!?；;]"
+
+
+def sentence_count(ev):
+    """Number of sentences in the evidence passage (proxy for how much context is available)."""
+    t = evidence_text(ev)
+    return len([s for s in re.split(_SPLIT, t) if s.strip()])
+
+
 def decode(order, probs, mode="argmax"):
     pairs = sorted(zip(order, probs), key=lambda kv: kv[1], reverse=True)
     if mode == "binary":
@@ -63,15 +73,21 @@ DEFAULT_BINS = [0, 50, 100, 200, 400, 800, 10 ** 9]
 
 
 def evaluate(probs_rows, data_rows, by="len", bins=None, mode="argmax", conf=0.9, margin=0.5):
-    bins = bins or (DEFAULT_BINS if by == "len" else [0, 1, 2, 3, 4, 10 ** 9])
+    if bins is None:
+        bins = {"len": DEFAULT_BINS, "count": [0, 1, 2, 3, 4, 10 ** 9],
+                "sent": [0, 1, 2, 3, 5, 10 ** 9]}.get(by, DEFAULT_BINS)
     dmap = {r.get("id"): r for r in data_rows}
     strata = {}
     for p in probs_rows:
         d = dmap.get(p.get("id"))
         if not d:
             continue
-        key = evidence_text(d.get("evidence")) if by == "len" else evidence_count(d.get("evidence"))
-        val = len(key) if by == "len" else key
+        if by == "len":
+            val = len(evidence_text(d.get("evidence")))
+        elif by == "count":
+            val = evidence_count(d.get("evidence"))
+        else:
+            val = sentence_count(d.get("evidence"))
         b = bucket_of(val, bins)
         pred, c, m = decode(p["order"], p["probs"], mode)
         if pred is None:
@@ -109,7 +125,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="Stratified reliability evaluation.")
     ap.add_argument("--probs", required=True)
     ap.add_argument("--data", required=True)
-    ap.add_argument("--by", default="len", choices=["len", "count"])
+    ap.add_argument("--by", default="len", choices=["len", "count", "sent"])
     ap.add_argument("--mode", default="argmax", choices=["argmax", "binary"])
     ap.add_argument("--conf", type=float, default=0.9)
     ap.add_argument("--margin", type=float, default=0.5)

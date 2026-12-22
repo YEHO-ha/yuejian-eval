@@ -46,6 +46,14 @@ class StratifiedTest(unittest.TestCase):
         # binary renormalises sup/ref: .4/(.75)=.533 >= .35/.75 -> supports, conf .533
         self.assertEqual(st["auto_n"], 1)
 
+    def test_sentence_count_strata(self):
+        data = [{"id": "a", "evidence": "一句话。"},
+                {"id": "b", "evidence": "第一句。第二句。第三句！"}]
+        probs = [prow("a", [0.9, 0.05, 0.05], "supports"), prow("b", [0.2, 0.7, 0.1], "refutes")]
+        rep = se.evaluate(probs, data, by="sent")
+        self.assertEqual(rep["strata"]["1-2"]["n"], 1)
+        self.assertEqual(rep["strata"]["3-5"]["accuracy"], 1.0)
+
     def test_missing_data_row_skipped(self):
         rep = se.evaluate([prow("zzz", [0.9, 0.05, 0.05], "supports")], [], by="len")
         self.assertEqual(rep["strata"], {})
