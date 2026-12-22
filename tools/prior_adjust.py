@@ -22,6 +22,32 @@ def adjust_one(order, probs, insuff_prior):
     return order[best]
 
 
+def adjust_all(order, probs, priors, tau=1.0):
+    """Logit-style prior correction: p_y / prior_y**tau, then argmax.
+
+    `priors` maps every label in `order` to its training prior (need not sum to 1 here, but
+    must be positive). tau=0 is a no-op; tau=1 fully removes the training prior.
+    """
+    adj = []
+    for lab, p in zip(order, probs):
+        pri = priors.get(lab)
+        if not pri or pri <= 0:
+            raise ValueError("missing/non-positive prior for label %r" % lab)
+        adj.append(p / (pri ** tau))
+    best = max(range(len(adj)), key=lambda i: adj[i])
+    return order[best]
+
+
+def run_all(rows, priors, tau):
+    preds, gold = {}, {}
+    for r in rows:
+        preds[r["id"]] = adjust_all(r["order"], r["probs"], priors, tau)
+        g = r.get("gold")
+        if g in ("supports", "refutes", "insufficient"):
+            gold[r["id"]] = g
+    return preds, gold
+
+
 def run(rows, insuff_prior):
     preds, gold = {}, {}
     for r in rows:
@@ -52,13 +78,24 @@ def metrics(preds, gold):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Scale p(insufficient) for binary-mode inference.")
     ap.add_argument("--probs", required=True)
-    ap.add_argument("--insuff-prior", type=float, required=True, help="multiplier for p(insufficient), e.g. 0.05")
+    ap.add_argument("--insuff-prior", type=float, help="multiplier for p(insufficient), e.g. 0.05")
+    ap.add_argument("--priors", help="full prior correction: supports,refutes,insufficient (positive), e.g. 0.333,0.231,0.435")
+    ap.add_argument("--tau", type=float, default=1.0, help="prior-correction strength for --priors (0=off)")
     ap.add_argument("--out")
     args = ap.parse_args(argv)
-    if not (0 < args.insuff_prior <= 1):
-        ap.error("--insuff-prior must be in (0, 1]")
+    if not args.insuff_prior and not args.priors:
+        ap.error("pass either --insuff-prior or --priors")
     rows = [json.loads(l) for l in open(args.probs, encoding="utf-8") if l.strip()]
-    preds, gold = run(rows, args.insuff_prior)
+    if args.priors:
+        labels = ["supports", "refutes", "insufficient"]
+        vals = [float(x) for x in args.priors.split(",")]
+        if len(vals) != 3 or any(v <= 0 for v in vals):
+            ap.error("--priors needs three positive values")
+        preds, gold = run_all(rows, dict(zip(labels, vals)), args.tau)
+    else:
+        if not (0 < args.insuff_prior <= 1):
+            ap.error("--insuff-prior must be in (0, 1]")
+        preds, gold = run(rows, args.insuff_prior)
     print(json.dumps(metrics(preds, gold), ensure_ascii=False, indent=2))
     if args.out:
         with open(args.out, "w", encoding="utf-8") as fh:
