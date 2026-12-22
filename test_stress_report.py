@@ -40,6 +40,14 @@ class StressReportTest(unittest.TestCase):
         self.assertEqual(r["by_kind"]["negation"]["n"], 2)
         self.assertEqual(r["by_kind"]["negation"]["acc"], 0.5)
 
+    def test_accepts_gold_key(self):
+        # version_regression-style rows use `gold`; stress_report must accept them too
+        rows = [{"id": "1", "gold": "supports", "predicted": "supports"},
+                {"id": "2", "gold": "refutes", "predicted": "refutes"}]
+        r = stress_report(rows)
+        self.assertEqual(r["n"], 2)
+        self.assertEqual(r["accuracy"], 1.0)
+
 
 if __name__ == "__main__":
     unittest.main()

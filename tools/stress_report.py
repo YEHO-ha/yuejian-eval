@@ -36,7 +36,7 @@ def prf(tp, fp, fn):
 
 
 def stress_report(rows, imbalance_ratio=1.5):
-    labels = [r["expected"] for r in rows]
+    labels = [r.get("expected", r.get("gold")) for r in rows]
     pred = [r.get("predicted", r.get("pred")) for r in rows]
     n = len(rows)
     counts = {l: labels.count(l) for l in LABELS}
