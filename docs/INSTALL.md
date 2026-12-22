@@ -1,0 +1,73 @@
+# Installing and verifying YueJian Eval
+
+The core workbench is **dependency-free** (Python standard library only). Model-backed runs need the
+optional ML extra. Everything else - data audit, unified evaluation, evidence stress tests, calibration
+and routing reports, version regression, offline HTML reports - works offline on a machine with no model.
+
+## 1. Quick start (any OS, no internet)
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+source .venv/bin/activate
+pip install yuejian_eval-<version>-py3-none-any.whl     # from a local file: --no-index works
+python -m yuejian_tools.smoke_ci                       # 34 checks, no ML, ~2 s
+python -m unittest discover -p 'test_*.py'             # full unit suite
+```
+
+`python -m yuejian_tools.smoke_ci` prints one `PASS ...` line per gate and ends with
+`ALL SMOKE CHECKS PASSED`. If that line is missing, the install is incomplete.
+
+## 2. Model-backed runs
+
+```bash
+pip install "yuejian-eval[ml]"          # torch + transformers, only for local models
+```
+
+Then:
+
+```bash
+# judge a task-stress set with a local tristate model (positional decoding for derived models)
+python -m yuejian_tools.task_stress run examples/stress_tasks/task_pairs_600.jsonl \
+    --model=local:/path/to/model --out=preds.jsonl
+
+# accuracy + delta vs a baseline, with SE and sigma
+python -m yuejian_tools.task_stress compare examples/stress_tasks/task_pairs_600.jsonl \
+    preds.jsonl examples/stress_tasks/task_preds_600_g25s17.jsonl --labels=mine,g25
+
+# calibration + selective prediction + routing policy
+python -m yuejian_tools.calib_report examples/stress_tasks/task_pairs_600.jsonl preds.jsonl --markdown
+
+# does per-evidence aggregation beat concatenation for YOUR model?
+python -m yuejian_tools.aggregate_audit corpus.jsonl --model=local:/path/to/model
+```
+
+## 3. Platform notes
+
+| Platform | Status |
+|---|---|
+| Windows 10/11, CPython 3.12, clean venv | verified: install + 342 tests + 34 smoke gates |
+| Linux (Ubuntu 22.04), CPython 3.10.12, `pip --target` | verified: same suite, wheel installed from file |
+| macOS | **not verified** - no hardware in this project; the code is standard library, no compiled extensions |
+
+Python **3.10+** is required (`tomllib` usage in tests degrades to a skip on 3.10 where it is absent).
+The wheel is `py3-none-any`: pure Python, no build step, no platform wheels.
+
+## 4. Known packaging guarantees (enforced by `test_packaging.py`)
+
+- every module the console scripts point at exists in the source tree and in the wheel;
+- `pyproject.toml` declares name, version, description, readme, license, `requires-python`, keywords,
+  classifiers and project URLs; the version string matches `__version__` in the three CLI modules;
+- the core declares **no** required third-party dependency; `ml` is optional;
+- every file under `tools/data/**` is matched by a `package-data` glob, so a shipped wheel cannot lose
+  the stress sets or the calibration fixtures;
+- the core tools import cleanly while `torch`/`transformers`/`numpy`/`pandas` are absent.
+
+## 5. Uninstall / isolate
+
+```bash
+pip uninstall -y yuejian-eval
+```
+
+The workbench writes only to paths you pass explicitly (`--out`, report directories); it never writes
+into the install tree.

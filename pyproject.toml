@@ -4,16 +4,34 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "yuejian-eval"
-version = "0.4.3"
+version = "0.4.4"
 description = "Offline audit, evaluation and reliability workbench for evidence-grounded answers"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {file = "LICENSE"}
 authors = [{name = "YueJian Eval contributors"}]
+keywords = ["evidence verification", "llm reliability", "evaluation", "calibration", "stress testing"]
 classifiers = [
-    "Programming Language :: Python :: 3",
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
+
+[project.urls]
+Homepage = "https://github.com/YEHO-ha/yuejian-v7-archive"
+Documentation = "https://github.com/YEHO-ha/yuejian-v7-archive/tree/main/deepseek_build_v81"
+Issues = "https://github.com/YEHO-ha/OpenSource-Security-Award-2027/issues"
+
+[project.optional-dependencies]
+# the core workbench is dependency-free; only the local model backends need these
+ml = ["torch>=2.1", "transformers>=4.40"]
 
 [project.scripts]
 yuejian = "yuejian_eval:main"

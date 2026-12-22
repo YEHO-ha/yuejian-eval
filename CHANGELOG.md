@@ -221,3 +221,17 @@ Research-plugin integration + reproducibility hardening.
   insufficient), not long-input dilution: concat accuracy *rises* with more evidence (test n_ev=3 .917, n_ev=4 .933).
 - See W14: aggregation needs paired TRAINING to be viable, and now has a threshold (+14..18pp) to beat.
 - 4 new tests (342 total) + 34th smoke gate.
+
+## 0.4.4 — 2026-12-23
+### Packaging contract + install guide (W01 gap closed)
+- `test_packaging.py` (7 tests): pyproject declares name/version/description/readme/license/requires-python/
+  keywords/classifiers/urls; the version string matches `__version__` in all three CLI modules; console-script
+  targets resolve to real modules; **every file under `tools/data/**` is matched by a `package-data` glob**
+  (a wheel can no longer silently ship without the stress sets or calibration fixtures); the core tools import
+  cleanly while torch/transformers/numpy/pandas are absent.
+- `pyproject.toml`: added keywords, Development Status / Intended Audience / MIT license / Python 3.10-3.12 /
+  AI topic classifiers, `[project.urls]`, and `[project.optional-dependencies] ml = [torch>=2.1, transformers>=4.40]`.
+  The core still declares **no** required dependency.
+- `docs/INSTALL.md`: offline quick start, model-backed commands, per-platform status table (Windows 10/11 py3.12
+  and Ubuntu 22.04 py3.10.12 verified; macOS not verified - no hardware, pure-Python wheel), packaging guarantees,
+  uninstall notes.

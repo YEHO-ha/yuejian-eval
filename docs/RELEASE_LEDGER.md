@@ -182,3 +182,12 @@
 | 新增 | `tools/aggregate_audit.py`：四臂（concat / max / vote / first）在任意多证据语料上对**任意本地模型**量化聚合收益，输出 accuracy、supports 召回、按 n_evidence 分解、`delta_concat_minus_vote_pp` |
 | 实测（CFEVER 多证据 claim，g25） | concat **.8684（dev 1132）/.8593（test 533）** vs vote .7253/.6792 vs max .6882/.6473 → map-reduce 推理 **−14.3pp/−18.0pp** |
 | 诊断 | 不是长输入稀释（concat 随证据数上升：test n_ev=3 .917、n_ev=4 .933），而是训练/推理分布错配；聚合要成立必须先按逐条配对训练，且需超过 14–18pp 门槛 |
+## 0.4.4 — 2026-12-23（打包契约 + 安装指南）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.4.4 |
+| 单元测试 | **349 passed**（+7 packaging）；smoke **34 门** |
+| 新增 | `test_packaging.py`：元数据齐备、版本三处一致、脚本入口可解析、`tools/data/**` 全部被 package-data 覆盖、核心工具在无 torch/transformers 环境可导入 |
+| 元数据 | 增加 keywords、Development Status/受众/MIT/Python3.10-3.12/AI 分类器、`[project.urls]`、`ml` 可选依赖（核心仍**零依赖**） |
+| 文档 | `docs/INSTALL.md`：离线安装、模型命令、平台状态（Windows py3.12 / Ubuntu py3.10.12 已验证；macOS 未验证·纯 Python 无扩展） |
