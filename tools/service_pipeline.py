@@ -288,6 +288,11 @@ def _run_config(a):
                     "temp": sc.get("temp") or 1.0, "title": sc["title"]})
         if a.sweep:
             rep["frontier"] = frontier(rows, mode=sc["mode"])
+        if sc.get("conflict_queue"):
+            if not sc.get("data"):
+                raise SystemExit("scenario %r sets conflict_queue but has no 'data' path" % name)
+            cq = conflict_queue(rows, _load(sc["data"]), sc["conf"], sc["mode"])
+            rep["conflict_queue"] = cq
         combined["scenarios"][name] = rep
         au = rep["auto"]
         blocks.append({"type": "table", "title": sc["title"], "columns": ["指标", "数值"], "rows": [
@@ -297,7 +302,9 @@ def _run_config(a):
             ["自动归档覆盖", "%.1f%%" % (au["coverage"] * 100)],
             ["自动归档准确率", str(au.get("auto_acc"))],
             ["人工复核条数", str(rep["human_n"])],
-        ]})
+        ] + ([["审计队列量/占比", "%d (%.2f%%)" % (cq["stats"]["queue_n"], cq["stats"]["queue_rate"] * 100)],
+              ["队列内错误率", str(cq["stats"]["queue_err_rate"])],
+              ["队列错误召回", str(cq["stats"]["err_recall_in_queue"])]] if sc.get("conflict_queue") else []), })
         if out_dir:
             with open(os.path.join(out_dir, name + ".json"), "w", encoding="utf-8") as fh:
                 json.dump(rep, fh, ensure_ascii=False, indent=2)

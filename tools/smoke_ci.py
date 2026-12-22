@@ -6,6 +6,10 @@ and reproduces the documented v7 canto numbers within tolerance.
 
 Run: python tools/smoke_ci.py
 """
+import contextlib
+import io
+import json
+import os
 import pathlib
 import sys
 
@@ -239,6 +243,24 @@ def main():
     assert cq["queue_n"] == 1 and cq["queue_err_rate"] == 1.0, cq
     assert cq["err_recall_in_queue"] == 1.0, cq
     print(f"PASS conflict_queue n={cq['queue_n']} rate={cq['queue_rate']:.2f} err_recall={cq['err_recall_in_queue']:.2f}")
+
+    # runnable V9 service config gate: every scenario (incl. E audit queue) resolves and runs from --config
+    from tools import service_config as sc_mod
+    from tools.service_pipeline import main as sp_main
+    cfg_path = str(ROOT / "examples" / "service_configs_v9_demo.json")
+    loaded = sc_mod.load(cfg_path)
+    assert len(loaded) == 4, sorted(loaded)
+    missing = [v["probs"] for v in loaded.values() if not os.path.exists(v["probs"])]
+    assert not missing, f"demo config has missing probs: {missing}"
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        rc = sp_main(["--config", cfg_path])
+    assert rc == 0, "service_pipeline --config failed"
+    combo = json.loads(buf.getvalue())
+    assert "E_audit_queue_zh" in combo["scenarios"], sorted(combo["scenarios"])
+    q = combo["scenarios"]["E_audit_queue_zh"]["conflict_queue"]["stats"]
+    assert "queue_rate" in q, q
+    print(f"PASS service_config_demo scenarios={len(loaded)} queue_rate={q['queue_rate']:.3f}")
 
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0

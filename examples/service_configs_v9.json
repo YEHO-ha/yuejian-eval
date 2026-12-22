@@ -1,5 +1,5 @@
 {
-  "_comment": "V9 final service config (verified 2026-12-22). Chinese tristate uses raw probs; Cantonese legal uses T=0.7 calibration. Edit 'probs' paths to your own dumps.",
+  "_comment": "V9 final service config (verified 2026-12-22). Chinese tristate uses raw probs; Cantonese legal uses T=0.7 calibration. E adds the human-review audit queue (needs the raw rows via 'data'). Edit paths to your own dumps; examples/v9_audit_queue_demo has a runnable 60-row E sample.",
   "scenarios": {
     "A_tristate_zh": {
       "probs": "probs_tristate.jsonl",
@@ -13,17 +13,27 @@
       "probs": "probs_binary.jsonl",
       "mode": "binary",
       "conf": 0.9,
-      "margin": 0.5,
+      "margin": 0.0,
       "temp": 1.0,
-      "title": "B 中文二分类（g17，二分类解码；conf≥.90）"
+      "title": "B 中文二分类（g17，二分类解码；conf≥.90，margin 冗余）"
     },
     "C_canto_legal": {
       "probs": "probs_canto_legal.jsonl",
       "mode": "argmax",
       "conf": 0.95,
-      "margin": 0.5,
+      "margin": 0.0,
       "temp": 0.7,
-      "title": "C 粤语 legal（g18，T=0.7 校准后 conf≥.95）"
+      "title": "C 粤语 legal（g18，T=0.7 校准后 conf≥.95；gold 全 insuff，非三态能力）"
+    },
+    "E_audit_queue_zh": {
+      "probs": "v9_audit_queue_demo/probs_sample.jsonl",
+      "data": "v9_audit_queue_demo/data_sample.jsonl",
+      "mode": "binary",
+      "conf": 0.9,
+      "margin": 0.0,
+      "temp": 1.0,
+      "conflict_queue": true,
+      "title": "E 审计队列（规则命中 且 conf<.90 → 人工优先复核；只做初筛）"
     }
   }
 }

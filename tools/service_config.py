@@ -49,6 +49,8 @@ def load(path):
                      "mode": mode, "conf": conf, "margin": margin,
                      "priors": priors, "tau": float(sc.get("tau", 0.0)),
                      "temp": temp,
+                     "data": (sc["data"] if os.path.isabs(sc["data"]) else os.path.join(base, sc["data"])) if sc.get("data") else None,
+                     "conflict_queue": bool(sc.get("conflict_queue")),
                      "title": sc.get("title") or name}
     return out
 

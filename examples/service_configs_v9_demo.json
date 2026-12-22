@@ -1,0 +1,39 @@
+{
+  "_comment": "Runnable demo of the V9 service config: every path below exists in this repo, so `python tools/service_pipeline.py --config examples/service_configs_v9_demo.json` works out of the box. The numbers are demo-scale, NOT the verified V9 results (see docs/CASE_STUDIES.md for those).",
+  "scenarios": {
+    "A_tristate_zh_demo": {
+      "probs": "human_loop_demo/probs.jsonl",
+      "mode": "argmax",
+      "conf": 0.9,
+      "margin": 0.5,
+      "temp": 1.0,
+      "title": "A 中文三态（demo 概率，非 V9 实测数字）"
+    },
+    "B_binary_zh_demo": {
+      "probs": "human_loop_demo/probs.jsonl",
+      "mode": "binary",
+      "conf": 0.9,
+      "margin": 0.0,
+      "temp": 1.0,
+      "title": "B 中文二分类解码（demo）"
+    },
+    "C_canto_legal_demo": {
+      "probs": "prior_demo/probs.jsonl",
+      "mode": "argmax",
+      "conf": 0.9,
+      "margin": 0.0,
+      "temp": 0.7,
+      "title": "C 粤语 legal 温度校准（demo）"
+    },
+    "E_audit_queue_zh": {
+      "probs": "v9_audit_queue_demo/probs_sample.jsonl",
+      "data": "v9_audit_queue_demo/data_sample.jsonl",
+      "mode": "binary",
+      "conf": 0.9,
+      "margin": 0.0,
+      "temp": 1.0,
+      "conflict_queue": true,
+      "title": "E 审计队列（规则命中 且 conf<.90 → 人工优先复核；只做初筛）"
+    }
+  }
+}
