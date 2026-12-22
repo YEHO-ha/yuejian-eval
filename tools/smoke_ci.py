@@ -167,6 +167,17 @@ def main():
     assert "strategies" in sp and 0 <= sp["strategies"]["accept_as_is"] <= 1, "pipeline strategies bad"
     print(f"PASS service_pipeline n={sp['n']} auto={sp['auto']['auto_n']} accept={sp['strategies']['accept_as_is']}")
 
+    # decode-consistency gate: binary decoding must never score below 3-class argmax on a binary task
+    from labels import decode as dec
+    EXD = ROOT / "examples" / "human_loop_demo"
+    drows = [r for r in _load_jsonl(EXD / "probs.jsonl") if r.get("gold") in ("supports", "refutes")]
+    assert drows, "decode gate needs binary-gold rows"
+    a_arg = sum(1 for r in drows if dec(r["order"], r["probs"], "argmax") == r["gold"])
+    a_bin = sum(1 for r in drows if dec(r["order"], r["probs"], "binary") == r["gold"])
+    assert a_bin >= a_arg, f"binary decode ({a_bin}) below argmax ({a_arg}) on binary gold"
+    assert dec(("supports", "refutes", "insufficient"), [0.2, 0.3, 0.5], "binary") == "refutes"
+    print(f"PASS decode_consistency argmax={a_arg} binary={a_bin} n={len(drows)}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

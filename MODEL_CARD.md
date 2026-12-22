@@ -98,3 +98,26 @@ No single checkpoint wins in every regime. Measured (real GPU, official CFEVER t
 
 Caveats: semi-natural tristate dev (same-page real alternate sentences, Jaccard≤.10, 75.2% coverage) is **constructed pairing**, not human tristate gold; single domain (zh Wikipedia); no natural Cantonese gold. **Do not claim beyond-native or Cantonese qualification.** Binary/tristate numbers are official-test (real) and semi-natural respectively — keep the distinction.
 
+## 13. Decoding mode matters (r148/r149) — read before reporting any accuracy
+
+A tristate checkpoint scored with 3-class argmax on a **binary** task is penalised whenever it emits `insufficient`.
+This is not a small effect: on official CFEVER test (n=1266) the insufficient prediction rate ranges from 0.0% (base)
+through 0.4% (v4) and 3.2% (g17) to 8.7% (g18b), 14.5% (g18) and **39.2%** (q15) / 38.6% (g13).
+
+| checkpoint | 3-class argmax | **binary decode** | insuff emitted |
+|---|---:|---:|---:|
+| base mDeBERTa | .6983 | .6983 | 0.0% |
+| v4 | .8578 | .8610 | 0.4% |
+| q15_r1 | .5474 | **.6991** | 39.2% |
+| g13_aug3 | .5521 | .6817 | 38.6% |
+| g18b | .8065 | **.8602** | 8.7% |
+| g18 | .7543 | .8499 | 14.5% |
+| g17 (3 seeds) | .8639±.0069 | **.8881±.0040** | 3.2% |
+
+Rules:
+- Binary task → `labels.decode(order, probs, "binary")` (max over supports/refutes only).
+- Tristate task → 3-class argmax.
+- Never compare checkpoints across different decoding modes; always state the mode in a report.
+- Tristate-trained models (q15/g13) are effectively unusable for binary tasks (39% abstain).
+
+
