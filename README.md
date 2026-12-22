@@ -100,6 +100,7 @@ yuejian samples.jsonl --pairwise-stage1 ./m_stage1 --pairwise-stage2 ./m_stage2 
 | `compose.py` | **按语种组合推理**：按样本 `lang` 路由到各单语种模型预测并统一评测（`--pred key=path --lang-map zh=zh,yue=yue`）。 |
 | `quality_route.py` | **按证据长度路由**：短证据走 short 模型、长证据走 long 模型（`--pred short=.. --pred long=.. --threshold N`），适用于可能截断/多句的输入。 |
 | `prior_adjust.py` | **二分类先验下调**：对 `insufficient` 概率乘 `--insuff-prior w`（<1）再 argmax，把三态模型拉到 supports/refutes 二分类场景；输入为概率 dump（`id/order/probs`）。 |
+| `aggregate.py` | **多证据聚合**：同 claim 多条候选证据逐条打分后池化（mean/max/noisy_or/top1/weighted）。实测朴素池化会崩（.85→.01–.08）；正确用法是先按 `p(insufficient)` 选相关证据再分类（见 CASE_STUDIES §15）。 |
 | `audit_data.py` | **数据审计**：重复 id、缺失字段、标签分布/失衡、证据长度统计、近似重复（3-gram 签名）→ 一键 `verdict`，适合上传前体检。 |
 | `annotate_kit.py` | **三态人工标注**：`sample`（按标签分层，可选按模型不确定性优选边界样本）/ `check`（完整性校验）/ `kappa`（Cohen's κ + 各标签一致率）。配合 `docs/ANNOTATION_PROTOCOL.md`。 |
 

@@ -198,6 +198,32 @@ across seeds), so longer evidence deserves a higher audit rate. The official tes
 spread, so this is a property of the constructed dev, not a natural-distribution law. Strata with a
 handful of rows (e.g. 4 rows at 400–800 chars) must never be quoted as a result.
 
+## 15. Multi-evidence aggregation: naive pooling fails, `p(insufficient)` selects (`aggregate.py`)
+A claim usually arrives with several candidate evidences. `aggregate.py` pools per-evidence probabilities
+(mean / max / noisy_or / top1 / weighted). On the 1266-row official test set we gave each claim its own
+evidence plus **two distractors drawn from other claims**, scored all 3798 pairs with the tristate model:
+
+| strategy | accuracy |
+|---|---:|
+| own evidence only (baseline) | **.8507** |
+| mean / max / noisy_or / top1 / weighted | **.0118 / .0829 / .0158 / .0829 / .0126** |
+| distractor evidence only | .0063 |
+| oracle (any item correct) | .8523 |
+
+Naive pooling is catastrophic. The reason is measurable: distractors get **mean p(insufficient)=.919**
+versus .101 for the own evidence, and the most-confident item is the own evidence only **8.2%** of the
+time — so any confidence-based pooling pushes `insufficient` to the top (the test gold has no
+insufficient rows, so everything becomes wrong).
+
+What does work is **select-then-classify**: rank items by `p(insufficient)` (a relevance signal), take the
+least-insufficient item and use its own argmax → **.8523**, i.e. the oracle ceiling (+0.16pp over the
+single-evidence baseline), and filtering at p(insuff)≤.5 then mean-pooling holds the baseline (.8507).
+
+Caveat: the distractors here are random other-claim evidences, far easier to reject than real retrieval
+candidates, so +0.16pp is an optimistic ceiling and must not be sold as a retrieval/aggregation gain. What
+the experiment does establish: (1) never pool unfiltered candidates; (2) `p(insufficient)` is a usable
+relevance score while max probability is not.
+
 ## Caveats
 - Single-seed prediction files unless stated; small n per domain; semi-natural/synthetic sets are constructed, not human gold.
 - No claim of beyond-native ability or Cantonese qualification.
