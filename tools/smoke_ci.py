@@ -143,6 +143,15 @@ def main():
     assert ak_kappa(pilot, pilot)["cohen_kappa"] == 1.0, "annotate_kit kappa identity != 1.0"
     print(f"PASS annotate_kit n={len(pilot)} kappa_identity=1.0")
 
+    # human-loop gate: uncertainty-first curve on a shipped probs example
+    from tools.human_loop import curve as hl_curve
+    EXH = ROOT / "examples" / "human_loop_demo"
+    hrep = hl_curve(list(_load_jsonl(EXH / "probs.jsonl")))
+    assert hrep["n"] > 0 and hrep["model_acc"] is not None, "human_loop missing model_acc"
+    assert hrep["curve"][-1]["hybrid_acc"] == 1.0, "human_loop 100% human should be perfect"
+    assert hrep["curve"][0]["hybrid_acc"] == hrep["model_acc"], "human_loop 0% human should equal model acc"
+    print(f"PASS human_loop n={hrep['n']} model_acc={hrep['model_acc']}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 
