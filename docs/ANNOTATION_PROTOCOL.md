@@ -51,8 +51,8 @@
 `python tools/annotate_kit.py sample --data X.jsonl --n 200 --probs probs.jsonl --suggest --out pilot.jsonl`
 会为每条附 `suggested_label / suggested_conf / suggested_margin`，**仅作提示，`label` 仍为 null，最终标注以人判断为准**。
 
-**实测警告（r129）**：在「不确定性优先」抽样的 195 条 pilot 上，g18b 的预标注与金标仅 **32.3%** 一致（平均置信 0.59）。
-- 原因：pilot 刻意抽模型最不确定的样本，模型在此天然接近乱猜。
+**实测警告（r129/r130）**：在「不确定性优先」抽样的 195 条 pilot 上，g18b 的预标注与金标一致率 **64.1%**（平均置信 0.59；整体 dev 约 82%）。
+- 原因：pilot 刻意抽模型最不确定的样本，模型在此明显变弱。
 - 后果：**显示建议会产生锚定偏差**，让标注者倾向附和错误建议。
 - 规定：
   1. 不确定性 pilot **默认不显示建议**（不加 `--suggest`）；
