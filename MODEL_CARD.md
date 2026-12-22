@@ -82,3 +82,19 @@ Single mixed model cannot be best on every language/metric at once (g10–g13). 
 - Real demo (q15 zh + g11 canto, n=488): acc **.9201**, macro .8301, insuff F1 **.9739**, missing 0.
 - Do **not** add class-level/score stacking (V7 DROP: decision bias, overfits); keep one model per language.
 - Controlled synthetic only; not a claim of beyond-native ability or Cantonese qualification.
+
+## 12. Scenario-based routing (V8/V9, r94–r112)
+
+No single checkpoint wins in every regime. Measured (real GPU, official CFEVER test 1266 unless noted) recommended deployment:
+
+| Scenario | Model | How | Result |
+|---|---|---|---|
+| **Tristate** (must detect insufficient) | **g18b** (semi-natural, insuff 35%) | raw argmax | semi-natural tristate acc **.696±.007**, macro .656 |
+| Tristate, Cantonese legal-insuff priority | **g18** (insuff 50%) | raw argmax | canto hard legal **.848±.015** |
+| **Binary** relation (best) | **g17** | `tools/prior_adjust.py --insuff-prior 0.1` | test acc **.8752±.0065** (+1.74pp over v4) |
+| Binary, single model for both | g18b | `--insuff-prior 0.05` | test acc .859±.004 |
+| **Truncated / noisy evidence** | **g17** | raw argmax | partial-evidence insuff **.975±.013** |
+| Multi-language | per-language model | `tools/compose.py` | compose demo acc .9201 |
+
+Caveats: semi-natural tristate dev (same-page real alternate sentences, Jaccard≤.10, 75.2% coverage) is **constructed pairing**, not human tristate gold; single domain (zh Wikipedia); no natural Cantonese gold. **Do not claim beyond-native or Cantonese qualification.** Binary/tristate numbers are official-test (real) and semi-natural respectively — keep the distinction.
+
