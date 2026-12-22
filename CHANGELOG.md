@@ -3,6 +3,9 @@
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
 ## 0.3.1 — 2026-12-22
+### Binary-mode prior adjustment (V8)
+- `tools/prior_adjust.py`: scale p(insufficient) by `--insuff-prior` before argmax to convert a tristate model to binary (supports/refutes) inference; input is a probability dump (`id/order/probs`); reports accuracy/macro-F1. `test_prior_adjust` (4 tests). Measured on real g17 test dump: w=.05 → acc .8697 (reproduces research).
+
 ### Evidence-length quality routing (V8)
 - `tools/quality_route.py`: route by evidence char length between a short-evidence model and a long-evidence model (`--pred short=.. --pred long=.. --threshold N`); `test_quality_route` (3 tests); `examples/quality_route_demo/`.
 - Motivated by measured results: partial/long-augmented model wins on truncated evidence; complete-evidence mixed model wins on full Chinese evidence.

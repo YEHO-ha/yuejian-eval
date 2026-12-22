@@ -99,6 +99,7 @@ yuejian samples.jsonl --pairwise-stage1 ./m_stage1 --pairwise-stage2 ./m_stage2 
 | `report_html.py` | JSON spec → **单文件离线 HTML**（内联 SVG 柱状图 + 表格，无 CDN/JS/网络，HTML 转义）。 |
 | `compose.py` | **按语种组合推理**：按样本 `lang` 路由到各单语种模型预测并统一评测（`--pred key=path --lang-map zh=zh,yue=yue`）。 |
 | `quality_route.py` | **按证据长度路由**：短证据走 short 模型、长证据走 long 模型（`--pred short=.. --pred long=.. --threshold N`），适用于可能截断/多句的输入。 |
+| `prior_adjust.py` | **二分类先验下调**：对 `insufficient` 概率乘 `--insuff-prior w`（<1）再 argmax，把三态模型拉到 supports/refutes 二分类场景；输入为概率 dump（`id/order/probs`）。 |
 
 ## Model routing guidance (from measured evidence, controlled synthetic)
 
