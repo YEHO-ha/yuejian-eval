@@ -309,6 +309,13 @@ Same ~90% error recall at **3.7× less human work** — the rules are valuable a
 standalone detector (single rules were ≤2pp in §17). Recall means "flagged", not "corrected"; the ~9%
 missed errors are argument-role / entity swaps the rules cannot see.
 
+**Cross-set check (official test 1266, binary g17, 3 seeds) — the 90.8% does NOT transfer:** the model
+only makes ~15 errors there, the queue covers 1.68%±0.21% of rows and catches 33.15%±9.86% of those errors
+(confidence < .90 alone: 11.22% volume, 36.18% recall — same recall at 6.7× the volume). The dev2 recall
+was inflated by its construction noise (negation/number flips are exactly what the rules detect); on real
+data residual errors are argument/entity swaps. So E is a *pre-screen* only: never promise "catches most
+errors" on real data.
+
 ## Caveats
 - Single-seed prediction files unless stated; small n per domain; semi-natural/synthetic sets are constructed, not human gold.
 - No claim of beyond-native ability or Cantonese qualification.
