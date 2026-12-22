@@ -37,6 +37,12 @@ def binarize(rows):
                 r = dict(r)
                 r["order"] = ["supports", "refutes"]
                 r["probs"] = [s / t, f / t]
+                # a 3-class gold label cannot be scored on a 2-class projection: drop it explicitly
+                # (counted in run() as gold_dropped) instead of silently counting it as an error.
+                if r.get("gold") not in (None, "supports", "refutes"):
+                    r = dict(r)
+                    r.pop("gold", None)
+                    r["_gold_dropped"] = True
         out.append(r)
     return out
 
@@ -111,9 +117,13 @@ def run(rows, conf_min=0.9, margin_min=0.5, assumed_err=None):
 
     def ok(r):
         rk = _rank(r)
-        return bool(rk) and rk[0][0] == r["gold"]
+        gold = r.get("gold")
+        return bool(rk) and bool(gold) and rk[0][0] == gold
 
     out = {"n": len(rows), "auto": rep["stats"], "human_n": len(human_ids)}
+    dropped = sum(1 for r in rows if r.get("_gold_dropped"))
+    if dropped:
+        out["gold_dropped"] = dropped
     if not labeled:
         out["note"] = "no gold labels: only split + audit plan"
         out["audit"] = audit_plan(len(auto), assumed_err or 0.0)

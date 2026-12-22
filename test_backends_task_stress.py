@@ -563,6 +563,82 @@ class SlotReportTest(unittest.TestCase):
         self.assertGreater(rep["ordering"]["flag_first"]["recall@25%"], rep["ordering"]["confidence_only"]["recall@25%"])
 
 
+class BinaryProjectionTest(unittest.TestCase):
+    """Projecting a 3-class model onto a 2-class task must not score 3-class golds as errors."""
+
+    DIR = os.path.join(HERE, "examples", "stress_tasks")
+
+    def _rows(self):
+        pairs = ts._load(os.path.join(self.DIR, "task_pairs_600.jsonl"))
+        preds = {r["id"]: r for r in ts._load(os.path.join(self.DIR, "task_preds_600_g25s17.jsonl"))}
+        rows, _ = ts.export_probs(pairs, preds)
+        return rows
+
+    def test_insufficient_gold_is_dropped_and_counted(self):
+        import service_pipeline as sp
+        rows = sp.binarize(self._rows())
+        dropped = sum(1 for r in rows if r.get("_gold_dropped"))
+        self.assertEqual(dropped, 150)          # the 600-pair set has 150 insufficient golds
+        rep = sp.run(rows, 0.80, 0.5)
+        self.assertEqual(rep["n"], 600)          # denominator of the split is unchanged
+        self.assertEqual(rep["gold_dropped"], 150)
+        # accuracy is now over the 450 scorable rows and must beat the tristate run on the same rows
+        self.assertAlmostEqual(rep["model_acc"], 0.8556, places=4)
+        tri = sp.run(self._rows(), 0.80, 0.5)
+        self.assertGreater(rep["model_acc"], tri["model_acc"])
+
+    def test_binary_thresholds_do_not_transfer_from_tristate(self):
+        import service_pipeline as sp
+        rows = sp.binarize(self._rows())
+        r80 = sp.run(rows, 0.80, 0.5)
+        r95 = sp.run(rows, 0.95, 0.5)
+        self.assertLess(r80["auto"]["auto_acc"], r80["model_acc"] - 0.03)   # projection inflates confidence
+        self.assertGreater(r95["auto"]["auto_acc"], 0.93)
+
+    def test_ok_is_safe_without_gold(self):
+        import service_pipeline as sp
+        rep = sp.run([{"id": "a", "order": ["supports", "refutes"], "probs": [0.99, 0.01]}], 0.5, 0.1)
+        self.assertEqual(rep["n"], 1)
+        self.assertIn("note", rep)
+
+
+class ConfigRunTest(unittest.TestCase):
+    """A config file is the deliverable a colleague runs; it must equal the direct path."""
+
+    DIR = os.path.join(HERE, "examples", "stress_tasks")
+
+    def test_config_matches_direct_run(self):
+        import json as _json
+        import tempfile
+        import service_pipeline as sp
+        probs = os.path.abspath(os.path.join(self.DIR, "task_preds_600_g25s17.jsonl"))
+        pairs = os.path.abspath(os.path.join(self.DIR, "task_pairs_600.jsonl"))
+        rows, _ = ts.export_probs(ts._load(pairs), {r["id"]: r for r in ts._load(probs)})
+        with tempfile.TemporaryDirectory() as tmp:
+            pf = os.path.join(tmp, "probs.jsonl")
+            with open(pf, "w", encoding="utf-8") as fh:
+                for r in rows:
+                    fh.write(_json.dumps(r, ensure_ascii=False) + "\n")
+            cfg = os.path.join(tmp, "cfg.json")
+            with open(cfg, "w", encoding="utf-8") as fh:
+                _json.dump({"scenarios": {
+                    "x70": {"probs": pf, "conf": 0.70, "margin": 0.5},
+                    "xbinary": {"probs": pf, "mode": "binary", "conf": 0.80, "margin": 0.5},
+                }}, fh)
+            sp.main(["--config", cfg, "--out-dir", tmp])
+            got = {}
+            for name in ("x70", "xbinary"):
+                with open(os.path.join(tmp, name + ".json"), encoding="utf-8") as fh:
+                    got[name] = _json.load(fh)
+        direct = sp.run(rows, 0.70, 0.5)
+        self.assertEqual(got["x70"]["model_acc"], direct["model_acc"])
+        self.assertEqual(got["x70"]["auto"]["coverage"], direct["auto"]["coverage"])
+        binary = sp.run(sp.binarize(rows), 0.80, 0.5)
+        self.assertEqual(got["xbinary"]["gold_dropped"], binary["gold_dropped"])
+        self.assertEqual(got["xbinary"]["model_acc"], binary["model_acc"])
+        self.assertEqual(got["xbinary"]["mode"], "binary")
+
+
 class PowerSetTest(unittest.TestCase):
     """600 pairs (dev+test pages): n big enough that a 4pp effect is ~2.5 SE, not 1 SE."""
 

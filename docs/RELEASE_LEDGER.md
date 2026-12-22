@@ -209,3 +209,12 @@
 | 新增 | `service_pipeline --slot-report`：逐旗标错误率（miss_num/neg_flip/overlap）+ 队列内分组 + **排序检验**（confidence_only vs flag_first 的错误召回@10/25/50%）+ 显式裁决字段 |
 | 实测（600 对，g25，conf<.80） | 旗标全局有信号（overlap<.5 .2425 vs ≥.5 .1353；neg_flip .2404 vs .1855）、队列内也分得开（.3815 vs .1930），但**排序无收益**（dev 50% +3.8pp，test 50% −8.0pp，方向不一致）→ `no re-ordering gain: keep confidence as the only key` |
 | 附带判据 | `compare` 类旗标跨 split 反转（dev .2885 / test .0800），明确标注不可入产品 |
+## 0.4.7 — 2026-12-23（二分类分母修正 + 配置端到端）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.4.7 |
+| 单元测试 | **360 passed**；smoke **37 门** |
+| 修缺陷 | `binarize()` 原样保留三态 `gold`，使 150 条 insufficient 金标永远判错却计入分母 → model_acc 假 **.6417**；现显式剔除并计入 `gold_dropped`，真值 **.8556**（同 450 行公平对照：三态 .8133 → 二分类 .8556，+4.2pp） |
+| 服务口径 | **二分类阈值不可沿用三态**：conf .80 归档准确率 .7985（低于模型自身 .8556），需 conf .95 才 .9355（覆盖 .258）→ 换任务形态必须重拟合阈值 |
+| 新增 | 示例配置 `examples/stress_tasks/service_config_600.json`（6 场景一条命令跑完，含离线 HTML）；测试保证配置路径与直接命令行逐项一致 |

@@ -1,0 +1,17 @@
+{
+  "scenarios": {
+    "A_tristate_conf70": {"probs": "probs600.jsonl", "mode": "argmax", "conf": 0.70, "margin": 0.50,
+                          "title": "A 中文三态 g25 · conf 0.70"},
+    "A_tristate_conf80": {"probs": "probs600.jsonl", "mode": "argmax", "conf": 0.80, "margin": 0.50,
+                          "title": "A 中文三态 g25 · conf 0.80"},
+    "A_tristate_conf90": {"probs": "probs600.jsonl", "mode": "argmax", "conf": 0.90, "margin": 0.50,
+                          "title": "A 中文三态 g25 · conf 0.90"},
+    "B_binary_conf80":   {"probs": "probs600.jsonl", "mode": "binary", "conf": 0.80, "margin": 0.50,
+                          "title": "B 二分类投影 · conf 0.80"},
+    "C_temp_sharp_conf80": {"probs": "probs600.jsonl", "mode": "argmax", "conf": 0.80, "margin": 0.50, "temp": 0.70,
+                          "title": "C 温度锐化 T=0.7 · conf 0.80"},
+    "D_conflict_queue_conf80": {"probs": "probs600.jsonl", "mode": "argmax", "conf": 0.80, "margin": 0.50,
+                          "data": "data600.jsonl", "conflict_queue": true,
+                          "title": "D 审计队列 · conf 0.80"}
+  }
+}

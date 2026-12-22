@@ -498,6 +498,18 @@ def main():
           f"overlap_lo={_sr['flags']['overlap<0.5']['err_rate']} vs hi={_sr['flags']['overlap>=0.5']['err_rate']} "
           f"verdict={_sr['verdict']!r}")
 
+    # --- gate: binary projection must drop 3-class golds explicitly, not count them as errors ---
+    _brows = _sp.binarize(_prow)
+    _bdrop = sum(1 for r in _brows if r.get("_gold_dropped"))
+    assert _bdrop == 150, _bdrop
+    _brep = _sp.run(_brows, 0.80, 0.5)
+    assert _brep["gold_dropped"] == 150 and _brep["n"] == 600, _brep
+    assert abs(_brep["model_acc"] - 0.8556) < 1e-3, _brep["model_acc"]
+    _trep = _sp.run(_prow, 0.80, 0.5)
+    assert _brep["model_acc"] > _trep["model_acc"], (_brep["model_acc"], _trep["model_acc"])
+    print(f"PASS binary_projection dropped={_bdrop} binary_acc={_brep['model_acc']} tristate_acc={_trep['model_acc']} "
+          f"auto_acc@.80={_brep['auto']['auto_acc']}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

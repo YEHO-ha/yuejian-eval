@@ -262,3 +262,19 @@ Research-plugin integration + reproducibility hardening.
   Verdict: `no re-ordering gain: keep confidence as the only key`.
 - 3 new tests (356 total) + 36th smoke gate. `compare`-type flags were shown to reverse across splits and are
   documented as not product-usable.
+
+## 0.4.7 — 2026-12-23
+### Binary projection denominator fix + config path proven end to end (W18)
+- **Bug fixed**: `binarize()` projected 3-class probabilities onto supports/refutes but left a 3-class `gold`
+  in place, so the 150 `insufficient` golds of the 600-pair set could never be right yet still sat in the
+  denominator -> model accuracy read **.6417** instead of **.8556**. Now they are dropped explicitly and
+  counted as `run()["gold_dropped"]`; the split denominator (`n`) is unchanged.
+- Fair comparison on the same 450 scorable rows: tristate argmax .8133 -> binary projection .8556 (+4.2pp),
+  i.e. the projection is right and the accounting was wrong.
+- **Binary confidence does not inherit tristate thresholds**: auto-archive accuracy at conf .80 is **.7985**,
+  *below* the model's own .8556; you need conf .95 for .9355 (coverage .258). Re-fit thresholds whenever the
+  task shape changes.
+- `ok()` is now safe when `gold` is absent (no KeyError).
+- 4 new tests (360 total) + 37th smoke gate (`binary_projection dropped=150 binary_acc=.8556 tristate=.805`),
+  including a test that a config file run equals the direct command line. Shipped example
+  `examples/stress_tasks/service_config_600.json` (6 scenarios, one command).
