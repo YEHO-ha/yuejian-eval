@@ -40,6 +40,12 @@ python tools/annotate_kit.py auto_archive --probs examples/human_loop_demo/probs
 python tools/audit_plan.py --auto-n 989 --err-rate 0.0819 --target 0.95 --audited 36
 ```
 
+## 4b. 一条命令跑完整 SOP
+```bash
+python tools/service_pipeline.py --probs examples/human_loop_demo/probs.jsonl --out pipeline.json
+# -> 自动归档/人工划分 + 抽检计划 + 直接采信/抽检/整批重审 的期望准确率
+```
+
 ## 5. 标注工具链（试点 → κ）
 ```bash
 python tools/annotate_kit.py sample --data examples/samples.jsonl --n 20 --seed 17 --out pilot.jsonl

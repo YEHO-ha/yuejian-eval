@@ -1,0 +1,50 @@
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools"))
+import service_pipeline as sp  # noqa: E402
+
+LAB = ["supports", "refutes", "insufficient"]
+
+
+def row(i, probs, gold=None):
+    r = {"id": i, "order": LAB, "probs": probs}
+    if gold:
+        r["gold"] = gold
+    return r
+
+
+class ServicePipelineTest(unittest.TestCase):
+    def test_split_without_gold(self):
+        rows = [row("a", [0.95, 0.03, 0.02]), row("b", [0.4, 0.35, 0.25])]
+        rep = sp.run(rows)
+        self.assertEqual(rep["auto"]["auto_n"], 1)
+        self.assertEqual(rep["human_n"], 1)
+        self.assertIn("audit", rep)
+        self.assertNotIn("strategies", rep)
+
+    def test_with_gold_strategies(self):
+        rows = [
+            row("a", [0.95, 0.03, 0.02], "supports"),   # auto, correct
+            row("b", [0.93, 0.04, 0.03], "refutes"),    # auto, WRONG
+            row("c", [0.25, 0.50, 0.25], "refutes"),    # human, correct
+        ]
+        rep = sp.run(rows)
+        self.assertEqual(rep["auto"]["auto_n"], 2)
+        self.assertEqual(rep["auto"]["err_rate"], 0.5)
+        s = rep["strategies"]
+        self.assertAlmostEqual(s["accept_as_is"], 2 / 3, places=4)   # a,c correct
+        self.assertAlmostEqual(s["full_rework"], 1.0, places=4)      # rework fixes b
+
+    def test_detect_then_rework_between(self):
+        rows = [row("a", [0.95, 0.03, 0.02], "supports"),
+                row("b", [0.93, 0.04, 0.03], "refutes")]
+        rep = sp.run(rows)
+        s = rep["strategies"]
+        self.assertGreaterEqual(s["detect_then_rework"], s["accept_as_is"])
+        self.assertGreater(s["p_detect"], 0.5)
+
+
+if __name__ == "__main__":
+    unittest.main()

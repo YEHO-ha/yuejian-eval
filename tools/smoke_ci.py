@@ -160,6 +160,13 @@ def main():
     assert 0.009 < upper_bound_zero_errors(300) < 0.011, "rule-of-three 300 should be ~1%"
     print(f"PASS audit_plan n_detect={ap['audit_n_for_detection']} ub300={upper_bound_zero_errors(300):.4f}")
 
+    # service pipeline gate: end-to-end split + strategies on the shipped example
+    from tools.service_pipeline import run as sp_run
+    sp = sp_run(list(_load_jsonl(EXH / "probs.jsonl")))
+    assert sp["auto"]["auto_n"] + sp["human_n"] == sp["n"], "pipeline split must cover all rows"
+    assert "strategies" in sp and 0 <= sp["strategies"]["accept_as_is"] <= 1, "pipeline strategies bad"
+    print(f"PASS service_pipeline n={sp['n']} auto={sp['auto']['auto_n']} accept={sp['strategies']['accept_as_is']}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 
