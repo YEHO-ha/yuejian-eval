@@ -654,6 +654,25 @@ def main():
         print(f"PASS xling zh_auto={_xs['zh']['auto_n']}@{_xs['zh']['auto_acc']} "
               f"yue_auto={_xs['yue']['auto_n']}@{_xs['yue']['auto_acc']}")
 
+    # --- gate: per-language calibration must be allowed to answer "no usable band" ---
+    import lang_calib as _lc
+    _root = os.path.dirname(os.path.abspath(__file__))
+    _dpath = _cpath = None
+    for _base in ("examples/canto_legal", os.path.join(_root, "data", "canto_legal")):
+        _d = os.path.join(_base, "canto_dev100_probs.jsonl")
+        _c = os.path.join(_base, "canto_test360_probs.jsonl")
+        if os.path.exists(_d) and os.path.exists(_c):
+            _dpath, _cpath = _d, _c
+            break
+    if _dpath:
+        _rep = _lc.run(_lc._load(_dpath), _lc._load(_cpath), min_acc=0.90, min_n=10)
+        assert _rep["dev_n"] == 100 and _rep["test_n"] == 360, _rep
+        assert _rep["chosen"] is None, _rep["chosen"]
+        assert _rep["holds"] is False
+        print(f"PASS lang_calib yue_dev_best={_rep['dev_best_available']['auto_acc']} "
+              f"holdout@{_rep['holdout_at_dev_best']['tau']}={_rep['holdout_at_dev_best']['auto_n']}"
+              f"@{_rep['holdout_at_dev_best']['auto_acc']} chosen=none")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

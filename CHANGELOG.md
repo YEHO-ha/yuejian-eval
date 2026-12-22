@@ -399,3 +399,15 @@ Research-plugin integration + reproducibility hardening.
 - 2 new tests (411 total), 46th smoke gate pins the direction (`zh auto_acc > yue auto_acc`),
   `docs/CROSS_LANGUAGE.md` records what may and may not be said (Cantonese tristate pass is still 0; the data is
   translated, not natural).
+
+## 0.5.7 — 2026-12-23
+### `tools/lang_calib.py`: fit a threshold on one language, then judge it on the holdout
+- Closes the loop W27 opened. Protocol is fixed before any number is seen: fit temperature on dev by 3-class NLL,
+  sweep thresholds on dev, pick ONE with a pre-declared rule (`--min-acc`, `--min-n`), evaluate that one on the
+  holdout, and print `holds` plus a one-line verdict. Picking no threshold is a valid answer, not a failure.
+- Measured on Cantonese (dev 100 / holdout 360, g18 tristate): best temperature 1.35, best dev band .8387 at 31
+  items, no band reaching .90 => `chosen=null`; the dev-best band on the holdout gives 89 items @ .8539; ECE .0805
+  dev / .0634 holdout. Verdict: Cantonese has no >=.90 band at this model quality (~.85 @ ~25% coverage versus
+  .9333 @ 35% in Chinese), so no auto-archive rule should be shipped for it.
+- 8 new tests (419 total), 47th smoke gate asserts the tool is *allowed* to report "no usable band",
+  `docs/LANG_CALIB.md` records the discipline; dev fixture ships in the wheel.
