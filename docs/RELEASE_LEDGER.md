@@ -255,3 +255,12 @@
 | 新增 | `python -m yuejian_tools.demo`（离线、无模型、样本随包）：36 条样本、两跑均 .9167、fixed 1 / broke 1、生成 HTML；`yuejian --version` |
 | 新增文档 | `docs/RELEASE.md`：发布清单 + 已验平台（Win3.12/Ubuntu3.10）+ **未验 macOS** + 5 条不得宣称的口径 |
 | 构建验证 | wheel + sdist 均产出；sdist 含 `tools/`、`pyproject.toml`、`README.md`、`LICENSE` 及打包数据；**干净 venv 安装**后 `--version` 与 demo 正常 |
+## 0.5.2 — 2026-12-23（agreement：多人 Fleiss κ + 分歧分诊 + 多数金标 + 抽样量规划）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.5.2 |
+| 单元测试 | **385 passed**；smoke **42 门** |
+| 新增 | `tools/agreement.py`：`fleiss`（变人数 Fleiss κ + 逐类一致性 + 分歧分诊，并列单列）、`gold`（多数金标，并列/不足进 unresolved 不静默出局）、`plan`（κ 置信区间所需样本量，模拟并标注为模拟）、`model`（模型 vs 专家金标 κ + 逐类 P/R/F1） |
+| 实测标定 | κ≈0.70 时：n=30→±0.159、n=50→±0.126、**n=80→±0.099**、n=120→±0.081 ⇒ 试点至少 80 条 |
+| 文档 | `docs/ANNOTATION_PROTOCOL.md` §9 记录流程，并明确"规划曲线是模拟，不是真实标注结果" |

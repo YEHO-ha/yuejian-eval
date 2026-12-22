@@ -333,3 +333,17 @@ Research-plugin integration + reproducibility hardening.
 - Verified: wheel **and** sdist build; sdist contains `tools/`, `pyproject.toml`, `README.md`, `LICENSE` and the
   packaged data; a **clean venv** install runs `--version` and the demo from site-packages.
 - 3 demo tests + 1 version test (376 total), 41st smoke gate (`PASS demo n=36 acc=.9167 fixed=1 broke=1`).
+
+## 0.5.2 — 2026-12-23
+### `tools/agreement.py`: an expert panel needs more than a two-sheet kappa (G5)
+- `fleiss --sheet A=... --sheet B=... [--sheet C=...]`: Fleiss' kappa with **variable raters per item**, plus
+  per-class "when called, how often unanimous" agreement and a `disagreements()` triage list ordered by the
+  least-agreed items, with 1-1-1 ties explicitly flagged (`unresolved_tie`).
+- `gold ... --out`: majority gold at `--min-agree` (default 2). Anything below the bar and every tie goes to
+  `unresolved` **instead of being silently outvoted**.
+- `plan --kappa 0.7 --half-width 0.10`: how many items are needed before kappa's 95% CI is narrow enough to
+  conclude anything. Simulated, and labelled as such: at kappa~0.70, n=30 gives +-0.159, n=50 +-0.126,
+  **n=80 +-0.099**, n=120 +-0.081 - so "label 30 items and look" has no statistical value.
+- `model --preds --gold`: kappa plus per-class P/R/F1 between a model and expert gold.
+- 9 new tests (385 total) + 42nd smoke gate; `docs/ANNOTATION_PROTOCOL.md` section 9 documents the workflow and
+  states plainly that the planning curve is simulated, not a real annotation result.

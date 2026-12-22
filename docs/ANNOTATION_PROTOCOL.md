@@ -59,3 +59,29 @@
   2. 只有 `suggested_conf ≥ 0.9` 且 `suggested_margin ≥ 0.5` 的条目才可作为「自动归档候选」，其余必须纯人工；
   3. 若做了带建议的标注，必须同时做一组**盲标对照**（不带建议），比较两者与金标的一致性以量化锚定效应。
 
+## 9. 三人及以上专家小组：Fleiss κ、分歧分诊、多数金标与抽样量规划（v0.5.2）
+
+两人 Cohen κ 只解决"两份表合不合"。真请专家小组（≥3 人）时用 `tools/agreement.py`：
+
+```bash
+# 1) 多人一致性：Fleiss κ（容许每条被 2..k 人标注）+ 逐类一致性 + 前 20 条分歧
+python tools/agreement.py fleiss --sheet A=A.jsonl --sheet B=B.jsonl --sheet C=C.jsonl
+
+# 2) 分歧分诊（按"认同率最低"排序，三人各执一词的并列条目单独标出 unresolved_tie）
+
+# 3) 多数金标：≥2 人一致才入金标，1-1-1 并列与票数不足一律进 unresolved（不静默出局）
+python tools/agreement.py gold --sheet A=A.jsonl --sheet B=B.jsonl --sheet C=C.jsonl --out gold.jsonl
+
+# 4) 标注量规划：要达到 κ 的 95% 置信区间半宽 ≤0.10，需要标多少条（模拟，不是承诺）
+python tools/agreement.py plan --kappa 0.7 --half-width 0.10
+
+# 5) 模型 vs 专家金标：κ + 逐类 P/R/F1
+python tools/agreement.py model --preds preds.jsonl --gold gold.jsonl
+```
+
+**规划结论（模拟标定）**：在 κ≈0.70 的水平上，n=30 的区间半宽约 **±0.159**、n=50 ≈**±0.126**、
+**n=80 ≈±0.099**、n=120 ≈±0.081。即"标 30 条看看"在统计上没有结论价值，**试点至少 80 条**才能对 κ 下判断；
+若专家间一致性只有 0.6，同样宽度还需更多条。这个数字会写进试点方案，避免"小样本 + 高一致 = 协议没问题"的错觉。
+
+**注意**：上述曲线由模拟生成（已知真值、按设定正答率生成两名标注者），用于**说明抽样噪声**，
+**不是**任何真实专家标注的结果；真实 κ 只能用真实双盲标注得到。

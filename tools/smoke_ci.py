@@ -569,6 +569,20 @@ def main():
         import shutil as _sh
         _sh.rmtree(_tmpd, ignore_errors=True)
 
+    # --- gate: multi-rater agreement, gold assembly and the sampling plan behave ---
+    import agreement as _ag
+    _s = {"A": {"1": "supports", "2": "refutes", "3": "supports"},
+          "B": {"1": "supports", "2": "insufficient", "3": "refutes"},
+          "C": {"1": "supports", "2": "insufficient", "3": "insufficient"}}
+    _fk = _ag.fleiss(_s)
+    _gold, _unres = _ag.majority_gold(_s, min_agree=2)
+    _pl = _ag.plan(0.7, 0.10, sims=40, grid=(30, 80, 200))
+    assert _fk["fleiss_kappa"] is not None, _fk
+    assert len(_gold) == 2 and len(_unres) == 1, (_gold, _unres)
+    assert _pl["recommended_n"] is not None, _pl
+    print(f"PASS agreement fleiss={_fk['fleiss_kappa']} gold={len(_gold)} unresolved={len(_unres)} "
+          f"plan_n={_pl['recommended_n']}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 
