@@ -44,6 +44,9 @@ python tools/audit_plan.py --auto-n 989 --err-rate 0.0819 --target 0.95 --audite
 ```bash
 python tools/service_pipeline.py --probs examples/human_loop_demo/probs.jsonl --out pipeline.json
 # -> 自动归档/人工划分 + 抽检计划 + 直接采信/抽检/整批重审 的期望准确率
+python tools/service_pipeline.py --probs examples/human_loop_demo/probs.jsonl \
+       --plan --target 0.9 --budget 0.3 --out plan.json
+# -> recommended: 满足 target 且在 budget 内的最省人力方案（不可达则 null）
 ```
 
 ## 5. 标注工具链（试点 → κ）

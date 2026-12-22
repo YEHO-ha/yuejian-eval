@@ -78,6 +78,20 @@ Rule of three: 300 zero-error samples bound the error rate at ~1% (95% confidenc
 
 Harder scenarios need more human review; tristate costs ~8–9pp more review than binary at the same target. Combined with §7/§8: sampling QA governs the *batch*, budget planning governs the *item*.
 
+## 10. Choosing an operating plan under a target and a work budget (`service_pipeline.py --plan`)
+Given a target accuracy and a max human-work fraction, the planner compares five strategies (accept all /
+audit-then-rework-if-error / full batch rework / review everything / uncertainty-first item review) and returns
+the cheapest feasible one, or `null` when the target is unreachable.
+
+| set | target | budget | recommended | work | acc |
+|---|---|---:|---|---:|---:|
+| official test | .93 | 25% | human_review_top_uncertain | 19.7% | .9305 |
+| dev2 (tristate) | .90 | 20% | human_review_top_uncertain | 16.2% | .9000 |
+| Cantonese hard-legal | .95 | 20% | human_review_top_uncertain | 7.8% | .9535 |
+
+On all three sets uncertainty-first item review was the cheapest way to hit the target; sampling QA +
+batch rework only wins when the auto-archived batch has a high error rate and batch rework is acceptable.
+
 ## Caveats
 - Single-seed prediction files unless stated; small n per domain; semi-natural/synthetic sets are constructed, not human gold.
 - No claim of beyond-native ability or Cantonese qualification.
