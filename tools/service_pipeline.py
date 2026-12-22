@@ -87,6 +87,39 @@ def to_spec(rep, title="服务流水线报告"):
     return {"title": title, "subtitle": "自动归档 / 人工复核 / 抽检 / 重审 一条流水线（离线渲染）", "blocks": blocks}
 
 
+def choose_plan(rep):
+    """Turn a pipeline result into ranked, cost-aware operating plans (needs gold-based rep)."""
+    s = rep.get("strategies")
+    if not s:
+        return {"note": "no gold labels: cannot estimate accuracy, split only"}
+    n = rep["n"]
+    a = rep["auto"]
+    plans = [
+        {"name": "accept_all", "work_n": 0, "work_frac": 0.0, "acc": s["accept_as_is"]},
+        {"name": "audit_then_rework_if_error", "work_n": rep["audit"].get("audit_n_for_detection") or 0,
+         "work_frac": round((rep["audit"].get("audit_n_for_detection") or 0) / n, 4), "acc": s["detect_then_rework"]},
+        {"name": "full_batch_rework", "work_n": a["auto_n"], "work_frac": round(a["auto_n"] / n, 4), "acc": s["full_rework"]},
+        {"name": "review_everything", "work_n": n, "work_frac": 1.0, "acc": 1.0},
+    ]
+    return {"plans": plans}
+
+
+def pick_plan(rep, target, budget=None, rows=None):
+    """Cheapest plan reaching `target` accuracy within optional work budget."""
+    cand = choose_plan(rep).get("plans")
+    if not cand:
+        return None
+    if rows:
+        from human_loop import min_human_for_targets
+        t = min_human_for_targets(rows, [target]).get(str(target))
+        if t:
+            cand = cand + [{"name": "human_review_top_uncertain", "work_n": t["human_n"],
+                            "work_frac": t["frac"], "acc": t["acc"]}]
+    fea = [p for p in cand if p["acc"] >= target and (budget is None or p["work_frac"] <= budget)]
+    fea.sort(key=lambda p: (p["work_frac"], -p["acc"]))
+    return fea[0] if fea else None
+
+
 def _load(path):
     rows = []
     with open(path, encoding="utf-8") as fh:
@@ -105,8 +138,16 @@ def main(argv=None):
     ap.add_argument("--assumed-err", type=float)
     ap.add_argument("--out")
     ap.add_argument("--html", help="also render an offline HTML report to this path")
+    ap.add_argument("--plan", action="store_true", help="print ranked operating plans")
+    ap.add_argument("--target", type=float, help="accuracy target for --plan")
+    ap.add_argument("--budget", type=float, help="max human work fraction for --plan")
     a = ap.parse_args(argv)
-    rep = run(_load(a.probs), a.conf, a.margin, a.assumed_err)
+    rows = _load(a.probs)
+    rep = run(rows, a.conf, a.margin, a.assumed_err)
+    if a.plan:
+        rep["plan_options"] = choose_plan(rep)
+        if a.target is not None:
+            rep["recommended"] = pick_plan(rep, a.target, a.budget, rows)
     print(json.dumps(rep, ensure_ascii=False, indent=2))
     if a.out:
         with open(a.out, "w", encoding="utf-8") as fh:

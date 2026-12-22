@@ -58,5 +58,17 @@ class ServicePipelineTest(unittest.TestCase):
         self.assertIn("抽检→整批重审", bars)
 
 
+    def test_pick_plan_respects_budget(self):
+        rows = [row("a", [0.95, 0.03, 0.02], "supports"),
+                row("b", [0.93, 0.04, 0.03], "refutes"),
+                row("c", [0.25, 0.50, 0.25], "refutes")]
+        rep = sp.run(rows)
+        best = sp.pick_plan(rep, 0.99, budget=1.0, rows=rows)
+        self.assertIsNotNone(best)
+        self.assertGreaterEqual(best["acc"], 0.99)
+        self.assertLessEqual(best["work_frac"], 1.0)
+        self.assertIsNone(sp.pick_plan(rep, 1.01, rows=rows))  # impossible target
+
+
 if __name__ == "__main__":
     unittest.main()
