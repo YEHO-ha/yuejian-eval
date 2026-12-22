@@ -12,13 +12,14 @@ def row(i, p, gold):
 
 class FrontierTest(unittest.TestCase):
     def test_targets_reachable(self):
-        rows = [row("a", [0.99, 0.005, 0.005], "supports"),
-                row("b", [0.005, 0.99, 0.005], "refutes"),
-                row("c", [0.4, 0.3, 0.3], "refutes")]
-        f = sp.frontier(rows, targets=(0.9, 1.0))
-        self.assertEqual(f["n"], 3)
-        self.assertGreaterEqual(f["targets"]["0.9"]["acc"], 0.9)
-        self.assertEqual(f["targets"]["1.0"]["coverage"], 0.0)  # 2/3 max accuracy never reaches 100%
+        rows = [row("a", [0.90, 0.05, 0.05], "supports"),
+                row("b", [0.05, 0.90, 0.05], "refutes"),
+                row("c", [0.05, 0.05, 0.90], "insufficient"),
+                row("d", [0.99, 0.005, 0.005], "refutes")]  # confident but wrong -> caps best accuracy at 75%
+        f = sp.frontier(rows, targets=(0.5, 0.9))
+        self.assertEqual(f["n"], 4)
+        self.assertAlmostEqual(f["targets"]["0.5"]["coverage"], 0.5, places=6)  # prefix 2 -> 2/2=100%
+        self.assertEqual(f["targets"]["0.9"]["coverage"], 0.0)  # never reaches 90%
 
     def test_no_gold(self):
         rows = [{"id": "a", "order": ["supports"], "probs": [1.0]}]
