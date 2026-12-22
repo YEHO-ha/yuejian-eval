@@ -130,6 +130,19 @@ def main():
     assert arep["text_len"]["mean"] > 0, "audit missing text length"
     print(f"PASS data_audit n={arep['n']} dup=0 imbalanced={arep['imbalanced']}")
 
+    # annotation-kit gate: sample -> check(incomplete) -> fill -> check(complete) -> kappa identity
+    from tools.annotate_kit import sample as ak_sample, check as ak_check, kappa as ak_kappa
+    srows = list(_load_jsonl(EX / "samples.jsonl"))
+    pilot = ak_sample(srows, n=10, seed=3)
+    for r in pilot:
+        r.setdefault("label", None)
+    assert ak_check(pilot)["complete"] is False, "annotate_kit should flag unlabeled pilot"
+    for i, r in enumerate(pilot):
+        r["label"] = ("supports", "refutes", "insufficient")[i % 3]
+    assert ak_check(pilot)["complete"] is True, "annotate_kit should accept complete labels"
+    assert ak_kappa(pilot, pilot)["cohen_kappa"] == 1.0, "annotate_kit kappa identity != 1.0"
+    print(f"PASS annotate_kit n={len(pilot)} kappa_identity=1.0")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

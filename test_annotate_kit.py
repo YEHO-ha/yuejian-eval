@@ -27,6 +27,17 @@ class AnnotateKitTest(unittest.TestCase):
         out = ak.sample(rows, n=3, seed=1, probs=probs, uncertain_frac=0.34)
         self.assertIn("i0", [x["id"] for x in out])
 
+    def test_suggest_attaches_hint_only(self):
+        rows = [r("s0"), r("s1")]
+        probs = [{"id": "s0", "probs": [0.7, 0.2, 0.1]}, {"id": "s1", "probs": [0.1, 0.8, 0.1]}]
+        out = ak.sample(rows, n=2, seed=1, probs=probs, suggest=True)
+        by = {x["id"]: x for x in out}
+        self.assertEqual(by["s0"]["suggested_label"], "supports")
+        self.assertEqual(by["s1"]["suggested_label"], "refutes")
+        self.assertAlmostEqual(by["s0"]["suggested_conf"], 0.7)
+        self.assertAlmostEqual(by["s0"]["suggested_margin"], 0.5)
+        self.assertNotIn("label", [k for k in by["s0"] if by["s0"][k] in ak.LABELS])
+
     def test_check_incomplete(self):
         rep = ak.check([r("a", label="supports"), r("b", label=None), r("c", label="bogus")])
         self.assertEqual(rep["missing_or_invalid"], 2)

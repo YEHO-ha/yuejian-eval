@@ -38,8 +38,10 @@ def _gold(r):
     return ref.get("relation") if isinstance(ref, dict) else None
 
 
-def sample(rows, n=200, seed=17, probs=None, uncertain_frac=0.5):
-    """Return n sampled rows; half (by default) chosen from the most uncertain items if probs given."""
+def sample(rows, n=200, seed=17, probs=None, uncertain_frac=0.5, suggest=False):
+    """Return n sampled rows; half (by default) chosen from the most uncertain items if probs given.
+    With suggest=True and probs given, each row also gets `suggested_label` / `suggested_conf`
+    (a *hint* for the human annotator — the authoritative `label` stays null)."""
     rnd = random.Random(seed)
     by_label = collections.defaultdict(list)
     for r in rows:
@@ -57,15 +59,28 @@ def sample(rows, n=200, seed=17, probs=None, uncertain_frac=0.5):
         k = int(round(n * uncertain_frac))
         picked.extend(uncertain[:k])
     remain = n - len(picked)
-    labels = list(by_label)
+    picked_ids = {r.get("id") for r in picked}
+    for lab in by_label:
+        by_label[lab] = [r for r in by_label[lab] if r.get("id") not in picked_ids]
+    labels = [l for l in by_label if by_label[l]]
     rnd.shuffle(labels)
     i = 0
-    while len(picked) < n and any(by_label.values()):
+    while len(picked) < n and labels:
         lab = labels[i % len(labels)]
         bucket = by_label[lab]
         if bucket:
             picked.append(bucket.pop(rnd.randrange(len(bucket))))
+        else:
+            labels = [l for l in labels if by_label[l]]
+            if not labels:
+                break
         i += 1
+    # top-up from any remaining rows so we always return min(n, len(rows))
+    if len(picked) < n:
+        have = {r.get("id") for r in picked}
+        rest = [r for r in rows if r.get("id") not in have]
+        rnd.shuffle(rest)
+        picked.extend(rest[: n - len(picked)])
     ids = {r.get("id") for r in picked}
     # de-dup preserve order
     out, seen = [], set()
@@ -75,7 +90,19 @@ def sample(rows, n=200, seed=17, probs=None, uncertain_frac=0.5):
             continue
         seen.add(key)
         out.append(dict(r))
-    return out[:n]
+    out = out[:n]
+    if suggest and probs:
+        pmap = {p["id"]: p.get("probs") for p in probs}
+        for r in out:
+            p = pmap.get(r.get("id"))
+            if not p:
+                continue
+            ranked = sorted(zip(LABELS, p), key=lambda kv: kv[1], reverse=True) if len(p) == len(LABELS) else []
+            if ranked:
+                r["suggested_label"] = ranked[0][0]
+                r["suggested_conf"] = round(ranked[0][1], 4)
+                r["suggested_margin"] = round(ranked[0][1] - ranked[1][1], 4)
+    return out
 
 
 def check(rows):
@@ -134,6 +161,8 @@ def main(argv=None):
     s.add_argument("--n", type=int, default=200)
     s.add_argument("--seed", type=int, default=17)
     s.add_argument("--probs")
+    s.add_argument("--suggest", action="store_true",
+                   help="attach suggested_label/conf/margin (hints only; label stays null)")
     s.add_argument("--out", required=True)
     c = sub.add_parser("check")
     c.add_argument("--file", required=True)
@@ -145,7 +174,7 @@ def main(argv=None):
     if args.cmd == "sample":
         rows = _load(args.data)
         probs = _load(args.probs) if args.probs else None
-        picked = sample(rows, args.n, args.seed, probs)
+        picked = sample(rows, args.n, args.seed, probs, suggest=args.suggest)
         for r in picked:
             r.setdefault("label", None)
         with open(args.out, "w", encoding="utf-8") as fh:
