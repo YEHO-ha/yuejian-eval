@@ -728,6 +728,27 @@ def main():
         print(f"PASS scenario_sheet n={_out['n']} acc={_out['accuracy']} cov={_out['coverage']} "
               f"auto={_out['auto_acc']} ece={_out['ece']}")
 
+    # --- gate: one command must produce the whole offline bundle, with both denominators stated ---
+    import bundle as _bd
+    import tempfile as _tf2
+    _pb = _mt = None
+    for _base in ("examples/stress_tasks", os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "stress_tasks")):
+        _a = os.path.join(_base, "probs600.jsonl")
+        _b = os.path.join(_base, "task_pairs_600.jsonl")
+        if os.path.exists(_a) and os.path.exists(_b):
+            _pb, _mt = _a, _b
+            break
+    if _pb:
+        _dd = _tf2.mkdtemp()
+        _bo = _bd.build_bundle(_pb, _dd, meta_path=_mt)
+        for _f in ("index.html", "review_pack.html", "scenario_sheet.html", "pipeline.json"):
+            assert os.path.exists(os.path.join(_dd, _f)), _f
+        assert abs(_bo["coverage"] - 0.35) < 1e-3 and abs(_bo["sheet_coverage"] - 0.2733) < 1e-3, _bo
+        _ix = open(os.path.join(_dd, "index.html"), encoding="utf-8").read()
+        assert "<script" not in _ix and "review_pack.html" in _ix and "scenario_sheet.html" in _ix
+        print(f"PASS bundle n={_bo['n']} pipeline_cov={_bo['coverage']} sheet_cov={_bo['sheet_coverage']} "
+              f"pages=4 offline=ok")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

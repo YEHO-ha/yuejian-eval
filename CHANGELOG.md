@@ -443,3 +443,15 @@ Research-plugin integration + reproducibility hardening.
   abstentions excluded from the band, per shape table_kv .8200 / qa_short .8050 / summary_para .7900.
 - States the口径 difference from `service_pipeline` (35% includes confident-but-abstaining rows) so the two numbers
   are never mixed; 6 new tests (437 total), 50th smoke gate asserts per-shape output and zero external references.
+
+## 0.5.11 — 2026-12-23
+### `service_pipeline --bundle DIR`: one command, one offline folder, two denominators stated
+- Wires `review_pack` and `scenario_sheet` behind a single flag and writes `index.html` with the headline numbers,
+  links to both pages and the reproduce commands. Because all pages come from one probability dump, their numbers
+  agree by construction instead of by careful copying.
+- The index prints BOTH coverage figures side by side - 35.00% @ .9333 (service_pipeline: confident rows including
+  abstentions) and 27.33% @ .9451 (scenario_sheet: abstentions excluded) - and says they must not be mixed, because
+  quoting only the higher one overstates automation and quoting only the lower one hides the production figure.
+- 5 new tests (442 total), 51st smoke gate builds the bundle and asserts four offline pages with both coverage
+  values; `docs/SERVICE_BUNDLE.md` documents the layout and the rule. `--pilot/--audit/--xling` pass through so a
+  submission folder can carry the pilot status, audit verdict and cross-language slice in the same run.

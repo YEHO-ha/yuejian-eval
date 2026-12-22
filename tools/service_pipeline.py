@@ -468,9 +468,22 @@ def main(argv=None):
                     help="emit the human-review priority queue (rule hit + confidence below --conf)")
     ap.add_argument("--slot-report", action="store_true",
                     help="with --data: are surface fact-slot flags a useful second key for the queue?")
+    ap.add_argument("--bundle", help="write a full offline review bundle (index+review_pack+scenario_sheet) here")
+    ap.add_argument("--meta", help="with --bundle: jsonl carrying id->shape for the scenario sheet")
+    ap.add_argument("--pilot", help="with --bundle: pilot packet directory")
+    ap.add_argument("--audit", help="with --bundle: difficulty grade JSON report")
+    ap.add_argument("--xling", action="append", default=[], help="with --bundle: NAME=probs.jsonl cross-language slice")
     a = ap.parse_args(argv)
     if a.config:
         return _run_config(a)
+    if a.bundle:
+        if not a.probs:
+            ap.error("--bundle needs --probs")
+        import bundle as _bundle
+        out = _bundle.build_bundle(a.probs, a.bundle, meta_path=a.meta, data_path=a.data, pilot_dir=a.pilot,
+                                   audit_json=a.audit, xling=a.xling, conf=a.conf, margin=a.margin, mode=a.mode)
+        print(json.dumps(out, ensure_ascii=False, indent=2))
+        return 0
     if not a.probs:
         ap.error("give --probs or --config")
     rows = _load(a.probs)

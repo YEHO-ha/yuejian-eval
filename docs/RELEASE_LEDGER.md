@@ -337,3 +337,12 @@
 | 新增 | `tools/scenario_sheet.py` + `docs/SCENARIO_SHEET.md`（总体/各场景条形/可靠度曲线+ECE/混淆/人工队列20条，纯内联 SVG，0 外链 0 脚本） |
 | 实测 | 600 对：acc .8050、ECE .0259、自动归档 164 条 27.33% @ **.9451**（弃权不计）；场景 table_kv .8200 / qa_short .8050 / summary_para .7900 |
 | 口径 | 与 service_pipeline 的 35% 不同：本页排除 insufficient 预测，故覆盖更低、归档准确率更高，**两数不可混用** |
+## 0.5.11 — 2026-12-23（`service_pipeline --bundle`：一条命令出完整离线评审包）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.5.11 |
+| 单元测试 | **442 passed**；smoke **51 门** |
+| 新增 | `tools/bundle.py` + `--bundle/--meta/--pilot/--audit/--xling`（index + review_pack + scenario_sheet + pipeline.json，全离线） |
+| 实测 | 600 对：n600/.8050；**35.00% @ .9333（系统口径）** 与 **27.33% @ .9451（排除弃权）并列**；ECE .0259；未达成 6 项；已证伪 9 条 |
+| 纪律 | 索引必须同时印两套覆盖率（第 51 门锁死）；包内 0 外链 0 脚本；无概率文件直接报错 |
