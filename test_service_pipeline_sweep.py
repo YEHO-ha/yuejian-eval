@@ -18,7 +18,7 @@ class FrontierTest(unittest.TestCase):
                 row("d", [0.99, 0.005, 0.005], "refutes")]  # confident but wrong -> caps best accuracy at 75%
         f = sp.frontier(rows, targets=(0.5, 0.9))
         self.assertEqual(f["n"], 4)
-        self.assertAlmostEqual(f["targets"]["0.5"]["coverage"], 0.5, places=6)  # prefix 2 -> 2/2=100%
+        self.assertAlmostEqual(f["targets"]["0.5"]["coverage"], 1.0, places=6)  # full batch reaches 75% >= 50%
         self.assertEqual(f["targets"]["0.9"]["coverage"], 0.0)  # never reaches 90%
 
     def test_no_gold(self):
