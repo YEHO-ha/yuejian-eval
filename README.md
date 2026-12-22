@@ -140,7 +140,7 @@ Real measured evidence for all of the above lives in [docs/CASE_STUDIES.md](docs
 | `version_regression.py` | 两版预测对比：acc/macro、转移（fixed/regressed）、策略分层。 |
 | `human_loop.py` | 人机协同曲线：按不确定性排序，人工复核 top-k% 的混合准确率 + 高置信自动归档统计；`--targets` 反解目标准确率所需人工量。 |
 | `audit_plan.py` | 结果抽检计划：按错误率算 95% 检出所需样本量 + 零错误时的错误率上界（rule of three）。 |
-| `service_pipeline.py` | 端到端：概率→自动归档/人工划分→抽检计划→各策略（采信/抽检/整批重审）期望准确率；**`--mode binary`** 先丢弃 insufficient 并归一化 sup/ref（二分类任务口径）。 |
+| `service_pipeline.py` | 端到端：概率→自动归档/人工划分→抽检计划→各策略（采信/抽检/整批重审）期望准确率；**`--mode binary`** 先丢弃 insufficient 并归一化 sup/ref（二分类任务口径）；**`--sweep`** 输出 90/95/97/98% 覆盖率前沿；**`--config`** 按场景配置批量跑并出合并离线 HTML（`--out-dir` 每场景 JSON）。 |
 | `slot_features.py` | 事实槽位一致性表面特征：claim 数字缺失数 + 字符 bigram 覆盖率（可解释、免训练）。 |
 | `archive_sweep.py` | 自动归档阈值扫描：覆盖率–准确率前沿 + 达标准确率下的最大覆盖（binary/argmax 两种解码）。 |
 | `compare_models.py` | 多模型并排比较（acc/macro-F1/各类召回/自动归档覆盖与准确率），支持 binary、先验校正；用于 g22/g25 这类「场景选型」。 |

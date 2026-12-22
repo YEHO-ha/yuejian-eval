@@ -1,0 +1,18 @@
+{
+  "scenarios": {
+    "A_tristate": {
+      "probs": "human_loop_demo/probs.jsonl",
+      "mode": "argmax",
+      "conf": 0.9,
+      "margin": 0.5,
+      "title": "A 三态（示例数据）"
+    },
+    "B_binary": {
+      "probs": "human_loop_demo/probs.jsonl",
+      "mode": "binary",
+      "conf": 0.9,
+      "margin": 0.5,
+      "title": "B 二分类（同一份概率，二分类解码）"
+    }
+  }
+}

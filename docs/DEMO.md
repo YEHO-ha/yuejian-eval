@@ -49,6 +49,17 @@ python tools/service_pipeline.py --probs examples/human_loop_demo/probs.jsonl \
 # -> recommended: 满足 target 且在 budget 内的最省人力方案（不可达则 null）
 ```
 
+## 4c. 多场景一键跑 + 离线报告（场景配置）
+```bash
+# service_configs.json: {"scenarios": {"A": {"probs": "a.jsonl", "mode": "argmax", "conf": 0.9, "margin": 0.5}}}
+python tools/service_pipeline.py --config examples/service_configs_demo.json \
+       --sweep --out run.json --html run.html --out-dir scenarios/
+# -> 每个场景一份 JSON（scenarios/A.json）+ 合并 JSON（run.json）+ 单文件离线 HTML（run.html）
+# -> --sweep 附带 90/95/97/98% 覆盖率前沿，用于给每个场景单独定阈值
+python tools/compare_models.py --model g22=a.jsonl --model g25=b.jsonl --mode argmax
+# -> 并排比较（acc / macro-F1 / 各类召回 / 自动归档），用于场景选型
+```
+
 ## 5. 标注工具链（试点 → κ）
 ```bash
 python tools/annotate_kit.py sample --data examples/samples.jsonl --n 20 --seed 17 --out pilot.jsonl
