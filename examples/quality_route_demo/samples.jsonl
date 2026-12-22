@@ -1,0 +1,4 @@
+{"id": "q1", "evidence": "短证据一句话。", "reference": {"relation": "insufficient"}}
+{"id": "q2", "evidence": "这一条证据明显偏短，只提供了部分信息。", "reference": {"relation": "insufficient"}}
+{"id": "q3", "evidence": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "reference": {"relation": "supports"}}
+{"id": "q4", "evidence": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy", "reference": {"relation": "refutes"}}

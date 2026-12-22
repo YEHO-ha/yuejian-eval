@@ -3,6 +3,10 @@
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
 ## 0.3.1 — 2026-12-22
+### Evidence-length quality routing (V8)
+- `tools/quality_route.py`: route by evidence char length between a short-evidence model and a long-evidence model (`--pred short=.. --pred long=.. --threshold N`); `test_quality_route` (3 tests); `examples/quality_route_demo/`.
+- Motivated by measured results: partial/long-augmented model wins on truncated evidence; complete-evidence mixed model wins on full Chinese evidence.
+
 ### Per-language model composition (V8)
 - `tools/compose.py`: route each sample to a per-language model prediction (`--pred key=path --lang-map zh=zh,yue=yue`) and report unified metrics; `test_compose` (4 tests); `examples/compose_demo/` real demo (q15 zh + g11 canto, n=488, acc .9201).
 

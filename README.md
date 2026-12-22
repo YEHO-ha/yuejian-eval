@@ -98,6 +98,7 @@ yuejian samples.jsonl --pairwise-stage1 ./m_stage1 --pairwise-stage2 ./m_stage2 
 | `smoke_ci.py` | 端到端自检门：评测流水线 + version_regression 门 + 均衡 stress 门 + offline report 门（`PASS offline_report inline_svg=True no_network=True`）。 |
 | `report_html.py` | JSON spec → **单文件离线 HTML**（内联 SVG 柱状图 + 表格，无 CDN/JS/网络，HTML 转义）。 |
 | `compose.py` | **按语种组合推理**：按样本 `lang` 路由到各单语种模型预测并统一评测（`--pred key=path --lang-map zh=zh,yue=yue`）。 |
+| `quality_route.py` | **按证据长度路由**：短证据走 short 模型、长证据走 long 模型（`--pred short=.. --pred long=.. --threshold N`），适用于可能截断/多句的输入。 |
 
 ## Model routing guidance (from measured evidence, controlled synthetic)
 
