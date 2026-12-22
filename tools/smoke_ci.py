@@ -101,6 +101,27 @@ def main():
     assert cm["accuracy"] >= 0.90, f"compose accuracy={cm['accuracy']}"
     print(f"PASS compose routed={cm['n']} accuracy={cm['accuracy']:.4f} missing=0")
 
+    # evidence-length quality routing gate: short/long model switch by length
+    from tools.quality_route import route_by_length
+    EXQ = ROOT / "examples" / "quality_route_demo"
+    qsamples = list(_load_jsonl(EXQ / "samples.jsonl"))
+    lens = {r["id"]: len(r.get("evidence", "")) for r in qsamples}
+    qshort = load_preds(EXQ / "pred_short.jsonl")
+    qlong = load_preds(EXQ / "pred_long.jsonl")
+    routed, qmissing = route_by_length(lens, qshort, qlong, 100)
+    assert len(routed) == len(qsamples) and not qmissing, f"quality_route routed={len(routed)} missing={len(qmissing)}"
+    print(f"PASS quality_route routed={len(routed)} threshold=100")
+
+    # binary prior adjustment gate: p(insufficient) down-weighting
+    from tools.prior_adjust import run as pa_run, metrics as pa_metrics
+    EXP = ROOT / "examples" / "prior_demo"
+    prows = list(_load_jsonl(EXP / "probs.jsonl"))
+    ppreds, pgold = pa_run(prows, 0.1)
+    pm = pa_metrics(ppreds, pgold)
+    assert pm["n"] == len(prows), f"prior_adjust n={pm['n']}"
+    assert ppreds["b"] == "refutes", "prior_adjust failed to flip over-abstained sample b"
+    print(f"PASS prior_adjust n={pm['n']} acc={pm['accuracy']:.4f}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 
