@@ -524,6 +524,25 @@ def main():
     assert _caud["paired_gap"]["number"]["detection_gap_pp"] == 0.0, _caud["paired_gap"]
     print(f"PASS counterfactual pairs={_cshape} gap={_caud['paired_gap']['number']['detection_gap_pp']}pp")
 
+    # --- gate: any HF relation model is usable, but only via a declared positional label order ---
+    import backends as _bk
+    _tri = _bk.build_backend({"kind": "local_tristate", "model_dir": "X",
+                              "labels": ["supports", "refutes", "insufficient"]})
+    _bi = _bk.build_backend({"kind": "local_tristate", "model_dir": "X", "labels": ["supports", "refutes"]})
+    assert _tri.capabilities()["labels"] == ["supports", "refutes", "insufficient"], _tri.capabilities()
+    assert _bi.capabilities()["labels"] == ["supports", "refutes"], _bi.capabilities()
+    _bad = 0
+    for cfg in ({"kind": "local_tristate", "model_dir": "X"},
+                {"kind": "local_tristate", "labels": ["a", "b"]},
+                {"kind": "local_tristate", "model_dir": "X", "labels": ["a", "a"]}):
+        try:
+            _bk.build_backend(cfg)
+        except _bk.BackendError:
+            _bad += 1
+    assert _bad == 3, _bad
+    print(f"PASS local_tristate labels={_tri.capabilities()['labels']} binary={_bi.capabilities()['labels']} "
+          f"rejected_bad={_bad}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

@@ -137,6 +137,81 @@ def _validate_verdict(out, sample):
     return rec
 
 
+class LocalClassificationBackend:
+    """Drive ONE HuggingFace sequence-classification relation model, with the label order you declare.
+
+    Why this exists: a project rule learned the hard way is that a fine-tuned model's `config.id2label`
+    can be stale, so decoding MUST be positional against an order the operator states explicitly. This
+    backend takes that order from config and never guesses it:
+
+        {"kind": "local_tristate", "model_dir": "...", "labels": ["supports", "refutes", "insufficient"],
+         "max_length": 384, "device": "cpu"}
+
+    `labels` is required - with two labels the backend is a binary relation model, with three it is tristate.
+    Torch/transformers are imported lazily, so `import backends` still works with no ML stack installed.
+    """
+
+    def __init__(self, cfg):
+        model_dir = cfg.get("model_dir") or cfg.get("path") or cfg.get("stage1_dir")
+        if not model_dir:
+            raise BackendError("local_tristate needs 'model_dir'")
+        labels = cfg.get("labels")
+        if not (isinstance(labels, (list, tuple)) and len(labels) in (2, 3)
+                and all(isinstance(x, str) and x for x in labels)):
+            raise BackendError("local_tristate needs 'labels' with 2 or 3 relation names, e.g. "
+                               "['supports','refutes','insufficient']")
+        if len(set(labels)) != len(labels):
+            raise BackendError("local_tristate labels must be distinct")
+        self.model_dir = model_dir
+        self.labels = tuple(labels)
+        self.max_length = int(cfg.get("max_length", 384))
+        self.device = cfg.get("device") or ("cuda" if os.environ.get("CUDA_VISIBLE_DEVICES") else "cpu")
+        self._model = None
+        self._tok = None
+
+    def capabilities(self):
+        return {"relation": True, "localization": False, "citation": False,
+                "continuous_scores": True, "source": "local_tristate:%s" % self.model_dir,
+                "labels": list(self.labels)}
+
+    def _load(self):
+        if self._model is not None:
+            return
+        import torch
+        from transformers import AutoModelForSequenceClassification, AutoTokenizer
+        self._torch = torch
+        self._tok = AutoTokenizer.from_pretrained(self.model_dir)
+        self._model = AutoModelForSequenceClassification.from_pretrained(self.model_dir).to(self.device).eval()
+
+    def predict(self, premise, hypothesis):
+        """(premise, hypothesis) -> (relation, probs, label_order)."""
+        self._load()
+        torch = self._torch
+        with torch.no_grad():
+            enc = self._tok(premise, hypothesis, truncation=True, max_length=self.max_length,
+                            return_tensors="pt")
+            enc = {k: v.to(self.device) for k, v in enc.items()}
+            logits = self._model(**enc).logits[0].float().cpu().tolist()
+        if len(logits) != len(self.labels):
+            raise BackendError("model produced %d logits but %d labels were declared"
+                               % (len(logits), len(self.labels)))
+        top = max(logits)
+        exps = [pow(2.718281828459045, x - top) for x in logits]
+        total = sum(exps) or 1.0
+        probs = [e / total for e in exps]
+        best = max(range(len(probs)), key=lambda i: probs[i])
+        return self.labels[best], probs, list(self.labels)
+
+    def verdict(self, sample):
+        """Adapter-shaped call used by the runner: one sample in, one schema verdict out."""
+        premise = " ".join(e.get("text", "") if isinstance(e, dict) else str(e)
+                           for e in (sample.get("evidence") or []))
+        hypothesis = sample.get("answer") or sample.get("claim") or ""
+        relation, probs, order = self.predict(premise, hypothesis)
+        return {"status": "completed", "relation": relation, "evidence_ids": [],
+                "spans": [], "scores": [round(p, 6) for p in probs], "order": order}
+
+
 def build_backend(cfg):
     """Config dict -> adapter. No secrets inline: only env var NAMES are accepted."""
     if not isinstance(cfg, dict):
@@ -161,4 +236,6 @@ def build_backend(cfg):
         return PairwiseTwoStageAdapter(cfg["stage1_dir"], cfg["stage2_dir"],
                                        threshold=cfg.get("threshold", 0.5),
                                        max_length=cfg.get("max_length", 256))
-    raise BackendError("unknown backend kind %r (mock|openai|command|local)" % kind)
+    if kind == "local_tristate":
+        return LocalClassificationBackend(cfg)
+    raise BackendError("unknown backend kind %r (mock|openai|command|local|local_tristate)" % kind)

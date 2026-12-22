@@ -143,6 +143,47 @@ class RegistryTest(unittest.TestCase):
         self.assertEqual(rec["spans"][0]["text"], "三点")
 
 
+class LocalTristateBackendTest(unittest.TestCase):
+    """Any HF relation model can be driven, but ONLY with an operator-declared positional label order."""
+
+    def test_tristate_and_binary_labels(self):
+        tri = bk.build_backend({"kind": "local_tristate", "model_dir": "X",
+                                "labels": ["supports", "refutes", "insufficient"]})
+        self.assertEqual(tri.capabilities()["labels"], ["supports", "refutes", "insufficient"])
+        self.assertTrue(tri.capabilities()["continuous_scores"])
+        bi = bk.build_backend({"kind": "local_tristate", "model_dir": "X", "labels": ["supports", "refutes"]})
+        self.assertEqual(bi.capabilities()["labels"], ["supports", "refutes"])
+
+    def test_declared_order_is_required_and_validated(self):
+        with self.assertRaises(bk.BackendError):
+            bk.build_backend({"kind": "local_tristate", "model_dir": "X"})
+        with self.assertRaises(bk.BackendError):
+            bk.build_backend({"kind": "local_tristate", "labels": ["a", "b"]})
+        with self.assertRaises(bk.BackendError):
+            bk.build_backend({"kind": "local_tristate", "model_dir": "X", "labels": ["a", "a"]})
+        with self.assertRaises(bk.BackendError):
+            bk.build_backend({"kind": "local_tristate", "model_dir": "X", "labels": ["only-one"]})
+
+    def test_verdict_uses_the_declared_order_not_config_names(self):
+        be = bk.build_backend({"kind": "local_tristate", "model_dir": "X",
+                               "labels": ["supports", "refutes", "insufficient"]})
+        be.predict = lambda premise, hypo: ("refutes", [0.1, 0.8, 0.1], ["supports", "refutes", "insufficient"])
+        v = be.verdict({"claim": "c", "evidence": [{"text": "e"}]})
+        self.assertEqual(v["relation"], "refutes")
+        self.assertEqual(v["order"], ["supports", "refutes", "insufficient"])
+        self.assertEqual(len(v["scores"]), 3)
+        self.assertEqual(v["status"], "completed")
+        self.assertEqual(v["evidence_ids"], [])
+
+    def test_importing_backends_needs_no_torch(self):
+        import importlib
+        import sys
+        saved = {k: v for k, v in sys.modules.items() if k in {"torch", "transformers"}}
+        importlib.reload(bk)
+        self.assertFalse({"torch", "transformers"} & set(sys.modules))
+        sys.modules.update(saved)
+
+
 class TaskStressTest(unittest.TestCase):
     PAIRS = os.path.join(HERE, "examples", "stress_tasks", "task_pairs.jsonl")
 

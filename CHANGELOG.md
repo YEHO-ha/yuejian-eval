@@ -292,3 +292,16 @@ Research-plugin integration + reproducibility hardening.
   refutes** (35/228 control false refutes), i.e. natural refutes .781 is a false-positive problem, not a
   detection problem. Next training should add numeric-consistency POSITIVES, not more contradiction rows.
 - 4 new tests (364 total) + 38th smoke gate; sample set shipped in examples.
+
+## 0.4.9 — 2026-12-23
+### `local_tristate` backend: any HF relation model, with the label order YOU declare (W20)
+- New backend kind `{"kind": "local_tristate", "model_dir": ..., "labels": [...], "max_length": 384}`.
+  `labels` is required and must have 2 or 3 distinct names; decoding is **positional against that list**,
+  never `config.id2label` (that field is stale in several of our checkpoints and reading it by name once
+  produced a fake .375 collapse that was really .9583).
+- A model that emits a different number of logits than declared raises `BackendError` instead of quietly
+  taking the first N - verified on a real checkpoint ("produced 3 logits but 2 labels were declared").
+- Real-model verification on the Linux box: g25 driven through this backend reproduced the pipeline's stored
+  predictions on all 120 checked pairs (agreement 1.000, accuracy .8083); a second checkpoint (g33_numpos)
+  runs through the identical path (accuracy .8333).
+- 4 new tests (368 total) + 39th smoke gate.

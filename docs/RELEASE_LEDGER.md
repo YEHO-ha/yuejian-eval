@@ -227,3 +227,12 @@
 | 新增 | `tools/counterfactual_build.py`：`build`（数字扰动 / 方向翻转，成对 control+alter，方向翻转有"同一命题"护栏）+ `audit`（逐臂准确率、预测分布、**配对差 detection_gap_pp**） |
 | 实测（g25，CFEVER dev/test supports） | 数字·对照 .8289 / 数字·扰动 **.8246**（−0.4pp）；方向 8/8（n=8 仅示意）→ **模型会判矛盾**；真弱项是**正常数字句被误判 refutes（35/228=.153）** |
 | 科研含义 | 自然 refutes .781 是**误报问题**而非检测问题 → 下一批训练应加"数值一致性正例"，而不是继续造矛盾样本 |
+## 0.4.9 — 2026-12-23（local_tristate：任意 HF 关系模型接入，标签序必须自己声明）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.4.9 |
+| 单元测试 | **368 passed**；smoke **39 门** |
+| 新增 | 后端 `local_tristate`：`{"kind":"local_tristate","model_dir":...,"labels":[...],"max_length":384}`，`labels` 必须给 2 或 3 个不重名标签，**按位置序解码**（绝不用 `config.id2label`） |
+| 护栏 | logits 数与声明标签数不符直接 `BackendError`，实测真权重报 "produced 3 logits but 2 labels were declared"，不会静默取前 N 个 |
+| 真模型验证 | Linux 上 g25 走该后端复现管线已存预测 **120/120 一致、acc .8083**；另一权重 g33_numpos 同路径 acc .8333 |
