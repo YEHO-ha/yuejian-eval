@@ -143,6 +143,7 @@ Real measured evidence for all of the above lives in [docs/CASE_STUDIES.md](docs
 | `service_pipeline.py` | 端到端：概率→自动归档/人工划分→抽检计划→各策略（采信/抽检/整批重审）期望准确率；**`--mode binary`** 先丢弃 insufficient 并归一化 sup/ref（二分类任务口径）。 |
 | `slot_features.py` | 事实槽位一致性表面特征：claim 数字缺失数 + 字符 bigram 覆盖率（可解释、免训练）。 |
 | `archive_sweep.py` | 自动归档阈值扫描：覆盖率–准确率前沿 + 达标准确率下的最大覆盖（binary/argmax 两种解码）。 |
+| `compare_models.py` | 多模型并排比较（acc/macro-F1/各类召回/自动归档覆盖与准确率），支持 binary、先验校正；用于 g22/g25 这类「场景选型」。 |
 | `rule_select.py` | 带规则/标签化版本记录（修訂次數/其他地區·本區/仍然有效·失效）确定性选适用记录（`--filter`）。 |
 | `regression_summary.py` | 汇总多组版本回归为表。 |
 | `quickstart_check.py` / `check_examples.py` | 上手自检、示例完整性检查。 |
