@@ -61,3 +61,24 @@ Two classes of checkpoints exist; pick the right `--label-order`:
 | g10 zh-canto mixed (mDeBERTa) | trustworthy entail/neutral/contradiction | `[supports, insufficient, refutes]` | `--label-order auto` |
 
 `--label-order auto` derives positional order from config **names** (verified: q15/mixed CLI acc matches offline). It is **wrong** for stale-config v4/v5 (auto gives acc .333 vs .97 with explicit positional). The CLI default is positional, which is the safe choice for v4/v5.
+
+## 10. Additional checkpoints (r77–r86 registry)
+
+| checkpoint | data | role | label-order |
+|---|---|---|---|
+| g09 mixed (D40K canto only) | D40K 2081 | canto insuff specialist (collapses on zh) | `auto` |
+| g10 zh-canto mixed | D40K 2081 + CFEVER 900 = 2981 | **best 3-class near-miss** (mixed-hard macro .9861±.0038, n348) | `auto` |
+| g11 zh-canto + aug (long-pos/partial-neg) | 4562 | partial/long-evidence robust; zh insuff ↓.49 | `auto` |
+| g12 zh-canto + zh-insuff upsampled | 5162 | (negative) upsampling not the fix; zh insuff .41 | `auto` |
+| g13 zh-canto + long-insuff negatives | 5875 | partial .998±.003/long 1.0; zh insuff .464±.018 | `auto` |
+
+All mDeBERTa-v3 → `--label-order auto` (true order `[supports, insufficient, refutes]`).
+
+## 11. Multi-model composition (per-language routing)
+
+Single mixed model cannot be best on every language/metric at once (g10–g13). Recommended **service-level composition** (`tools/compose.py`, `examples/compose_demo`):
+- Chinese → q15-family (zh insuff/relation strong); Cantonese → g10/g11-family (canto insuff/aggregation strong).
+- Route by sample `lang`; `--lang-map zh=zh,yue=yue [--lang-key lang] [--default model]`.
+- Real demo (q15 zh + g11 canto, n=488): acc **.9201**, macro .8301, insuff F1 **.9739**, missing 0.
+- Do **not** add class-level/score stacking (V7 DROP: decision bias, overfits); keep one model per language.
+- Controlled synthetic only; not a claim of beyond-native ability or Cantonese qualification.
