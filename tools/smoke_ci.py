@@ -543,6 +543,18 @@ def main():
     print(f"PASS local_tristate labels={_tri.capabilities()['labels']} binary={_bi.capabilities()['labels']} "
           f"rejected_bad={_bad}")
 
+    # --- gate: a post-hoc rule needs real flips on a holdout, not a one-row gain on the fit split ---
+    import decision_rule as _dr
+    _rows = _dr._load(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                   "examples", "stress_tasks", "numeric_rule_rows_600.jsonl"))
+    _fit = [r for r in _rows if "dev" in str(r.get("source"))]
+    _hold = [r for r in _rows if "test" in str(r.get("source"))]
+    _ft, _ht = _dr.sweep(_fit, [0.3]), _dr.sweep(_hold, [0.3])
+    _aud = _dr.audit(_ft, _ht)
+    assert _aud["promote"] is False, _aud
+    print(f"PASS decision_rule fit_acc={_aud['fit_accuracy']} net={_aud['fit_net']} "
+          f"holdout_acc={_aud['holdout_accuracy']} net={_aud['holdout_net']} promote=False")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

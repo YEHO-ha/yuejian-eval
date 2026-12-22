@@ -236,3 +236,12 @@
 | 新增 | 后端 `local_tristate`：`{"kind":"local_tristate","model_dir":...,"labels":[...],"max_length":384}`，`labels` 必须给 2 或 3 个不重名标签，**按位置序解码**（绝不用 `config.id2label`） |
 | 护栏 | logits 数与声明标签数不符直接 `BackendError`，实测真权重报 "produced 3 logits but 2 labels were declared"，不会静默取前 N 个 |
 | 真模型验证 | Linux 上 g25 走该后端复现管线已存预测 **120/120 一致、acc .8083**；另一权重 g33_numpos 同路径 acc .8333 |
+## 0.5.0 — 2026-12-23（decision_rule：事后规则必须过留出集，一行收益不作数）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.5.0 |
+| 单元测试 | **372 passed**；smoke **40 门** |
+| 新增 | `tools/decision_rule.py`：`sweep`（内置 `revert_low_margin`：pred=refutes 且"数字旗标"成立且 top1 边际 < tau → 取次优）/ `apply` / `audit` |
+| 关键护栏 | 表格逐条报 **fired/fixed/broke/net**；`audit()` 在留出集净收益 <3 条时**拒绝晋级**（"too few flips to trust"） |
+| 实测（600 对） | dev 选 tau=.30 看似 +0.25pp，实为**1 条**样本（412 条只触发 3 条）；test 188 页 **−0.53pp**（触发 3 条、净 −1）→ 第八个机制关闭 |

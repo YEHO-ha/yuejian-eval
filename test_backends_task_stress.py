@@ -737,6 +737,64 @@ class CounterfactualBuildTest(unittest.TestCase):
         self.assertEqual(rep["paired_gap"]["number"]["detection_gap_pp"], -50.0)
 
 
+class DecisionRuleTest(unittest.TestCase):
+    """A rule that rewrites one row must never be blessed by accuracy alone."""
+
+    def setUp(self):
+        import decision_rule as dr
+        self.dr = dr
+
+    def test_numeric_flag_needs_a_shared_numeral(self):
+        dr = self.dr
+        self.assertTrue(dr.numeric_flag("產量超過190億隻", "統計顯示超過190億隻"))
+        self.assertTrue(dr.numeric_flag("增長三成", "增長三成。"))
+        self.assertFalse(dr.numeric_flag("產量很高", "統計顯示很高"))
+        self.assertFalse(dr.numeric_flag("超過190億隻", "沒有提到數字"))
+
+    def test_revert_only_fires_on_target_label_low_margin_and_numeric(self):
+        dr = self.dr
+        row = {"pred": "refutes", "order": ["supports", "refutes", "insufficient"],
+               "probs": [0.45, 0.5, 0.05], "claim": "超過190億隻", "evidence": [{"text": "超過190億隻"}]}
+        pred, fired = dr.revert_low_margin(row, 0.3)
+        self.assertEqual((pred, fired), ("supports", True))
+        # margin above tau -> untouched
+        pred2, fired2 = dr.revert_low_margin(row, 0.01)
+        self.assertEqual((pred2, fired2), ("refutes", False))
+        # not numeric -> untouched
+        row2 = dict(row, claim="很高", evidence=[{"text": "很高"}])
+        self.assertEqual(dr.revert_low_margin(row2, 0.9), ("refutes", False))
+        # wrong target label -> untouched
+        row3 = dict(row, pred="insufficient", probs=[0.05, 0.45, 0.5])
+        self.assertEqual(dr.revert_low_margin(row3, 0.9), ("insufficient", False))
+
+    def test_sweep_counts_fixed_broke_net(self):
+        dr = self.dr
+        rows = [
+            {"gold": "supports", "pred": "refutes", "order": ["supports", "refutes", "insufficient"],
+             "probs": [0.4, 0.55, 0.05], "claim": "190", "evidence": "190"},   # flip fixes it
+            {"gold": "refutes", "pred": "refutes", "order": ["supports", "refutes", "insufficient"],
+             "probs": [0.47, 0.5, 0.03], "claim": "190", "evidence": "190"},   # flip breaks it
+        ]
+        table = dr.sweep(rows, taus=[0.2])
+        self.assertEqual(table[0]["tau"], 0.0)
+        self.assertEqual(table[0]["accuracy"], 0.5)
+        self.assertEqual((table[1]["fixed"], table[1]["broke"], table[1]["net"]), (1, 1, 0))
+
+    def test_audit_refuses_a_one_row_gain(self):
+        dr = self.dr
+        fit = [{"tau": 0.0, "accuracy": 0.80, "net": 0, "n": 100},
+               {"tau": 0.3, "accuracy": 0.81, "net": 1, "n": 100}]
+        hold = [{"tau": 0.0, "accuracy": 0.80, "net": 0, "n": 188},
+                {"tau": 0.3, "accuracy": 0.7979, "net": -1, "n": 188}]
+        rep = dr.audit(fit, hold)
+        self.assertFalse(rep["promote"])
+        self.assertIn("do not promote", rep["verdict"])
+        # a genuinely supported rule (>=3 net flips on holdout) is promoted
+        hold2 = [{"tau": 0.0, "accuracy": 0.80, "net": 0, "n": 188},
+                 {"tau": 0.3, "accuracy": 0.82, "net": 4, "n": 188}]
+        self.assertTrue(dr.audit(fit, hold2)["promote"])
+
+
 class PowerSetTest(unittest.TestCase):
     """600 pairs (dev+test pages): n big enough that a 4pp effect is ~2.5 SE, not 1 SE."""
 

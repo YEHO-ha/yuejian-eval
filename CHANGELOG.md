@@ -305,3 +305,15 @@ Research-plugin integration + reproducibility hardening.
   predictions on all 120 checked pairs (agreement 1.000, accuracy .8083); a second checkpoint (g33_numpos)
   runs through the identical path (accuracy .8333).
 - 4 new tests (368 total) + 39th smoke gate.
+
+## 0.5.0 — 2026-12-23
+### `tools/decision_rule.py`: post-hoc rules must survive a holdout, not a one-row gain (W21)
+- `sweep ROWS.jsonl [--fit dev --holdout test] [--taus ...]` evaluates the built-in rule
+  (`revert_low_margin`: if the model says `refutes`, the pair is numeric - a numeral appears in BOTH claim and
+  evidence - and the top-1 margin is below tau, use the runner-up instead).
+- Every row of the table reports **fired / fixed / broke / net**, not just accuracy. `audit()` refuses to
+  promote a rule whose holdout net gain is under 3 rows: `do not promote: tau=0.300 holdout net=-1 (needs >=3)
+  acc -0.53pp on n=188 - too few flips to trust`.
+- Measured on the 600-pair set: the dev-selected tau=.30 looked like +0.25pp but that was **one** row
+  (3 fired of 412); on the 188 test pages it went **-0.53pp** (3 fired, net -1). Eighth mechanism closed.
+- 4 new tests (372 total) + 40th smoke gate; rows shipped as `examples/stress_tasks/numeric_rule_rows_600.jsonl`.
