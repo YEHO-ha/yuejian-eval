@@ -298,6 +298,18 @@ def main():
     assert xrep["delta_pp"] < 0 and xrep["asymmetry"] == 1, xrep
     print(f"PASS xling_probe delta={xrep['delta_pp']}pp asym={xrep['asymmetry']}")
 
+    # W03 gate: shipped stress set must validate, and scoring must keep a fixed denominator
+    from tools import stress_kit as sk_mod
+    pairs_path = ROOT / "examples" / "stress_w03" / "stress_w03_pairs.jsonl"
+    pairs = sk_mod.load_pairs(pairs_path)
+    ok, vrep = sk_mod.validate(pairs)
+    assert ok, vrep["problems"]
+    probe = [{"id": p["id"], "relation": p["expected_probe"]} for p in pairs[:-1]]
+    srep = sk_mod.score(pairs, probe)
+    assert srep["n_pairs"] == len(pairs) and srep["unknown"] == 1, srep
+    assert all(r["n"] >= 5 for r in srep["per_category"]), srep
+    print(f"PASS stress_kit pairs={vrep['n_pairs']} cats={len(vrep['per_category'])} unknown={srep['unknown']}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 
