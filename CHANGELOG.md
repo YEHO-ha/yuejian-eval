@@ -374,3 +374,15 @@ Research-plugin integration + reproducibility hardening.
   evidence, supports with numbers absent from evidence). Measured precision ~10%: 86 of 600 flagged, 10 read by
   hand, 9 were legitimate paraphrase - **never auto-delete rows with this**.
 - 9 new tests (402 total), 44th smoke gate, `docs/AUDIT.md` documents both the usage and the measured caveats.
+
+## 0.5.5 — 2026-12-23
+### `tools/review_pack.py`: measured numbers and the must-not-claim list on one offline page
+- Builds `review_pack.json` + `review_pack.html` (no external assets, no scripts) from whatever is available:
+  service routing from a probability dump, blind-pilot status (present / item count / leak check / not yet
+  annotated / 80-item kappa plan), and the difficulty-audit verdict.
+- Carries a **hard-coded unverified inventory** as data - G5 expert gold blank, Cantonese tristate pass = 0,
+  natural-domain R09 BLOCKED, "beyond a native LLM" not claimable, not on PyPI, macOS unverified - plus the nine
+  falsified mechanisms, so a demo cannot silently round tooling up into capability.
+- Every number is paired with the exact reproduce command; a test asserts the warning and the reproduce section
+  survive (a review pack without its warning is worse than none).
+- 7 new tests (409 total), 45th smoke gate, `docs/REVIEW_PACK.md` documents the rules.

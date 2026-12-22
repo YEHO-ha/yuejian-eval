@@ -627,6 +627,16 @@ def main():
     assert _df.signals(_dp[2])["numbers_missing_from_evidence"] == ["500"]
     print(f"PASS difficulty n={_dg['n']} verdict_ok={('verdict' in _dg)} signals={len(_sc['signals'])}")
 
+    # --- gate: the review pack keeps measured numbers next to the must-not-claim list ---
+    import review_pack as _rp
+    _pack = _rp.build(probs_path=os.path.join("examples", "stress_tasks", "probs600.jsonl"))
+    _html = _rp.to_html(_pack)
+    assert _pack["sections"]["routing"]["n"] == 600, _pack["sections"]["routing"]
+    assert len(_pack["unverified"]) >= 6 and len(_pack["falsified_mechanisms"]) >= 9, _pack
+    assert "不得超出这两张表" in _html and "复现命令" in _html, "review pack lost its warning or reproduce section"
+    print(f"PASS review_pack n={_pack['sections']['routing']['n']} "
+          f"unverified={len(_pack['unverified'])} falsified={len(_pack['falsified_mechanisms'])} html=ok")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 
