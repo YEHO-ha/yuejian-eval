@@ -122,6 +122,14 @@ def main():
     assert ppreds["b"] == "refutes", "prior_adjust failed to flip over-abstained sample b"
     print(f"PASS prior_adjust n={pm['n']} acc={pm['accuracy']:.4f}")
 
+    # data-audit gate: duplicate/missing/length report on shipped samples
+    from tools.audit_data import audit as au_audit, _load as au_load
+    arep = au_audit(au_load(EX / "samples.jsonl"))
+    assert arep["n"] == EXPECT_N, f"audit n={arep['n']}"
+    assert arep["duplicate_id_count"] == 0, f"audit dup ids={arep['duplicate_ids']}"
+    assert arep["text_len"]["mean"] > 0, "audit missing text length"
+    print(f"PASS data_audit n={arep['n']} dup=0 imbalanced={arep['imbalanced']}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

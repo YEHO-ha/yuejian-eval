@@ -2,6 +2,10 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.3.3 — 2026-12-22
+### Data audit tool
+- `tools/audit_data.py`: duplicate ids, missing fields, label balance/imbalance, evidence-length stats, near-duplicate (3-gram signature) detection, one-line `verdict`; handles `evidence` as string or list-of-{text}. `test_audit_data` (6 tests). `tools/smoke_ci.py` gains a **data-audit gate** (8 gates total).
+
 ## 0.3.2 — 2026-12-22
 ### Scenario switching docs + CI gates
 - README: new "Scenario switching" section (binary / tristate / truncated / multi-language) mapping each regime to `prior_adjust` / `quality_route` / `compose`.
