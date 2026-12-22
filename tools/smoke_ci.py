@@ -609,6 +609,24 @@ def main():
         import shutil as _sh
         _sh.rmtree(_td, ignore_errors=True)
 
+    # --- gate: difficulty grading must refuse to claim tiers it cannot support ---
+    import difficulty as _df
+    _dp = [{"id": "d1", "claim": "甲2023年營收100億", "evidence": [{"text": "甲2023年營收100億。"}],
+            "expected": "supports", "shape": "qa_short", "source": "dev"},
+           {"id": "d2", "claim": "乙裁員", "evidence": [{"text": "今日天氣晴朗。"}],
+            "expected": "insufficient", "shape": "qa_short", "source": "dev"},
+           {"id": "d3", "claim": "丙投資500億", "evidence": [{"text": "丙投資300億。"}],
+            "expected": "refutes", "shape": "table_kv", "source": "dev"}]
+    _dpr = [{"id": "d1", "order": ["supports", "refutes", "insufficient"], "probs": [0.9, 0.05, 0.05]},
+            {"id": "d2", "order": ["supports", "refutes", "insufficient"], "probs": [0.4, 0.35, 0.25]},
+            {"id": "d3", "order": ["supports", "refutes", "insufficient"], "probs": [0.2, 0.7, 0.1]}]
+    _dg = _df.grade(_dp, _dpr, tiers=3)
+    _sc = _df.screen(_dp, _dpr, split="dev")
+    assert "verdict" in _dg and _dg["n"] == 3, _dg
+    assert _sc["n"] == 3 and "ranked" in _sc, _sc
+    assert _df.signals(_dp[2])["numbers_missing_from_evidence"] == ["500"]
+    print(f"PASS difficulty n={_dg['n']} verdict_ok={('verdict' in _dg)} signals={len(_sc['signals'])}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

@@ -360,3 +360,17 @@ Research-plugin integration + reproducibility hardening.
 - `--split dev` keeps test untouched so it stays a clean final check set.
 - 8 new tests (393 total), 43rd smoke gate (`PASS pilot_pack blind=True gold=1 unresolved=1`),
   `docs/ANNOTATION_PROTOCOL.md` section 10 documents the workflow and restates: no real annotation yet, so G5 is blank.
+
+## 0.5.4 — 2026-12-23
+### `tools/difficulty.py`: difficulty grading and label-noise triage, with the measurement that says don't use them
+- `grade`: scores items on sentence count, evidence/claim length, claim-evidence trigram overlap and
+  "claim numbers missing from the evidence", cuts tiers, and - when predictions are supplied - reports accuracy
+  per tier plus a `verdict`. On the 600-pair set: easy .8850 / mid .7550 / hard .7750, **not monotone**, verdict
+  "grading NOT supported". So the tier names are not a difficulty claim and not a queue key.
+- `screen --split dev|test`: splits each signal at its median and reports the accuracy gap, so a signal has to
+  survive a held-out split before you believe it. Measured: dev ranks sentence count (-11.1pp) and overlap
+  (-10.7pp) top, test flips sentence count to +5.1pp; only "longer text is slightly harder" keeps its sign.
+- `suspects`: label-noise candidates (supports with no content overlap, insufficient with near-identical
+  evidence, supports with numbers absent from evidence). Measured precision ~10%: 86 of 600 flagged, 10 read by
+  hand, 9 were legitimate paraphrase - **never auto-delete rows with this**.
+- 9 new tests (402 total), 44th smoke gate, `docs/AUDIT.md` documents both the usage and the measured caveats.
