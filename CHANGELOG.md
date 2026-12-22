@@ -411,3 +411,14 @@ Research-plugin integration + reproducibility hardening.
   .9333 @ 35% in Chinese), so no auto-archive rule should be shipped for it.
 - 8 new tests (419 total), 47th smoke gate asserts the tool is *allowed* to report "no usable band",
   `docs/LANG_CALIB.md` records the discipline; dev fixture ships in the wheel.
+
+## 0.5.8 — 2026-12-23
+### `tools/paired_test.py`: same items, two sides, one honest difference
+- Two accuracy numbers reported side by side can differ by noise or by sample difficulty. This tool aligns two
+  probability dumps by `id`, then reports accuracy per side and the paired difference, an exact two-sided McNemar
+  test on discordant pairs, a paired bootstrap CI over items, and a label-shift table that locates the gap.
+- Measured on the real Cantonese set (360 items, same model, same evidence, Chinese vs Cantonese claim): .7194 vs
+  .6806, paired difference +3.89pp, 95% CI [0.83, 7.22]pp, McNemar b=25/c=11 p=.0288; shifts concentrate on
+  refutes->insufficient (11) and refutes->supports (9), i.e. the damage lands on refutation detection.
+- 9 new tests (428 total), 48th smoke gate pins the paired direction and significance,
+  `docs/PAIRED_TEST.md` records the discipline (alignment required, exact test, no CI borrowing across models).

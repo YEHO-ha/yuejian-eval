@@ -673,6 +673,23 @@ def main():
               f"holdout@{_rep['holdout_at_dev_best']['tau']}={_rep['holdout_at_dev_best']['auto_n']}"
               f"@{_rep['holdout_at_dev_best']['auto_acc']} chosen=none")
 
+    # --- gate: paired comparison must use the same items, not two unrelated accuracy numbers ---
+    import paired_test as _pt
+    _zh = _yq = None
+    for _base in ("examples/canto_legal", os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "canto_legal")):
+        _a = os.path.join(_base, "canto_test360_zh_probs.jsonl")
+        _b = os.path.join(_base, "canto_test360_probs.jsonl")
+        if os.path.exists(_a) and os.path.exists(_b):
+            _zh, _yq = _a, _b
+            break
+    if _zh:
+        _pr = _pt.compare(_pt._load(_zh), _pt._load(_yq), boot=400, name_a="zh", name_b="yue")
+        assert _pr["n"] == 360, _pr["n"]
+        assert _pr["acc"]["zh"] > _pr["acc"]["yue"], _pr["acc"]
+        assert _pr["mcnemar"]["p"] < 0.10, _pr["mcnemar"]
+        print(f"PASS paired_test n={_pr['n']} zh={_pr['acc']['zh']} yue={_pr['acc']['yue']} "
+              f"diff={_pr['diff']} mcnemar_p={_pr['mcnemar']['p']}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

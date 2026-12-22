@@ -310,3 +310,12 @@
 | 新增 | `tools/lang_calib.py`（温度拟合/扫描/预声明规则/holdout 判定）+ `docs/LANG_CALIB.md` + dev 样本随包 |
 | 实测（粤语 g18） | T\*=1.35；dev 最优带 31 条/31%@**.8387**；规则(.90&≥10) **无法满足→chosen=null**；dev 最优带 holdout **89/24.7%@.8539**；ECE dev .0805/holdout .0634 |
 | 结论 | 粤语无 ≥.90 置信带（~.85@~25% vs 中文 .9333@35%，差约 7pp）⇒ **粤语不上自动归档规则**；粤语三态合格仍 0 |
+## 0.5.8 — 2026-12-23（paired_test：同题配对检验，修正跨语言差距被夸大 8.5pp）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.5.8 |
+| 单元测试 | **428 passed**；smoke **48 门** |
+| 新增 | `tools/paired_test.py`（按 id 对齐/McNemar 精确检验/配对 bootstrap CI/预测位移表）+ `docs/PAIRED_TEST.md` + 中文侧样本随包 |
+| 实测 | 同 360 题同模型：中文声称 **.7194** vs 粤语 **.6806**，配对差 **+3.89pp**（95% CI [0.83,7.22]），McNemar b25/c11 **p=.0288**；位移集中 refutes→insuff 11、refutes→supports 9 |
+| 意义 | 两列数字（.8050 vs .6806）把差距夸大了 ~8.5pp；**译写税真实值 ≈4pp，伤害集中在 refutes 判定** |
