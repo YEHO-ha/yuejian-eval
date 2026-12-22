@@ -422,3 +422,14 @@ Research-plugin integration + reproducibility hardening.
   refutes->insufficient (11) and refutes->supports (9), i.e. the damage lands on refutation detection.
 - 9 new tests (428 total), 48th smoke gate pins the paired direction and significance,
   `docs/PAIRED_TEST.md` records the discipline (alignment required, exact test, no CI borrowing across models).
+
+## 0.5.9 — 2026-12-23
+### `paired_test --equal-coverage`: abstention is not a free lunch
+- `compare_equal_coverage()` reports three numbers together: full-set accuracy with abstention counted wrong (the
+  operating point a user feels), each side's coverage, and accuracy on jointly answered items (the fair
+  discrimination comparison). A model that abstains can otherwise post a high accuracy on the subset it answers.
+- Measured on the W30 Cantonese arms: baseline tristate .6806 over all 360 versus a binary fine-tuned arm .8583,
+  but on the 297 jointly answered items .8249 versus .8687 - so ~13.4 of the 17.8 points were the removal of the
+  abstain option, and the genuine discrimination gain is 4.4pp (p=.035). Pinned by a smoke gate so no report can
+  quote the headline gain without the equal-coverage number beside it.
+- 3 new tests (431 total), 49th smoke gate, docs/PAIRED_TEST.md carries the table.

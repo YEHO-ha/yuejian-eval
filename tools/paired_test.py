@@ -73,6 +73,33 @@ def paired_bootstrap(correct_a, correct_b, boot=5000, seed=7):
     return {"mean_diff": round(mean, 4), "ci": [round(lo, 4), round(hi, 4)], "boot": boot, "seed": seed}
 
 
+def abstained(recs, abstain_label="insufficient"):
+    """Ids where a side refuses to answer. Tristate models abstain by predicting `insufficient`."""
+    return {i for i, r in recs.items() if pred(r) == abstain_label}
+
+
+def compare_equal_coverage(a, b, boot=5000, seed=7, name_a="A", name_b="B", abstain_label="insufficient"):
+    """Compare only on the items where NEITHER side abstains, and report each side's coverage.
+
+    Why this exists: a model allowed to abstain can post a high accuracy over the items it answers, while another
+    model answers everything and gets judged on all of them. Comparing their headline accuracies then rewards
+    abstention. This puts both sides on the same items and states the coverage each one buys.
+    """
+    ids = align(a, b)
+    if not ids:
+        return {"error": "no shared ids", "n": 0}
+    abst_a, abst_b = abstained(a, abstain_label), abstained(b, abstain_label)
+    common = [i for i in ids if i not in abst_a and i not in abst_b]
+    full = compare(a, b, boot, seed, name_a, name_b)
+    sub = compare({i: a[i] for i in common}, {i: b[i] for i in common}, boot, seed, name_a, name_b) \
+        if common else {"n": 0}
+    return {"n": len(ids), "n_equal_coverage": len(common),
+            "coverage": {name_a: round((len(ids) - len(abst_a)) / len(ids), 4),
+                         name_b: round((len(ids) - len(abst_b)) / len(ids), 4)},
+            "full": full, "equal_coverage": sub,
+            "note": "`full` counts abstention as a wrong answer; `equal_coverage` compares only jointly answered items"}
+
+
 def compare(a, b, boot=5000, seed=7, name_a="A", name_b="B"):
     ids = align(a, b)
     if not ids:
@@ -110,9 +137,13 @@ def main(argv=None):
     ap.add_argument("--name-b", default="B")
     ap.add_argument("--boot", type=int, default=5000)
     ap.add_argument("--seed", type=int, default=7)
+    ap.add_argument("--equal-coverage", action="store_true", help="also compare only on jointly answered items")
     ap.add_argument("--out", default=None)
     ns = ap.parse_args(argv)
-    rep = compare(_load(ns.a), _load(ns.b), ns.boot, ns.seed, ns.name_a, ns.name_b)
+    if ns.equal_coverage:
+        rep = compare_equal_coverage(_load(ns.a), _load(ns.b), ns.boot, ns.seed, ns.name_a, ns.name_b)
+    else:
+        rep = compare(_load(ns.a), _load(ns.b), ns.boot, ns.seed, ns.name_a, ns.name_b)
     if ns.out:
         with open(ns.out, "w", encoding="utf-8") as fh:
             json.dump(rep, fh, ensure_ascii=False, indent=2)

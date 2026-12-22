@@ -690,6 +690,24 @@ def main():
         print(f"PASS paired_test n={_pr['n']} zh={_pr['acc']['zh']} yue={_pr['acc']['yue']} "
               f"diff={_pr['diff']} mcnemar_p={_pr['mcnemar']['p']}")
 
+    # --- gate: abstention must not be scored as a free lunch (equal-coverage comparison) ---
+    import paired_test as _pt2
+    _arm = None
+    for _base in ("examples/canto_legal", os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "canto_legal")):
+        _cand = os.path.join(_base, "canto_test360_g34arm_probs.jsonl")
+        _bsl = os.path.join(_base, "canto_test360_probs.jsonl")
+        if os.path.exists(_cand) and os.path.exists(_bsl):
+            _arm = (_bsl, _cand)
+            break
+    if _arm:
+        _ec = _pt2.compare_equal_coverage(_pt2._load(_arm[0]), _pt2._load(_arm[1]), boot=400,
+                                          name_a="baseline", name_b="arm")
+        assert _ec["n_equal_coverage"] == 297, _ec["n_equal_coverage"]
+        assert abs(_ec["full"]["diff"]) > 0.15, _ec["full"]["diff"]
+        assert abs(_ec["equal_coverage"]["diff"]) < 0.08, _ec["equal_coverage"]["diff"]
+        print(f"PASS equal_coverage n={_ec['n']} full_diff={_ec['full']['diff']:.4f} "
+              f"equal_cov_diff={_ec['equal_coverage']['diff']:.4f}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

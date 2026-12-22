@@ -80,6 +80,43 @@ class CompareTest(unittest.TestCase):
         self.assertEqual(rep["n"], 0)
 
 
+class EqualCoverageTest(unittest.TestCase):
+    def test_abstention_is_not_a_free_lunch(self):
+        # A answers everything correctly; B answers 2 of 3, correctly, and abstains on the hard one.
+        # Headline accuracy on answered items favours B, but only A actually covers the item.
+        a = {"1": _rec("1", "supports", "supports"), "2": _rec("2", "refutes", "refutes"),
+             "3": _rec("3", "supports", "supports")}
+        b = {"1": _rec("1", "supports", "supports"), "2": _rec("2", "refutes", "refutes"),
+             "3": _rec("3", "supports", "insufficient")}
+        rep = pt.compare_equal_coverage(a, b, boot=200, name_a="answers_all", name_b="abstains")
+        self.assertEqual(rep["n"], 3)
+        self.assertEqual(rep["n_equal_coverage"], 2)
+        self.assertEqual(rep["coverage"]["answers_all"], 1.0)
+        self.assertAlmostEqual(rep["coverage"]["abstains"], 0.6667, places=3)
+        self.assertEqual(rep["equal_coverage"]["n"], 2)
+        self.assertIn("abstention as a wrong answer", rep["note"])
+
+    def test_equal_coverage_keeps_only_shared_items(self):
+        a = {str(i): _rec(str(i), "supports", "supports") for i in range(4)}
+        b = {str(i): _rec(str(i), "supports", "supports") for i in range(4)}
+        rep = pt.compare_equal_coverage(a, b, boot=100)
+        self.assertEqual(rep["n_equal_coverage"], 4)
+        self.assertEqual(rep["equal_coverage"]["diff"], 0.0)
+
+    def test_real_arm_gain_is_mostly_abstention_removal(self):
+        """The measured W30 fact, pinned: full-360 gain is large, equal-coverage gain is modest."""
+        yue = os.path.join(HERE, "examples", "canto_legal", "canto_test360_g34arm_probs.jsonl")
+        if not (os.path.exists(YUE) and os.path.exists(yue)):
+            self.skipTest("W30 arm dump not present")
+        rep = pt.compare_equal_coverage(pt._load(YUE), pt._load(yue), boot=500,
+                                        name_a="baseline", name_b="yue_arm")
+        self.assertEqual(rep["n_equal_coverage"], 297)
+        self.assertAlmostEqual(rep["full"]["acc"]["baseline"], 0.6806, places=3)
+        self.assertAlmostEqual(rep["equal_coverage"]["acc"]["baseline"], 0.8249, places=3)
+        self.assertGreater(rep["full"]["diff"] * -1, 0.15)          # >15pp headline
+        self.assertLess(rep["equal_coverage"]["diff"] * -1, 0.08)   # <8pp at equal coverage
+
+
 class CliTest(unittest.TestCase):
     def test_cli_writes_report(self):
         if not os.path.exists(ZH):
