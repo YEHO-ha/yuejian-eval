@@ -464,6 +464,57 @@ class AggregateAuditTest(unittest.TestCase):
         self.assertEqual(max(seen), 3)
 
 
+class ExportProbsTest(unittest.TestCase):
+    """The bridge from a stress run to the service pipeline must not invent confidence."""
+
+    DIR = os.path.join(HERE, "examples", "stress_tasks")
+
+    def _data(self):
+        pairs = ts._load(os.path.join(self.DIR, "task_pairs_600.jsonl"))
+        preds = {r["id"]: r for r in ts._load(os.path.join(self.DIR, "task_preds_600_g25s17.jsonl"))}
+        return pairs, preds
+
+    def test_export_shape_and_coverage(self):
+        pairs, preds = self._data()
+        rows, dropped = ts.export_probs(pairs, preds)
+        self.assertEqual(len(rows), 600)
+        self.assertEqual(dropped, 0)
+        for r in rows[:5]:
+            self.assertEqual(set(r["order"]), {"supports", "refutes", "insufficient"})
+            self.assertEqual(len(r["probs"]), 3)
+            self.assertEqual(r["gold"], {"h600-001": "supports"}.get(r["id"], r["gold"]))
+            self.assertIn("shape", r)
+
+    def test_rows_without_scores_are_dropped_not_filled(self):
+        pairs = [{"id": "a", "expected": "supports", "task": "qa_short"},
+                 {"id": "b", "expected": "refutes", "task": "qa_short"}]
+        preds = {"a": {"id": "a", "status": "completed", "relation": "supports",
+                       "scores": [0.9, 0.05, 0.05], "order": ["supports", "refutes", "insufficient"]},
+                 "b": {"id": "b", "status": "failed"}}
+        rows, dropped = ts.export_probs(pairs, preds)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(dropped, 1)
+        self.assertEqual(rows[0]["id"], "a")
+
+    def test_order_survives_so_derived_models_decode_correctly(self):
+        pairs = [{"id": "x", "expected": "supports", "task": "qa_short"}]
+        # a binary model that reports its own order must not be reinterpreted positionally
+        preds = {"x": {"id": "x", "status": "completed", "relation": "supports",
+                       "scores": [0.2, 0.8], "order": ["refutes", "supports"]}}
+        rows, _ = ts.export_probs(pairs, preds)
+        self.assertEqual(rows[0]["order"], ["refutes", "supports"])
+        self.assertEqual(rows[0]["probs"], [0.2, 0.8])
+
+    def test_export_feeds_the_service_pipeline(self):
+        import service_pipeline as sp
+        pairs, preds = self._data()
+        rows, _ = ts.export_probs(pairs, preds)
+        rep = sp.run(rows, conf_min=0.80, margin_min=0.5)
+        self.assertEqual(rep["n"], 600)
+        self.assertGreater(rep["auto"]["coverage"], 0.5)
+        self.assertGreater(rep["auto"]["auto_acc"], rep["model_acc"])
+
+
 class PowerSetTest(unittest.TestCase):
     """600 pairs (dev+test pages): n big enough that a 4pp effect is ~2.5 SE, not 1 SE."""
 

@@ -63,6 +63,43 @@ def _ok(rec):
     return bool(rec) and rec.get("status", "completed") == "completed"
 
 
+def export_probs(pairs, preds):
+    """Convert a task-stress run into the probability dump the service pipeline consumes.
+
+    Row out: {"id", "order", "probs", "gold"?, "shape"}. `order` is taken from the prediction when it
+    is present (so a model's real label order survives), otherwise the canonical tristate order.
+    Rows without a completed score vector are dropped and counted - never silently zero-filled.
+    """
+    out, dropped = [], 0
+    for p in pairs:
+        rec = preds.get(p["id"])
+        scores = rec.get("scores") if isinstance(rec, dict) else None
+        if isinstance(scores, str):
+            try:
+                scores = json.loads(scores)
+            except Exception:
+                scores = None
+        if not (isinstance(scores, list) and len(scores) in (2, 3)
+                and all(isinstance(x, (int, float)) for x in scores)):
+            dropped += 1
+            continue
+        order = rec.get("order")
+        if isinstance(order, str):
+            try:
+                order = json.loads(order.replace("'", '"'))
+            except Exception:
+                order = None
+        if not (isinstance(order, list) and len(order) == len(scores)):
+            order = LABELS[:len(scores)]
+        row = {"id": p["id"], "order": list(order), "probs": [float(x) for x in scores]}
+        if p.get("expected"):
+            row["gold"] = p["expected"]
+        if p.get("shape") or p.get("task"):
+            row["shape"] = p.get("shape") or p.get("task")
+        out.append(row)
+    return out, dropped
+
+
 def score(pairs, preds):
     """Per-task accuracy, fixed denominator, unknown/failed explicit, plus confusion by expected label."""
     out = {"n": len(pairs), "unknown": 0, "failed": 0, "correct": 0, "per_task": {}, "confusion": {}}
@@ -162,6 +199,17 @@ def main(argv=None):
             r["sigma"] = round((r["accuracy"] - base["accuracy"]) / (base["se_pp"] / 100), 2) if base["se_pp"] else None
         print(json.dumps({"pairs": pairs[0].get("id", "")[:0] or len(pairs), "rows": rows}, ensure_ascii=False, indent=2))
         return 0
+    if cmd == "export-probs":
+        # export-probs PAIRS PREDS OUT.jsonl  -> the dump tools/service_pipeline.py consumes
+        if len(argv) < 5:
+            print("export-probs needs PAIRS PREDS OUT")
+            return 2
+        rows, dropped = export_probs(pairs, {r["id"]: r for r in _load(argv[3])})
+        with open(argv[4], "w", encoding="utf-8") as fh:
+            for r in rows:
+                fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+        print(json.dumps({"n": len(rows), "dropped": dropped, "out": argv[4]}))
+        return 0 if rows else 1
     if cmd == "run":
         backend, out = None, None
         for i, a in enumerate(argv[3:]):

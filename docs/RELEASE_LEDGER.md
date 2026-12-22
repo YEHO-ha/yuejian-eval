@@ -191,3 +191,12 @@
 | 新增 | `test_packaging.py`：元数据齐备、版本三处一致、脚本入口可解析、`tools/data/**` 全部被 package-data 覆盖、核心工具在无 torch/transformers 环境可导入 |
 | 元数据 | 增加 keywords、Development Status/受众/MIT/Python3.10-3.12/AI 分类器、`[project.urls]`、`ml` 可选依赖（核心仍**零依赖**） |
 | 文档 | `docs/INSTALL.md`：离线安装、模型命令、平台状态（Windows py3.12 / Ubuntu py3.10.12 已验证；macOS 未验证·纯 Python 无扩展） |
+## 0.4.5 — 2026-12-23（export-probs + 服务端到端 smoke）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.4.5 |
+| 单元测试 | **353 passed**；smoke **35 门** |
+| 新增 | `task_stress.py export-probs PAIRS PREDS OUT`：压力测试分数 → 服务流水线概率文件；保留每条预测自己的 `order`、带 `gold`/`shape`、**无分数行直接丢弃而非补零** |
+| 实测（600 对，g25，conf .70） | 自动归档 73.0% @ .8699；人工 162 条(27%)+抽样 22 条；期望准确率 **.8050 → .8956**（全部返工上限 .9000）→ **30.7% 人工换 99.5% 返工收益** |
+| 冲突队列实测 | 规则队列命中错误 .145、低置信队列 .658 → 规则只作排序，置信度才是主键（复现 r190 口径） |

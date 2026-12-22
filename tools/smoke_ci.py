@@ -476,6 +476,18 @@ def main():
     print(f"PASS aggregate_audit n={_arep['n']} concat={_arep['arms']['concat']['accuracy']} "
           f"vote={_arep['arms']['vote']['accuracy']} delta={_arep['delta_concat_minus_vote_pp']}pp")
 
+    # --- gate: export task-stress prediction scores into the service pipeline and run it ---
+    import service_pipeline as _sp
+    import task_stress as _ts
+    _prow, _drop = _ts.export_probs(_pairs, {r["id"]: r for r in _preds})
+    assert len(_prow) == 600 and _drop == 0, (len(_prow), _drop)
+    _prep = _sp.run(_prow, conf_min=0.80, margin_min=0.5)
+    assert _prep["n"] == 600, _prep["n"]
+    assert _prep["auto"]["coverage"] > 0.5, _prep["auto"]
+    assert _prep["auto"]["auto_acc"] > _prep["model_acc"], _prep
+    print(f"PASS service_e2e coverage={_prep['auto']['coverage']} auto_acc={_prep['auto']['auto_acc']} "
+          f"model_acc={_prep['model_acc']} detect_rework={_prep['strategies']['detect_then_rework']}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

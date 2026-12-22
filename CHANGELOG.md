@@ -235,3 +235,17 @@ Research-plugin integration + reproducibility hardening.
 - `docs/INSTALL.md`: offline quick start, model-backed commands, per-platform status table (Windows 10/11 py3.12
   and Ubuntu 22.04 py3.10.12 verified; macOS not verified - no hardware, pure-Python wheel), packaging guarantees,
   uninstall notes.
+
+## 0.4.5 — 2026-12-23
+### `task_stress.py export-probs` + service end-to-end smoke (W16)
+- `export-probs PAIRS PREDS OUT.jsonl` turns a stress run into the probability dump `service_pipeline.py`
+  consumes. It keeps each prediction's own `order` (so a binary/derived model's real label order survives),
+  carries `gold`/`shape`, and **drops rows without a completed score vector instead of zero-filling them**.
+- `test_backends_task_stress.ExportProbsTest` (4 tests) covers shape/coverage, drop-not-fill, order survival,
+  and an actual pipeline run.
+- 35th smoke gate: export the 600-pair run and run the SOP -> coverage .6167, auto_acc .8919 vs model .805,
+  detect_then_rework .8686.
+- Measured end-to-end (600 pairs, g25): at conf 0.70 the pipeline auto-archives 73.0% at .8699, queues 162 rows
+  (27%) + 22 audit samples, and lifts expected accuracy **.8050 -> .8956** against a full-rework ceiling of .9000
+  (i.e. **99.5% of the rework value for 30.7% of the human work**). Conflict queue on the same data: rules catch
+  only .145 of errors, the low-confidence queue catches .658 - rules are a sort key, confidence is the key.
