@@ -92,6 +92,22 @@ the cheapest feasible one, or `null` when the target is unreachable.
 On all three sets uncertainty-first item review was the cheapest way to hit the target; sampling QA +
 batch rework only wins when the auto-archived batch has a high error rate and batch rework is acceptable.
 
+## 11. Coverage/accuracy frontier with `archive_sweep.py`
+`python tools/archive_sweep.py --probs rows.jsonl --mode binary|argmax --targets 0.90,0.95,0.98`
+returns, per confidence threshold, how many rows would be auto-archived and how accurate that archived
+subset is, plus the largest coverage reaching each target.
+
+| scenario (real probs) | conf | auto-archived coverage | auto-archived accuracy |
+|---|---:|---:|---:|
+| official test, binary (g17) | .80 | 92.65% | 90.62% |
+| official test, binary (g17) | .96 | 71.56% | 95.25% |
+| dev2, tristate (g18b) | .80 | 62.29% | 94.27% |
+| Cantonese hard-legal (g18)* | .80 | 78.68% | 98.52% |
+
+\* gold is all `insufficient` in that controlled set, so the high archived accuracy is not tristate ability.
+
+Harder scenario → less auto-archiving. In binary mode the margin gate is redundant (`margin = 2·conf − 1`), so `conf` alone drives the frontier.
+
 ## Caveats
 - Single-seed prediction files unless stated; small n per domain; semi-natural/synthetic sets are constructed, not human gold.
 - No claim of beyond-native ability or Cantonese qualification.
