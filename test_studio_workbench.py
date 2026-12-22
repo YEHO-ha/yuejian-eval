@@ -1,0 +1,149 @@
+"""W04 Studio workbench tests. Run: python -m unittest test_studio_workbench."""
+import json
+import os
+import re
+import sys
+import tempfile
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, "tools"))
+from span_backend import char_span_prf  # noqa: E402
+import studio_workbench as sw  # noqa: E402
+
+
+def rel_fixture():
+    samples = {
+        "a": {"id": "a", "lang": "zh", "question": "q1", "answer": "SECRET_ANSWER_ONE",
+              "evidence": [{"id": "E1", "text": "SECRET_EVIDENCE_ONE"}],
+              "reference": {"relation": "supports"}},
+        "b": {"id": "b", "lang": "yue", "question": "q2", "answer": "SECRET_ANSWER_TWO",
+              "evidence": [{"id": "E1", "text": "SECRET_EVIDENCE_TWO"}],
+              "reference": {"relation": "refutes"}},
+        "c": {"id": "c", "lang": "zh", "question": "q3", "answer": "SECRET_ANSWER_THREE",
+              "evidence": [{"id": "E1", "text": "SECRET_EVIDENCE_THREE"}],
+              "reference": {"relation": "insufficient"}},
+        "d": {"id": "d", "lang": "zh", "question": "q4", "answer": "SECRET_ANSWER_FOUR",
+              "evidence": [{"id": "E1", "text": "SECRET_EVIDENCE_FOUR"}],
+              "reference": {"relation": "refutes"}},
+    }
+    preds = {"a": {"status": "completed", "relation": "supports", "spans": [{"start": 1, "end": 3}]},
+             "b": {"status": "completed", "relation": "insufficient", "spans": []},
+             "c": {"status": "completed", "relation": "insufficient", "spans": []}}
+    return samples, preds
+
+
+class RelationMetricsTest(unittest.TestCase):
+    def test_counts_and_scores(self):
+        samples, preds = rel_fixture()
+        m = sw.relation_metrics(samples, preds)
+        self.assertEqual((m["n"], m["completed"], m["unknown"], m["failed"]), (4, 3, 1, 0))
+        self.assertAlmostEqual(m["accuracy"], 2 / 4, places=4)          # a,c correct; b wrong; d missing
+        self.assertAlmostEqual(m["per_class"]["supports"]["precision"], 1.0, places=4)
+        self.assertAlmostEqual(m["per_class"]["supports"]["recall"], 1.0, places=4)
+        self.assertEqual(m["confusion"]["refutes"]["insufficient"], 1)
+        self.assertEqual(m["confusion"]["refutes"]["missing"], 1)
+
+    def test_failed_status_not_scored_as_correct(self):
+        samples = {"x": {"id": "x", "reference": {"relation": "supports"}}}
+        m = sw.relation_metrics(samples, {"x": {"status": "failed", "reason": "boom"}})
+        self.assertEqual(m["failed"], 1)
+        self.assertEqual(m["accuracy"], 0.0)
+
+
+class StressMetricsTest(unittest.TestCase):
+    def test_uses_expected_probe_and_reports_category(self):
+        pairs = [{"id": "p1", "category": "number", "expected_probe": "refutes"},
+                 {"id": "p2", "category": "number", "expected_probe": "refutes"},
+                 {"id": "p3", "category": "time", "expected_probe": "supports"}]
+        probe = {"p1": {"relation": "refutes", "conf": .9},
+                 "p2": {"relation": "supports", "conf": .8},
+                 "p3": {"relation": "supports", "conf": .95}}
+        m = sw.stress_metrics(pairs, probe)
+        self.assertEqual(m["n"], 3)
+        self.assertEqual(m["correct"], 2)
+        self.assertAlmostEqual(m["accuracy"], 2 / 3, places=4)
+        self.assertAlmostEqual(m["per_category"]["number"]["accuracy"], 0.5, places=4)
+        self.assertAlmostEqual(m["per_category"]["time"]["accuracy"], 1.0, places=4)
+
+    def test_missing_prediction_is_wrong_not_dropped(self):
+        m = sw.stress_metrics([{"id": "p", "category": "t", "expected_probe": "supports"}], {})
+        self.assertEqual((m["n"], m["correct"]), (1, 0))
+
+
+class SanitizeTest(unittest.TestCase):
+    def test_no_text_leaks(self):
+        samples, preds = rel_fixture()
+        span_rows = [{"id": "s1", "source": "number", "answer": "SECRET_SPAN_TEXT", "gold_spans": [[0, 3]]}]
+        rep = sw.sanitize_report(samples, preds, span_rows, {"s1": {"status": "completed", "spans": [{"start": 0, "end": 2}]}})
+        blob = json.dumps(rep, ensure_ascii=False)
+        for secret in ("SECRET_ANSWER_ONE", "SECRET_EVIDENCE_ONE", "SECRET_SPAN_TEXT", "q1"):
+            self.assertNotIn(secret, blob)
+        self.assertEqual(rep["samples"][0]["answer_len"], len("SECRET_ANSWER_ONE"))
+        self.assertEqual(rep["span_rows"][0]["pred_spans"], [[0, 2]])
+        self.assertIn("已脱敏", rep["note"])
+
+    def test_cli_sanitize_writes_file_with_hashes(self):
+        samples, preds = rel_fixture()
+        with tempfile.TemporaryDirectory() as td:
+            sp = os.path.join(td, "s.jsonl")
+            pp = os.path.join(td, "p.jsonl")
+            out = os.path.join(td, "r.json")
+            with open(sp, "w", encoding="utf-8") as fh:
+                for r in samples.values():
+                    fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+            with open(pp, "w", encoding="utf-8") as fh:
+                for k, v in preds.items():
+                    fh.write(json.dumps({"id": k, **v}, ensure_ascii=False) + "\n")
+            sw.main(["x", "sanitize", "--samples", sp, "--preds", pp, "--out", out])
+            with open(out, encoding="utf-8") as fh2:
+                rep = json.load(fh2)
+            self.assertEqual(len(rep["inputs"]["samples_sha256"]), 64)
+            self.assertAlmostEqual(rep["relation_metrics"]["accuracy"], 0.5, places=4)
+
+
+class HtmlTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.payload = sw.build_payload()
+        cls.td = tempfile.mkdtemp()
+        cls.path = os.path.join(cls.td, "studio.html")
+        sw.build_html(cls.payload, cls.path)
+        with open(cls.path, encoding="utf-8") as fh:
+            cls.html = fh.read()
+
+    def test_offline_no_remote_refs(self):
+        for bad in ("http://", "https://", "<script src", "<link ", "@import url"):
+            self.assertNotIn(bad, self.html, bad)
+
+    def test_payload_embedded_and_parses(self):
+        m = re.search(r"const BUILTIN = (\{.*?\});\nconst MET", self.html, re.S)
+        self.assertIsNotNone(m)
+        data = json.loads(m.group(1))
+        self.assertEqual(len(data["span"]["samples"]), 30)
+        self.assertEqual(len(data["stress"]["pairs"]), 42)
+        self.assertIn("provenance", data)
+
+    def test_metrics_match_python(self):
+        m = re.search(r"const MET = (\{.*?\});\nlet S", self.html, re.S)
+        met = json.loads(m.group(1))
+        self.assertAlmostEqual(met["span"]["f1"], self.payload["metrics"]["span"]["f1"], places=6)
+        self.assertAlmostEqual(met["stress"]["accuracy"], self.payload["metrics"]["stress"]["accuracy"], places=6)
+
+    def test_structure_markers(self):
+        for marker in ("pane-overview", "pane-samples", "pane-stress", "pane-compare", "pane-export",
+                       "highlight(", "buildReport()", "脱敏"):
+            self.assertIn(marker, self.html)
+
+    def test_span_metrics_equal_shared_impl(self):
+        span_rows = self.payload["span"]["samples"]
+        span_preds = self.payload["span"]["preds"]
+        a = sw.char_span_prf(span_rows, span_preds)
+        b = char_span_prf(span_rows, span_preds)
+        self.assertEqual({k: a[k] for k in ("char_tp", "char_fp", "char_fn", "unknown", "failed")},
+                         {k: b[k] for k in ("char_tp", "char_fp", "char_fn", "unknown", "failed")})
+
+
+if __name__ == "__main__":
+    unittest.main()

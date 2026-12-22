@@ -15,9 +15,11 @@ class VersionExportTest(unittest.TestCase):
     def test_module_versions_exported_and_match_pyproject(self):
         import yuejian_eval
         import local_backend
+        import span_backend
         v = _pyproject_version()
         self.assertEqual(yuejian_eval.__version__, v)
         self.assertEqual(local_backend.__version__, v)
+        self.assertEqual(span_backend.__version__, v)
 
     def test_version_is_semver(self):
         import yuejian_eval

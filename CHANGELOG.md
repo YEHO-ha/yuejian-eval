@@ -2,6 +2,14 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.3.6 — 2026-12-22
+### Studio local workbench (W04)
+- `tools/studio_workbench.py`: builds **one self-contained offline HTML** (no network, no server, no upload) with five panes — 概览 (KPI + per-class relation + char-span table), 样本 · 证据高亮 (per-sample card, predicted spans highlighted with `<mark>`, gold-vs-pred chips, failure reasons), 压力 (per-category stress accuracy + every pair with the probe prediction), 对照 (prediction A vs B with "only differences"), 脱敏导出 (JSON download + print/PDF).
+- Local import: drag/select JSONL files; rows are auto-classified (span sample / span prediction / stress pair / relation sample / prediction) in the browser via `FileReader`; "对导入数据重算指标" recomputes relation accuracy/macro-F1 and char-span P/R/F1 in JS.
+- `sanitize` CLI: desensitized report — ids, labels, offsets and metrics only (no question/answer/evidence text), plus **input SHA-256** for reproducibility.
+- Verified: HTML has zero remote references; rendered in headless Edge (DOM check: KPIs `86.8%` span F1, `92.9%` stress acc, `0/11` clean false alarms, 18 `<mark>` highlights, 31 sample cards); Python and embedded JS metrics agree.
+- 11 tests (291 total); `smoke_ci.py` gains a **Studio gate** (26 gates). `docs/CASE_STUDIES.md §21`.
+
 ## 0.3.5 — 2026-12-22
 ### Real span localization (W02)
 - `span_backend.py`: `HFCharSpanBackend` — optional-dependency (lazy torch/transformers) adapter for any HF token-classification model; emits **character spans on the original answer in Unicode code point half-open** coordinates, always validated (`answer[start:end] == text`, in-range, sorted, non-overlapping); failures are `status="failed"` with a reason, never guessed. `char_span_prf` gives character-level micro P/R/F1 with a **fixed denominator**, `unknown`/`failed` and **clean-row false alarms** broken out, plus per-source stats.

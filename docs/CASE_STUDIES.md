@@ -387,3 +387,33 @@ answers (false-alarm rate 0/11). This also proves the codepoint path end to end:
 Caveats: samples are **engineered** (injected error strings), not a natural/gold annotation set; one model, one run,
 30 rows, 5 source buckets; the localizer's own English benchmark numbers are a different task. The adapter is a
 *capability* proof for the workbench, not a claim that natural Chinese character localization is solved.
+
+## 21. Studio local workbench: one offline HTML, five panes, desensitized export (`tools/studio_workbench.py`, W04)
+`python tools/studio_workbench.py build [out.html]` emits a **single self-contained HTML file** — no network, no server,
+no upload. Panes:
+
+1. **概览** — KPI cards (relation accuracy, 3-class macro F1, char-span F1, unknown+failed, clean false alarms, stress
+   accuracy), per-class precision/recall/F1 table, char-span TP/FP/FN table.
+2. **样本 · 证据高亮** — one card per sample: predicted spans highlighted with `<mark>` directly in the answer text,
+   reference vs prediction chips, status/failure reason, "只看错误" filter.
+3. **压力** — per-category stress accuracy plus every pair with its probe prediction (wrong pairs highlighted).
+4. **对照** — prediction file A vs B, per-sample, "只看差异" filter.
+5. **脱敏导出** — JSON with ids/labels/offsets/metrics only (no question / answer / evidence text) + input SHA-256;
+   print/PDF export via the browser.
+
+Local import: pick JSONL files; rows are classified in-browser (`FileReader`) into span sample / span prediction /
+stress pair / relation sample / prediction, then "对导入数据重算指标" recomputes relation and span metrics in JS.
+There is **no fetch/XHR anywhere** — the only file reads are the ones the user picks.
+
+Built-in dataset is real: W02 30-sample H0 span run (micro **F1 .868**, clean false alarm **0/11**) + W03 42 stress
+pairs with real g25 s17 per-pair predictions (**39/42 = .929**), plus a 4-row relation fixture explicitly labelled
+"演示夹具，不代表模型性能".
+
+Verification on this machine: Python-side `build` writes 60,638 bytes; structural tests assert no `http://`/`https://`/
+`<script src`/`<link `, that the embedded payload parses back, and that the embedded metrics equal the Python ones;
+a headless-Edge DOM dump of the rendered page contains the computed KPIs (`86.8%`, `92.9%`, `0/11`), **18 `<mark>`**
+highlights and **31** sample cards, i.e. the JS actually ran.
+
+Caveats: relation numbers come from a 4-row fixture (interface check only); the browser import path and the print/PDF
+button are exercised manually, not in CI; no server-side sanitization guarantee for arbitrary imports beyond the tested
+`sanitize` CLI; the file is a workbench for local review, not a multi-user service.

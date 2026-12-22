@@ -325,6 +325,26 @@ def main():
     assert pout["precision"] == 1.0, pout
     print(f"PASS span_probe rows={srep2['n_rows']} sources={len(srep2['sources'])} unknown={pout['unknown']} f1={pout['f1']}")
 
+    # W04 gate: Studio workbench builds one offline HTML (no remote refs), payload parses, metrics embedded
+    import json as _json
+    import re as _re
+    import studio_workbench as swb
+    _payload = swb.build_payload()
+    _tmp = os.path.join(tempfile.mkdtemp(), "studio.html")
+    swb.build_html(_payload, _tmp)
+    with open(_tmp, encoding="utf-8") as fh:
+        _html = fh.read()
+    for _bad in ("http://", "https://", "<script src", "<link "):
+        assert _bad not in _html, _bad
+    _m = _re.search(r"const BUILTIN = (\{.*?\});\nconst MET", _html, _re.S)
+    assert _m, "payload not embedded"
+    _data = _json.loads(_m.group(1))
+    assert len(_data["span"]["samples"]) >= 30 and len(_data["stress"]["pairs"]) >= 40
+    _met = _json.loads(_re.search(r"const MET = (\{.*?\});\nlet S", _html, _re.S).group(1))
+    assert abs(_met["span"]["f1"] - _payload["metrics"]["span"]["f1"]) < 1e-9
+    print(f"PASS studio_workbench bytes={len(_html)} span_rows={len(_data['span']['samples'])} "
+          f"stress_pairs={len(_data['stress']['pairs'])}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

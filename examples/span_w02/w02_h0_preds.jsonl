@@ -1,0 +1,30 @@
+{"id": "w02-01", "status": "completed", "spans": []}
+{"id": "w02-02", "status": "completed", "spans": []}
+{"id": "w02-03", "status": "completed", "spans": [{"start": 12, "end": 13, "prob": 0.57, "text": "四"}]}
+{"id": "w02-04", "status": "completed", "spans": []}
+{"id": "w02-05", "status": "completed", "spans": [{"start": 9, "end": 14, "prob": 0.819, "text": "200公斤"}]}
+{"id": "w02-06", "status": "completed", "spans": [{"start": 5, "end": 9, "prob": 0.6382, "text": "12公里"}]}
+{"id": "w02-07", "status": "completed", "spans": [{"start": 7, "end": 9, "prob": 0.5294, "text": "广州"}]}
+{"id": "w02-08", "status": "completed", "spans": [{"start": 4, "end": 7, "prob": 0.547, "text": "王五与"}]}
+{"id": "w02-09", "status": "completed", "spans": [{"start": 3, "end": 7, "prob": 0.8555, "text": "清华大学"}]}
+{"id": "w02-10", "status": "completed", "spans": [{"start": 6, "end": 9, "prob": 0.672, "text": "昆仑山"}]}
+{"id": "w02-11", "status": "completed", "spans": [{"start": 7, "end": 11, "prob": 0.5567, "text": "学家李某"}]}
+{"id": "w02-12", "status": "completed", "spans": [{"start": 4, "end": 8, "prob": 0.552, "text": "下午六点"}]}
+{"id": "w02-13", "status": "completed", "spans": [{"start": 4, "end": 9, "prob": 0.6628, "text": "2021年"}]}
+{"id": "w02-14", "status": "completed", "spans": [{"start": 4, "end": 6, "prob": 0.6711, "text": "五月"}]}
+{"id": "w02-15", "status": "completed", "spans": [{"start": 5, "end": 10, "prob": 0.7828, "text": "1989年"}]}
+{"id": "w02-16", "status": "completed", "spans": [{"start": 0, "end": 1, "prob": 0.5477, "text": "三"}, {"start": 4, "end": 9, "prob": 0.6093, "text": "均不可办理"}]}
+{"id": "w02-17", "status": "completed", "spans": [{"start": 3, "end": 8, "prob": 0.6675, "text": "未通过评审"}]}
+{"id": "w02-18", "status": "completed", "spans": [{"start": 4, "end": 9, "prob": 0.6641, "text": "不包含早餐"}]}
+{"id": "w02-19", "status": "completed", "spans": []}
+{"id": "w02-20", "status": "completed", "spans": []}
+{"id": "w02-21", "status": "completed", "spans": []}
+{"id": "w02-22", "status": "completed", "spans": []}
+{"id": "w02-23", "status": "completed", "spans": []}
+{"id": "w02-24", "status": "completed", "spans": []}
+{"id": "w02-25", "status": "completed", "spans": []}
+{"id": "w02-26", "status": "completed", "spans": []}
+{"id": "w02-27", "status": "completed", "spans": []}
+{"id": "w02-28", "status": "completed", "spans": []}
+{"id": "w02-29", "status": "completed", "spans": []}
+{"id": "w02-30", "status": "completed", "spans": [{"start": 4, "end": 9, "prob": 0.5145, "text": "都唔可以辦"}]}

@@ -2,6 +2,25 @@
 
 一行一件实物；只记录**真实构建并实际验证过**的产物。回执文件在 `dist/`（不入库，SHA 见下）。
 
+## 0.3.6 — 2026-12-22（W04 Studio 本地工作台）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.3.6（`yuejian_eval` / `local_backend` / `span_backend` 三者一致，`test_version` 校验） |
+| 单元测试 | **291 passed**（本机 CPython 3.12） |
+| smoke | **26 门全绿**（新增 Studio 门） |
+| wheel | `yuejian_eval-0.3.6-py3-none-any.whl`，**120,237 B** |
+| wheel SHA256 | `31224a634bfe7e2ff27977934dc566598b5e2d23cdcbadc8276cf702773e577a` |
+| 干净 venv 安装 | `%TEMP%\w036venv` 离线 `--no-index --no-deps` 装成功；三模块版本均 0.3.6；`yuejian_tools.studio_workbench` 可用并成功 build |
+| 渲染验证 | 产物 `dist/studio_workbench.html` **60,638 B**；无 `http://`/`https://`/`<script src`/`<link `；headless Edge DOM 实测含 `86.8%`（跨度 F1）、`92.9%`（压力准确率）、`0/11`（干净误报）、**18 个 `<mark>`**、**31 张样本卡** |
+
+### 内容（W04）
+- `tools/studio_workbench.py`：单文件离线 HTML，五个页签——概览 / 样本·证据高亮 / 压力 / 对照 / 脱敏导出；
+  浏览器内 `FileReader` 导入 JSONL 并自动分类（跨度样本/跨度预测/压力对/关系样本/预测），可重算指标；
+  `sanitize` 子命令输出**仅含 id/标签/偏移/统计 + 输入 SHA-256** 的脱敏报告（不含问题/回答/证据原文）。
+- 内置数据为真实产物：W02 的 30 条 H0 跨度输出（F1 .868，干净误报 0/11）+ W03 的 42 条压力对与 g25 s17 逐条预测（39/42 = .929）；关系页仅 4 条演示夹具，页面明确标注「不代表模型性能」。
+- 限制：浏览器内导入与打印/PDF 为人工验证，未进 CI；单文件工作台用于本机复核，不是多用户服务。
+
 ## 0.3.5 — 2026-12-22（W02 真实 Span 适配）
 
 | 项 | 值 |
