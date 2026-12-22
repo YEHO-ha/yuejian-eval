@@ -537,3 +537,22 @@ insufficient are the two weak classes, consistently, which is the same insuff<->
 Method note: this set changes nothing about how labels are built (all gold evidence sentences rendered, insufficient =
 same-page different-sentence swap), so the revision is about **evaluation power**, not about label quality. 320 tests,
 30 smoke gates; the power gate asserts n=600, held-out splits, >=300 pages and SE < 2pp.
+
+## §26 可信度不只是准确率：600 对功效集上的校准与弃权（v0.4.1）
+
+600 对留出集（CFEVER dev+test 句，qa/summary/table 各 200）上，g25 的 accuracy .805、mean confidence .797、**ECE .026**。
+
+| 阈值 | 覆盖率 | 自动准确率 | 送审 | 错误拦截 | ref↔ins 拦截 |
+|---|---|---|---|---|---|
+| 0.50 | .950 | .821 | 30 | .128 | .094 |
+| 0.60 | .853 | .854 | 88 | .359 | .219 |
+| 0.70 | .742 | .867 | 155 | .496 | .375 |
+| 0.80 | .617 | .892 | 230 | .658 | .531 |
+| 0.90 | .350 | .933 | 390 | .880 | .812 |
+
+- 运营结论：conf≥0.80 自动归档 61.7%、其中 89.2% 正确，同时把 65.8% 的错误推进人工队列。
+- 分形态 ECE 差 1.6 倍（qa .056 / summary .079 / table .050），准确率却只差 3pp ⇒ **形态影响的是"模型对自己对错的判断"**，
+  阈值应按形态分别设。
+- 反例：W11 的难负例 margin 模型 accuracy .783、ECE **.120**、mean conf .904 —— 高置信却更常错，
+  服务侧最危险的形态（错误会被自动归档出去）。
+- 复现：`python tools/calib_report.py examples/stress_tasks/task_pairs_600.jsonl examples/stress_tasks/task_preds_600_g25s17.jsonl --markdown`

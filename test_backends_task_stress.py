@@ -298,6 +298,63 @@ class StressBuildTest(unittest.TestCase):
             self.assertIn("原文1 |", body)
 
 
+class CalibReportTest(unittest.TestCase):
+    """Accuracy is not the operational number: calibration + selective prediction on real runs."""
+
+    DIR = os.path.join(HERE, "examples", "stress_tasks")
+
+    def _rep(self, preds="task_preds_600_g25s17.jsonl"):
+        import calib_report as cr
+        pairs = cr._load(os.path.join(self.DIR, "task_pairs_600.jsonl"))
+        pr = cr._load(os.path.join(self.DIR, preds))
+        return cr, cr.report(pairs, pr)
+
+    def test_accuracy_matches_task_stress_score(self):
+        cr, rep = self._rep()
+        pairs = ts._load(os.path.join(self.DIR, "task_pairs_600.jsonl"))
+        preds = {r["id"]: r for r in ts._load(os.path.join(self.DIR, "task_preds_600_g25s17.jsonl"))}
+        self.assertEqual(rep["overall"]["accuracy"], ts.score(pairs, preds)["accuracy"])
+
+    def test_ece_and_selective_are_sane(self):
+        _, rep = self._rep()
+        o = rep["overall"]
+        self.assertEqual(o["n"], 600)
+        self.assertGreaterEqual(o["ece"], 0.0)
+        self.assertLess(o["ece"], 0.15)
+        sel = o["selective_by_confidence"]
+        self.assertAlmostEqual(sel["1.0"], o["accuracy"], places=4)
+        vals = [sel[k] for k in ("1.0", "0.9", "0.8", "0.7", "0.6", "0.5")]
+        for a, b in zip(vals, vals[1:]):
+            self.assertLessEqual(a, b + 1e-9, "selective accuracy must not fall as coverage drops")
+
+    def test_policy_coverage_monotone_in_threshold(self):
+        _, rep = self._rep()
+        th = rep["policy"]["thresholds"]
+        keys = sorted(th, key=float)
+        covs = [th[k]["coverage"] for k in keys]
+        for a, b in zip(covs, covs[1:]):
+            self.assertGreaterEqual(a, b)
+        self.assertEqual(th[keys[-1]]["deferred"], 600 - round(th[keys[-1]]["coverage"] * 600))
+
+    def test_shape_breakdown_covers_all_three(self):
+        _, rep = self._rep()
+        self.assertEqual(set(rep["by_shape"]), {"qa_short", "summary_para", "table_kv"})
+        for shape, b in rep["by_shape"].items():
+            self.assertEqual(b["n"], 200, shape)
+
+    def test_missing_scores_yield_no_report(self):
+        import calib_report as cr
+        pairs = [{"id": "x", "shape": "qa_short", "expected": "supports"}]
+        preds = [{"id": "x", "relation": "supports", "status": "completed"}]
+        self.assertIsNone(cr.report(pairs, preds))
+
+    def test_markdown_renders(self):
+        cr, rep = self._rep()
+        md = cr.markdown(rep)
+        self.assertIn("Calibration & selective prediction", md)
+        self.assertIn("ref<->ins deferral", md)
+
+
 class PowerSetTest(unittest.TestCase):
     """600 pairs (dev+test pages): n big enough that a 4pp effect is ~2.5 SE, not 1 SE."""
 

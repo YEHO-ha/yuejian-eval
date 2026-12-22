@@ -180,3 +180,17 @@ Research-plugin integration + reproducibility hardening.
 - `examples/stress_tasks/corpus_dev_mini.jsonl`: 50 real CFEVER **dev** rows with their page pools, used by the tests
   and by the new smoke gate. Building from it yields 66 pairs (27 sup / 24 ref / 15 insuff), reproducible per seed.
 - 5 new tests (326 total) + 31st smoke gate.
+
+## 0.4.1 — 2026-12-23
+### `tools/calib_report.py` — reliability report: calibration + selective prediction
+- `calib_report PAIRS.jsonl PREDS.jsonl [--thresholds=...] [--markdown]`.
+- Reports, on any task-stress run carrying per-label `scores`: accuracy, **ECE** (10-bin top-1), selective
+  accuracy at 100/90/80/70/60/50% coverage, reliability bins for plotting, per-shape ECE, per-label mean
+  confidence, and a **threshold routing policy** (coverage, auto accuracy, deferred count, share of all errors
+  deferred, share of refutes<->insufficient confusions deferred).
+- Why it ships: accuracy hides the operational question (how much can be auto-archived, how much of the error
+  reaches the human). The ref<->ins deferral column is the one that decides queue sizing.
+- Shipped artifact `examples/stress_tasks/calib_report_600_g25s17.json`: on the 600-pair power set g25 gets
+  **ECE .026**, and conf>=0.80 auto-archives **61.7% at .892** while deferring **65.8% of all errors**
+  (53.1% of ref<->ins confusions). Per-shape ECE: qa .056 / summary .079 / table .050.
+- 6 new tests (332 total) + 32nd smoke gate.

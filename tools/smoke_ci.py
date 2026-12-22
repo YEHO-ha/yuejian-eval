@@ -435,6 +435,20 @@ def main():
     assert set(_brep["per_shape"]) == {"qa_short", "summary_para", "table_kv"}, _brep["per_shape"]
     print(f"PASS stress_build pairs={_brep['n']} labels={_brep['labels']}")
 
+    # --- gate: calibration + selective prediction report on the 600-pair power set ---
+    import calib_report as _cr
+    _pairs = _cr._load(str(ROOT / "examples" / "stress_tasks" / "task_pairs_600.jsonl"))
+    _preds = _cr._load(str(ROOT / "examples" / "stress_tasks" / "task_preds_600_g25s17.jsonl"))
+    _rep = _cr.report(_pairs, _preds)
+    assert _rep and _rep["overall"]["n"] == 600, _rep
+    _o = _rep["overall"]
+    assert abs(_o["accuracy"] - 0.805) < 1e-6, _o["accuracy"]
+    assert 0.0 <= _o["ece"] < 0.15, _o["ece"]
+    _sel = _o["selective_by_confidence"]
+    assert _sel["0.5"] >= _sel["1.0"], _sel
+    assert "ref<->ins deferral" in _cr.markdown(_rep)
+    print(f"PASS calib_report n={_o['n']} acc={_o['accuracy']} ece={_o['ece']} sel50={_sel['0.5']}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

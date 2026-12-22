@@ -154,3 +154,12 @@
 | 新增 | `tools/stress_build.py build/check`：从带标签语料按**已验证规则**生成三形态压力集；`page_pool` 字段支持「一行一 claim」语料提供同页 donor |
 | 规则固化 | 证据必含**全部**金句（不截断）；insufficient=同页不同真实句（len≥10、Jaccard≤.10、非金）；每形态每页最多一次；table_kv 原文整句保留 |
 | 夹具 | `examples/stress_tasks/corpus_dev_mini.jsonl`：50 条真实 CFEVER **dev** 行（带 page_pool），构建得 66 对（27/24/15），按 seed 可复现 |
+## 0.4.1 — 2026-12-23（calib_report：校准 + 弃权策略报告）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.4.1 |
+| 单元测试 | **332 passed**；smoke **32 门** |
+| 新增 | `tools/calib_report.py`：ECE / 可靠性分箱 / 选择性准确率 / 阈值路由策略（覆盖率、自动准确率、送审量、错误拦截率、ref↔ins 混淆拦截率）/ 分形态 ECE |
+| 实测（600 对功效集 g25） | accuracy .805、ECE **.026**；conf≥0.80 → 自动归档 **61.7% @ .892**，拦下 **65.8%** 错误、53.1% ref↔ins 混淆；分形态 ECE qa .056 / summary .079 / table .050 |
+| 对照（g30 难负例 margin） | accuracy .783 但 ECE **.120**、mean conf .904 → 机制不仅降准确率还破坏校准 |
