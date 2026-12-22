@@ -222,5 +222,33 @@ class RealTextTaskStressTest(unittest.TestCase):
             self.assertTrue(r["evidence"][0]["text"].strip())
 
 
+class HeldOutFormatStressTest(unittest.TestCase):
+    """120 pairs built from CFEVER **dev** pages: a target no training arm has seen."""
+
+    DIR = os.path.join(HERE, "examples", "stress_tasks")
+
+    def test_only_dev_pages(self):
+        rows = ts._load(os.path.join(self.DIR, "task_pairs_real_dev.jsonl"))
+        self.assertEqual(len(rows), 120)
+        self.assertEqual({r["source"] for r in rows}, {"CFEVER-dev"})
+        self.assertEqual({r["shape"] for r in rows}, {"qa_short", "summary_para", "table_kv"})
+
+    def test_recorded_baseline_matches(self):
+        pairs = ts._load(os.path.join(self.DIR, "task_pairs_real_dev.jsonl"))
+        preds = {r["id"]: r for r in ts._load(os.path.join(self.DIR, "task_preds_real_dev_g25s17.jsonl"))}
+        out = ts.score(pairs, preds)
+        rec = json.load(open(os.path.join(self.DIR, "task_real_dev_score_g25s17.json"), encoding="utf-8"))
+        self.assertEqual(out["accuracy"], rec["accuracy"])
+        self.assertEqual(out["unknown"], 0)
+        self.assertEqual(out["failed"], 0)
+        for shape, st in rec["per_task"].items():
+            self.assertEqual(out["per_task"][shape]["accuracy"], st["accuracy"], shape)
+
+    def test_train_and_dev_sets_do_not_share_pages(self):
+        tr = {r["page_title"] for r in ts._load(os.path.join(self.DIR, "task_pairs_real.jsonl"))}
+        dv = {r["page_title"] for r in ts._load(os.path.join(self.DIR, "task_pairs_real_dev.jsonl"))}
+        self.assertFalse(tr & dv, "train-page and dev-page stress sets must be disjoint")
+
+
 if __name__ == "__main__":
     unittest.main()

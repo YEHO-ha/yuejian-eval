@@ -140,3 +140,11 @@ Research-plugin integration + reproducibility hardening.
   numbers): presenting page sentences that were **not** the claim's evidence (label error), and truncating
   **multi-sentence** gold evidence to one sentence (fake collapse of table `supports` from 12/16 to 4/16).
 - 3 new tests (313 total) + 28th smoke gate (real pairs validate, recorded score reproduces, per-shape parity).
+
+## 0.3.10 — 2026-12-23
+### Held-out format-stress set (CFEVER dev pages) + a matched-augmentation training arm
+- `examples/stress_tasks/task_pairs_real_dev.jsonl`: **120 pairs from CFEVER dev pages** — a target no training arm
+  has ever seen (page-level disjoint from the train-page set, asserted by a test). Baseline (g25 seed 17):
+  **overall .7583 (91/120)**, `qa_short` .825 / `summary_para` .700 / `table_kv` .750.
+- The train-page set scored .775 and the dev-page set .7583 — close enough that the earlier finding is not memorisation.
+- 3 new tests (316 total) + 29th smoke gate (held-out pairs validate, source is `CFEVER-dev`, recorded score reproduces).

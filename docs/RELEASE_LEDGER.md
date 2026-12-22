@@ -119,3 +119,12 @@
 | 新增数据 | `examples/stress_tasks/task_pairs_real.jsonl`：**120 条真实文本**（CFEVER **train** 句与人金标），三形态 qa_short/summary_para/table_kv 各 40；每对带 `perturbation`/`source_uid`/`page_title` 可审计 |
 | 真实测量 | g25 seed17（位置序解码），120/120 完成：**总体 .775（93/120）**；qa_short .850 / summary_para .700 / table_kv .775；supports .833、refutes .667、insufficient .833；最弱格 summary_para refutes 8/14=.571 |
 | 构建期修正的 2 个语料缺陷 | ① 曾把「非同证据句」当证据（标签错）；② 曾把多句金证据截成一句（table supports 假跌 12/16→4/16）。修正后 table_kv 由 .600 → .775 |
+## 0.3.10 — 2026-12-23（留出集形态压力）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.3.10 |
+| 单元测试 | **316 passed**；smoke **29 门** |
+| 新增数据 | `examples/stress_tasks/task_pairs_real_dev.jsonl`：120 对，**全部 CFEVER dev 页**（与 train 页集页面级不相交，测试守护） |
+| 基线 | g25 s17：**总体 .7583（91/120）**，qa_short .825 / summary_para .700 / table_kv .750 |
+| 要点 | train 页集 .775 vs dev 页集 .7583 —— 差距很小，说明 W06 的形态发现不是记忆效应 |

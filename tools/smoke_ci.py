@@ -398,6 +398,19 @@ def main():
     print(f"PASS task_stress_real pairs={_rout['n']} accuracy={_rout['accuracy']} "
           f"per_shape={ {k: v['accuracy'] for k, v in _rout['per_task'].items()} }")
 
+    # --- gate: HELD-OUT format stress (CFEVER dev pages, never seen in training) ---
+    _dpairs = ts_mod._load(str(ROOT / "examples" / "stress_tasks" / "task_pairs_real_dev.jsonl"))
+    _drep = ts_mod.check(_dpairs, min_per_task=30, expected_tasks=("qa_short", "summary_para", "table_kv"))
+    assert _drep["ok"], _drep["problems"]
+    assert {p["source"] for p in _dpairs} == {"CFEVER-dev"}, "held-out set must be dev-split only"
+    _dpreds = {r["id"]: r for r in ts_mod._load(str(ROOT / "examples" / "stress_tasks" / "task_preds_real_dev_g25s17.jsonl"))}
+    _dout = ts_mod.score(_dpairs, _dpreds)
+    _drec = _json.load(open(ROOT / "examples" / "stress_tasks" / "task_real_dev_score_g25s17.json", encoding="utf-8"))
+    assert _dout["accuracy"] == _drec["accuracy"], (_dout["accuracy"], _drec["accuracy"])
+    assert _dout["n"] == 120 and _dout["unknown"] == 0 and _dout["failed"] == 0
+    print(f"PASS task_stress_heldout pairs={_dout['n']} accuracy={_dout['accuracy']} "
+          f"per_shape={ {k: v['accuracy'] for k, v in _dout['per_task'].items()} }")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 
