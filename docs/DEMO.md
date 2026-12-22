@@ -12,6 +12,7 @@ python -m unittest discover -p "test_*.py"   # -> Ran 146 tests OK
 ```bash
 python tools/audit_data.py --data examples/samples.jsonl --out audit.json
 ```
+> 命名区分：`audit_data.py` 查**数据本身**（缺字段/重复/标签分布/格式）；`audit_plan.py` 查**模型结果**（自动归档子集要抽检多少条、零错误时的错误率上界）。
 
 ## 2. 统一评测 / 压力报告（真实预测）
 ```bash
