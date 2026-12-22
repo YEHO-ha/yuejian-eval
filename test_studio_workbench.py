@@ -150,7 +150,9 @@ class PackagedDemoDataTest(unittest.TestCase):
 
     FILES = [("span_w02", "spans_w02_samples.jsonl"), ("span_w02", "w02_h0_preds.jsonl"),
              ("span_w02", "prompt_qa_prompt_cn.txt"),
-             ("stress_w03", "stress_w03_pairs.jsonl"), ("stress_w03", "w03_probe_preds.jsonl")]
+             ("stress_w03", "stress_w03_pairs.jsonl"), ("stress_w03", "w03_probe_preds.jsonl"),
+             ("stress_tasks", "task_pairs.jsonl"), ("stress_tasks", "task_preds_g25s17.jsonl"),
+             ("stress_tasks", "task_score_g25s17.json")]
 
     def test_copies_identical_to_repo_examples(self):
         for sub, name in self.FILES:

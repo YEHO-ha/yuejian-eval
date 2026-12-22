@@ -101,3 +101,26 @@ Research-plugin integration + reproducibility hardening.
 
 ## 0.3.0 — baseline
 - Unified eval CLI: samples/predictions, `--local-model` adapter, calibration (ECE), selective abstain policy, HTML/JSON reports, data audit, mock adapters.
+
+## 0.3.8 — 2026-12-22
+### Generic backends (any model / any API) + multi-source task stress
+- `backends.py` (new module): one config-driven entry point `build_backend({...})` for four families —
+  `mock`, `openai` (any OpenAI-compatible endpoint, key only via env-var NAME), `command` (ANY local program),
+  `local` (bundled HF pairwise adapter). Inline `api_key` in a config file is rejected outright.
+- `CommandBackend`: speaks one-JSON-in / one-JSON-out over stdio. No shell (argv list only), wall-clock timeout,
+  output cap, size cap, explicit env allow-list (child does not inherit secrets), and it forwards **inference fields
+  only** — gold/reference/ids/split never leave the harness. Every non-clean outcome (timeout, non-zero exit,
+  non-JSON stdout, bad label, span not an exact substring of the answer, unknown evidence id) becomes
+  `status="failed"` with a reason. It never guesses a verdict.
+- `tools/task_stress.py` (new): the reliability check applied across **QA / summary / structured text** —
+  `check` (schema + per-task coverage), `score` (per-task accuracy, **fixed denominator**, missing/failed shown and
+  counted wrong, confusion by gold label), `run` (drive any backend over the pairs, write per-pair predictions).
+- `examples/stress_tasks/task_pairs.jsonl`: 24 hand-built pairs, 8 per task × (3 supports / 3 refutes / 2 insufficient).
+- Real measurement (g25 seed 17, 24/24 completed): **overall .9583 (23/24), qa 8/8, table 8/8, summary 7/8**;
+  the single miss is one summary `refutes` called `supports`.
+- **Label-order trap hit again**: g25's `config.id2label` says entailment/neutral/contradiction, but this derived
+  model decodes **positionally [supports, refutes, insufficient]**. Reading it by name flips refutes↔insufficient and
+  yields a fake .375; positional decoding gives the real .9583. Both numbers are in the release notes on purpose.
+- 16 new tests (310 total): command-backend contract/failures/no-leak, registry (unknown kind, inline key rejected),
+  OpenAI adapter against the loopback mock, task-stress check/score/run end-to-end, packaged data parity.
+- 27th smoke gate: task-stress pairs validate, recorded g25 run reproduces .9583 with 0 unknown / 0 failed.

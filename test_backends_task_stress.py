@@ -1,0 +1,186 @@
+"""Backend registry + command backend + multi-source task stress tests."""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, "tools"))
+import backends as bk  # noqa: E402
+import task_stress as ts  # noqa: E402
+
+SAMPLE = {"id": "s1", "question": "哪座城市是省会？", "answer": "广州是广东省省会",
+          "evidence": [{"id": "E1", "text": "广州是广东省省会。"}], "lang": "zh", "task": "qa",
+          "reference": {"relation": "supports"}, "gold": "supports"}
+
+GOOD = {"relation": "supports", "evidence_ids": ["E1"],
+        "spans": [{"text": "广州"}], "reason": "ok"}
+
+
+def _script(body):
+    """Create a tiny python program (argv list, no shell) returning `body` as its behaviour."""
+    fd, path = tempfile.mkstemp(suffix=".py")
+    os.close(fd)
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(body)
+    return path
+
+
+class CommandBackendTest(unittest.TestCase):
+    def test_valid_verdict(self):
+        prog = _script(
+            "import json,sys\n"
+            "s=json.load(sys.stdin)\n"
+            "print(json.dumps({'relation':'supports','evidence_ids':['E1'],"
+            "'spans':[{'text':'广州'}]},ensure_ascii=False))\n")
+        be = bk.CommandBackend([sys.executable, prog])
+        rec = be.predict(SAMPLE)
+        self.assertEqual(rec["status"], "completed")
+        self.assertEqual(rec["relation"], "supports")
+        self.assertEqual(rec["spans"][0], {"start": 0, "end": 2, "text": "广州"})
+
+    def test_does_not_leak_gold_or_environment(self):
+        prog = _script(
+            "import json,sys,os\n"
+            "s=json.load(sys.stdin)\n"
+            "keys=sorted(s.keys())\n"
+            "print(json.dumps({'relation':'supports','evidence_ids':[],"
+            "'spans':[],'reason':','.join(keys)+'|'+os.environ.get('SECRET_TOKEN','')}))\n")
+        os.environ["SECRET_TOKEN"] = "do-not-pass"
+        try:
+            be = bk.CommandBackend([sys.executable, prog])
+            rec = be.predict(SAMPLE)
+            self.assertEqual(rec["status"], "completed")
+            self.assertNotIn("reference", rec["reason"])
+            self.assertNotIn("gold", rec["reason"])
+            self.assertIn("answer", rec["reason"])
+            self.assertNotIn("do-not-pass", rec["reason"])
+        finally:
+            os.environ.pop("SECRET_TOKEN", None)
+
+    def test_bad_json_is_failed_not_guessed(self):
+        prog = _script("print('not json')\n")
+        rec = bk.CommandBackend([sys.executable, prog]).predict(SAMPLE)
+        self.assertEqual(rec["status"], "failed")
+        self.assertIn("not JSON", rec["reason"])
+
+    def test_nonzero_exit_is_failed(self):
+        prog = _script("import sys\nsys.stderr.write('boom')\nsys.exit(3)\n")
+        rec = bk.CommandBackend([sys.executable, prog]).predict(SAMPLE)
+        self.assertEqual(rec["status"], "failed")
+        self.assertIn("exit 3", rec["reason"])
+
+    def test_timeout_is_failed(self):
+        prog = _script("import time\ntime.sleep(5)\n")
+        rec = bk.CommandBackend([sys.executable, prog], timeout=0.4).predict(SAMPLE)
+        self.assertEqual(rec["status"], "failed")
+        self.assertIn("timeout", rec["reason"])
+
+    def test_bad_relation_rejected(self):
+        prog = _script("import json,sys\nprint(json.dumps({'relation':'maybe'}))\n")
+        rec = bk.CommandBackend([sys.executable, prog]).predict(SAMPLE)
+        self.assertEqual(rec["status"], "failed")
+        self.assertIn("invalid relation", rec["reason"])
+
+    def test_span_must_be_exact_substring(self):
+        prog = _script(
+            "import json,sys\n"
+            "print(json.dumps({'relation':'supports','spans':[{'text':'深圳'}]},ensure_ascii=False))\n")
+        rec = bk.CommandBackend([sys.executable, prog]).predict(SAMPLE)
+        self.assertEqual(rec["status"], "failed")
+        self.assertIn("not an exact substring", rec["reason"])
+
+    def test_unknown_evidence_id_rejected(self):
+        prog = _script(
+            "import json,sys\n"
+            "print(json.dumps({'relation':'supports','evidence_ids':['E9'],'spans':[]}))\n")
+        rec = bk.CommandBackend([sys.executable, prog]).predict(SAMPLE)
+        self.assertEqual(rec["status"], "failed")
+        self.assertIn("unknown ids", rec["reason"])
+
+    def test_argv_must_be_list(self):
+        with self.assertRaises(bk.BackendError):
+            bk.CommandBackend("python model.py")
+
+
+class RegistryTest(unittest.TestCase):
+    def test_mock(self):
+        be = bk.build_backend({"kind": "mock", "responses": {"q": {"status": "completed"}}})
+        self.assertEqual(be.capabilities()["source"], "mock")
+
+    def test_unknown_kind(self):
+        with self.assertRaises(bk.BackendError):
+            bk.build_backend({"kind": "telepathy"})
+
+    def test_inline_api_key_rejected(self):
+        with self.assertRaises(bk.BackendError):
+            bk.build_backend({"kind": "openai", "base_url": "http://127.0.0.1:1", "model": "m",
+                              "api_key": "sk-should-not-be-here"})
+
+    def test_openai_adapter_against_loopback_mock(self):
+        from adapters import OpenAICompatibleAdapter
+        from safety import NetworkPolicy
+        from mock_server import start
+        # The loopback mock's default ("valid") reply is refutes with span {"text": "三点"},
+        # so the sample answer must contain that exact substring for the adapter to accept it.
+        sample = {"id": "s2", "question": "会议几点开始？", "answer": "会议改到下午三点开始",
+                  "evidence": [{"id": "E1", "text": "会议定于下午三点开始。"}], "lang": "zh"}
+        server, thread, base = start("valid")
+        try:
+            be = OpenAICompatibleAdapter(base, "mock-model",
+                                         policy=NetworkPolicy(allow_http_loopback_mock=True))
+            rec = be.predict(sample)
+        finally:
+            server.shutdown()
+            thread.join(2)
+            server.server_close()
+        self.assertEqual(rec.get("status"), "completed", rec)
+        self.assertEqual(rec.get("relation"), "refutes")
+        self.assertEqual(rec["spans"][0]["text"], "三点")
+
+
+class TaskStressTest(unittest.TestCase):
+    PAIRS = os.path.join(HERE, "examples", "stress_tasks", "task_pairs.jsonl")
+
+    def test_shipped_pairs_valid_and_cover_three_tasks(self):
+        pairs = ts._load(self.PAIRS)
+        rep = ts.check(pairs)
+        self.assertTrue(rep["ok"], rep["problems"])
+        self.assertEqual(set(rep["per_task"]), {"qa", "summary", "table"})
+        self.assertGreaterEqual(len(pairs), 20)
+
+    def test_fixed_denominator_and_labels(self):
+        pairs = [{"id": "p1", "task": "qa", "claim": "a", "evidence": [{"id": "E1", "text": "t"}], "expected": "supports"},
+                 {"id": "p2", "task": "qa", "claim": "b", "evidence": [{"id": "E1", "text": "t"}], "expected": "refutes"},
+                 {"id": "p3", "task": "table", "claim": "c", "evidence": [{"id": "E1", "text": "t"}], "expected": "insufficient"}]
+        preds = {"p1": {"status": "completed", "relation": "supports"},
+                 "p2": {"status": "failed", "reason": "timeout"}}
+        out = ts.score(pairs, preds)
+        self.assertEqual((out["n"], out["correct"], out["failed"], out["unknown"]), (3, 1, 1, 1))
+        self.assertAlmostEqual(out["accuracy"], 1 / 3, places=4)
+        self.assertAlmostEqual(out["per_task"]["qa"]["accuracy"], 0.5, places=4)
+        self.assertEqual(out["per_task"]["table"]["accuracy"], 0.0)
+
+    def test_run_with_command_backend_end_to_end(self):
+        prog = _script(
+            "import json,sys\n"
+            "s=json.load(sys.stdin)\n"
+            "print(json.dumps({'relation':'supports','evidence_ids':[],'spans':[]}))\n")
+        pairs = ts._load(self.PAIRS)[:3]
+        with tempfile.TemporaryDirectory() as td:
+            cfg = os.path.join(td, "cfg.json")
+            out = os.path.join(td, "preds.jsonl")
+            with open(cfg, "w", encoding="utf-8") as fh:
+                json.dump({"kind": "command", "argv": [sys.executable, prog]}, fh)
+            rep = ts.run(pairs, json.load(open(cfg, encoding="utf-8")), out)
+            self.assertEqual((rep["n"], rep["completed"], rep["failed"]), (3, 3, 0))
+            rows = [json.loads(l) for l in open(out, encoding="utf-8")]
+            self.assertEqual(len(rows), 3)
+            self.assertTrue(all(r["status"] == "completed" for r in rows))
+
+
+if __name__ == "__main__":
+    unittest.main()

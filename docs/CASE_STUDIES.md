@@ -449,3 +449,35 @@ SHA differs from the shipped one because setuptools stamps file mtimes and we do
 
 Remaining W01 gaps: manylinux/actual `pip install` into a venv on Linux (we used `--target` because the box has no
 `python3-venv`), macOS untested, and PyPI-style metadata/licence audit.
+
+## 23. One reliability check, three task shapes — and the label-order trap that fired again (`backends.py` + `tools/task_stress.py`, 0.3.8)
+A workbench that can only drive one bundled checkpoint is not a workbench. `backends.py` now takes a small config
+object and returns an adapter for four families: `mock` (deterministic), `openai` (any OpenAI-compatible endpoint —
+the key is read from an env-var **name**, and an inline `api_key` in the config file is rejected), `command` (ANY local
+program), and `local` (the bundled HF pairwise adapter).
+
+The `command` backend is the interesting one: one JSON sample in on stdin, one JSON verdict out on stdout. No shell
+(argv list only), a wall-clock timeout, output and input caps, and an explicit environment allow-list so the child never
+inherits the parent's secrets. It receives **inference fields only** — `gold`, `reference`, sample ids and split never
+leave the harness (there is a test that would fail if they did). Every non-clean outcome — timeout, non-zero exit,
+non-JSON stdout, a label outside the three allowed ones, a span that is not an exact substring of the answer, an
+evidence id that does not exist — comes back as `status="failed"` **with a reason**. A failed backend can never be
+mistaken for a confident one.
+
+`tools/task_stress.py` then applies the same reliability question across three task shapes — QA, summary, structured
+text (key-value / table records) — with 24 hand-built pairs (`3 supports / 3 refutes / 2 insufficient` each). Scoring
+uses a **fixed denominator**: every pair counts, and missing or failed predictions are reported separately and counted
+wrong rather than quietly dropped.
+
+Real run (g25 seed 17, 24/24 completed): **overall .9583 (23/24) — qa 8/8, table 8/8, summary 7/8**; the single miss
+is one summary `refutes` labelled `supports`.
+
+The honest part: the **first** scoring gave .375, and it was a decoding bug, not a model result. g25's
+`config.id2label` reads `entailment/neutral/contradiction`, but this derived model decodes **positionally as
+[supports, refutes, insufficient]**. Reading by name swaps refutes↔insufficient — which is exactly what the first
+confusion matrix showed (`refutes→insufficient 8/9`, `insufficient→refutes 6/6`) — and produces a fake collapse.
+Decoding positionally gives .9583. Both numbers stay in the notes: the .375 is what a plausible-looking mapping
+produces, and it is the reason every eval must state its label order before it states a score.
+
+Caveats: 24 constructed pairs, one model, one seed — this proves the harness and the interface work across task shapes,
+not that the model generalises to real QA/summary/table traffic. Real corpora for those shapes are the next step.

@@ -96,3 +96,16 @@
 - wheel **不含** `docs/`、`examples/`；这些随源码包分发。
 - 未发布到 PyPI；公开仓仍为 preview，未确权内容不推公开分支。
 - 本台账不构成「已通过用户验收」：尚无独立第三方按 quickstart 安装（W06 目标 ≥4 名真实用户）。
+## 0.3.8 — 2026-12-22（通用后端 + 多来源任务 Stress）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.3.8（`yuejian_eval` / `local_backend` / `span_backend` 一致） |
+| 单元测试 | **310 passed**（Windows CPython 3.12）；Linux CPython 3.10.12 复跑见下 |
+| smoke | **27 门全绿**（新增 task_stress 门） |
+| 新增模块 | `backends.py`（mock / openai / command / local 四种后端统一注册，内联 api_key 直接拒绝） |
+| 新增工具 | `tools/task_stress.py`（check / score / run），固定分母、失败与缺失显式计入 |
+| 新增数据 | `examples/stress_tasks/task_pairs.jsonl` 24 对（qa/summary/table 各 8：3 支持 / 3 反驳 / 2 不足） |
+| 真实测量 | g25 seed17，24/24 完成：**总体 .9583（23/24）**，qa 8/8、table 8/8、summary 7/8；唯一错例=summary 的 refutes 判成 supports |
+| 标签序坑（复发并纠正） | g25 `config.id2label`=entailment/neutral/contradiction，但派生模型**按位置序 [supports, refutes, insufficient] 解码**；按名映射得假 .375，按位置得真 .9583 |
+

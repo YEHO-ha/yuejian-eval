@@ -1,0 +1,24 @@
+{"id": "task-qa-01", "task": "qa", "lang": "zh", "question": "哪个城市是广东省省会？", "claim": "广州是广东省省会。", "expected": "supports", "evidence": [{"id": "E1", "text": "广州是广东省的省会城市，位于珠江三角洲北部。"}]}
+{"id": "task-qa-02", "task": "qa", "lang": "zh", "question": "该桥哪一年建成通车？", "claim": "该桥于1998年建成通车。", "expected": "supports", "evidence": [{"id": "E1", "text": "该桥全长约1200米，于1998年建成通车。"}]}
+{"id": "task-qa-03", "task": "qa", "lang": "zh", "question": "会议在几点开始？", "claim": "会议下午三点开始。", "expected": "supports", "evidence": [{"id": "E1", "text": "会议定于下午三点开始，地点为三楼报告厅。"}]}
+{"id": "task-qa-04", "task": "qa", "lang": "zh", "question": "哪个城市是广东省省会？", "claim": "深圳是广东省省会。", "expected": "refutes", "evidence": [{"id": "E1", "text": "广州是广东省的省会城市，位于珠江三角洲北部。"}]}
+{"id": "task-qa-05", "task": "qa", "lang": "zh", "question": "该桥哪一年建成通车？", "claim": "该桥于1989年建成通车。", "expected": "refutes", "evidence": [{"id": "E1", "text": "该桥全长约1200米，于1998年建成通车。"}]}
+{"id": "task-qa-06", "task": "qa", "lang": "zh", "question": "会议在几点开始？", "claim": "会议下午六点开始。", "expected": "refutes", "evidence": [{"id": "E1", "text": "会议定于下午三点开始，地点为三楼报告厅。"}]}
+{"id": "task-qa-07", "task": "qa", "lang": "zh", "question": "该桥的设计单位是哪一家？", "claim": "该桥由中铁某设计院设计。", "expected": "insufficient", "evidence": [{"id": "E1", "text": "该桥全长约1200米，于1998年建成通车。"}]}
+{"id": "task-qa-08", "task": "qa", "lang": "zh", "question": "会议的主持人是谁？", "claim": "会议由张主任主持。", "expected": "insufficient", "evidence": [{"id": "E1", "text": "会议定于下午三点开始，地点为三楼报告厅。"}]}
+{"id": "task-sm-01", "task": "summary", "lang": "zh", "question": "请用一句话概括以下段落。", "claim": "该市2022年空气质量优良天数为300天，同比增加12天。", "expected": "supports", "evidence": [{"id": "E1", "text": "2022年该市空气质量优良天数为300天，比上一年增加12天，PM2.5浓度同比下降。"}]}
+{"id": "task-sm-02", "task": "summary", "lang": "zh", "question": "请用一句话概括以下段落。", "claim": "该项目分三期实施，2019年启动。", "expected": "supports", "evidence": [{"id": "E1", "text": "该项目于2019年正式启动，计划分三期实施，目前已完成第一期。"}]}
+{"id": "task-sm-03", "task": "summary", "lang": "zh", "question": "请用一句话概括以下段落。", "claim": "该政策自三月起施行，试行一年。", "expected": "supports", "evidence": [{"id": "E1", "text": "该政策自三月起施行，试行期为一年，期满后评估是否延续。"}]}
+{"id": "task-sm-04", "task": "summary", "lang": "zh", "question": "请用一句话概括以下段落。", "claim": "该市2022年空气质量优良天数为200天，同比增加12天。", "expected": "refutes", "evidence": [{"id": "E1", "text": "2022年该市空气质量优良天数为300天，比上一年增加12天，PM2.5浓度同比下降。"}]}
+{"id": "task-sm-05", "task": "summary", "lang": "zh", "question": "请用一句话概括以下段落。", "claim": "该项目分五期实施，2019年启动。", "expected": "refutes", "evidence": [{"id": "E1", "text": "该项目于2019年正式启动，计划分三期实施，目前已完成第一期。"}]}
+{"id": "task-sm-06", "task": "summary", "lang": "zh", "question": "请用一句话概括以下段落。", "claim": "该政策自三月起施行，长期有效。", "expected": "refutes", "evidence": [{"id": "E1", "text": "该政策自三月起施行，试行期为一年，期满后评估是否延续。"}]}
+{"id": "task-sm-07", "task": "summary", "lang": "zh", "question": "请用一句话概括以下段落。", "claim": "该市2022年空气质量改善的主要原因是产业结构调整。", "expected": "insufficient", "evidence": [{"id": "E1", "text": "2022年该市空气质量优良天数为300天，比上一年增加12天，PM2.5浓度同比下降。"}]}
+{"id": "task-sm-08", "task": "summary", "lang": "zh", "question": "请用一句话概括以下段落。", "claim": "该项目第一期投资总额为3亿元。", "expected": "insufficient", "evidence": [{"id": "E1", "text": "该项目于2019年正式启动，计划分三期实施，目前已完成第一期。"}]}
+{"id": "task-tb-01", "task": "table", "lang": "zh", "question": "根据下表回答问题。", "claim": "2021年佛山市常住人口为960万人。", "expected": "supports", "evidence": [{"id": "E1", "text": "指标 | 值\n常住人口 | 960万人\n面积 | 3797平方公里\n年份 | 2021"}]}
+{"id": "task-tb-02", "task": "table", "lang": "zh", "question": "根据下表回答问题。", "claim": "该货车核定载质量为200吨。", "expected": "supports", "evidence": [{"id": "E1", "text": "字段 | 数值\n核定载质量 | 200吨\n轴数 | 6\n登记年份 | 2018"}]}
+{"id": "task-tb-03", "task": "table", "lang": "zh", "question": "根据下表回答问题。", "claim": "该产品保修期为两年。", "expected": "supports", "evidence": [{"id": "E1", "text": "项目 | 内容\n保修期 | 2年\n产地 | 佛山\n型号 | A-12"}]}
+{"id": "task-tb-04", "task": "table", "lang": "zh", "question": "根据下表回答问题。", "claim": "2021年佛山市常住人口为690万人。", "expected": "refutes", "evidence": [{"id": "E1", "text": "指标 | 值\n常住人口 | 960万人\n面积 | 3797平方公里\n年份 | 2021"}]}
+{"id": "task-tb-05", "task": "table", "lang": "zh", "question": "根据下表回答问题。", "claim": "该货车核定载质量为200公斤。", "expected": "refutes", "evidence": [{"id": "E1", "text": "字段 | 数值\n核定载质量 | 200吨\n轴数 | 6\n登记年份 | 2018"}]}
+{"id": "task-tb-06", "task": "table", "lang": "zh", "question": "根据下表回答问题。", "claim": "该产品保修期为五年。", "expected": "refutes", "evidence": [{"id": "E1", "text": "项目 | 内容\n保修期 | 2年\n产地 | 佛山\n型号 | A-12"}]}
+{"id": "task-tb-07", "task": "table", "lang": "zh", "question": "根据下表回答问题。", "claim": "2021年佛山市城镇化率为多少？", "expected": "insufficient", "evidence": [{"id": "E1", "text": "指标 | 值\n常住人口 | 960万人\n面积 | 3797平方公里\n年份 | 2021"}]}
+{"id": "task-tb-08", "task": "table", "lang": "zh", "question": "根据下表回答问题。", "claim": "该货车的发动机排量是多少？", "expected": "insufficient", "evidence": [{"id": "E1", "text": "字段 | 数值\n核定载质量 | 200吨\n轴数 | 6\n登记年份 | 2018"}]}

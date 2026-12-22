@@ -1,0 +1,158 @@
+"""Multi-source task stress: the same reliability check across QA / summary / structured text.
+
+  python tools/task_stress.py check  examples/stress_tasks/task_pairs.jsonl
+  python tools/task_stress.py score  examples/stress_tasks/task_pairs.jsonl preds.jsonl
+  python tools/task_stress.py run    examples/stress_tasks/task_pairs.jsonl --backend cfg.json --out preds.jsonl
+
+`check` validates the pair set (ids, required fields, allowed labels, per-task coverage).
+`score` reports **per-task accuracy with a fixed denominator**: every pair counts, predictions
+that are missing or `failed` are reported separately and count as wrong — never silently dropped.
+`run` drives any registered backend (mock / openai / command / local) over the pairs and writes
+one prediction record per pair, including failures with their reason.
+"""
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+LABELS = ("supports", "refutes", "insufficient")
+REQUIRED = ("id", "task", "claim", "expected", "evidence")
+TASKS_EXPECTED = ("qa", "summary", "table")
+
+
+def _load(path):
+    with open(path, encoding="utf-8") as fh:
+        return [json.loads(l) for l in fh if l.strip()]
+
+
+def check(pairs, min_per_task=5):
+    problems = []
+    seen = set()
+    per_task = {}
+    for p in pairs:
+        pid = p.get("id")
+        if not pid:
+            problems.append("row without id")
+            continue
+        if pid in seen:
+            problems.append("duplicate id: %s" % pid)
+        seen.add(pid)
+        for k in REQUIRED:
+            if k not in p:
+                problems.append("%s: missing field %r" % (pid, k))
+        if p.get("expected") not in LABELS:
+            problems.append("%s: bad expected %r" % (pid, p.get("expected")))
+        ev = p.get("evidence")
+        if not isinstance(ev, list) or not ev:
+            problems.append("%s: evidence must be a non-empty list" % pid)
+        elif any(not isinstance(e, dict) or "text" not in e for e in ev):
+            problems.append("%s: evidence items need text" % pid)
+        if not (p.get("claim") or "").strip():
+            problems.append("%s: empty claim" % pid)
+        per_task[p.get("task", "na")] = per_task.get(p.get("task", "na"), 0) + 1
+    for t in TASKS_EXPECTED:
+        if per_task.get(t, 0) < min_per_task:
+            problems.append("task %r has only %d pairs (min %d)" % (t, per_task.get(t, 0), min_per_task))
+    return {"n_pairs": len(pairs), "per_task": per_task, "problems": problems, "ok": not problems}
+
+
+def _ok(rec):
+    return bool(rec) and rec.get("status", "completed") == "completed"
+
+
+def score(pairs, preds):
+    """Per-task accuracy, fixed denominator, unknown/failed explicit, plus confusion by expected label."""
+    out = {"n": len(pairs), "unknown": 0, "failed": 0, "correct": 0, "per_task": {}, "confusion": {}}
+    for p in pairs:
+        task = p.get("task", "na")
+        st = out["per_task"].setdefault(task, {"n": 0, "correct": 0, "unknown": 0, "failed": 0})
+        st["n"] += 1
+        rec = preds.get(p["id"])
+        if rec is None:
+            out["unknown"] += 1
+            st["unknown"] += 1
+            pred = "missing"
+        elif not _ok(rec):
+            out["failed"] += 1
+            st["failed"] += 1
+            pred = "failed"
+        else:
+            pred = rec.get("relation", "missing")
+        exp = p["expected"]
+        out["confusion"].setdefault(exp, {})
+        out["confusion"][exp][pred] = out["confusion"][exp].get(pred, 0) + 1
+        if pred == exp:
+            out["correct"] += 1
+            st["correct"] += 1
+    for task, st in out["per_task"].items():
+        st["accuracy"] = round(st["correct"] / st["n"], 4) if st["n"] else None
+    out["accuracy"] = round(out["correct"] / out["n"], 4) if out["n"] else None
+    return out
+
+
+def run(pairs, backend, out_path):
+    from backends import build_backend
+    import importlib
+    be = build_backend(backend)
+    caps = be.capabilities() if hasattr(be, "capabilities") else {}
+    rows = []
+    for p in pairs:
+        sample = {"id": p["id"], "question": p.get("question", ""), "answer": p["claim"],
+                  "evidence": p["evidence"], "lang": p.get("lang"), "task": p.get("task")}
+        rec = be.predict(sample)
+        rec = dict(rec)
+        rec["id"] = p["id"]
+        rows.append(rec)
+    with open(out_path, "w", encoding="utf-8") as fh:
+        for r in rows:
+            fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+    return {"out": out_path, "n": len(rows),
+            "completed": sum(1 for r in rows if r.get("status") == "completed"),
+            "failed": sum(1 for r in rows if r.get("status") != "completed"),
+            "capabilities": caps}
+
+
+def main(argv=None):
+    argv = argv or sys.argv
+    if len(argv) < 3:
+        print(__doc__)
+        return 2
+    cmd = argv[1]
+    pairs = _load(argv[2])
+    if cmd == "check":
+        rep = check(pairs)
+        print(json.dumps(rep, ensure_ascii=False, indent=2))
+        return 0 if rep["ok"] else 1
+    if cmd == "score":
+        if len(argv) < 4:
+            print("score needs a predictions jsonl")
+            return 2
+        preds = {r["id"]: r for r in _load(argv[3])}
+        print(json.dumps(score(pairs, preds), ensure_ascii=False, indent=2))
+        return 0
+    if cmd == "run":
+        backend, out = None, None
+        for i, a in enumerate(argv[3:]):
+            if a == "--backend":
+                backend = argv[4 + i]
+            elif a.startswith("--backend="):
+                backend = a.split("=", 1)[1]
+            elif a == "--out":
+                out = argv[4 + i]
+            elif a.startswith("--out="):
+                out = a.split("=", 1)[1]
+        if not backend or not out:
+            print("run needs --backend cfg.json --out preds.jsonl")
+            return 2
+        with open(backend, encoding="utf-8") as fh:
+            cfg = json.load(fh)
+        print(json.dumps(run(pairs, cfg, out), ensure_ascii=False, indent=2))
+        return 0
+    print("unknown command", cmd)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

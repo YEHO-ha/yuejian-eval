@@ -368,6 +368,21 @@ def main():
     print(f"PASS studio_workbench bytes={len(_html)} span_rows={len(_data['span']['samples'])} "
           f"stress_pairs={len(_data['stress']['pairs'])}")
 
+    # --- gate: multi-source task stress (QA / summary / structured text) with a real model run ---
+    import task_stress as ts_mod
+    _pairs = ts_mod._load(str(ROOT / "examples" / "stress_tasks" / "task_pairs.jsonl"))
+    _rep = ts_mod.check(_pairs)
+    assert _rep["ok"], _rep["problems"]
+    assert set(_rep["per_task"]) == {"qa", "summary", "table"}, _rep["per_task"]
+    _preds = {r["id"]: r for r in ts_mod._load(str(ROOT / "examples" / "stress_tasks" / "task_preds_g25s17.jsonl"))}
+    _out = ts_mod.score(_pairs, _preds)
+    _recorded = _json.load(open(ROOT / "examples" / "stress_tasks" / "task_score_g25s17.json", encoding="utf-8"))
+    assert _out["accuracy"] == _recorded["accuracy"], (_out["accuracy"], _recorded["accuracy"])
+    assert _out["n"] == len(_pairs) and _out["unknown"] == 0 and _out["failed"] == 0, (_out["n"], _out["unknown"], _out["failed"])
+    assert all(v["accuracy"] > 0 for v in _out["per_task"].values()), _out["per_task"]
+    print(f"PASS task_stress pairs={_out['n']} accuracy={_out['accuracy']} "
+          f"per_task={ {k: v['accuracy'] for k, v in _out['per_task'].items()} }")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 
