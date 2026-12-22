@@ -38,7 +38,15 @@ def _prior(order, probs, priors, tau):
     return order, [a / tot for a in adj]
 
 
-def score(rows, mode="argmax", priors=None, tau=0.0, conf=0.9, margin=0.5):
+def _temperature(order, probs, temp):
+    if not temp or temp == 1.0:
+        return order, probs
+    z = [max(0.0, p) ** (1.0 / temp) for p in probs]
+    tot = sum(z) or 1.0
+    return order, [x / tot for x in z]
+
+
+def score(rows, mode="argmax", priors=None, tau=0.0, conf=0.9, margin=0.5, temp=1.0):
     out = []
     for r in rows:
         order, probs = r.get("order"), r.get("probs")
@@ -49,6 +57,7 @@ def score(rows, mode="argmax", priors=None, tau=0.0, conf=0.9, margin=0.5):
             if order is None:
                 continue
         order, probs = _prior(order, probs, priors, tau)
+        order, probs = _temperature(order, probs, temp)
         rk = _rank(order, probs)
         out.append({"gold": r.get("gold"), "pred": rk[0][0], "conf": rk[0][1],
                     "margin": rk[0][1] - rk[1][1] if len(rk) > 1 else rk[0][1]})
@@ -85,6 +94,7 @@ def main(argv=None):
     ap.add_argument("--tau", type=float, default=1.0)
     ap.add_argument("--conf", type=float, default=0.9)
     ap.add_argument("--margin", type=float, default=0.5)
+    ap.add_argument("--temp", type=float, default=1.0, help="temperature scaling (<1 sharpens under-confident models)")
     ap.add_argument("--out")
     a = ap.parse_args(argv)
     priors = None
@@ -98,7 +108,7 @@ def main(argv=None):
         if "=" not in spec:
             ap.error("--model must be name=path")
         name, path = spec.split("=", 1)
-        res[name] = score(_load(path), a.mode, priors, a.tau, a.conf, a.margin)
+        res[name] = score(_load(path), a.mode, priors, a.tau, a.conf, a.margin, a.temp)
     print(json.dumps(res, ensure_ascii=False, indent=2))
     if a.out:
         with open(a.out, "w", encoding="utf-8") as fh:

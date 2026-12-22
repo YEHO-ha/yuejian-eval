@@ -37,6 +37,14 @@ class CompareModelsTest(unittest.TestCase):
         self.assertEqual(r["auto_n"], 1)
         self.assertAlmostEqual(r["coverage"], 0.5, places=6)
 
+    def test_temperature_raises_coverage_without_changing_acc(self):
+        rows = [row("a", [0.92, 0.05, 0.03], "supports"), row("b", [0.6, 0.3, 0.1], "refutes")]
+        base = cm.score(rows, "argmax", conf=0.95)
+        sharp = cm.score(rows, "argmax", conf=0.95, temp=0.5)
+        self.assertEqual(base["acc"], sharp["acc"])
+        self.assertEqual(base["auto_n"], 0)
+        self.assertGreater(sharp["auto_n"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()
