@@ -463,6 +463,19 @@ def main():
     print(f"PASS threshold_fit per_shape={{{', '.join('%s:%.2f' % (k, v) for k, v in _per.items())}}} "
           f"eval_cov={_a['coverage']} eval_acc={_a['auto_accuracy']} global_cov={_b['coverage']}")
 
+    # --- gate: aggregation audit (concat vs map-reduce arms) ---
+    import aggregate_audit as _aa
+    _items = [{"uid": "a%d" % i, "claim": "c", "label": "supports",
+               "evidence": [{"text": "x"}, {"text": "y"}]} for i in range(8)]
+    _judge = lambda p, c: [0.9, 0.05, 0.05] if "\n" in p else [0.2, 0.1, 0.7]
+    _arep = _aa.audit(_items, _judge)
+    assert _arep["n"] == 8, _arep
+    assert _arep["arms"]["concat"]["accuracy"] == 1.0, _arep["arms"]
+    assert _arep["arms"]["vote"]["accuracy"] == 0.0, _arep["arms"]
+    assert _arep["delta_concat_minus_vote_pp"] == 100.0, _arep["delta_concat_minus_vote_pp"]
+    print(f"PASS aggregate_audit n={_arep['n']} concat={_arep['arms']['concat']['accuracy']} "
+          f"vote={_arep['arms']['vote']['accuracy']} delta={_arep['delta_concat_minus_vote_pp']}pp")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

@@ -208,3 +208,16 @@ Research-plugin integration + reproducibility hardening.
   shape); the global threshold from W12 stands. The tool exists so this claim can be re-tested when the
   per-shape sample grows, and so fitting never silently grades itself on its own rows.
 - 6 new tests (338 total) + 33rd smoke gate.
+
+## 0.4.3 — 2026-12-23
+### `tools/aggregate_audit.py` — measure "per-evidence judgment + aggregation" on YOUR model
+- `aggregate_audit CORPUS.jsonl --model=local:/path/to/model [--out=report.json]`, library form `audit(items, judge)`.
+- Four arms over the same claims: `concat` (join all evidence, today's service), `max` (p_sup=max, p_ref=max,
+  p_ins=min over evidence), `vote` (label-consistent: any supporting sentence wins), `first` (control).
+  Reports accuracy, supports recall, per-n_evidence breakdown and `delta_concat_minus_vote_pp`.
+- Measured on CFEVER multi-evidence claims with g25: concat **.8684 (dev 1132) / .8593 (test 533)** vs vote
+  .7253 / .6792 and max .6882 / .6473 - i.e. **-14.3pp / -18.0pp** for map-reduce inference. The cause is
+  train/inference distribution mismatch (g25 was trained on joined evidence blocks; single sentences drift to
+  insufficient), not long-input dilution: concat accuracy *rises* with more evidence (test n_ev=3 .917, n_ev=4 .933).
+- See W14: aggregation needs paired TRAINING to be viable, and now has a threshold (+14..18pp) to beat.
+- 4 new tests (342 total) + 34th smoke gate.

@@ -415,6 +415,55 @@ class ThresholdFitTest(unittest.TestCase):
         self.assertIn("per-shape (fit)", md)
 
 
+class AggregateAuditTest(unittest.TestCase):
+    """Map-reduce verification is a tempting idea; measure it on your own model before building it."""
+
+    def setUp(self):
+        import aggregate_audit as aa
+        self.aa = aa
+
+    def test_rules(self):
+        aa = self.aa
+        weak = [0.2, 0.1, 0.7]
+        strong = [0.9, 0.05, 0.05]
+        self.assertEqual(aa.agg_max([weak, strong]), "supports")
+        self.assertEqual(aa.agg_max([[0.1, 0.8, 0.1], [0.2, 0.2, 0.6]]), "refutes")
+        self.assertEqual(aa.agg_vote([weak, strong]), "supports")
+        self.assertEqual(aa.agg_vote([weak]), "insufficient")
+        self.assertEqual(aa.agg_first([weak, strong]), "insufficient")
+        self.assertEqual(aa.agg_concat(strong), "supports")
+
+    def test_single_evidence_rows_are_skipped(self):
+        aa = self.aa
+        items = [{"uid": "s", "claim": "c", "label": "supports", "evidence": [{"text": "only"}]}]
+        rep = aa.audit(items, lambda p, c: [0.9, 0.05, 0.05])
+        self.assertEqual(rep["n"], 0)
+
+    def test_concat_beats_per_evidence_when_the_single_sentence_looks_insufficient(self):
+        aa = self.aa
+        items = [{"uid": "a%d" % i, "claim": "c%d" % i, "label": "supports",
+                  "evidence": [{"text": "x"}, {"text": "y"}]} for i in range(6)]
+        # a model in-distribution on concatenations but OOD on single sentences (the real failure mode)
+        judge = lambda p, c: [0.9, 0.05, 0.05] if "\n" in p else [0.2, 0.1, 0.7]
+        rep = aa.audit(items, judge)
+        self.assertEqual(rep["n"], 6)
+        self.assertGreater(rep["arms"]["concat"]["accuracy"], rep["arms"]["vote"]["accuracy"])
+        self.assertGreater(rep["delta_concat_minus_vote_pp"], 0)
+        self.assertEqual(rep["by_n_evidence"]["2"]["n"], 6)
+
+    def test_max_evidence_cap(self):
+        aa = self.aa
+        seen = []
+
+        def judge(p, c):
+            seen.append(p.count("s"))
+            return [0.5, 0.25, 0.25]
+        items = [{"uid": "z", "claim": "c", "label": "supports",
+                  "evidence": [{"text": "s%d" % i} for i in range(6)]}]
+        aa.audit(items, judge, max_evidence=3)
+        self.assertEqual(max(seen), 3)
+
+
 class PowerSetTest(unittest.TestCase):
     """600 pairs (dev+test pages): n big enough that a 4pp effect is ~2.5 SE, not 1 SE."""
 
