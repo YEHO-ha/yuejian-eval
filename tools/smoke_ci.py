@@ -152,6 +152,14 @@ def main():
     assert hrep["curve"][0]["hybrid_acc"] == hrep["model_acc"], "human_loop 0% human should equal model acc"
     print(f"PASS human_loop n={hrep['n']} model_acc={hrep['model_acc']}")
 
+    # audit-plan gate: sampling math must be self-consistent
+    from tools.audit_plan import plan as ap_plan, upper_bound_zero_errors
+    ap = ap_plan(989, 0.0819, 0.95, audited=36)
+    assert ap["audit_n_for_detection"] == 36, "audit_plan detection size drift"
+    assert 0.07 < ap["upper95_if_zero_errors"] < 0.09, "audit_plan upper bound off"
+    assert 0.009 < upper_bound_zero_errors(300) < 0.011, "rule-of-three 300 should be ~1%"
+    print(f"PASS audit_plan n_detect={ap['audit_n_for_detection']} ub300={upper_bound_zero_errors(300):.4f}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

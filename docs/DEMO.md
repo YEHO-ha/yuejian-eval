@@ -36,6 +36,7 @@ python tools/prior_adjust.py --probs examples/prior_demo/probs.jsonl --insuff-pr
 python tools/human_loop.py --probs examples/human_loop_demo/probs.jsonl --out hl.json
 python tools/annotate_kit.py auto_archive --probs examples/human_loop_demo/probs.jsonl \
        --conf 0.9 --margin 0.5 --out split.json
+python tools/audit_plan.py --auto-n 989 --err-rate 0.0819 --target 0.95 --audited 36
 ```
 
 ## 5. 标注工具链（试点 → κ）
