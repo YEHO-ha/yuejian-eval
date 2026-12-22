@@ -2,7 +2,7 @@
 
 > 所有命令在仓库根目录执行；Python 3.9+ 标准库即可。`python` 指你的解释器。
 
-## 0. 一键自检（9 道门）
+## 0. 一键自检（20 道门）
 ```bash
 python tools/smoke_ci.py        # -> ALL SMOKE CHECKS PASSED
 python -m unittest discover -p "test_*.py"   # -> Ran 146 tests OK
@@ -69,6 +69,19 @@ python tools/service_pipeline.py --config examples/service_configs_v9.json \
 # 中文三态/T=1.0 已校准，不要加温度；中文三态用 conf≥.90 & margin≥.50。
 ```
 
+## 4d. 一条命令跑「五 + 一」场景（可直接运行、含审计队列）
+```bash
+# 仓库自带可运行配置：A 三态 / B 二分类 / C 粤语温度校准 / E 审计队列（含 data 路径）
+python tools/service_config.py examples/service_configs_v9_demo.json --check-paths
+python tools/service_pipeline.py --config examples/service_configs_v9_demo.json \
+       --out run.json --html run.html
+# -> 合并 JSON 里 E 场景多出 conflict_queue：queue_n / queue_rate / queue_err_rate / err_recall_in_queue
+# -> HTML 里 E 场景的表会多三行：审计队列量/占比、队列内错误率、队列错误召回
+```
+`E` 场景的定位必须说清楚：它是**人工优先复核队列（初筛）**，不是自动纠错。
+dev2 上该队列占 13.95% 样本、覆盖 90.8% 的错误；但在**官方 test 1266** 上只占 1.68%、错误召回 33.15%
+（模型本身只错 ~15 条）——**dev2 的高召回来自构造噪声，不可外推**，主控仍是置信门 + 人工。
+
 ## 5. 标注工具链（试点 → κ）
 ```bash
 python tools/annotate_kit.py sample --data examples/samples.jsonl --n 20 --seed 17 --out pilot.jsonl
@@ -84,12 +97,13 @@ python tools/report_html.py ...   # 生成单文件 HTML 报告
 ## 能力矩阵（哪些已验证、哪些是构造、哪些未达标）
 | 能力 | 状态 | 依据 |
 |---|---|---|
-| 二分类证据核验（supports/refutes） | ✅ 真实自然数据 | 官方 test acc .855（与 v4 .858 持平） |
-| 中文三态（含 insufficient）| ⚠️ 仅构造/半自然 | dev2 .806（g18b 3seed .8057±.0066），**非自然金标** |
+| 二分类证据核验（supports/refutes） | ✅ 真实自然数据 | 官方 test **.8881±.0039**（g17 3seed，二分类解码） |
+| 中文三态（含 insufficient）| ⚠️ 仅构造/半自然 | dev2 **.8274±.0057**（g25 3seed），**非自然金标** |
 | 部分证据/截断证据 | ✅ 构造集稳定 | .9746±.0131（g17 3seed） |
-| 粤语 legal-insufficient | ⚠️ 受控子集 | .8475±.0146（g18），**非自然全三态金标** |
-| 自动归档 + 人工复核 | ✅ 真实+构造均验证 | 人工20%→.916(dev2)/.931(test) |
-| 版本回归 / 压力报告 / 审计 / 报告 | ✅ 工具+单测 | smoke 9门 + 146 单测 |
+| 粤语 legal-insufficient | ⚠️ 受控子集（gold 全 insuff） | T=.7 + conf≥.95 → 归档 72.87%@**99.47%**，**非三态能力** |
+| 自动归档 + 人工复核 | ✅ 真实+构造均验证 | 3seed 归档准确率 A .9632 / A2 .9354 / B .9196 / C .9947，全 ≥.90 |
+| 审计队列（初筛） | ✅ 工具+实测（口径受限） | dev2 13.95% 样本覆盖 90.8% 错误；官方 test 仅 1.68%/33.15% → 只做初筛 |
+| 版本回归 / 压力报告 / 审计 / 报告 | ✅ 工具+单测 | smoke 20 门 + 239 单测 |
 | 自然粤语三态 | ❌ 未达标 | 粤语三态正式合格 = 0 |
 
 > 口径铁律：不称超越原生大模型、不称粤语达标、不把构造/半自然分数当自然金标。详见 `docs/CASE_STUDIES.md`。
