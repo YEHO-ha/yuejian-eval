@@ -14,8 +14,26 @@ LABELS = ("supports", "refutes", "insufficient")
 
 
 def load(p):
+    # Accept BOTH decoded rows {id,predicted,gold} and raw model probability dumps {id,order,probs,gold?}.
+    # Probability rows are decoded (argmax) via preds_normalize so a model's raw output can feed a
+    # version regression without a hand-written conversion. Already-decoded rows pass through unchanged.
+    try:  # installed package / source checkout
+        from .preds_normalize import decode_row
+    except ImportError:
+        try:
+            from tools.preds_normalize import decode_row
+        except ImportError:
+            from preds_normalize import decode_row
+    rows = {}
     with open(p, encoding="utf-8") as fh:
-        return {r["id"]: r for r in (json.loads(x) for x in fh if x.strip())}
+        for x in fh:
+            if not x.strip():
+                continue
+            r = json.loads(x)
+            if r.get("predicted") is None and r.get("order") and r.get("probs"):
+                r = decode_row(r)
+            rows[r["id"]] = r
+    return rows
 
 
 def macro(rows):
