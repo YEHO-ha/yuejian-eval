@@ -49,6 +49,36 @@ class ShowcaseTests(unittest.TestCase):
         self.assertEqual(pct(0.902), "90.2%")
         self.assertEqual(pct(None), "—")
 
+    def test_generic_scorecard_two_models(self):
+        from tools.build_showcase import build_generic_spec
+        from tools.report_html import render_report
+        LAB = ["supports", "refutes", "insufficient"]
+
+        def rows(specs):
+            return [{"id": i, "gold": g, "order": LAB, "probs": p} for i, g, p in specs]
+
+        a = rows([("1", "supports", [.9, .05, .05]), ("2", "refutes", [.1, .8, .1]),
+                  ("3", "supports", [.2, .7, .1])])   # item 3 wrong
+        b = rows([("1", "supports", [.9, .05, .05]), ("2", "refutes", [.1, .8, .1]),
+                  ("3", "supports", [.8, .1, .1])])    # all right
+        data = [{"id": "1", "domain": "X"}, {"id": "2", "domain": "Y"}, {"id": "3", "domain": "X"}]
+        spec = build_generic_spec({"gA": a, "gB": b}, data, by="domain")
+        doc = render_report(spec)
+        self.assertIn("gA", doc)
+        self.assertIn("gB", doc)
+        self.assertIn("acc 95% CI", doc)           # CI column present
+        self.assertIn("按 domain", doc)             # per-domain table present
+        self.assertNotIn("http://", doc)
+        self.assertNotIn("https://", doc)
+
+    def test_generic_no_gold_graceful(self):
+        from tools.build_showcase import build_generic_spec
+        spec = build_generic_spec({"m": [{"id": "1", "order": ["supports", "refutes", "insufficient"],
+                                          "probs": [.9, .05, .05]}]})
+        rows = spec["blocks"][1]["rows"]            # absolute-metrics table
+        self.assertEqual(rows[0][2], "—")           # accuracy unavailable without gold
+        self.assertEqual(rows[0][3], "—")           # CI dash
+
 
 if __name__ == "__main__":
     unittest.main()

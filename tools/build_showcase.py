@@ -8,6 +8,41 @@ import argparse
 import html
 import json
 
+try:  # installed package
+    from .compare_models import score as _score
+    from .eval_report import bootstrap_acc_ci as _boot
+    from .stratified_eval import evaluate as _strat
+    from .report_html import write_report as _write
+except ImportError:
+    try:  # source checkout / unittest (tools.*)
+        from tools.compare_models import score as _score
+        from tools.eval_report import bootstrap_acc_ci as _boot
+        from tools.stratified_eval import evaluate as _strat
+        from tools.report_html import write_report as _write
+    except ImportError:  # direct script
+        from compare_models import score as _score
+        from eval_report import bootstrap_acc_ci as _boot
+        from stratified_eval import evaluate as _strat
+        from report_html import write_report as _write
+
+
+def load_rows(path):
+    """Load a probs/data dump: JSON array or JSONL."""
+    text = open(path, encoding="utf-8-sig").read().strip()
+    if not text:
+        return []
+    if text.startswith("["):
+        return json.loads(text)
+    return [json.loads(line) for line in text.splitlines() if line.strip()]
+
+
+def _f(x, fmt="%.4f"):
+    return "—" if x is None else (fmt % x)
+
+
+def _fci(ci):
+    return "—" if not ci else "[%.4f, %.4f]" % (ci[0], ci[1])
+
 
 def pct(x):
     return "—" if x is None else "%.1f%%" % (x * 100)
@@ -15,6 +50,52 @@ def pct(x):
 
 def _num(x, fmt="%.3f"):
     return "—" if x is None else (fmt % x)
+
+
+def build_generic_spec(models, data_rows=None, by=None, mode="argmax",
+                       title="YUEJIAN Eval · 真实评测记分卡", subtitle=""):
+    """Data-driven scorecard over N models (absolute metrics + bootstrap CI; optional per-domain).
+
+    `models` maps display name -> list of probs rows ({id, gold, order, probs}). Reuses
+    compare_models.score / eval_report.bootstrap_acc_ci / stratified_eval, renders via report_html.
+    """
+    names = list(models.keys())
+    per = {}
+    for nm in names:
+        m = _score(models[nm], mode=mode)
+        ci = _boot(models[nm], mode) if "acc" in m else None
+        per[nm] = {"m": m, "ci": ci}
+    banner = ("真实权重/预测，只读，受控/译写数据。数字为真实测量，非预测。"
+              "粤语正式合格=0；自然 R09=BLOCKED；六数不变（40000/40000/14154/5600/3750，EN1·粤0）。")
+    blocks = [{"type": "text", "title": "范围与边界", "text": banner}]
+    rows = []
+    for nm in names:
+        m = per[nm]["m"]
+        rows.append([nm, str(m.get("n")), pct(m.get("acc")), _fci(per[nm]["ci"]),
+                     _f(m.get("macro_f1")), pct(m.get("coverage")), pct(m.get("auto_acc"))])
+    blocks.append({"type": "table", "title": "模型 · 绝对指标（准确率带 bootstrap 95% CI）",
+                   "columns": ["model", "n", "accuracy", "acc 95% CI", "macro-F1",
+                               "auto coverage", "auto accuracy"], "rows": rows})
+    bars = {nm: per[nm]["m"].get("acc") for nm in names if per[nm]["m"].get("acc") is not None}
+    if bars:
+        blocks.append({"type": "bars", "title": "accuracy 对比", "data": bars, "max": 1.0})
+    if by and data_rows:
+        strat = {nm: _strat(models[nm], data_rows, by=by, mode=mode) for nm in names}
+        domains = []
+        for nm in names:
+            for d in strat[nm]["strata"]:
+                if d not in domains:
+                    domains.append(d)
+        rows2 = []
+        for d in domains:
+            r = [d]
+            for nm in names:
+                s = strat[nm]["strata"].get(d)
+                r.append(pct(s.get("accuracy")) if s else "—")
+            rows2.append(r)
+        blocks.append({"type": "table", "title": "按 %s 分层准确率" % by,
+                       "columns": [by] + names, "rows": rows2})
+    return {"title": title, "subtitle": subtitle, "blocks": blocks}
 
 
 def build_html(results, calib=None, regression=None, ensemble=None, stress_ensemble=None):
@@ -100,19 +181,39 @@ def build_html(results, calib=None, regression=None, ensemble=None, stress_ensem
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--results", required=True)
+    parser.add_argument("--results", help="legacy RESULTS json (v4/v5 fixed schema)")
     parser.add_argument("--calib")
     parser.add_argument("--regression")
     parser.add_argument("--ensemble", help="ENSEMBLE_RESULTS json (adds ensemble column)")
     parser.add_argument("--stress-ensemble", help="stress-eval ensemble json (stress/hold for ensemble)")
+    parser.add_argument("--model", action="append", default=[],
+                        help="NAME=probs.jsonl (repeatable): enables data-driven generic scorecard mode")
+    parser.add_argument("--data", help="data jsonl (for --by stratification in generic mode)")
+    parser.add_argument("--by", help="categorical field for per-domain table (generic mode)")
+    parser.add_argument("--mode", default="argmax", choices=["argmax", "binary"])
+    parser.add_argument("--title", default="YUEJIAN Eval · 真实评测记分卡")
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
+    if args.model:
+        models = {}
+        for spec in args.model:
+            name, path = spec.split("=", 1)
+            models[name] = load_rows(path)
+        data = load_rows(args.data) if args.data else None
+        spec = build_generic_spec(models, data, args.by, args.mode, args.title)
+        _write(spec, args.out)
+        print(json.dumps({"out": str(args.out), "models": list(models), "by": args.by,
+                          "mode": args.mode}, ensure_ascii=False))
+        return 0
+    if not args.results:
+        parser.error("either --results (legacy) or --model NAME=path (generic) is required")
     load = lambda p: json.load(open(p, encoding="utf-8")) if p else None
     doc = build_html(load(args.results), load(args.calib), load(args.regression),
                      load(args.ensemble), load(args.stress_ensemble))
     with open(args.out, "w", encoding="utf-8") as fh:
         fh.write(doc)
     print("WROTE", args.out)
+    return 0
 
 
 if __name__ == "__main__":
