@@ -133,7 +133,12 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
   `python -m yuejian_tools.service_preflight --config <installed data> --min-acc 0.85` must return `all_pass=true`.
   So "install, then gate a service config" is proven end-to-end. `test_service_preflight.py` adds 2 tests that the
   packaged demo all-passes at .85 and fails at .90 (tests now 7).
-- Tests 559 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
+- **`lang_report` (new): cross-language / cross-condition diagnostic + offline HTML.** Over the SAME item set it
+  reports each arm's accuracy / ECE / AURC / ship-hold and the A→B shift (accuracy delta, 4-way transition,
+  agreement — reused from `xling_probe.compare_conditions`), rendered as a **single self-contained offline HTML**
+  (no external refs). Locked by `test_lang_report.py` (3 tests) + the **63rd smoke gate**
+  (`PASS lang_report delta=17.77 agreement=0.7333 html_ok`).
+- Tests 562 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
 
 ## 0.5.12 — 2026-12-22
 ### Unified evaluation surface + stratified/interop/report tools

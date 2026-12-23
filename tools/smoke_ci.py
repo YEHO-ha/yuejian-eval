@@ -468,6 +468,16 @@ def main():
     assert _pf["all_pass"], _pf
     print(f"PASS service_preflight n={_pf['scenarios']['canto360']['n']} all_pass=True")
 
+    # --- gate: lang_report cross-language HTML (self-contained, two arms) ---
+    import tempfile as _tf
+    import lang_report as _lr
+    _a = os.path.join(str(ROOT), "examples", "canto_legal", "canto_test360_probs.jsonl")
+    _b = os.path.join(str(ROOT), "examples", "canto_legal", "canto_test360_g34arm_probs.jsonl")
+    _rep = _lr.build("g18", _lc._load(_a), "g34", _lc._load(_b), min_acc=0.85, min_coverage=0.2)
+    _html = _lr.render_html(_rep, "smoke")
+    assert "g18" in _html and "g34" in _html and "http://" not in _html.lower() and "https://" not in _html.lower(), "html not self-contained"
+    print(f"PASS lang_report delta={_rep['shift'].get('delta_pp')} agreement={_rep['shift'].get('agreement')} html_ok")
+
     # --- gate: multi-source task stress (QA / summary / structured text) with a real model run ---
     import task_stress as ts_mod
     _pairs = ts_mod._load(str(ROOT / "examples" / "stress_tasks" / "task_pairs.jsonl"))
