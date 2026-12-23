@@ -95,6 +95,10 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
   and `allow_http_loopback_mock` (default deny) so offline loopback-mock demos work without weakening safety.
   Locked by `test_backend_cli.py` (4 tests: mock CLI end-to-end, openai loopback real-HTTP end-to-end, arg
   exclusivity, default-deny) + the **57th smoke gate** (`PASS backend_registry openai_loopback n=5 all=insufficient`).
+- **`docs/BACKENDS.md` + install proof**: documented every backend kind (mock/openai/command/local/local_tristate)
+  with config samples, the verdict contract, and the fail-closed safety defaults. `verify_install.py` gained a
+  **7th step** (`backend_cli`) that runs `--backend-config` (mock) against the **installed wheel copy** and requires
+  `total=36, coverage=1.0` — so "install and run any backend" is proven end-to-end, not just import.
 - Tests 534 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
 
 ## 0.5.12 — 2026-12-22

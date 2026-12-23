@@ -7,6 +7,7 @@ This proves the "install and run" claim end-to-end for the shipped artifact:
   - `python -m yuejian_tools.demo` runs offline and writes a self-contained Studio report
   - `python -m yuejian_tools.check_examples` runs the packaged fixture (rc 0)
   - the real CLI scores EXTERNAL files (copied fixtures) -> JSON report with total=36
+  - the real CLI runs a registry backend via `--backend-config` (offline mock) -> total=36, coverage=1.0
 
 Run:  python verify_install.py            (exit 0 only if every step passes)
 Prints one JSON summary on the last line. No network; offline.
@@ -123,6 +124,26 @@ def main():
     result["steps"]["external_cli"] = {"rc": cli.returncode, "total": total, "ok": cli_ok}
     if not cli_ok:
         result["error"] = "external_cli_failed"; result["stderr"] = cli.stderr[-1500:]; print(json.dumps(result, ensure_ascii=False)); return 1
+
+    # 7) CLI --backend-config from the installed copy (registry backend, offline mock)
+    cfg_path = os.path.join(ext, "backend_mock.json")
+    with open(cfg_path, "w", encoding="utf-8") as fh:
+        json.dump({"kind": "mock",
+                   "default": {"status": "completed", "relation": "insufficient",
+                               "evidence_ids": [], "spans": []}}, fh)
+    out_be = os.path.join(ext, "backend_report.json")
+    code2 = ("import yuejian_eval,sys;sys.exit(yuejian_eval.main())")
+    be = _run([PY, "-c", code2, os.path.join(ext, "examples.jsonl"),
+               "--backend-config", cfg_path, "--report", out_be], work, env)
+    be_total = be_cov = None
+    if os.path.exists(out_be):
+        with open(out_be, encoding="utf-8") as fh:
+            _rep = json.load(fh)
+        be_total, be_cov = _rep.get("total"), _rep.get("coverage")
+    backend_ok = be.returncode == 0 and be_total == 36 and be_cov == 1.0
+    result["steps"]["backend_cli"] = {"rc": be.returncode, "total": be_total, "coverage": be_cov, "ok": backend_ok}
+    if not backend_ok:
+        result["error"] = "backend_cli_failed"; result["stderr"] = be.stderr[-1500:]; print(json.dumps(result, ensure_ascii=False)); return 1
 
     result["ok"] = all(s.get("ok", s.get("rc") == 0) for s in result["steps"].values())
     print(json.dumps(result, ensure_ascii=False))
