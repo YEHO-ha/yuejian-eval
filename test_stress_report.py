@@ -48,6 +48,19 @@ class StressReportTest(unittest.TestCase):
         self.assertEqual(r["n"], 2)
         self.assertEqual(r["accuracy"], 1.0)
 
+    def test_confusion_and_error_direction(self):
+        rows = ([row("refutes", "supports") for _ in range(3)]
+                + [row("refutes", "refutes") for _ in range(7)]
+                + [row("insufficient", "refutes")])
+        r = stress_report(rows)
+        self.assertEqual(r["errors"], 4)
+        self.assertEqual(r["confusion"]["refutes"]["supports"], 3)
+        self.assertEqual(r["confusion"]["refutes"]["refutes"], 7)
+        self.assertEqual(r["top_error"], {"pair": "refutes->supports", "n": 3})
+        # confusion row sums must equal label counts
+        for lab, rowd in r["confusion"].items():
+            self.assertEqual(sum(rowd.values()), r["label_counts"][lab])
+
 
 if __name__ == "__main__":
     unittest.main()

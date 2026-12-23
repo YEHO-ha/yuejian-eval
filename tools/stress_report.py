@@ -59,12 +59,28 @@ def stress_report(rows, imbalance_ratio=1.5):
     for k in sorted({r.get("kind", "?") for r in rows}):
         sub = [(a, b) for a, b, r in zip(labels, pred, rows) if r.get("kind", "?") == k]
         by_kind[k] = {"n": len(sub), "acc": round(sum(1 for a, b in sub if a == b) / len(sub), 4) if sub else 0.0}
+    # confusion matrix (rows=expected, cols=predicted) over labels actually present; expose the dominant
+    # off-diagonal (which class is confused with which), since a bare per-label F1 hides the error direction.
+    present_all = [l for l in LABELS if counts[l] > 0 or l in pred]
+    row_labels = present if present else list(LABELS)
+    confusion = {a: {b: 0 for b in present_all} for a in row_labels}
+    err_pairs = {}
+    for a, b in zip(labels, pred):
+        if a in confusion and b in confusion[a]:
+            confusion[a][b] += 1
+        if a != b:
+            key = "%s->%s" % (a, b)
+            err_pairs[key] = err_pairs.get(key, 0) + 1
+    n_errors = sum(err_pairs.values())
+    top_error = max(err_pairs.items(), key=lambda kv: kv[1]) if err_pairs else None
     return {
         "n": n, "accuracy": acc, "accuracy_wilson95": wilson(correct, n),
         "macro_F1": macro, "per_label": per, "label_counts": counts,
+        "confusion": confusion, "errors": n_errors, "error_pairs": err_pairs,
+        "top_error": {"pair": top_error[0], "n": top_error[1]} if top_error else None,
         "imbalance_ratio": ratio, "imbalanced": imbalanced,
         "by_kind": by_kind,
-        "note": "Report macro-F1 + per-label + Wilson CI; a single accuracy on an imbalanced set over-estimates robustness.",
+        "note": "Report macro-F1 + per-label + Wilson CI; a single accuracy on an imbalanced set over-estimates robustness. See confusion/error_pairs for error direction.",
     }
 
 

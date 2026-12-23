@@ -169,6 +169,12 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
   lang_report, repro_audit, paired_test/power) and the "ECE vs AURC" caveat. `MODEL_CARD.md` version bumped. New
   `test_docs_consistency.py` fails CI if README/MODEL_CARD version drifts from `pyproject.toml` or the tools index
   drops a key tool. Tests 574→**576**.
+- **`stress_report` now reports a confusion matrix + error direction.** Output adds `confusion` (expected×predicted),
+  `errors`, `error_pairs` and `top_error`, because a bare per-label F1 hides *which* class is confused with which.
+  On the packaged real balanced-900 set the dominant error is **refutes→supports 17/300 (5.7%)** (a systematic
+  negation blind spot), spread evenly across policy kinds (8/8/8) — so it is not a rule-specific artifact; train to
+  harden refutes detection, don't patch per rule. Regression: `examples/stress_balanced_real/report_balanced.json`
+  regenerated; `test_stress_report.py` adds a confusion test. Tests 576→**577**.
 
 
 ## 0.5.12 — 2026-12-22

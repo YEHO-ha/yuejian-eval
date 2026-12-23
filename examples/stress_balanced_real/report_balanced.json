@@ -31,6 +31,33 @@
     "refutes": 300,
     "insufficient": 300
   },
+  "confusion": {
+    "supports": {
+      "supports": 300,
+      "refutes": 0,
+      "insufficient": 0
+    },
+    "refutes": {
+      "supports": 17,
+      "refutes": 282,
+      "insufficient": 1
+    },
+    "insufficient": {
+      "supports": 0,
+      "refutes": 6,
+      "insufficient": 294
+    }
+  },
+  "errors": 24,
+  "error_pairs": {
+    "refutes->supports": 17,
+    "refutes->insufficient": 1,
+    "insufficient->refutes": 6
+  },
+  "top_error": {
+    "pair": "refutes->supports",
+    "n": 17
+  },
   "imbalance_ratio": 1.0,
   "imbalanced": false,
   "by_kind": {
@@ -47,5 +74,5 @@
       "acc": 1.0
     }
   },
-  "note": "Report macro-F1 + per-label + Wilson CI; a single accuracy on an imbalanced set over-estimates robustness."
+  "note": "Report macro-F1 + per-label + Wilson CI; a single accuracy on an imbalanced set over-estimates robustness. See confusion/error_pairs for error direction."
 }
