@@ -761,6 +761,17 @@ def main():
         print(f"PASS config_matrix rows=3 warnings=2 A_cov={_r['A_tristate_zh_g25']['coverage']} "
               f"B_cov={_r['B_binary_zh_proj']['coverage']}")
 
+    # --- gate: sample-size arithmetic must be exact, not vibes (McNemar power) ---
+    import power as _pw
+    assert _pw.smallest_n(0.10, 0.03) == 915, _pw.smallest_n(0.10, 0.03)
+    assert _pw.smallest_n(0.10, 0.05) == 295, _pw.smallest_n(0.10, 0.05)
+    _m = _pw.mde(600, 0.10)
+    assert 0.030 < _m < 0.050, _m
+    assert _pw.power(600, 0.10, _m) >= 0.79, _pw.power(600, 0.10, _m)
+    assert _pw.n_for_ci(0.03) == 1068 and _pw.n_for_ci(0.02) == 2401
+    print(f"PASS power n600_mde={_m*100:.2f}pp n_for_3pp={_pw.smallest_n(0.10,0.03)} "
+          f"n_for_ci3pp={_pw.n_for_ci(0.03)}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

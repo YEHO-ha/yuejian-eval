@@ -469,3 +469,15 @@ Research-plugin integration + reproducibility hardening.
   that figure now requires naming the model and probs source or is treated as unreproducible.
 - 5 new tests (447 total), 52nd smoke gate asserts three rows, two "meaningless difference" warnings and an empty
   comparability list for the Cantonese row; `examples/service_configs_v9_matrix.json` ships as a runnable config.
+
+## 0.5.13 — 2026-12-23
+### `tools/power.py`: exact paired sample size, so "n>=600 pairs" is a calculation not a slogan
+- Exact-binomial McNemar power (no normal approximation): `smallest_n(pi_d, delta)`, `mde(n, pi_d)`, `se_pp(n)`,
+  and `n_for_ci(half_width)` for the separate question of how many items a descriptive accuracy needs.
+- Numbers this fixes for the project: with 600 pairs and 10% discordance the minimum detectable paired effect is
+  4.0pp (80% power); a 3pp effect needs 915 items; a 5pp effect needs 295; a single accuracy of +/-3pp needs 1,068
+  items and +/-2pp needs 2,401. Consequence: any "no difference" claim from the 600-pair set must state a 4pp MDE,
+  and a natural-Cantonese evaluation set should be sized near 1,068 rather than reusing 360 (whose descriptive
+  interval is about +/-5.2pp).
+- 43 new tests (490 total), 53rd smoke gate pins 915/295/4.0pp/1,068 so the arithmetic cannot drift;
+  docs/POWER.md states the reporting rule (significance needs n/pi_d/delta; non-significance needs the MDE).
