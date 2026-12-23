@@ -385,6 +385,7 @@ function spanMetrics(rows, preds){
   for (const r of rows){
     if (!("gold_spans" in r) || r.gold_spans === null) { goldUnknown++; continue; }
     const ans = r.answer || "";
+    const cps = Array.from(ans);   // Unicode code points, NOT UTF-16 code units (spec: half-open code-point offsets)
     const gold = new Set(); (r.gold_spans||[]).forEach(([s,e]) => { for (let i=s;i<e;i++) gold.add(i); });
     const rec = preds[r.id];
     let pred = new Set(); let scored = false;
@@ -395,8 +396,8 @@ function spanMetrics(rows, preds){
       // the produced spans are still real predictions -> they count, exactly like char_span_prf.
       let bad = false;
       for (const sp of (rec.spans||[])) {
-        if (!(sp.start>=0 && sp.end<=ans.length && sp.start<sp.end)) { bad = true; break; }
-        if (("text" in sp) && ans.slice(sp.start, sp.end) !== sp.text) { bad = true; break; }
+        if (!(sp.start>=0 && sp.end<=cps.length && sp.start<sp.end)) { bad = true; break; }
+        if (("text" in sp) && cps.slice(sp.start, sp.end).join("") !== sp.text) { bad = true; break; }
         for (let i=sp.start;i<sp.end;i++) pred.add(i);
       }
       if (bad) { failed++; pred = new Set(); }

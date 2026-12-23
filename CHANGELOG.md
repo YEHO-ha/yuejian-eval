@@ -23,8 +23,12 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
   `partial`, never silently trusted; (5) `gold_spans` null/missing is **gold_unknown** (excluded), distinct from
   explicit `[]` (clean); (6) `load_preds` rejects duplicate ids and tolerates a UTF-8 BOM; (7) clean-row
   false-alarm rate uses only **scored** clean rows (failed/unknown no longer dilute it). Mirrored exactly in
-  `studio_workbench` Python `span_metrics_like_js` + inline JS `spanMetrics` (equivalence test extended).
-- Tests 507 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
+  `studio_workbench` Python `span_metrics_like_js` + inline JS `spanMetrics` (equivalence test extended). Also fixed a
+  **Unicode defect in the inline JS** `spanMetrics`: it compared span text via UTF-16 `ans.slice` (astral/emoji
+  answers mismatched) — now iterates **Unicode code points** (`Array.from(ans)`), matching the spec's code-point
+  half-open offsets. Verified by executing the real extracted JS with **Node** against `char_span_prf`
+  (shipped 30 / null-[]-failed / emoji fixtures) — field-for-field PASS.
+- Tests 508 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
 
 ## 0.5.12 — 2026-12-22
 ### Unified evaluation surface + stratified/interop/report tools

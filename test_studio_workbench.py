@@ -215,6 +215,18 @@ class StudioSpanPartialTest(unittest.TestCase):
         self.assertIn("partial, clean_rows", html)   # spanMetrics return includes partial
         self.assertIn("partial", payload["metrics"]["span"])
 
+    def test_html_span_metrics_uses_codepoints(self):
+        # W02: astral chars (emoji) need code-point indexing, not UTF-16 code units.
+        sw.build_html(sw.build_payload(), os.path.join(tempfile.mkdtemp(), "studio.html"))
+        td = tempfile.mkdtemp()
+        path = os.path.join(td, "studio.html")
+        sw.build_html(sw.build_payload(), path)
+        with open(path, encoding="utf-8") as fh:
+            html = fh.read()
+        self.assertIn("const cps = Array.from(ans)", html)
+        self.assertIn("cps.slice(sp.start, sp.end).join", html)
+        self.assertIn("sp.end<=cps.length", html)
+
 
 class PackagedDemoDataTest(unittest.TestCase):
     """The wheel ships only tools/data (span_w02 + stress_w03); those copies must not drift."""
