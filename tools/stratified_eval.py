@@ -5,19 +5,25 @@ Why: a single global accuracy hides where a model is safe to auto-archive. Opera
 we get at the chosen gate?" This builds the strata from the *data* file (evidence text/length, number of
 evidence items) and joins the *probs* dump by id — no ML dependency.
 
-Stratify keys:
+Stratify keys (numeric, bucketed):
   len   — total evidence characters, bucketed (default bins 0,50,100,200,400,800,1e9)
   count — number of evidence items when `evidence` is a list (else 1)
+  sent  — sentence count of the evidence passage
+Any OTHER `--by` value is treated as a **categorical field** taken from the data row (e.g. domain,
+lang, source, scenario), grouping rows by its raw value — this is what enables cross-language /
+cross-scenario evaluation. Unknown/missing field values are skipped.
 
 Usage:
   python tools/stratified_eval.py --probs g25_dev2.jsonl --data dev2.jsonl --by len \
          --mode argmax --conf 0.9 --margin 0.5 --out strat.json
+  python tools/stratified_eval.py --probs g25_test.jsonl --data test.jsonl --by domain --mode binary
 """
 import argparse
 import json
 import re
 
 LABELS = ("supports", "refutes", "insufficient")
+NUMERIC = ("len", "count", "sent")
 
 
 def _load(path):
@@ -72,8 +78,9 @@ def bucket_of(x, bins):
 DEFAULT_BINS = [0, 50, 100, 200, 400, 800, 10 ** 9]
 
 
-def evaluate(probs_rows, data_rows, by="len", bins=None, mode="argmax", conf=0.9, margin=0.5):
-    if bins is None:
+def evaluate(probs_rows, data_rows, by="len", bins=None, mode="argmax", conf=0.9, margin=0.5, min_n=0):
+    numeric = by in NUMERIC
+    if numeric and bins is None:
         bins = {"len": DEFAULT_BINS, "count": [0, 1, 2, 3, 4, 10 ** 9],
                 "sent": [0, 1, 2, 3, 5, 10 ** 9]}.get(by, DEFAULT_BINS)
     dmap = {r.get("id"): r for r in data_rows}
@@ -82,13 +89,20 @@ def evaluate(probs_rows, data_rows, by="len", bins=None, mode="argmax", conf=0.9
         d = dmap.get(p.get("id"))
         if not d:
             continue
-        if by == "len":
-            val = len(evidence_text(d.get("evidence")))
-        elif by == "count":
-            val = evidence_count(d.get("evidence"))
+        if numeric:
+            if by == "len":
+                val = len(evidence_text(d.get("evidence")))
+            elif by == "count":
+                val = evidence_count(d.get("evidence"))
+            else:
+                val = sentence_count(d.get("evidence"))
+            b = bucket_of(val, bins)
         else:
-            val = sentence_count(d.get("evidence"))
-        b = bucket_of(val, bins)
+            # categorical field from the data row (fallback to probs row); skip if absent
+            v = d.get(by, p.get(by))
+            if v is None:
+                continue
+            b = str(v)
         pred, c, m = decode(p["order"], p["probs"], mode)
         if pred is None:
             continue
@@ -108,8 +122,11 @@ def evaluate(probs_rows, data_rows, by="len", bins=None, mode="argmax", conf=0.9
         return float(a[0])
 
     out = {"by": by, "mode": mode, "conf": conf, "margin": margin, "strata": {}}
-    for b in sorted(strata, key=order_key):
+    keys = sorted(strata, key=order_key) if numeric else sorted(strata)
+    for b in keys:
         s = strata[b]
+        if s["n"] < min_n:
+            continue
         out["strata"][b] = {
             "n": s["n"],
             "accuracy": round(s["correct"] / s["n"], 4) if s["n"] else None,
@@ -125,15 +142,17 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="Stratified reliability evaluation.")
     ap.add_argument("--probs", required=True)
     ap.add_argument("--data", required=True)
-    ap.add_argument("--by", default="len", choices=["len", "count", "sent"])
+    ap.add_argument("--by", default="len",
+                    help="len|count|sent (numeric buckets) or any categorical data field (domain/lang/source/scenario)")
     ap.add_argument("--mode", default="argmax", choices=["argmax", "binary"])
     ap.add_argument("--conf", type=float, default=0.9)
     ap.add_argument("--margin", type=float, default=0.5)
     ap.add_argument("--bins", help="comma separated ascending edges, e.g. 0,50,100,200")
+    ap.add_argument("--min_n", type=int, default=0, help="drop strata with fewer than N rows")
     ap.add_argument("--out")
     a = ap.parse_args(argv)
     bins = [float(x) for x in a.bins.split(",")] if a.bins else None
-    rep = evaluate(_load(a.probs), _load(a.data), a.by, bins, a.mode, a.conf, a.margin)
+    rep = evaluate(_load(a.probs), _load(a.data), a.by, bins, a.mode, a.conf, a.margin, a.min_n)
     print(json.dumps(rep, ensure_ascii=False, indent=2)[:4000])
     if a.out:
         with open(a.out, "w", encoding="utf-8") as fh:
