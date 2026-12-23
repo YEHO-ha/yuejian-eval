@@ -35,6 +35,13 @@ python tools/audit_data.py --data pool.jsonl --shortcut-cues num_mismatch,neg_fl
 ```
 输出 `risk_fields`（需要警惕的线索）与按 `shortcut_risk,f1,recall` 排序的 `cues`。
 
+**不想手工造字段？** 用 `--shortcut-auto`：直接从 `claim` + 证据算五条表层线索（数值不匹配/否定翻转/方向/比较/高重叠≥.60），再一起审计：
+```
+python tools/audit_data.py --data pool.jsonl --shortcut-auto --shortcut-out sc.json
+```
+输出多一个 `auto_cues` 列表，其余同上（`risk_fields` / `cues`）。
+
+
 ## 4. 组合建议（上传前顺序）
 1) 默认审计（重复/缺失/失衡/长度）→ 2) 泄漏（跨 split）→ 3) 冲突候选 → 4) 合成/规则数据加捷径审计。
 每步都有 `--out`，可串进 CI；任一 `verdict` 非 OK 或 `shortcut_risk=True` 都应先处理再上传。

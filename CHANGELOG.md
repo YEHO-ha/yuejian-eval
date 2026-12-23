@@ -196,6 +196,10 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
   puts the three data risks side by side — **leakage** (`--leakage`), **conflict** (`--conflict-report`), **shortcut**
   (`--shortcut-cue[s]`) — with a pre-upload order and the real "synthetic set was 100% shortcut-separable" lesson.
   Tests 582→**584** (smoke gate extended to cover multi-cue).
+- **`audit_data --shortcut-auto`: derive the cues for you.** `derive_cues()` computes five surface cues straight from
+  `claim`+evidence via `slot_features` (numeric mismatch / negation flip / direction / compare / high-overlap≥0.60),
+  then runs the multi-cue shortcut audit — no hand-built boolean fields needed. Rows missing claim/evidence get
+  `None` cues (counted as `cue_missing`, never a silent 0). Output adds `auto_cues`. Tests 584→**587**.
 
 
 ## 0.5.12 — 2026-12-22

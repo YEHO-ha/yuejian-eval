@@ -117,6 +117,37 @@ class ShortcutAuditTest(unittest.TestCase):
             rep = json.load(open(out, encoding="utf-8"))
             self.assertEqual(rep["risk_fields"], ["num_mismatch"])
 
+    def test_derive_cues_numeric_conflict(self):
+        rows = [
+            {"id": "1", "claim": "公司于2019年成立。", "evidence": "该公司于2020年正式成立。", "label": "refutes"},
+            {"id": "2", "claim": "公司于2019年成立。", "evidence": "该公司于2019年正式成立。", "label": "supports"},
+        ]
+        out = ad.derive_cues(rows)
+        self.assertEqual(out[0]["num_mismatch"], 1)
+        self.assertEqual(out[1]["num_mismatch"], 0)
+        rep = ad.shortcut_audit_multi(out, list(ad.AUTO_CUES), positive="refutes")
+        self.assertIn("num_mismatch", rep["risk_fields"])
+
+    def test_derive_cues_missing_evidence_is_none(self):
+        out = ad.derive_cues([{"id": "x", "claim": "c", "label": "refutes"}])
+        self.assertIsNone(out[0]["num_mismatch"])
+
+    def test_auto_cli(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "d.jsonl")
+            with open(p, "w", encoding="utf-8") as fh:
+                fh.write(json.dumps({"id": "1", "claim": "公司于2019年成立。",
+                                     "evidence": "该公司于2020年正式成立。", "label": "refutes"}, ensure_ascii=False) + "\n")
+                fh.write(json.dumps({"id": "2", "claim": "公司于2019年成立。",
+                                     "evidence": "该公司于2019年正式成立。", "label": "supports"}, ensure_ascii=False) + "\n")
+            out = os.path.join(d, "a.json")
+            rc = ad.main(["--data", p, "--shortcut-auto", "--shortcut-out", out])
+            self.assertEqual(rc, 0)
+            rep = json.load(open(out, encoding="utf-8"))
+            self.assertEqual(rep["auto_cues"], list(ad.AUTO_CUES))
+            self.assertIn("num_mismatch", rep["risk_fields"])
+
+
 
 
 

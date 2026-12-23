@@ -305,6 +305,38 @@ def shortcut_audit_multi(rows, cue_fields, label_field=None, positive=None,
     }
 
 
+AUTO_CUES = ("num_mismatch", "neg_flip", "direction", "compare", "high_overlap")
+
+
+def derive_cues(rows, text_field="evidence"):
+    """Attach surface-cue flags (from slot_features) to each row so shortcut_audit can run on them.
+
+    Avoids hand-building cue fields: computes numeric mismatch / negation flip / direction / compare /
+    high lexical overlap (bigram>=0.60) straight from `claim` + `text_field`. Rows with a parse error or
+    missing claim/evidence get all-None cues (counted as cue_missing, not silently zero).
+    """
+    try:
+        from slot_features import features  # same tools/ dir on sys.path when run as a script
+    except Exception:
+        import os as _os
+        import sys as _sys
+        _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+        from slot_features import features
+    out = []
+    for r in rows:
+        if "__parse_error__" in r or not r.get("claim") or not r.get(text_field):
+            out.append({**r, **{c: None for c in AUTO_CUES}})
+            continue
+        f = features(r.get("claim", ""), r.get(text_field))
+        out.append({**r,
+                    "num_mismatch": 1 if f["miss_num"] > 0 else 0,
+                    "neg_flip": 1 if f["neg_flip"] else 0,
+                    "direction": 1 if f["direction"] else 0,
+                    "compare": 1 if f["compare"] else 0,
+                    "high_overlap": 1 if f["overlap"] >= 0.6 else 0})
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Audit a JSONL dataset (dups/balance/missing/length/near-dup), cross-split leakage, or shortcut risk.")
     ap.add_argument("--data")
@@ -324,7 +356,21 @@ def main(argv=None):
     ap.add_argument("--shortcut-positive", help="with --shortcut-cue: the positive label value (default: majority label)")
     ap.add_argument("--shortcut-out", help="with --shortcut-cue: write the report JSON here")
     ap.add_argument("--shortcut-cues", help="comma-separated cue FIELDs to audit together (risk-ranked shortlist)")
+    ap.add_argument("--shortcut-auto", action="store_true",
+                    help="derive surface cues from claim/evidence via slot_features, then audit them together")
     args = ap.parse_args(argv)
+
+    if args.shortcut_auto:
+        if not args.data:
+            ap.error("--data is required with --shortcut-auto")
+        rows = derive_cues(_load(args.data), args.text_field)
+        rep = shortcut_audit_multi(rows, list(AUTO_CUES), args.shortcut_label_field, args.shortcut_positive)
+        rep["auto_cues"] = list(AUTO_CUES)
+        print(json.dumps(rep, ensure_ascii=False, indent=2))
+        if args.shortcut_out:
+            with open(args.shortcut_out, "w", encoding="utf-8") as fh:
+                json.dump(rep, fh, ensure_ascii=False, indent=2)
+        return 0
 
     if args.shortcut_cues:
         if not args.data:
