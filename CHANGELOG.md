@@ -48,7 +48,15 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
   built wheel's sha256. `test_verify_install.py` locks the self-containment predicate (the full
   build+install run is an operator script, kept out of the fast unit suite). Verified on Windows/CPython
   3.12: build→install→run all pass, `ok=true`, wheel sha256 `d54e4ce4…` (0.5.13, 673,477 B).
-- Tests 519 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
+- **`test_studio_dom.py` (new): browser-interaction (DOM) test under Node.** No browser and no third-party
+  DOM library: the test builds the real `--html` Studio with the real CLI, extracts the generated inline
+  `<script>`, and runs it against a tiny purpose-built DOM shim (only `getElementById`, `querySelectorAll`,
+  `addEventListener`, `dataset`/`textContent`/`hidden`) — then drives the `input` handler across filter
+  states and asserts which `<details>` rows become hidden. Locks the render→filter behaviour that
+  string-presence tests miss (empty filters show all; a query/id shows exactly its row; an impossible
+  query hides all; a tag filter keeps its rows). Skips when Node is absent. (Also fixed the test harness to
+  decode Node's UTF-8 output explicitly — Chinese labels previously tripped the GBK default on Windows.)
+- Tests 520 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
 
 ## 0.5.12 — 2026-12-22
 ### Unified evaluation surface + stratified/interop/report tools
