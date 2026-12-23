@@ -167,5 +167,76 @@ class PartialInPRFTest(unittest.TestCase):
         self.assertEqual(out["char_tp"], 4)
 
 
+class W02GoldSemanticsTest(unittest.TestCase):
+    """W02: null/missing gold_spans is UNKNOWN (not a clean row); [] is explicitly clean."""
+
+    def test_gold_null_is_unknown_not_clean(self):
+        rows = [{"id": "a", "answer": "abcdef", "gold_spans": None, "source": "s"},
+                {"id": "b", "answer": "abcdef", "gold_spans": [], "source": "s"}]
+        preds = {"a": {"status": "completed", "spans": [{"start": 0, "end": 2}]},
+                 "b": {"status": "completed", "spans": []}}
+        out = char_span_prf(rows, preds)
+        self.assertEqual(out["gold_unknown"], 1)
+        self.assertEqual(out["clean_rows"], 1)        # only b (explicit [])
+        self.assertEqual(out["clean_scored"], 1)
+        self.assertEqual(out["char_fp"], 0)           # a's prediction must NOT become a false positive
+
+    def test_missing_goldspans_key_is_unknown(self):
+        out = char_span_prf([{"id": "a", "answer": "abc"}],
+                            {"a": {"status": "completed", "spans": []}})
+        self.assertEqual(out["gold_unknown"], 1)
+        self.assertEqual(out["n_rows"], 1)
+
+
+class W02CleanFPRDenominatorTest(unittest.TestCase):
+    """W02: failed/unknown clean rows must not dilute the clean-row false-alarm rate."""
+
+    def test_clean_fpr_denominator_excludes_failed(self):
+        rows = [{"id": "a", "answer": "abcdef", "gold_spans": [], "source": "c"},
+                {"id": "b", "answer": "abcdef", "gold_spans": [], "source": "c"}]
+        preds = {"a": {"status": "completed", "spans": [{"start": 0, "end": 1}]},
+                 "b": {"status": "failed", "spans": []}}
+        out = char_span_prf(rows, preds)
+        self.assertEqual(out["clean_rows"], 2)
+        self.assertEqual(out["clean_scored"], 1)          # only a was scored
+        self.assertEqual(out["clean_false_alarm_rows"], 1)
+        self.assertEqual(out["clean_false_alarm_rate"], 1.0)   # 1/1, not 1/2
+
+    def test_partial_clean_row_eligible_for_fpr(self):
+        out = char_span_prf([{"id": "a", "answer": "abcdef", "gold_spans": [], "source": "c"}],
+                            {"a": {"status": "partial", "spans": [{"start": 0, "end": 1}]}})
+        self.assertEqual(out["clean_scored"], 1)
+        self.assertEqual(out["clean_false_alarm_rate"], 1.0)
+
+
+class W02LoadPredsDupTest(unittest.TestCase):
+    """W02: duplicate prediction ids must be rejected, not silently overwritten."""
+
+    def test_duplicate_id_raises(self):
+        import tempfile
+        from span_backend import load_preds
+        p = os.path.join(tempfile.mkdtemp(), "p.jsonl")
+        with open(p, "w", encoding="utf-8") as f:
+            f.write('{"id":"x","spans":[]}\n{"id":"x","spans":[]}\n')
+        with self.assertRaises(ValueError):
+            load_preds(p)
+
+    def test_unique_ok(self):
+        import tempfile
+        from span_backend import load_preds
+        p = os.path.join(tempfile.mkdtemp(), "p.jsonl")
+        with open(p, "w", encoding="utf-8") as f:
+            f.write('{"id":"x","spans":[]}\n{"id":"y","spans":[]}\n')
+        self.assertEqual(set(load_preds(p)), {"x", "y"})
+
+    def test_utf8_bom_tolerated(self):
+        import tempfile
+        from span_backend import load_preds
+        p = os.path.join(tempfile.mkdtemp(), "p.jsonl")
+        with open(p, "w", encoding="utf-8") as f:
+            f.write('\ufeff{"id":"x","spans":[]}\n')   # UTF-8 BOM prefix
+        self.assertEqual(set(load_preds(p)), {"x"})
+
+
 if __name__ == "__main__":
     unittest.main()

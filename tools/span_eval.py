@@ -30,17 +30,19 @@ except ImportError:  # source checkout / unittest
 
 def build_spec(gold_rows, pred_map, title="YUEJIAN Span Eval report", subtitle=""):
     m = char_span_prf(gold_rows, pred_map)
-    desc = ("n_rows=%d; micro P=%.4f R=%.4f F1=%.4f; unknown=%d failed=%d partial=%d; "
-            "clean rows=%d, clean false-alarm rate=%s" % (
-                m["n_rows"], m["precision"], m["recall"], m["f1"], m["unknown"], m["failed"],
-                m["partial"], m["clean_rows"], m["clean_false_alarm_rate"]))
+    desc = ("n_rows=%d; micro P=%.4f R=%.4f F1=%.4f; gold_unknown=%d unknown=%d failed=%d partial=%d; "
+            "clean rows=%d (scored=%d), clean false-alarm rate=%s" % (
+                m["n_rows"], m["precision"], m["recall"], m["f1"], m.get("gold_unknown", 0),
+                m["unknown"], m["failed"], m["partial"], m["clean_rows"],
+                m.get("clean_scored", m["clean_rows"]), m["clean_false_alarm_rate"]))
     blocks = [{"type": "text", "title": "Summary", "text": desc},
               {"type": "table", "title": "Character-span metrics",
                "columns": ["metric", "value"],
                "rows": [["precision", m["precision"]], ["recall", m["recall"]], ["f1", m["f1"]],
                         ["char_tp", m["char_tp"]], ["char_fp", m["char_fp"]], ["char_fn", m["char_fn"]],
+                        ["gold_unknown", m.get("gold_unknown", 0)],
                         ["unknown", m["unknown"]], ["failed", m["failed"]], ["partial", m["partial"]],
-                        ["clean_rows", m["clean_rows"]],
+                        ["clean_rows", m["clean_rows"]], ["clean_scored", m.get("clean_scored", m["clean_rows"])],
                         ["clean_false_alarm_rate", m["clean_false_alarm_rate"]]]},
               {"type": "bars", "title": "Precision / Recall / F1",
                "data": {"precision": m["precision"], "recall": m["recall"], "f1": m["f1"]}, "max": 1.0}]
@@ -78,8 +80,9 @@ def main(argv=None):
         with open(a.spec_out, "w", encoding="utf-8") as fh:
             json.dump(spec, fh, ensure_ascii=False, indent=2)
     print(json.dumps({"out": str(a.out), "n_rows": m["n_rows"], "precision": m["precision"],
-                      "recall": m["recall"], "f1": m["f1"], "unknown": m["unknown"],
-                      "failed": m["failed"], "partial": m["partial"]}, ensure_ascii=False, indent=2))
+                      "recall": m["recall"], "f1": m["f1"], "gold_unknown": m.get("gold_unknown", 0),
+                      "unknown": m["unknown"], "failed": m["failed"], "partial": m["partial"]},
+                     ensure_ascii=False, indent=2))
     return 0
 
 

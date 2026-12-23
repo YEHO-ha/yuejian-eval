@@ -169,10 +169,32 @@ class StudioSpanPartialTest(unittest.TestCase):
         a = sw.span_metrics_like_js(rows, preds)
         b = char_span_prf(rows, preds)
         for k in ("char_tp", "char_fp", "char_fn", "unknown", "failed", "partial",
-                  "clean_rows", "clean_false_alarm_rows"):
+                  "gold_unknown", "clean_rows", "clean_scored", "clean_false_alarm_rows"):
             self.assertEqual(a[k], b[k], k)
         for k in ("precision", "recall", "f1"):
             self.assertAlmostEqual(a[k], b[k], places=4)
+        self.assertEqual(a["clean_false_alarm_rate"], b["clean_false_alarm_rate"])
+
+    def test_js_mirror_equals_char_span_prf_on_null_and_clean_failed(self):
+        # W02: null/missing gold = unknown (excluded); [] = clean; failed clean row must NOT dilute FPR.
+        rows = [
+            {"id": "a", "answer": "abcdef", "gold_spans": None, "source": "x"},
+            {"id": "b", "answer": "abcdef", "gold_spans": [], "source": "x"},
+            {"id": "c", "answer": "abcdef", "gold_spans": [], "source": "x"},
+            {"id": "d", "answer": "abcdef"},                       # missing key -> unknown gold
+        ]
+        preds = {"a": {"status": "completed", "spans": [{"start": 0, "end": 2}]},
+                 "b": {"status": "completed", "spans": [{"start": 0, "end": 1}]},
+                 "c": {"status": "failed", "spans": []}}
+        a = sw.span_metrics_like_js(rows, preds)
+        b = char_span_prf(rows, preds)
+        for k in ("char_tp", "char_fp", "char_fn", "unknown", "failed", "partial",
+                  "gold_unknown", "clean_rows", "clean_scored", "clean_false_alarm_rows"):
+            self.assertEqual(a[k], b[k], k)
+        self.assertEqual(a["clean_false_alarm_rate"], b["clean_false_alarm_rate"])
+        self.assertEqual(b["gold_unknown"], 2)
+        self.assertEqual(b["clean_scored"], 1)
+        self.assertEqual(b["clean_false_alarm_rate"], 1.0)   # 1/1 not 1/2
 
     def test_partial_is_scored_not_failed(self):
         rows, preds = self._fixture()

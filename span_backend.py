@@ -150,8 +150,11 @@ class HFCharSpanBackend:
         from transformers import AutoModelForTokenClassification, AutoTokenizer
         self._torch = torch
         self.device = self.device or ("cuda" if torch.cuda.is_available() else "cpu")
-        self._tok = AutoTokenizer.from_pretrained(self.model_path)
-        self._model = AutoModelForTokenClassification.from_pretrained(self.model_path).to(self.device).eval()
+        # W02: actually pass the requested revision to from_pretrained (was silently dropped).
+        kw = {"revision": self.revision} if self.revision is not None else {}
+        self._tok = AutoTokenizer.from_pretrained(self.model_path, **kw)
+        self._model = (AutoModelForTokenClassification.from_pretrained(self.model_path, **kw)
+                       .to(self.device).eval())
         with open(self.prompt_path, encoding="utf-8") as fh:
             self._prompt = fh.read()
         return self._model, self._tok
@@ -180,12 +183,13 @@ class HFCharSpanBackend:
         if isinstance(evidences, str):
             evidences = [evidences]
         context = [e.get("text", "") if isinstance(e, dict) else str(e) for e in evidences] or [""]
-        if self._model is None:
-            self._load()
-        torch = self._torch
-        try:
+        try:  # W02: model/tokenizer load is inside try so a load failure returns status=failed, not a crash
+            if self._model is None:
+                self._load()
+            torch = self._torch
             pos = self._resolve_positive_label()
-            prompt = format_context(context, self.question, self._prompt)
+            question = sample.get("question") or self.question  # W02: honor per-sample question, don't override
+            prompt = format_context(context, question, self._prompt)
             enc = self._tok(prompt, answer, truncation="only_first", max_length=self.max_length,
                             return_offsets_mapping=True, return_tensors="pt")
             offsets = enc["offset_mapping"][0].tolist()
@@ -203,12 +207,14 @@ class HFCharSpanBackend:
             return {"status": "failed", "reason": "%s: %s" % (type(exc).__name__, exc), "spans": []}
 
         if seqids is not None:
+            boundary_method = "sequence_ids"
             rng = answer_token_range(seqids, offsets, len(answer))
             if rng is None:
                 return {"status": "failed", "reason": "no answer tokens located via sequence_ids", "spans": []}
             i0, i1 = rng["i0"], rng["i1"]
             answer_offset, coverage_end, truncated = rng["answer_offset"], rng["coverage_end"], rng["truncated"]
-        else:  # fallback for slow tokenizers: old boundary heuristic, still report coverage
+        else:  # slow-tokenizer fallback: boundary heuristic — NOT assumed correct, reported + downgraded
+            boundary_method = "heuristic"
             ctx_only = self._tok(prompt, add_special_tokens=True, return_tensors="pt")
             ast = ctx_only["input_ids"].shape[1]
             if ast < len(offsets) and offsets[ast][0] == offsets[ast][1]:
@@ -230,66 +236,88 @@ class HFCharSpanBackend:
         ok, problems = validate_spans(answer, spans)
         if not ok:
             return {"status": "failed", "reason": "invalid spans: " + "; ".join(problems[:3]), "spans": []}
-        rev = self.revision or getattr(self._model.config, "_commit_hash", None) or "unknown"
-        return {"status": "partial" if truncated else "completed",
+        resolved = getattr(self._model.config, "_commit_hash", None)
+        degraded = bool(truncated or boundary_method != "sequence_ids")  # heuristic boundary never "completed"
+        return {"status": "partial" if degraded else "completed",
                 "spans": spans, "model": os.path.basename(self.model_path.rstrip("/")),
-                "revision": rev, "positive_label": pos,
+                "revision": resolved or "unknown", "revision_requested": self.revision,
+                "positive_label": pos, "boundary": boundary_method,
                 "coverage": round(coverage_end / len(answer), 4) if answer else None,
                 "truncated": truncated}
 
 
 def char_span_prf(gold_rows, pred_map):
-    """Character-level micro P/R/F1 with a fixed denominator (all gold rows).
+    """Character-level micro P/R/F1 with a fixed denominator over LABELED gold rows.
 
     gold_rows: [{id, answer, gold_spans:[[s,e],...]}]
-    pred_map:  {id: {"status": "completed"|"failed", "spans":[{start,end}]}}
-    Rows without a prediction -> unknown (reported), failed -> failed (reported); neither is dropped
-    from the reported denominator, but they contribute 0 to TP/FP (gold chars stay as FN).
+    pred_map:  {id: {"status": "completed"|"partial"|"failed", "spans":[{start,end}]}}
+
+    W02 label semantics:
+      - gold_spans absent or null  -> gold label UNKNOWN: reported as `gold_unknown`, excluded from
+        character P/R/F1 and from the clean-row FPR denominator (never silently treated as a clean row).
+      - gold_spans == []           -> explicitly CLEAN (no span): counts toward clean-row FPR.
+    Predictions: missing -> `unknown`; status=failed -> `failed`; neither is dropped from scoring (they
+    contribute 0 to TP/FP; gold chars stay FN), and neither dilutes the clean-row FPR denominator.
+    The clean-row false-alarm rate uses only clean rows that were actually SCORED (completed/partial),
+    so failed/unknown clean rows no longer shrink the rate.
     """
     tp = fp = fn = 0
-    unknown = failed = partial = 0
-    clean_rows = clean_false_alarm = 0
+    unknown = failed = partial = gold_unknown = 0
+    clean_rows = clean_scored = clean_false_alarm = 0
     per_source = {}
+
+    def _st(src):
+        return per_source.setdefault(src, {"gold": 0, "pred": 0, "tp": 0, "n": 0,
+                                           "clean_rows": 0, "clean_scored": 0,
+                                           "clean_false_alarm": 0, "gold_unknown": 0})
     for row in gold_rows:
         ans = row.get("answer") or row.get("text") or ""
-        gold = set()
-        for s, e in (row.get("gold_spans") or []):
-            gold.update(range(s, e))
         pid = row["id"]
         src = row.get("source", "na")
-        st = per_source.setdefault(src, {"gold": 0, "pred": 0, "tp": 0, "n": 0, "clean_rows": 0, "clean_false_alarm": 0})
+        st = _st(src)
+        # distinguish missing/null (unknown label) from explicit [] (clean)
+        if "gold_spans" not in row or row.get("gold_spans") is None:
+            gold_unknown += 1
+            st["gold_unknown"] += 1
+            continue
+        gold = set()
+        for s, e in row.get("gold_spans") or []:
+            gold.update(range(s, e))
         st["n"] += 1
-        if not gold:
+        clean = not gold
+        if clean:
             clean_rows += 1
             st["clean_rows"] += 1
         rec = pred_map.get(pid)
+        pred = set()
+        scored = False
         if rec is None:
             unknown += 1
-            pred = set()
         elif rec.get("status") == "failed":
             failed += 1
-            pred = set()
         else:
-            if rec.get("status") == "partial":
-                partial += 1
-            pred = set()
+            bad = False
             for sp in rec.get("spans") or []:
                 a, b = int(sp["start"]), int(sp["end"])
-                problems = []
-                if not (0 <= a < b <= len(ans)):
-                    problems.append("oob")
-                elif "text" in sp and ans[a:b] != sp["text"]:
-                    problems.append("text_mismatch")
-                if problems:
-                    failed += 1
-                    pred = set()
+                if not (0 <= a < b <= len(ans)) or ("text" in sp and ans[a:b] != sp["text"]):
+                    bad = True
                     break
                 pred.update(range(a, b))
+            if bad:
+                failed += 1
+                pred = set()
+            else:
+                scored = True
+                if rec.get("status") == "partial":
+                    partial += 1
+        if clean and scored:
+            clean_scored += 1
+            st["clean_scored"] += 1
         t = len(gold & pred)
         tp += t
         fp += len(pred - gold)
         fn += len(gold - pred)
-        if not gold and pred:
+        if clean and pred:  # false alarm only possible on a scored clean row with a non-empty prediction
             clean_false_alarm += 1
             st["clean_false_alarm"] += 1
         st["gold"] += len(gold)
@@ -298,11 +326,13 @@ def char_span_prf(gold_rows, pred_map):
     p = tp / (tp + fp) if (tp + fp) else 0.0
     r = tp / (tp + fn) if (tp + fn) else 0.0
     f1 = 2 * p * r / (p + r) if (p + r) else 0.0
-    out = {"n_rows": len(gold_rows), "unknown": unknown, "failed": failed, "partial": partial,
+    out = {"n_rows": len(gold_rows), "gold_unknown": gold_unknown,
+           "unknown": unknown, "failed": failed, "partial": partial,
            "char_tp": tp, "char_fp": fp, "char_fn": fn,
            "precision": round(p, 4), "recall": round(r, 4), "f1": round(f1, 4),
-           "clean_rows": clean_rows, "clean_false_alarm_rows": clean_false_alarm,
-           "clean_false_alarm_rate": round(clean_false_alarm / clean_rows, 4) if clean_rows else None,
+           "clean_rows": clean_rows, "clean_scored": clean_scored,
+           "clean_false_alarm_rows": clean_false_alarm,
+           "clean_false_alarm_rate": round(clean_false_alarm / clean_scored, 4) if clean_scored else None,
            "per_source": {}}
     for src, st in per_source.items():
         sp = st["tp"] / st["pred"] if st["pred"] else 0.0
@@ -310,13 +340,25 @@ def char_span_prf(gold_rows, pred_map):
         sf = 2 * sp * sr / (sp + sr) if (sp + sr) else 0.0
         out["per_source"][src] = {"n": st["n"], "gold_chars": st["gold"], "pred_chars": st["pred"],
                                   "precision": round(sp, 4), "recall": round(sr, 4), "f1": round(sf, 4),
-                                  "clean_rows": st["clean_rows"], "clean_false_alarm_rows": st["clean_false_alarm"]}
+                                  "clean_rows": st["clean_rows"], "clean_scored": st["clean_scored"],
+                                  "clean_false_alarm_rows": st["clean_false_alarm"],
+                                  "gold_unknown": st["gold_unknown"]}
     return out
 
 
 def load_preds(path):
-    with open(path, encoding="utf-8") as fh:
-        return {r["id"]: r for r in (json.loads(l) for l in fh if l.strip())}
+    """Load prediction JSONL by id. W02: refuse duplicate ids instead of silently overwriting."""
+    out = {}
+    with open(path, encoding="utf-8-sig") as fh:  # tolerate a UTF-8 BOM (Windows/Excel exports)
+        for lineno, line in enumerate(fh, 1):
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            pid = r.get("id")
+            if pid in out:
+                raise ValueError("duplicate prediction id %r at line %d" % (pid, lineno))
+            out[pid] = r
+    return out
 
 
 def find_examples_root(*hints):

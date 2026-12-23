@@ -16,7 +16,15 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
   (repeatable) + optional `--data/--by/--mode`: one offline HTML with an absolute-metrics table (accuracy +
   bootstrap 95% CI, macro-F1, auto-coverage/accuracy), bars, and an optional per-domain table; legacy
   `--results` path kept. Reuses `compare_models.score` + `eval_report.bootstrap_acc_ci` + `report_html`.
-- Tests 499 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
+- **`span_backend.py` W02 defect fixes**: (1) actually pass `revision=` to `from_pretrained` and report the
+  resolved commit hash separately from `revision_requested`; (2) model/tokenizer load moved inside `try` so a
+  load failure returns `status=failed` instead of crashing; (3) honor per-sample `question` (was overwritten by
+  the fixed default); (4) slow-tokenizer boundary heuristic is flagged (`boundary="heuristic"`) and downgraded to
+  `partial`, never silently trusted; (5) `gold_spans` null/missing is **gold_unknown** (excluded), distinct from
+  explicit `[]` (clean); (6) `load_preds` rejects duplicate ids and tolerates a UTF-8 BOM; (7) clean-row
+  false-alarm rate uses only **scored** clean rows (failed/unknown no longer dilute it). Mirrored exactly in
+  `studio_workbench` Python `span_metrics_like_js` + inline JS `spanMetrics` (equivalence test extended).
+- Tests 507 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
 
 ## 0.5.12 — 2026-12-22
 ### Unified evaluation surface + stratified/interop/report tools
