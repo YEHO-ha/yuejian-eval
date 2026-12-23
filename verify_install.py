@@ -172,6 +172,30 @@ def main():
     if not repro_ok:
         result["error"] = "repro_audit_cli_failed"; result["stderr"] = ra.stderr[-1500:]; print(json.dumps(result, ensure_ascii=False)); return 1
 
+    # 10) audit_data --shortcut-auto from the installed copy: derive cues via slot_features must RUN
+    #     after install (not just import) — the r234 "installs but won't run" lesson.
+    sa_data = os.path.join(ext, "sa_demo.jsonl")
+    with open(sa_data, "w", encoding="utf-8") as fh:
+        for r in ({"id": "1", "claim": "公司于2019年成立。", "evidence": "该公司于2020年正式成立。", "label": "refutes"},
+                  {"id": "2", "claim": "公司于2019年成立。", "evidence": "该公司于2019年正式成立。", "label": "supports"},
+                  {"id": "3", "claim": "活动于2018年举办。", "evidence": "该活动于2019年举办。", "label": "refutes"},
+                  {"id": "4", "claim": "活动于2018年举办。", "evidence": "该活动于2018年举办。", "label": "supports"}):
+            fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+    sa_out = os.path.join(ext, "shortcut_report.json")
+    sa = _run([PY, "-m", "yuejian_tools.audit_data", "--data", sa_data,
+               "--shortcut-auto", "--shortcut-out", sa_out], work, env)
+    sa_rep = None
+    if os.path.exists(sa_out):
+        with open(sa_out, encoding="utf-8") as fh:
+            sa_rep = json.load(fh)
+    sa_ok = (sa.returncode == 0 and sa_rep is not None
+             and sa_rep.get("auto_cues") and sa_rep.get("risk_fields") == ["num_mismatch"])
+    result["steps"]["shortcut_auto_cli"] = {"rc": sa.returncode,
+                                            "risk_fields": (sa_rep or {}).get("risk_fields"),
+                                            "auto_cues": (sa_rep or {}).get("auto_cues"), "ok": bool(sa_ok)}
+    if not sa_ok:
+        result["error"] = "shortcut_auto_cli_failed"; result["stderr"] = sa.stderr[-1500:]; print(json.dumps(result, ensure_ascii=False)); return 1
+
     result["ok"] = all(s.get("ok", s.get("rc") == 0) for s in result["steps"].values())
     print(json.dumps(result, ensure_ascii=False))
     shutil.rmtree(work, ignore_errors=True)

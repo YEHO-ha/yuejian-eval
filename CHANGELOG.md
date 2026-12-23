@@ -200,6 +200,12 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
   `claim`+evidence via `slot_features` (numeric mismatch / negation flip / direction / compare / high-overlap≥0.60),
   then runs the multi-cue shortcut audit — no hand-built boolean fields needed. Rows missing claim/evidence get
   `None` cues (counted as `cue_missing`, never a silent 0). Output adds `auto_cues`. Tests 584→**587**.
+- **Install verification now exercises `--shortcut-auto` (10 steps / portable 9).** `verify_install.py` gained a
+  **10th step** `shortcut_auto_cli` and `verify_install_portable.py` a **9th step** `shortcut_auto`: they build a small
+  claim/evidence set, run `python -m yuejian_tools.audit_data --shortcut-auto` **from the installed copy**, and require
+  `risk_fields==["num_mismatch"]`. This closes the r234 "installs but won't run" gap for the newest tool (the
+  `slot_features` lazy-import path is now proven post-install, not just at import time). Both verify flows re-run
+  end-to-end: `ok: true` (wheel `7478542f…`, 699,617B).
 
 
 ## 0.5.12 — 2026-12-22
