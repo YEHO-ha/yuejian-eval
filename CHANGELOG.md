@@ -108,7 +108,12 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
   lower = confidence better isolates its own mistakes) and a decile coverage curve; `lang_calib.run` now embeds an
   `aurc` summary. Locked by `test_lang_calib.RiskCoverageTest` (4 tests: perfect→0.0, all-wrong→1.0, correct-first
   beats wrong-first, empty→None) + the **58th smoke gate** (`PASS risk_coverage n=360 base_acc=0.6806 aurc=0.2132`).
-- Tests 538 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
+- **`lang_calib.temperature_cv` (new): cross-validated temperature scaling, measured.** Fits T out-of-fold and
+  reports honest ECE and AURC before/after. Key nuance it documents: temperature keeps each item's argmax (so
+  correctness is unchanged) but the per-item softmax renormalisation can **reorder items across the set**, so AURC
+  is **not** invariant — measured, not assumed. Locked by `test_lang_calib.TemperatureCvTest` (3 tests) + the
+  **59th smoke gate** (`PASS temperature_cv n=360 medianT=1.25 ece 0.0634->0.0685 aurc 0.2132->0.2099`).
+- Tests 541 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
 
 ## 0.5.12 — 2026-12-22
 ### Unified evaluation surface + stratified/interop/report tools

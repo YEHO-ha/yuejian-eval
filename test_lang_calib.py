@@ -105,6 +105,26 @@ class RiskCoverageTest(unittest.TestCase):
         self.assertIsNone(lc.risk_coverage([]))
 
 
+class TemperatureCvTest(unittest.TestCase):
+    def test_overconfident_ece_drops(self):
+        rows = _rows(50, 0.9, "supports", "supports") + _rows(50, 0.9, "refutes", "supports")
+        rep = lc.temperature_cv(rows, folds=5)
+        self.assertEqual(rep["folds"], 5)
+        self.assertEqual(len(rep["temps"]), 5)
+        self.assertLess(rep["ece_after"], rep["ece_before"])           # calibration improves
+        self.assertLessEqual(0.0, rep["aurc_after"])                   # ranking may move; keep it a real number
+        self.assertLessEqual(rep["aurc_after"], 1.0)
+
+    def test_perfect_model_aurc_zero(self):
+        rows = _rows(40, 0.7, "supports", "supports")
+        rep = lc.temperature_cv(rows, folds=4)
+        self.assertEqual(rep["aurc_before"], 0.0)
+        self.assertEqual(rep["aurc_after"], 0.0)
+
+    def test_empty_is_none(self):
+        self.assertIsNone(lc.temperature_cv([]))
+
+
 class CliTest(unittest.TestCase):
     def test_cli_writes_report(self):
         if not os.path.exists(YUE_DEV):

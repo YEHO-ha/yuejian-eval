@@ -16,6 +16,7 @@ Usage:
 import argparse
 import json
 import math
+import statistics
 
 LABELS = ("supports", "refutes", "insufficient")
 
@@ -137,6 +138,73 @@ def risk_coverage(rows, temp=1.0, points=10):
         acc = 1.0 - prefix_risk[k - 1]
         curve.append({"coverage": round(k / n, 3), "acc": round(acc, 4), "risk": round(1.0 - acc, 4)})
     return {"n": n, "base_acc": round(1.0 - prefix_risk[-1], 4), "aurc": round(aurc, 4), "curve": curve}
+
+
+def _ece_from(confs, corrects, bins=10):
+    n = len(confs)
+    if not n:
+        return None
+    total = 0.0
+    for b in range(bins):
+        lo, hi = b / bins, (b + 1) / bins
+        idx = [k for k in range(n) if (confs[k] >= 0 and confs[k] <= hi)] if b == 0 else \
+              [k for k in range(n) if confs[k] > lo and confs[k] <= hi]
+        if not idx:
+            continue
+        mc = sum(confs[k] for k in idx) / len(idx)
+        ma = sum(corrects[k] for k in idx) / len(idx)
+        total += len(idx) / n * abs(mc - ma)
+    return round(total, 4)
+
+
+def _aurc_from(confs, corrects):
+    n = len(confs)
+    if not n:
+        return None
+    order = sorted(range(n), key=lambda k: -confs[k])
+    ok = 0
+    s = 0.0
+    for rank, k in enumerate(order, 1):
+        ok += corrects[k]
+        s += 1.0 - ok / rank
+    return round(s / n, 4)
+
+
+def temperature_cv(rows, folds=5, seed=7, bins=10):
+    """Cross-validated temperature scaling: does it reduce ECE, and does it move selective ranking (AURC)?
+
+    Temperature scaling keeps each item's argmax (so correctness is unchanged) but, because the softmax
+    renormalisation is per-item, it can reorder items by confidence across the set — so AURC is NOT strictly
+    invariant. This reports out-of-fold ECE and AURC before/after so the effect is measured, not assumed.
+    """
+    import random
+    n = len(rows)
+    if n == 0:
+        return None
+    idx = list(range(n))
+    random.Random(seed).shuffle(idx)
+    fs = max(1, math.ceil(n / folds))
+    temps, tc, tk, bc, bk = [], [], [], [], []
+    for f in range(folds):
+        test_idx = idx[f * fs:(f + 1) * fs]
+        if not test_idx:
+            continue
+        tset = set(test_idx)
+        train = [rows[i] for i in idx if i not in tset]
+        if not train:
+            continue
+        T = temperature_fit(train)["best_T"]
+        temps.append(T)
+        for i in test_idx:
+            r = rows[i]
+            i0, c0, _ = _top(_softmax_t(r["probs"], 1.0))
+            bc.append(c0); bk.append(1 if r["order"][i0] == r["gold"] else 0)
+            i1, c1, _ = _top(_softmax_t(r["probs"], T))
+            tc.append(c1); tk.append(1 if r["order"][i1] == r["gold"] else 0)
+    return {"n": n, "folds": len(temps), "temps": temps,
+            "median_T": round(statistics.median(temps), 4) if temps else None,
+            "ece_before": _ece_from(bc, bk, bins), "ece_after": _ece_from(tc, tk, bins),
+            "aurc_before": _aurc_from(bc, bk), "aurc_after": _aurc_from(tc, tk)}
 
 
 def run(dev, test, min_acc=0.90, min_n=10, taus=None, fit_temp=True, margin=None):

@@ -435,6 +435,14 @@ def main():
     assert _rc["curve"][-1]["coverage"] == 1.0 and abs(_rc["curve"][-1]["acc"] - _rc["base_acc"]) <= 1e-9, _rc["curve"][-1]
     print(f"PASS risk_coverage n={_rc['n']} base_acc={_rc['base_acc']} aurc={_rc['aurc']}")
 
+    # --- gate: cross-validated temperature scaling (measured ECE / AURC before-after) ---
+    _tcv = _lc.temperature_cv(_rcrows, folds=5)
+    assert _tcv["folds"] == 5 and len(_tcv["temps"]) == 5, _tcv
+    for _k in ("ece_before", "ece_after", "aurc_before", "aurc_after"):
+        assert 0.0 <= _tcv[_k] <= 1.0, (_k, _tcv)
+    print(f"PASS temperature_cv n={_tcv['n']} medianT={_tcv['median_T']} "
+          f"ece {_tcv['ece_before']}->{_tcv['ece_after']} aurc {_tcv['aurc_before']}->{_tcv['aurc_after']}")
+
     # --- gate: multi-source task stress (QA / summary / structured text) with a real model run ---
     import task_stress as ts_mod
     _pairs = ts_mod._load(str(ROOT / "examples" / "stress_tasks" / "task_pairs.jsonl"))
