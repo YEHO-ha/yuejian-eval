@@ -34,7 +34,13 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
   per-class values are rounded to 4 dp (macro from unrounded per-class F1). New `test_js_parity.py` extracts the real
   `relMetrics`/`spanMetrics` from the generated studio.html and **executes them under Node**, asserting field-for-field
   equality with `relation_metrics`/`char_span_prf` (fixtures include missing/null gold, failed/partial, emoji).
-- Tests 510 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
+- **`test_e2e_subprocess.py` (new): process-level end-to-end.** Every other test calls `main()` in-process;
+  these drive the **real CLI and demo as subprocesses** on external-style files copied into a temp dir and
+  assert files are actually written, the JSON report carries `total/completed/abstained/failed/macro_f1/sha256/
+  regression`, the `--html` output is the single-file Studio report, and the HTML is offline/self-contained
+  (no `http(s)://`, no external `<script src>`/`<iframe>`). Also asserts a missing input exits non-zero
+  (no silent success). This covers the "install and run on my own data" path that in-process tests miss.
+- Tests 513 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
 
 ## 0.5.12 — 2026-12-22
 ### Unified evaluation surface + stratified/interop/report tools
