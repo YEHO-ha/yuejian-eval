@@ -64,7 +64,14 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
   `completed/unknown/failed` status counts and the dense confusion matrix still cover all rows. Locked by
   `test_js_parity.test_relation_known_only_denominator` (runs under Node, Python+JS both must give .4/.5) and the
   **54th smoke gate** (`PASS relation-known-only known=5 acc=0.4 macro=0.5`).
-- Tests 521 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
+- **`test_studio_browser.py` (new): real-browser render test.** Renders the generated single-file Studio in a
+  real Chromium (headless Chrome/Edge `--dump-dom`, no third-party packages) and asserts the page's **own JS
+  actually ran**: KPI cards (`<div class="kpi">`) and sample cards (`<details>`) are rendered, the sanitized
+  export report (`#report`) is populated with valid JSON (`schema=yuejian-eval/sanitized-report/1`, keys
+  relation/span/stress/samples/span_rows), the page is offline (no `http(s)://`, `<script src>`, `<iframe>`),
+  and no raw `SECRET` text leaks into the export. This is the "does the browser UI really work when opened"
+  check that string-presence and Node-shim tests cannot fully give. Skips when no Chrome/Edge is found.
+- Tests 522 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
 
 ## 0.5.12 — 2026-12-22
 ### Unified evaluation surface + stratified/interop/report tools
