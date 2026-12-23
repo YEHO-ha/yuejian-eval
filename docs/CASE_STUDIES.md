@@ -556,3 +556,21 @@ same-page different-sentence swap), so the revision is about **evaluation power*
 - 反例：W11 的难负例 margin 模型 accuracy .783、ECE **.120**、mean conf .904 —— 高置信却更常错，
   服务侧最危险的形态（错误会被自动归档出去）。
 - 复现：`python tools/calib_report.py examples/stress_tasks/task_pairs_600.jsonl examples/stress_tasks/task_preds_600_g25s17.jsonl --markdown`
+
+## §27 臂×seed 判定工具第一次上岗，就抓出一个真实的方法学缺陷（`tools/ab_seeds.py`, 0.5.13 / r311）
+
+工具本身很小：每臂给多份 dump（每 seed 一份）→ 按 id 把**所有臂的所有 run** 对齐成同一批 items，再算每臂 acc 均值/样本 sd/MDE(3×SE)、每对按 run 配对精确 McNemar、给出 `significant / directional_only / inconclusive / inconsistent` 判定。
+
+把它拿真实实验数据（三臂 × 三 seed 的关系判断 harness）一跑，暴露了两件事：
+
+1. **症状**：`A vs B` 合并 b/c 都很大（b=207/c=86）却判 `inconclusive`，因为每 run 的 acc 忽高忽低、sd 8.6pp。
+2. **根因（真缺陷）**：那三个 seed 的 dump 里 **dev 子集根本不同**——每个 seed 训练前都重新 shuffle 了 dev 池再取 1500 条，三个子集只重叠 412 条。于是"seed 方差"里混进了 **dev 抽样方差**，逐 seed 的准确率不可比，跨 seed 配对也只在 412 条交集上有意义。
+
+修正后（dev 切片固定一次、只变训练 seed，各 3 run）：A .7733/.7620/.7580（均值 .7644，sd **0.79pp**）、B −10.80pp（sd 1.05，3/3 run p≈0）、C −8.47pp（sd .85，3/3 run p≈0）。**真实的 seed 离散度是 1.5pp 跨度，不是原先以为的 6pp**——后者大半是 dev 重抽样。
+
+教训（写进工具默认行为与文档）：
+- 比较臂之前，**先把所有 run 对齐到同一批 items**；不对齐就报数的工具是危险的。
+- 报 seed 方差前，**dev/test 切片必须固定**；否则你量的是抽样噪声。
+- 判定要同时看 **每 run 配对 McNemar** 与 **MDE**，只看合并 p 会把"一半 run 反向"的情况说成显著。
+
+复现：`python tools/ab_seeds.py --arm A=a17.jsonl,a23.jsonl,a31.jsonl --arm B=b17.jsonl,b23.jsonl,b31.jsonl --json-out ab.json --md-out ab.md`
