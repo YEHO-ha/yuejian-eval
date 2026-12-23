@@ -206,6 +206,12 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
   `risk_fields==["num_mismatch"]`. This closes the r234 "installs but won't run" gap for the newest tool (the
   `slot_features` lazy-import path is now proven post-install, not just at import time). Both verify flows re-run
   end-to-end: `ok: true` (wheel `7478542f…`, 699,617B).
+- **`lang_report` now shows a per-arm confidence-band table (τ .80/.85/.90/.95) with Wilson CIs.** Motivated by r301:
+  the "canto has no ≥.90 confidence band" claim must be reproducible *and* impossible to over-read. `build()` adds
+  `band_table` + `rule_pass` + a `headline` ("no arm reaches the declared rule — do not claim a band"), and the HTML
+  gains a section listing only **threshold bands** (deployable rules) — explicitly **not** an oracle top-k slice,
+  which is labelled as not-a-rule. Tests 587→**590** (band_table/rule_pass/headline/html section); smoke gate now
+  pins `band90 cov/acc` on the real canto arms.
 
 
 ## 0.5.12 — 2026-12-22

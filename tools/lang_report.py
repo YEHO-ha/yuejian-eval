@@ -23,6 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import calib_check as cc  # noqa: E402
+import lang_calib as lc  # noqa: E402
 import xling_probe as xp  # noqa: E402
 
 
@@ -35,19 +36,74 @@ def _pct(x):
     return "—" if x is None else ("%.2f%%" % (100.0 * x))
 
 
+def _wilson(k, n, z=1.96):
+    import math
+    if n == 0:
+        return [0.0, 0.0]
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return [round(max(0.0, c - h), 4), round(min(1.0, c + h), 4)]
+
+
+def band_table(rows, taus=(0.80, 0.85, 0.90, 0.95)):
+    """Confidence-threshold band table: at each tau, coverage and auto_acc with a Wilson CI.
+
+    This is exactly the "declare a band" question — is there a tau whose SELECTED subset reaches the
+    accuracy target? It deliberately does NOT report an oracle top-k slice, which is not a deployable rule.
+    """
+    out = []
+    for t in taus:
+        b = lc.band(rows, t)
+        n = b.get("auto_n") or 0
+        k = int(round((b.get("auto_acc") or 0.0) * n))
+        out.append({"tau": t, "coverage": b.get("coverage"), "n": n,
+                    "auto_acc": b.get("auto_acc"),
+                    "auto_acc_wilson": (_wilson(k, n) if n else None)})
+    return out
+
+
+def _rule_pass(bt, min_acc, min_coverage):
+    for b in bt:
+        if b["auto_acc"] is not None and b["auto_acc"] >= min_acc and (b["coverage"] or 0) >= min_coverage:
+            return True
+    return False
+
+
 def build(a_name, a_rows, b_name, b_rows, min_acc=0.85, min_coverage=0.2):
     ea = cc.evaluate(a_rows, min_acc=min_acc, min_coverage=min_coverage)
     eb = cc.evaluate(b_rows, min_acc=min_acc, min_coverage=min_coverage)
     shift = xp.compare_conditions(a_rows, b_rows)
+    bta = band_table(a_rows)
+    btb = band_table(b_rows)
     rep = {
         "rule": {"min_acc": min_acc, "min_coverage": min_coverage},
         "a": {"name": a_name, "n": ea["n"], "acc": ea["acc"], "ece10": ea["ece10"], "aurc": ea["aurc"],
-              "ship": ea["ship"], "chosen": ea.get("chosen"), "verdict": ea["verdict"]},
+              "ship": ea["ship"], "chosen": ea.get("chosen"), "verdict": ea["verdict"],
+              "band_table": bta, "rule_pass": _rule_pass(bta, min_acc, min_coverage)},
         "b": {"name": b_name, "n": eb["n"], "acc": eb["acc"], "ece10": eb["ece10"], "aurc": eb["aurc"],
-              "ship": eb["ship"], "chosen": eb.get("chosen"), "verdict": eb["verdict"]},
+              "ship": eb["ship"], "chosen": eb.get("chosen"), "verdict": eb["verdict"],
+              "band_table": btb, "rule_pass": _rule_pass(btb, min_acc, min_coverage)},
         "shift": shift,
     }
+    rep["headline"] = ("No arm reaches the declared rule (acc>=%.2f at coverage>=%.2f) — do not claim a band."
+                       % (min_acc, min_coverage)
+                       if not (rep["a"]["rule_pass"] or rep["b"]["rule_pass"])
+                       else "At least one arm passes the declared rule; see band table.")
     return rep
+
+
+def _band_html(name, d):
+    bt = d.get("band_table") or []
+    rows = "".join(
+        "<tr><td>τ≥%.2f</td><td>%s</td><td>%d</td><td>%s</td><td>%s</td></tr>" % (
+            b["tau"], _pct(b["coverage"]), b["n"], _pct(b["auto_acc"]),
+            ("[%s, %s]" % (_pct(b["auto_acc_wilson"][0]), _pct(b["auto_acc_wilson"][1]))
+             if b.get("auto_acc_wilson") else "—"))
+        for b in bt)
+    return ("<h3>%s（规则通过：%s）</h3><table><tr><th>阈值</th><th>覆盖</th><th>n</th><th>带内acc</th>"
+            "<th>acc 95%%CI</th></tr>%s</table>" % (html.escape(name), "是" if d.get("rule_pass") else "否", rows))
 
 
 def render_html(rep, title="跨语言 / 跨条件诊断"):
@@ -76,7 +132,11 @@ def render_html(rep, title="跨语言 / 跨条件诊断"):
         "<h2>① 两臂校准与选择性</h2>",
         "<table><tr><th>臂</th><th>n</th><th>acc</th><th>ECE(10)</th><th>AURC</th><th>判定</th><th>选定带</th></tr>",
         row(a_name, rep["a"]), row(b_name, rep["b"]), "</table>",
-        "<h2>② A→B 位移（同批 items）</h2>",
+        "<p class='note'>%s</p>" % html.escape(rep.get("headline", "")),
+        "<h2>② 置信阈值带（按 τ 选定子集的覆盖/准确率 + Wilson 95%）</h2>",
+        _band_html(a_name, rep["a"]), _band_html(b_name, rep["b"]),
+        "<p class='note'>只列阈值带（可部署规则）；不报 best top-k 切片（那是乐观切片，不是可用规则）。</p>",
+        "<h2>③ A→B 位移（同批 items）</h2>",
         "<div class='kpi'>Δacc = %s</div>" % ("%+.2f pp" % s["delta_pp"] if s.get("delta_pp") is not None else "—"),
         "<div class='kpi'>agreement = %s</div>" % _pct(s.get("agreement")),
         "<table><tr><th>转移</th><th>计数</th></tr>",

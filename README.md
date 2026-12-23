@@ -111,7 +111,7 @@ yuejian samples.jsonl --pairwise-stage1 ./m_stage1 --pairwise-stage2 ./m_stage2 
 | `calib_check.py` | **校准/选择性上线判定**：对单个概率 dump 报 acc/ECE(10)/AURC/温度CV，并按**声明规则**（`--min-acc/--min-coverage`）给出 SHIP / DO NOT ship 与选定 τ（诚实回答"这条规则下到底能不能上线"）。 |
 | `threshold_transfer.py` | **阈值可迁移性**：`within`（同一 dump 多切分 dev→holdout 通过率）/ `cross`（一个 dump 拟合阈值迁移到其余）→ 说明小样本定阈是否可靠。 |
 | `service_preflight.py` | **配置驱动 fail-closed 上线闸门**：逐场景用自身概率跑声明规则，报配置 `(conf,margin)` 实际接纳刀；任一场景不达标 **exit≠0**（`--allow-fail` 可暂缓）。 |
-| `lang_report.py` | **跨语言/跨条件诊断**：同批 items 两臂并排 acc/ECE/AURC/ship + A→B 位移，出**单文件离线 HTML**（无外链）。 |
+| `lang_report.py` | **跨语言/跨条件诊断**：同批 items 两臂并排 acc/ECE/AURC/ship + A→B 位移 + **逐臂置信阈值带表**（τ .80/.85/.90/.95 的覆盖/带内acc/Wilson CI，并给"是否达到声明规则"结论；只报可部署阈值带，不报乐观 top-k 切片），出**单文件离线 HTML**（无外链）。 |
 | `repro_audit.py` | **可复现审计**：给定原始概率 dump 与归档**已记载指标**，独立重算并逐字段比对，任一不符 **exit≠0**——把"可追溯"变成可执行能力。仓库 `examples/repro_specs/` 为回归清单。 |
 | `paired_test.py` / `power.py` | **配对显著性与把握度**：精确 McNemar、等覆盖比较、`MDE(n,π_d)`——任何"无差异"结论必须先报 MDE，禁止拿小 n 宣称微小差异。 |
 

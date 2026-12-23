@@ -476,7 +476,11 @@ def main():
     _rep = _lr.build("g18", _lc._load(_a), "g34", _lc._load(_b), min_acc=0.85, min_coverage=0.2)
     _html = _lr.render_html(_rep, "smoke")
     assert "g18" in _html and "g34" in _html and "http://" not in _html.lower() and "https://" not in _html.lower(), "html not self-contained"
-    print(f"PASS lang_report delta={_rep['shift'].get('delta_pp')} agreement={_rep['shift'].get('agreement')} html_ok")
+    assert len(_rep["a"]["band_table"]) == 4 and "置信阈值带" in _html and "95%CI" in _html, "band table missing"
+    _b90 = [x for x in _rep["b"]["band_table"] if abs(x["tau"] - 0.90) < 1e-9][0]
+    assert _b90["auto_acc"] is not None and _b90["auto_acc_wilson"] is not None, _b90
+    print(f"PASS lang_report delta={_rep['shift'].get('delta_pp')} agreement={_rep['shift'].get('agreement')} "
+          f"band90 cov={_b90['coverage']} acc={_b90['auto_acc']} html_ok")
 
     # --- gate: repro_audit documented metrics reproduce from raw preds ---
     import repro_audit as _ra

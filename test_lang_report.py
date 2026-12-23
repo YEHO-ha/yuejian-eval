@@ -63,6 +63,34 @@ class LangReportTest(unittest.TestCase):
                 h = fh.read()
             self.assertNotIn("https://", h.lower())
 
+    def test_band_table_and_rule_pass(self):
+        # perfect high-confidence arm passes the rule; low-confidence arm does not
+        good = _rows(50, 0.97, "supports", "supports")
+        bad = [{"id": str(i), "gold": "supports", "order": ["supports", "refutes", "insufficient"],
+                "probs": [0.40, 0.30, 0.30]} for i in range(50)]
+        rep = lr.build("good", good, "bad", bad, min_acc=0.90, min_coverage=0.2)
+        self.assertTrue(rep["a"]["rule_pass"])
+        self.assertFalse(rep["b"]["rule_pass"])
+        self.assertEqual(len(rep["a"]["band_table"]), 4)
+        b90 = [b for b in rep["a"]["band_table"] if abs(b["tau"] - 0.90) < 1e-9][0]
+        self.assertAlmostEqual(b90["auto_acc"], 1.0)
+        self.assertIsNotNone(b90["auto_acc_wilson"])
+
+    def test_no_arm_headline(self):
+        bad = [{"id": str(i), "gold": "supports", "order": ["supports", "refutes", "insufficient"],
+                "probs": [0.40, 0.30, 0.30]} for i in range(50)]
+        rep = lr.build("x", bad, "y", bad, min_acc=0.99, min_coverage=0.9)
+        self.assertIn("do not claim a band", rep["headline"])
+
+    def test_html_shows_band_section(self):
+        a = _rows(40, 0.95, "supports", "supports")
+        b = _rows(40, 0.95, "refutes", "supports")
+        rep = lr.build("zhA", a, "yueB", b)
+        h = lr.render_html(rep)
+        self.assertIn("置信阈值带", h)
+        self.assertIn("95%CI", h)
+        self.assertIn("不报 best top-k 切片", h)
+
 
 if __name__ == "__main__":
     unittest.main()
