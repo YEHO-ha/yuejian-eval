@@ -1,4 +1,4 @@
-﻿# Case studies — real-data evidence for the workbench tools
+# Case studies — real-data evidence for the workbench tools
 
 These numbers come from **real model predictions on real data** (official CFEVER test, Cantonese hard-legal subset, partial-evidence set, semi-synthetic n03), not fixtures. Reproduce with the JSON files under the research repo `deepseek_build_v81/EVID_SENS_20261220/service_integration/`.
 
@@ -602,3 +602,28 @@ r315 在**同一个 M1 检查点**上演示了一个会让结论彻底翻转的�
 对照报告的最小三件套：`AP`（免阈值）＋`best-F1`（各自阈值）＋`equal_fpr@预算`（同一误报预算下的召回/F1），
 外加 `coverage`（评测行/丢弃行/丢弃桶正样本占比）。同一份读数口径已成为 span 线的默认协议，
 对应研究交付 `L04_20261224`（`1cbc685`）、`L05B_20261224`（`4a490d6`）。
+
+## §30 阈值不能跨域搬，温度缩放救不了排序（r317 科研反向写回软件）
+
+服务/工作台里"任何字符分数 ≥ t 就报警"这种单阈值规则，**只在同分布数据上可搬**。r317 实测
+（`L10_20261224`，dev_en 上选行级 FPR≤5% 的阈值，原样搬到别的集）：
+
+| 模型 | 集 | 行 FPR | 相对预算 | 行召回 | char F1 |
+|---|---|---:|---:|---:|---:|
+| M0 | test_official | .0325 | 0.65× | .4121 | .1831 |
+| M0 | 合成粤语集 | **.0877** | **1.75×（超报）** | .0547 | .0278 |
+| M1 | test_official | .0356 | 0.71× | .6196 | .3970 |
+| M1 | 合成粤语集 | **.0058** | **0.12×（几乎不报）** | .0182 | .0125 |
+
+三条可直接照做的规则：
+
+1. **同源切分可以复用阈值**（FPR 落在 0.63×–0.71× 预算内）；**换语种/换域必须用目标域少量带标样本重定**。
+   同一阈值在两个模型上错的方向甚至相反（一个超报、一个漏报），不存在"统一阈值"。
+2. **温度缩放只修过度自信**：M1 在 dev 上最优 T=0.75，字符级 NLL .15879→.14089（−11.3%），**AP 一点不动**；
+   阈值重选后 92.3% 的行预测逐位相同（差的是离散阶梯换档）。**单调校准永远改不了 AP/等误报点/跨域排序**。
+   所以：用温度缩放让 `p` 可解释、可做成本收益；**不要**用它当迁移或提分手段。
+3. **估计阈值要够样本**（Wilson）：目标域把 5% FPR 估到 ±1pp 约需 **1800** 行正常样本，±2pp 约 **500** 行。
+   少于这个量就宣称"阈值已校准"是不成立的。
+
+对应研究交付 `L10_20261224`（`e62ebe1`）。同一条推理也解释了为什么 r315 的后处理实验
+（中值/最小连长/补缝）只能值 +0.13pp：**排序不变，指标就不会变**。
