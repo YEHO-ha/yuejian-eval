@@ -39,7 +39,8 @@ def evaluate_scenario(name, probs_path, conf=0.9, margin=0.5, min_acc=0.90, min_
     rep = cc.evaluate(rows, min_acc=min_acc, min_coverage=min_coverage,
                       taus=taus or cc.DEFAULT_TAUS)
     band = lc.band(rows, conf, margin)
-    gate_ok = bool(rep["ship"])
+    # gate passes only if the rule ships AND the dump is large enough to certify (min_n)
+    gate_ok = bool(rep["ship"]) and rep["n"] >= min_n
     return {
         "scenario": name,
         "probs": probs_path,
@@ -65,9 +66,13 @@ def run(scenarios, min_acc=0.90, min_coverage=0.20, min_n=5, taus=None):
     out = {}
     for name, probs, conf, margin in scenarios:
         out[name] = evaluate_scenario(name, probs, conf, margin, min_acc, min_coverage, min_n, taus)
-    passed = all(v["gate_ok"] for v in out.values())
-    return {"rule": {"min_acc": min_acc, "min_coverage": min_coverage},
-            "all_pass": passed, "scenarios": out}
+    # fail-closed: an empty config must NOT pass vacuously
+    passed = bool(out) and all(v["gate_ok"] for v in out.values())
+    rep = {"rule": {"min_acc": min_acc, "min_coverage": min_coverage},
+           "all_pass": passed, "scenarios": out}
+    if not out:
+        rep["note"] = "no scenarios: fail-closed (nothing to certify is not a pass)"
+    return rep
 
 
 def main(argv=None):

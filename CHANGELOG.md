@@ -144,6 +144,11 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
   tools from the installed `--target` copy on packaged data). Verified locally end-to-end (`ok=true`, all 7 steps);
   a fresh Linux re-run is pending because the server SSH key is currently rejected (`Permission denied (publickey)`),
   logged in Issue #2 — not a code failure.
+- **Fail-closed hardening of `service_preflight` (+ error-path tests).** Two real gate holes fixed: (1) an **empty
+  scenario list** used to `all_pass=true` vacuously — now it fails closed with a note; (2) `min_n` was accepted but
+  **never enforced** — a 3-row dump could pass — now `gate_ok = ship AND n >= min_n`. New `test_error_paths.py`
+  (6 tests) covers empty config, tiny-n rejection, impossible rule non-ship, impossible-threshold → None,
+  lang_report no-shared-ids → ValueError, and single-class OK. Tests 562→**568**.
 
 
 ## 0.5.12 — 2026-12-22
