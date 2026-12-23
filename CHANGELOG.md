@@ -2,6 +2,34 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.13 — 2026-12-23
+### Power arithmetic + comparison MDE + single-model CI (offline report suite)
+- **`tools/power.py`**: exact-binomial McNemar power — `smallest_n(pi_d, delta)`, `mde(n, pi_d)`, `se_pp(n)`,
+  `n_for_ci(half_width)`. Settles the "n>=600 pairs" rule numerically: 600 pairs detect ~4.0pp at 10% discordance;
+  3pp needs 915; a single accuracy +/-3pp needs 1,068. 53rd smoke gate pins 915/295/4.0pp/1068. See `docs/POWER.md`.
+- **`tools/model_compare_report.py`** (new): two-model preds -> one self-contained offline HTML — side-by-side
+  accuracy, exact McNemar, paired-bootstrap CI, prediction-shift table, per-domain deltas, **and MDE** (pi_d,
+  MDE@80% via `power.mde`, a "detectable / NOT detectable" claim flag to stop over-claiming on small n).
+- **`tools/eval_report.py`**: single-model offline report now carries a **bootstrap accuracy 95% CI** (`--boot`),
+  symmetric to the comparison MDE; per-class recall + optional `--by` stratified table retained.
+- Tests 497 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
+
+## 0.5.12 — 2026-12-22
+### Unified evaluation surface + stratified/interop/report tools
+- **`tools/stratified_eval.py`**: `--by` now accepts any categorical field (domain/lang/source/scenario) or the
+  numeric `len|count|sent`; `--min_n`; backward compatible.
+- **`tools/preds_normalize.py`** (new): probs dump / decoded / plain-label row -> `{id,predicted,gold}` (argmax,
+  binary, abstain), reusing `compare_models` decode; `version_regression` now accepts raw probs dumps directly.
+- **`tools/eval_report.py`** (new): model prob dump -> self-contained offline evaluation HTML.
+- **`tools/span_eval.py`** (new): character-span localization gold+pred -> offline HTML (P/R/F1, unknown/failed/
+  partial, clean false-alarm, per-source), reusing `span_backend.char_span_prf`.
+- Tests 490 (source tree).
+
+> Intermediate 0.4.0–0.5.11 added, across rounds: stress kit + `stress_report`, `paired_test` (McNemar/bootstrap/
+  equal-coverage), `service_pipeline --bundle`/`--conflict-queue`, `scenario_sheet`, `config_matrix`, calibration &
+  cross-language tools (`calib_report`, `lang_calib`, `xling_probe`), `acceptance`/`agreement`/`review_pack`/
+  `scenario_demo`/`human_loop`, `studio_workbench` offline HTML. See `git log` for the exact per-version history.
+
 ## 0.3.7 — 2026-12-22
 ### Packaging fix + first real Linux verification (W01)
 - **Bug found by installing the wheel on Linux**: `studio_workbench build` and `smoke_ci` resolved example data

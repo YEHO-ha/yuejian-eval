@@ -150,11 +150,14 @@ Real measured evidence for all of the above lives in [docs/CASE_STUDIES.md](docs
 | `slot_features.py` | 事实槽位一致性表面特征：claim 数字缺失数 + 字符 bigram 覆盖率 + 否定极性/方向/比较（可解释、免训练）。 |
 | `pair_audit.py` | 成对训练数据审计：同 claim 的「正证据 vs 对照证据」配对合法性（负证据不得与正证据相同、label 合法、选项 `--allow-same-label`），不合法即退出码 1。 |
 | `archive_sweep.py` | 自动归档阈值扫描：覆盖率–准确率前沿 + 达标准确率下的最大覆盖（binary/argmax 两种解码）。 |
-| `stratified_eval.py` | 分层可靠性：按证据长度 / 证据条数 / 证据句数（`--by len\|count\|sent`）分层，报每层准确率、自动归档覆盖与归档准确率（与 probs 按 id 关联，免训练）。 |
+| `stratified_eval.py` | 分层可靠性：按 `--by len|count|sent`（数值）**或任意类别字段**（domain/lang/source/scenario）分层，报每层准确率、自动归档覆盖与归档准确率（与 probs 按 id 关联，免训练），`--min_n` 过滤小层。 |
 | `compare_models.py` | 多模型并排比较（acc/macro-F1/各类召回/自动归档覆盖与准确率），支持 binary、先验校正；用于 g22/g25 这类「场景选型」。 |
 | `acceptance.py` | **多 seed 验收表**：每个场景给多份概率 dump（每 seed 一份），输出准确率/归档覆盖/归档准确率的均值±std，并可渲染 markdown；一条命令产出可核对的验收页。 |
 | `rule_select.py` | 带规则/标签化版本记录（修訂次數/其他地區·本區/仍然有效·失效）确定性选适用记录（`--filter`）。 |
 | `regression_summary.py` | 汇总多组版本回归为表。 |
+| `eval_report.py` | **单模型离线评测报告**：概率 dump（+可选 data 按 `--by domain` 分层、`--mode binary`）→ 自包含离线 HTML（总指标 + 每类召回 + 按域），总准确率带 **bootstrap 95% CI**（`--boot`）。 |
+| `model_compare_report.py` | **双模型对比离线报告**：两模型同集 preds → 离线 HTML：并排 acc + 精确 McNemar + paired bootstrap CI + 标签迁移 + 按域差 + **MDE@80%（pi_d/最小可测效应/"可宣称"判定）**。 |
+| `span_eval.py` | **字符级定位评测离线报告**：gold(char spans)+pred → 字符 micro P/R/F1 + unknown/failed/partial + clean 假报率 + per-source，出离线 HTML（`span_backend.char_span_prf` 口径；关系/定位分开）。 |
 | `quickstart_check.py` / `check_examples.py` | 上手自检、示例完整性检查。 |
 
 示例：`examples/report_demo/`（评测+回归离线报告）、`examples/report_research/`（科研结果离线报告）、`examples/stress_balanced_real/`（真实 D40K 均衡 900）、`examples/regionsel/`（真实 region 规则回归）。
