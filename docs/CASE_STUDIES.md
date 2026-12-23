@@ -587,3 +587,18 @@ r311 的教训是：换 seed 会重新抽 dev 子集（3 seed 只重叠 412/1500
 回归：`test_version_regression.py` 6 测（含 id 集一致/部分重叠/per-policy delta），第 68 道 smoke 门
 `version_regression id_slice_guard rc=3/allow_partial rc=0`；`verify_install` 12/12、`portable` 11/11 全通过。
 真实数据示例（`examples/regionsel`，n=4000，`ids_identical: true`）：rule 0.9613 vs first 0.4374，regressed=0。
+## §29 比检测器：必须给 AP + 等误报点 + 覆盖率（r315 科研反向写回软件）
+
+r315 在**同一个 M1 检查点**上演示了一个会让结论彻底翻转的坑：在 in-domain val 上 best-F1 −0.94pp（判"中性"），
+换官方跨域 dev 后免阈值 AP **+10.58pp / best-F1 +12.06pp / 等误报 F1 +11.47pp**，且 **3/3 seed 全胜**。
+同时发现两个口径错误，已写进本工作台的对照规范（适用于任何 `paired_test` / `version_regression` / 手写对照脚本）：
+
+1. **阈值选法写反**：等误报点应是"**最小**阈值使 fit 半行级 FPR ≤ 预算"（预算内最大召回），
+   不是"最大阈值"。写反会让两边都落到 0.99，得到 F1≈.0003 的**假"持平"**。
+2. **覆盖率必须同报**：maxlen 1024 在 dev 上丢掉 6.95% 的行，其中 **26.7% 的正样本行**被整行丢弃
+   （丢弃桶正样本占比 46.4% vs 保留桶 9.5%，**4.9× 富集**）；只报 F1 不报覆盖率＝拿"少了四分之一正样本"的成绩单比。
+3. **判跨域检测器不得用 in-domain val**：域内天花板（M0 已 .68）会把真实增益压成"中性"。
+
+对照报告的最小三件套：`AP`（免阈值）＋`best-F1`（各自阈值）＋`equal_fpr@预算`（同一误报预算下的召回/F1），
+外加 `coverage`（评测行/丢弃行/丢弃桶正样本占比）。同一份读数口径已成为 span 线的默认协议，
+对应研究交付 `L04_20261224`（`1cbc685`）、`L05B_20261224`（`4a490d6`）。
