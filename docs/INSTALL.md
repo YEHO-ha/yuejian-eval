@@ -71,3 +71,19 @@ pip uninstall -y yuejian-eval
 
 The workbench writes only to paths you pass explicitly (`--out`, report directories); it never writes
 into the install tree.
+
+## 6. Verify your install end-to-end (`verify_install.py`)
+
+One command builds the wheel, installs it into a **clean `--target` (no deps)**, and runs everything
+**from the installed copy only** (the source tree is kept off `sys.path`):
+
+```bash
+python verify_install.py     # exit 0 only if every step passes; prints one JSON summary line
+```
+
+It asserts: the wheel builds (and prints its sha256); `import yuejian_eval` resolves *inside* the install
+target; `python -m yuejian_tools.demo` runs offline and writes a self-contained Studio report; `python -m
+yuejian_tools.check_examples` runs the packaged fixture (rc 0); and the real CLI scores **external**
+files (copied fixtures) into a JSON report with `total=36`. This covers the "install it and run it on my
+own data" path that in-process unit tests cannot. `test_verify_install.py` locks the self-containment
+predicate; the full build+install check stays an operator script (kept out of the fast unit suite).

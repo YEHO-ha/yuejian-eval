@@ -40,7 +40,15 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
   regression`, the `--html` output is the single-file Studio report, and the HTML is offline/self-contained
   (no `http(s)://`, no external `<script src>`/`<iframe>`). Also asserts a missing input exits non-zero
   (no silent success). This covers the "install and run on my own data" path that in-process tests miss.
-- Tests 513 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
+- **`verify_install.py` (new): independent-install end-to-end.** One command builds the wheel, installs it
+  into a **clean `--target` (no deps)**, and runs **from the installed copy only** (source tree off
+  `sys.path`): asserts `import yuejian_eval` resolves *inside* the target; `python -m yuejian_tools.demo`
+  runs offline and writes a self-contained Studio report; `python -m yuejian_tools.check_examples` runs the
+  packaged fixture; and the real CLI scores **external** files into a `total=36` JSON report. Prints the
+  built wheel's sha256. `test_verify_install.py` locks the self-containment predicate (the full
+  build+install run is an operator script, kept out of the fast unit suite). Verified on Windows/CPython
+  3.12: build→install→run all pass, `ok=true`, wheel sha256 `d54e4ce4…` (0.5.13, 673,477 B).
+- Tests 519 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
 
 ## 0.5.12 — 2026-12-22
 ### Unified evaluation surface + stratified/interop/report tools

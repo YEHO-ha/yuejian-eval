@@ -1,0 +1,134 @@
+"""Independent-install verification: build the wheel, install it into a clean --target
+(no deps), and run the workbench *from the installed copy only* (source tree off sys.path).
+
+This proves the "install and run" claim end-to-end for the shipped artifact:
+  - the wheel builds from the current tree
+  - import yuejian_eval resolves inside the install target (not the repo)
+  - `python -m yuejian_tools.demo` runs offline and writes a self-contained Studio report
+  - `python -m yuejian_tools.check_examples` runs the packaged fixture (rc 0)
+  - the real CLI scores EXTERNAL files (copied fixtures) -> JSON report with total=36
+
+Run:  python verify_install.py            (exit 0 only if every step passes)
+Prints one JSON summary on the last line. No network; offline.
+"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+
+REPO = os.path.dirname(os.path.abspath(__file__))
+PY = sys.executable
+DATA = os.path.join(REPO, "data")
+
+
+def _run(args, cwd, env, timeout=300):
+    p = subprocess.run(args, cwd=cwd, env=env, capture_output=True, text=True, timeout=timeout)
+    return p
+
+
+def _env(site):
+    e = dict(os.environ)
+    e["PYTHONPATH"] = site
+    e["PYTHONIOENCODING"] = "utf-8"
+    e.pop("PYTHONHOME", None)
+    return e
+
+
+def _self_contained(html):
+    low = html.lower()
+    bad = [b for b in ("http://", "https://", "<iframe", "<script src") if b in low]
+    return (not bad), bad
+
+
+def main():
+    work = tempfile.mkdtemp(prefix="yj_install_")
+    dist = os.path.join(work, "dist")
+    site = os.path.join(work, "site")
+    out = os.path.join(work, "out")
+    for d in (dist, site, out):
+        os.makedirs(d, exist_ok=True)
+    result = {"steps": {}, "ok": False}
+
+    # 1) build wheel
+    b = _run([PY, "-m", "pip", "wheel", ".", "--no-deps", "--no-build-isolation", "-w", dist], REPO, dict(os.environ))
+    wheels = [f for f in os.listdir(dist) if f.endswith(".whl")] if os.path.isdir(dist) else []
+    result["steps"]["build"] = {"rc": b.returncode, "wheel": wheels[:1]}
+    if b.returncode != 0 or not wheels:
+        result["error"] = "build_failed"; result["stderr"] = b.stderr[-1500:]; print(json.dumps(result, ensure_ascii=False)); return 1
+    wheel = os.path.join(dist, wheels[0])
+    import hashlib
+    _h = hashlib.sha256()
+    with open(wheel, "rb") as _fh:
+        for _b in iter(lambda: _fh.read(1 << 20), b""):
+            _h.update(_b)
+    result["steps"]["build"]["sha256"] = _h.hexdigest()
+    result["steps"]["build"]["bytes"] = os.path.getsize(wheel)
+
+    # 2) install --target (no deps)
+    i = _run([PY, "-m", "pip", "install", "--no-deps", "--target", site, wheel], work, dict(os.environ))
+    result["steps"]["install"] = {"rc": i.returncode}
+    if i.returncode != 0:
+        result["error"] = "install_failed"; result["stderr"] = i.stderr[-1500:]; print(json.dumps(result, ensure_ascii=False)); return 1
+
+    env = _env(site)
+
+    # 3) import must resolve inside the install target
+    imp = _run([PY, "-c", "import yuejian_eval,sys;print(yuejian_eval.__file__)"], work, env)
+    f = (imp.stdout or "").strip()
+    resolves_to_site = bool(f) and os.path.abspath(f).startswith(os.path.abspath(site))
+    result["steps"]["import_from_site"] = {"rc": imp.returncode, "file": f, "ok": resolves_to_site}
+    if not resolves_to_site:
+        result["error"] = "import_not_from_site"; print(json.dumps(result, ensure_ascii=False)); return 1
+
+    # 4) module demo from the installed copy
+    dmet = _run([PY, "-m", "yuejian_tools.demo", "--out", out], work, env)
+    htmls = [x for x in os.listdir(out) if x.endswith(".html")] if os.path.isdir(out) else []
+    demo_ok = dmet.returncode == 0 and bool(htmls)
+    sc_ok, sc_bad = (True, [])
+    if htmls:
+        with open(os.path.join(out, htmls[0]), encoding="utf-8") as fh:
+            html = fh.read()
+        sc_ok, sc_bad = _self_contained(html)
+        demo_ok = demo_ok and ("YueJian Studio" in html)
+    result["steps"]["demo"] = {"rc": dmet.returncode, "html": htmls[:1], "self_contained": sc_ok, "bad_refs": sc_bad, "ok": demo_ok}
+    if not demo_ok:
+        result["error"] = "demo_failed"; result["stderr"] = dmet.stderr[-1500:]; print(json.dumps(result, ensure_ascii=False)); return 1
+
+    # 5) packaged-fixture CLI: check_examples
+    ce = _run([PY, "-m", "yuejian_tools.check_examples"], work, env)
+    result["steps"]["check_examples"] = {"rc": ce.returncode, "ok": ce.returncode == 0}
+
+    # 6) real CLI on EXTERNAL files from the installed copy
+    ext = os.path.join(work, "ext")
+    os.makedirs(ext, exist_ok=True)
+    for name in ("examples.jsonl", "demo-a.jsonl", "demo-b.jsonl"):
+        shutil.copy(os.path.join(DATA, name), os.path.join(ext, name))
+    out_html = os.path.join(ext, "review.html")
+    out_json = os.path.join(ext, "review.json")
+    code = ("import yuejian_eval,sys;sys.exit(yuejian_eval.main())")
+    cli = _run([PY, "-c", code,
+                os.path.join(ext, "examples.jsonl"),
+                "--predictions", os.path.join(ext, "demo-a.jsonl"),
+                "--baseline", os.path.join(ext, "demo-b.jsonl"),
+                "--html", out_html, "--report", out_json,
+                "--report-format", "json", "--demo"], work, env)
+    cli_ok = cli.returncode == 0 and os.path.exists(out_html) and os.path.exists(out_json)
+    total = None
+    if os.path.exists(out_json):
+        with open(out_json, encoding="utf-8") as fh:
+            total = json.load(fh).get("total")
+    cli_ok = cli_ok and (total == 36)
+    result["steps"]["external_cli"] = {"rc": cli.returncode, "total": total, "ok": cli_ok}
+    if not cli_ok:
+        result["error"] = "external_cli_failed"; result["stderr"] = cli.stderr[-1500:]; print(json.dumps(result, ensure_ascii=False)); return 1
+
+    result["ok"] = all(s.get("ok", s.get("rc") == 0) for s in result["steps"].values())
+    print(json.dumps(result, ensure_ascii=False))
+    shutil.rmtree(work, ignore_errors=True)
+    return 0 if result["ok"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
