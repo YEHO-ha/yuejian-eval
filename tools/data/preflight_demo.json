@@ -1,0 +1,8 @@
+{
+  "_comment": "Packaged preflight demo: three real Cantonese-legal model prob dumps (toolbox data). Under the declared rule min_acc=0.85 / min_coverage=0.20 all three reach a band, so `service_preflight` exits 0; under .90 they fail (see docs/CALIBRATION.md). Paths resolve relative to this file.",
+  "scenarios": {
+    "canto_g18": {"probs": "canto_legal/canto_test360_probs.jsonl", "conf": 0.8, "margin": 0.5},
+    "canto_g34arm": {"probs": "canto_legal/canto_test360_g34arm_probs.jsonl", "conf": 0.8, "margin": 0.5},
+    "canto_zh": {"probs": "canto_legal/canto_test360_zh_probs.jsonl", "conf": 0.8, "margin": 0.5}
+  }
+}

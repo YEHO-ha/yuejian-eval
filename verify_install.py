@@ -145,6 +145,20 @@ def main():
     if not backend_ok:
         result["error"] = "backend_cli_failed"; result["stderr"] = be.stderr[-1500:]; print(json.dumps(result, ensure_ascii=False)); return 1
 
+    # 8) service_preflight gate from the installed copy: packaged demo config must ALL-PASS at .85/.20
+    pf_cfg = os.path.join(site, "yuejian_tools", "data", "preflight_demo.json")
+    pf_out = os.path.join(ext, "preflight_report.json")
+    pf = _run([PY, "-m", "yuejian_tools.service_preflight", "--config", pf_cfg,
+               "--min-acc", "0.85", "--min-coverage", "0.20", "--out", pf_out], work, env)
+    pf_all = None
+    if os.path.exists(pf_out):
+        with open(pf_out, encoding="utf-8") as fh:
+            pf_all = json.load(fh).get("all_pass")
+    preflight_ok = pf.returncode == 0 and pf_all is True
+    result["steps"]["preflight_cli"] = {"rc": pf.returncode, "all_pass": pf_all, "ok": preflight_ok}
+    if not preflight_ok:
+        result["error"] = "preflight_cli_failed"; result["stderr"] = pf.stderr[-1500:]; print(json.dumps(result, ensure_ascii=False)); return 1
+
     result["ok"] = all(s.get("ok", s.get("rc") == 0) for s in result["steps"].values())
     print(json.dumps(result, ensure_ascii=False))
     shutil.rmtree(work, ignore_errors=True)

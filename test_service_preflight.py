@@ -87,5 +87,20 @@ class PreflightTest(unittest.TestCase):
             self.assertEqual(d["scenarios"]["canto360"]["n"], 360)
 
 
+    def test_packaged_preflight_demo_all_pass_085(self):
+        cfg = os.path.join(HERE, "tools", "data", "preflight_demo.json")
+        if not os.path.exists(cfg):
+            self.skipTest("packaged demo missing")
+        rep = sp.run(sp._scenarios_from_config(cfg), min_acc=0.85, min_coverage=0.20)
+        self.assertTrue(rep["all_pass"], rep["scenarios"])
+
+    def test_packaged_preflight_demo_fails_090(self):
+        cfg = os.path.join(HERE, "tools", "data", "preflight_demo.json")
+        if not os.path.exists(cfg):
+            self.skipTest("packaged demo missing")
+        rep = sp.run(sp._scenarios_from_config(cfg), min_acc=0.90, min_coverage=0.20)
+        self.assertFalse(rep["all_pass"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -128,7 +128,12 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
   `(conf, margin)` would actually accept, and **exits non-zero if any scenario fails** (`--allow-fail` to defer).
   Turns "a threshold must be fitted and checked" into a fail-closed pipeline step. Locked by
   `test_service_preflight.py` (5 tests) + the **62nd smoke gate** (`PASS service_preflight n=360 all_pass=True`).
-- Tests 557 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
+- **Packaged preflight demo + install step 8.** `data/preflight_demo.json` ships three real Cantonese-legal model
+  dumps and is exercised by `verify_install.py`'s **8th step** (`preflight_cli`): from the installed wheel copy,
+  `python -m yuejian_tools.service_preflight --config <installed data> --min-acc 0.85` must return `all_pass=true`.
+  So "install, then gate a service config" is proven end-to-end. `test_service_preflight.py` adds 2 tests that the
+  packaged demo all-passes at .85 and fails at .90 (tests now 7).
+- Tests 559 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
 
 ## 0.5.12 — 2026-12-22
 ### Unified evaluation surface + stratified/interop/report tools
