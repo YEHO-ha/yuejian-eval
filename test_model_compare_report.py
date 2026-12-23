@@ -49,6 +49,33 @@ class ModelCompareReportTest(unittest.TestCase):
         titles = [bl["title"] for bl in spec["blocks"]]
         self.assertIn("By domain", titles)
 
+    def _mk(self, n, a_wrong, b_wrong):
+        A, B = {}, {}
+        for i in range(n):
+            rid = str(i)
+            if i < a_wrong:            # A wrong (predicts refutes), B right -> discordant c
+                A[rid] = {"id": rid, "gold": "supports", "order": LAB, "probs": [0.05, 0.9, 0.05]}
+                B[rid] = {"id": rid, "gold": "supports", "order": LAB, "probs": [0.9, 0.05, 0.05]}
+            elif i < a_wrong + b_wrong:  # B wrong -> discordant b
+                A[rid] = {"id": rid, "gold": "supports", "order": LAB, "probs": [0.9, 0.05, 0.05]}
+                B[rid] = {"id": rid, "gold": "supports", "order": LAB, "probs": [0.05, 0.9, 0.05]}
+            else:
+                A[rid] = {"id": rid, "gold": "supports", "order": LAB, "probs": [0.9, 0.05, 0.05]}
+                B[rid] = {"id": rid, "gold": "supports", "order": LAB, "probs": [0.9, 0.05, 0.05]}
+        return A, B
+
+    def test_mde_flags_small_diff_not_detectable(self):
+        A, B = self._mk(600, a_wrong=33, b_wrong=27)   # pi_d=.10, diff=-1pp << MDE~4pp
+        spec, m = mc.build_spec(A, B, name_a="A", name_b="B")
+        self.assertIsNotNone(m["mde_pp"])
+        self.assertIn("NOT detectable", m["claim"])
+
+    def test_mde_flags_large_diff_detectable(self):
+        A, B = self._mk(600, a_wrong=90, b_wrong=0)   # 15pp diff, pi_d=.15 -> far above MDE
+        spec, m = mc.build_spec(A, B, name_a="A", name_b="B")
+        self.assertIsNotNone(m["mde_pp"])
+        self.assertIn("detectable at 80%", m["claim"])
+
     def test_offline_html_no_network(self):
         a = _dump([("1", "supports", [0.9, 0.05, 0.05])])
         b = _dump([("1", "supports", [0.9, 0.05, 0.05])])

@@ -20,13 +20,16 @@ import json
 try:  # installed package
     from .paired_test import _load as load_preds, compare, compare_equal_coverage, align
     from .report_html import write_report
+    from .power import mde as power_mde
 except ImportError:  # source checkout / unittest
     try:
         from tools.paired_test import _load as load_preds, compare, compare_equal_coverage, align
         from tools.report_html import write_report
+        from tools.power import mde as power_mde
     except ImportError:  # direct script
         from paired_test import _load as load_preds, compare, compare_equal_coverage, align
         from report_html import write_report
+        from power import mde as power_mde
 
 
 def _load_jsonl(p):
@@ -57,6 +60,16 @@ def build_spec(a, b, data_rows=None, by=None, name_a="A", name_b="B", title="YUE
     acc = r.get("acc", {})
     mc = r.get("mcnemar", {})
     bs = r.get("bootstrap", {})
+    diff = r.get("diff", 0)
+    disc = (mc.get("b", 0) or 0) + (mc.get("c", 0) or 0)
+    pi_d = round(disc / n, 4) if n else 0.0
+    mde_v = power_mde(n, pi_d) if (n and pi_d > 0) else None
+    if mde_v is None:
+        claim = "n/a (no discordance)"
+    elif abs(diff) < mde_v:
+        claim = "diff %.2fpp < MDE %.2fpp -> NOT detectable at this n (do not claim a difference)" % (diff * 100, mde_v * 100)
+    else:
+        claim = "diff %.2fpp >= MDE %.2fpp -> detectable at 80%% power" % (diff * 100, mde_v * 100)
     desc = ("shared n=%d; %s acc=%.4f vs %s acc=%.4f (diff=%+.4f); McNemar b=%d c=%d p=%.4g; "
             "paired bootstrap 95%% CI=[%s]; both_right=%d both_wrong=%d" % (
                 n, name_a, acc.get(name_a, 0), name_b, acc.get(name_b, 0), r.get("diff", 0),
@@ -74,6 +87,9 @@ def build_spec(a, b, data_rows=None, by=None, name_a="A", name_b="B", title="YUE
                         ["McNemar p (exact, two-sided)", mc.get("p")],
                         ["bootstrap mean_diff", bs.get("mean_diff")],
                         ["bootstrap 95% CI", bs.get("ci")],
+                        ["observed discordance (pi_d)", pi_d],
+                        ["MDE @80% power (pp)", round(mde_v * 100, 2) if mde_v else None],
+                        ["claim", claim],
                         ["both right", r.get("both_right")],
                         ["both wrong", r.get("both_wrong")],
                         ["equal-coverage n", eq.get("n_equal_coverage")]]},
@@ -91,7 +107,9 @@ def build_spec(a, b, data_rows=None, by=None, name_a="A", name_b="B", title="YUE
                        "columns": ["%s" % by, "n", "%s acc" % name_a, "%s acc" % name_b, "diff (a-b)"],
                        "rows": rows})
     spec = {"title": title or "YUEJIAN model comparison", "subtitle": subtitle, "blocks": blocks}
-    return spec, {"n": n, "acc": acc, "diff": r.get("diff"), "mcnemar": mc, "bootstrap": bs}
+    return spec, {"n": n, "acc": acc, "diff": diff, "pi_d": pi_d,
+                  "mde_pp": round(mde_v * 100, 2) if mde_v else None, "claim": claim,
+                  "mcnemar": mc, "bootstrap": bs}
 
 
 def main(argv=None):
@@ -116,6 +134,7 @@ def main(argv=None):
         with open(a.spec_out, "w", encoding="utf-8") as fh:
             json.dump(spec, fh, ensure_ascii=False, indent=2)
     print(json.dumps({"out": str(a.out), "n": m["n"], "acc": m["acc"], "diff": m["diff"],
+                      "pi_d": m["pi_d"], "mde_pp": m["mde_pp"], "claim": m["claim"],
                       "mcnemar": m["mcnemar"], "bootstrap": m["bootstrap"], "by": a.by},
                      ensure_ascii=False, indent=2))
     return 0
