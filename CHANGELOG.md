@@ -78,7 +78,15 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
   they match the software's own `macro_f1`/`per_class` (exit 0 iff match). This is the durable form of the r265
   manual server run. `--stub` exercises the whole path with no torch. Locked by `test_real_backend_check.py`
   (4 tests) and the **55th smoke gate** (`PASS real_backend_check stub n=36 … match=True`).
-- Tests 526 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
+- **`tools/multiseed_compare.py` (new): multi-model / multi-seed paired comparison + MDE.** Given ≥2 probability
+  dumps (`{id,order,probs,gold}`) over the same items, reports per-model acc/macro-F1/per-class recall/auto point
+  (reuses `compare_models`) and, for every pair, exact two-sided McNemar + the **MDE** at that n and discordance
+  (reuses `paired_test` + `power`). |Δ|≤MDE (or p≥.05) ⇒ **inconclusive** (not "no difference"), so seed noise is
+  not read as a ranking. Locked by `test_multiseed_compare.py` (3 tests) + the **56th smoke gate**
+  (`PASS multiseed_compare g18=0.6806 g34=0.8583 diff=-17.78pp MDE=7.5pp p=0.0`).
+- **`power.mde` robustness fix**: `mde(n, pi_d<=0)` now returns `0.0` instead of raising `ZeroDivisionError`
+  (no discordant pairs ⇒ nothing to detect). Locked by `test_power.test_mde_zero_discordance_is_zero_not_crash`.
+- Tests 530 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
 
 ## 0.5.12 — 2026-12-22
 ### Unified evaluation surface + stratified/interop/report tools

@@ -39,6 +39,10 @@ class PowerTest(unittest.TestCase):
         self.assertEqual(pw.smallest_n(0.10, 0.03), 915)
         self.assertEqual(pw.smallest_n(0.10, 0.05), 295)
 
+    def test_mde_zero_discordance_is_zero_not_crash(self):
+        # no discordant pairs -> nothing to detect, MDE 0.0 (guards divide-by-zero in power())
+        self.assertEqual(pw.mde(123, 0.0), 0.0)
+
     def test_se_matches_worst_case_formula(self):
         self.assertAlmostEqual(pw.se_pp(600), 2.887, places=3)
         self.assertAlmostEqual(pw.se_pp(100), 7.071, places=3)

@@ -78,7 +78,12 @@ def smallest_n(pi_d, delta, target=TARGET_POWER, alpha=ALPHA, hi=60000):
 
 
 def mde(n, pi_d, target=TARGET_POWER, alpha=ALPHA):
-    """Smallest accuracy gap detectable at `target` power with n items. Grid search in 0.25pp steps."""
+    """Smallest accuracy gap detectable at `target` power with n items. Grid search in 0.25pp steps.
+
+    With no discordant pairs (pi_d<=0) the two systems never disagree, so the detectable difference is
+    0.0 — guarded to avoid a divide-by-zero inside `power`."""
+    if pi_d <= 0:
+        return 0.0
     step = 0.0025
     d = step
     while d < 0.5:

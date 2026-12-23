@@ -398,6 +398,18 @@ def main():
         assert os.path.exists(os.path.join(_rbc_out, _f)), _f
     print(f"PASS real_backend_check stub n={_rbc['n']} macro={_rbc['software_macro_f1']} match={_rbc['match']}")
 
+    # --- gate: multi-model/seed paired compare + MDE (packaged canto360 g18 vs g34, real probs) ---
+    import multiseed_compare as msc
+    _ca = os.path.join(str(ROOT), "examples", "canto_legal", "canto_test360_probs.jsonl")
+    _cb = os.path.join(str(ROOT), "examples", "canto_legal", "canto_test360_g34arm_probs.jsonl")
+    _mc = msc.run({"g18": _ca, "g34": _cb})
+    _pp = _mc["pairs"]["g18_vs_g34"]
+    assert _mc["models"]["g18"]["n"] == 360 and _pp["n"] == 360, _pp
+    assert abs(_pp["diff_pp"] + 17.78) < 0.1, _pp["diff_pp"]
+    assert _pp["mcnemar"]["p"] < 0.05 and "detectable" in _pp["conclusion"], _pp
+    print(f"PASS multiseed_compare g18={_mc['models']['g18']['acc']} g34={_mc['models']['g34']['acc']} "
+          f"diff={_pp['diff_pp']}pp MDE={_pp['MDE_pp']}pp p={_pp['mcnemar']['p']}")
+
     # --- gate: multi-source task stress (QA / summary / structured text) with a real model run ---
     import task_stress as ts_mod
     _pairs = ts_mod._load(str(ROOT / "examples" / "stress_tasks" / "task_pairs.jsonl"))
