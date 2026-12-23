@@ -4,7 +4,7 @@ Evaluate evidence-grounded answers in English, Chinese and Cantonese. The projec
 
 粤鉴 AI 面向知识库问答开发者。我们希望让开发者能从一条可疑回答追溯到原始证据，检查模型标出的字符，并看清误报、漏报和未完成的样本。
 
-**v0.3.0 · 离线评测工具**  Python 3.10+，运行时仅用标准库。可检查数据、导入外部预测、计算指标、比较同一批样本的两版预测，生成可离线阅读的 HTML。没有内置模型或在线服务。
+**v0.5.13 · 离线评测工作台**  Python 3.10+，核心运行时仅用标准库（模型后端另需 torch/transformers）。可审计数据、导入外部预测、计算指标、做校准/选择性诊断、跑证据压力测试与版本回归、以配置驱动的方式对服务阈值做 fail-closed 上线闸门、校验文档指标可复现，并生成可离线阅读的单文件 HTML 报告/交互工作台。**包内不含内置模型，也不发起任何网络请求。**
 
 Audit JSONL, score external predictions and compare two runs locally. The demo predictions are synthetic. No model runs in this package.
 
@@ -108,6 +108,32 @@ yuejian samples.jsonl --pairwise-stage1 ./m_stage1 --pairwise-stage2 ./m_stage2 
 | `aggregate.py` | **多证据聚合**：同 claim 多条候选证据逐条打分后池化（mean/max/noisy_or/top1/weighted）。实测朴素池化会崩（.85→.01–.08）；正确用法是先按 `p(insufficient)` 选相关证据再分类（见 CASE_STUDIES §15）。 |
 | `audit_data.py` | **数据审计**：重复 id、缺失字段、标签分布/失衡、证据长度统计、近似重复（3-gram 签名）→ 一键 `verdict`，适合上传前体检。`--conflict-report` 额外给出**标注冲突候选清单**（否定极性相反/数字缺失/字面覆盖低，只出清单不改标签）。 |
 | `annotate_kit.py` | **三态人工标注**：`sample`（按标签分层，可选按模型不确定性优选边界样本）/ `check`（完整性校验）/ `kappa`（Cohen's κ + 各标签一致率）。配合 `docs/ANNOTATION_PROTOCOL.md`。 |
+| `calib_check.py` | **校准/选择性上线判定**：对单个概率 dump 报 acc/ECE(10)/AURC/温度CV，并按**声明规则**（`--min-acc/--min-coverage`）给出 SHIP / DO NOT ship 与选定 τ（诚实回答"这条规则下到底能不能上线"）。 |
+| `threshold_transfer.py` | **阈值可迁移性**：`within`（同一 dump 多切分 dev→holdout 通过率）/ `cross`（一个 dump 拟合阈值迁移到其余）→ 说明小样本定阈是否可靠。 |
+| `service_preflight.py` | **配置驱动 fail-closed 上线闸门**：逐场景用自身概率跑声明规则，报配置 `(conf,margin)` 实际接纳刀；任一场景不达标 **exit≠0**（`--allow-fail` 可暂缓）。 |
+| `lang_report.py` | **跨语言/跨条件诊断**：同批 items 两臂并排 acc/ECE/AURC/ship + A→B 位移，出**单文件离线 HTML**（无外链）。 |
+| `repro_audit.py` | **可复现审计**：给定原始概率 dump 与归档**已记载指标**，独立重算并逐字段比对，任一不符 **exit≠0**——把"可追溯"变成可执行能力。仓库 `examples/repro_specs/` 为回归清单。 |
+| `paired_test.py` / `power.py` | **配对显著性与把握度**：精确 McNemar、等覆盖比较、`MDE(n,π_d)`——任何"无差异"结论必须先报 MDE，禁止拿小 n 宣称微小差异。 |
+
+### 校准 / 选择性 / 可复现 快速上手
+```bash
+# 单档校准 + 上线判定（声明规则：acc>=.90 且 coverage>=.20）
+python -m yuejian_tools.calib_check --probs probs.jsonl --min-acc 0.90 --min-coverage 0.2 --out calib.json
+
+# 阈值稳定性 / 跨集迁移
+python -m yuejian_tools.threshold_transfer --probs a=a.jsonl --probs b=b.jsonl --min-acc 0.90 --min-coverage 0.2 --splits 50
+
+# 配置驱动上线闸门（不达标 exit≠0）
+python -m yuejian_tools.service_preflight --config scenarios.json --min-acc 0.90 --min-coverage 0.2
+
+# 跨语言/跨条件诊断 → 自包含离线 HTML
+python -m yuejian_tools.lang_report --a zh=zh.jsonl --b yue=yue.jsonl --html report.html
+
+# 校验文档指标可从原始 preds 复现（任一不符 exit≠0）
+python -m yuejian_tools.repro_audit --spec examples/repro_specs/canto_arms.json
+```
+
+> 一句话口径：**ECE 只说明概率准不准，AURC 才说明置信能否隔离错误**——温度校准常降 ECE 但不保证降 AURC；上线看 AURC/等覆盖，不只看裸 acc 或 ECE（见 `docs/CALIBRATION.md`）。
 
 ## Model routing guidance (from measured evidence, controlled synthetic)
 

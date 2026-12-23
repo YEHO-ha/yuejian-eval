@@ -163,6 +163,12 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
   (acc/ECE/AURC/median_T/after-values/ship/chosen) for the three packaged Cantonese-legal arms (g18/g34arm/zh).
   `test_repro_audit.py` now iterates **every** spec under `examples/repro_specs/` and requires `all_match` — so a
   silent drift in any shipped spec fails CI. Tests 573→**574**.
+- **README refreshed to v0.5.13 (bilingual) + docs-consistency gate.** The README still described v0.3.0 and indexed only
+  a fraction of the workbench; it now states the current version, lists the calibration / selective / ship-gate /
+  cross-language / reproducibility tools with a quickstart (calib_check, threshold_transfer, service_preflight,
+  lang_report, repro_audit, paired_test/power) and the "ECE vs AURC" caveat. `MODEL_CARD.md` version bumped. New
+  `test_docs_consistency.py` fails CI if README/MODEL_CARD version drifts from `pyproject.toml` or the tools index
+  drops a key tool. Tests 574→**576**.
 
 
 ## 0.5.12 — 2026-12-22
