@@ -12,8 +12,12 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from tools.prior_adjust import adjust_one, metrics as pa_metrics  # noqa: E402
-from tools.quality_route import route_by_length  # noqa: E402
+try:  # installed package: yuejian_tools.scenario_demo
+    from .prior_adjust import adjust_one, metrics as pa_metrics  # noqa: E402
+    from .quality_route import route_by_length  # noqa: E402
+except ImportError:  # source checkout / direct script run
+    from tools.prior_adjust import adjust_one, metrics as pa_metrics  # noqa: E402
+    from tools.quality_route import route_by_length  # noqa: E402
 
 ORDER = ["supports", "refutes", "insufficient"]
 SAMPLES = [

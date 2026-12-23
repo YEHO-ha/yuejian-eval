@@ -159,15 +159,96 @@ def conflict_report(rows, text_field="evidence", label_of=None):
             "by_reason": by_reason, "items": out[:200]}
 
 
+def _content_sig(r):
+    return hashlib.md5((_norm(r.get("claim")) + "||" + _norm(r.get("evidence"))).encode("utf-8")).hexdigest()
+
+
+def leakage_audit(split_rows, group_field="group_id", id_field="id", content=True, max_examples=20):
+    """Cross-split leakage audit (the workbench's #1 data-risk check).
+
+    `split_rows` is {split_name: rows}. Reports items that appear in MORE THAN ONE split by three
+    independent keys: `id`, `group_field` (a shared group/source id), and normalized `claim+evidence`
+    content signature. Any cross-split group or identical content is a real train/test leakage signal.
+    Never relabels; audit only.
+    """
+    from collections import defaultdict
+    id2 = defaultdict(set); grp2 = defaultdict(set); sig2 = defaultdict(set)
+    per = {}
+    for name, rows in split_rows.items():
+        per[name] = {"n": len(rows)}
+        for r in rows:
+            if "__parse_error__" in r:
+                continue
+            if r.get(id_field):
+                id2[r[id_field]].add(name)
+            g = r.get(group_field)
+            if g:
+                grp2[g].add(name)
+            if content:
+                sig2[_content_sig(r)].add(name)
+
+    def _leaks(m):
+        return {k: sorted(v) for k, v in m.items() if len(v) > 1}
+
+    id_leak = _leaks(id2); grp_leak = _leaks(grp2); sig_leak = _leaks(sig2)
+    verdict = []
+    if grp_leak:
+        verdict.append(f"{len(grp_leak)} groups across splits")
+    if id_leak:
+        verdict.append(f"{len(id_leak)} ids across splits")
+    if sig_leak:
+        verdict.append(f"{len(sig_leak)} identical claim+evidence across splits")
+    return {
+        "splits": {k: v["n"] for k, v in per.items()},
+        "group_across_splits": len(grp_leak),
+        "group_examples": dict(list(grp_leak.items())[:max_examples]),
+        "id_across_splits": len(id_leak),
+        "id_examples": dict(list(id_leak.items())[:max_examples]),
+        "content_across_splits": len(sig_leak),
+        "content_examples": list(sig_leak.keys())[:max_examples],
+        "verdict": "OK: no cross-split leakage" if not verdict else "; ".join(verdict),
+    }
+
+
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Audit a JSONL dataset (dups/balance/missing/length/near-dup).")
-    ap.add_argument("--data", required=True)
+    ap = argparse.ArgumentParser(description="Audit a JSONL dataset (dups/balance/missing/length/near-dup) or cross-split leakage.")
+    ap.add_argument("--data")
     ap.add_argument("--text-field", default="evidence")
     ap.add_argument("--out")
     ap.add_argument("--conflict-report", action="store_true",
                     help="shortlist rows whose claim/evidence pair carries conflict signals (audit only, no relabel)")
     ap.add_argument("--conflict-out")
+    ap.add_argument("--leakage", nargs="+", metavar="NAME=PATH",
+                    help="audit cross-split leakage; give NAME=PATH pairs (train=.. dev=..) or one PATH with --split-field")
+    ap.add_argument("--split-field", help="with --leakage: partition a single file by this field (e.g. split)")
+    ap.add_argument("--group-field", default="group_id")
+    ap.add_argument("--id-field", default="id")
     args = ap.parse_args(argv)
+
+    if args.leakage:
+        if args.split_field:
+            src = args.leakage[0]
+            path = src.split("=", 1)[1] if "=" in src else src
+            groups = {}
+            for r in _load(path):
+                if "__parse_error__" in r:
+                    continue
+                groups.setdefault(str(r.get(args.split_field) or "<none>"), []).append(r)
+            splits = groups
+        else:
+            splits = {}
+            for p in args.leakage:
+                name, path = p.split("=", 1)
+                splits[name] = _load(path)
+        rep = leakage_audit(splits, args.group_field, args.id_field)
+        print(json.dumps(rep, ensure_ascii=False, indent=2))
+        if args.out:
+            with open(args.out, "w", encoding="utf-8") as fh:
+                json.dump(rep, fh, ensure_ascii=False, indent=2)
+        return 0
+
+    if not args.data:
+        ap.error("--data is required unless --leakage is used")
     rows = _load(args.data)
     if args.conflict_report:
         rep = conflict_report(rows, args.text_field)

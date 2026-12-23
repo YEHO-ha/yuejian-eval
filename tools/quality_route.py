@@ -15,10 +15,13 @@ CLI:
 import argparse
 import json
 
-try:  # package-style import (from repo root / unittest discover)
-    from tools.compose import _load_jsonl, load_preds, metrics
-except ImportError:  # direct script run: sys.path[0] is the tools/ directory
-    from compose import _load_jsonl, load_preds, metrics
+try:  # installed package: yuejian_tools.quality_route -> .compose
+    from .compose import _load_jsonl, load_preds, metrics
+except ImportError:
+    try:  # source checkout / unittest discover (from repo root)
+        from tools.compose import _load_jsonl, load_preds, metrics
+    except ImportError:  # direct script run: sys.path[0] is the tools/ directory
+        from compose import _load_jsonl, load_preds, metrics
 
 
 def route_by_length(sample_len, preds_short, preds_long, threshold):

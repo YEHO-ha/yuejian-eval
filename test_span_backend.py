@@ -4,7 +4,8 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from span_backend import (char_span_prf, merge_token_predictions, validate_spans)  # noqa: E402
+from span_backend import (char_span_prf, merge_token_predictions, validate_spans,  # noqa: E402
+                          answer_token_range)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -106,6 +107,64 @@ class CharPRFTest(unittest.TestCase):
             gold = [{"start": s, "end": e} for s, e in r["gold_spans"]]
             ok, probs = validate_spans(r["answer"], gold)
             self.assertTrue(ok, (r["id"], probs))
+
+
+class AnswerTokenRangeTest(unittest.TestCase):
+    """W02: exact answer-token location via sequence_ids (replaces the prompt-length heuristic)."""
+
+    def test_basic_specials_and_pair(self):
+        # tokens: [CLS] p p [SEP] a a [SEP]  -> seq [None,0,0,None,1,1,None]
+        seqids = [None, 0, 0, None, 1, 1, None]
+        offsets = [(0, 0), (0, 3), (4, 8), (0, 0), (0, 2), (2, 5), (0, 0)]
+        r = answer_token_range(seqids, offsets, len("world!x"[:5]))  # answer_len=5
+        self.assertIsNotNone(r)
+        self.assertEqual((r["i0"], r["i1"]), (4, 6))
+        self.assertEqual(r["answer_offset"], 0)
+        self.assertEqual(r["coverage_end"], 5)
+        self.assertFalse(r["truncated"])
+
+    def test_leading_whitespace_offsets_are_answer_relative(self):
+        # answer "  hi": tokenizer trimmed leading spaces, first answer token offset starts at 2.
+        ans = "  hi"
+        seqids = [0, 0, None, 1, 1]
+        offsets = [(0, 4), (5, 9), (0, 0), (2, 3), (3, 4)]
+        r = answer_token_range(seqids, offsets, len(ans))
+        self.assertEqual(r["answer_offset"], 0)        # must NOT subtract first-token start
+        self.assertEqual(r["coverage_end"], 4)
+        # merging with answer_offset 0 keeps the span on "hi", not shifted to the leading spaces
+        spans = merge_token_predictions(offsets[3:5], [1, 1], [[0, 1], [0, 1]], len(ans), r["answer_offset"])
+        self.assertEqual([(s["start"], s["end"]) for s in spans], [(2, 4)])
+        self.assertEqual(ans[spans[0]["start"]:spans[0]["end"]], "hi")
+
+    def test_partial_coverage_flagged(self):
+        ans = "0123456789"  # len 10, only first 7 chars have tokens
+        seqids = [0, None, 1, 1]
+        offsets = [(0, 5), (0, 0), (0, 4), (4, 7)]
+        r = answer_token_range(seqids, offsets, len(ans))
+        self.assertEqual(r["coverage_end"], 7)
+        self.assertTrue(r["truncated"])
+
+    def test_combined_offset_space_detected(self):
+        ans = "abcdef"       # len 6; offsets accidentally in combined space (prompt len 10)
+        seqids = [0, None, 1, 1]
+        offsets = [(0, 10), (0, 0), (10, 13), (13, 16)]
+        r = answer_token_range(seqids, offsets, len(ans))
+        self.assertEqual(r["answer_offset"], 10)
+        self.assertEqual(r["coverage_end"], 6)
+        self.assertFalse(r["truncated"])
+
+    def test_no_answer_tokens(self):
+        self.assertIsNone(answer_token_range([0, 0, None], [(0, 2), (2, 5), (0, 0)], 3))
+
+
+class PartialInPRFTest(unittest.TestCase):
+    def test_partial_counted_and_scored(self):
+        rows = [{"id": "a", "answer": "0123456789", "gold_spans": [[0, 4]], "source": "s"}]
+        preds = {"a": {"status": "partial", "spans": [{"start": 0, "end": 4}]}}
+        out = char_span_prf(rows, preds)
+        self.assertEqual(out["partial"], 1)
+        self.assertEqual(out["failed"], 0)
+        self.assertEqual(out["char_tp"], 4)
 
 
 if __name__ == "__main__":

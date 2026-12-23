@@ -145,6 +145,55 @@ class HtmlTest(unittest.TestCase):
                          {k: b[k] for k in ("char_tp", "char_fp", "char_fn", "unknown", "failed")})
 
 
+class StudioSpanPartialTest(unittest.TestCase):
+    """W02 follow-up: Studio's span denominator must match char_span_prf for `partial` rows."""
+
+    def _fixture(self):
+        rows = [
+            {"id": "p", "answer": "0123456789", "gold_spans": [[0, 4]]},   # partial, spans score
+            {"id": "c", "answer": "abcdef", "gold_spans": [[1, 3]]},       # completed hit
+            {"id": "f", "answer": "hello", "gold_spans": []},              # failed
+            {"id": "u", "answer": "world", "gold_spans": []},              # unknown (absent)
+            {"id": "n", "answer": "clean", "gold_spans": []},              # clean, false alarm
+        ]
+        preds = {
+            "p": {"status": "partial", "spans": [{"start": 0, "end": 4}]},
+            "c": {"status": "completed", "spans": [{"start": 1, "end": 3}]},
+            "f": {"status": "failed", "reason": "boom", "spans": []},
+            "n": {"status": "completed", "spans": [{"start": 0, "end": 2}]},
+        }
+        return rows, preds
+
+    def test_js_mirror_equals_char_span_prf(self):
+        rows, preds = self._fixture()
+        a = sw.span_metrics_like_js(rows, preds)
+        b = char_span_prf(rows, preds)
+        for k in ("char_tp", "char_fp", "char_fn", "unknown", "failed", "partial",
+                  "clean_rows", "clean_false_alarm_rows"):
+            self.assertEqual(a[k], b[k], k)
+        for k in ("precision", "recall", "f1"):
+            self.assertAlmostEqual(a[k], b[k], places=4)
+
+    def test_partial_is_scored_not_failed(self):
+        rows, preds = self._fixture()
+        m = sw.span_metrics_like_js(rows, preds)
+        self.assertEqual(m["partial"], 1)
+        self.assertEqual(m["failed"], 1)      # only the real failed row
+        self.assertEqual(m["unknown"], 1)
+        self.assertGreaterEqual(m["char_tp"], 4)  # partial row's 4 chars counted
+
+    def test_html_span_metrics_scores_partial(self):
+        payload = sw.build_payload()
+        td = tempfile.mkdtemp()
+        path = os.path.join(td, "studio.html")
+        sw.build_html(payload, path)
+        with open(path, encoding="utf-8") as fh:
+            html = fh.read()
+        self.assertIn('if (rec.status === "partial") partial++;', html)
+        self.assertIn("partial, clean_rows", html)   # spanMetrics return includes partial
+        self.assertIn("partial", payload["metrics"]["span"])
+
+
 class PackagedDemoDataTest(unittest.TestCase):
     """The wheel ships only tools/data (span_w02 + stress_w03); those copies must not drift."""
 

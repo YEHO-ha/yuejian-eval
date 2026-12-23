@@ -73,6 +73,46 @@ def relation_metrics(samples, preds):
             "per_class": per, "confusion": confusion}
 
 
+def span_metrics_like_js(rows, preds):
+    """Python mirror of the embedded-browser `spanMetrics`. Kept in lockstep with the JS so the
+    Studio's Python-built metrics and its in-browser recompute cannot disagree. Treats `partial`
+    span predictions as scored (they are real spans on a partly-covered answer) and counts them
+    separately — exactly like `char_span_prf`, which `test_studio_workbench` asserts this equals."""
+    tp = fp = fn = unknown = failed = partial = clean = clean_fa = 0
+    for r in rows:
+        ans = r.get("answer") or ""
+        gold = set()
+        for se in (r.get("gold_spans") or []):
+            gold.update(range(int(se[0]), int(se[1])))
+        rec = preds.get(r.get("id"))
+        pred = set()
+        if not rec:
+            unknown += 1
+        elif rec.get("status") == "failed":
+            failed += 1
+        else:
+            if rec.get("status") == "partial":
+                partial += 1
+            for sp in (rec.get("spans") or []):
+                s, e = sp.get("start"), sp.get("end")
+                if isinstance(s, int) and isinstance(e, int) and 0 <= s < e <= len(ans):
+                    pred.update(range(s, e))
+        if not gold:
+            clean += 1
+            if pred:
+                clean_fa += 1
+        tp += len(gold & pred)
+        fn += len(gold - pred)
+        fp += len(pred - gold)
+    p = tp / (tp + fp) if (tp + fp) else 0.0
+    r = tp / (tp + fn) if (tp + fn) else 0.0
+    return {"n_rows": len(rows), "char_tp": tp, "char_fp": fp, "char_fn": fn,
+            "precision": round(p, 4), "recall": round(r, 4),
+            "f1": round(2 * p * r / (p + r), 4) if (p + r) else 0.0,
+            "unknown": unknown, "failed": failed, "partial": partial,
+            "clean_rows": clean, "clean_false_alarm_rows": clean_fa}
+
+
 def stress_metrics(pairs, probe_preds):
     """Per-category accuracy where the pair's expected relation after the perturbation is `expected_probe`."""
     by = {}
@@ -316,22 +356,27 @@ function relMetrics(samples, preds){
           macro_f1: f1s.reduce((a,b)=>a+b,0)/f1s.length, per_class: per, confusion: conf};
 }
 function spanMetrics(rows, preds){
-  let tp=0, fp=0, fn=0, unknown=0, failed=0, clean=0, cleanFA=0;
+  let tp=0, fp=0, fn=0, unknown=0, failed=0, partial=0, clean=0, cleanFA=0;
   for (const r of rows){
     const ans = r.answer || "";
     const gold = new Set(); (r.gold_spans||[]).forEach(([s,e]) => { for (let i=s;i<e;i++) gold.add(i); });
     const rec = preds[r.id];
     let pred = new Set();
     if (!rec) unknown++;
-    else if (rec.status !== "completed") failed++;
-    else for (const sp of (rec.spans||[])) { if (sp.start>=0 && sp.end<=ans.length && sp.start<sp.end) { for (let i=sp.start;i<sp.end;i++) pred.add(i); } }
+    else if (rec.status === "failed") { failed++; }
+    else {
+      // "completed" OR "partial": partial means the answer was only partly scored (truncation) but
+      // the produced spans are still real predictions -> they count, exactly like char_span_prf.
+      if (rec.status === "partial") partial++;
+      for (const sp of (rec.spans||[])) { if (sp.start>=0 && sp.end<=ans.length && sp.start<sp.end) { for (let i=sp.start;i<sp.end;i++) pred.add(i); } }
+    }
     if (!gold.size) { clean++; if (pred.size) cleanFA++; }
     for (const i of gold) if (pred.has(i)) tp++; else fn++;
     for (const i of pred) if (!gold.has(i)) fp++;
   }
   const p = tp+fp ? tp/(tp+fp) : 0, r = tp+fn ? tp/(tp+fn) : 0;
   return {n_rows: rows.length, char_tp: tp, char_fp: fp, char_fn: fn, precision: p, recall: r,
-          f1: (p+r) ? 2*p*r/(p+r) : 0, unknown, failed, clean_rows: clean, clean_false_alarm_rows: cleanFA};
+          f1: (p+r) ? 2*p*r/(p+r) : 0, unknown, failed, partial, clean_rows: clean, clean_false_alarm_rows: cleanFA};
 }
 function renderOverview(){
   const M = S.metrics;
@@ -341,7 +386,7 @@ function renderOverview(){
     ["关系准确率", pct(rm.accuracy), `n=${rm.n} 已完成 ${rm.completed} 缺失 ${rm.unknown} 失败 ${rm.failed}`],
     ["三态 macro F1", (rm.macro_f1==null?"—":rm.macro_f1.toFixed(3)), "支持 / 反驳 / 证据不足"],
     ["跨度字符 F1", (sp.f1==null?"—":(100*sp.f1).toFixed(1)+"%"), `P ${pct(sp.precision)} R ${pct(sp.recall)}`],
-    ["跨度未完成", `${sp.unknown}+${sp.failed}`, `unknown + failed（共 ${sp.n_rows} 条）`],
+    ["跨度覆盖异常", `${sp.unknown} + ${sp.failed} + ${sp.partial||0}`, `缺测 + 失败 + 部分覆盖（共 ${sp.n_rows} 条；partial 照常计分）`],
     ["干净样本误报", `${sp.clean_false_alarm_rows}/${sp.clean_rows}`, "无错误样本被乱标的行数"],
     ["压力对准确率", pct(st.accuracy), `${st.correct}/${st.n} 条扰动期望`],
   ];
@@ -374,7 +419,8 @@ function renderSamples(){
     const predSpans = rec.spans || [];
     const bad = gold ? predSpans.length === 0 : predSpans.length > 0;
     if (onlyWrong && !bad) return "";
-    const chip = rec.status === "completed" ? `<span class="chip missing">已定位 ${predSpans.length} 段</span>`
+    const chip = (rec.status === "completed" || rec.status === "partial")
+      ? `<span class="chip missing">${rec.status === "partial" ? "部分覆盖" : "已定位"} ${predSpans.length} 段</span>`
       : `<span class="chip missing fail">${esc(rec.status || "无预测")}</span>`;
     return `<details class="card" ${bad ? "open" : ""}><summary><b>${esc(r.id)}</b> · ${esc(r.source||"")} · ${esc(r.lang||"")}
       · 参考 ${gold ? "含错误" : "无错误"} · ${chip}</summary>

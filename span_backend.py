@@ -65,6 +65,42 @@ def merge_token_predictions(offsets, preds, probs, answer_len, answer_offset, po
     return out
 
 
+def answer_token_range(sequence_ids, offsets, answer_len):
+    """Locate the answer (sequence 1) token range from a fast-tokenizer pair encoding.
+
+    `sequence_ids[i]` is 0 (prompt), 1 (answer) or None (special). `offsets[i]` are code-point
+    offsets of token i relative to its own sequence (for sequence-1 tokens that is the answer text).
+    Returns dict{i0,i1,answer_offset,coverage_end,truncated} or None if there are no answer tokens.
+
+    This replaces the fragile "tokenize the prompt alone and assume its length equals the
+    in-pair prompt token count" heuristic, which broke on long prompts (truncation shifts the
+    boundary -> offset drift) and on leading whitespace. Using sequence_ids is exact.
+    """
+    idx = [i for i, s in enumerate(sequence_ids) if s == 1]
+    if not idx:
+        return None
+    i0, i1 = idx[0], idx[-1] + 1
+    nonempty = [(int(offsets[i][0]), int(offsets[i][1])) for i in idx
+                if int(offsets[i][1]) > int(offsets[i][0])]
+    if not nonempty:
+        return None
+    starts = [s for s, _ in nonempty]
+    ends = [e for _, e in nonempty]
+    if max(ends) > answer_len:
+        # tokenizer returned offsets in the combined prompt+answer coordinate space (rare):
+        # normalise so character 0 == first scored answer char.
+        answer_offset = min(starts)
+        coverage_end = max(ends) - answer_offset
+    else:
+        # normal fast-tokenizer pair behaviour: sequence-1 offsets are already relative to `answer`
+        # (0-based). Do NOT subtract the first token start -- that was the leading-whitespace offset bug.
+        answer_offset = 0
+        coverage_end = max(ends)
+    coverage_end = max(0, min(answer_len, coverage_end))
+    return {"i0": i0, "i1": i1, "answer_offset": answer_offset,
+            "coverage_end": coverage_end, "truncated": coverage_end < answer_len}
+
+
 def validate_spans(answer, spans):
     """Return (ok, problems). Spans must be dicts with int start/end inside [0,len(answer)] and start<end."""
     problems = []
@@ -92,7 +128,8 @@ class HFCharSpanBackend:
     """Native char-span backend. `predict(sample)` -> {status, spans:[{start,end,text,prob}], model, revision}."""
 
     def __init__(self, model_path, revision=None, device=None, max_length=4096,
-                 question=QUESTION_DEFAULT, prompt_path=PROMPT_PATH_DEFAULT, min_prob=0.0):
+                 question=QUESTION_DEFAULT, prompt_path=PROMPT_PATH_DEFAULT, min_prob=0.0,
+                 positive_label=None):
         self.model_path = model_path
         self.revision = revision
         self.device = device
@@ -100,6 +137,7 @@ class HFCharSpanBackend:
         self.question = question
         self.prompt_path = prompt_path
         self.min_prob = min_prob
+        self.positive_label = positive_label
         self._tok = self._model = self._torch = None
         self._prompt = None
 
@@ -118,12 +156,23 @@ class HFCharSpanBackend:
             self._prompt = fh.read()
         return self._model, self._tok
 
-    def _label_of_positive(self):
+    POSITIVE_NAMES = {"hallucinated", "refuted", "refutes", "refute", "unsupported",
+                      "not_supported", "not-supported", "contradict", "contradiction"}
+
+    def _resolve_positive_label(self):
+        """Explicit positive-label resolution (W02): never silently guess on a multi-label model."""
+        if self.positive_label is not None:
+            return int(self.positive_label)
         id2 = getattr(self._model.config, "id2label", {}) or {}
-        for k, v in id2.items():
-            if str(v).lower().startswith(("hallucinated", "1", "refutes")):
-                return int(k)
-        return 1
+        hits = [int(k) for k, v in id2.items() if str(v).strip().lower() in self.POSITIVE_NAMES]
+        if len(hits) == 1:
+            return hits[0]
+        raise RuntimeError("ambiguous positive label; id2label=%r; pass positive_label=" % (id2,))
+
+    def label_map(self):
+        id2 = getattr(getattr(self._model, "config", None), "id2label", {}) or {}
+        return {"id2label": {int(k): v for k, v in id2.items()},
+                "positive": self._resolve_positive_label()}
 
     def predict(self, sample):
         answer = sample.get("answer") or sample.get("text") or ""
@@ -135,14 +184,15 @@ class HFCharSpanBackend:
             self._load()
         torch = self._torch
         try:
+            pos = self._resolve_positive_label()
             prompt = format_context(context, self.question, self._prompt)
             enc = self._tok(prompt, answer, truncation="only_first", max_length=self.max_length,
                             return_offsets_mapping=True, return_tensors="pt")
-            offsets = enc.pop("offset_mapping")[0].tolist()
-            ctx_only = self._tok(prompt, add_special_tokens=True, return_tensors="pt")
-            ast = ctx_only["input_ids"].shape[1]
-            if ast < len(offsets) and offsets[ast][0] == offsets[ast][1]:
-                ast += 1
+            offsets = enc["offset_mapping"][0].tolist()
+            try:
+                seqids = enc.sequence_ids(0)          # fast tokenizers: exact per-token sequence id
+            except Exception:
+                seqids = None
             feed = {"input_ids": enc["input_ids"].to(self.device),
                     "attention_mask": enc["attention_mask"].to(self.device)}
             with torch.no_grad():
@@ -151,9 +201,28 @@ class HFCharSpanBackend:
                 preds = torch.argmax(logits, dim=-1).cpu().tolist()
         except Exception as exc:  # never fake a result
             return {"status": "failed", "reason": "%s: %s" % (type(exc).__name__, exc), "spans": []}
-        answer_offset = int(offsets[ast][0]) if ast < len(offsets) else 0
-        pos = self._label_of_positive()
-        spans = merge_token_predictions(offsets[ast:], preds[ast:], probs[ast:], len(answer), answer_offset, pos)
+
+        if seqids is not None:
+            rng = answer_token_range(seqids, offsets, len(answer))
+            if rng is None:
+                return {"status": "failed", "reason": "no answer tokens located via sequence_ids", "spans": []}
+            i0, i1 = rng["i0"], rng["i1"]
+            answer_offset, coverage_end, truncated = rng["answer_offset"], rng["coverage_end"], rng["truncated"]
+        else:  # fallback for slow tokenizers: old boundary heuristic, still report coverage
+            ctx_only = self._tok(prompt, add_special_tokens=True, return_tensors="pt")
+            ast = ctx_only["input_ids"].shape[1]
+            if ast < len(offsets) and offsets[ast][0] == offsets[ast][1]:
+                ast += 1
+            if ast >= len(offsets):
+                return {"status": "failed", "reason": "cannot locate answer boundary", "spans": []}
+            i0, i1 = ast, len(offsets)
+            answer_offset = int(offsets[i0][0])
+            ends = [int(offsets[i][1]) for i in range(i0, i1) if offsets[i][1] > offsets[i][0]] or [answer_offset]
+            coverage_end = max(0, min(len(answer), max(ends) - answer_offset))
+            truncated = coverage_end < len(answer)
+
+        spans = merge_token_predictions(offsets[i0:i1], preds[i0:i1], probs[i0:i1],
+                                        len(answer), answer_offset, pos)
         if self.min_prob > 0:
             spans = [s for s in spans if s["prob"] >= self.min_prob]
         for s in spans:
@@ -161,8 +230,12 @@ class HFCharSpanBackend:
         ok, problems = validate_spans(answer, spans)
         if not ok:
             return {"status": "failed", "reason": "invalid spans: " + "; ".join(problems[:3]), "spans": []}
-        return {"status": "completed", "spans": spans, "model": os.path.basename(self.model_path.rstrip("/")),
-                "revision": self.revision}
+        rev = self.revision or getattr(self._model.config, "_commit_hash", None) or "unknown"
+        return {"status": "partial" if truncated else "completed",
+                "spans": spans, "model": os.path.basename(self.model_path.rstrip("/")),
+                "revision": rev, "positive_label": pos,
+                "coverage": round(coverage_end / len(answer), 4) if answer else None,
+                "truncated": truncated}
 
 
 def char_span_prf(gold_rows, pred_map):
@@ -174,7 +247,7 @@ def char_span_prf(gold_rows, pred_map):
     from the reported denominator, but they contribute 0 to TP/FP (gold chars stay as FN).
     """
     tp = fp = fn = 0
-    unknown = failed = 0
+    unknown = failed = partial = 0
     clean_rows = clean_false_alarm = 0
     per_source = {}
     for row in gold_rows:
@@ -197,6 +270,8 @@ def char_span_prf(gold_rows, pred_map):
             failed += 1
             pred = set()
         else:
+            if rec.get("status") == "partial":
+                partial += 1
             pred = set()
             for sp in rec.get("spans") or []:
                 a, b = int(sp["start"]), int(sp["end"])
@@ -223,7 +298,7 @@ def char_span_prf(gold_rows, pred_map):
     p = tp / (tp + fp) if (tp + fp) else 0.0
     r = tp / (tp + fn) if (tp + fn) else 0.0
     f1 = 2 * p * r / (p + r) if (p + r) else 0.0
-    out = {"n_rows": len(gold_rows), "unknown": unknown, "failed": failed,
+    out = {"n_rows": len(gold_rows), "unknown": unknown, "failed": failed, "partial": partial,
            "char_tp": tp, "char_fp": fp, "char_fn": fn,
            "precision": round(p, 4), "recall": round(r, 4), "f1": round(f1, 4),
            "clean_rows": clean_rows, "clean_false_alarm_rows": clean_false_alarm,
