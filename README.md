@@ -1,4 +1,4 @@
-# YueJian Eval · 多语言 AI 应用的证据核验与可靠性测试工作台
+﻿# YueJian Eval · 多语言 AI 应用的证据核验与可靠性测试工作台
 
 Evaluate evidence-grounded answers in English, Chinese and Cantonese. The project aims to show **which words may contradict the evidence**, how often correct answers are flagged, and which examples could not be evaluated.
 
@@ -129,6 +129,8 @@ python -m yuejian_tools.service_preflight --config scenarios.json --min-acc 0.90
 # 跨语言/跨条件诊断 → 自包含离线 HTML
 python -m yuejian_tools.lang_report --a zh=zh.jsonl --b yue=yue.jsonl --html report.html
 
+# 版本回归：两次预测对比（不同 id 集默认拒绝，rc=3；--allow-partial 才按交集比）
+python -m yuejian_tools.version_regression --base base.jsonl --new new.jsonl --out reg.json
 # 校验文档指标可从原始 preds 复现（任一不符 exit≠0）
 python -m yuejian_tools.repro_audit --spec examples/repro_specs/canto_arms.json
 

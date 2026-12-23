@@ -1,8 +1,14 @@
-# Changelog
+﻿# Changelog
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
-## 0.5.13 — 2026-12-23
+## 0.5.13
+
+### Version-regression slice guard (r314 software)
+- `tools/version_regression.py`: report a `coverage` block (`base_rows/new_rows/common_ids/base_only/new_only/ids_identical`)
+  and **exit 3 when the two runs do not cover the same ids** unless `--allow-partial` is passed — a delta between two
+  different item sets is meaningless. Per-policy rows now carry `delta`.
+- 3 new unit tests (604 total) + a 68th smoke gate (`version_regression id_slice_guard rc=3/allow_partial rc=0`). — 2026-12-23
 ### Arm × seed A/B judgement (r311)
 - **`tools/ab_seeds.py`** (new): several runs per arm (decision `{id,gold,pred}` or probability dumps), aligned
   item-wise across every run of both arms → per-arm accuracy per run / mean / sample sd / **MDE (3×SE)**, and per
@@ -715,7 +721,13 @@ Research-plugin integration + reproducibility hardening.
 - 5 new tests (447 total), 52nd smoke gate asserts three rows, two "meaningless difference" warnings and an empty
   comparability list for the Cantonese row; `examples/service_configs_v9_matrix.json` ships as a runnable config.
 
-## 0.5.13 — 2026-12-23
+## 0.5.13
+
+### Version-regression slice guard (r314 software)
+- `tools/version_regression.py`: report a `coverage` block (`base_rows/new_rows/common_ids/base_only/new_only/ids_identical`)
+  and **exit 3 when the two runs do not cover the same ids** unless `--allow-partial` is passed — a delta between two
+  different item sets is meaningless. Per-policy rows now carry `delta`.
+- 3 new unit tests (604 total) + a 68th smoke gate (`version_regression id_slice_guard rc=3/allow_partial rc=0`). — 2026-12-23
 ### `tools/power.py`: exact paired sample size, so "n>=600 pairs" is a calculation not a slogan
 - Exact-binomial McNemar power (no normal approximation): `smallest_n(pi_d, delta)`, `mde(n, pi_d)`, `se_pp(n)`,
   and `n_for_ci(half_width)` for the separate question of how many items a descriptive accuracy needs.

@@ -73,14 +73,21 @@ def compare(base, new):
             trans["persistent"] += 1
     out = {"n": len(ids), "base_acc": acc(b), "new_acc": acc(n),
            "base_macro": macro(b), "new_macro": macro(n),
-           "transitions": trans}
+           "transitions": trans,
+           "coverage": {"base_rows": len(base), "new_rows": len(new), "common_ids": len(ids),
+                        "base_only": len([i for i in base if i not in new]),
+                        "new_only": len([i for i in new if i not in base]),
+                        "ids_identical": set(base) == set(new)}}
     policies = sorted({r.get("policy") for r in n if r.get("policy")})
     if policies:
         out["per_policy"] = {}
         for pol in policies:
             bp = [x for x, y in zip(b, n) if y.get("policy") == pol]
             np_ = [y for y in n if y.get("policy") == pol]
-            out["per_policy"][pol] = {"n": len(np_), "base_acc": acc(bp), "new_acc": acc(np_)}
+            row = {"n": len(np_), "base_acc": acc(bp), "new_acc": acc(np_)}
+            if row["base_acc"] is not None and row["new_acc"] is not None:
+                row["delta"] = round(row["new_acc"] - row["base_acc"], 4)
+            out["per_policy"][pol] = row
     return out
 
 
@@ -90,12 +97,22 @@ def main(argv=None):
     ap.add_argument("--new", required=True)
     ap.add_argument("--out")
     ap.add_argument("--tol", type=float, default=0.0, help="max allowed accuracy drop")
+    ap.add_argument("--allow-partial", action="store_true",
+                    help="compare even when the two runs do not cover the same ids (deltas are then not comparable)")
     a = ap.parse_args(argv)
-    rep = compare(load(a.base), load(a.new))
+    base, new = load(a.base), load(a.new)
+    rep = compare(base, new)
     print(json.dumps(rep, ensure_ascii=False, indent=2))
     if a.out:
         with open(a.out, "w", encoding="utf-8") as fh:
             json.dump(rep, fh, ensure_ascii=False, indent=2)
+    if not rep["coverage"]["ids_identical"] and not a.allow_partial:
+        # A delta between runs evaluated on different item sets is meaningless: refuse by default.
+        sys.stderr.write(
+            "version_regression: id sets differ (base_only=%d, new_only=%d, common=%d). "
+            "Fix the slice or pass --allow-partial to compare on the intersection anyway.\n"
+            % (rep["coverage"]["base_only"], rep["coverage"]["new_only"], rep["coverage"]["common_ids"]))
+        return 3
     t = rep["transitions"]
     regress = (t["regressed"] > t["fixed"]) or (rep["new_acc"] < rep["base_acc"] - a.tol)
     return 2 if regress else 0

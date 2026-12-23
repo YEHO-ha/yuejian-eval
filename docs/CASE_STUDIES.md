@@ -1,4 +1,4 @@
-# Case studies — real-data evidence for the workbench tools
+﻿# Case studies — real-data evidence for the workbench tools
 
 These numbers come from **real model predictions on real data** (official CFEVER test, Cantonese hard-legal subset, partial-evidence set, semi-synthetic n03), not fixtures. Reproduce with the JSON files under the research repo `deepseek_build_v81/EVID_SENS_20261220/service_integration/`.
 
@@ -574,3 +574,16 @@ same-page different-sentence swap), so the revision is about **evaluation power*
 - 判定要同时看 **每 run 配对 McNemar** 与 **MDE**，只看合并 p 会把"一半 run 反向"的情况说成显著。
 
 复现：`python tools/ab_seeds.py --arm A=a17.jsonl,a23.jsonl,a31.jsonl --arm B=b17.jsonl,b23.jsonl,b31.jsonl --json-out ab.json --md-out ab.md`
+
+## §28 版本回归必须对齐同一批 items（r314 软件）
+
+`tools/version_regression.py` 早期只取两次运行的**交集**再比准确率与翻转，`n` 不一致时也照样输出"提升/回归"。
+r311 的教训是：换 seed 会重新抽 dev 子集（3 seed 只重叠 412/1500），跨题集差值没有意义。现在：
+
+- 报告里新增 `coverage`：`base_rows/new_rows/common_ids/base_only/new_only/ids_identical`；
+- **id 集不一致时默认 exit 3**，除非显式 `--allow-partial`（此时仍只按交集算，并保留告警）；
+- `per_policy` 每行带 `delta`，便于看"整体不显著但单规则显著"的情况。
+
+回归：`test_version_regression.py` 6 测（含 id 集一致/部分重叠/per-policy delta），第 68 道 smoke 门
+`version_regression id_slice_guard rc=3/allow_partial rc=0`；`verify_install` 12/12、`portable` 11/11 全通过。
+真实数据示例（`examples/regionsel`，n=4000，`ids_identical: true`）：rule 0.9613 vs first 0.4374，regressed=0。

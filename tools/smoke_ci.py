@@ -87,7 +87,24 @@ def main():
     reg = vr_compare(vr_load(EXR / "preds_first.jsonl"), vr_load(EXR / "preds_rule.jsonl"))
     assert reg["n"] == 4000, f"regionsel n={reg['n']} != 4000"
     assert reg["new_acc"] >= 0.95 and reg["transitions"]["regressed"] == 0, reg
+    assert reg["coverage"]["ids_identical"] is True, reg["coverage"]
     print(f"PASS version_regression rule acc={reg['new_acc']:.4f} regressed={reg['transitions']['regressed']}")
+
+    # version-regression slice gate: different id sets must be refused by default (exit 3), not silently compared
+    import tempfile as _tf
+    from tools import version_regression as _vr
+    with _tf.TemporaryDirectory() as _td:
+        pa = os.path.join(_td, "a.jsonl")
+        pb = os.path.join(_td, "b.jsonl")
+        with open(pa, "w", encoding="utf-8") as fh:
+            fh.write('{"id":"a","predicted":"supports","gold":"supports"}\n{"id":"b","predicted":"refutes","gold":"refutes"}\n')
+        with open(pb, "w", encoding="utf-8") as fh:
+            fh.write('{"id":"a","predicted":"supports","gold":"supports"}\n{"id":"c","predicted":"refutes","gold":"refutes"}\n')
+        rc_bad = _vr.main(["--base", pa, "--new", pb])
+        rc_ok = _vr.main(["--base", pa, "--new", pb, "--allow-partial"])
+    assert rc_bad == 3, f"id-mismatch rc={rc_bad} != 3"
+    assert rc_ok == 0, f"--allow-partial rc={rc_ok} != 0"
+    print("PASS version_regression id_slice_guard rc=3/allow_partial rc=0")
 
     # balanced-stress gate: real D40K 3-class 900 (must be balanced + macro reported)
     from tools.stress_report import load as sr_load, stress_report
