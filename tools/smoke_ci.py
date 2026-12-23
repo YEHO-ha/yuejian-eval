@@ -410,6 +410,23 @@ def main():
     print(f"PASS multiseed_compare g18={_mc['models']['g18']['acc']} g34={_mc['models']['g34']['acc']} "
           f"diff={_pp['diff_pp']}pp MDE={_pp['MDE_pp']}pp p={_pp['mcnemar']['p']}")
 
+    # --- gate: backend registry end-to-end (openai-compatible via loopback mock; real HTTP, offline) ---
+    import yuejian_eval as _yje
+    import mock_server as _ms
+    from backends import build_backend as _bb
+    _srv, _thr, _url = _ms.start("insufficient_all")
+    try:
+        _ad = _bb({"kind": "openai", "base_url": _url, "model": "mock", "allow_http_loopback_mock": True})
+        _s = _yje.load(os.path.join(str(ROOT), "examples", "v6_canto", "samples.jsonl"))
+        _sub = {k: _s[k] for k in list(_s)[:5]}
+        _pr = {o["id"]: {kk: vv for kk, vv in o.items() if kk != "id"} for o in _yje.infer(_sub, _ad)}
+        assert len(_pr) == 5 and all(p["status"] == "completed" and p["relation"] == "insufficient"
+                                     for p in _pr.values()), _pr
+        assert len(_srv.requests) >= 5, len(_srv.requests)
+        print(f"PASS backend_registry openai_loopback n=5 all=insufficient http_calls={len(_srv.requests)}")
+    finally:
+        _srv.shutdown()
+
     # --- gate: multi-source task stress (QA / summary / structured text) with a real model run ---
     import task_stress as ts_mod
     _pairs = ts_mod._load(str(ROOT / "examples" / "stress_tasks" / "task_pairs.jsonl"))

@@ -86,7 +86,16 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
   (`PASS multiseed_compare g18=0.6806 g34=0.8583 diff=-17.78pp MDE=7.5pp p=0.0`).
 - **`power.mde` robustness fix**: `mde(n, pi_d<=0)` now returns `0.0` instead of raising `ZeroDivisionError`
   (no discordant pairs ⇒ nothing to detect). Locked by `test_power.test_mde_zero_discordance_is_zero_not_crash`.
-- Tests 530 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
+- **CLI `--backend-config <json>` (new): run any registry backend through the unified CLI.** `yuejian_eval.py`
+  now accepts a JSON backend spec (`kind` ∈ mock|openai|command|local|local_tristate) and drives the whole
+  `infer → summary → report/html` path through `backends.build_backend` — so an OpenAI-compatible endpoint, an
+  external program, or a local HF model can be evaluated with the same CLI (no Python glue). Mutually exclusive
+  with `--predictions`/`--local-model`/`--pairwise-*`; a `verdict()`-style backend is adapted via a thin shim.
+- **`backends.build_backend` openai policy flags**: the `openai` kind now honours `allow_hosts`, `tls_verify`
+  and `allow_http_loopback_mock` (default deny) so offline loopback-mock demos work without weakening safety.
+  Locked by `test_backend_cli.py` (4 tests: mock CLI end-to-end, openai loopback real-HTTP end-to-end, arg
+  exclusivity, default-deny) + the **57th smoke gate** (`PASS backend_registry openai_loopback n=5 all=insufficient`).
+- Tests 534 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
 
 ## 0.5.12 — 2026-12-22
 ### Unified evaluation surface + stratified/interop/report tools

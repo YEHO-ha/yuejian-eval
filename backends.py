@@ -222,10 +222,17 @@ def build_backend(cfg):
         return MockAdapter(responses=cfg.get("responses"), default=cfg.get("default"))
     if kind == "openai":
         from adapters import OpenAICompatibleAdapter
+        from safety import NetworkPolicy
         if "api_key" in cfg:
             raise BackendError("do not put api_key in config; use api_key_env (an env var NAME)")
+        policy = NetworkPolicy(
+            allow_hosts=tuple(cfg.get("allow_hosts", ())),
+            allow_http_loopback_mock=bool(cfg.get("allow_http_loopback_mock", False)),
+            tls_verify=bool(cfg.get("tls_verify", True)),
+        )
         return OpenAICompatibleAdapter(base_url=cfg["base_url"], model=cfg["model"],
                                        api_key_env=cfg.get("api_key_env"),
+                                       policy=policy,
                                        prompt_version=cfg.get("prompt_version", "v1"),
                                        timeout=cfg.get("timeout", 30))
     if kind == "command":

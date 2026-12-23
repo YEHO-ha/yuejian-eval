@@ -635,6 +635,8 @@ def main():
     parser.add_argument("--report", type=Path, help="write a summary report (json/csv/md)")
     parser.add_argument("--report-format", choices=("json", "csv", "md"), default="json")
     parser.add_argument("--local-model", type=Path, help="run a local HF tristate model dir (needs torch/transformers)")
+    parser.add_argument("--backend-config", type=Path,
+                        help="JSON backend config driven through the registry (kind mock|openai|command|local|local_tristate)")
     parser.add_argument("--label-order", default="supports,refutes,insufficient",
                         help="positional class order of the local model outputs, or 'auto' to derive from config id2label names")
     parser.add_argument("--max-length", type=int, default=512)
@@ -680,7 +682,8 @@ def main():
     try:
         if args.stress_eval:
             check(not (args.predictions or args.html or args.baseline or args.include_text or args.stress or args.plan
-                       or args.baseline_local_model or args.save_predictions), "--stress-eval runs alone")
+                       or args.baseline_local_model or args.save_predictions or args.backend_config),
+                  "--stress-eval runs alone")
             check(args.local_model, "--stress-eval needs --local-model")
             from local_backend import LocalRelationAdapter
             from labels import resolve_order
@@ -704,7 +707,7 @@ def main():
         samples = load(args.samples)
         if args.plan:
             check(not (args.predictions or args.html or args.baseline or args.include_text or args.stress or args.local_model
-                       or args.baseline_local_model or args.save_predictions or args.ensemble_local_model),
+                       or args.baseline_local_model or args.save_predictions or args.ensemble_local_model or args.backend_config),
                   "--plan is standalone")
             print(json.dumps({"plan": fingerprint(samples, config={"cmd": "plan"}),
                               "n": len(samples),
@@ -713,7 +716,7 @@ def main():
             return
         if args.stress:
             check(not (args.predictions or args.html or args.baseline or args.include_text or args.local_model
-                       or args.baseline_local_model or args.save_predictions or args.ensemble_local_model), "stress runs separately")
+                       or args.baseline_local_model or args.save_predictions or args.ensemble_local_model or args.backend_config), "stress runs separately")
             edits = json.loads(args.stress.read_text(encoding="utf-8-sig"))
             check(isinstance(edits, list) and edits, "expected nonempty edit list")
             for row in stress(samples, edits).values():
@@ -723,14 +726,16 @@ def main():
         if pairwise_active:
             check(args.pairwise_stage1 and args.pairwise_stage2,
                   "--pairwise-stage1 and --pairwise-stage2 must be given together")
-            check(not (args.local_model or args.ensemble_local_model or args.predictions),
-                  "--pairwise-* cannot be combined with --local-model/--ensemble-local-model/--predictions")
+            check(not (args.local_model or args.ensemble_local_model or args.predictions or args.backend_config),
+                  "--pairwise-* cannot be combined with --local-model/--ensemble-local-model/--predictions/--backend-config")
         if args.local_model and args.predictions:
             parser.error("--predictions and --local-model are mutually exclusive")
+        if args.backend_config and (args.predictions or args.local_model or pairwise_active):
+            parser.error("--backend-config is mutually exclusive with --predictions/--local-model/--pairwise-*")
         if args.ensemble_local_model:
             check(args.local_model, "--ensemble-local-model requires --local-model")
             check(not args.predictions, "--ensemble-local-model not with --predictions")
-        if not (args.predictions or args.local_model or pairwise_active):
+        if not (args.predictions or args.local_model or pairwise_active or args.backend_config):
             check(not (args.html or args.baseline or args.include_text), "supply --predictions or --local-model")
             print(json.dumps(audit(samples), indent=2))
             return
@@ -755,6 +760,21 @@ def main():
                 preds2 = {out["id"]: {k: v for k, v in out.items() if k != "id"}
                           for out in infer(samples, adapter2)}
                 predictions = ensemble_predictions(predictions, preds2, order)
+        elif args.backend_config:
+            from backends import build_backend
+            cfg = json.loads(args.backend_config.read_text(encoding="utf-8-sig"))
+            adapter = build_backend(cfg)
+            if not hasattr(adapter, "predict") and hasattr(adapter, "verdict"):
+                class _VerdictShim:  # adapt verdict(sample)->predict(sample) for the runner-style backends
+                    def __init__(self, base):
+                        self.base = base
+                    def capabilities(self):
+                        return self.base.capabilities()
+                    def predict(self, sample):
+                        return self.base.verdict(sample)
+                adapter = _VerdictShim(adapter)
+            predictions = {out["id"]: {k: v for k, v in out.items() if k != "id"}
+                           for out in infer(samples, adapter)}
         else:
             predictions = load(args.predictions, samples)
         if args.save_predictions:
