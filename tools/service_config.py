@@ -16,6 +16,38 @@ import os
 MODES = ("argmax", "binary")
 LABELS = ("supports", "refutes", "insufficient")
 
+# Domains where a FIXED temperature has been verified to transfer to unseen same-domain data (L18: the English
+# RAGTruth-derived splits: ECE .074 -> .049 on a never-used test set, NLL -4.1%, ranking unchanged).
+# Everywhere else the temperature must be refit on target-domain data (Cantonese fitted T*=1.35 and the Chinese
+# thresholds do not carry: coverage 35% -> 4.4%).
+FIXED_DOMAIN_OK = ("en",)
+CALIB_POLICIES = ("fixed", "refit_required")
+
+
+def _validate_calib(name, calib, temp):
+    """Validate the optional per-scenario `calib` block; return (temp, normalised block)."""
+    if not isinstance(calib, dict):
+        raise ValueError("scenario %r: 'calib' must be an object" % name)
+    policy = str(calib.get("policy", "fixed"))
+    if policy not in CALIB_POLICIES:
+        raise ValueError("scenario %r: calib.policy must be one of %s" % (name, CALIB_POLICIES))
+    domain = str(calib.get("domain", "en")).lower()
+    fitted_on = calib.get("fitted_on")
+    if policy == "fixed":
+        if domain not in FIXED_DOMAIN_OK:
+            raise ValueError(
+                "scenario %r: calib.policy 'fixed' is only allowed for domains %s where transfer was verified "
+                "(got %r); use policy 'refit_required' and fit T on target-domain data" % (name, FIXED_DOMAIN_OK, domain))
+        if not fitted_on:
+            raise ValueError("scenario %r: calib.policy 'fixed' needs 'fitted_on' (provenance of the temperature)"
+                             % name)
+    if calib.get("temp") is not None:
+        temp = float(calib["temp"])
+    if not (0.05 <= temp <= 5.0):
+        raise ValueError("scenario %r: calib.temp must be in [0.05, 5.0]" % name)
+    return temp, {"policy": policy, "domain": domain, "fitted_on": fitted_on,
+                  "temp": temp, "notes": calib.get("notes")}
+
 
 def load(path):
     with open(path, encoding="utf-8") as fh:
@@ -45,12 +77,16 @@ def load(path):
             raise ValueError("scenario %r: conf/margin out of range" % name)
         if not (0.05 <= temp <= 5.0):
             raise ValueError("scenario %r: temp must be in [0.05, 5.0]" % name)
+        calib_out = None
+        if sc.get("calib") is not None:
+            temp, calib_out = _validate_calib(name, sc["calib"], temp)
         out[name] = {"probs": probs if os.path.isabs(probs) else os.path.join(base, probs),
                      "mode": mode, "conf": conf, "margin": margin,
                      "priors": priors, "tau": float(sc.get("tau", 0.0)),
                      "temp": temp,
                      "data": (sc["data"] if os.path.isabs(sc["data"]) else os.path.join(base, sc["data"])) if sc.get("data") else None,
                      "conflict_queue": bool(sc.get("conflict_queue")),
+                     "calib": calib_out,
                      "title": sc.get("title") or name}
     return out
 
