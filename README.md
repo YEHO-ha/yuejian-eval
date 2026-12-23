@@ -158,6 +158,7 @@ Real measured evidence for all of the above lives in [docs/CASE_STUDIES.md](docs
 | `eval_report.py` | **单模型离线评测报告**：概率 dump（+可选 data 按 `--by domain` 分层、`--mode binary`）→ 自包含离线 HTML（总指标 + 每类召回 + 按域），总准确率带 **bootstrap 95% CI**（`--boot`）。 |
 | `model_compare_report.py` | **双模型对比离线报告**：两模型同集 preds → 离线 HTML：并排 acc + 精确 McNemar + paired bootstrap CI + 标签迁移 + 按域差 + **MDE@80%（pi_d/最小可测效应/"可宣称"判定）**。 |
 | `span_eval.py` | **字符级定位评测离线报告**：gold(char spans)+pred → 字符 micro P/R/F1 + unknown/failed/partial + clean 假报率 + per-source，出离线 HTML（`span_backend.char_span_prf` 口径；关系/定位分开）。 |
+| `build_showcase.py` | **N 模型一览记分卡（离线 HTML）**：`--model NAME=probs.jsonl`（可重复，N 个模型）+ `--data --by domain --mode` → 自包含离线 HTML：绝对指标表（acc 带 bootstrap 95% CI / macro-F1 / 自动归档覆盖与准确率）+ accuracy 条形 + 按域分层；旧 `--results` legacy 模式保留。 |
 | `quickstart_check.py` / `check_examples.py` | 上手自检、示例完整性检查。 |
 
 示例：`examples/report_demo/`（评测+回归离线报告）、`examples/report_research/`（科研结果离线报告）、`examples/stress_balanced_real/`（真实 D40K 均衡 900）、`examples/regionsel/`（真实 region 规则回归）。

@@ -12,7 +12,11 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
   MDE@80% via `power.mde`, a "detectable / NOT detectable" claim flag to stop over-claiming on small n).
 - **`tools/eval_report.py`**: single-model offline report now carries a **bootstrap accuracy 95% CI** (`--boot`),
   symmetric to the comparison MDE; per-class recall + optional `--by` stratified table retained.
-- Tests 497 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
+- **`tools/build_showcase.py`**: new generic **N-model data-driven scorecard** mode — `--model NAME=probs.jsonl`
+  (repeatable) + optional `--data/--by/--mode`: one offline HTML with an absolute-metrics table (accuracy +
+  bootstrap 95% CI, macro-F1, auto-coverage/accuracy), bars, and an optional per-domain table; legacy
+  `--results` path kept. Reuses `compare_models.score` + `eval_report.bootstrap_acc_ci` + `report_html`.
+- Tests 499 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
 
 ## 0.5.12 — 2026-12-22
 ### Unified evaluation surface + stratified/interop/report tools
