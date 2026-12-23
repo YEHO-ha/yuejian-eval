@@ -182,6 +182,14 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
   surface cue at all** (support: 65.75%), and among high-overlap refutes (≥0.60, n=1,388) **62.32% have no cue** —
   these require semantic contradiction and explain the refutes→supports confusion measured in r289. Tests
   577→**578**.
+- **`audit_data --shortcut-cue FIELD`: shortcut-risk audit.** New `shortcut_audit()` asks a different question
+  than leakage/duplicates: *does one cheap surface cue almost answer the label?* Given a boolean-ish cue field per
+  row (e.g. a numeric-mismatch flag) and the label, it reports tp/fp/fn/tn, precision/recall/F1, base rate, lift,
+  and raises `shortcut_risk=True` when recall≥0.95 **and** precision≥0.80 ("do not train on this cue"). Motivated by
+  a real self-check: a rule-generated numeric hard-negative set was **100% separable** by `miss_num>0⇒refutes`
+  (that rule: real-pool precision 63.3% / recall 28.9%), i.e. it would teach a hack. CLI `--shortcut-cue`,
+  `--shortcut-label-field`, `--shortcut-positive`, `--shortcut-out`. Starred data-risk parity with leakage audit.
+  Tests 578→**582**, 64→**65** smoke gates.
 
 
 ## 0.5.12 — 2026-12-22

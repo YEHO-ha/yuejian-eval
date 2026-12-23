@@ -106,7 +106,7 @@ yuejian samples.jsonl --pairwise-stage1 ./m_stage1 --pairwise-stage2 ./m_stage2 
 | `quality_route.py` | **按证据长度路由**：短证据走 short 模型、长证据走 long 模型（`--pred short=.. --pred long=.. --threshold N`），适用于可能截断/多句的输入。 |
 | `prior_adjust.py` | **二分类先验下调**：对 `insufficient` 概率乘 `--insuff-prior w`（<1）再 argmax，把三态模型拉到 supports/refutes 二分类场景；输入为概率 dump（`id/order/probs`）。 |
 | `aggregate.py` | **多证据聚合**：同 claim 多条候选证据逐条打分后池化（mean/max/noisy_or/top1/weighted）。实测朴素池化会崩（.85→.01–.08）；正确用法是先按 `p(insufficient)` 选相关证据再分类（见 CASE_STUDIES §15）。 |
-| `audit_data.py` | **数据审计**：重复 id、缺失字段、标签分布/失衡、证据长度统计、近似重复（3-gram 签名）→ 一键 `verdict`，适合上传前体检。`--conflict-report` 额外给出**标注冲突候选清单**（否定极性相反/数字缺失/字面覆盖低，只出清单不改标签）。 |
+| `audit_data.py` | **数据审计**：重复 id、缺失字段、标签分布/失衡、证据长度统计、近似重复（3-gram 签名）→ 一键 `verdict`，适合上传前体检。`--conflict-report` 额外给出**标注冲突候选清单**（否定极性相反/数字缺失/字面覆盖低，只出清单不改标签）。`--shortcut-cue FIELD` 做**捷径风险审计**：单个廉价线索若几乎决定标签（recall≥.95 且 precision≥.80）就告警"别拿这个线索训"，防止学到表层 hack。 |
 | `annotate_kit.py` | **三态人工标注**：`sample`（按标签分层，可选按模型不确定性优选边界样本）/ `check`（完整性校验）/ `kappa`（Cohen's κ + 各标签一致率）。配合 `docs/ANNOTATION_PROTOCOL.md`。 |
 | `calib_check.py` | **校准/选择性上线判定**：对单个概率 dump 报 acc/ECE(10)/AURC/温度CV，并按**声明规则**（`--min-acc/--min-coverage`）给出 SHIP / DO NOT ship 与选定 τ（诚实回答"这条规则下到底能不能上线"）。 |
 | `threshold_transfer.py` | **阈值可迁移性**：`within`（同一 dump 多切分 dev→holdout 通过率）/ `cross`（一个 dump 拟合阈值迁移到其余）→ 说明小样本定阈是否可靠。 |

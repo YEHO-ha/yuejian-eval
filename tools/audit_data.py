@@ -210,8 +210,78 @@ def leakage_audit(split_rows, group_field="group_id", id_field="id", content=Tru
     }
 
 
+def _truthy(v):
+    if isinstance(v, str):
+        return v.strip().lower() not in ("", "0", "false", "no", "none", "null", "nan")
+    return bool(v)
+
+
+def shortcut_audit(rows, cue_field, label_field=None, positive=None,
+                   recall_warn=0.95, precision_warn=0.80):
+    """Detect a *shortcut*: a single surface cue that nearly determines the label.
+
+    `rows` each carry a boolean-ish `cue_field` (e.g. a numeric-mismatch flag) and a label
+    (`label_field`, default id/label("reference.relation")). Computes how well the cue alone
+    predicts `positive`, plus prevalence/lift; warns when recall>=recall_warn AND
+    precision>=precision_warn (cue almost answers the question -> training on it teaches a hack).
+    Never relabels; audit only.
+    """
+    def lab_of(r):
+        if label_field:
+            return r.get(label_field)
+        return _label_of(r)
+
+    pos = positive
+    if pos is None:
+        vals = {}
+        for r in rows:
+            lab = lab_of(r)
+            if lab is not None:
+                vals[lab] = vals.get(lab, 0) + 1
+        if not vals:
+            return {"error": "no labels found; pass --shortcut-positive", "n": len(rows)}
+        pos = sorted(vals.items(), key=lambda kv: -kv[1])[0][0]
+    n = len(rows)
+    tp = fp = fn = tn = cue_missing = 0
+    for r in rows:
+        if "__parse_error__" in r:
+            continue
+        lab = lab_of(r)
+        if lab is None:
+            continue
+        if cue_field not in r or r.get(cue_field) is None:
+            cue_missing += 1
+            continue
+        cue = _truthy(r.get(cue_field))
+        is_pos = str(lab) == str(pos)
+        if cue and is_pos:
+            tp += 1
+        elif cue and not is_pos:
+            fp += 1
+        elif not cue and is_pos:
+            fn += 1
+        else:
+            tn += 1
+    prec = tp / (tp + fp) if tp + fp else 0.0
+    rec = tp / (tp + fn) if tp + fn else 0.0
+    f1 = 2 * prec * rec / (prec + rec) if prec + rec else 0.0
+    base = (tp + fn) / (tp + fp + fn + tn) if (tp + fp + fn + tn) else 0.0
+    lift = (prec / base) if base else None
+    warn = bool((tp + fn) and rec >= recall_warn and prec >= precision_warn)
+    return {
+        "n": n, "positive_label": pos, "cue_field": cue_field, "cue_missing": cue_missing,
+        "tp": tp, "fp": fp, "fn": fn, "tn": tn,
+        "precision": round(prec, 4), "recall": round(rec, 4), "f1": round(f1, 4),
+        "base_rate": round(base, 4), "lift": (round(lift, 3) if lift is not None else None),
+        "shortcut_risk": warn,
+        "verdict": ("SHORTCUT RISK: cue alone nearly answers the label "
+                    f"(recall={rec:.2f}, precision={prec:.2f}); do not train on this cue"
+                    if warn else "no strong shortcut detected"),
+    }
+
+
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Audit a JSONL dataset (dups/balance/missing/length/near-dup) or cross-split leakage.")
+    ap = argparse.ArgumentParser(description="Audit a JSONL dataset (dups/balance/missing/length/near-dup), cross-split leakage, or shortcut risk.")
     ap.add_argument("--data")
     ap.add_argument("--text-field", default="evidence")
     ap.add_argument("--out")
@@ -223,7 +293,23 @@ def main(argv=None):
     ap.add_argument("--split-field", help="with --leakage: partition a single file by this field (e.g. split)")
     ap.add_argument("--group-field", default="group_id")
     ap.add_argument("--id-field", default="id")
+    ap.add_argument("--shortcut-cue", metavar="FIELD",
+                    help="audit shortcut risk: how well a single boolean-ish FIELD predicts the label")
+    ap.add_argument("--shortcut-label-field", help="with --shortcut-cue: label field (default label/reference.relation)")
+    ap.add_argument("--shortcut-positive", help="with --shortcut-cue: the positive label value (default: majority label)")
+    ap.add_argument("--shortcut-out", help="with --shortcut-cue: write the report JSON here")
     args = ap.parse_args(argv)
+
+    if args.shortcut_cue:
+        if not args.data:
+            ap.error("--data is required with --shortcut-cue")
+        rep = shortcut_audit(_load(args.data), args.shortcut_cue,
+                             args.shortcut_label_field, args.shortcut_positive)
+        print(json.dumps(rep, ensure_ascii=False, indent=2))
+        if args.shortcut_out:
+            with open(args.shortcut_out, "w", encoding="utf-8") as fh:
+                json.dump(rep, fh, ensure_ascii=False, indent=2)
+        return 0
 
     if args.leakage:
         if args.split_field:

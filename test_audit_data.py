@@ -52,5 +52,47 @@ class AuditDataTest(unittest.TestCase):
             self.assertEqual(json.load(open(out, encoding="utf-8"))["n"], 1)
 
 
+class ShortcutAuditTest(unittest.TestCase):
+    @staticmethod
+    def cue(i, flag, label):
+        return {"id": i, "claim": "c", "evidence": "e" * 20, "label": label, "num_mismatch": flag}
+
+    def test_perfect_shortcut_warns(self):
+        rows = [self.cue("a", 1, "refutes"), self.cue("b", 1, "refutes"),
+                self.cue("c", 0, "supports"), self.cue("d", 0, "supports")]
+        rep = ad.shortcut_audit(rows, "num_mismatch")
+        self.assertEqual(rep["positive_label"], "refutes")
+        self.assertAlmostEqual(rep["precision"], 1.0)
+        self.assertAlmostEqual(rep["recall"], 1.0)
+        self.assertTrue(rep["shortcut_risk"])
+        self.assertIn("SHORTCUT RISK", rep["verdict"])
+
+    def test_weak_cue_not_flagged(self):
+        rows = [self.cue("a", 1, "refutes"), self.cue("b", 0, "refutes"),
+                self.cue("c", 1, "supports"), self.cue("d", 0, "supports"),
+                self.cue("e", 0, "refutes"), self.cue("f", 1, "supports")]
+        rep = ad.shortcut_audit(rows, "num_mismatch", positive="refutes")
+        self.assertFalse(rep["shortcut_risk"])
+        self.assertLess(rep["recall"], 0.95)
+
+    def test_missing_cue_counted(self):
+        rows = [self.cue("a", 1, "refutes"), {"id": "b", "claim": "c", "evidence": "e" * 20, "label": "refutes"}]
+        rep = ad.shortcut_audit(rows, "num_mismatch")
+        self.assertEqual(rep["cue_missing"], 1)
+
+    def test_cli_shortcut(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "d.jsonl")
+            with open(p, "w", encoding="utf-8") as fh:
+                for i, (flag, lab) in enumerate([(1, "refutes"), (1, "refutes"), (0, "supports"), (0, "supports")]):
+                    fh.write(json.dumps(self.cue(str(i), flag, lab), ensure_ascii=False) + "\n")
+            out = os.path.join(d, "s.json")
+            rc = ad.main(["--data", p, "--shortcut-cue", "num_mismatch", "--shortcut-out", out])
+            self.assertEqual(rc, 0)
+            rep = json.load(open(out, encoding="utf-8"))
+            self.assertTrue(rep["shortcut_risk"])
+
+
+
 if __name__ == "__main__":
     unittest.main()

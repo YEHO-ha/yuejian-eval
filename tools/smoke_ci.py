@@ -868,6 +868,18 @@ def main():
         print(f"PASS bundle n={_bo['n']} pipeline_cov={_bo['coverage']} sheet_cov={_bo['sheet_coverage']} "
               f"pages=4 offline=ok")
 
+    # --- gate: shortcut audit must flag a cue that nearly answers the label (hack risk) ---
+    import audit_data as _ad
+    _sd = tempfile.mkdtemp()
+    _sp = os.path.join(_sd, "sc.jsonl")
+    with open(_sp, "w", encoding="utf-8") as _fh:
+        for _i, (_c, _l) in enumerate([(1, "refutes"), (1, "refutes"), (0, "supports"), (0, "supports")]):
+            _fh.write(json.dumps({"id": str(_i), "claim": "c", "evidence": "e" * 20,
+                                  "label": _l, "cue": _c}) + "\n")
+    _sr = _ad.shortcut_audit(_ad._load(_sp), "cue")
+    assert _sr["shortcut_risk"] is True and _sr["precision"] == 1.0 and _sr["recall"] == 1.0, _sr
+    print(f"PASS shortcut_audit risk={_sr['shortcut_risk']} prec={_sr['precision']} rec={_sr['recall']}")
+
     # --- gate: config matrix must flag cross-item-set differences as meaningless ---
     import config_matrix as _cm
     _cfg = "examples/service_configs_v9_matrix.json"
