@@ -103,7 +103,12 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
   `--target` on any OS and runs from the installed copy only: import-from-target, `yuejian_tools.demo`,
   `yuejian_tools.check_examples`, and `--backend-config` (mock) → `total=36, coverage=1.0`. Proves the
   `py3-none-any` wheel is portable; **verified on Ubuntu 22.04 / Python 3.10 (`ok=true`, all steps)** as well as Windows.
-- Tests 534 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
+- **`lang_calib.risk_coverage` (new): selective-prediction risk-coverage + AURC.** Accepting items from highest
+  top-1 confidence down, reports `risk = 1-accuracy` over confidence-ranked prefixes, the AURC (mean selective risk;
+  lower = confidence better isolates its own mistakes) and a decile coverage curve; `lang_calib.run` now embeds an
+  `aurc` summary. Locked by `test_lang_calib.RiskCoverageTest` (4 tests: perfect→0.0, all-wrong→1.0, correct-first
+  beats wrong-first, empty→None) + the **58th smoke gate** (`PASS risk_coverage n=360 base_acc=0.6806 aurc=0.2132`).
+- Tests 538 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
 
 ## 0.5.12 — 2026-12-22
 ### Unified evaluation surface + stratified/interop/report tools

@@ -83,6 +83,28 @@ class RealCantoneseTest(unittest.TestCase):
         self.assertGreaterEqual(rep["holdout_at_dev_best"]["auto_n"], 20)
 
 
+class RiskCoverageTest(unittest.TestCase):
+    def test_perfect_model_aurc_zero(self):
+        rows = _rows(20, 0.9, "supports", "supports")  # every top-1 correct
+        rc = lc.risk_coverage(rows)
+        self.assertEqual(rc["aurc"], 0.0)
+        self.assertEqual(rc["base_acc"], 1.0)
+        self.assertEqual(rc["curve"][-1]["coverage"], 1.0)
+
+    def test_all_wrong_aurc_one(self):
+        rows = _rows(20, 0.9, "refutes", "supports")  # every top-1 wrong
+        rc = lc.risk_coverage(rows)
+        self.assertEqual(rc["aurc"], 1.0)
+
+    def test_confident_correct_first_beats_confident_wrong_first(self):
+        good = _rows(10, 0.9, "supports", "supports") + _rows(10, 0.55, "refutes", "supports")
+        bad = _rows(10, 0.9, "refutes", "supports") + _rows(10, 0.55, "supports", "supports")
+        self.assertLess(lc.risk_coverage(good)["aurc"], lc.risk_coverage(bad)["aurc"])
+
+    def test_empty_is_none(self):
+        self.assertIsNone(lc.risk_coverage([]))
+
+
 class CliTest(unittest.TestCase):
     def test_cli_writes_report(self):
         if not os.path.exists(YUE_DEV):

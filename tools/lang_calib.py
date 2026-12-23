@@ -108,12 +108,48 @@ def ece(rows, bins=10, temp=1.0):
     return round(total, 4)
 
 
+def risk_coverage(rows, temp=1.0, points=10):
+    """Selective-prediction risk-coverage curve and AURC (area under risk-coverage; lower is better).
+
+    Items are accepted from highest top-1 confidence down. For the prefix of the k most confident items,
+    risk_k = 1 - accuracy(prefix). AURC is the mean selective risk over all prefixes (a standard estimator,
+    lower = the confidence ranking is better at isolating its own mistakes). Perfect ranking on a perfect
+    model -> 0.0; accepting items in the wrong order (confident-but-wrong first) -> towards 1.0.
+    """
+    if not rows:
+        return None
+    n = len(rows)
+    scored = []
+    for r in rows:
+        p = _softmax_t(r["probs"], temp)
+        i, c, _ = _top(p)
+        scored.append((c, 1 if r["order"][i] == r["gold"] else 0))
+    scored.sort(key=lambda x: -x[0])
+    ok = 0
+    prefix_risk = []
+    for k, (c, corr) in enumerate(scored, 1):
+        ok += corr
+        prefix_risk.append(1.0 - ok / k)
+    aurc = sum(prefix_risk) / n
+    curve = []
+    for d in range(1, points + 1):
+        k = max(1, min(n, round(d / points * n)))
+        acc = 1.0 - prefix_risk[k - 1]
+        curve.append({"coverage": round(k / n, 3), "acc": round(acc, 4), "risk": round(1.0 - acc, 4)})
+    return {"n": n, "base_acc": round(1.0 - prefix_risk[-1], 4), "aurc": round(aurc, 4), "curve": curve}
+
+
 def run(dev, test, min_acc=0.90, min_n=10, taus=None, fit_temp=True, margin=None):
     taus = taus or [0.60, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95]
     rep = {"dev_n": len(dev), "test_n": len(test),
            "dev_acc": accuracy(dev), "test_acc": accuracy(test),
            "ece": {"dev": ece(dev), "test": ece(test)},
            "rule": {"min_acc": min_acc, "min_n": min_n, "margin": margin}}
+    _rc_dev, _rc_test = risk_coverage(dev), risk_coverage(test)
+    rep["risk_coverage"] = {
+        "dev": {"aurc": _rc_dev["aurc"], "base_acc": _rc_dev["base_acc"]} if _rc_dev else None,
+        "test": {"aurc": _rc_test["aurc"], "base_acc": _rc_test["base_acc"]} if _rc_test else None,
+    }
     if fit_temp:
         rep["temperature"] = temperature_fit(dev)
     temp = rep.get("temperature", {}).get("best_T", 1.0) if fit_temp else 1.0

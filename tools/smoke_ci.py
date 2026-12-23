@@ -427,6 +427,14 @@ def main():
     finally:
         _srv.shutdown()
 
+    # --- gate: selective risk-coverage / AURC (packaged real canto360 probs) ---
+    import lang_calib as _lc
+    _rcrows = _lc._load(os.path.join(str(ROOT), "examples", "canto_legal", "canto_test360_probs.jsonl"))
+    _rc = _lc.risk_coverage(_rcrows)
+    assert 0.0 <= _rc["aurc"] <= 1.0, _rc
+    assert _rc["curve"][-1]["coverage"] == 1.0 and abs(_rc["curve"][-1]["acc"] - _rc["base_acc"]) <= 1e-9, _rc["curve"][-1]
+    print(f"PASS risk_coverage n={_rc['n']} base_acc={_rc['base_acc']} aurc={_rc['aurc']}")
+
     # --- gate: multi-source task stress (QA / summary / structured text) with a real model run ---
     import task_stress as ts_mod
     _pairs = ts_mod._load(str(ROOT / "examples" / "stress_tasks" / "task_pairs.jsonl"))
