@@ -139,6 +139,12 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
   (no external refs). Locked by `test_lang_report.py` (3 tests) + the **63rd smoke gate**
   (`PASS lang_report delta=17.77 agreement=0.7333 html_ok`).
 - Tests 562 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
+- **`verify_install_portable.py` now mirrors the gate + diagnostic steps.** Its user-flow grew from 5 to **7 steps**:
+  `install / import / demo / check_examples / backend_cli / preflight_cli / lang_report` (the last two run the new
+  tools from the installed `--target` copy on packaged data). Verified locally end-to-end (`ok=true`, all 7 steps);
+  a fresh Linux re-run is pending because the server SSH key is currently rejected (`Permission denied (publickey)`),
+  logged in Issue #2 — not a code failure.
+
 
 ## 0.5.12 — 2026-12-22
 ### Unified evaluation surface + stratified/interop/report tools

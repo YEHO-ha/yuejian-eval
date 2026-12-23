@@ -79,6 +79,36 @@ def main():
     if not be_ok:
         res["error"] = "backend_cli_failed"; res["stderr"] = be.stderr[-1200:]; print(json.dumps(res)); return 1
 
+    # service_preflight gate from installed copy (packaged demo must all-pass at .85)
+    pf_cfg = os.path.join(site, "yuejian_tools", "data", "preflight_demo.json")
+    pf_out = os.path.join(work, "preflight_report.json")
+    pf = run([py, "-m", "yuejian_tools.service_preflight", "--config", pf_cfg,
+              "--min-acc", "0.85", "--min-coverage", "0.20", "--out", pf_out], work, env, timeout=180)
+    pf_all = None
+    if os.path.exists(pf_out):
+        with open(pf_out, encoding="utf-8") as fh:
+            pf_all = json.load(fh).get("all_pass")
+    pf_ok = pf.returncode == 0 and pf_all is True
+    res["steps"]["preflight_cli"] = {"rc": pf.returncode, "all_pass": pf_all, "ok": pf_ok}
+    if not pf_ok:
+        res["error"] = "preflight_cli_failed"; res["stderr"] = pf.stderr[-1200:]; print(json.dumps(res)); return 1
+
+    # lang_report cross-language diagnostic -> self-contained HTML from installed copy
+    ca = os.path.join(site, "yuejian_tools", "data", "canto_legal")
+    lr_html = os.path.join(work, "lang_report.html"); lr_json = os.path.join(work, "lang_report.json")
+    lr = run([py, "-m", "yuejian_tools.lang_report",
+              "--a", "g18=" + os.path.join(ca, "canto_test360_probs.jsonl"),
+              "--b", "g34=" + os.path.join(ca, "canto_test360_g34arm_probs.jsonl"),
+              "--min-acc", "0.85", "--html", lr_html, "--out", lr_json], work, env, timeout=180)
+    lr_ok = lr.returncode == 0 and os.path.exists(lr_html)
+    if lr_ok:
+        with open(lr_html, encoding="utf-8") as fh:
+            hh = fh.read().lower()
+        lr_ok = ("http://" not in hh) and ("https://" not in hh)
+    res["steps"]["lang_report"] = {"rc": lr.returncode, "ok": lr_ok}
+    if not lr_ok:
+        res["error"] = "lang_report_failed"; res["stderr"] = lr.stderr[-1200:]; print(json.dumps(res)); return 1
+
     res["ok"] = all(s.get("ok", s.get("rc") == 0) for s in res["steps"].values())
     print(json.dumps(res, ensure_ascii=False))
     return 0 if res["ok"] else 1
