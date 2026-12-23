@@ -34,6 +34,7 @@ def relation_metrics(samples, preds):
     n = len(samples)
     completed = unknown = failed = 0
     correct = 0
+    known = 0
     per = {lab: {"tp": 0, "fp": 0, "fn": 0} for lab in LABELS}
     confusion = {g: {p: 0 for p in LABELS + ("missing",)} for g in LABELS + ("missing",)}
     for sid, row in samples.items():
@@ -50,6 +51,12 @@ def relation_metrics(samples, preds):
             completed += 1
         if gold in confusion and pred in confusion[gold]:
             confusion[gold][pred] += 1
+        # KNOWN-ONLY scoring: a gold relation of 'missing'/unknown is not scoreable and is
+        # excluded from accuracy and macro-F1 entirely (it must NOT be counted as a correct
+        # "missing==missing"). A known-gold row that abstained/failed still counts as wrong.
+        if gold not in LABELS:
+            continue
+        known += 1
         if pred == gold:
             correct += 1
         for lab in LABELS:
@@ -67,8 +74,8 @@ def relation_metrics(samples, preds):
         f1 = 2 * pr_ * rc / (pr_ + rc) if (pr_ + rc) else 0.0
         per[lab].update(precision=round(pr_, 4), recall=round(rc, 4), f1=round(f1, 4))
         f1s.append(f1)
-    return {"n": n, "completed": completed, "unknown": unknown, "failed": failed,
-            "accuracy": round(correct / n, 4) if n else None,
+    return {"n": n, "completed": completed, "unknown": unknown, "failed": failed, "known": known,
+            "accuracy": round(correct / known, 4) if known else None,
             "macro_f1": round(sum(f1s) / len(f1s), 4) if f1s else None,
             "per_class": per, "confusion": confusion}
 
@@ -366,7 +373,7 @@ function relMetrics(samples, preds){
   LABELS.forEach(l => { per[l] = {tp:0,fp:0,fn:0}; });
   const n = Object.keys(samples).length;
   const r4 = x => Math.round(x*1e4)/1e4;
-  let correct = 0, completed = 0, unknown = 0, failed = 0;
+  let correct = 0, completed = 0, unknown = 0, failed = 0, known = 0;
   for (const [sid, row] of Object.entries(samples)){
     const ref = row.reference || {};
     const gold = ("relation" in ref) ? ref.relation : "missing";   // match Python .get(...,"missing")
@@ -376,6 +383,10 @@ function relMetrics(samples, preds){
     else if (pr.status !== "completed") { pred = "missing"; failed++; }
     else { pred = ("relation" in pr) ? pr.relation : "missing"; completed++; }
     if ((gold in conf) && (pred in conf[gold])) conf[gold][pred] += 1;
+    // KNOWN-ONLY scoring (mirror Python): unknown gold is not scoreable; excluded from
+    // accuracy and macro-F1 (must NOT count a missing==missing as correct).
+    if (!LABELS.includes(gold)) continue;
+    known++;
     if (pred === gold) correct++;
     LABELS.forEach(l => { if (gold===l && pred===l) per[l].tp++; else if (gold===l) per[l].fn++; else if (pred===l) per[l].fp++; });
   }
@@ -383,8 +394,8 @@ function relMetrics(samples, preds){
     const p = tp+fp ? tp/(tp+fp) : 0, r = tp+fn ? tp/(tp+fn) : 0;
     const f = (p+r) ? 2*p*r/(p+r) : 0;
     per[l].precision = r4(p); per[l].recall = r4(r); per[l].f1 = r4(f); return f; });
-  return {n, completed, unknown, failed,
-          accuracy: n ? r4(correct/n) : null,
+  return {n, completed, unknown, failed, known,
+          accuracy: known ? r4(correct/known) : null,
           macro_f1: f1s.length ? r4(f1s.reduce((a,b)=>a+b,0)/f1s.length) : null,
           per_class: per, confusion: conf};
 }

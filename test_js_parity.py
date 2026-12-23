@@ -80,8 +80,8 @@ REL_CASES = {
             "e": {"reference": {"relation": "refutes"}},
             "f": {"reference": {}},                       # gold missing -> "missing"
             "g": {"reference": {"relation": None}},       # gold null
-            "h": {"reference": {}},                       # gold missing + NO pred -> pred missing -> correct (Python)
-            "i": {"reference": {}},                       # gold missing + failed pred -> pred missing -> correct (Python)
+            "h": {"reference": {}},                       # gold missing + NO pred -> unknown gold, EXCLUDED (known-only)
+            "i": {"reference": {}},                       # gold missing + failed pred -> unknown gold, EXCLUDED (known-only)
         },
         "preds": {
             "a": {"status": "completed", "relation": "supports"},
@@ -157,6 +157,21 @@ class JSParityTest(unittest.TestCase):
                 self.assertEqual(js[k], py[k], "%s.%s js=%r py=%r" % (name, k, js[k], py[k]))
             for k in ("precision", "recall", "f1", "clean_false_alarm_rate"):
                 self.assertTrue(_close(js[k], py[k]), "%s.%s js=%r py=%r" % (name, k, js[k], py[k]))
+
+
+    def test_relation_known_only_denominator(self):
+        # P0: unknown gold (reference.relation missing/null) must NOT be counted as a correct
+        # "missing==missing". rel_core has 4 unknown + 5 known + 2 correct -> known accuracy 2/5
+        # = .4 and macro-F1 = .5 (NOT 4/9 = .4444 / .4667). Locked in both Python and JS.
+        c = REL_CASES["rel_core"]
+        py = sw.relation_metrics(c["samples"], c["preds"])
+        js = self.out["rel_core"]
+        self.assertEqual(py["known"], 5)
+        self.assertAlmostEqual(py["accuracy"], 0.4, places=4)
+        self.assertAlmostEqual(py["macro_f1"], 0.5, places=4)
+        self.assertEqual(js["known"], 5)
+        self.assertAlmostEqual(js["accuracy"], 0.4, places=4)
+        self.assertAlmostEqual(js["macro_f1"], 0.5, places=4)
 
 
 if __name__ == "__main__":

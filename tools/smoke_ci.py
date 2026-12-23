@@ -368,6 +368,25 @@ def main():
     print(f"PASS studio_workbench bytes={len(_html)} span_rows={len(_data['span']['samples'])} "
           f"stress_pairs={len(_data['stress']['pairs'])}")
 
+    # --- gate: relation metric known-only (P0) — unknown gold must NOT count as correct ---
+    _ks = {"a": {"reference": {"relation": "supports"}}, "b": {"reference": {"relation": "refutes"}},
+           "c": {"reference": {"relation": "insufficient"}}, "d": {"reference": {"relation": "supports"}},
+           "e": {"reference": {"relation": "refutes"}},
+           "f": {"reference": {}}, "g": {"reference": {"relation": None}},
+           "h": {"reference": {}}, "i": {"reference": {}}}
+    _kp = {"a": {"status": "completed", "relation": "supports"},
+           "b": {"status": "completed", "relation": "supports"},
+           "c": {"status": "completed", "relation": "insufficient"},
+           "d": {"status": "failed", "relation": "supports"},
+           "f": {"status": "completed", "relation": "supports"},
+           "g": {"status": "completed", "relation": "refutes"},
+           "i": {"status": "failed", "relation": "supports"}}
+    _krm = swb.relation_metrics(_ks, _kp)
+    assert _krm["known"] == 5, _krm
+    assert abs(_krm["accuracy"] - 0.4) < 1e-9, _krm          # 2 correct / 5 known (NOT 4/9 = .4444)
+    assert abs(_krm["macro_f1"] - 0.5) < 1e-9, _krm
+    print(f"PASS relation-known-only known={_krm['known']} acc={_krm['accuracy']} macro={_krm['macro_f1']}")
+
     # --- gate: multi-source task stress (QA / summary / structured text) with a real model run ---
     import task_stress as ts_mod
     _pairs = ts_mod._load(str(ROOT / "examples" / "stress_tasks" / "task_pairs.jsonl"))
