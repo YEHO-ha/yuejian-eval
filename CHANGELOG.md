@@ -190,6 +190,12 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
   (that rule: real-pool precision 63.3% / recall 28.9%), i.e. it would teach a hack. CLI `--shortcut-cue`,
   `--shortcut-label-field`, `--shortcut-positive`, `--shortcut-out`. Starred data-risk parity with leakage audit.
   Tests 578→**582**, 64→**65** smoke gates.
+- **`audit_data --shortcut-cues F1,F2` + `docs/DATA_AUDIT.md`.** Multi-cue mode runs the shortcut audit over
+  several surface fields at once and returns a risk-ranked shortlist (`risk_fields` + per-cue precision/recall/F1/
+  lift), so a data owner can see *which* cheap cue is the hack. New one-page decision guide `docs/DATA_AUDIT.md`
+  puts the three data risks side by side — **leakage** (`--leakage`), **conflict** (`--conflict-report`), **shortcut**
+  (`--shortcut-cue[s]`) — with a pre-upload order and the real "synthetic set was 100% shortcut-separable" lesson.
+  Tests 582→**584** (smoke gate extended to cover multi-cue).
 
 
 ## 0.5.12 — 2026-12-22

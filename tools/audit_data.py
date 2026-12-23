@@ -280,6 +280,31 @@ def shortcut_audit(rows, cue_field, label_field=None, positive=None,
     }
 
 
+def shortcut_audit_multi(rows, cue_fields, label_field=None, positive=None,
+                         recall_warn=0.95, precision_warn=0.80):
+    """Run `shortcut_audit` for several cue fields at once; return a risk-ranked shortlist.
+
+    Answers "of all the cheap surface cues I have, which one would teach the model a hack?"
+    """
+    out = []
+    for f in cue_fields:
+        r = shortcut_audit(rows, f, label_field, positive, recall_warn, precision_warn)
+        if "error" in r:
+            return r
+        out.append(r)
+    pos = out[0]["positive_label"] if out else positive
+    out.sort(key=lambda x: (x["shortcut_risk"], x["f1"], x["recall"]), reverse=True)
+    return {
+        "n": out[0]["n"] if out else len(rows),
+        "positive_label": pos,
+        "cues": [{k: x[k] for k in ("cue_field", "precision", "recall", "f1", "base_rate",
+                                    "lift", "shortcut_risk", "cue_missing")} for x in out],
+        "risk_fields": [x["cue_field"] for x in out if x["shortcut_risk"]],
+        "verdict": ("SHORTCUT RISK on: " + ", ".join(x["cue_field"] for x in out if x["shortcut_risk"])
+                    if any(x["shortcut_risk"] for x in out) else "no strong shortcut detected"),
+    }
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Audit a JSONL dataset (dups/balance/missing/length/near-dup), cross-split leakage, or shortcut risk.")
     ap.add_argument("--data")
@@ -298,7 +323,20 @@ def main(argv=None):
     ap.add_argument("--shortcut-label-field", help="with --shortcut-cue: label field (default label/reference.relation)")
     ap.add_argument("--shortcut-positive", help="with --shortcut-cue: the positive label value (default: majority label)")
     ap.add_argument("--shortcut-out", help="with --shortcut-cue: write the report JSON here")
+    ap.add_argument("--shortcut-cues", help="comma-separated cue FIELDs to audit together (risk-ranked shortlist)")
     args = ap.parse_args(argv)
+
+    if args.shortcut_cues:
+        if not args.data:
+            ap.error("--data is required with --shortcut-cues")
+        fields = [f for f in re.split(r"[,\s]+", args.shortcut_cues) if f]
+        rep = shortcut_audit_multi(_load(args.data), fields,
+                                   args.shortcut_label_field, args.shortcut_positive)
+        print(json.dumps(rep, ensure_ascii=False, indent=2))
+        if args.shortcut_out:
+            with open(args.shortcut_out, "w", encoding="utf-8") as fh:
+                json.dump(rep, fh, ensure_ascii=False, indent=2)
+        return 0
 
     if args.shortcut_cue:
         if not args.data:

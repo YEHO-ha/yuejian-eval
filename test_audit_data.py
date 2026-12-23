@@ -92,6 +92,32 @@ class ShortcutAuditTest(unittest.TestCase):
             rep = json.load(open(out, encoding="utf-8"))
             self.assertTrue(rep["shortcut_risk"])
 
+    def test_multi_cue_ranks_risk(self):
+        rows = [self.cue("a", 1, "refutes"), self.cue("b", 1, "refutes"),
+                self.cue("c", 0, "supports"), self.cue("d", 0, "supports")]
+        for i, r in enumerate(rows):
+            r["weak_cue"] = [1, 0, 1, 0][i]
+        rep = ad.shortcut_audit_multi(rows, ["weak_cue", "num_mismatch"])
+        self.assertEqual(rep["positive_label"], "refutes")
+        self.assertEqual(rep["risk_fields"], ["num_mismatch"])
+        self.assertEqual(rep["cues"][0]["cue_field"], "num_mismatch")
+        self.assertIn("SHORTCUT RISK", rep["verdict"])
+
+    def test_multi_cue_cli(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "d.jsonl")
+            with open(p, "w", encoding="utf-8") as fh:
+                for i, (flag, lab) in enumerate([(1, "refutes"), (1, "refutes"), (0, "supports"), (0, "supports")]):
+                    r = self.cue(str(i), flag, lab)
+                    r["other"] = 0
+                    fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+            out = os.path.join(d, "m.json")
+            rc = ad.main(["--data", p, "--shortcut-cues", "other,num_mismatch", "--shortcut-out", out])
+            self.assertEqual(rc, 0)
+            rep = json.load(open(out, encoding="utf-8"))
+            self.assertEqual(rep["risk_fields"], ["num_mismatch"])
+
+
 
 
 if __name__ == "__main__":

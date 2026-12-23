@@ -878,7 +878,9 @@ def main():
                                   "label": _l, "cue": _c}) + "\n")
     _sr = _ad.shortcut_audit(_ad._load(_sp), "cue")
     assert _sr["shortcut_risk"] is True and _sr["precision"] == 1.0 and _sr["recall"] == 1.0, _sr
-    print(f"PASS shortcut_audit risk={_sr['shortcut_risk']} prec={_sr['precision']} rec={_sr['recall']}")
+    _sm = _ad.shortcut_audit_multi(_ad._load(_sp), ["cue"])
+    assert _sm["risk_fields"] == ["cue"] and _sm["cues"][0]["cue_field"] == "cue", _sm
+    print(f"PASS shortcut_audit risk={_sr['shortcut_risk']} prec={_sr['precision']} rec={_sr['recall']} multi_ok")
 
     # --- gate: config matrix must flag cross-item-set differences as meaningless ---
     import config_matrix as _cm
