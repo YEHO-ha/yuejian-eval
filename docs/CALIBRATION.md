@@ -43,6 +43,28 @@ The verdict is **declared-rule based**: it says `SHIP auto-archive at τ=…` on
 requested accuracy at the requested coverage on the given dump; otherwise it says `DO NOT ship` and shows the best
 available band — a real answer, not a silent best-effort choice.
 
+## Threshold transfer & the ship gate
+
+Two follow-up tools turn "a threshold must be fitted and checked" into something you can enforce.
+
+**`threshold_transfer`** — is the threshold stable enough to reuse?
+- `within()` splits one dump into dev/holdout many times and reports how often a dev-fitted τ (declared rule) still
+  holds on the holdout (`holdout_pass_rate`, `fit_rate`, `median_tau`).
+- `cross()` fits τ on one dump and scores it on every other (`--probs name=path` repeated) → a transfer matrix.
+- Measured on the three real g25 seeds (n=123): within-seed holdout pass was only **.06 / .50 / .56** (a small dev
+  gives false confidence at n=123); across seeds a **conservative τ=.92 transferred to all three**, while a lenient
+  τ=.80 fell below .90 on two. → Fit per model on an adequately sized dev; if you must share one τ, take the
+  conservative (highest) one and accept lower coverage.
+
+**`service_preflight`** — a config-driven, fail-closed gate.
+- For each scenario in a `service_config` (or inline `--probs`), runs the same declared-rule check on that
+  scenario's own dump, reports the band its `(conf, margin)` would actually accept, and **exits non-zero if any
+  scenario fails** (`--allow-fail` to defer). Wire it into CI so a scenario whose confidence band does not reach the
+  required accuracy/coverage on its own data is refused before shipping.
+- `verify_install.py` runs it from the **installed wheel** on a packaged demo (`data/preflight_demo.json`, three real
+  Cantonese-legal dumps): at `--min-acc 0.85` all three reach a band (`all_pass=true`); at `.90` they fail — the
+  difference is locked by tests.
+
 ## Boundaries
 
 - Diagnostics are cross-domain demonstrations unless stated; they are **not** capability claims and do not promote
