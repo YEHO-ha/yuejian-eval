@@ -16,10 +16,13 @@ import os
 MODES = ("argmax", "binary")
 LABELS = ("supports", "refutes", "insufficient")
 
-# Domains where a FIXED temperature has been verified to transfer to unseen same-domain data (L18: the English
-# RAGTruth-derived splits: ECE .074 -> .049 on a never-used test set, NLL -4.1%, ranking unchanged).
-# Everywhere else the temperature must be refit on target-domain data (Cantonese fitted T*=1.35 and the Chinese
-# thresholds do not carry: coverage 35% -> 4.4%).
+# Domains where a temperature fitted on a calibration set may be REUSED on unseen same-domain data (L18: the
+# English RAGTruth-derived splits: ECE .074 -> .049 on a never-used test set, NLL -4.1%, ranking unchanged).
+# Two hard limits, both measured:
+#   - it is per MODEL ARTEFACT, not per domain: three retrainings of one recipe fitted T* = 1.10 / 0.80 / 0.70 and
+#     forcing the fixed 0.70 cost up to 24% worse NLL (L19), so `fitted_on` must identify the artefact + calib set;
+#   - it is NOT cross-language: Cantonese fitted T* = 1.35 and the Chinese thresholds do not carry (coverage
+#     35% -> 4.4%), so non-en domains must use policy 'refit_required'.
 FIXED_DOMAIN_OK = ("en",)
 CALIB_POLICIES = ("fixed", "refit_required")
 
