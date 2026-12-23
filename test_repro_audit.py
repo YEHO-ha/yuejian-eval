@@ -81,6 +81,18 @@ class ReproAuditTest(unittest.TestCase):
         rep = ra.run(spec, base_dir=os.path.join(HERE, "tools", "data"))
         self.assertTrue(rep["all_match"], rep["diffs"])
 
+    def test_all_example_specs_all_match(self):
+        """Every spec under examples/repro_specs must reproduce (regression manifest)."""
+        d = os.path.join(HERE, "examples", "repro_specs")
+        if not os.path.isdir(d):
+            self.skipTest("no example specs")
+        specs = sorted(f for f in os.listdir(d) if f.endswith(".json"))
+        self.assertTrue(specs, "no specs found")
+        for f in specs:
+            spec = json.load(open(os.path.join(d, f), encoding="utf-8"))
+            rep = ra.run(spec, base_dir=d)
+            self.assertTrue(rep["all_match"], "%s: %s" % (f, rep["diffs"]))
+
 
 if __name__ == "__main__":
     unittest.main()

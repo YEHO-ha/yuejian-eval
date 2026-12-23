@@ -1,0 +1,13 @@
+{
+  "_comment": "Regression manifest for the packaged Cantonese-legal arms. Run via tools/repro_audit: python -m yuejian_tools.repro_audit --spec examples/repro_specs/canto_arms.json",
+  "rule": {"min_acc": 0.85, "min_coverage": 0.2},
+  "bins": 10, "folds": 5, "seed": 7,
+  "items": [
+    {"name": "g18", "preds": "../canto_legal/canto_test360_probs.jsonl",
+     "expect": {"acc": 0.6806, "ece10": 0.0634, "aurc": 0.2132, "median_T": 1.25, "ece_after": 0.0685, "aurc_after": 0.2099, "ship": true, "chosen_tau": 0.8, "chosen_coverage": 0.4222}},
+    {"name": "g34arm", "preds": "../canto_legal/canto_test360_g34arm_probs.jsonl",
+     "expect": {"acc": 0.8583, "ece10": 0.1411, "aurc": 0.0769, "median_T": 2.7, "ece_after": 0.028, "aurc_after": 0.1061, "ship": true, "chosen_tau": 0.8, "chosen_coverage": 0.9806}},
+    {"name": "zh", "preds": "../canto_legal/canto_test360_zh_probs.jsonl",
+     "expect": {"acc": 0.7194, "ece10": 0.0662, "aurc": 0.161, "median_T": 1.15, "ece_after": 0.0586, "aurc_after": 0.1631, "ship": true, "chosen_tau": 0.8, "chosen_coverage": 0.475}}
+  ]
+}

@@ -159,6 +159,10 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
   documented metrics) is exercised by `verify_install.py`'s **9th step** (`repro_audit_cli`, from the installed copy,
   must `all_match=true`) and by `verify_install_portable.py`'s **8th step**. `test_repro_audit.py` adds a packaged-spec
   test (now 5). Tests 572→**573**. (Linux re-run attempted but the server SSH keeps flaking → Issue #2.)
+- **Reproducibility regression manifest (`examples/repro_specs/`).** `canto_arms.json` pins all documented metrics
+  (acc/ECE/AURC/median_T/after-values/ship/chosen) for the three packaged Cantonese-legal arms (g18/g34arm/zh).
+  `test_repro_audit.py` now iterates **every** spec under `examples/repro_specs/` and requires `all_match` — so a
+  silent drift in any shipped spec fails CI. Tests 573→**574**.
 
 
 ## 0.5.12 — 2026-12-22
