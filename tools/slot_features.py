@@ -74,12 +74,50 @@ def _load(path):
     return rows
 
 
+def aggregate(rows, label_key="label"):
+    """Group surface-feature coverage by a row label (e.g. supports/refutes).
+
+    Answers "does my training set actually contain cheap cues for each class?" — e.g. how many refutes
+    have numeric mismatch / negation flip / direction / compare, and how many have NONE (require semantics).
+    """
+    import statistics
+    groups = {}
+    for r in rows:
+        lab = r.get(label_key)
+        if lab is None:
+            continue
+        f = features(r.get("claim", ""), _evidence_text(r))
+        groups.setdefault(lab, []).append(f)
+
+    def pct(lst, pred):
+        return round(100.0 * sum(1 for x in lst if pred(x)) / len(lst), 2) if lst else 0.0
+
+    out = {}
+    for lab, lst in sorted(groups.items(), key=lambda kv: str(kv[0])):
+        no_cue = lambda x: (x["miss_num"] == 0 and x["neg_flip"] == 0 and x["direction"] == 0 and x["compare"] == 0)
+        out[str(lab)] = {
+            "n": len(lst),
+            "overlap_mean": round(statistics.mean(x["overlap"] for x in lst), 4),
+            "pct_num_mismatch": pct(lst, lambda x: x["miss_num"] > 0),
+            "pct_neg_flip": pct(lst, lambda x: x["neg_flip"] == 1),
+            "pct_direction": pct(lst, lambda x: x["direction"] == 1),
+            "pct_compare": pct(lst, lambda x: x["compare"] == 1),
+            "pct_no_surface_cue": pct(lst, no_cue),
+        }
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Surface fact-slot consistency features.")
     ap.add_argument("--data", required=True)
     ap.add_argument("--out")
+    ap.add_argument("--by-label", default=None, metavar="FIELD",
+                    help="group coverage by this row field (e.g. label) and print an aggregate table")
     a = ap.parse_args(argv)
     rows = _load(a.data)
+    if a.by_label:
+        print(json.dumps({"n": len(rows), "by_label": aggregate(rows, a.by_label)}, ensure_ascii=False, indent=2))
+        return 0
     feats = [extract(r) for r in rows]
     print(json.dumps({"n": len(feats), "sample": feats[:2]}, ensure_ascii=False, indent=2))
     if a.out:

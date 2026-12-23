@@ -45,6 +45,19 @@ class SlotFeaturesTest(unittest.TestCase):
         self.assertEqual(sf.features("他是最年轻的", "他生于1950年")["compare"], 1)
         self.assertEqual(sf.features("苹果是水果", "苹果是水果")["direction"], 0)
 
+    def test_aggregate_by_label(self):
+        rows = [
+            {"label": "refutes", "claim": "他在1965年出生", "evidence": [{"text": "他在1955年出生"}]},
+            {"label": "refutes", "claim": "A是B", "evidence": [{"text": "A是B的邻居"}]},
+            {"label": "supports", "claim": "A是B", "evidence": [{"text": "A是B"}]},
+        ]
+        agg = sf.aggregate(rows, "label")
+        self.assertEqual(agg["refutes"]["n"], 2)
+        self.assertEqual(agg["supports"]["n"], 1)
+        # one of two refutes has a numeric mismatch
+        self.assertAlmostEqual(agg["refutes"]["pct_num_mismatch"], 50.0, places=1)
+        self.assertEqual(agg["supports"]["pct_no_surface_cue"], 100.0)
+
 
 if __name__ == "__main__":
     unittest.main()

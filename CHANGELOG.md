@@ -175,6 +175,13 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
   negation blind spot), spread evenly across policy kinds (8/8/8) — so it is not a rule-specific artifact; train to
   harden refutes detection, don't patch per rule. Regression: `examples/stress_balanced_real/report_balanced.json`
   regenerated; `test_stress_report.py` adds a confusion test. Tests 576→**577**.
+- **`slot_features --by-label`: class-wise cue-coverage audit.** New `aggregate()` groups the surface fact-slot
+  features (numeric mismatch / negation flip / direction / compare / bigram overlap) by any label field and reports
+  the share with **no cheap surface cue** — i.e. does the dataset actually carry learnable signals per class. On the
+  real CFEVER binary pool (17,558): refutes have 28.94% numeric mismatch (vs supports 11.17%) but **49.74% have no
+  surface cue at all** (support: 65.75%), and among high-overlap refutes (≥0.60, n=1,388) **62.32% have no cue** —
+  these require semantic contradiction and explain the refutes→supports confusion measured in r289. Tests
+  577→**578**.
 
 
 ## 0.5.12 — 2026-12-22
