@@ -71,7 +71,14 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
   relation/span/stress/samples/span_rows), the page is offline (no `http(s)://`, `<script src>`, `<iframe>`),
   and no raw `SECRET` text leaks into the export. This is the "does the browser UI really work when opened"
   check that string-presence and Node-shim tests cannot fully give. Skips when no Chrome/Edge is found.
-- Tests 522 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
+- **`tools/real_backend_check.py` (new): reusable real-backend end-to-end checker.** Drives a real backend
+  (local HF tristate model via `LocalRelationAdapter`, or a deterministic ML-free `StubAdapter`) over a
+  schema-valid samples file → `infer` → `summary` → offline Studio report (`report.json`/`report.html`/
+  `preds.jsonl`), then **independently recomputes** relation accuracy/macro-F1 from the predictions and asserts
+  they match the software's own `macro_f1`/`per_class` (exit 0 iff match). This is the durable form of the r265
+  manual server run. `--stub` exercises the whole path with no torch. Locked by `test_real_backend_check.py`
+  (4 tests) and the **55th smoke gate** (`PASS real_backend_check stub n=36 … match=True`).
+- Tests 526 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
 
 ## 0.5.12 — 2026-12-22
 ### Unified evaluation surface + stratified/interop/report tools

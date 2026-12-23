@@ -387,6 +387,17 @@ def main():
     assert abs(_krm["macro_f1"] - 0.5) < 1e-9, _krm
     print(f"PASS relation-known-only known={_krm['known']} acc={_krm['accuracy']} macro={_krm['macro_f1']}")
 
+    # --- gate: real-backend checker end-to-end plumbing (ML-free stub) ---
+    import real_backend_check as rbc
+    _rbc_out = os.path.join(tempfile.mkdtemp(), "rbc")
+    _rbc_samples = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "demo", "examples.jsonl")
+    _rbc = rbc.run(_rbc_samples, rbc.StubAdapter(), _rbc_out)
+    assert _rbc["match"] and _rbc["per_class_match"], _rbc
+    assert _rbc["n"] == 36 and _rbc["completed"] == 36, _rbc
+    for _f in ("preds.jsonl", "report.json", "report.html"):
+        assert os.path.exists(os.path.join(_rbc_out, _f)), _f
+    print(f"PASS real_backend_check stub n={_rbc['n']} macro={_rbc['software_macro_f1']} match={_rbc['match']}")
+
     # --- gate: multi-source task stress (QA / summary / structured text) with a real model run ---
     import task_stress as ts_mod
     _pairs = ts_mod._load(str(ROOT / "examples" / "stress_tasks" / "task_pairs.jsonl"))
