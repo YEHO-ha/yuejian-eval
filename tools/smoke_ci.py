@@ -461,6 +461,13 @@ def main():
     print(f"PASS threshold_transfer within_pass={_ttr['holdout_pass_rate']} "
           f"fit_rate={_ttr['fit_rate']} median_tau={_ttr['median_tau']}")
 
+    # --- gate: service_preflight config-driven gate (all_pass + exit semantics) ---
+    import service_preflight as _spf
+    _pf = _spf.run([("canto360", os.path.join(str(ROOT), "examples", "canto_legal", "canto_test360_probs.jsonl"),
+                     0.9, 0.5)], min_acc=0.60, min_coverage=0.2)
+    assert _pf["all_pass"], _pf
+    print(f"PASS service_preflight n={_pf['scenarios']['canto360']['n']} all_pass=True")
+
     # --- gate: multi-source task stress (QA / summary / structured text) with a real model run ---
     import task_stress as ts_mod
     _pairs = ts_mod._load(str(ROOT / "examples" / "stress_tasks" / "task_pairs.jsonl"))

@@ -123,7 +123,12 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
   dev/holdout splits and reports whether a dev-fitted τ (declared rule) holds on the holdout; `cross()` fits τ on
   one model and scores it on the others (transfer matrix). Locked by `test_threshold_transfer.py` (6 tests) + the
   **61st smoke gate** (`PASS threshold_transfer within_pass=0.0 fit_rate=0.2 median_tau=0.85` on canto360).
-- Tests 552 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
+- **`service_preflight` (new): config-driven ship gate.** For each scenario in a `service_config` (or inline
+  `--probs`), runs the declared-rule calibration check on its own prob dump, reports the band the config's
+  `(conf, margin)` would actually accept, and **exits non-zero if any scenario fails** (`--allow-fail` to defer).
+  Turns "a threshold must be fitted and checked" into a fail-closed pipeline step. Locked by
+  `test_service_preflight.py` (5 tests) + the **62nd smoke gate** (`PASS service_preflight n=360 all_pass=True`).
+- Tests 557 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
 
 ## 0.5.12 — 2026-12-22
 ### Unified evaluation surface + stratified/interop/report tools
