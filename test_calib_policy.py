@@ -89,6 +89,20 @@ class CalibPolicyTests(unittest.TestCase):
         self.assertTrue(rep["ship"], rep["verdict"])
         self.assertLess(rep["nll_after"], rep["nll_before"])
 
+    def test_examples_span_en_config_carries_the_artefact_pin(self):
+        """The shipped span example must pin the calibration to a concrete artefact + calib set (L19/L24)."""
+        cfg = os.path.join(HERE, "examples", "service_configs_span_en.json")
+        got = scfg.load(cfg)
+        sc = got["F_span_en_modernbert_large"]
+        self.assertEqual(sc["temp"], 1.45)
+        self.assertEqual(sc["calib"]["policy"], "fixed")
+        self.assertEqual(sc["calib"]["domain"], "en")
+        self.assertIn("calib_official(2278)", sc["calib"]["fitted_on"])
+        self.assertTrue(os.path.exists(sc["probs"]))
+        rows = json.loads(open(sc["probs"], encoding="utf-8").readline())
+        self.assertEqual(rows["order"], ["no_span", "span"])
+
+
 class ServiceConfigCalibTests(unittest.TestCase):
     def _cfg(self, scenario):
         td = tempfile.mkdtemp()

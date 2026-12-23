@@ -1,0 +1,20 @@
+{
+  "_comment": "Span-level verification config for the English RAGTruth-derived span task. Numbers come from the real L21/L22/L24 experiments: backbone lettucedect-large-modernbert-en-v1, 60 steps, maxlen 2048, lr 2e-5, seed 67. char threshold 0.30 = best-F1 on the dev fit half; row threshold 0.80 = the smallest char threshold whose normal-row FPR stays <=5% (test: 2.03%, Wilson 1.55-2.64; row recall 72.3%). T=1.45 is fitted PER ARTEFACT on calib_official(2278) - do NOT reuse it for a retrained or enlarged model (L19: T* ranged 0.70-1.90 across artefacts).",
+  "scenarios": {
+    "F_span_en_modernbert_large": {
+      "probs": "span_en/probs_span_demo.jsonl",
+      "mode": "binary",
+      "conf": 0.3,
+      "margin": 0.0,
+      "temp": 1.45,
+      "calib": {
+        "policy": "fixed",
+        "domain": "en",
+        "fitted_on": "b2_large_2048_s67_60.pt@calib_official(2278)",
+        "temp": 1.45,
+        "notes": "test AP .5590, F1 .5605 at char thr .30, gold-span entirely-missed 23.3% (dev)"
+      },
+      "title": "F 英文跨度核验（modernbert-large 396M / 60 步 / per-artefact T=1.45）"
+    }
+  }
+}
