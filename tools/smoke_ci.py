@@ -451,6 +451,16 @@ def main():
     assert 0.0 <= _ccr["aurc"] <= 1.0, _ccr
     print(f"PASS calib_check n={_ccr['n']} acc={_ccr['acc']} aurc={_ccr['aurc']} ship={_ccr['ship']}")
 
+    # --- gate: threshold transferability (within pass-rate is a real number 0..1) ---
+    import threshold_transfer as _tt
+    _ttr = _tt.within(_rcrows, min_acc=0.90, min_coverage=0.2, splits=10, dev_frac=0.6)
+    assert _ttr["splits"] == 10, _ttr
+    assert _ttr["holdout_pass_rate"] is None or 0.0 <= _ttr["holdout_pass_rate"] <= 1.0, _ttr
+    _ttx = _tt.cross({"canto360": _rcrows}, min_acc=0.90, min_coverage=0.2)
+    assert "canto360" in _ttx["matrix"], _ttx
+    print(f"PASS threshold_transfer within_pass={_ttr['holdout_pass_rate']} "
+          f"fit_rate={_ttr['fit_rate']} median_tau={_ttr['median_tau']}")
+
     # --- gate: multi-source task stress (QA / summary / structured text) with a real model run ---
     import task_stress as ts_mod
     _pairs = ts_mod._load(str(ROOT / "examples" / "stress_tasks" / "task_pairs.jsonl"))

@@ -119,7 +119,11 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
   else "DO NOT ship" with the best available band shown. The verdict uses the τ sweep, not post-temperature ECE
   (temperature does not reliably improve ranking). Locked by `test_calib_check.py` (5 tests) + the **60th smoke gate**
   (`PASS calib_check n=360 acc=0.6806 aurc=0.2132 ship=False`). See `docs/CALIBRATION.md`.
-- Tests 546 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
+- **`threshold_transfer` (new): within-dataset and cross-dataset threshold stability.** `within()` runs repeated
+  dev/holdout splits and reports whether a dev-fitted τ (declared rule) holds on the holdout; `cross()` fits τ on
+  one model and scores it on the others (transfer matrix). Locked by `test_threshold_transfer.py` (6 tests) + the
+  **61st smoke gate** (`PASS threshold_transfer within_pass=0.0 fit_rate=0.2 median_tau=0.85` on canto360).
+- Tests 552 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
 
 ## 0.5.12 — 2026-12-22
 ### Unified evaluation surface + stratified/interop/report tools
