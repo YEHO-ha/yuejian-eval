@@ -9,11 +9,13 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 
-def _find_fixture():
-    here = Path(__file__).resolve()
+def _find_fixture(here=None):
+    here = Path(here).resolve() if here else Path(__file__).resolve()
     cands = [
-        here.parents[1] / "data" / "examples.jsonl",        # source checkout: <repo>/data/examples.jsonl
-        here.parent / "data" / "examples.jsonl",            # installed package: yuejian_tools/data/examples.jsonl
+        here.parents[1] / "data" / "examples.jsonl",             # source checkout: <repo>/data/examples.jsonl
+        here.parent / "data" / "demo" / "examples.jsonl",        # installed wheel: yuejian_tools/data/demo/examples.jsonl
+        here.parent / "data" / "examples.jsonl",                 # installed flat fallback
+        here.parents[1] / "data" / "demo" / "examples.jsonl",    # source tree demo subdir
     ]
     for c in cands:
         if c.exists():
