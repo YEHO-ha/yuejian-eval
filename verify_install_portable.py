@@ -109,6 +109,19 @@ def main():
     if not lr_ok:
         res["error"] = "lang_report_failed"; res["stderr"] = lr.stderr[-1200:]; print(json.dumps(res)); return 1
 
+    # repro_audit: documented metrics reproduce from packaged preds
+    ra_spec = os.path.join(site, "yuejian_tools", "data", "repro_spec_demo.json")
+    ra_out = os.path.join(work, "repro_report.json")
+    ra = run([py, "-m", "yuejian_tools.repro_audit", "--spec", ra_spec, "--out", ra_out], work, env, timeout=180)
+    ra_all = None
+    if os.path.exists(ra_out):
+        with open(ra_out, encoding="utf-8") as fh:
+            ra_all = json.load(fh).get("all_match")
+    ra_ok = ra.returncode == 0 and ra_all is True
+    res["steps"]["repro_audit"] = {"rc": ra.returncode, "all_match": ra_all, "ok": ra_ok}
+    if not ra_ok:
+        res["error"] = "repro_audit_failed"; res["stderr"] = ra.stderr[-1200:]; print(json.dumps(res)); return 1
+
     res["ok"] = all(s.get("ok", s.get("rc") == 0) for s in res["steps"].values())
     print(json.dumps(res, ensure_ascii=False))
     return 0 if res["ok"] else 1

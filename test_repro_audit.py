@@ -73,5 +73,14 @@ class ReproAuditTest(unittest.TestCase):
         self.assertTrue(rep["all_match"], rep["diffs"])
 
 
+    def test_packaged_spec_all_match(self):
+        spec_path = os.path.join(HERE, "tools", "data", "repro_spec_demo.json")
+        if not os.path.exists(spec_path):
+            self.skipTest("packaged spec missing")
+        spec = json.load(open(spec_path, encoding="utf-8"))
+        rep = ra.run(spec, base_dir=os.path.join(HERE, "tools", "data"))
+        self.assertTrue(rep["all_match"], rep["diffs"])
+
+
 if __name__ == "__main__":
     unittest.main()

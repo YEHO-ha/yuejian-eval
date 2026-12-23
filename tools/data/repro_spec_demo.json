@@ -1,0 +1,9 @@
+{
+  "_comment": "Packaged repro_audit demo: documented metrics for the packaged g18 Cantonese-legal dump must reproduce from the raw preds. `repro_audit` exits 0 iff all fields match.",
+  "rule": {"min_acc": 0.85, "min_coverage": 0.2},
+  "bins": 10, "folds": 5, "seed": 7,
+  "items": [
+    {"name": "canto_g18", "preds": "canto_legal/canto_test360_probs.jsonl",
+     "expect": {"acc": 0.6806, "ece10": 0.0634, "aurc": 0.2132, "ship": true}}
+  ]
+}

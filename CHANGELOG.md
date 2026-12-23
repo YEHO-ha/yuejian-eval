@@ -155,6 +155,10 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
   mismatch (`--allow-mismatch` to defer). Turns "every result must be traceable" into a reusable capability.
   Locked by `test_repro_audit.py` (4 tests) + the **64th smoke gate** (`PASS repro_audit all_match=True`). Tests
   568→**572**.
+- **`repro_audit` shipped as an install step; verify flow now 9 steps.** Packaged `data/repro_spec_demo.json` (g18
+  documented metrics) is exercised by `verify_install.py`'s **9th step** (`repro_audit_cli`, from the installed copy,
+  must `all_match=true`) and by `verify_install_portable.py`'s **8th step**. `test_repro_audit.py` adds a packaged-spec
+  test (now 5). Tests 572→**573**. (Linux re-run attempted but the server SSH keeps flaking → Issue #2.)
 
 
 ## 0.5.12 — 2026-12-22

@@ -159,6 +159,19 @@ def main():
     if not preflight_ok:
         result["error"] = "preflight_cli_failed"; result["stderr"] = pf.stderr[-1500:]; print(json.dumps(result, ensure_ascii=False)); return 1
 
+    # 9) repro_audit from the installed copy: documented metrics must reproduce from packaged preds
+    ra_spec = os.path.join(site, "yuejian_tools", "data", "repro_spec_demo.json")
+    ra_out = os.path.join(ext, "repro_report.json")
+    ra = _run([PY, "-m", "yuejian_tools.repro_audit", "--spec", ra_spec, "--out", ra_out], work, env)
+    ra_all = None
+    if os.path.exists(ra_out):
+        with open(ra_out, encoding="utf-8") as fh:
+            ra_all = json.load(fh).get("all_match")
+    repro_ok = ra.returncode == 0 and ra_all is True
+    result["steps"]["repro_audit_cli"] = {"rc": ra.returncode, "all_match": ra_all, "ok": repro_ok}
+    if not repro_ok:
+        result["error"] = "repro_audit_cli_failed"; result["stderr"] = ra.stderr[-1500:]; print(json.dumps(result, ensure_ascii=False)); return 1
+
     result["ok"] = all(s.get("ok", s.get("rc") == 0) for s in result["steps"].values())
     print(json.dumps(result, ensure_ascii=False))
     shutil.rmtree(work, ignore_errors=True)
