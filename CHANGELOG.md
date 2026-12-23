@@ -149,6 +149,12 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
   **never enforced** — a 3-row dump could pass — now `gate_ok = ship AND n >= min_n`. New `test_error_paths.py`
   (6 tests) covers empty config, tiny-n rejection, impossible rule non-ship, impossible-threshold → None,
   lang_report no-shared-ids → ValueError, and single-class OK. Tests 562→**568**.
+- **`repro_audit` (new): documented metrics → pass/fail from raw preds.** Given prediction dumps and a spec of
+  *documented* values, it recomputes acc / ECE(10) / AURC / 5-fold temperature-CV (and, under a declared rule,
+  ship / chosen τ / coverage) independently and compares field-by-field with explicit tolerances; CLI exits 1 on any
+  mismatch (`--allow-mismatch` to defer). Turns "every result must be traceable" into a reusable capability.
+  Locked by `test_repro_audit.py` (4 tests) + the **64th smoke gate** (`PASS repro_audit all_match=True`). Tests
+  568→**572**.
 
 
 ## 0.5.12 — 2026-12-22

@@ -478,6 +478,15 @@ def main():
     assert "g18" in _html and "g34" in _html and "http://" not in _html.lower() and "https://" not in _html.lower(), "html not self-contained"
     print(f"PASS lang_report delta={_rep['shift'].get('delta_pp')} agreement={_rep['shift'].get('agreement')} html_ok")
 
+    # --- gate: repro_audit documented metrics reproduce from raw preds ---
+    import repro_audit as _ra
+    _spec = {"rule": {"min_acc": 0.85, "min_coverage": 0.2},
+             "items": [{"name": "g18", "preds": _a,
+                        "expect": {"acc": 0.6806, "ece10": 0.0634, "aurc": 0.2132, "ship": True}}]}
+    _rr = _ra.run(_spec, base_dir=str(ROOT))
+    assert _rr["all_match"], _rr["diffs"]
+    print(f"PASS repro_audit all_match=True n_diffs={_rr['n_diffs']}")
+
     # --- gate: multi-source task stress (QA / summary / structured text) with a real model run ---
     import task_stress as ts_mod
     _pairs = ts_mod._load(str(ROOT / "examples" / "stress_tasks" / "task_pairs.jsonl"))
