@@ -46,8 +46,8 @@ python -m yuejian_tools.aggregate_audit corpus.jsonl --model=local:/path/to/mode
 
 | Platform | Status |
 |---|---|
-| Windows 10/11, CPython 3.12, clean venv | verified: install + 342 tests + 34 smoke gates |
-| Linux (Ubuntu 22.04), CPython 3.10.12, `pip --target` | verified: same suite, wheel installed from file |
+| Windows 10/11, CPython 3.12, clean venv | verified: install + 595 tests + 66 smoke gates + 11-step `verify_install` |
+| Linux (Ubuntu), CPython 3.10.12, `pip --target`, wheel `332138c5…` (704,389 B) | verified 2026-12-23: **portable 10/10 steps pass** (install / import_from_site / demo / check_examples / backend_cli 36@1.0 / preflight / lang_report / repro_audit / shortcut_auto / error_decomp) in a clean `/tmp` dir |
 | macOS | **not verified** - no hardware in this project; the code is standard library, no compiled extensions |
 
 Python **3.10+** is required (`tomllib` usage in tests degrades to a skip on 3.10 where it is absent).
