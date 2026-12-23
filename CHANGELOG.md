@@ -28,7 +28,13 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
   answers mismatched) — now iterates **Unicode code points** (`Array.from(ans)`), matching the spec's code-point
   half-open offsets. Verified by executing the real extracted JS with **Node** against `char_span_prf`
   (shipped 30 / null-[]-failed / emoji fixtures) — field-for-field PASS.
-- Tests 508 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
+- **`relMetrics` (inline JS) ↔ `relation_metrics` parity fix**: the browser recompute (line init) now matches the Python
+  authority: gold relation defaults to `"missing"` (was bare `undefined`), empty-prediction is `unknown` (not a
+  status-string heuristic), the confusion matrix is dense `LABELS+missing × LABELS+missing`, and accuracy/macro-F1/
+  per-class values are rounded to 4 dp (macro from unrounded per-class F1). New `test_js_parity.py` extracts the real
+  `relMetrics`/`spanMetrics` from the generated studio.html and **executes them under Node**, asserting field-for-field
+  equality with `relation_metrics`/`char_span_prf` (fixtures include missing/null gold, failed/partial, emoji).
+- Tests 510 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
 
 ## 0.5.12 — 2026-12-22
 ### Unified evaluation surface + stratified/interop/report tools

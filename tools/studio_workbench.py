@@ -360,25 +360,33 @@ document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
 });
 
 function relMetrics(samples, preds){
-  const n = Object.keys(samples).length, per = {}, conf = {};
-  LABELS.forEach(l => { per[l] = {tp:0,fp:0,fn:0}; conf[l] = {}; });
+  const ALL = LABELS.concat(["missing"]);
+  const per = {}, conf = {};
+  ALL.forEach(g => { conf[g] = {}; ALL.forEach(p => { conf[g][p] = 0; }); });
+  LABELS.forEach(l => { per[l] = {tp:0,fp:0,fn:0}; });
+  const n = Object.keys(samples).length;
+  const r4 = x => Math.round(x*1e4)/1e4;
   let correct = 0, completed = 0, unknown = 0, failed = 0;
   for (const [sid, row] of Object.entries(samples)){
-    const gold = (row.reference || {}).relation;
+    const ref = row.reference || {};
+    const gold = ("relation" in ref) ? ref.relation : "missing";   // match Python .get(...,"missing")
     const pr = preds[sid] || {};
     let pred;
-    if (!pr || !pr.status) { pred = "missing"; unknown++; }
+    if (Object.keys(pr).length === 0) { pred = "missing"; unknown++; }        // Python `if not pr`
     else if (pr.status !== "completed") { pred = "missing"; failed++; }
-    else { pred = pr.relation || "missing"; completed++; }
+    else { pred = ("relation" in pr) ? pr.relation : "missing"; completed++; }
+    if ((gold in conf) && (pred in conf[gold])) conf[gold][pred] += 1;
     if (pred === gold) correct++;
-    if (per[gold]) { (conf[gold] = conf[gold] || {})[pred] = (conf[gold][pred]||0)+1; }
     LABELS.forEach(l => { if (gold===l && pred===l) per[l].tp++; else if (gold===l) per[l].fn++; else if (pred===l) per[l].fp++; });
   }
   const f1s = LABELS.map(l => { const {tp,fp,fn} = per[l];
     const p = tp+fp ? tp/(tp+fp) : 0, r = tp+fn ? tp/(tp+fn) : 0;
-    per[l].precision = p; per[l].recall = r; per[l].f1 = (p+r) ? 2*p*r/(p+r) : 0; return per[l].f1; });
-  return {n, completed, unknown, failed, accuracy: n ? correct/n : null,
-          macro_f1: f1s.reduce((a,b)=>a+b,0)/f1s.length, per_class: per, confusion: conf};
+    const f = (p+r) ? 2*p*r/(p+r) : 0;
+    per[l].precision = r4(p); per[l].recall = r4(r); per[l].f1 = r4(f); return f; });
+  return {n, completed, unknown, failed,
+          accuracy: n ? r4(correct/n) : null,
+          macro_f1: f1s.length ? r4(f1s.reduce((a,b)=>a+b,0)/f1s.length) : null,
+          per_class: per, confusion: conf};
 }
 function spanMetrics(rows, preds){
   let tp=0, fp=0, fn=0, unknown=0, failed=0, partial=0, goldUnknown=0, clean=0, cleanScored=0, cleanFA=0;
