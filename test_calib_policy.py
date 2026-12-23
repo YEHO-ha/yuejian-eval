@@ -77,6 +77,18 @@ class CalibPolicyTests(unittest.TestCase):
             self.assertEqual(cp.main(["--probs", p, "--temp", "1.0", "--tol", "1.0"]), 1)
 
 
+    def test_binary_span_format_matches_real_usage(self):
+        """The real dumps are binary {order: ['no_span','span']} built from char scores; lock that path."""
+        rows = []
+        for i in range(400):
+            is_span = (i % 25) == 0
+            p = 0.55 if is_span else 0.08          # under-confident on the rare positive class
+            rows.append({"id": "r%d" % i, "gold": "span" if is_span else "no_span",
+                         "order": ["no_span", "span"], "probs": [round(1 - p, 6), p]})
+        rep = cp.evaluate(rows, 0.70, "en", tol=1.0, min_ece_gain=0.0, ece_ok=1.0)
+        self.assertTrue(rep["ship"], rep["verdict"])
+        self.assertLess(rep["nll_after"], rep["nll_before"])
+
 class ServiceConfigCalibTests(unittest.TestCase):
     def _cfg(self, scenario):
         td = tempfile.mkdtemp()
