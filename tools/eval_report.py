@@ -14,6 +14,7 @@ Usage:
 """
 import argparse
 import json
+import random
 
 try:  # installed package
     from .compare_models import score
@@ -30,19 +31,64 @@ except ImportError:  # source checkout / unittest
         from report_html import write_report
 
 
-def build_spec(probs_rows, data_rows=None, by=None, mode="argmax", conf=0.9, margin=0.5, min_n=0,
+def _decode(row, mode):
+    order = row.get("order") or []
+    probs = row.get("probs") or []
+    if not order or len(order) != len(probs):
+        return None
+    if mode == "binary":
+        d = dict(zip(order, probs))
+        if "supports" not in d or "refutes" not in d:
+            return None
+        return "supports" if d["supports"] >= d["refutes"] else "refutes"
+    return order[max(range(len(probs)), key=lambda i: probs[i])]
+
+
+def bootstrap_acc_ci(probs_rows, mode="argmax", boot=1000, seed=7):
+    """Item-level bootstrap 95% CI for accuracy (paper-grade error bar). None if no gold labels."""
+    data = []
+    for r in probs_rows:
+        g = r.get("gold")
+        if g is None:
+            continue
+        p = _decode(r, mode)
+        if p is None:
+            continue
+        data.append((p, g))
+    n = len(data)
+    if not n:
+        return None
+    rng = random.Random(seed)
+    accs = []
+    for _ in range(boot):
+        c = 0
+        for _ in range(n):
+            p, g = data[rng.randrange(n)]
+            if p == g:
+                c += 1
+        accs.append(c / n)
+    accs.sort()
+    return [round(accs[int(0.025 * boot)], 4), round(accs[int(0.975 * boot) - 1], 4)]
+
+
+def build_spec(probs_rows, data_rows=None, by=None, mode="argmax", conf=0.9, margin=0.5, min_n=0, boot=1000,
                title="YUEJIAN Eval report", subtitle=""):
     m = score(probs_rows, mode=mode, conf=conf, margin=margin)
+    acc_ci = bootstrap_acc_ci(probs_rows, mode, boot=boot) if "acc" in m else None
+    m["acc_ci"] = acc_ci
     desc = "n=%s, mode=%s, operating point conf>=%.2f & margin>=%.2f" % (m.get("n"), mode, conf, margin)
     if "acc" in m:
         desc += "; accuracy=%.4f, macro-F1=%.4f" % (m["acc"], m["macro_f1"])
+        if acc_ci:
+            desc += " (acc 95%% CI [%s])" % acc_ci
         if m.get("auto_acc") is not None:
             desc += "; auto coverage=%.3f @ auto accuracy=%.4f" % (m["coverage"], m["auto_acc"])
     else:
         desc += "; (no gold labels present -> metrics unavailable)"
     blocks = [{"type": "text", "title": "Summary", "text": desc}]
     if "acc" in m:
-        rows = [["accuracy", m["acc"]], ["macro-F1", m["macro_f1"]],
+        rows = [["accuracy", m["acc"]], ["accuracy 95% CI (bootstrap)", acc_ci],
+                ["macro-F1", m["macro_f1"]],
                 ["auto coverage", m.get("coverage")], ["auto accuracy", m.get("auto_acc")]]
         blocks.append({"type": "table", "title": "Overall metrics",
                        "columns": ["metric", "value"], "rows": rows})
@@ -76,6 +122,7 @@ def main(argv=None):
     ap.add_argument("--conf", type=float, default=0.9)
     ap.add_argument("--margin", type=float, default=0.5)
     ap.add_argument("--min_n", type=int, default=0)
+    ap.add_argument("--boot", type=int, default=1000, help="bootstrap resamples for the accuracy 95%% CI")
     ap.add_argument("--title", default="YUEJIAN Eval report")
     ap.add_argument("--subtitle", default="")
     ap.add_argument("--out", required=True, help="output .html path")
@@ -83,12 +130,12 @@ def main(argv=None):
     a = ap.parse_args(argv)
     probs = _load(a.probs)
     data = _load(a.data) if a.data else None
-    spec, m = build_spec(probs, data, a.by, a.mode, a.conf, a.margin, a.min_n, a.title, a.subtitle)
+    spec, m = build_spec(probs, data, a.by, a.mode, a.conf, a.margin, a.min_n, a.boot, a.title, a.subtitle)
     write_report(spec, a.out)
     if a.spec_out:
         with open(a.spec_out, "w", encoding="utf-8") as fh:
             json.dump(spec, fh, ensure_ascii=False, indent=2)
-    print(json.dumps({"out": str(a.out), "n": m.get("n"), "acc": m.get("acc"),
+    print(json.dumps({"out": str(a.out), "n": m.get("n"), "acc": m.get("acc"), "acc_ci": m.get("acc_ci"),
                       "macro_f1": m.get("macro_f1"), "coverage": m.get("coverage"),
                       "auto_acc": m.get("auto_acc"), "by": a.by}, ensure_ascii=False, indent=2))
     return 0

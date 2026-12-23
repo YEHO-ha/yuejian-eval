@@ -62,6 +62,20 @@ class EvalReportTest(unittest.TestCase):
         self.assertTrue(os.path.exists(out))
         self.assertIn("<svg", open(out, encoding="utf-8").read())
 
+    def test_accuracy_ci(self):
+        probs = _probs([("a", "supports", [0.9, 0.05, 0.05]),
+                        ("b", "refutes", [0.8, 0.1, 0.1]),   # argmax supports -> wrong
+                        ("c", "supports", [0.95, 0.03, 0.02])])
+        spec, m = er.build_spec(probs)
+        self.assertIsNotNone(m["acc_ci"])
+        lo, hi = m["acc_ci"]
+        self.assertLessEqual(lo, m["acc"])
+        self.assertGreaterEqual(hi, m["acc"])
+        self.assertTrue(0.0 <= lo <= 1.0 and 0.0 <= hi <= 1.0)
+        # CI row present in the overall table
+        tbl = [b for b in spec["blocks"] if b.get("title") == "Overall metrics"][0]
+        self.assertTrue(any("95% CI" in str(r[0]) for r in tbl["rows"]))
+
     def test_no_gold_graceful(self):
         probs = [{"id": "a", "order": LAB, "probs": [0.9, 0.05, 0.05]}]  # no gold
         spec, m = er.build_spec(probs)
