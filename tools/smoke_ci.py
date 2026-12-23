@@ -904,6 +904,23 @@ def main():
     print(f"PASS error_decomp base={_dr['base_acc']} errors={_dr['total_errors']} "
           f"top={_dr['top_bucket']['bucket']} ceil={_dr['top_bucket']['ceiling_acc_if_fixed']}")
 
+    # --- gate: arm x seed A/B must call a real difference real and a small one inconclusive ---
+    import ab_seeds as _ab
+    _n = 40
+    _a = [{str(i): ("supports", "supports") for i in range(_n)} for _ in range(3)]
+    _b = [{str(i): ("supports", "refutes" if i < 12 else "supports") for i in range(_n)} for _ in range(3)]
+    _ab_rep = _ab.run([("A", _a), ("B", _b)])
+    _pp = _ab_rep["pairs"]["A vs B"]
+    assert _ab_rep["n"] == _n and _pp["mean_delta_pp"] == -30.0, _ab_rep
+    assert _pp["pooled_b"] == 36 and _pp["pooled_c"] == 0, _pp
+    assert _pp["verdict"] == "significant", _pp
+    _m1 = [{str(i): ("supports", "supports") for i in range(_n)} for _ in range(3)]
+    _m2 = [{str(i): ("supports", "refutes" if i < 1 else "supports") for i in range(_n)} for _ in range(3)]
+    _ab_rep2 = _ab.run([("A", _m1), ("B", _m2)])
+    assert _ab_rep2["pairs"]["A vs B"]["verdict"] in ("directional_only", "inconclusive"), _ab_rep2
+    print(f"PASS ab_seeds n={_ab_rep['n']} delta={_pp['mean_delta_pp']} verdict={_pp['verdict']} "
+          f"small_delta_verdict={_ab_rep2['pairs']['A vs B']['verdict']}")
+
     # --- gate: config matrix must flag cross-item-set differences as meaningless ---
     import config_matrix as _cm
     _cfg = "examples/service_configs_v9_matrix.json"

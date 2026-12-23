@@ -220,6 +220,36 @@ def main():
     if not ed_ok:
         result["error"] = "error_decomp_cli_failed"; result["stderr"] = edr.stderr[-1500:]; print(json.dumps(result, ensure_ascii=False)); return 1
 
+    # 12) ab_seeds from the installed copy: 3 runs per arm, paired McNemar + verdict must RUN and be right
+    ab_files = {}
+    for arm, wrong in (("A", 0), ("B", 12)):
+        names = []
+        for k in range(3):
+            p = os.path.join(ext, "ab_%s%d.jsonl" % (arm, k))
+            with open(p, "w", encoding="utf-8") as fh:
+                for i in range(40):
+                    pred = "refutes" if (arm == "B" and i < wrong) else "supports"
+                    fh.write(json.dumps({"uid": str(i), "gold": "supports", "pred": pred}) + "\n")
+            names.append(p)
+        ab_files[arm] = names
+    ab_out = os.path.join(ext, "ab_seeds_report.json")
+    abr = _run([PY, "-m", "yuejian_tools.ab_seeds",
+                "--arm", "A=" + ",".join(ab_files["A"]),
+                "--arm", "B=" + ",".join(ab_files["B"]),
+                "--json-out", ab_out], work, env)
+    ab_rep = None
+    if os.path.exists(ab_out):
+        with open(ab_out, encoding="utf-8") as fh:
+            ab_rep = json.load(fh)
+    ab_pair = (ab_rep or {}).get("pairs", {}).get("A vs B", {})
+    ab_ok = (abr.returncode == 0 and ab_rep is not None and ab_rep.get("n") == 40
+             and ab_pair.get("mean_delta_pp") == -30.0 and ab_pair.get("verdict") == "significant")
+    result["steps"]["ab_seeds_cli"] = {"rc": abr.returncode, "n": (ab_rep or {}).get("n"),
+                                       "delta_pp": ab_pair.get("mean_delta_pp"),
+                                       "verdict": ab_pair.get("verdict"), "ok": bool(ab_ok)}
+    if not ab_ok:
+        result["error"] = "ab_seeds_cli_failed"; result["stderr"] = abr.stderr[-1500:]; print(json.dumps(result, ensure_ascii=False)); return 1
+
     result["ok"] = all(s.get("ok", s.get("rc") == 0) for s in result["steps"].values())
     print(json.dumps(result, ensure_ascii=False))
     shutil.rmtree(work, ignore_errors=True)

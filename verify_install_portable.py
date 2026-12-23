@@ -161,6 +161,36 @@ def main():
     if not ed_ok:
         res["error"] = "error_decomp_failed"; res["stderr"] = edr.stderr[-1200:]; print(json.dumps(res)); return 1
 
+    # ab_seeds: arm x seed paired McNemar + verdict must RUN from the installed copy
+    ab_files = {}
+    for arm, wrong in (("A", 0), ("B", 12)):
+        names = []
+        for k in range(3):
+            p = os.path.join(work, "ab_%s%d.jsonl" % (arm, k))
+            with open(p, "w", encoding="utf-8") as fh:
+                for i in range(40):
+                    pred = "refutes" if (arm == "B" and i < wrong) else "supports"
+                    fh.write(json.dumps({"uid": str(i), "gold": "supports", "pred": pred}) + "\n")
+            names.append(p)
+        ab_files[arm] = names
+    ab_out = os.path.join(work, "ab_seeds_report.json")
+    abr = run([py, "-m", "yuejian_tools.ab_seeds",
+               "--arm", "A=" + ",".join(ab_files["A"]),
+               "--arm", "B=" + ",".join(ab_files["B"]),
+               "--json-out", ab_out], work, env, timeout=180)
+    ab_rep = None
+    if os.path.exists(ab_out):
+        with open(ab_out, encoding="utf-8") as fh:
+            ab_rep = json.load(fh)
+    ab_pair = (ab_rep or {}).get("pairs", {}).get("A vs B", {})
+    ab_ok = (abr.returncode == 0 and ab_rep is not None and ab_rep.get("n") == 40
+             and ab_pair.get("mean_delta_pp") == -30.0 and ab_pair.get("verdict") == "significant")
+    res["steps"]["ab_seeds"] = {"rc": abr.returncode, "n": (ab_rep or {}).get("n"),
+                                "delta_pp": ab_pair.get("mean_delta_pp"),
+                                "verdict": ab_pair.get("verdict"), "ok": bool(ab_ok)}
+    if not ab_ok:
+        res["error"] = "ab_seeds_failed"; res["stderr"] = abr.stderr[-1200:]; print(json.dumps(res)); return 1
+
     res["ok"] = all(s.get("ok", s.get("rc") == 0) for s in res["steps"].values())
     print(json.dumps(res, ensure_ascii=False))
     return 0 if res["ok"] else 1

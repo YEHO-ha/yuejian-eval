@@ -3,6 +3,15 @@
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
 ## 0.5.13 — 2026-12-23
+### Arm × seed A/B judgement (r311)
+- **`tools/ab_seeds.py`** (new): several runs per arm (decision `{id,gold,pred}` or probability dumps), aligned
+  item-wise across every run of both arms → per-arm accuracy per run / mean / sample sd / **MDE (3×SE)**, and per
+  pair a per-seed exact McNemar plus pooled b/c, with verdict `significant / directional_only / inconclusive /
+  inconsistent`. Exists because a real harness showed **>6pp dispersion across runs** — partly genuine seed
+  variance and partly a re-drawn evaluation slice per run; the tool therefore aligns every run of every arm on the
+  same items before it reports or tests anything (that alignment is not optional). 67th smoke gate pins
+  n/delta/pooled b,c/verdict.
+
 ### Power arithmetic + comparison MDE + single-model CI (offline report suite)
 - **`tools/power.py`**: exact-binomial McNemar power — `smallest_n(pi_d, delta)`, `mde(n, pi_d)`, `se_pp(n)`,
   `n_for_ci(half_width)`. Settles the "n>=600 pairs" rule numerically: 600 pairs detect ~4.0pp at 10% discordance;

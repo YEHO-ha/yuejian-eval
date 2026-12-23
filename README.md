@@ -131,6 +131,10 @@ python -m yuejian_tools.lang_report --a zh=zh.jsonl --b yue=yue.jsonl --html rep
 
 # 校验文档指标可从原始 preds 复现（任一不符 exit≠0）
 python -m yuejian_tools.repro_audit --spec examples/repro_specs/canto_arms.json
+
+# 臂×seed A/B 判定：改动是真提升还是 seed 噪声（3 seed/臂 → 配对 McNemar + MDE + 判定）
+python -m yuejian_tools.ab_seeds --arm A=a17.jsonl,a23.jsonl,a31.jsonl \
+    --arm B=b17.jsonl,b23.jsonl,b31.jsonl --json-out ab.json --md-out ab.md
 ```
 
 > 一句话口径：**ECE 只说明概率准不准，AURC 才说明置信能否隔离错误**——温度校准常降 ECE 但不保证降 AURC；上线看 AURC/等覆盖，不只看裸 acc 或 ECE（见 `docs/CALIBRATION.md`）。
@@ -180,6 +184,7 @@ Real measured evidence for all of the above lives in [docs/CASE_STUDIES.md](docs
 | `stratified_eval.py` | 分层可靠性：按 `--by len|count|sent`（数值）**或任意类别字段**（domain/lang/source/scenario）分层，报每层准确率、自动归档覆盖与归档准确率（与 probs 按 id 关联，免训练），`--min_n` 过滤小层。 |
 | `compare_models.py` | 多模型并排比较（acc/macro-F1/各类召回/自动归档覆盖与准确率），支持 binary、先验校正；用于 g22/g25 这类「场景选型」。 |
 | `acceptance.py` | **多 seed 验收表**：每个场景给多份概率 dump（每 seed 一份），输出准确率/归档覆盖/归档准确率的均值±std，并可渲染 markdown；一条命令产出可核对的验收页。 |
+| `ab_seeds.py` | **臂×seed A/B 判定**：每臂给多份 dump（每 seed 一份，决策 `{id,gold,pred}` 或概率 `{id,gold,order,probs}`），输出每臂 acc 逐 seed/均值/样本 sd/**MDE(3×SE)**，每对按 seed 配对精确 McNemar + 合并 b/c，并给出 `significant / directional_only / inconclusive / inconsistent` 判定；所有 seed 与两臂按 id 等覆盖对齐。回答"这个改动是真提升，还是 seed 噪声"。 |
 | `rule_select.py` | 带规则/标签化版本记录（修訂次數/其他地區·本區/仍然有效·失效）确定性选适用记录（`--filter`）。 |
 | `regression_summary.py` | 汇总多组版本回归为表。 |
 | `eval_report.py` | **单模型离线评测报告**：概率 dump（+可选 data 按 `--by domain` 分层、`--mode binary`）→ 自包含离线 HTML（总指标 + 每类召回 + 按域），总准确率带 **bootstrap 95% CI**（`--boot`）。 |
