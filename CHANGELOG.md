@@ -212,6 +212,14 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
   gains a section listing only **threshold bands** (deployable rules) — explicitly **not** an oracle top-k slice,
   which is labelled as not-a-rule. Tests 587→**590** (band_table/rule_pass/headline/html section); smoke gate now
   pins `band90 cov/acc` on the real canto arms.
+- **New tool `error_decomp.py`: error-mass decomposition + fixable ceiling (equal coverage).** Buckets rows by
+  `label × surface-overlap` (or `label`/`overlap`) and reports per bucket — n, errors, **share of all errors vs share of
+  data**, acc + Wilson, and `oracle_gain_pp` — plus a global ceiling and realistic 30%/50%-fix scenarios. Generalises the
+  r303 research analysis into a reusable diagnostic for ANY prediction dump (`--data`, optional `--pool --id-field`).
+  Overlap reuses `slot_features` (identical containment definition), so buckets match the research pipeline exactly
+  (c0 dev: `refutes|high` = 118 rows / 94 errors / 24.87% of errors / +6.27pp ceiling — same as r303). Tests 590→**595**;
+  new smoke gate pins `error_decomp base/errors/ceiling`. Install verification extended to **11 steps** (portable **10**):
+  the new `error_decomp_cli` / `error_decomp` steps run `python -m yuejian_tools.error_decomp` from the installed copy.
 
 
 ## 0.5.12 — 2026-12-22

@@ -890,6 +890,20 @@ def main():
     assert "num_mismatch" in _amt["risk_fields"], _amt
     print(f"PASS shortcut_audit risk={_sr['shortcut_risk']} prec={_sr['precision']} rec={_sr['recall']} multi_ok auto_ok")
 
+    # --- gate: error decomposition must show a bucket's share of errors and its fixable ceiling ---
+    import error_decomp as _ed
+    _rows = _ed.attach([{"uid": "1", "gold": "refutes", "pred": "supports",
+                         "claim": "A公司2019年成立", "evidence": "A公司2020年成立"}] * 2
+                       + [{"uid": "2", "gold": "supports", "pred": "supports",
+                           "claim": "A公司2019年成立", "evidence": "A公司2019年成立"}] * 8)
+    _dr = _ed.summarize(_rows)
+    assert _dr["n"] == 10 and _dr["total_errors"] == 2, _dr
+    _hb = [b for b in _dr["buckets"] if b["bucket"] == "refutes|high"][0]
+    assert _hb["errors"] == 2 and abs(_hb["share_of_errors_pct"] - 100.0) < 1e-9, _hb
+    assert abs(_dr["top_bucket"]["ceiling_acc_if_fixed"] - 1.0) < 1e-9, _dr["top_bucket"]
+    print(f"PASS error_decomp base={_dr['base_acc']} errors={_dr['total_errors']} "
+          f"top={_dr['top_bucket']['bucket']} ceil={_dr['top_bucket']['ceiling_acc_if_fixed']}")
+
     # --- gate: config matrix must flag cross-item-set differences as meaningless ---
     import config_matrix as _cm
     _cfg = "examples/service_configs_v9_matrix.json"

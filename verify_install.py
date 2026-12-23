@@ -196,6 +196,30 @@ def main():
     if not sa_ok:
         result["error"] = "shortcut_auto_cli_failed"; result["stderr"] = sa.stderr[-1500:]; print(json.dumps(result, ensure_ascii=False)); return 1
 
+    # 11) error_decomp from the installed copy: bucket share + fixable ceiling must RUN after install
+    ed_data = os.path.join(ext, "ed_demo.jsonl")
+    with open(ed_data, "w", encoding="utf-8") as fh:
+        for r in ({"uid": "1", "gold": "refutes", "pred": "supports", "claim": "A公司于2019年成立", "evidence": "A公司于2020年成立"},
+                  {"uid": "2", "gold": "refutes", "pred": "supports", "claim": "A公司于2019年成立", "evidence": "A公司于2021年成立"},
+                  {"uid": "3", "gold": "supports", "pred": "supports", "claim": "B公司于2018年成立", "evidence": "B公司于2018年成立"}):
+            fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+    ed_out = os.path.join(ext, "error_decomp_report.json")
+    edr = _run([PY, "-m", "yuejian_tools.error_decomp", "--data", ed_data, "--out", ed_out], work, env)
+    ed_rep = None
+    if os.path.exists(ed_out):
+        with open(ed_out, encoding="utf-8") as fh:
+            ed_rep = json.load(fh)
+    ed_ok = (edr.returncode == 0 and ed_rep is not None and ed_rep.get("n") == 3
+             and ed_rep.get("total_errors") == 2
+             and (ed_rep.get("top_bucket") or {}).get("bucket") == "refutes|high")
+    result["steps"]["error_decomp_cli"] = {"rc": edr.returncode,
+                                           "n": (ed_rep or {}).get("n"),
+                                           "total_errors": (ed_rep or {}).get("total_errors"),
+                                           "top_bucket": (ed_rep or {}).get("top_bucket", {}).get("bucket")
+                                           if ed_rep else None, "ok": bool(ed_ok)}
+    if not ed_ok:
+        result["error"] = "error_decomp_cli_failed"; result["stderr"] = edr.stderr[-1500:]; print(json.dumps(result, ensure_ascii=False)); return 1
+
     result["ok"] = all(s.get("ok", s.get("rc") == 0) for s in result["steps"].values())
     print(json.dumps(result, ensure_ascii=False))
     shutil.rmtree(work, ignore_errors=True)

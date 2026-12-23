@@ -142,6 +142,25 @@ def main():
     if not sa_ok:
         res["error"] = "shortcut_auto_failed"; res["stderr"] = sa.stderr[-1200:]; print(json.dumps(res)); return 1
 
+    # error_decomp: bucket share + ceiling must RUN from the installed copy
+    ed_data = os.path.join(work, "ed_demo.jsonl")
+    with open(ed_data, "w", encoding="utf-8") as fh:
+        for r in ({"uid": "1", "gold": "refutes", "pred": "supports", "claim": "A公司于2019年成立", "evidence": "A公司于2020年成立"},
+                  {"uid": "2", "gold": "supports", "pred": "supports", "claim": "B公司于2018年成立", "evidence": "B公司于2018年成立"}):
+            fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+    ed_out = os.path.join(work, "error_decomp_report.json")
+    edr = run([py, "-m", "yuejian_tools.error_decomp", "--data", ed_data, "--out", ed_out], work, env, timeout=180)
+    ed_rep = None
+    if os.path.exists(ed_out):
+        with open(ed_out, encoding="utf-8") as fh:
+            ed_rep = json.load(fh)
+    ed_ok = (edr.returncode == 0 and ed_rep is not None and ed_rep.get("n") == 2
+             and ed_rep.get("total_errors") == 1)
+    res["steps"]["error_decomp"] = {"rc": edr.returncode, "n": (ed_rep or {}).get("n"),
+                                    "errors": (ed_rep or {}).get("total_errors"), "ok": bool(ed_ok)}
+    if not ed_ok:
+        res["error"] = "error_decomp_failed"; res["stderr"] = edr.stderr[-1200:]; print(json.dumps(res)); return 1
+
     res["ok"] = all(s.get("ok", s.get("rc") == 0) for s in res["steps"].values())
     print(json.dumps(res, ensure_ascii=False))
     return 0 if res["ok"] else 1

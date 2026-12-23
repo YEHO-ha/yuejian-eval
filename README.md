@@ -169,6 +169,7 @@ python tools/audit_data.py --data samples.jsonl --out audit.json
 Real measured evidence for all of the above lives in [docs/CASE_STUDIES.md](docs/CASE_STUDIES.md).
 | `gen_report_demo.py` | 用真实示例指标生成 `examples/report_demo/`。 |
 | `stress_report.py` | 证据压力集 per-label P/R/F1 + macro + Wilson CI + 失衡标记。 |
+| `error_decomp.py` | **误差质量分解 + 可修上限**：按 标签×证据重叠 等分桶，给每桶错误数/占全部错误比/占数据比/**完美修复上限(等覆盖)**，并给现实 30%/50% 修复情景；回答"该投哪个桶、最多能涨几个点"。`--bucket-by label|overlap|label_overlap`，`--pool` 可按 uid 关联原始 claim/证据（重叠定义与 `slot_features` 同口径）。 |
 | `version_regression.py` | 两版预测对比：acc/macro、转移（fixed/regressed）、策略分层。 |
 | `human_loop.py` | 人机协同曲线：按不确定性排序，人工复核 top-k% 的混合准确率 + 高置信自动归档统计；`--targets` 反解目标准确率所需人工量。 |
 | `audit_plan.py` | 结果抽检计划：按错误率算 95% 检出所需样本量 + 零错误时的错误率上界（rule of three）。 |
