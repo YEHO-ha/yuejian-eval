@@ -1,0 +1,88 @@
+# -*- coding: utf-8 -*-
+"""Linux independent-install verification: install the built wheel into a clean --target and run
+the workbench FROM THE INSTALLED COPY ONLY (no source tree, no ML deps).
+
+Mirrors verify_install.py's user-flow steps where only the wheel exists:
+  1 install (pip --no-deps --target)   2 import resolves inside target
+  3 python -m yuejian_tools.demo        4 python -m yuejian_tools.check_examples
+  5 CLI --backend-config (registry mock) -> total=36, coverage=1.0
+
+Run: python3 linux_verify.py --wheel <whl> --work <dir>   -> prints one JSON line, exit 0 iff ok.
+"""
+import argparse, json, os, subprocess, sys
+
+
+def run(args, cwd, env, timeout=300):
+    return subprocess.run(args, cwd=cwd, env=env, capture_output=True, text=True, timeout=timeout)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--wheel", required=True)
+    ap.add_argument("--work", required=True)
+    a = ap.parse_args()
+    work = os.path.abspath(a.work)
+    site = os.path.join(work, "site")
+    out = os.path.join(work, "out")
+    for d in (site, out):
+        os.makedirs(d, exist_ok=True)
+    res = {"steps": {}, "ok": False}
+    py = sys.executable
+
+    ins = run([py, "-m", "pip", "install", "--no-deps", "--target", site, a.wheel], work, dict(os.environ))
+    res["steps"]["install"] = {"rc": ins.returncode}
+    if ins.returncode != 0:
+        res["error"] = "install_failed"; res["stderr"] = ins.stderr[-1500:]; print(json.dumps(res)); return 1
+
+    env = dict(os.environ)
+    env["PYTHONPATH"] = site
+    env["PYTHONIOENCODING"] = "utf-8"
+
+    imp = run([py, "-c", "import yuejian_eval;print(yuejian_eval.__file__)"], work, env)
+    f = (imp.stdout or "").strip()
+    ok_imp = bool(f) and os.path.abspath(f).startswith(os.path.abspath(site))
+    res["steps"]["import_from_site"] = {"file": f, "ok": ok_imp}
+    if not ok_imp:
+        res["error"] = "import_not_from_site"; print(json.dumps(res)); return 1
+
+    dm = run([py, "-m", "yuejian_tools.demo", "--out", out], work, env)
+    htmls = [x for x in os.listdir(out) if x.endswith(".html")] if os.path.isdir(out) else []
+    demo_ok = dm.returncode == 0 and bool(htmls)
+    if htmls:
+        with open(os.path.join(out, htmls[0]), encoding="utf-8") as fh:
+            h = fh.read()
+        low = h.lower()
+        demo_ok = demo_ok and ("YueJian Studio" in h) and not any(b in low for b in ("http://", "https://", "<iframe", "<script src"))
+    res["steps"]["demo"] = {"rc": dm.returncode, "html": htmls[:1], "ok": demo_ok}
+    if not demo_ok:
+        res["error"] = "demo_failed"; res["stderr"] = dm.stderr[-1200:]; print(json.dumps(res)); return 1
+
+    ce = run([py, "-m", "yuejian_tools.check_examples"], work, env)
+    res["steps"]["check_examples"] = {"rc": ce.returncode, "ok": ce.returncode == 0}
+
+    # locate packaged demo examples inside the installed package
+    ex = os.path.join(site, "yuejian_tools", "data", "demo", "examples.jsonl")
+    cfg = os.path.join(work, "backend_mock.json")
+    with open(cfg, "w", encoding="utf-8") as fh:
+        json.dump({"kind": "mock", "default": {"status": "completed", "relation": "insufficient",
+                                                "evidence_ids": [], "spans": []}}, fh)
+    rep = os.path.join(work, "backend_report.json")
+    code = "import yuejian_eval,sys;sys.exit(yuejian_eval.main())"
+    be = run([py, "-c", code, ex, "--backend-config", cfg, "--report", rep], work, env)
+    tot = cov = None
+    if os.path.exists(rep):
+        with open(rep, encoding="utf-8") as fh:
+            _r = json.load(fh)
+        tot, cov = _r.get("total"), _r.get("coverage")
+    be_ok = be.returncode == 0 and tot == 36 and cov == 1.0
+    res["steps"]["backend_cli"] = {"rc": be.returncode, "total": tot, "coverage": cov, "ok": be_ok}
+    if not be_ok:
+        res["error"] = "backend_cli_failed"; res["stderr"] = be.stderr[-1200:]; print(json.dumps(res)); return 1
+
+    res["ok"] = all(s.get("ok", s.get("rc") == 0) for s in res["steps"].values())
+    print(json.dumps(res, ensure_ascii=False))
+    return 0 if res["ok"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

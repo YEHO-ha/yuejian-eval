@@ -99,6 +99,10 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
   with config samples, the verdict contract, and the fail-closed safety defaults. `verify_install.py` gained a
   **7th step** (`backend_cli`) that runs `--backend-config` (mock) against the **installed wheel copy** and requires
   `total=36, coverage=1.0` — so "install and run any backend" is proven end-to-end, not just import.
+- **`verify_install_portable.py` (new): cross-platform install proof.** Installs the built wheel into a clean
+  `--target` on any OS and runs from the installed copy only: import-from-target, `yuejian_tools.demo`,
+  `yuejian_tools.check_examples`, and `--backend-config` (mock) → `total=36, coverage=1.0`. Proves the
+  `py3-none-any` wheel is portable; **verified on Ubuntu 22.04 / Python 3.10 (`ok=true`, all steps)** as well as Windows.
 - Tests 534 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
 
 ## 0.5.12 — 2026-12-22
