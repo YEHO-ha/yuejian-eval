@@ -443,6 +443,14 @@ def main():
     print(f"PASS temperature_cv n={_tcv['n']} medianT={_tcv['median_T']} "
           f"ece {_tcv['ece_before']}->{_tcv['ece_after']} aurc {_tcv['aurc_before']}->{_tcv['aurc_after']}")
 
+    # --- gate: calib_check ship/hold verdict (one-pass diagnostic) ---
+    import calib_check as _cc
+    _ccr = _cc.evaluate(_rcrows, min_acc=0.90, min_coverage=0.2)
+    assert isinstance(_ccr["ship"], bool), _ccr
+    assert ("SHIP" in _ccr["verdict"]) or ("DO NOT ship" in _ccr["verdict"]), _ccr["verdict"]
+    assert 0.0 <= _ccr["aurc"] <= 1.0, _ccr
+    print(f"PASS calib_check n={_ccr['n']} acc={_ccr['acc']} aurc={_ccr['aurc']} ship={_ccr['ship']}")
+
     # --- gate: multi-source task stress (QA / summary / structured text) with a real model run ---
     import task_stress as ts_mod
     _pairs = ts_mod._load(str(ROOT / "examples" / "stress_tasks" / "task_pairs.jsonl"))

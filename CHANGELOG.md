@@ -113,7 +113,13 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
   correctness is unchanged) but the per-item softmax renormalisation can **reorder items across the set**, so AURC
   is **not** invariant — measured, not assumed. Locked by `test_lang_calib.TemperatureCvTest` (3 tests) + the
   **59th smoke gate** (`PASS temperature_cv n=360 medianT=1.25 ece 0.0634->0.0685 aurc 0.2132->0.2099`).
-- Tests 541 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
+- **`calib_check` (new): one-command calibration/selective diagnostic + ship/hold verdict.** Reads a prob dump
+  and reports accuracy, ECE, AURC, a τ sweep, and cross-validated temperature ECE/AURC in one pass, ending in a
+  **declared-rule verdict** (`--min-acc`/`--min-coverage`): "ship auto-archive at τ=…" only if a real band exists,
+  else "DO NOT ship" with the best available band shown. The verdict uses the τ sweep, not post-temperature ECE
+  (temperature does not reliably improve ranking). Locked by `test_calib_check.py` (5 tests) + the **60th smoke gate**
+  (`PASS calib_check n=360 acc=0.6806 aurc=0.2132 ship=False`). See `docs/CALIBRATION.md`.
+- Tests 546 (source tree), wheel verified on Linux (`verify_wheel all_pass`, module CLI user-flow).
 
 ## 0.5.12 — 2026-12-22
 ### Unified evaluation surface + stratified/interop/report tools
