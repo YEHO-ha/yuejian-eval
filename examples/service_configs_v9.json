@@ -4,10 +4,10 @@
     "A_tristate_zh": {
       "probs": "probs_tristate.jsonl",
       "mode": "argmax",
-      "conf": 0.9,
-      "margin": 0.5,
+      "conf": 0.95,
+      "margin": 0.0,
       "temp": 1.0,
-      "title": "A 中文三态（g25，原始概率；conf≥.90 & margin≥.50）"
+      "title": "A 中文三态（g25s4500，原始概率；conf≥.95 & margin≥.00，L47 按工件重拟合闸门）"
     },
     "B_binary_zh": {
       "probs": "probs_binary.jsonl",
