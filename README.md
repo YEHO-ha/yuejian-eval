@@ -4,7 +4,7 @@ Evaluate evidence-grounded answers in English, Chinese and Cantonese. The projec
 
 粤鉴 AI 面向知识库问答开发者。我们希望让开发者能从一条可疑回答追溯到原始证据，检查模型标出的字符，并看清误报、漏报和未完成的样本。
 
-**v0.5.32 · 离线评测工作台**  Python 3.10+，核心运行时仅用标准库（模型后端另需 torch/transformers）。可审计数据、导入外部预测、计算指标、做校准/选择性诊断、跑证据压力测试与版本回归、以配置驱动的方式对服务阈值做 fail-closed 上线闸门、校验文档指标可复现，并生成可离线阅读的单文件 HTML 报告/交互工作台。**包内不含内置模型，也不发起任何网络请求。**
+**v0.5.33 · 离线评测工作台**  Python 3.10+，核心运行时仅用标准库（模型后端另需 torch/transformers）。可审计数据、导入外部预测、计算指标、做校准/选择性诊断、跑证据压力测试与版本回归、以配置驱动的方式对服务阈值做 fail-closed 上线闸门、校验文档指标可复现，并生成可离线阅读的单文件 HTML 报告/交互工作台。**包内不含内置模型，也不发起任何网络请求。**
 
 Audit JSONL, score external predictions and compare two runs locally. The demo predictions are synthetic. No model runs in this package.
 
@@ -257,6 +257,10 @@ Real measured evidence for all of the above lives in [docs/CASE_STUDIES.md](docs
 其实只是学会了弃权”。`--baseline` 对两个视图各做配对 McNemar；
 `--fail-on-two-way-drop PP` 仅在两类能力下降超过 PP 且 p<0.05 时 ​exit 1。 |
 | `error_anatomy.py` | **误差解剖**：按 gold 类给混淆对与误差的 margin 分布——擦边错（<`--close-margin`）说明该改阈值/先验/温度，**自信错**说明要改模型；可选 `--samples` 报证据长度与 claim–证据 Jaccard，`--fail-on-confident-share` 可在“这只是校准问题”站不住时让发布任务直接失败。 |
+| `evidence_stress.py` | **多证据压力测试 + 免训练证据选择**：随证据条数增加，关系准确率下降的主因是**注意力稀释**（不是截断，maxlen 2048 并不更好）；按 claim–证据 bigram-Jaccard 选重叠最高的 1 条再判定，可把准确率拉回到单证据上限 ~0.5pp 内（`--multi-evidence`）。纯 Python、评分器注入，CI 用确定性 stub、也可接真实后端。 |
+| `backend_preflight.py` | **本地模型后端预检（拒绝静默空跑）**：`assert_backend_available()` 在 torch 缺失、被 transformers 静默禁用（如 torch>=2.6 版本钉）、或模型类不可用时**带原因抛错**——避免“coverage 0.0 / 还写出报告”被误当成功。 |
+| `branch_align.py` | **多分支同金标同分母对齐 + 配对 McNemar 净修复/净伤害判定**：把关系/证据选择/跨度各分支放到同一张表（交集 ID 为唯一分母，不在分支私有子集上打分），每对给 delta_pp、onlyA/onlyB、精确 McNemar p 与 `net_fix`/`net_harm`/`inconclusive`。 |
+| `cfever_to_samples.py` | **句级 relation-only 开放数据集接入**（CFEVER / RAGTruth-NLI）：`refutes` 用整句占位 span 过 schema 校验（**此类数据只读关系指标**，span 指标无意义）、`supports` 空 span、`insufficient` 空 evidence_ids。装好的 wheel 一键跑 CFEVER 自然 test 1266 行：coverage 1.0 / 独立 acc .8618 / match:true。 |
 | `quickstart_check.py` / `check_examples.py` | 上手自检、示例完整性检查。 |
 
 示例：`examples/report_demo/`（评测+回归离线报告）、`examples/report_research/`（科研结果离线报告）、`examples/stress_balanced_real/`（真实 D40K 均衡 900）、`examples/regionsel/`（真实 region 规则回归）、`examples/service_configs_span_en.json`（英文跨度场景，L24 产物 + per-artefact T=1.45）、`examples/service_configs_span_yue.json`（**粤语跨度两个子任务场景**：版本核对 A-L0.10 / 数字误归因 L27，各自产物与标定状态分列）。

@@ -2,6 +2,29 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.33 - 2026-12-25
+
+Four additive workbench tools that turn milestone-B research findings into reusable, ML-free CI pieces
+(each with unit tests; no core loader change; existing behaviour untouched).
+
+- `tools/evidence_stress.py` — **multi-evidence pressure test + training-free evidence select**. The measured
+  failure mode is attention *dilution* as passages grow (not truncation: maxlen 2048 is no better), and selecting
+  the single passage most lexically overlapping the claim (bigram-Jaccard top-1) recovers accuracy to within ~0.5pp
+  of the single-evidence ceiling (`--multi-evidence`). Pure-python; the scorer is injected so it runs with a
+  deterministic stub in CI or any real backend.
+- `tools/backend_preflight.py` — **fail loud instead of silently scoring nothing**. `assert_backend_available()`
+  raises with the reason when torch is missing, disabled by transformers (e.g. the torch>=2.6 pin), or the model
+  classes are unavailable — so a "coverage 0.0 / still wrote a report" run is caught before it is mistaken for success.
+- `tools/branch_align.py` — **same-gold / same-denominator alignment of multiple prediction branches** with a paired
+  McNemar net-fix / net-harm verdict. Dogfooded on the real CFEVER span->evidence branches (s17): single .8618, base6
+  .6185, select6 .8570; single vs base6 −24.33pp p~0 (net_harm), base6 vs select6 +23.85pp p~0 (net_fix), single vs
+  select6 −0.48pp p=.031 (selection recovers all but 6 items, still a hair below no-dilution).
+- `tools/cfever_to_samples.py` — **ingest sentence-level relation-only open datasets** (CFEVER / RAGTruth-NLI) into
+  schema-valid samples. `refutes` gets a whole-answer placeholder span (Unicode-span check passes; span metrics are
+  meaningless for such data — use relation metrics only), `supports` empty spans, `insufficient` empty evidence_ids.
+  Verified end-to-end: installed wheel runs CFEVER natural test (1266 rows) one-click, coverage 1.0, independent
+  acc .8618, match:true.
+
 ## 0.5.32 - 2026-12-24
 
 `tools/error_anatomy.py`: is a class's error budget a threshold job or a training job?
