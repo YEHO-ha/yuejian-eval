@@ -10,7 +10,7 @@ premise = space-joined evidence texts, hypothesis = answer, which matches the G0
 training template `tokenizer(premise=evidence, hypothesis=claim, max_length=256)`.
 """
 
-__version__ = "0.5.17"
+__version__ = "0.5.18"
 
 LABEL_ORDER_DEFAULT = ("supports", "refutes", "insufficient")
 

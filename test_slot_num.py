@@ -46,6 +46,25 @@ class ExtractTest(unittest.TestCase):
         self.assertIn(0.125, vals)
         self.assertIn(2017.0, vals)
 
+    def test_multiplier_units_become_values_but_not_span_text(self):
+        got = sn.numerals("用咗5萬港幣同12.5%")
+        pairs = [(s, v) for _, _, v, s in got]
+        self.assertIn(("5", 50000.0), pairs)
+        self.assertIn(("12.5%", 0.125), pairs)
+        # the span covers the digits only, so a span never swallows the unit word
+        span5 = [x for x in got if x[3] == "5"][0]
+        self.assertEqual("用咗5萬港幣同12.5%"[span5[0]:span5[1]], "5")
+
+    def test_thousands_separator_only_in_grouped_form(self):
+        surfaces = [s for _, _, _, s in sn.numerals("1,234人 同 2017,125個")]
+        self.assertIn("1,234", surfaces)      # 1,234 is one number
+        self.assertIn("2017", surfaces)       # 2017,125 is a list, not two-thousand-seventeen-thousand-125
+        self.assertIn("125", surfaces)
+        self.assertNotIn("2017,125", surfaces)
+
+    def test_bare_multiplier_is_not_a_number(self):
+        self.assertEqual([s for _, _, _, s in sn.numerals("千萬唔好")], [])
+
     def test_lone_chinese_digit_inside_a_word_is_not_a_number(self):
         self.assertEqual([s for _, _, _, s in sn.numerals("呢件事一樣")], [])
         self.assertEqual([s for _, _, _, s in sn.numerals("三個人")], ["三"])

@@ -5,12 +5,12 @@ numerals from the answer and from the evidence and returns the character spans o
 matched, so callers get a span (usable as "here is the mis-attributed number") rather than a bare flag.
 
 Measured (2026-12-24, Cantonese numeric-misattribution set, 870 rows: 435 with a swapped number, 435 clean):
-  * char-level P .9862 / R .9993 / **F1 .9927**, row detection .9977, **false alarm 0.0%** on the clean rows
-    (surface matching; value matching differs by 1 char on one ordinal case, F1 .9931 for surface)
-  * cross-FORM stress test (evidence rewritten with Chinese numerals): F1 .9238 and **false alarm 14.0%** - the rule is
-    form sensitive; a real normaliser is still missing work, not a solved problem
-  * on a VERSION-CHECK subset (answers legitimately contain numbers the evidence lacks) it fires on **80.6%** of clean
-    rows: F1 .3358. => NEVER use this as a verdict on arbitrary data. It is a high-precision detector for the
+  * char-level P .9905 / R 1.0 / **F1 .9952**, row detection 1.0, **false alarm 0.0%** on the clean rows (surface);
+    value matching (accepting a different surface with the same value, incl. 萬/千 multipliers) gives F1 .9945
+  * cross-FORM stress test (evidence rewritten with Chinese numerals): F1 .9473 and **false alarm 7.8%** - the rule is
+    still form sensitive; a fully form-agnostic normaliser remains unfinished work, not a solved problem
+  * on a VERSION-CHECK subset (answers legitimately contain numbers the evidence lacks) it fires on **82.1%** of clean
+    rows: F1 .3342. => NEVER use this as a verdict on arbitrary data. It is a high-precision detector for the
     "same statement, different number" case, and it must be gated by the caller.
 
 Why ship it at all: on that sub-task it is far stronger than any of our trained span models (best model: char F1 .7091 at
@@ -26,12 +26,13 @@ import re
 
 __version__ = "0.5.17"
 
-AR = re.compile(r"\d+(?:[.,]\d+)*\s*(?:%|％|‰)?")
+AR = re.compile(r"(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?\s*(%|％|‰)?\s*(萬|万|億|亿|千|百)?")
 CN_CHARS = "零〇一二三四五六七八九十百千萬万亿兩两"
 CN_RE = re.compile("[" + CN_CHARS + "]+")
 UNIT_AFTER = ("年月日號号個个層层人歲岁次米元蚊倍成座間间條条隻只張张份點点秒分時时天週周"
               "世期行到節节課课班隊队名樓楼室區区縣县省市國国軍军師师團团營营連连排組组項项"
-              "条款章頁页卷冊册屆届級级度尺斤噸吨克升百分之")
+              "条款章頁页卷冊册屆届級级度尺斤噸吨克升種种架位名人戶户股張倍場场幅篇首句字")
+AR_MULT = {"萬": 10000, "万": 10000, "億": 100000000, "亿": 100000000, "千": 1000, "百": 100}
 CN_DIGIT = {"零": 0, "〇": 0, "一": 1, "二": 2, "兩": 2, "两": 2, "三": 3, "四": 4, "五": 5,
             "六": 6, "七": 7, "八": 8, "九": 9}
 CN_MULT = {"十": 10, "百": 100, "千": 1000, "萬": 10000, "万": 10000, "億": 100000000, "亿": 100000000}
@@ -68,34 +69,51 @@ def cn_to_int(s):
     return total + section + digit
 
 
-def _norm_arabic(tok):
-    t = tok.replace(" ", "").replace(",", "")
-    pct = t.endswith(("%", "％", "‰"))
-    t = t.rstrip("%％‰")
+def _norm_arabic(int_part, dec=None, pct=None, mult=None):
+    t = int_part.replace(",", "") + ("." + dec if dec else "")
     try:
         v = float(t)
     except ValueError:
         return None
+    if mult:
+        v *= AR_MULT[mult]
     if pct:
         v /= 100.0
     return round(v, 6)
 
 
 def numerals(text):
-    """[(start, end, value, surface)] for Arabic numerals and unit-suffixed Chinese numerals."""
+    """[(start, end, value, surface)] for Arabic numerals (with 萬/千/百 multipliers) and Chinese numerals.
+
+    The returned span/value cover the DIGITS and a percent sign, not the multiplier word, so "5萬" yields the span of
+    "5" with value 50000 - the span is what a reader would point at, the value is what makes 五萬/5萬 comparable.
+    """
     text = text or ""
     out = []
     for m in AR.finditer(text):
-        v = _norm_arabic(m.group())
-        if v is not None:
-            out.append((m.start(), m.end(), v, m.group()))
+        v = _norm_arabic(m.group(1), m.group(2), m.group(3), m.group(4))
+        if v is None:
+            continue
+        end = m.end(2) if m.group(2) else m.end(1)
+        if m.group(3):
+            end = m.end(3)
+        surf = text[m.start(1):end]
+        out.append((m.start(1), end, v, surf))
     for m in CN_RE.finditer(text):
         s, e = m.start(), m.end()
-        if len(m.group()) == 1 and text[e:e + 1] not in UNIT_AFTER:
-            continue          # a lone 一/二/... inside a word is not a number (一樣, 三思)
-        v = cn_to_int(m.group())
-        if v is not None:
-            out.append((s, e, v, m.group()))
+        run = m.group()
+        # a lone digit char (一/二/...) is only a number when a unit follows (一樣/三思 are words);
+        # 十/百/千/萬 are unambiguous multipliers and stand alone fine.
+        if len(run) == 1 and run in CN_DIGIT and text[e:e + 1] not in UNIT_AFTER:
+            continue
+        # 千萬/百分/十分 are ordinary words ("never", "percent", "very"); a multipliers-only run only counts when a
+        # unit immediately follows it (百萬人, 十萬蚊)
+        if all(ch in CN_MULT for ch in run) and text[e:e + 1] not in UNIT_AFTER:
+            continue
+        v = cn_to_int(run)
+        if v is None or (v == 0 and "零" not in run and "〇" not in run):
+            continue          # a bare 萬/千/百 is not a number
+        out.append((s, e, v, run))
     return out
 
 

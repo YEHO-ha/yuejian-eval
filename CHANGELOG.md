@@ -8,12 +8,15 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 - Extracts numerals from an answer and its evidence (Arabic, Chinese numerals incl. year digit strings, percentages, unit
   suffixes) and returns the **character spans** of answer numbers the evidence does not support - a span, not a flag.
 - Measured on the real Cantonese numeric-misattribution set (`examples/num_slot/yue_misattr_870.jsonl`, 435 swapped-number
-  rows + 435 clean): char **P .9862 / R 1.0 / F1 .9931**, row detection **1.0**, **false alarm 0.0%** on the clean rows.
-  Value matching (accepting a different surface with the same value) gives F1 .9927 - no better, and it can mask a real
+  rows + 435 clean): char **P .9905 / R 1.0 / F1 .9952**, row detection **1.0**, **false alarm 0.0%** on the clean rows.
+  Value matching (accepting a different surface with the same value) gives F1 .9945 - no better, and it can mask a real
   swap when the value appears elsewhere as an ordinal.
 - **Gating is mandatory and measured**: on a version-check subset (answers legitimately contain numbers the evidence
-  lacks) the detector fires on **80.6%** of clean rows (F1 .3358); under a form stress test (evidence rewritten with
-  Chinese numerals) F1 drops to .9238 with **14.0%** false alarms. Both numbers are in the module docstring, the README row
+  lacks) the detector fires on **82.1%** of clean rows (F1 .3342); under a form stress test (evidence rewritten with
+  Chinese numerals) F1 drops to .9473 with **7.8%** false alarms. (0.5.18 refines the numeral normaliser: Arabic numbers
+  followed by 萬/千/百 now carry their multiplier as a VALUE while the span still covers only the digits, thousands
+  separators are only accepted in \d{1,3}(,\d{3})+ form, and a bare 萬/千 is not a number. Surface F1 .9931 -> .9952 and
+  cross-form false alarms 14.0% -> 7.8%.) Both numbers are in the module docstring, the README row
   and the tests - this tool is a high-precision detector for "same statement, different number", never a general verdict.
 - Why it matters scientifically: on that sub-task this deterministic check (F1 .9931) is far above our best trained span
   model (char F1 .7091 at threshold .5), which says the sub-task is a slot-consistency construction - benchmark reports
