@@ -2,6 +2,33 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.22
+
+### Natural-language instruction surfaces for record selection (`record_select` keyword stage)
+- Round 122 left a stated gap: the five templates are a closed set, so a paraphrase was not understood at all. This adds a
+  keyword stage (version-number comparisons incl. 較高版本號/版本數字大/後出, publish-time wording, approval wording incl.
+  核准/批咗, 組N without a 第, and applicable-range wording) and keeps the abstain-on-unknown rule.
+- **The numbers, including the unflattering one:**
+
+  | set | coverage | agreement |
+  |---|---:|---:|
+  | original 800 template rows | 1.000 | 1.000 |
+  | self-written paraphrase dev set, 800 rows, 30 surfaces (in-sample) | 1.000 | 1.000 |
+  | **same bank seen by the OLD regex-only parser** | **.356** | 1.000 |
+  | **independent 60 rows, measured once BEFORE generalisation** | **.600** | 1.000 |
+  | same 60 rows after generalisation (now in-sample) | 1.000 | 1.000 |
+  | fresh 60 rows, new word set (weakly clean) | 1.000 | 1.000 |
+
+- **The design property that matters: agreement is 1.000 on every set.** Every failure costs a coverage point and an
+  abstention, never a wrong record - so upstream the row goes to a human instead of being checked against the wrong version.
+- Honest caveat recorded in the report, the tests and this file: all paraphrase sets were written by me, and the later two
+  were written after seeing the rule shape, so they are not a clean generalisation estimate. A clean number needs
+  third-party or real-user instructions.
+- Ships `record_select_paraphrase_800.jsonl` + `record_select_holdout_60.jsonl` + `record_select_holdout2_60.jsonl`;
+  4 new tests (**684 total**) and a 75th smoke gate asserting coverage >= .99 and agreement == 1.0 on all three.
+- The bump also carries the max-version regex widening (版本(號)?(最|較)?大 plus (最|較)(大|高)版本) and a group-number
+  widening (組N without 第) - both found by the paraphrase sets, not by guessing. — 2026-12-24
+
 ## 0.5.21
 
 ### Applicable-record selection (`tools/record_select.py`) - the prerequisite the version-check service was missing

@@ -106,7 +106,58 @@ def select(question, context):
         if not cand:
             cand = [r for r in recs if r["kind"] == "pending"]
         return _pick(cand, "approved")
+    kw = _select_by_keywords(q, recs)
+    if kw is not None:
+        return kw
     return _miss("unknown")
+
+
+# --- second stage: keyword surfaces, so that paraphrases of the five instructions still resolve ---------------
+_APPROVED = re.compile(r"獲批|批准|批核|批咗|審批通過|通過審批|審批通過|審批結果係通過|通過咗?審批|已?核准|核准")
+_EARLIEST = re.compile(r"最先|最早|較早|先發布|先出街|先面世|發布(?:日子|時間)?最早")
+_MAXVER = re.compile(r"版本(?:號|編號|數字)?[^。，]{0,3}?(?:最|較)?(?:大|高)"
+                      r"|(?:最|較)(?:大|高)(?:嘅)?版本|最新|較新|後出|序號較大")
+_RANGE = ("適用", "涵蓋", "包括", "範圍")
+
+
+def _num_tokens(q):
+    """Numbers written as digits or Chinese numerals, in order of appearance."""
+    out = []
+    for m in re.finditer(r"[0-9]+|[零一二三四五六七八九十百]+", q or ""):
+        v = cn2int(m.group(0))
+        if v is not None:
+            out.append(v)
+    return out
+
+
+def _select_by_keywords(q, recs):
+    if not q:
+        return None
+    m = re.search(r"第\s*(\d+)\s*組|組別\s*(\d+)|組\s*(\d+)", q)
+    if m:
+        n = int(next(g for g in m.groups() if g))
+        cand = [r for r in recs if r["kind"] == "group" and r["num"] == n]
+        if len(cand) == 1:
+            return dict(_emit(cand[0], "by_group_kw"), via="keyword")
+    if _APPROVED.search(q):
+        cand = [r for r in recs if r["kind"] == "approved"]
+        if len(cand) == 1:
+            return dict(_emit(cand[0], "approved_kw"), via="keyword")
+    if _EARLIEST.search(q):
+        cand = [r for r in recs if r["kind"] == "publish"]
+        if cand:
+            return dict(_emit(min(cand, key=lambda r: r["num"]), "earliest_kw"), via="keyword")
+    if _MAXVER.search(q):
+        cand = [r for r in recs if r["kind"] == "version"]
+        if cand:
+            return dict(_emit(max(cand, key=lambda r: r["num"]), "max_version_kw"), via="keyword")
+    if any(k in q for k in _RANGE):
+        nums = _num_tokens(q)
+        for n in nums:
+            cand = [r for r in recs if r["kind"] == "range" and r["lo"] <= n <= r["hi"]]
+            if len(cand) == 1:
+                return dict(_emit(cand[0], "by_range_kw"), via="keyword")
+    return None
 
 
 def _emit(rec, rule):

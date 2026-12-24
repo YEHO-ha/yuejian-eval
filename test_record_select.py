@@ -12,6 +12,9 @@ import record_select as rs  # noqa: E402
 import span_service as ss  # noqa: E402
 
 VER = os.path.join(HERE, "examples", "num_slot", "chars_yue_test_800.jsonl")
+PARA = os.path.join(HERE, "examples", "num_slot", "record_select_paraphrase_800.jsonl")
+HOLD = os.path.join(HERE, "examples", "num_slot", "record_select_holdout_60.jsonl")
+HOLD2 = os.path.join(HERE, "examples", "num_slot", "record_select_holdout2_60.jsonl")
 CFG = os.path.join(HERE, "examples", "service_configs_span_tasks.json")
 
 
@@ -80,6 +83,45 @@ class RealSelectionAuditTest(unittest.TestCase):
             rep = json.load(open(js, encoding="utf-8"))
             self.assertEqual(rep["agreement"], 1.0)
             self.assertIn("record selection", open(html, encoding="utf-8").read().lower())
+
+
+class ParaphraseSurfaceTest(unittest.TestCase):
+    """Paraphrased instructions: the keyword stage has to resolve them, and must never pick the WRONG record.
+
+    Honesty note kept in the test itself: dev_paraphrase_800 is the surface bank the keyword stage was written against
+    (in-sample); holdout_60 first measured .600 coverage BEFORE generalisation - every miss was an abstention, none was a
+    wrong pick. A truly clean estimate needs third-party instructions.
+    """
+
+    def test_keyword_variants_resolve(self):
+        ctx = ["第81版｜塔有8層樓高。", "第97版｜塔有9層樓高。"]
+        for q in ("用最新版本核對。", "揀版本號最大嗰份。", "版本數字大嗰份先算。", "請以較高版本號為準。",
+                  "採用版本編號高啲嗰份。", "要新嗰份，即係版本號大嗰份。"):
+            self.assertEqual(rs.select(q, ctx)["index"], 1, q)
+        pub = ["第60日發布｜甲。", "第39日發布｜乙。"]
+        for q in ("用最早公布嗰份。", "以最先出嘅版本為準。", "用最早發布日子嗰份。"):
+            self.assertEqual(rs.select(q, pub)["index"], 1, q)
+        appr = ["尚待審批｜舊。", "已通過審批｜新。"]
+        for q in ("用已經批准咗嗰個版本。", "以已核准嘅版本核對。", "揀通過咗審批嗰份記載。", "用已批核嗰份。"):
+            self.assertEqual(rs.select(q, appr)["index"], 1, q)
+        grp = ["第61組｜甲。", "第42組｜乙。"]
+        for q in ("呢次要睇第42組嗰份。", "請以組42嘅記載做準。", "睇組42嘅資料。"):
+            self.assertEqual(rs.select(q, grp)["index"], 1, q)
+        rng = ["適用編號1至31｜丁。", "適用編號32至84｜丙。"]
+        for q in ("淨係睇適用編號包括42嗰份。", "適用範圍有42嘅嗰份。", "核對 42 號涵蓋嘅版本。"):
+            self.assertEqual(rs.select(q, rng)["index"], 1, q)
+
+    def test_paraphrase_sets_are_fully_covered_and_never_wrong(self):
+        for path, min_cov in ((PARA, 0.99), (HOLD, 0.99), (HOLD2, 0.99)):
+            rep = rs.audit(rs.load(path))
+            self.assertGreaterEqual(rep["coverage"], min_cov, path)
+            self.assertEqual(rep["agreement"], 1.0, path)   # the safety property: no wrong pick, ever
+            self.assertGreater(rep["mean_diff_f1_selected"], 0.7, path)
+            self.assertLess(rep["mean_diff_f1_alternative"], 0.05, path)
+
+    def test_the_original_templates_still_match_exactly(self):
+        rep = rs.audit(rs.load(VER))
+        self.assertEqual((rep["coverage"], rep["agreement"]), (1.0, 1.0))
 
 
 class PreselectIntegrationTest(unittest.TestCase):

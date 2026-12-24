@@ -1077,6 +1077,17 @@ def main():
           f"diffF1 sel={_sel['mean_diff_f1_selected']} alt={_sel['mean_diff_f1_alternative']} "
           f"| preselect e2e f1={_rep['f1']} fa={_rep['row_false_alarm_neg']}")
 
+    _base2 = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "examples", "num_slot")
+    _para = _rsel.audit(_rsel.load(os.path.join(_base2, "record_select_paraphrase_800.jsonl")))
+    _h1 = _rsel.audit(_rsel.load(os.path.join(_base2, "record_select_holdout_60.jsonl")))
+    _h2 = _rsel.audit(_rsel.load(os.path.join(_base2, "record_select_holdout2_60.jsonl")))
+    for _n, _p in (("paraphrase", _para), ("holdout", _h1), ("holdout2", _h2)):
+        assert _p["coverage"] >= 0.99, (_n, _p["coverage"])
+        assert _p["agreement"] == 1.0, (_n, _p["agreement"])      # never pick the wrong record
+        assert _p["mean_diff_f1_selected"] > 0.7, (_n, _p["mean_diff_f1_selected"])
+    print(f"PASS record_select paraphrases cov={_para['coverage']}/{_h1['coverage']}/{_h2['coverage']} "
+          f"agreement=1.0 all | diffF1 {_para['mean_diff_f1_selected']}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 
