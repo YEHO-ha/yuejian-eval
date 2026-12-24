@@ -13,10 +13,12 @@ import sys
 LABELS = ("supports", "refutes", "insufficient")
 
 
-def load(p):
+def load(p, gold_map=None):
     # Accept BOTH decoded rows {id,predicted,gold} and raw model probability dumps {id,order,probs,gold?}.
     # Probability rows are decoded (argmax) via preds_normalize so a model's raw output can feed a
     # version regression without a hand-written conversion. Already-decoded rows pass through unchanged.
+    # Also accept a workbench run row {id,status,relation,...} (as produced by real_backend_check): a
+    # completed row's `relation` is used as `predicted`; gold is filled from `gold_map` (--samples).
     try:  # installed package / source checkout
         from .preds_normalize import decode_row
     except ImportError:
@@ -32,8 +34,27 @@ def load(p):
             r = json.loads(x)
             if r.get("predicted") is None and r.get("order") and r.get("probs"):
                 r = decode_row(r)
+            if r.get("predicted") is None and r.get("relation") and r.get("status", "completed") == "completed":
+                r = dict(r)
+                r["predicted"] = r["relation"]
+            if gold_map is not None and not r.get("gold") and r.get("id") in gold_map:
+                r = dict(r)
+                r["gold"] = gold_map[r["id"]]
             rows[r["id"]] = r
     return rows
+
+
+def load_gold_samples(path):
+    """Read gold relations from a workbench samples file: {id, reference:{relation}} -> {id: relation}."""
+    gold = {}
+    with open(path, encoding="utf-8-sig") as fh:
+        for x in fh:
+            if not x.strip():
+                continue
+            r = json.loads(x)
+            ref = r.get("reference") or {}
+            gold[r["id"]] = ref.get("relation") or r.get("gold") or r.get("expected")
+    return gold
 
 
 def macro(rows):
@@ -95,12 +116,15 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="Version-regression comparison of two prediction runs.")
     ap.add_argument("--base", required=True)
     ap.add_argument("--new", required=True)
+    ap.add_argument("--samples", default=None,
+                    help="workbench samples file to supply gold when the preds are run rows {id,status,relation}")
     ap.add_argument("--out")
     ap.add_argument("--tol", type=float, default=0.0, help="max allowed accuracy drop")
     ap.add_argument("--allow-partial", action="store_true",
                     help="compare even when the two runs do not cover the same ids (deltas are then not comparable)")
     a = ap.parse_args(argv)
-    base, new = load(a.base), load(a.new)
+    gold_map = load_gold_samples(a.samples) if a.samples else None
+    base, new = load(a.base, gold_map), load(a.new, gold_map)
     rep = compare(base, new)
     print(json.dumps(rep, ensure_ascii=False, indent=2))
     if a.out:
