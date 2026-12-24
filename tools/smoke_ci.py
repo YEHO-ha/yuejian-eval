@@ -1008,6 +1008,22 @@ def main():
           f"| thr={_thr['thr']} plateau={_thr['plateau_lo']}-{_thr['plateau_hi']} "
           f"| mis f1 {_a['f1']} (T=1 {_b['f1']}) | recall@0.9 T*{_hi['recall']} vs T1 {_hi1['recall']}")
 
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+    import slot_num as _sn
+    _np = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                       "examples", "num_slot", "yue_misattr_870.jsonl")
+    _rows = _sn.load(_np)
+    _au = _sn.audit(_rows, "surface")
+    assert len(_rows) == 870 and _au["n_pos"] == 435, (len(_rows), _au["n_pos"])
+    assert _au["f1"] >= 0.99 and _au["row_detect_pos"] >= 0.99, _au
+    assert _au["row_false_alarm_neg"] == 0.0, _au
+    _av = _sn.audit(_rows, "value")
+    assert _av["f1"] >= 0.98 and _av["f1"] <= _au["f1"] + 1e-9, (_av["f1"], _au["f1"])
+    assert _sn.mismatch_spans("喺1989年", "喺1992年") == [(1, 5)]
+    assert _sn.mismatch_spans("喺1992年", "喺一九九二年", mode="value") == []
+    print(f"PASS slot_num surface f1={_au['f1']} P={_au['precision']} R={_au['recall']} "
+          f"row_detect={_au['row_detect_pos']} fa_neg={_au['row_false_alarm_neg']} | value f1={_av['f1']}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

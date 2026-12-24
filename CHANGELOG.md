@@ -2,6 +2,25 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.17
+
+### Deterministic numeric slot-consistency detector (`tools/slot_num.py`)
+- Extracts numerals from an answer and its evidence (Arabic, Chinese numerals incl. year digit strings, percentages, unit
+  suffixes) and returns the **character spans** of answer numbers the evidence does not support - a span, not a flag.
+- Measured on the real Cantonese numeric-misattribution set (`examples/num_slot/yue_misattr_870.jsonl`, 435 swapped-number
+  rows + 435 clean): char **P .9862 / R 1.0 / F1 .9931**, row detection **1.0**, **false alarm 0.0%** on the clean rows.
+  Value matching (accepting a different surface with the same value) gives F1 .9927 - no better, and it can mask a real
+  swap when the value appears elsewhere as an ordinal.
+- **Gating is mandatory and measured**: on a version-check subset (answers legitimately contain numbers the evidence
+  lacks) the detector fires on **80.6%** of clean rows (F1 .3358); under a form stress test (evidence rewritten with
+  Chinese numerals) F1 drops to .9238 with **14.0%** false alarms. Both numbers are in the module docstring, the README row
+  and the tests - this tool is a high-precision detector for "same statement, different number", never a general verdict.
+- Why it matters scientifically: on that sub-task this deterministic check (F1 .9931) is far above our best trained span
+  model (char F1 .7091 at threshold .5), which says the sub-task is a slot-consistency construction - benchmark reports
+  must say that instead of quoting model F1 there.
+- 13 new tests (**650 total**) and a 71st smoke gate that asserts F1 >= .99, row detection >= .99, zero false alarms, and
+  that value mode is not "better" than surface mode. — 2026-12-24
+
 ## 0.5.16
 
 ### Character-level calibration tool + a correction to the previous round's headline (`tools/span_calib.py`)

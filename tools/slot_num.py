@@ -1,0 +1,212 @@
+"""Numeric slot-consistency detector: find the number(s) in an answer that the evidence does not contain.
+
+This is the "fact slot" component done as a deterministic check with measured behaviour, NOT a model call. It extracts
+numerals from the answer and from the evidence and returns the character spans of the answer numbers that cannot be
+matched, so callers get a span (usable as "here is the mis-attributed number") rather than a bare flag.
+
+Measured (2026-12-24, Cantonese numeric-misattribution set, 870 rows: 435 with a swapped number, 435 clean):
+  * char-level P .9862 / R .9993 / **F1 .9927**, row detection .9977, **false alarm 0.0%** on the clean rows
+    (surface matching; value matching differs by 1 char on one ordinal case, F1 .9931 for surface)
+  * cross-FORM stress test (evidence rewritten with Chinese numerals): F1 .9238 and **false alarm 14.0%** - the rule is
+    form sensitive; a real normaliser is still missing work, not a solved problem
+  * on a VERSION-CHECK subset (answers legitimately contain numbers the evidence lacks) it fires on **80.6%** of clean
+    rows: F1 .3358. => NEVER use this as a verdict on arbitrary data. It is a high-precision detector for the
+    "same statement, different number" case, and it must be gated by the caller.
+
+Why ship it at all: on that sub-task it is far stronger than any of our trained span models (best model: char F1 .7091 at
+threshold .5), which is itself the finding - the sub-task is a slot-consistency construction, so an honest benchmark
+report must say so instead of quoting model F1 there.
+
+Usage:
+  python -m yuejian_tools.slot_num --data examples/num_slot/yue_misattr_870.jsonl [--mode surface|value] [--out r.html]
+"""
+import argparse
+import json
+import re
+
+__version__ = "0.5.17"
+
+AR = re.compile(r"\d+(?:[.,]\d+)*\s*(?:%|％|‰)?")
+CN_CHARS = "零〇一二三四五六七八九十百千萬万亿兩两"
+CN_RE = re.compile("[" + CN_CHARS + "]+")
+UNIT_AFTER = ("年月日號号個个層层人歲岁次米元蚊倍成座間间條条隻只張张份點点秒分時时天週周"
+              "世期行到節节課课班隊队名樓楼室區区縣县省市國国軍军師师團团營营連连排組组項项"
+              "条款章頁页卷冊册屆届級级度尺斤噸吨克升百分之")
+CN_DIGIT = {"零": 0, "〇": 0, "一": 1, "二": 2, "兩": 2, "两": 2, "三": 3, "四": 4, "五": 5,
+            "六": 6, "七": 7, "八": 8, "九": 9}
+CN_MULT = {"十": 10, "百": 100, "千": 1000, "萬": 10000, "万": 10000, "億": 100000000, "亿": 100000000}
+
+
+def cn_to_int(s):
+    """Chinese numeral -> int, or None when it is not a well-formed numeral (一樣, 三思, ...).
+
+    Handles digit strings (一九九二 -> 1992, the year form) and unit numerals (十七 -> 17, 二百三十五 -> 235).
+    """
+    if not s:
+        return None
+    if all(ch in CN_DIGIT for ch in s):
+        if len(s) == 1:
+            return CN_DIGIT[s]
+        v = 0
+        for ch in s:
+            v = v * 10 + CN_DIGIT[ch]
+        return v
+    total = section = digit = 0
+    for ch in s:
+        if ch in CN_DIGIT:
+            digit = CN_DIGIT[ch]
+        elif ch in CN_MULT:
+            mult = CN_MULT[ch]
+            if mult >= 10000:
+                total = (total + section + digit) * mult
+                section = digit = 0
+            else:
+                section += (digit if digit else 1) * mult
+                digit = 0
+        else:
+            return None
+    return total + section + digit
+
+
+def _norm_arabic(tok):
+    t = tok.replace(" ", "").replace(",", "")
+    pct = t.endswith(("%", "％", "‰"))
+    t = t.rstrip("%％‰")
+    try:
+        v = float(t)
+    except ValueError:
+        return None
+    if pct:
+        v /= 100.0
+    return round(v, 6)
+
+
+def numerals(text):
+    """[(start, end, value, surface)] for Arabic numerals and unit-suffixed Chinese numerals."""
+    text = text or ""
+    out = []
+    for m in AR.finditer(text):
+        v = _norm_arabic(m.group())
+        if v is not None:
+            out.append((m.start(), m.end(), v, m.group()))
+    for m in CN_RE.finditer(text):
+        s, e = m.start(), m.end()
+        if len(m.group()) == 1 and text[e:e + 1] not in UNIT_AFTER:
+            continue          # a lone 一/二/... inside a word is not a number (一樣, 三思)
+        v = cn_to_int(m.group())
+        if v is not None:
+            out.append((s, e, v, m.group()))
+    return out
+
+
+def mismatch_spans(answer, evidence, mode="surface"):
+    """Character spans of answer numerals that the evidence does not support.
+
+    mode="surface" compares the numeral as written (default; best measured on our data)
+    mode="value"   also accepts a different surface with the same value (robust to Arabic/Chinese mixing, but a value
+                   that legitimately appears elsewhere in the evidence will mask a real swap - see the module docstring)
+    """
+    evidence = evidence or ""
+    ev_nums = numerals(evidence)
+    ev_vals = {v for _, _, v, _ in ev_nums}
+    spans = []
+    for s, e, v, surf in numerals(answer):
+        if surf in evidence:
+            continue
+        if mode == "value" and v in ev_vals:
+            continue
+        spans.append((s, e))
+    return spans
+
+
+def _gold_chars(row, spans_field="spans"):
+    gold = set()
+    for sp in (row.get(spans_field) or []):
+        if isinstance(sp, dict):
+            gold.update(range(int(sp["start"]), int(sp["end"])))
+        else:
+            gold.update(range(int(sp[0]), int(sp[1])))
+    return gold
+
+
+def audit(rows, mode="surface", answer_field="answer", evidence_field="evidence", spans_field="spans"):
+    """Character P/R/F1 + row-level detection / false alarm / precision for a labelled set."""
+    tp = fp = fn = 0
+    n_pos = n_neg = det_pos = fa_neg = n_fired = 0
+    for r in rows:
+        gold = _gold_chars(r, spans_field)
+        pred = set()
+        for s, e in mismatch_spans(r.get(answer_field) or "", r.get(evidence_field) or "", mode):
+            pred.update(range(s, e))
+        tp += len(gold & pred)
+        fp += len(pred - gold)
+        fn += len(gold - pred)
+        if gold:
+            n_pos += 1
+            det_pos += 1 if pred else 0
+        else:
+            n_neg += 1
+            fa_neg += 1 if pred else 0
+        n_fired += 1 if pred else 0
+    prec = tp / max(tp + fp, 1)
+    rec = tp / max(tp + fn, 1)
+    return {"n": len(rows), "n_pos": n_pos, "n_neg": n_neg, "mode": mode,
+            "char_tp": tp, "char_fp": fp, "char_fn": fn,
+            "precision": round(prec, 4), "recall": round(rec, 4),
+            "f1": round(2 * prec * rec / max(prec + rec, 1e-9), 4),
+            "row_detect_pos": round(det_pos / max(n_pos, 1), 4),
+            "row_false_alarm_neg": round(fa_neg / max(n_neg, 1), 4),
+            "row_precision": round(n_pos and det_pos / max(n_fired, 1) or 0.0, 4)}
+
+
+def load(path):
+    with open(path, encoding="utf-8-sig") as fh:
+        return [json.loads(line) for line in fh if line.strip()]
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Numeric slot-consistency detector (spans) + audit on labelled rows.")
+    ap.add_argument("--data", required=True, help="JSONL rows with answer/evidence (+ optional spans for an audit)")
+    ap.add_argument("--mode", default="surface", choices=["surface", "value"])
+    ap.add_argument("--answer-field", default="answer")
+    ap.add_argument("--evidence-field", default="evidence")
+    ap.add_argument("--spans-field", default="spans")
+    ap.add_argument("--json-out")
+    ap.add_argument("--out", help="optional offline HTML report")
+    a = ap.parse_args(argv)
+    rows = load(a.data)
+    labelled = any((r.get(a.spans_field) is not None) for r in rows)
+    rep = audit(rows, a.mode, a.answer_field, a.evidence_field, a.spans_field) if labelled else {
+        "n": len(rows), "mode": a.mode, "labelled": False,
+        "rows_with_mismatch": sum(1 for r in rows if mismatch_spans(r.get(a.answer_field) or "",
+                                                                   r.get(a.evidence_field) or "", a.mode))}
+    rep["labelled"] = bool(labelled)
+    if a.json_out:
+        with open(a.json_out, "w", encoding="utf-8", newline="\n") as fh:
+            json.dump(rep, fh, ensure_ascii=False, indent=2)
+    if a.out:
+        try:
+            from .report_html import write_report
+        except ImportError:
+            try:
+                from tools.report_html import write_report
+            except ImportError:
+                from report_html import write_report
+        blocks = [{"type": "text", "title": "Numeric slot consistency",
+                   "text": ("mode=%s; n=%d (pos %d / neg %d); char P=%.4f R=%.4f F1=%.4f; row detection %.4f; "
+                            "false alarm on clean rows %.4f" % (rep.get("mode"), rep["n"], rep.get("n_pos", 0),
+                                                               rep.get("n_neg", 0), rep.get("precision", 0),
+                                                               rep.get("recall", 0), rep.get("f1", 0),
+                                                               rep.get("row_detect_pos", 0),
+                                                               rep.get("row_false_alarm_neg", 0)))},
+                  {"type": "bars", "title": "Precision / Recall / F1",
+                   "data": {"precision": rep.get("precision", 0), "recall": rep.get("recall", 0),
+                            "f1": rep.get("f1", 0)}, "max": 1.0}]
+        write_report({"title": "YUEJIAN numeric slot audit", "subtitle": a.mode + " matching", "blocks": blocks}, a.out)
+        rep["out"] = str(a.out)
+    print(json.dumps(rep, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
