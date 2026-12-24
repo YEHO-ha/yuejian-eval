@@ -67,6 +67,9 @@ def build_multi(rows, K, seed=17, cap=120):
                 c["text"] = c.get("text", "")[:cap]
                 evs.append(c)
         rng.shuffle(evs)
+        # reassign ids uniquely within the row so the output is a schema-valid samples file
+        # (the pool reuses ids like e0; duplicate evidence ids are rejected by the loader)
+        evs = [dict(e, id="e%d" % i) for i, e in enumerate(evs)]
         row = dict(r)
         row["evidence"] = evs
         out.append(row)

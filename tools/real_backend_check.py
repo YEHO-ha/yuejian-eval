@@ -82,12 +82,34 @@ def _close(a, b):
     return abs(float(a) - float(b)) <= 1e-6
 
 
-def run(samples_path, adapter, out_dir, include_text=False, limit=None):
+def reduce_evidence(sample, topk=1):
+    """Return a copy of sample whose evidence list is reduced to the top-k most claim-overlapping
+    passages (bigram Jaccard). This is the I09 evidence-select front end, applied at the service entry."""
+    ev = sample.get("evidence") or []
+    if len(ev) <= topk:
+        return sample
+    try:
+        from evidence_stress import jaccard
+    except ImportError:
+        try:
+            from tools.evidence_stress import jaccard
+        except ImportError:
+            from .evidence_stress import jaccard
+    claim = sample.get("answer", "")
+    ranked = sorted(ev, key=lambda e: (-jaccard(claim, e.get("text", "")), str(e.get("id"))))[:topk]
+    out = dict(sample)
+    out["evidence"] = ranked
+    return out
+
+
+def run(samples_path, adapter, out_dir, include_text=False, limit=None, evidence_select=False):
     import yuejian_eval as yje
     samples = yje.load(samples_path)
     if limit:
         keys = list(samples)[:limit]
         samples = {k: samples[k] for k in keys}
+    if evidence_select:
+        samples = {k: reduce_evidence(v) for k, v in samples.items()}
     predictions = {out["id"]: {k: v for k, v in out.items() if k != "id"}
                    for out in yje.infer(samples, adapter)}
     result = yje.summary(samples, predictions)
@@ -136,6 +158,8 @@ def main(argv=None):
     ap.add_argument("--max-length", type=int, default=256)
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--include-text", action="store_true")
+    ap.add_argument("--evidence-select", action="store_true",
+                    help="reduce each sample's evidence to the top-1 claim-overlapping passage before predict (I09)")
     args = ap.parse_args(argv)
 
     if bool(args.model_dir) == bool(args.stub):
@@ -151,7 +175,8 @@ def main(argv=None):
         adapter = LocalRelationAdapter(args.model_dir, label_order=order,
                                        max_length=args.max_length, device=args.device)
     verdict = run(args.samples, adapter, args.out_dir,
-                  include_text=args.include_text, limit=args.limit)
+                  include_text=args.include_text, limit=args.limit,
+                  evidence_select=args.evidence_select)
     print(json.dumps(verdict, ensure_ascii=False, indent=2))
     return 0 if verdict["match"] else 1
 
