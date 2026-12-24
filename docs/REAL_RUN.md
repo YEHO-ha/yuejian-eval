@@ -1,0 +1,93 @@
+# Real end-to-end run（安装 wheel + 真实权重 + 真实数据）
+
+本文记录**从 PyPI 式安装的 wheel**（而不是源码树）跑真实模型、真实数据的一次端到端，命令、输出与口径都照抄。
+目的：把"源码树里能跑"和"用户装完能跑"分开验证——0.5.25 正是被这一步抓出打包缺陷的（见 §1）。
+
+## 0. 环境与版本
+- wheel：`yuejian_eval-0.5.26-py3-none-any.whl`，**749270 B**，`sha256 66816bc9f748551d135146e03a1b9ca6daddd461db81f97b6951d4907c7ab53b`
+  （注意：wheel 内含构建时间戳，**同一源码两次构建 sha 不同**；比对时以文件体积 + `RECORD`/模块清单为准，不要以 sha 相等当唯一判据。）
+- 安装方式：`python3 -m pip install --no-index --no-deps --target <dir> <wheel>`（离线、不拉依赖；torch/transformers 由运行环境提供，属 `[ml]` 可选依赖）。
+- 机器：Linux 服务器，A10 GPU（CUDA），`torch`/`transformers` 来自项目运行库；**Python 3.10**。
+- 模型：`g05_canto_model_v4` 微调的三态关系模型 `g25_joint_s17`（DebertaV2，位置序 `[supports, refutes, insufficient]`）。
+- 数据：
+  - `examples/v6_canto/samples.jsonl` —— 123 条**真实粤语法律域**样本，带 `reference`（supports 47 / refutes 48 / insufficient 28）。
+  - `nat_tristate_dev2` 2800 条半自然三态样本（supports 800 / refutes 600 / insufficient 1400）。
+
+## 1. 这次跑出来的真问题（0.5.25 → 0.5.26）
+装完 0.5.25 立刻跑 `--model-dir` 就崩：
+
+```
+ModuleNotFoundError: No module named 'labels'
+  File ".../yuejian_tools/real_backend_check.py", line 147, in main
+    from labels import resolve_order
+```
+
+原因：`labels.py` 是根级模块，但 `pyproject.toml` 的 `[tool.setuptools] py-modules` 里**漏了它**。
+源码树里跑不出来——仓库根在 `sys.path` 上；只有**装成 wheel** 才暴露。这正是"真实端到端"不可替代的价值。
+
+修法与防回归：
+1. `py-modules` 补 `"labels"`；
+2. 新增打包守卫测试 `test_root_modules_imported_by_tools_are_packaged`：扫描 `tools/*.py` 的顶层 import，
+   凡是命中根级模块的文件，必须在 `py-modules` 里声明，否则测试直接失败（不再等用户装上才炸）。
+
+## 2. 运行命令（原样）
+```bash
+PKG=/tmp/yj_soft/wheelpkg26
+python3 -m pip install --no-index --no-deps --target $PKG yuejian_eval-0.5.26-py3-none-any.whl
+export PYTHONPATH=$PKG:/data/audio/yehaochuan/v84libs51:/data/audio/yehaochuan/v84libs
+export PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python TOKENIZERS_PARALLELISM=false
+export CUDA_VISIBLE_DEVICES=3
+
+python3 -c "import yuejian_eval as y; print(y.__version__)"          # -> 0.5.26
+
+# A) 走完整工具链：真实权重 → infer → 统一评测 → 独立重算校验 → 离线 HTML 报告
+python3 -m yuejian_tools.real_backend_check \
+    --samples v6_samples.jsonl \
+    --model-dir /data/audio/yehaochuan/v84work/g25_joint_s17 \
+    --device cuda --max-length 384 --out-dir /tmp/yj_soft/e2e_v6
+```
+
+## 3. 结果 A：123 条真实粤语样本（工具链自带独立重算）
+```json
+{
+  "samples": "v6_samples.jsonl",
+  "n": 123,
+  "completed": 123,
+  "coverage": 1.0,
+  "software_macro_f1": 0.7615504535147393,
+  "independent_macro_f1": 0.76155,
+  "independent_accuracy": 0.7642,
+  "per_class_match": true,
+  "match": true
+}
+```
+读法：`software_macro_f1` 是工作台自己算的，`independent_macro_f1` 是脚本**另写一遍**从 predictions 重算的；
+两者逐类一致（`per_class_match: true`）⇒ **软件指标本身被独立复现**，不是"脚本跑完就完事"。
+产物：`preds.jsonl` / `report.json` / `report.html`（单文件离线可读）。
+
+## 4. 结果 B：2800 条 dev2，跨口径一致性
+工作台样例 schema 要求 `reference.spans` 在 `refutes` 时非空，而 dev2 **没有金标 span**（凭空造 span 就是造假），
+所以这里刻意**不带 reference**：用工作台自己的 `infer` 出预测，再拿数据集 `gold` 列独立比对。
+
+```bash
+python3 mk_samples2.py     # dev2 -> 无 reference 的 samples（answer=claim, evidence 单条）
+python3 dev2_e2e.py        # 安装后的 wheel + 真实权重，maxlen 384
+# {"n": 2800, "completed": 2800, "accuracy": 0.8371, "macro_f1": 0.8079,
+#  "gold": {"supports": 800, "refutes": 600, "insufficient": 1400},
+#  "pred": {"supports": 578, "refutes": 649, "insufficient": 1573},
+#  "hit":  {"supports": 515, "refutes": 480, "insufficient": 1349}}
+```
+与科研侧同一模型、同一编码（premise=证据、hypothesis=claim、maxlen 384）的 `eval_mil.py` 结果 **.8364** 相比，
+差 **0.0007**（.8371 vs .8364），属分词/填充细节差异 ⇒ **科研评测脚本与出货轮子的口径一致**，两条线互证。
+
+## 5. 边界（不要读成"全面达标"）
+- 三态关系准确率 .76–.84 是**合成/半自然**数据上的数字，**不能**称为"超过原生大模型"或"粤语达标"；
+  `examples/v6_canto` 只有 123 条，单条差 = 0.81pp，不做显著性检验不下结论。
+- 位置序标签（`[supports, refutes, insufficient]`）是硬约束：`config.id2label` 在 g05v4 上是**陈旧的**，
+  必须显式传 `--label-order supports,refutes,insufficient`（工具默认即是）。
+- 包内**不含模型权重**，也不发起任何网络请求；本文的权重路径只是本机服务器上的实验产物。
+
+## 6. 复现要点
+1. 装 wheel（离线即可，核心零依赖；跑模型需 `pip install "yuejian-eval[ml]"` 或自备 torch/transformers）；
+2. 有真实三态模型 → 用 §2 的命令；没模型 → `--stub` 可验证管道（数字无意义，只验流程）；
+3. 报告的 `match: true` 才是"软件指标可信"的信号；只看到 `report.html` 生成**不算**通过。

@@ -106,6 +106,28 @@ class PackageContentTest(unittest.TestCase):
             covered = any(re.fullmatch(g.replace("*", "[^/]*").replace(".", r"\."), rel) for g in globs)
             self.assertTrue(covered, "not shipped by package-data: " + rel)
 
+    def test_root_modules_imported_by_tools_are_packaged(self):
+        """0.5.26: `labels` was absent from py-modules, so an *installed* wheel crashed with
+        ModuleNotFoundError while the source tree worked (repo root on sys.path). Every root
+        module a packaged tool imports must be declared, or the wheel is broken for users."""
+        _, text = _pyproject()
+        m = re.search(r"py-modules\s*=\s*\[(.*?)\]", text, re.S)
+        self.assertIsNotNone(m, "no py-modules list in pyproject")
+        declared = set(re.findall(r'"([^"]+)"', m.group(1)))
+        root_mods = {os.path.basename(p)[:-3] for p in glob.glob(os.path.join(HERE, "*.py"))}
+        root_mods = {n for n in root_mods if not n.startswith("test_")}
+        self.assertIn("labels", declared)
+        imported = set()
+        for path in glob.glob(os.path.join(HERE, "tools", "*.py")):
+            src = open(path, encoding="utf-8").read()
+            for mod in re.findall(r"(?m)^\s*(?:from|import)\s+([A-Za-z_][\w]*)", src):
+                if mod in root_mods:
+                    imported.add(mod)
+        self.assertTrue(imported, "no tool imports a root module? scan is broken")
+        missing = imported - declared
+        self.assertFalse(missing, "root modules imported by tools but missing from py-modules: %s"
+                         % sorted(missing))
+
     def test_tools_import_without_third_party(self):
         """A packaged tool must import cleanly on a machine with no ML stack installed."""
         import importlib

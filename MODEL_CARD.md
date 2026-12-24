@@ -3,7 +3,7 @@
 > Internal research model used by the YUEJIAN Eval workbench. **Controlled synthetic evaluation only. Not for automated truth adjudication.**
 
 ## 1. Overview
-- **Name / version**: YueJian v7 pairwise evidence-relation (workbench v0.5.25).
+- **Name / version**: YueJian v7 pairwise evidence-relation (workbench v0.5.26).
 - **Architecture**: two-stage binary decomposition over a multilingual encoder (base `mDeBERTa-v3-base-mnli-xnli`).
   - Stage-1: `insufficient` vs `has-evidence` (probs[1] = P(insufficient)).
   - Stage-2: `supports` vs `refutes` (given has-evidence).

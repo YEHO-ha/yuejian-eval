@@ -2,6 +2,16 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.26
+- **Packaging fix (found by a real install, not by tests):** `labels` was missing from
+  `[tool.setuptools] py-modules`, so an installed wheel could not resolve the label order and
+  `python -m yuejian_tools.real_backend_check --model-dir ...` died with `ModuleNotFoundError:
+  No module named 'labels'`. The source tree hid it because the repo root is on `sys.path`.
+- New packaging guard: every root module that a packaged tool imports must be listed in
+  `py-modules` (a missing one now fails the suite instead of waiting for a user install).
+- Adds a documented real end-to-end run (installed wheel + real tristate weights + real data,
+  `docs/REAL_RUN.md`).
+
 ## 0.5.25
 
 ### `api_backend`: plug any OpenAI-compatible model into the workbench (offline-testable)
