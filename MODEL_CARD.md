@@ -127,3 +127,22 @@ Rules:
 - Tristate-trained models (q15/g13) are effectively unusable for binary tasks (39% abstain).
 
 
+
+## 14. Span artefacts and their calibration status (V9 L24-L31) — read before quoting a span number
+
+Two Cantonese span sub-tasks ship as **separate artefacts on purpose**: L28/L29 measured that one weight cannot do both
+(with the row-level negative loss the numeric-misattribution subset misses 65% of gold spans).
+
+| Artefact | Sub-task | Character level | Row level | Operating point | What NOT to claim |
+|---|---|---|---|---|---|
+| `A-L0.10` (3-seed, 12000 steps) | version check / general localisation | ECE **.0004** already calibrated; T*=1.45 only lowers NLL .00239 -> .00197 (F1 unchanged) | max-char-prob is **saturated** (69% > .99) -> **do not calibrate**; raw argmax gives acc 1.000 on yue_test | conf .8 -> auto-archive 98.6% at 0 archived errors | no claim of natural Cantonese ability; yue_test/yue_fix are same-generator rows |
+| `L27` (3-seed, 12000 steps) | numeric misattribution | T*=0.30 is real: val NLL -70%, ECE .0068 -> .0007, yue_mis char F1 .7482 -> .8385 with the re-picked threshold, normal-char FPR halved | row score NOT saturated -> **Platt(a=2.92, b=-1.237)** fitted on group-disjoint val: argmax acc .6713 -> **.8874**, row ECE .2346 -> .0829 | conf .9 -> auto-archive 52.6% at .9716 accuracy (policy choice, no target-domain val exists) | not "calibrated on the target sub-task"; archived rows stay auditable |
+
+Rules that came out of the measurements (L30/L31):
+- **Pick the threshold AFTER temperature**, and pick it by best F1 on val — a "smallest threshold with normal-row FPR <= 5%"
+  rule degenerates to the grid floor because character FPR is already tiny.
+- **Check the saturation share first.** If > .99 share is large, a row-level temperature is not identifiable (val NLL just
+  decreases as T -> 0) and Platt only "wins" by fitting a separable set; use the character level instead.
+- **A multi-feature row head on frozen character models was falsified** (L31, 1 of 18 configs passed a pre-declared bar and
+  only as a trade-off; on the misattr artefact best .7115 vs Platt .8862 because a separable in-domain val teaches an
+  arbitrary threshold). A real row head needs target-sub-task labels — that is a data gap, not a model-class gap.
