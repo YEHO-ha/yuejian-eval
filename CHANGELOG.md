@@ -2,6 +2,23 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.31 — 2026-12-24
+
+`tools/abstain_audit.py`: did a three-class gain come from learning to abstain?
+
+- Reports **two views of the same rows**: `three_class` (argmax, what deployment sees) and `two_way`
+  (abstention removed: gold-supports/refutes rows only, renormalised over those two classes).  A macro-F1 rise
+  bought purely by predicting `insufficient` cannot hide a rotting two-way skill in this report.
+- `--baseline old.jsonl` adds a paired McNemar (exact binomial, two-sided) on **both** views, so gains/losses are
+  judged on the same items rather than on two independent rates.
+- `--fail-on-two-way-drop PP` exits 1 only when the two-way drop exceeds PP points **and** p<0.05 - no gate on noise.
+- Tests: 10 cases (the inflation pattern above, renormalisation, insufficient-gold exclusion, per-class F1,
+  rows without probs skipped, gate fires / does not fire, out file, bad input).  Smoke gate 81.
+
+Real check (123 real Cantonese, base vs g25s4500, the L49 dumps): three-class .6437 -> .8107 (paired b=12/c=23,
+p=.0895); two-way .8842 -> .8316 (delta -5.26pp, b=8/c=3, **p=.2266**) - i.e. the gain is not a trade of two-way
+skill for abstention, and the tool refuses to call the small-set drop significant.
+
 ## 0.5.30 — 2026-12-24
 
 `tools/contamination_audit.py`: train-vs-evaluation overlap, reported in four independent tiers.

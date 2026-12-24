@@ -1151,6 +1151,14 @@ def main():
     assert _ca_clean["exact_claim_hits_total"] == 0
     print(f"PASS contamination_audit self-overlap={_rep['flagged_rate']:.2f} tiers={sorted(_rep['flags'])}")
 
+    import abstain_audit as _aa
+    _aa_rows = list(_load_jsonl(EXH / "probs.jsonl"))
+    _aa = _aa.audit(_aa_rows, _aa_rows)
+    assert _aa["three_class"]["n"] > 0 and _aa["two_way"]["n"] > 0, (_aa["three_class"]["n"], _aa["two_way"]["n"])
+    assert _aa["paired"]["two_way"]["p"] >= 0.99 and _aa["two_way"]["delta_vs_baseline"] == 0.0, _aa["paired"]
+    print(f"PASS abstain_audit 3c={_aa['three_class']['macro_f1']:.3f} "
+          f"2way n={_aa['two_way']['n']} acc={_aa['two_way']['acc']:.3f}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

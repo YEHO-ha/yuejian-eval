@@ -165,3 +165,23 @@ python -m yuejian_tools.contamination_audit --train g25_train.jsonl \
 
 删掉命中行重算（3 seed 合并）：所有指标变动 ≤ 0.14pp，1500→4500 仍 +1.50pp p<1e-4、4500→6000 仍 +0.23pp p=.238。
 工具同时把“只能做文本级、不能捕‘同页不同句’”写在输出里，不让人误以为它保证了无泄漏。
+
+## 11. 0.5.31：`abstain_audit` — 三类判准的涨幅是不是“学会了弃权”？
+三态里多一个 `insufficient` 动作，就多一个坑：macro-F1 可以只因为模型开始弃权而上升，而原来的
+supports/refutes 判别力可能在悄悄退化。所以同一批行同时给两个视图：`three_class`
+（部署看到的）和 `two_way`（去掉弃权，只在 gold=supports/refutes 的行上把两类概率重新归一化）。
+
+```
+python -m yuejian_tools.abstain_audit --probs new.jsonl --baseline old.jsonl \
+    --fail-on-two-way-drop 2.0 --out audit.json
+```
+
+真实运行（123 条真实粤语，base vs g25s4500，即 L49 的 probs dump）：
+
+| 视图 | base | g25s4500 | 配对 McNemar |
+|---|---|---|---|
+| three_class macro-F1 | .6437 | **.8107** | b=12 / c=23，**p=.0895** |
+| two_way acc（去弃权） | **.8842** | .8316 | b=8 / c=3，**p=.2266** |
+
+结论：增益不是“用两类判别力换三类”（两类下降 -5.26pp 但 p=.2266，不显著），且小集上的
++16.7pp 也不显著（p=.0895）——工具宁愿两边都不显著，也不把小集差异当结论。

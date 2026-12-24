@@ -4,7 +4,7 @@ Evaluate evidence-grounded answers in English, Chinese and Cantonese. The projec
 
 粤鉴 AI 面向知识库问答开发者。我们希望让开发者能从一条可疑回答追溯到原始证据，检查模型标出的字符，并看清误报、漏报和未完成的样本。
 
-**v0.5.30 · 离线评测工作台**  Python 3.10+，核心运行时仅用标准库（模型后端另需 torch/transformers）。可审计数据、导入外部预测、计算指标、做校准/选择性诊断、跑证据压力测试与版本回归、以配置驱动的方式对服务阈值做 fail-closed 上线闸门、校验文档指标可复现，并生成可离线阅读的单文件 HTML 报告/交互工作台。**包内不含内置模型，也不发起任何网络请求。**
+**v0.5.31 · 离线评测工作台**  Python 3.10+，核心运行时仅用标准库（模型后端另需 torch/transformers）。可审计数据、导入外部预测、计算指标、做校准/选择性诊断、跑证据压力测试与版本回归、以配置驱动的方式对服务阈值做 fail-closed 上线闸门、校验文档指标可复现，并生成可离线阅读的单文件 HTML 报告/交互工作台。**包内不含内置模型，也不发起任何网络请求。**
 
 Audit JSONL, score external predictions and compare two runs locally. The demo predictions are synthetic. No model runs in this package.
 
@@ -248,6 +248,10 @@ Real measured evidence for all of the above lives in [docs/CASE_STUDIES.md](docs
 | `build_showcase.py` | **N 模型一览记分卡（离线 HTML）**：`--model NAME=probs.jsonl`（可重复，N 个模型）+ `--data --by domain --mode` → 自包含离线 HTML：绝对指标表（acc 带 bootstrap 95% CI / macro-F1 / 自动归档覆盖与准确率）+ accuracy 条形 + 按域分层；旧 `--results` legacy 模式保留。 |
 | `gate_fit.py` | **自动归档闸门按工件拟合**（`conf>=` / `margin>=`）：`fit` 在「归档精度≥目标（默认 .95）」下最大化覆盖，每个 probs 文件拟合自己的闸门；`check` 用显式闸门打分、不达标 **exit 1**（可挂 CI）；`compare` 量化「换工件不重拟合」的坑——B 套用 A 的闸门 vs 各自拟合，出现「覆盖升高但归档精度下降」即判 `refit required`。无 gold 的行计入跳过、不当作错。实测：dev2 上 g25（1500 步）拟合 `conf≥.86 & margin≥.80`（覆盖 .543 / 归档精度 .950），g25s4500 拟合 `conf≥.95 & margin≥.00`（.521 / .955）；把新工件塞进旧闸门会归档 70.1% 但只有 .924。 |
 | `contamination_audit.py` | **训练集与评测集重叠审计**（四个独立层级）：`exact_claim`（卫险）/
+| `abstain_audit.py` | **弃权增益审计**：同一批行同时报 `three_class`（argmax，上线看到的）与
+`two_way`（去掉弃权：只看 gold=supports/refutes 的行、在这两类上重新归一化取 argmax），防止“macro-F1 涨了
+其实只是学会了弃权”。`--baseline` 对两个视图各做配对 McNemar；
+`--fail-on-two-way-drop PP` 仅在两类能力下降超过 PP 且 p<0.05 时 ​exit 1。 |
 `exact_pair`/`exact_evidence`（去掉所有空白后逐字相同，中文语料只差空格也能抓）/`near_dup_*（≥阈值的 12 字符 n-gram
 共享，只算提示）。支持评测 dump（claim/evidence）与样本文件（question/answer + 证据 list）两种 schema；
 `--fail-on exact_claim` 命中即 **exit 1**，可以拒绝发布一个“答案在训练集里”的数字。实测 28,235 行训练集对
