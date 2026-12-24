@@ -125,6 +125,12 @@ Real numbers from the V9 study (single seed, probs produced by the research side
 | 中文二分类 g17 test (n=1266) | binary | conf≥.90 | 1.0 | .8831 | 87.1% | 91.8% | 163 |
 | **粤语 legal g18 (n=258)** | argmax | **conf≥.95** | **0.7** | .9186 | **72.9%** | **99.5%** | **70** |
 | 粤语 legal g18, same rows | argmax | conf≥.90 | 1.0 | .9186 | 65.5% | 100% | 89 |
+| 中文三态 **g25s4500** dev2 (n=2800×3seed) | argmax | **conf≥.95 & margin≥.00** | 1.0 | .8444 | 52.1% | **95.5%** | 4026 |
+| 中文三态 **g25s4500** n03_v2b (n=600×3seed) | argmax | conf≥.95 & margin≥.00 | 1.0 | .8061 | 54.0% | **92.5%** | 828 |
+| **粤语真实 123 条 (g25s4500)** | argmax | **conf≥.95 & margin≥.00** | 1.0 | **.8076** | 56.1% | **92.8%** | 54 |
+| 粤语真实 123 条 (g25 1500), same rows | argmax | conf≥.90 & margin≥.50 | 1.0 | .7819 | 47.2% | 89.7% | 65 |
+
+**Arm A note (L47).** Upgrading arm A from the 1500-step artifact to `g25s4500_s17` is *not* a drop-in swap: the better-trained model is more confident, so under the old `conf≥.90 & margin≥.50` gate it auto-archived 48%→67% of dev2 while archived accuracy fell **.9632→.9284** — a silent change of operating point. The gate was refitted **per artifact** (declared rule: maximise coverage subject to archived accuracy ≥ .95, fitted on dev2, verified on two holdouts), giving `conf≥.95 & margin≥.00` for g25s4500. On the 123 real Cantonese items the new artifact is +2.57pp macro-F1 (.7819±.0185 → .8076±.0034) and +2.6pp archived accuracy at comparable coverage — but that 123-item delta is **not significant on its own** (McNemar p=.109); the significance rests on dev2. The old configuration stays available as A_legacy.
 
 **Why the temperature matters, and why only for Cantonese.** The Cantonese legal checker is
 *systematically under-confident*: its top-1 probability never exceeded **.9265** on that set (p99 .9256),
