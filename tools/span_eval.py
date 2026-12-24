@@ -15,15 +15,18 @@ Usage:
 """
 import argparse
 import json
+import os
+import sys
 
 try:  # installed package
     from .span_backend import char_span_prf, load_preds
     from .report_html import write_report
 except ImportError:  # source checkout / unittest
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # repo root (span_backend lives there)
     try:
         from tools.span_backend import char_span_prf, load_preds
         from tools.report_html import write_report
-    except ImportError:  # direct script
+    except ImportError:  # direct script with the repo root already importable
         from span_backend import char_span_prf, load_preds
         from report_html import write_report
 

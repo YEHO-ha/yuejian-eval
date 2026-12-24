@@ -3,7 +3,7 @@
 > Internal research model used by the YUEJIAN Eval workbench. **Controlled synthetic evaluation only. Not for automated truth adjudication.**
 
 ## 1. Overview
-- **Name / version**: YueJian v7 pairwise evidence-relation (workbench v0.5.15).
+- **Name / version**: YueJian v7 pairwise evidence-relation (workbench v0.5.16).
 - **Architecture**: two-stage binary decomposition over a multilingual encoder (base `mDeBERTa-v3-base-mnli-xnli`).
   - Stage-1: `insufficient` vs `has-evidence` (probs[1] = P(insufficient)).
   - Stage-2: `supports` vs `refutes` (given has-evidence).
@@ -136,11 +136,16 @@ Two Cantonese span sub-tasks ship as **separate artefacts on purpose**: L28/L29 
 | Artefact | Sub-task | Character level | Row level | Operating point | What NOT to claim |
 |---|---|---|---|---|---|
 | `A-L0.10` (3-seed, 12000 steps) | version check / general localisation | ECE **.0004** already calibrated; T*=1.45 only lowers NLL .00239 -> .00197 (F1 unchanged) | max-char-prob is **saturated** (69% > .99) -> **do not calibrate**; raw argmax gives acc 1.000 on yue_test | conf .8 -> auto-archive 98.6% at 0 archived errors | no claim of natural Cantonese ability; yue_test/yue_fix are same-generator rows |
-| `L27` (3-seed, 12000 steps) | numeric misattribution | T*=0.30 is real: val NLL -70%, ECE .0068 -> .0007, yue_mis char F1 .7482 -> .8385 with the re-picked threshold, normal-char FPR halved | row score NOT saturated -> **Platt(a=2.92, b=-1.237)** fitted on group-disjoint val: argmax acc .6713 -> **.8874**, row ECE .2346 -> .0829 | conf .9 -> auto-archive 52.6% at .9716 accuracy (policy choice, no target-domain val exists) | not "calibrated on the target sub-task"; archived rows stay auditable |
+| `L27` (3-seed, 12000 steps) | numeric misattribution | T*=0.30 cuts char NLL .00848 -> .00254 and char ECE .0068 -> .0007 (real). **It does NOT raise char F1 at a stable threshold**: at thr .5 char F1 is .7091 with and without the temperature (an earlier `+9pp` came from an unstable argmax threshold and is withdrawn). What it buys is usable HIGH thresholds: at thr .9, T=1 recall collapses (.078) while T=0.30 keeps .81 | row score NOT saturated -> **Platt(a=2.92, b=-1.237)** fitted on group-disjoint val: argmax acc .6713 -> **.8874**, row ECE .2346 -> .0829 | conf .9 -> auto-archive 52.6% at .9716 accuracy (policy choice, no target-domain val exists) | not "calibrated on the target sub-task"; archived rows stay auditable; never quote char-F1 gains as a calibration result |
 
-Rules that came out of the measurements (L30/L31):
+Rules that came out of the measurements (L30/L31/L33):
 - **Pick the threshold AFTER temperature**, and pick it by best F1 on val — a "smallest threshold with normal-row FPR <= 5%"
   rule degenerates to the grid floor because character FPR is already tiny.
+- **When the validation F1 curve is a plateau the argmax is not reproducible** (ours spanned 86 of 97 thresholds; the argmax
+  landed on .05 in one run and .75 in another). Take the plateau point closest to 0.5 — the temperature fixed point — and
+  report the plateau width with any threshold you publish. This is why `span_calib.py` defaults to the plateau rule.
+- **Temperature fixes calibration, not F1.** AP is temperature-invariant by construction; at a sane fixed threshold char F1
+  barely moves. Do not sell a calibration change as a recognition gain — sell it as NLL/ECE plus usable high thresholds.
 - **Check the saturation share first.** If > .99 share is large, a row-level temperature is not identifiable (val NLL just
   decreases as T -> 0) and Platt only "wins" by fitting a separable set; use the character level instead.
 - **A multi-feature row head on frozen character models was falsified** (L31, 1 of 18 configs passed a pre-declared bar and

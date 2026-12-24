@@ -986,6 +986,28 @@ def main():
           f"| misattr platt acc={_ma['model_acc']} (raw {_raw['model_acc']}) auto={_ma['auto']['coverage']} "
           f"auto_acc={_ma['auto']['auto_acc']}")
 
+
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+    import span_calib as _scal
+    _val = _scal.load(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                   "examples", "span_char", "chars_val_slice.jsonl"))
+    _mis = _scal.load(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                   "examples", "span_char", "chars_yue_mis_slice.jsonl"))
+    _fit = _scal.fit_temperature(_val)
+    assert 0.2 <= _fit["T"] <= 0.6, _fit["T"]
+    assert _fit["nll_reduction"] > 0.4 and _fit["ece_T"] < _fit["ece_T1"], _fit
+    _thr = _scal.choose_threshold(_val, _fit["T"], criterion="f1")
+    assert _thr["plateau_flat"] and abs(_thr["thr"] - 0.5) <= 0.05, _thr
+    _a = _scal.evaluate(_mis, _fit["T"], _thr["thr"])
+    _b = _scal.evaluate(_mis, 1.0, _thr["thr"])
+    assert abs(_a["f1"] - _b["f1"]) < 0.02 and _a["f1"] >= 0.85, (_a["f1"], _b["f1"])
+    _hi = _scal.evaluate(_mis, _fit["T"], 0.9)
+    _hi1 = _scal.evaluate(_mis, 1.0, 0.9)
+    assert _hi["recall"] > _hi1["recall"] + 0.10, (_hi["recall"], _hi1["recall"])   # calibration buys usable high thresholds
+    print(f"PASS span_calib T*={_fit['T']} nll {_fit['nll_T1']}->{_fit['nll_T']} ece {_fit['ece_T1']}->{_fit['ece_T']} "
+          f"| thr={_thr['thr']} plateau={_thr['plateau_lo']}-{_thr['plateau_hi']} "
+          f"| mis f1 {_a['f1']} (T=1 {_b['f1']}) | recall@0.9 T*{_hi['recall']} vs T1 {_hi1['recall']}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

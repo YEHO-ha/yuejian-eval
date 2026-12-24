@@ -2,6 +2,31 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.16
+
+### Character-level calibration tool + a correction to the previous round's headline (`tools/span_calib.py`)
+- New `tools/span_calib.py`: fits a character-level temperature `T*` by minimising character BCE on labelled rows, then
+  **re-picks the threshold after scaling** and reports NLL/ECE/AP plus character P/R/F1 and normal-character FPR.
+  `--pred-out` emits span predictions ready for `span_eval.py`; `--out` renders an offline HTML report.
+- **Threshold rule = plateau rule (default).** Measured on the shipped real slice: the validation F1 curve is a plateau
+  spanning 86 of 97 candidate thresholds, so the plain argmax is *not reproducible* (it landed on .05 in one run and .75
+  in another). The tool therefore takes the plateau point **closest to 0.5** — the fixed point of temperature scaling —
+  and reports `plateau_lo/hi/n/flat` so a reader sees the ambiguity instead of trusting one number.
+- **Correction (self-audit prompted by that plateau finding):** last round's "character F1 .7482 -> .8385 on the
+  misattribution subset thanks to calibration" was largely an artifact of that unstable argmax threshold. Re-measured on
+  the FULL sets with a stable operating point (research L33): char F1 at threshold .5 is **.7091 with and without** the
+  temperature (yue_test .9975 both). What calibration genuinely buys is (a) NLL .00848 -> .00254 and ECE .0068 -> .0007
+  and (b) usable high-precision thresholds — at thr .9 the T=1 scores collapse (recall .078) while T=0.30 still selects
+  spans (recall .81). MODEL_CARD §14 and the research receipts are corrected; F1 must not be quoted as the calibration win.
+- Ships a **real** fixture (not synthetic): `examples/span_char/chars_{val,yue_mis}_slice.jsonl`, 400 rows each of genuine
+  L27 character scores (group-disjoint validation slice vs the harder sub-task).
+- 14 new tests (`test_span_calib.py`): temperature monotonicity/fixed point, misaligned-dump rejection, T recovery on
+  synthetic sharpened data, plateau rule, `to_preds` span merging, end-to-end `span_calib -> span_eval -> HTML`, CLI paths,
+  and the real-slice invariants (NLL/ECE improve, AP invariant, F1 at the plateau threshold does NOT improve, high
+  thresholds become usable). 70th smoke gate locks all of it.
+- `tools/span_eval.py`: script-mode import fallback now puts the repo root on `sys.path` (`python tools/span_eval.py` used
+  to fail with ModuleNotFoundError). — 2026-12-24
+
 ## 0.5.15
 
 ### Platt scaling for binary row scores (r338 software, from L30)
