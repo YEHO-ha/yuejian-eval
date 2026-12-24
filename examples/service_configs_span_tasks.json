@@ -1,0 +1,19 @@
+{
+  "_doc": "Per-sub-task span service policies for the Cantonese span artefacts. Every policy below is what the measurements support; see tools/span_service.py docstring and MODEL_CARD 14. Do not move a policy between sub-tasks: the same detector that scores .9952 on numeric misattribution scores 0 recall (silent) on a multi-version context, and the model that scores .99 on version check fires on 61.8% of clean rows on misattribution.",
+  "tasks": {
+    "num_misattr": {
+      "policy": "rule_then_model",
+      "scores": "examples/num_slot/chars_yue_mis_870.jsonl",
+      "gate": 0.95,
+      "thr": 0.5,
+      "note": "numeric slot rule first (F1 .9952, 0.0% clean-row false alarms); the L27 model only above gate .95, where it adds nothing - kept as a safety net for non-numeric rows, not as the primary detector."
+    },
+    "version_check": {
+      "policy": "model_only",
+      "scores": "examples/num_slot/chars_yue_test_800.jsonl",
+      "gate": 0.0,
+      "thr": 0.5,
+      "note": "the numeric slot rule is NOT usable here: with the full multi-version context it goes silent (0 recall), and only 13.4% of the changed spans are numeric at all. The A-L0.10 character model (which was trained for this sub-task) is the detector."
+    }
+  }
+}

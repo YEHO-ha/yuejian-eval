@@ -1040,6 +1040,26 @@ def main():
           f"| model-only f1={_rr['model_only_char']['f1']} | naive fallback f1={_naive['char']['f1']} "
           f"fa={_naive['row_false_alarm_neg']}")
 
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+    import span_service as _svc
+    _base = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "examples")
+    _cfg = _svc.load_config(os.path.join(_base, "service_configs_span_tasks.json"))
+    _mis = _svc.load(os.path.join(_base, "num_slot", "chars_yue_mis_870.jsonl"))
+    _ver = _svc.load(os.path.join(_base, "num_slot", "chars_yue_test_800.jsonl"))
+    _all = _svc.audit_all(_cfg, {"num_misattr": _mis, "version_check": _ver})
+    assert _all["n_tasks"] == 2 and _all["macro"]["f1"] >= 0.99, _all["macro"]
+    assert _all["macro"]["row_false_alarm_neg"] <= 0.01, _all["macro"]
+    assert _all["tasks"]["num_misattr"]["f1"] >= 0.99 and _all["tasks"]["num_misattr"]["row_false_alarm_neg"] == 0.0
+    assert _all["tasks"]["version_check"]["f1"] >= 0.99 and _all["tasks"]["version_check"]["row_false_alarm_neg"] == 0.0
+    _mo = _svc.audit_task(_mis, {"policy": "model_only", "scores": "x", "thr": 0.5})
+    assert _mo["row_false_alarm_neg"] > 0.5, _mo["row_false_alarm_neg"]   # model alone is unsafe HERE
+    _ro = _svc.audit_task(_ver, {"policy": "rule_only"})
+    assert _ro["recall"] < 0.5 and _ro["row_false_alarm_neg"] == 0.0, _ro  # rule alone is blind THERE
+    print(f"PASS span_service 2 tasks macro f1={_all['macro']['f1']} fa={_all['macro']['row_false_alarm_neg']} "
+          f"| mis {_all['tasks']['num_misattr']['f1']}/{_all['tasks']['num_misattr']['sources']} "
+          f"| ver {_all['tasks']['version_check']['f1']} | model-only-on-mis fa={_mo['row_false_alarm_neg']} "
+          f"| rule-only-on-ver recall={_ro['recall']}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

@@ -46,7 +46,7 @@ python -m yuejian_tools.aggregate_audit corpus.jsonl --model=local:/path/to/mode
 
 | Platform | Status |
 |---|---|
-| Windows 10/11, CPython 3.12, clean venv | verified: install + 661 tests + 72 smoke gates + **12-step** `verify_install` (added `ab_seeds_cli`) |
+| Windows 10/11, CPython 3.12, clean venv | verified: install + 670 tests + 73 smoke gates + **12-step** `verify_install` (added `ab_seeds_cli`) |
 | Linux (Ubuntu), CPython 3.10.12, `pip --target`, wheel `332138c5…` (704,389 B) | verified 2026-12-23: **portable 10/10 steps pass** (install / import_from_site / demo / check_examples / backend_cli 36@1.0 / preflight / lang_report / repro_audit / shortcut_auto / error_decomp) in a clean `/tmp` dir |
 | Windows portable flow, wheel `1c06988…` (709,285 B) | verified 2026-12-23: **portable 11/11 steps pass** incl. `ab_seeds` (arm×seed McNemar → n=40, Δ−30.0pp, verdict `significant`); `verify_install` 12/12 also pass with this wheel (rebuild-in-temp sha `4fb6c31…`, 709,285 B) |
 | macOS | **not verified** - no hardware in this project; the code is standard library, no compiled extensions |

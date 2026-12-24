@@ -2,6 +2,33 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.20
+
+### Per-sub-task span service + a withdrawn number of my own (`tools/span_service.py`)
+- New `tools/span_service.py`: one config declares a policy per sub-task (`rule_only` / `model_only` /
+  `rule_then_model` with `gate`/`thr`/`scores`), `--rows task=path` supplies rows, and the tool audits every task plus a
+  macro average, writing per-task predictions (with `source`) and an offline HTML card.
+- **Measured, same code, two policies:**
+
+  | sub-task | policy | char F1 | row detect | clean-row FA |
+  |---|---|---:|---:|---:|
+  | numeric misattribution (870) | rule_then_model (gate .95) | **.9952** | 1.0 | **0.0%** |
+  | version check (800) | model_only (A-L0.10 @thr .5) | **.9966** | 1.0 | **0.0%** |
+  | macro | - | **.9959** | 1.0 | **0.0%** |
+
+  Sources on the misattribution task: rule 435 / model 0 / abstain 435 - the gate keeps the model out, as measured.
+- **Correction: my "82.1% false alarms on a version-check subset" from 0.5.17 was wrong and is withdrawn.** It had been
+  measured with an **empty evidence string** (a harness bug). Measured properly on yue_test: with the real multi-version
+  context the rule is **silent** (recall 0, FA 0 - every number also appears in another version's record), and after
+  selecting the applicable record from the context it reaches **precision 1.0 / recall .134** with 0 false alarms (only
+  the numeric share of changes is catchable). So the rule is a harmless high-precision add-on there, never the detector -
+  which is exactly why the service config assigns `model_only` to that task.
+- Policy isolation is locked in tests and a 73rd smoke gate: `model_only` on misattribution really does inherit 61.8%
+  false alarms and `rule_only` on version check really does drop to .134 recall - policies are not portable.
+- Ships two real fixtures with evidence merged: `examples/num_slot/chars_yue_mis_870.jsonl` (L27) and
+  `examples/num_slot/chars_yue_test_800.jsonl` (A-L0.10), plus `examples/service_configs_span_tasks.json`.
+- 9 new tests (**670 total**). — 2026-12-24
+
 ## 0.5.19
 
 ### Rule-primary / model-gated span routing (`tools/span_route.py`) - and the number that motivated it
@@ -20,7 +47,8 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 - So `span_route.py` consumes the rule first and only asks the model when the rule is silent **and** the model's own row
   confidence >= gate (default .95); otherwise it abstains and labels the row `source: none`, so the caller can send it to a
   human instead of silently trusting a model. Measured: gate .90 -> FA 0.2%; gate .95 -> the model contributes nothing
-  (the honest finding, not a defect).
+  (the honest finding, not a defect). (0.5.20 adds tools/span_service.py, which declares these policies per sub-task in a
+  config and audits them together - see below.)
 - `--pred-out` emits pred jsonl with a `source` field, directly ingestible by `tools/span_eval.py`.
 - 8 new tests (**661 total**) and a 72nd smoke gate asserting the routed F1, zero false alarms, model-alone F1 < .75, and
   that the un-gated fallback really does inherit > 50% false alarms.
@@ -38,8 +66,10 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
   Value matching (accepting a different surface with the same value) gives F1 .9945 - no better, and it can mask a real
   swap when the value appears elsewhere as an ordinal.
 - **Gating is mandatory and measured**: on a version-check subset (answers legitimately contain numbers the evidence
-  lacks) the detector fires on **82.1%** of clean rows (F1 .3342); under a form stress test (evidence rewritten with
-  Chinese numerals) F1 drops to .9473 with **7.8%** false alarms. (0.5.18 refines the numeral normaliser: Arabic numbers
+  lacks) an earlier draft reported **82.1%** false alarms - **that was measured with an empty evidence string and is
+  withdrawn** (L36): with the real multi-version context the rule is silent (recall 0, FA 0) and after selecting the
+  applicable record it reaches precision 1.0 / recall .134 with 0 false alarms; under a form stress test (evidence
+  rewritten with Chinese numerals) F1 drops to .9473 with **7.8%** false alarms. (0.5.18 refines the numeral normaliser: Arabic numbers
   followed by 萬/千/百 now carry their multiplier as a VALUE while the span still covers only the digits, thousands
   separators are only accepted in \d{1,3}(,\d{3})+ form, and a bare 萬/千 is not a number. Surface F1 .9931 -> .9952 and
   cross-form false alarms 14.0% -> 7.8%.) Both numbers are in the module docstring, the README row

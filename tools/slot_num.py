@@ -9,8 +9,13 @@ Measured (2026-12-24, Cantonese numeric-misattribution set, 870 rows: 435 with a
     value matching (accepting a different surface with the same value, incl. 萬/千 multipliers) gives F1 .9945
   * cross-FORM stress test (evidence rewritten with Chinese numerals): F1 .9473 and **false alarm 7.8%** - the rule is
     still form sensitive; a fully form-agnostic normaliser remains unfinished work, not a solved problem
-  * on a VERSION-CHECK subset (answers legitimately contain numbers the evidence lacks) it fires on **82.1%** of clean
-    rows: F1 .3342. => NEVER use this as a verdict on arbitrary data. It is a high-precision detector for the
+  * CORRECTION (2026-12-24, L36): an earlier note claimed "82.1% false alarms on a version-check subset". That was
+    measured with an EMPTY evidence string, which is a bug in the harness, not a property of the rule. Measured properly
+    on yue_test (800 rows, 532 changed spans): with the full multi-version context the rule goes SILENT (recall 0, false
+    alarms 0 - every number also appears in some other version's record); after selecting the applicable record out of the
+    context it reaches **precision 1.0 / recall .134** (only the numeric share of changes is catchable), false alarms 0.
+    => On a version-check task this rule is a harmless high-precision add-on, never the detector; and the caller must
+    supply the applicable record, not the whole context. => NEVER use this as a verdict on arbitrary data. It is a high-precision detector for the
     "same statement, different number" case, and it must be gated by the caller.
 
 Why ship it at all: on that sub-task it is far stronger than any of our trained span models (best model: char F1 .7091 at
