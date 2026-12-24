@@ -1101,6 +1101,15 @@ def main():
     print(f"PASS pool_holdout 1000 unseen rows: model f1={_pm['f1']} fa={_pm['row_false_alarm_neg']} | rule "
           f"P={_pr['precision']} R={_pr['recall']} | rule_then_model {_pt['f1']} < model {_pm['f1']} | selector 1.0/1.0")
 
+    _cv = _svc.route_curve(_pool, {"policy": "model_only", "thr": 0.5})
+    assert len(_cv) == 6 and all(c["false_flag_share_of_clean"] == 0.0 for c in _cv), _cv
+    assert [c["detect"] for c in _cv] == sorted([c["detect"] for c in _cv], reverse=True), _cv
+    assert _cv[0]["auto_clean_miss"] < 0.01, _cv[0]
+    _dec = _svc.decisions(_pool, {"policy": "model_only", "thr": 0.5}, "version_check")
+    assert len(_dec) == 1000 and sum(1 for d in _dec if d["decision"] == "flagged") == 524, len(_dec)
+    print(f"PASS span_service curve 6 points, detect {_cv[0]['detect']}->{_cv[-1]['detect']}, false flags 0 throughout, "
+          f"auto-clean miss {_cv[0]['auto_clean_miss']}, decisions {len(_dec)}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

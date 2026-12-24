@@ -136,12 +136,17 @@ def audit_task(rows, task_cfg):
             "row_false_alarm_neg": round(fa / max(n_neg, 1), 4)}
 
 
-def audit_all(cfg, tables):
-    """tables: {task_name: rows}. Returns per-task metrics + a macro average over tasks that had labels."""
+def audit_all(cfg, tables, require_all=True):
+    """tables: {task_name: rows}. Returns per-task metrics + a macro average over tasks that had labels.
+
+    require_all=False lets a caller audit a single sub-task of a multi-task config (the CLI's --allow-partial)."""
     tasks = validate_config(cfg)
     missing = [t for t in tasks if t not in tables]
-    if missing:
+    if missing and require_all:
         raise ValueError("no rows supplied for task(s): %s" % missing)
+    if not tables:
+        raise ValueError("no rows supplied")
+    tasks = {k: v for k, v in tasks.items() if k in tables}
     per = {}
     for name in tasks:
         per[name] = audit_task(tables[name], tasks[name])
@@ -151,6 +156,42 @@ def audit_all(cfg, tables):
         for k in ("precision", "recall", "f1", "row_detect_pos", "row_false_alarm_neg"):
             macro[k] = round(sum(v[k] for v in rows_with_labels) / len(rows_with_labels), 4)
     return {"tasks": per, "macro": macro, "n_tasks": len(per)}
+
+
+def route_curve(rows, task_cfg, thresholds=(0.5, 0.7, 0.8, 0.9, 0.95, 0.99)):
+    """Operating curve for an operator: at each threshold, how much is auto-flagged, how much is skipped silently, and
+    what each decision costs. `auto_clean_miss` is the honest error of treating silence as "no contradiction"."""
+    out = []
+    for t in thresholds:
+        cfg = dict(task_cfg)
+        cfg["thr"] = float(t)
+        v = audit_task(rows, cfg)
+        n = v["n"]
+        out.append({"thr": float(t),
+                    "flagged": v["n_pos"] + v["n_neg"] - v["sources"]["none"],
+                    "flagged_share": round((n - v["sources"]["none"]) / max(n, 1), 4),
+                    "auto_clean_share": round(v["sources"]["none"] / max(n, 1), 4),
+                    "detect": v["row_detect_pos"],
+                    "auto_clean_miss": round(1.0 - v["row_detect_pos"], 4),
+                    "false_flag_share_of_clean": v["row_false_alarm_neg"],
+                    "char_f1": v["f1"], "char_precision": v["precision"], "char_recall": v["recall"]})
+    return out
+
+
+def decisions(rows, task_cfg, task_name="task"):
+    """Per-row operator decisions: flagged (report a finding) vs auto-clean (archive), with the provenance."""
+    out = []
+    for r in rows:
+        spans, src = serve_row(r, task_cfg)
+        ans = r.get("answer") or ""
+        scores = r.get("scores") or []
+        out.append({"id": r.get("id"), "task": task_name,
+                    "decision": "flagged" if spans else "auto_clean",
+                    "source": src,
+                    "row_conf": round(max(scores), 4) if scores else "",
+                    "spans_text": " | ".join(ans[s:e] for s, e in spans),
+                    "answer": ans})
+    return out
 
 
 def load(path):
@@ -171,6 +212,10 @@ def main(argv=None):
     ap.add_argument("--json-out")
     ap.add_argument("--out", help="optional offline HTML")
     ap.add_argument("--pred-out-dir", help="write <task>.pred.jsonl per task (ingestible by span_eval.py)")
+    ap.add_argument("--decisions-out", help="write decisions.csv (flagged vs auto_clean per row) for the tasks given")
+    ap.add_argument("--curve", action="store_true", help="also report the operating curve (flag share / detection / false flags)")
+    ap.add_argument("--allow-partial", action="store_true",
+                    help="audit only the tasks whose rows were supplied (config may declare more)")
     a = ap.parse_args(argv)
     cfg = load_config(a.config)
     tables = {}
@@ -179,7 +224,7 @@ def main(argv=None):
             raise SystemExit("--rows expects TASK=PATH, got %r" % spec)
         name, path = spec.split("=", 1)
         tables[name] = load(path)
-    rep = audit_all(cfg, tables)
+    rep = audit_all(cfg, tables, require_all=not a.allow_partial)
     if a.pred_out_dir:
         os.makedirs(a.pred_out_dir, exist_ok=True)
         tasks = cfg["tasks"]
@@ -195,6 +240,18 @@ def main(argv=None):
                                          "spans": [{"start": s, "end": e, "text": ans[s:e]} for s, e in spans]},
                                         ensure_ascii=False) + "\n")
             rep["tasks"][name]["pred_out"] = outp
+    if a.decisions_out:
+        import csv
+        tasks_c = cfg["tasks"]
+        with open(a.decisions_out, "w", encoding="utf-8", newline="") as fh:
+            wr = csv.DictWriter(fh, fieldnames=["task", "id", "decision", "source", "row_conf", "spans_text", "answer"])
+            wr.writeheader()
+            for name, rows in tables.items():
+                for d in decisions(rows, tasks_c[name], name):
+                    wr.writerow(d)
+        rep["decisions_out"] = a.decisions_out
+    if a.curve:
+        rep["curve"] = {name: route_curve(tables[name], cfg["tasks"][name]) for name in tables}
     if a.json_out:
         with open(a.json_out, "w", encoding="utf-8", newline="\n") as fh:
             json.dump(rep, fh, ensure_ascii=False, indent=2)

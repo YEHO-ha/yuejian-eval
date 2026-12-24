@@ -114,5 +114,54 @@ class ServiceAuditTest(unittest.TestCase):
             self.assertIn("span service", open(html, encoding="utf-8").read().lower())
 
 
+POOL = os.path.join(HERE, "examples", "num_slot", "pool_holdout_1k.jsonl")
+
+
+class OperatingCurveTest(unittest.TestCase):
+    """Operator view on the external 1,000-row slice: at each threshold, how much is auto-flagged vs auto-cleaned, and
+    what does treating silence as "no contradiction" actually cost."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.rows = ss.load(POOL)
+        cls.curve = ss.route_curve(cls.rows, {"policy": "model_only", "thr": 0.5})
+
+    def test_curve_is_monotone_and_false_flags_stay_zero(self):
+        detect = [c["detect"] for c in self.curve]
+        self.assertEqual(detect, sorted(detect, reverse=True))
+        for c in self.curve:
+            self.assertEqual(c["false_flag_share_of_clean"], 0.0, c["thr"])
+            self.assertGreaterEqual(c["detect"], 0.98, c["thr"])
+            self.assertAlmostEqual(c["flagged_share"] + c["auto_clean_share"], 1.0, places=4)
+
+    def test_auto_clean_miss_is_the_honest_error_of_silence(self):
+        for c in self.curve:
+            self.assertAlmostEqual(c["auto_clean_miss"], 1.0 - c["detect"], places=4)
+        self.assertLess(self.curve[0]["auto_clean_miss"], 0.01)   # thr .5 misses <1% of positives
+
+    def test_decisions_cover_every_row_and_carry_provenance(self):
+        dec = ss.decisions(self.rows, {"policy": "model_only", "thr": 0.5}, "version_check")
+        self.assertEqual(len(dec), 1000)
+        self.assertEqual(sum(1 for d in dec if d["decision"] == "flagged"), 524)
+        self.assertTrue(all(d["task"] == "version_check" and d["source"] in ("rule", "model", "none") for d in dec))
+        self.assertTrue(all(d["spans_text"] for d in dec if d["decision"] == "flagged"))
+
+    def test_cli_curve_and_decisions_csv(self):
+        with tempfile.TemporaryDirectory() as td:
+            js = os.path.join(td, "r.json")
+            csvp = os.path.join(td, "dec.csv")
+            proc = subprocess.run([sys.executable, os.path.join(HERE, "tools", "span_service.py"),
+                                   "--config", CFG, "--rows", "version_check=" + POOL, "--allow-partial",
+                                   "--curve", "--decisions-out", csvp, "--json-out", js],
+                                  capture_output=True, text=True, cwd=HERE)
+            self.assertEqual(proc.returncode, 0, proc.stderr[-1200:])
+            rep = json.load(open(js, encoding="utf-8"))
+            self.assertEqual(rep["n_tasks"], 1)
+            self.assertEqual(len(rep["curve"]["version_check"]), 6)
+            lines = open(csvp, encoding="utf-8").read().strip().splitlines()
+            self.assertEqual(len(lines), 1001)
+            self.assertTrue(lines[0].startswith("task,id,decision,source"))
+
+
 if __name__ == "__main__":
     unittest.main()

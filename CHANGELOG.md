@@ -2,6 +2,29 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.24
+
+### Operating curve + operator decisions (`span_service --curve / --decisions-out / --allow-partial`)
+- A service is not a metric: an operator needs to know, at a given threshold, **how much gets auto-flagged, how much gets
+  silently archived, and what silence costs**. `route_curve()` sweeps thresholds and reports
+  `flagged_share / auto_clean_share / detect / auto_clean_miss (=1-detect) / false_flag_share_of_clean / char F1`.
+- Measured on the external 8,000-row slice (4,000 positives, zero overlap with the eval sets):
+
+  | thr | flagged | row detection | **auto-clean miss** | false flags on clean rows | char F1 |
+  |---:|---:|---:|---:|---:|---:|
+  | .50 | 49.98% | .9995 | **0.05%** | 0.00% | .9960 |
+  | .90 | 49.71% | .9942 | 0.58% | 0.00% | .9919 |
+  | .99 | 49.44% | .9888 | 1.12% | 0.00% | .9881 |
+
+  **Zero false flags at every threshold on 4,000 clean rows**; the only error of the operating point is the auto-clean
+  miss, which is exactly `1 - detection` - so "silence = no contradiction" costs 0.05%-1.12% depending on the gate, and that
+  is now a number an operator can choose, not a footnote.
+- `--decisions-out` writes `decisions.csv` (task/id/decision/source/row_conf/spans_text/answer) - the human-facing artefact:
+  every row is either `flagged` (report the finding) or `auto_clean` (archive), each with provenance. `--allow-partial`
+  audits one sub-task of a multi-task config.
+- 4 new tests (**693 total**) + a 77th smoke gate (curve monotone, false flags zero at every point, auto-clean miss ==
+  1-detect, decisions cover all rows with provenance). — 2026-12-24
+
 ## 0.5.23
 
 ### External holdout: the assembled chain on 1,000 rows that never touched any previous experiment
