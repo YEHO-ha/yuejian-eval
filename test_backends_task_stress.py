@@ -206,6 +206,47 @@ class TaskStressTest(unittest.TestCase):
         self.assertAlmostEqual(out["per_task"]["qa"]["accuracy"], 0.5, places=4)
         self.assertEqual(out["per_task"]["table"]["accuracy"], 0.0)
 
+    def test_run_prefers_verdict_entry_point(self):
+        """Regression for 0.5.28: `task_stress run` crashed with a `kind: local_tristate` backend.
+
+        `backends.LocalClassificationBackend` exposes `predict(premise, hypothesis)` + `verdict(sample)`;
+        calling `predict(sample)` raised `TypeError: predict() missing 1 required positional argument`.
+        `ts.run` must route through `verdict` when the adapter has one.
+        """
+        class PairStyleBackend:
+            def __init__(self):
+                self.calls = []
+
+            def capabilities(self):
+                return {"relation": True}
+
+            def predict(self, premise, hypothesis):
+                self.calls.append((premise, hypothesis))
+                return "supports", [0.7, 0.2, 0.1], ["supports", "refutes", "insufficient"]
+
+            def verdict(self, sample):
+                rel, probs, order = self.predict(
+                    " ".join(e.get("text", "") for e in sample["evidence"]), sample["answer"])
+                return {"status": "completed", "relation": rel, "evidence_ids": [], "spans": [],
+                        "scores": probs, "order": order}
+
+        be = PairStyleBackend()
+        pairs = ts._load(self.PAIRS)[:2]
+        with tempfile.TemporaryDirectory() as td:
+            out = os.path.join(td, "preds.jsonl")
+            # patch build_backend so no model/torch is needed
+            original = bk.build_backend
+            bk.build_backend = lambda cfg: be
+            try:
+                rep = ts.run(pairs, {"kind": "local_tristate"}, out)
+            finally:
+                bk.build_backend = original
+            self.assertEqual((rep["n"], rep["completed"], rep["failed"]), (2, 2, 0))
+            rows = [json.loads(l) for l in open(out, encoding="utf-8")]
+            self.assertTrue(all(r["relation"] == "supports" for r in rows))
+            # evidence was space-joined, claim became the hypothesis
+            self.assertTrue(all(len(c) == 2 and c[0] and c[1] for c in be.calls))
+
     def test_run_with_command_backend_end_to_end(self):
         prog = _script(
             "import json,sys\n"

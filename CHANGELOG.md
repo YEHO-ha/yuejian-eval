@@ -2,6 +2,22 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.28 — 2026-12-24
+
+**真实使用中撞到的第二个集成崩溃：`task_stress run` 配 `kind: local_tristate` 后端直接 TypeError。**
+`backends.LocalClassificationBackend` 的入口是 `predict(premise, hypothesis)` + `verdict(sample)`，
+而 `tools/task_stress.py::run` 只写了 `be.predict(sample)` ⇒
+`TypeError: LocalClassificationBackend.predict() missing 1 required positional argument: 'hypothesis'`。
+也就是说：**文档里"用本地三态模型跑多源任务压力测试"这条路径，装完轮子根本跑不起来**（源码树里若用
+`local_backend` 的同名类则侥幸能跑，所以单测没抓到）。
+
+修法：`run` 走统一入口 `_predict(be, sample)`——适配器有 `verdict` 就用 `verdict(sample)`，
+否则回落到 `predict(sample)`（兼容 `local_backend` 的 sample 式接口）。
+回归测试 `test_run_prefers_verdict_entry_point` 用"只有 verdict 的 pair 式后端"锁死，防止再退回去。
+
+同轮：706→**707 单测 OK**、78 门 smoke 全过、`verify_install` 全绿；装 wheel 后用真实权重跑通
+120 对真实文本任务压力集与 42 对 W03 套件（gold/probe 两路），这是第一个能用本地模型跑通该路径的版本。
+
 ## 0.5.27 — 2026-12-24
 
 **真实使用中发现并修掉的输入健壮性缺陷：UTF-8 BOM。** 中文 Windows 上由 Excel / PowerShell `Set-Content` /

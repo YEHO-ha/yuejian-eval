@@ -130,6 +130,21 @@ def score(pairs, preds):
     return out
 
 
+def _predict(be, sample):
+    """Call whichever entry point the adapter exposes.
+
+    `local_backend.LocalClassificationBackend` takes a sample dict (`predict(sample)`), while
+    `backends.LocalClassificationBackend` takes a pair (`predict(premise, hypothesis)`) plus a
+    sample-shaped `verdict(sample)`. Calling `predict(sample)` on the latter raises
+    `TypeError: predict() missing 1 required positional argument: 'hypothesis'` -- a real crash hit
+    by `task_stress run` with a `kind: local_tristate` backend (fixed in 0.5.28).
+    """
+    verdict = getattr(be, "verdict", None)
+    if callable(verdict):
+        return verdict(sample)
+    return be.predict(sample)
+
+
 def run(pairs, backend, out_path):
     from backends import build_backend
     import importlib
@@ -139,7 +154,7 @@ def run(pairs, backend, out_path):
     for p in pairs:
         sample = {"id": p["id"], "question": p.get("question", ""), "answer": p["claim"],
                   "evidence": p["evidence"], "lang": p.get("lang"), "task": p.get("task")}
-        rec = be.predict(sample)
+        rec = _predict(be, sample)
         rec = dict(rec)
         rec["id"] = p["id"]
         rows.append(rec)

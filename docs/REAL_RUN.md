@@ -100,3 +100,19 @@ python3 dev2_e2e.py        # 安装后的 wheel + 真实权重，maxlen 384
 
 本轮触发点值得记一笔：把真实概率 dump 喂给 `tools/paired_test.py` 时，中文 Windows 导出的 JSONL 带 BOM，
 `encoding="utf-8"` 直接抛 `Unexpected UTF-8 BOM`，而文件在编辑器里完全正常。修法与守卫见 `test_bom_inputs.py`。
+
+## 8. 0.5.28：`task_stress run` 配本地三态模型（第一次真正跑通）
+0.5.27 及以前，`python -m yuejian_tools.task_stress run PAIRS --backend cfg --out preds`
+在 `kind: local_tristate` 下直接 `TypeError: predict() missing 1 required positional argument: 'hypothesis'`
+——文档写了这条路，装完轮子却跑不起来（源码树里若用 `local_backend` 的同名类会侥幸通过，所以单测没抓到）。
+0.5.28 改成统一入口（有 `verdict` 用 `verdict`，否则 `predict`），并加回归测试。
+
+实测（服务器，真实权重，GPU，max_length 384，600 对真实文本三形态）：
+
+| 模型 | 总体 acc | macro-F1 | qa_short | summary_para | table_kv |
+|---|---|---|---|---|---|
+| g25（1500 步） | .8050 | .8016 | .805 | .790 | .820 |
+| g25s4500 | .8167 | .8142 | .810 | .805 | .835 |
+
+配对复算：+1.17pp，McNemar p=.427，CI [-3.67,+1.33]pp；`power.py --n 600 --pi-d .095` 给的 MDE 是 3.75pp
+⇒ **本集不足以判定**，只能算方向一致。这是本轮最重要的一句诚实结论。
