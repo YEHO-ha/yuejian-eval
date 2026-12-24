@@ -1,0 +1,13 @@
+{
+  "name": "v9_multievidence",
+  "description": "Recommended profile for multi-evidence inputs: reduce to the top-1 claim-overlapping passage before verification (evidence-select, I09), because dumping N distractors is net-harm and selection recovers it.",
+  "backend": "stub-or-local",
+  "evidence_select": true,
+  "evidence_topk": 1,
+  "max_length": 384,
+  "label_order": "supports,refutes,insufficient",
+  "notes": [
+    "evidence_select is an explicit opt-in (default off); enable it only when inputs genuinely carry multiple evidence passages.",
+    "It is harm-prevention, not a capability gain: selection recovers multi-evidence collapse but cannot exceed the clean single-evidence ceiling (I10)."
+  ]
+}
