@@ -4,7 +4,7 @@ Evaluate evidence-grounded answers in English, Chinese and Cantonese. The projec
 
 粤鉴 AI 面向知识库问答开发者。我们希望让开发者能从一条可疑回答追溯到原始证据，检查模型标出的字符，并看清误报、漏报和未完成的样本。
 
-**v0.5.29 · 离线评测工作台**  Python 3.10+，核心运行时仅用标准库（模型后端另需 torch/transformers）。可审计数据、导入外部预测、计算指标、做校准/选择性诊断、跑证据压力测试与版本回归、以配置驱动的方式对服务阈值做 fail-closed 上线闸门、校验文档指标可复现，并生成可离线阅读的单文件 HTML 报告/交互工作台。**包内不含内置模型，也不发起任何网络请求。**
+**v0.5.30 · 离线评测工作台**  Python 3.10+，核心运行时仅用标准库（模型后端另需 torch/transformers）。可审计数据、导入外部预测、计算指标、做校准/选择性诊断、跑证据压力测试与版本回归、以配置驱动的方式对服务阈值做 fail-closed 上线闸门、校验文档指标可复现，并生成可离线阅读的单文件 HTML 报告/交互工作台。**包内不含内置模型，也不发起任何网络请求。**
 
 Audit JSONL, score external predictions and compare two runs locally. The demo predictions are synthetic. No model runs in this package.
 
@@ -247,6 +247,11 @@ Real measured evidence for all of the above lives in [docs/CASE_STUDIES.md](docs
 | `api_backend.py` | **接入任意 OpenAI 兼容模型/API**：配置文件只写 `base_url`/`model`/`api_key_env`（密钥只放环境变量，配置里不出现），`--dry-run` 先渲染请求不花钱；输出统一成 `{id,label,spans,raw,ok,error}`。**失败绝不当结果**：解析不出标签记 `unparsable_label`，HTTP/传输错误逐行记 `error`，`error_rate` 单列——接口坏掉不会伪装成模型分数低。仅在 429/5xx 重试。用本地 mock HTTP 服务器测（无需真网络/密钥）。 |
 | `build_showcase.py` | **N 模型一览记分卡（离线 HTML）**：`--model NAME=probs.jsonl`（可重复，N 个模型）+ `--data --by domain --mode` → 自包含离线 HTML：绝对指标表（acc 带 bootstrap 95% CI / macro-F1 / 自动归档覆盖与准确率）+ accuracy 条形 + 按域分层；旧 `--results` legacy 模式保留。 |
 | `gate_fit.py` | **自动归档闸门按工件拟合**（`conf>=` / `margin>=`）：`fit` 在「归档精度≥目标（默认 .95）」下最大化覆盖，每个 probs 文件拟合自己的闸门；`check` 用显式闸门打分、不达标 **exit 1**（可挂 CI）；`compare` 量化「换工件不重拟合」的坑——B 套用 A 的闸门 vs 各自拟合，出现「覆盖升高但归档精度下降」即判 `refit required`。无 gold 的行计入跳过、不当作错。实测：dev2 上 g25（1500 步）拟合 `conf≥.86 & margin≥.80`（覆盖 .543 / 归档精度 .950），g25s4500 拟合 `conf≥.95 & margin≥.00`（.521 / .955）；把新工件塞进旧闸门会归档 70.1% 但只有 .924。 |
+| `contamination_audit.py` | **训练集与评测集重叠审计**（四个独立层级）：`exact_claim`（卫险）/
+`exact_pair`/`exact_evidence`（去掉所有空白后逐字相同，中文语料只差空格也能抓）/`near_dup_*（≥阈值的 12 字符 n-gram
+共享，只算提示）。支持评测 dump（claim/evidence）与样本文件（question/answer + 证据 list）两种 schema；
+`--fail-on exact_claim` 命中即 **exit 1**，可以拒绝发布一个“答案在训练集里”的数字。实测 28,235 行训练集对
+4 个评测集：无任何 claim 逐字重叠，dev2 重叠 37/2800（1.32%）、n03_v2b 4/600、**123 真实粤语 0/123**。 |
 | `quickstart_check.py` / `check_examples.py` | 上手自检、示例完整性检查。 |
 
 示例：`examples/report_demo/`（评测+回归离线报告）、`examples/report_research/`（科研结果离线报告）、`examples/stress_balanced_real/`（真实 D40K 均衡 900）、`examples/regionsel/`（真实 region 规则回归）、`examples/service_configs_span_en.json`（英文跨度场景，L24 产物 + per-artefact T=1.45）、`examples/service_configs_span_yue.json`（**粤语跨度两个子任务场景**：版本核对 A-L0.10 / 数字误归因 L27，各自产物与标定状态分列）。

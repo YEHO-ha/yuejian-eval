@@ -1139,6 +1139,18 @@ def main():
     print(f"PASS gate_fit gate={_gf_fit['gate']} coverage={_gf_fit['coverage']:.3f} "
           f"acc={_gf_fit['auto_acc']:.3f} n={_gf_fit['n']}")
 
+    import contamination_audit as _ca
+    _ca_rows = list(_load_jsonl(ROOT / "examples" / "v6_canto" / "samples.jsonl"))
+    _ca_same = _ca.audit(_ca_rows, [("same", _ca_rows)])
+    _rep = _ca_same["sets"]["same"]
+    assert _rep["n"] == len(_ca_rows) and _rep["flags"].get("exact_claim") == len(_ca_rows), _rep["flags"]
+    assert _rep["verdict"].startswith("contaminated"), _rep["verdict"]
+    _ca_clean = _ca.audit(_ca_rows, [("other", [{"id": "z", "question": "\u4eca\u5929\u5929\u6c23\u6674\u6717\u9069\u5408\u51fa\u6d77\u3002",
+                                                 "evidence": [{"id": "e0", "text": "\u6d77\u9762\u98a8\u529b\u4e09\u7d1a\u3002"}]}])])
+    assert _ca_clean["sets"]["other"]["flagged_rows"] == 0, _ca_clean["sets"]["other"]
+    assert _ca_clean["exact_claim_hits_total"] == 0
+    print(f"PASS contamination_audit self-overlap={_rep['flagged_rate']:.2f} tiers={sorted(_rep['flags'])}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

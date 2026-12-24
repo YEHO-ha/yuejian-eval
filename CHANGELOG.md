@@ -2,6 +2,25 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.30 — 2026-12-24
+
+`tools/contamination_audit.py`: train-vs-evaluation overlap, reported in four independent tiers.
+
+- **`exact_claim`** (危险), **`exact_pair`**, **`exact_evidence`** (byte-identical after stripping every whitespace
+  character, so Chinese corpora that differ only in spacing still match), and **`near_dup_*`** (≥ threshold of
+  12-char n-grams shared - a hint, not a verdict).  A row may fire several tiers; `flagged_rows` is the union.
+- Reads both eval dumps (`claim`/`evidence`) and sample files (`question`/`answer`, evidence as a list of
+  strings or of `{"text": ...}` objects).
+- `--fail-on exact_claim` exits 1 so a release job can refuse to publish a number that was in the training file.
+- Honest limits printed with the report: text-level only; does not catch “same page, different sentence” leakage.
+- Tests: 10 cases (spacing-only match, each tier isolated, threshold sensitivity, samples schema, CLI gating,
+  unusable input).  New smoke gate: 80 total.
+
+Measured on the real V9 training file (28,235 rows) against the four reported eval sets: no evaluation claim appears
+verbatim; overlap is 37/2800 on dev2 (1.32%, 8 exact-evidence + 28 near-duplicate + 1 near-duplicate claim),
+4/600 on n03_v2b, 0/230 n03_v2, 0/180 n03_v1 and **0/123 on the real Cantonese set**.  Dropping the flagged rows
+moves every metric by ≤ 0.14pp, so the published conclusions stand.
+
 ## 0.5.29 — 2026-12-24
 
 `tools/gate_fit.py`: the auto-archive gate (`conf>=` / `margin>=`) becomes a fitted, per-artifact object
