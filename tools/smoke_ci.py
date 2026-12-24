@@ -961,6 +961,26 @@ def main():
     print(f"PASS power n600_mde={_m*100:.2f}pp n_for_3pp={_pw.smallest_n(0.10,0.03)} "
           f"n_for_ci3pp={_pw.n_for_ci(0.03)}")
 
+    # --- gate: a Cantonese span artefact must ship per sub-task, and an unsure one must refuse to auto-archive ---
+    import service_config as _sc
+    import service_pipeline as _sp
+    import span_dump as _sd
+    assert _sd.row_prob([0.2, 0.9, 0.1]) == 0.9 and _sd.row_prob([]) == 0.0
+    _cfg = os.path.join(_EX, "service_configs_span_yue.json")
+    _scn = _sc.load(_cfg)
+    assert sorted(_scn) == ["C_span_yue_misattr", "C_span_yue_version_check"], sorted(_scn)
+    for _n, _s in _scn.items():
+        assert _s["mode"] == "binary" and abs(_s["temp"] - 1.0) < 1e-9, (_n, _s["mode"], _s["temp"])
+        assert _s["calib"]["policy"] == "refit_required", _n            # cross-language T is not verified
+        assert _s["calib"]["domain"] == "yue", _n
+    _vc = _sp.run(_sp._load(_scn["C_span_yue_version_check"]["probs"]), conf_min=0.8, margin_min=0.0)
+    _ma = _sp.run(_sp._load(_scn["C_span_yue_misattr"]["probs"]), conf_min=0.8, margin_min=0.0)
+    assert _vc["model_acc"] >= 0.98 and _vc["auto"]["coverage"] >= 0.95 and _vc["auto"]["err_n"] == 0, _vc["auto"]
+    assert _ma["model_acc"] < _vc["model_acc"], (_ma["model_acc"], _vc["model_acc"])
+    assert _ma["auto"]["coverage"] < 0.50 and _ma["auto"]["auto_acc"] >= 0.95, _ma["auto"]
+    print(f"PASS span_yue_version_check acc={_vc['model_acc']} auto={_vc['auto']['coverage']} err={_vc['auto']['err_n']} "
+          f"| misattr acc={_ma['model_acc']} auto={_ma['auto']['coverage']} auto_acc={_ma['auto']['auto_acc']}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

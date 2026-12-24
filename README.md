@@ -1,10 +1,10 @@
-﻿# YueJian Eval · 多语言 AI 应用的证据核验与可靠性测试工作台
+# YueJian Eval · 多语言 AI 应用的证据核验与可靠性测试工作台
 
 Evaluate evidence-grounded answers in English, Chinese and Cantonese. The project aims to show **which words may contradict the evidence**, how often correct answers are flagged, and which examples could not be evaluated.
 
 粤鉴 AI 面向知识库问答开发者。我们希望让开发者能从一条可疑回答追溯到原始证据，检查模型标出的字符，并看清误报、漏报和未完成的样本。
 
-**v0.5.13 · 离线评测工作台**  Python 3.10+，核心运行时仅用标准库（模型后端另需 torch/transformers）。可审计数据、导入外部预测、计算指标、做校准/选择性诊断、跑证据压力测试与版本回归、以配置驱动的方式对服务阈值做 fail-closed 上线闸门、校验文档指标可复现，并生成可离线阅读的单文件 HTML 报告/交互工作台。**包内不含内置模型，也不发起任何网络请求。**
+**v0.5.14 · 离线评测工作台**  Python 3.10+，核心运行时仅用标准库（模型后端另需 torch/transformers）。可审计数据、导入外部预测、计算指标、做校准/选择性诊断、跑证据压力测试与版本回归、以配置驱动的方式对服务阈值做 fail-closed 上线闸门、校验文档指标可复现，并生成可离线阅读的单文件 HTML 报告/交互工作台。**包内不含内置模型，也不发起任何网络请求。**
 
 Audit JSONL, score external predictions and compare two runs locally. The demo predictions are synthetic. No model runs in this package.
 
@@ -192,10 +192,11 @@ Real measured evidence for all of the above lives in [docs/CASE_STUDIES.md](docs
 | `eval_report.py` | **单模型离线评测报告**：概率 dump（+可选 data 按 `--by domain` 分层、`--mode binary`）→ 自包含离线 HTML（总指标 + 每类召回 + 按域），总准确率带 **bootstrap 95% CI**（`--boot`）。 |
 | `model_compare_report.py` | **双模型对比离线报告**：两模型同集 preds → 离线 HTML：并排 acc + 精确 McNemar + paired bootstrap CI + 标签迁移 + 按域差 + **MDE@80%（pi_d/最小可测效应/"可宣称"判定）**。 |
 | `span_eval.py` | **字符级定位评测离线报告**：gold(char spans)+pred → 字符 micro P/R/F1 + unknown/failed/partial + clean 假报率 + per-source，出离线 HTML（`span_backend.char_span_prf` 口径；关系/定位分开）。 |
+| `span_dump.py` | **跨度产物→行级概率 dump 桥接**（可选，需 torch/transformers）：单权重或多权重（逗号分隔=按字符概率平均集成）→ `{id,gold,order,probs}` 行级 jsonl，把科研跨度产物直接接进本工作台服务管道（`service_pipeline.py --config`）。行分数=答案内字符概率最大值，与行级误报/召回同口径。 |
 | `build_showcase.py` | **N 模型一览记分卡（离线 HTML）**：`--model NAME=probs.jsonl`（可重复，N 个模型）+ `--data --by domain --mode` → 自包含离线 HTML：绝对指标表（acc 带 bootstrap 95% CI / macro-F1 / 自动归档覆盖与准确率）+ accuracy 条形 + 按域分层；旧 `--results` legacy 模式保留。 |
 | `quickstart_check.py` / `check_examples.py` | 上手自检、示例完整性检查。 |
 
-示例：`examples/report_demo/`（评测+回归离线报告）、`examples/report_research/`（科研结果离线报告）、`examples/stress_balanced_real/`（真实 D40K 均衡 900）、`examples/regionsel/`（真实 region 规则回归）。
+示例：`examples/report_demo/`（评测+回归离线报告）、`examples/report_research/`（科研结果离线报告）、`examples/stress_balanced_real/`（真实 D40K 均衡 900）、`examples/regionsel/`（真实 region 规则回归）、`examples/service_configs_span_en.json`（英文跨度场景，L24 产物 + per-artefact T=1.45）、`examples/service_configs_span_yue.json`（**粤语跨度两个子任务场景**：版本核对 A-L0.10 / 数字误归因 L27，各自产物与标定状态分列）。
 
 ## Scope · 目标范围（真实模型适配、分区查重及 AP 待开发）
 

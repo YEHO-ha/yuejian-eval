@@ -1,0 +1,35 @@
+{
+  "_comment": "粤语跨度场景（V9 L26-L29 真实产物）。两个产物对应两个**不同子任务**，不能互换：L28/L29 证明同一套权重无法同时做好版本核对与数字误归因（yue_mis 在带行级负损失的模型上漏检 65%）。probs 由 tools/span_dump.py 从 3 seed 集成权重导出（p_span = 答案内字符概率最大值，与行级召回/误报同口径）。注意：行级概率高度饱和（69% > .99），温度在饱和概率上不可辨识（val NLL 随锐化单调下降）⇒ temp 固定 1.0，conf 在 group-disjoint val 上按「正常行误报≤5%」选取；粤语属非 en 域，按 service_config 规则必须 policy=refit_required（跨语言 T 不迁移）。",
+  "scenarios": {
+    "C_span_yue_version_check": {
+      "probs": "span_yue/probs_yue_test.jsonl",
+      "mode": "binary",
+      "conf": 0.8,
+      "margin": 0.0,
+      "temp": 1.0,
+      "calib": {
+        "policy": "refit_required",
+        "domain": "yue",
+        "fitted_on": "A_L0.10 3seed ensemble (s17,s43,s67 / 12000 steps) @ yue_train_clean group-disjoint val (3745 rows)",
+        "temp": 1.0,
+        "notes": "版本核对/一般跨度定位专用（L29 定稿 A-L0.10）。管道实测（argmax 判定 + conf .8 归档闸）：yue_test 800 行 model_acc 1.000、自动归档 789/800 = 98.6%、归档内 0 错。分组不相交 val(3745) 上 conf .8 的正常行误报为 0%。同生成器 in-distribution，不是自然粤语。"
+      },
+      "title": "C 粤语跨度・版本核对（A-L0.10 3seed / conf .8 / T=1.0）"
+    },
+    "C_span_yue_misattr": {
+      "probs": "span_yue/probs_yue_mis.jsonl",
+      "mode": "binary",
+      "conf": 0.8,
+      "margin": 0.0,
+      "temp": 1.0,
+      "calib": {
+        "policy": "refit_required",
+        "domain": "yue",
+        "fitted_on": null,
+        "temp": 1.0,
+        "notes": "数字误归因专用（L29 定稿 = L27 无行级负损失 3seed）。**未标定**：yue_misattr 只有 870 行评估集、没有目标域 val，conf .8 沿用版本核对 val 的选择而**没有**在 misattr 上重挑（否则就是看测试集调参）。管道实测：model_acc .6713（argmax），但 conf 闸只放行 306/870 = 35.2% 自动归档、归档内准确率 .9837（306 行里 5 错）⇒ 该产物在 misattr 上会**大量送人工**，这正是它该有的表现（它对这类样本本来就心虚）。阈值不可跨子任务搬：@conf .5 时正常行误报 62%。"
+      },
+      "title": "C 粤语跨度・数字误归因（L27 3seed / conf .8 / 未标定）"
+    }
+  }
+}

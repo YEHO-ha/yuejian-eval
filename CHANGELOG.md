@@ -1,6 +1,31 @@
-﻿# Changelog
+# Changelog
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
+
+## 0.5.14
+
+### Cantonese span scenarios + artefact→workbench bridge (r337 software)
+- **`tools/span_dump.py`** (new, optional; needs torch/transformers): trained span artefacts → the workbench's
+  row-level `{id,gold,order,probs}` dump. One checkpoint, or **several comma separated to ensemble by averaging
+  per-character probabilities** — shipped Cantonese artefacts are 3-seed means, so a single seed would not reproduce
+  the documented numbers. Row score = max character probability inside the answer, the same statistic the reported
+  row-level FPR / positive recall use. `span_dump.row_prob` / `row_record` are pure and unit-tested without torch.
+- **`examples/service_configs_span_yue.json`** (new): the two Cantonese span sub-tasks as separate scenarios, because
+  L28/L29 showed one weight cannot serve both (with the row-level negative loss the numeric-misattribution subset's
+  gold spans are missed 65% of the time):
+  - `C_span_yue_version_check` — A-L0.10 3-seed ensemble; pipeline: model_acc **1.000**, auto-archived 789/800
+    (98.6%) with **0 errors archived**; group-disjoint val normal-row FPR 0% at conf .8.
+  - `C_span_yue_misattr` — L27 3-seed ensemble (**uncalibrated**: no target-domain val exists); pipeline: model_acc
+    .6713 but the conf gate only auto-archives 306/870 (35.2%) at .9837 accuracy — the artefact refuses to archive what
+    it is unsure about. Thresholds do not transfer between the two sub-tasks (normal-row FPR 62% at conf .5).
+  Both use `policy: "refit_required"` + `domain: "yue"` (cross-language temperature transfer is not verified) and
+  **temp 1.0**: row probabilities are saturated (69% > .99), so a "fitted" temperature is not identifiable — val NLL
+  decreases monotonically as T -> 0, which is a degenerate optimum, not calibration.
+- `examples/span_yue/probs_yue_test.jsonl` (800 rows, 532 with spans) and `probs_yue_mis.jsonl` (870 rows, 435 with
+  spans) shipped as the real dumps those scenarios consume.
+- 4 new unit tests (`test_span_scenarios_yue.py`) — **622 total** — plus a **69th smoke gate**
+  (`span_yue_version_check` acc 1.0 / auto .9862 / err 0, `misattr` acc .6713 / auto .3517 / auto_acc .9837: the unsure
+  artefact must refuse to auto-archive). — 2026-12-24
 
 ## 0.5.13
 
