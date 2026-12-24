@@ -2,6 +2,31 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.23
+
+### External holdout: the assembled chain on 1,000 rows that never touched any previous experiment
+- `examples/num_slot/pool_holdout_1k.jsonl`: the first 1,000 rows of `yue_fix_pool_eval` (8,000) - **zero id overlap and
+  zero split_group overlap** with yue_test (800) and yue_misattr (870), verified in a test. Selector, rule and model all
+  came from earlier rounds, so this run is out of sample.
+
+  | policy | char F1 | clean-row FA | row detect |
+  |---|---:|---:|---:|
+  | A-L0.10 model, thr .5 | **.9950** | **0.0000** | .9981 |
+  | numeric rule (after record selection) | .7232 (P 1.0000 / R .5665) | 0.0000 | .5181 |
+  | rule_then_model, gate .95 | .9801 | 0.0000 | .9924 |
+  | applicable-record selection | agreement 1.000, coverage 1.000 | - | - |
+
+- **What the external run changes:** the 99% numbers survive on unseen rows (model .9950 with zero false alarms on 475
+  clean rows), and it independently reproduces the decision embedded in the config - putting the rule first costs ~1.5 F1
+  points here, because the rule can only mark digits while gold spans are token-expanded. So `model_only` for version
+  check is now a measured choice on out-of-sample data, not a preference.
+- Full 8,000-row run (not shipped: 6 MB of scores): model F1 **.9960** / FA **0.0000**, rule P 1.0000 / R .5830,
+  rule_then_model .9736. Rule recall varies with the numeric share of the changed spans (.134 on yue_test, .583 here) -
+  reported as data composition, not as a capability change.
+- 5 new tests (**689 total**) + a 76th smoke gate that re-asserts all of the above, including the zero-overlap property.
+- CAVEAT kept in the report and the test docstring: same generator family (d40k_v4_yue). Zero overlap with the eval sets,
+  but not a new domain and not natural Cantonese - a distribution-shift check, not a generalisation proof. — 2026-12-24
+
 ## 0.5.22
 
 ### Natural-language instruction surfaces for record selection (`record_select` keyword stage)

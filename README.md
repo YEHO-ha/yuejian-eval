@@ -4,7 +4,7 @@ Evaluate evidence-grounded answers in English, Chinese and Cantonese. The projec
 
 粤鉴 AI 面向知识库问答开发者。我们希望让开发者能从一条可疑回答追溯到原始证据，检查模型标出的字符，并看清误报、漏报和未完成的样本。
 
-**v0.5.22 · 离线评测工作台**  Python 3.10+，核心运行时仅用标准库（模型后端另需 torch/transformers）。可审计数据、导入外部预测、计算指标、做校准/选择性诊断、跑证据压力测试与版本回归、以配置驱动的方式对服务阈值做 fail-closed 上线闸门、校验文档指标可复现，并生成可离线阅读的单文件 HTML 报告/交互工作台。**包内不含内置模型，也不发起任何网络请求。**
+**v0.5.23 · 离线评测工作台**  Python 3.10+，核心运行时仅用标准库（模型后端另需 torch/transformers）。可审计数据、导入外部预测、计算指标、做校准/选择性诊断、跑证据压力测试与版本回归、以配置驱动的方式对服务阈值做 fail-closed 上线闸门、校验文档指标可复现，并生成可离线阅读的单文件 HTML 报告/交互工作台。**包内不含内置模型，也不发起任何网络请求。**
 
 Audit JSONL, score external predictions and compare two runs locally. The demo predictions are synthetic. No model runs in this package.
 
@@ -198,6 +198,7 @@ Real measured evidence for all of the above lives in [docs/CASE_STUDIES.md](docs
 | `span_route.py` | **规则优先 / 模型设闸 的跨度路由**：规则先答；规则沉默且模型自身行置信度 ≥ gate（默认 .95）才用模型，否则**弃权**（不是退回模型）。实测同一 870 行：路由 **F1 .9952 / 干净行误报 0.0%**；模型单独 **F1 .7091 且干净行误报 61.8%**；不加闸直接回退模型 **F1 .7574、误报仍 61.8%**——**回退比弃权更差**，这就是必须设闸的证据。`--pred-out` 出带 `source` 字段的 pred jsonl 可直接喂 `span_eval.py`。 |
 | `span_service.py` | **按子任务配置的跨度服务**：一个 config 声明每个子任务的策略（`rule_only` / `model_only` / `rule_then_model` + gate/thr/scores），`--rows task=path` 喂数据，输出每任务指标 + 宏平均 + 带 `source` 的 pred jsonl + 离线 HTML。**同一份代码、两条策略、各自实测**：数字误归因 `rule_then_model` **F1 .9952 / 干净行误报 0.0%**（规则 435 行、模型 0 行、弃权 435 行）；版本核对 `model_only`（A-L0.10 字符模型）**F1 .9966 / 误报 0.0%**；宏平均 **F1 .9959 / 误报 0.0%**。反例也锁进测试：把 `model_only` 用到误归因上误报 61.8%，把 `rule_only` 用到版本核对上召回只有 .134——**策略不能跨子任务挪用**。 |
 | `record_select.py` | **从题面选出适用记录**：多版本上下文里按题目指令挑出"适用"那一份，覆盖 5 种指令模板（`請用第N組` / `版本號大` / `編號N適用` / `最先發布` / `獲批版本`，含中文数字）。yue_test 800 行实测：**覆盖 1.000、与金标一致 1.000**（五种模板各自 100%），被选记录的文本 diff 对金标平均字符 F1 **.7929**，另一份只有 **.0013**——选择是决定性的，不是抛硬币。`span_service` 的 `preselect: true` 会先选记录再判定；指令看不懂时**返回 unknown 不猜**。0.5.22 加了**关键词层**吸收同义改写：自造 30 种改写的 dev 集覆盖率 **1.000**（in-sample）；**泛化前**在一组独立 60 题上只有 **.600**（24 题弃权、**0 题选错**），补通用词形后同一组 **1.000**、另写一组全新 60 题 **1.000**。**所有集合 agreement 恒为 1.000——错只以弃权形式出现，从不选错记录**；但自造集都被我「看过答案」，真正干净的自然语言泛化仍需第三方/真实用户指令（已登记缺口）。另附回归锁：空证据会让规则全线开火（FA .821），这正是被撤回的"82.1%"的来源。 |
+| `pool_holdout_1k`（夹具） | **外部留出验收夹具**：取 `yue_fix_pool_eval`（8000 行池）里**与 yue_test(800)/yue_misattr(870) id 与 split_group 双重零重叠**的 1000 行（525 正），在这套服务链**建好之后**才第一次跑：A-L0.10 模型 **F1 .9950 / 干净行误报 0.0%**、规则 **精度 1.0 / 召回 .5665**、`rule_then_model` **.9801 < 模型 .9950**（所以版本核对配 `model_only`）、选择器 **1.000/1.000**。8000 行全量：模型 .9960/0%、规则 P1.0/R.5830、rule_then_model .9736。**边界**：同一生成器族，零重叠但不等于新领域、不是自然粤语——是分布偏移检查，不是泛化证明。 |
 | `build_showcase.py` | **N 模型一览记分卡（离线 HTML）**：`--model NAME=probs.jsonl`（可重复，N 个模型）+ `--data --by domain --mode` → 自包含离线 HTML：绝对指标表（acc 带 bootstrap 95% CI / macro-F1 / 自动归档覆盖与准确率）+ accuracy 条形 + 按域分层；旧 `--results` legacy 模式保留。 |
 | `quickstart_check.py` / `check_examples.py` | 上手自检、示例完整性检查。 |
 

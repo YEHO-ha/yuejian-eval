@@ -1088,6 +1088,19 @@ def main():
     print(f"PASS record_select paraphrases cov={_para['coverage']}/{_h1['coverage']}/{_h2['coverage']} "
           f"agreement=1.0 all | diffF1 {_para['mean_diff_f1_selected']}")
 
+    _pool = _svc.load(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                   "examples", "num_slot", "pool_holdout_1k.jsonl"))
+    _pm = _svc.audit_task(_pool, {"policy": "model_only", "thr": 0.5})
+    _pr = _svc.audit_task(_pool, {"policy": "rule_only"})
+    _pt = _svc.audit_task(_pool, {"policy": "rule_then_model", "gate": 0.95, "thr": 0.5})
+    _psel = _rsel.audit(_pool)
+    assert len(_pool) == 1000 and _pm["f1"] >= 0.99 and _pm["row_false_alarm_neg"] == 0.0, _pm
+    assert _pr["precision"] == 1.0 and _pr["recall"] < 0.7, _pr
+    assert _pt["f1"] < _pm["f1"], (_pt["f1"], _pm["f1"])     # rule-first hurts here -> config says model_only
+    assert _psel["coverage"] == 1.0 and _psel["agreement"] == 1.0, _psel
+    print(f"PASS pool_holdout 1000 unseen rows: model f1={_pm['f1']} fa={_pm['row_false_alarm_neg']} | rule "
+          f"P={_pr['precision']} R={_pr['recall']} | rule_then_model {_pt['f1']} < model {_pm['f1']} | selector 1.0/1.0")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 
