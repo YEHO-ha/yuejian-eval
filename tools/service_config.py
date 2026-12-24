@@ -80,6 +80,14 @@ def load(path):
             raise ValueError("scenario %r: conf/margin out of range" % name)
         if not (0.05 <= temp <= 5.0):
             raise ValueError("scenario %r: temp must be in [0.05, 5.0]" % name)
+        platt = sc.get("platt")
+        if platt is not None:
+            if (not isinstance(platt, (list, tuple)) or len(platt) != 2
+                    or not all(isinstance(v, (int, float)) for v in platt)):
+                raise ValueError("scenario %r: 'platt' must be [a, b] (two numbers)" % name)
+            if float(platt[0]) <= 0:
+                raise ValueError("scenario %r: 'platt' slope a must be > 0 (it must stay monotone in the score)" % name)
+            platt = [float(platt[0]), float(platt[1])]
         calib_out = None
         if sc.get("calib") is not None:
             temp, calib_out = _validate_calib(name, sc["calib"], temp)
@@ -89,6 +97,7 @@ def load(path):
                      "temp": temp,
                      "data": (sc["data"] if os.path.isabs(sc["data"]) else os.path.join(base, sc["data"])) if sc.get("data") else None,
                      "conflict_queue": bool(sc.get("conflict_queue")),
+                     "platt": platt,
                      "calib": calib_out,
                      "title": sc.get("title") or name}
     return out

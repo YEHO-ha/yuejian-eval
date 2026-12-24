@@ -974,12 +974,17 @@ def main():
         assert _s["calib"]["policy"] == "refit_required", _n            # cross-language T is not verified
         assert _s["calib"]["domain"] == "yue", _n
     _vc = _sp.run(_sp._load(_scn["C_span_yue_version_check"]["probs"]), conf_min=0.8, margin_min=0.0)
-    _ma = _sp.run(_sp._load(_scn["C_span_yue_misattr"]["probs"]), conf_min=0.8, margin_min=0.0)
+    _mas = _scn["C_span_yue_misattr"]
+    _mar = _sp.platt(_sp._load(_mas["probs"]), _mas["platt"][0], _mas["platt"][1])
+    _ma = _sp.run(_mar, conf_min=_mas["conf"], margin_min=0.0)
+    _raw = _sp.run(_sp._load(_mas["probs"]), conf_min=_mas["conf"], margin_min=0.0)
     assert _vc["model_acc"] >= 0.98 and _vc["auto"]["coverage"] >= 0.95 and _vc["auto"]["err_n"] == 0, _vc["auto"]
     assert _ma["model_acc"] < _vc["model_acc"], (_ma["model_acc"], _vc["model_acc"])
-    assert _ma["auto"]["coverage"] < 0.50 and _ma["auto"]["auto_acc"] >= 0.95, _ma["auto"]
+    assert _ma["auto"]["coverage"] <= 0.60 and _ma["auto"]["auto_acc"] >= 0.95, _ma["auto"]
+    assert _ma["model_acc"] > _raw["model_acc"] + 0.15, (_ma["model_acc"], _raw["model_acc"])   # Platt must earn its place
     print(f"PASS span_yue_version_check acc={_vc['model_acc']} auto={_vc['auto']['coverage']} err={_vc['auto']['err_n']} "
-          f"| misattr acc={_ma['model_acc']} auto={_ma['auto']['coverage']} auto_acc={_ma['auto']['auto_acc']}")
+          f"| misattr platt acc={_ma['model_acc']} (raw {_raw['model_acc']}) auto={_ma['auto']['coverage']} "
+          f"auto_acc={_ma['auto']['auto_acc']}")
 
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0

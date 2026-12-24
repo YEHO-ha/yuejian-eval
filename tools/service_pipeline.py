@@ -89,6 +89,28 @@ def temperature(rows, temp=1.0):
     return out
 
 
+def platt(rows, a=1.0, b=0.0):
+    """Platt-scale a BINARY row score: q = sigmoid(a*logit(p_span) + b), probs -> [1-q, q].
+
+    Why: a row score that is max(character probability) can be saturated (69% > .99), where a pure temperature is not
+    identifiable (val NLL just decreases as T->0). Platt's bias term can move saturated scores off 0/1, and on
+    NON-saturated scores it is a legitimate calibrator (measured: row ECE .135 -> .006 in domain, .235 -> .083 across
+    Cantonese sub-tasks). Fit (a, b) on a held-out set and record the provenance in the scenario config.
+    """
+    if not a or a == 1.0 and not b:
+        return rows
+    out = []
+    for r in rows:
+        order, probs = r.get("order"), r.get("probs")
+        if not order or not probs or len(probs) != 2:
+            out.append(r); continue
+        p = min(max(float(probs[1]), 1e-6), 1 - 1e-6)
+        q = 1.0 / (1.0 + math.exp(-(a * math.log(p / (1 - p)) + b)))
+        nr = dict(r); nr["probs"] = [1.0 - q, q]
+        out.append(nr)
+    return out
+
+
 def _rank(row, mode="argmax"):
     """Ranked (label, prob) pairs under the requested decision rule.
 
@@ -333,8 +355,11 @@ def _run_config(a):
         if sc["priors"]:
             rows = apply_prior(rows, sc["priors"], sc["tau"])
         rows = temperature(rows, sc.get("temp") or 1.0)
+        if sc.get("platt"):
+            rows = platt(rows, sc["platt"][0], sc["platt"][1])
         rep = run(rows, sc["conf"], sc["margin"], a.assumed_err)
         rep.update({"mode": sc["mode"], "conf": sc["conf"], "margin": sc["margin"],
+                    "platt": sc.get("platt"),
                     "tau": sc["tau"] if sc["priors"] else None,
                     "temp": sc.get("temp") or 1.0, "title": sc["title"]})
         if a.sweep:
@@ -455,6 +480,7 @@ def main(argv=None):
     ap.add_argument("--priors", help="prior correction: supports,refutes,insufficient (positive), e.g. 0.333,0.231,0.435")
     ap.add_argument("--prior-tau", type=float, default=1.0, help="strength of --priors correction (0=off)")
     ap.add_argument("--temp", type=float, default=1.0, help="temperature scaling before archiving (<1 sharpens under-confident models)")
+    ap.add_argument("--platt", help="Platt scaling for BINARY row scores as a,b (q=sigmoid(a*logit(p)+b)); fit on held-out data")
     ap.add_argument("--out")
     ap.add_argument("--html", help="also render an offline HTML report to this path")
     ap.add_argument("--plan", action="store_true", help="print ranked operating plans")
@@ -495,6 +521,11 @@ def main(argv=None):
             ap.error("--priors needs three positive values")
         rows = apply_prior(rows, dict(zip(["supports", "refutes", "insufficient"], vals)), a.prior_tau)
     rows = temperature(rows, a.temp)
+    if a.platt:
+        vals = [float(x) for x in a.platt.split(",")]
+        if len(vals) != 2 or vals[0] <= 0:
+            ap.error("--platt needs a,b with a>0")
+        rows = platt(rows, vals[0], vals[1])
     rep = run(rows, a.conf, a.margin, a.assumed_err)
     rep["mode"] = a.mode
     if a.temp and a.temp != 1.0:

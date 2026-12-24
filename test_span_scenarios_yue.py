@@ -60,13 +60,35 @@ class SpanYueScenarioTest(unittest.TestCase):
         self.assertGreaterEqual(vc["model_acc"], 0.98)
         self.assertGreaterEqual(vc["auto"]["coverage"], 0.95)
         self.assertEqual(vc["auto"]["err_n"], 0)
-        # numeric misattribution: usable but clearly weaker, and the SAME gate correctly refuses to auto-archive most
-        # rows (that is the honest behaviour when the artefact is unsure) - so accuracy there is never presented alone.
-        self.assertGreaterEqual(ma["model_acc"], 0.65)
+        # numeric misattribution: Platt scaling (L30) lifts the argmax accuracy from .6713 to ~.887, and the tighter
+        # gate auto-archives only about half the rows at >=95% accuracy - the artefact still asks for human review.
+        self.assertGreaterEqual(ma["model_acc"], 0.85)
         self.assertLess(ma["model_acc"], vc["model_acc"])
-        self.assertLess(ma["auto"]["coverage"], 0.50)
+        self.assertEqual(ma.get("platt"), [2.92, -1.237])
+        self.assertLessEqual(ma["auto"]["coverage"], 0.60)
         self.assertGreaterEqual(ma["auto"]["auto_acc"], 0.95)
         self.assertAlmostEqual(ma.get("temp", 1.0), 1.0, places=6)
+
+    def test_platt_scaling_is_monotone_and_calibrates_a_toy_binary_score(self):
+        sys.path.insert(0, os.path.join(HERE, "tools"))
+        import service_pipeline as sp
+        rows = [{"id": "a", "order": ["no_span", "span"], "probs": [0.4, 0.6]},
+                {"id": "b", "order": ["no_span", "span"], "probs": [0.9, 0.1]},
+                {"id": "c", "order": ["supports", "refutes", "insufficient"], "probs": [0.2, 0.3, 0.5]}]
+        got = sp.platt(rows, 2.92, -1.237)
+        # a=2.92 sharpens, b=-1.237 shifts down: .6 -> ~.487 (documented), .1 -> ~.0005
+        self.assertAlmostEqual(got[0]["probs"][1], 0.4867, places=3)
+        self.assertLess(got[1]["probs"][1], 0.01)
+        for r in got:
+            self.assertAlmostEqual(sum(r["probs"]), 1.0, places=6)
+        self.assertEqual(got[2]["probs"], rows[2]["probs"])   # 3-class rows are untouched
+        # order preserving (monotone): a larger input score never produces a smaller output score
+        base = [{"id": str(i), "order": ["no_span", "span"], "probs": [1 - p, p]} for i, p in enumerate((0.1, 0.3, 0.55, 0.8))]
+        out = [r["probs"][1] for r in sp.platt(base, 2.92, -1.237)]
+        self.assertEqual(out, sorted(out))
+        # identity when a=1, b=0
+        same = sp.platt(rows, 1.0, 0.0)
+        self.assertEqual([r["probs"] for r in same], [r["probs"] for r in rows])
 
     def test_row_prob_helper_is_pure_and_max(self):
         self.assertEqual(span_dump.row_prob([0.0, 0.4, 0.1]), 0.4)

@@ -2,6 +2,22 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.15
+
+### Platt scaling for binary row scores (r338 software, from L30)
+- **`service_config.py`**: optional per-scenario `platt: [a, b]` (slope must be > 0 so the mapping stays monotone in the
+  score). `service_pipeline.py`: new `platt(rows, a, b)` (q = sigmoid(a*logit(p_span) + b), 2-class rows only, 3-class
+  rows untouched), applied after temperature in both the config path and a new `--platt a,b` CLI flag.
+- Why: L29 showed a **row-level temperature is not identifiable** when the row score (max character probability) is
+  saturated (69% > .99) — val NLL just decreases as T → 0. L30 measured the fix: Platt's bias moves saturated scores off
+  0/1, and on NON-saturated scores it is a real calibrator. `C_span_yue_misattr` now carries `platt [2.92, -1.237]`
+  fitted on the group-disjoint val (3745 rows): argmax accuracy on yue_misattr **.6713 → .8874**, row-level ECE
+  .2346 → .0829, and the conf gate auto-archives 52.6% of rows at .9716 accuracy.
+- Honest labels: `conf 0.9` there is a **policy choice** (no target-domain val exists for the misattr subset) and the
+  notes say so; `C_span_yue_version_check` stays temp 1.0 and gets an explicit "do not calibrate a saturated row score".
+- 5 tests in `test_span_scenarios_yue.py` (**623 total**) incl. monotone/identity/toy-value checks for `platt`; the 69th
+  smoke gate now asserts Platt must beat the raw score by >15pp or fail. — 2026-12-24
+
 ## 0.5.14
 
 ### Cantonese span scenarios + artefact→workbench bridge (r337 software)
