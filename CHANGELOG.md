@@ -11,6 +11,8 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
   `py-modules` (a missing one now fails the suite instead of waiting for a user install).
 - Adds a documented real end-to-end run (installed wheel + real tristate weights + real data,
   `docs/REAL_RUN.md`).
+- Docs: adds an **English Quickstart** and fixes a stale `0.5.1` wheel filename in the install snippet;
+  `docs/RELEASE.md` now carries the 0.5.26 gate numbers (703 tests / 78 smoke gates) and the packaging lesson.
 
 ## 0.5.25
 

@@ -18,7 +18,7 @@ The public fixture contains four fictional scenarios in three languages. Change 
 
 ```bash
 # 1) install the workbench (offline, zero runtime deps; only model backends need torch/transformers)
-python -m pip install yuejian_eval-0.5.1-py3-none-any.whl
+python -m pip install yuejian_eval-<version>-py3-none-any.whl   # or: python -m pip install .
 # 2) one command runs the bundled demo: 36 en/zh/yue samples, two synthetic prediction files, offline HTML
 python -m yuejian_tools.demo
 # 3) your own data (external prediction JSONL; pass both to compare two runs)
@@ -34,6 +34,50 @@ yuejian samples.jsonl --predictions preds.jsonl --baseline base.jsonl --html rev
 默认报告隐藏原文，但保留 ID，请使用匿名 ID。--include-text 会将回答、证据和失败原因写进 HTML，仅用于本地复查。标准输出为 JSON，可重定向到文件。
 
 [格式与指标](docs/FORMAT.md) · [开发计划与验收](docs/ROADMAP.md) · [参与贡献](CONTRIBUTING.md) · [安全反馈](SECURITY.md)
+
+## English Quickstart
+
+**What it is.** An offline workbench for *evidence-grounded* answers: audit a JSONL dataset, score external
+predictions, compare two runs, calibrate and route selectively, run evidence stress tests and version
+regressions, gate a service threshold fail-closed from a config, and export a single self-contained HTML
+report. Core runtime is stdlib-only; only the local model backends need `torch`/`transformers`.
+
+**What it is not.** No model is bundled and **no network request is ever made**. It does not decide "truth":
+it reports relation labels, character spans inside the answer, false-alarm rate on clean rows, and which
+samples could not be evaluated at all.
+
+```bash
+# install (wheel, offline; or use `python -m pip install .` in the source tree)
+python -m pip install yuejian_eval-<version>-py3-none-any.whl
+
+# bundled demo: 36 en/zh/yue samples, two synthetic prediction files, offline HTML
+python -m yuejian_tools.demo
+
+# your own data: samples + external predictions (add --baseline to diff two runs)
+yuejian samples.jsonl --predictions preds.jsonl --baseline base.jsonl \
+        --html review.html --report summary.json --include-text
+```
+
+**Run your own model.** A local HuggingFace tristate directory can be scored directly; the label order is
+**positional** and must be stated explicitly — legacy checkpoints have a stale `config.id2label`
+(`entailment/neutral/contradiction`) while the head is really `[supports, refutes, insufficient]`:
+
+```bash
+yuejian samples.jsonl --local-model /path/to/tristate_model \
+        --label-order supports,refutes,insufficient --max-length 384 --device cuda \
+        --html review.html --save-predictions preds.jsonl
+```
+
+**Any OpenAI-compatible endpoint** can be used as the backend (key read from an environment variable only,
+`--dry-run` renders the request with no network I/O):
+
+```bash
+# installed wheel: python -m yuejian_tools.api_backend ...   |   source tree: python tools/api_backend.py ...
+python -m yuejian_tools.api_backend --config cfg.json --rows samples.jsonl --out preds.jsonl --dry-run
+```
+
+**Proof that the installed wheel works on real weights and real data** (commands, logs and numbers, including
+a genuine packaging defect this step caught): [docs/REAL_RUN.md](docs/REAL_RUN.md).
 
 ## YueJian Studio · 本地交互报告
 
