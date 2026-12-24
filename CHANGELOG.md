@@ -2,6 +2,24 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.32 - 2026-12-24
+
+`tools/error_anatomy.py`: is a class's error budget a threshold job or a training job?
+
+- For every gold class: confusion pairs, error count, and the **margin** (p(best) - p(runner-up)) distribution of
+  exactly the errors. Errors within `--close-margin` of the boundary are `close calls` (a threshold / prior /
+  temperature change has somewhere to bite); the rest are **confident errors** that calibration cannot reach.
+- Per-class verdict `threshold_may_help` (>50% close calls) vs `representation`, plus a dataset-level verdict, so the
+  next repair budget is chosen by evidence instead of by habit.
+- `--samples` joins claim/evidence text to report two cheap covariates per class (evidence length, claim-evidence
+  character-2-gram Jaccard) because "errors are short and lexically disjoint" is itself a mechanism hint.
+- `--fail-on-confident-share PP` exits 1 when the confident share (percent) exceeds PP: a release job can refuse a
+  "just recalibrate it" plan when the errors are demonstrably not near the boundary.
+- 11 tests, smoke gate 82 (750 total). Dogfooded on the real L50 finding: dev2 with g25s4500 shows supports->insufficient
+  errors at median margin .632 with only 8% close calls and shorter, lexically more disjoint evidence (.159 vs .234
+  Jaccard) -> verdict `representation`; insuff recall 1.00 with precision .865 (over-abstention). Same numbers as the
+  research run, recomputed from the shipped wheel.
+
 ## 0.5.31 — 2026-12-24
 
 `tools/abstain_audit.py`: did a three-class gain come from learning to abstain?

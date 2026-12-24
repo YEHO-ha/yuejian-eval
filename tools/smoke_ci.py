@@ -1159,6 +1159,18 @@ def main():
     print(f"PASS abstain_audit 3c={_aa['three_class']['macro_f1']:.3f} "
           f"2way n={_aa['two_way']['n']} acc={_aa['two_way']['acc']:.3f}")
 
+    import error_anatomy as _ea
+    _ea_rows = list(_load_jsonl(EXH / "probs.jsonl"))
+    _ea_rep = _ea.anatomy(_ea_rows)
+    _ea_gold = [r for r in _ea_rows if _ea.pred_of(r) is not None]
+    assert _ea_rep["n"] == len(_ea_gold) and _ea_rep["errors_total"] >= 1, _ea_rep["n"]
+    assert _ea_rep["verdict"] in ("representation", "threshold_may_help", "no_errors"), _ea_rep["verdict"]
+    # the same rows compared with themselves must show zero confident-vs-close ambiguity in the verdict
+    for _g, _v in _ea_rep["classes"].items():
+        assert _v["verdict"] in ("representation", "threshold_may_help", "no_errors", "no_rows"), _v
+    print(f"PASS error_anatomy rows={_ea_rep['n']} errors={_ea_rep['errors_total']} "
+          f"confident_share={_ea_rep['confident_share']} verdict={_ea_rep['verdict']}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

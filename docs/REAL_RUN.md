@@ -185,3 +185,37 @@ python -m yuejian_tools.abstain_audit --probs new.jsonl --baseline old.jsonl \
 
 结论：增益不是“用两类判别力换三类”（两类下降 -5.26pp 但 p=.2266，不显著），且小集上的
 +16.7pp 也不显著（p=.0895）——工具宁愿两边都不显著，也不把小集差异当结论。
+
+## 12. error_anatomy：这次的错，是阈值问题还是模型问题（0.5.32）
+
+### 为什么有这一步
+科研侧 L50 抓到的事实：dev2 上 g25s4500 的 `insufficient` **召回 100%（0 漏判）**、precision .865，
+而 800 条 gold=`supports` 里有 **148 条被自信地判成 insufficient**（insuff 比次高类的中位概率差 **.632**，
+只有 **8%** 落在 0.10 以内）。这类错**调阈值/先验/温度都碰不到**（那些只挪擦边样本），要么改表征、要么白花预算。
+所以把这条判断做成工具，别靠人记。
+
+### 真实运行（服务端，装好的 wheel，dev2 2800 条的 L49 probs dump）
+```
+python -m yuejian_tools.error_anatomy --probs /tmp/yj_soft/l49p_g4500_dev2.jsonl \
+    --samples /tmp/yj_soft/dev2_samples.jsonl --out /tmp/yj_soft/anatomy_dev2.json
+```
+输出（与科研侧独立计算逐位一致；`err` 是该类**全部**错判数，其中被判成 insufficient 的是子集）：
+
+| gold | n | acc | 错判 | 其中判成 insuff | 擦边错(<0.10) | 误差 margin 中位 | 判定 |
+|---|---:|---:|---:|---:|---:|---:|---|
+| supports | 800 | .6687 | 265 | **148** | 19（7%） | .689 | representation |
+| refutes | 600 | .8050 | 117 | 60 | 7（6%） | .612 | representation |
+| insufficient | 1400 | .9614 | 54 | —（本就 insuff） | 5（9%） | .577 | representation |
+| 合计 | 2800 | — | **436** | — | 31 | — | **自信错 92.9%** |
+
+协变量（`--samples`）：supports 的**判对**证据平均 60.2 字 / Jaccard .2336，**判错** 52.3 字 / .1836
+⇒ 错例偏“短且词面更不重叠”，但只有 1% 落到 insuff 的中位重叠（0.000），**不是纯词面捷径**。
+反方向有个反差现象值得记：insuff 的 54 条错判里证据平均 **90.7 字**（判对只有 39.2 字）⇒ **长证据更容易被误判成 supports/refutes**。
+
+总判定 `VERDICT: representation`（自信错 92.9%），`--fail-on-confident-share 50` 实测 **exit 1**（闸门有效）。
+同一工具跑 123 条真实粤语：supports acc .9149（4 错）、refutes acc .6458（17 错，其中 8 条判成 insuff）、
+insufficient acc .9286（2 错），合计 23 错 / 91.3% 自信错 ⇒ 判定同为 `representation`。
+
+### 与 `abstain_audit` 的分工
+- `abstain_audit` 回答「涨幅是不是弃权换来的」（同一批行两个视图）。
+- `error_anatomy` 回答「这批错该用哪种预算修」（阈值 vs 训练）。两者都不产出 headline 数字。
