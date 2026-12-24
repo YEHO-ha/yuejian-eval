@@ -1024,6 +1024,22 @@ def main():
     print(f"PASS slot_num surface f1={_au['f1']} P={_au['precision']} R={_au['recall']} "
           f"row_detect={_au['row_detect_pos']} fa_neg={_au['row_false_alarm_neg']} | value f1={_av['f1']}")
 
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+    import span_route as _sr
+    _rp = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                       "examples", "num_slot", "chars_yue_mis_870.jsonl")
+    _rrows = _sr.load(_rp)
+    _rr = _sr.audit(_rrows, gate=0.95, thr=0.5)
+    assert _rr["char"]["f1"] >= 0.99 and _rr["row_false_alarm_neg"] == 0.0, _rr["char"]
+    assert _rr["sources"]["rule"] == 435 and _rr["sources"]["model"] == 0, _rr["sources"]
+    assert _rr["model_only_char"]["f1"] < 0.75, _rr["model_only_char"]
+    _naive = _sr.audit(_rrows, gate=0.0)
+    assert _naive["row_false_alarm_neg"] > 0.5 and _naive["char"]["f1"] < _rr["char"]["f1"], _naive["char"]
+    assert _sr.route_row({"answer": "甲乙", "evidence": "甲乙", "scores": [0.6, 0.6]}, 0.95)[1] == "none"
+    print(f"PASS span_route routed f1={_rr['char']['f1']} fa={_rr['row_false_alarm_neg']} sources={_rr['sources']} "
+          f"| model-only f1={_rr['model_only_char']['f1']} | naive fallback f1={_naive['char']['f1']} "
+          f"fa={_naive['row_false_alarm_neg']}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

@@ -4,7 +4,7 @@ Evaluate evidence-grounded answers in English, Chinese and Cantonese. The projec
 
 粤鉴 AI 面向知识库问答开发者。我们希望让开发者能从一条可疑回答追溯到原始证据，检查模型标出的字符，并看清误报、漏报和未完成的样本。
 
-**v0.5.18 · 离线评测工作台**  Python 3.10+，核心运行时仅用标准库（模型后端另需 torch/transformers）。可审计数据、导入外部预测、计算指标、做校准/选择性诊断、跑证据压力测试与版本回归、以配置驱动的方式对服务阈值做 fail-closed 上线闸门、校验文档指标可复现，并生成可离线阅读的单文件 HTML 报告/交互工作台。**包内不含内置模型，也不发起任何网络请求。**
+**v0.5.19 · 离线评测工作台**  Python 3.10+，核心运行时仅用标准库（模型后端另需 torch/transformers）。可审计数据、导入外部预测、计算指标、做校准/选择性诊断、跑证据压力测试与版本回归、以配置驱动的方式对服务阈值做 fail-closed 上线闸门、校验文档指标可复现，并生成可离线阅读的单文件 HTML 报告/交互工作台。**包内不含内置模型，也不发起任何网络请求。**
 
 Audit JSONL, score external predictions and compare two runs locally. The demo predictions are synthetic. No model runs in this package.
 
@@ -195,6 +195,7 @@ Real measured evidence for all of the above lives in [docs/CASE_STUDIES.md](docs
 | `span_dump.py` | **跨度产物→行级概率 dump 桥接**（可选，需 torch/transformers）：单权重或多权重（逗号分隔=按字符概率平均集成）→ `{id,gold,order,probs}` 行级 jsonl，把科研跨度产物直接接进本工作台服务管道（`service_pipeline.py --config`）。行分数=答案内字符概率最大值，与行级误报/召回同口径。 |
 | `span_calib.py` | **字符级校准**：在带标签的字符分数上拟合温度 `T*`（按字符 BCE NLL）+ **温度之后重选阈值**（默认「平台规则」：val F1 是平台时取最接近 0.5 的点，因为 argmax 不可复现；`--criterion fpr` 给硬误报预算用，但字符级上会退化到网格下界）。报 NLL/ECE/AP（AP 对温度不变，可当自检）+ 字符 P/R/F1/正常字符误报；`--pred-out` 直接产出可喂 `span_eval.py` 的 pred jsonl，`--out` 出离线 HTML。**只做字符级**：饱和的行级分数不要用它（行级温度不可辨识）。 |
 | `slot_num.py` | **数字槽位一致性检测（确定性，无模型）**：抽答案/证据里的数字（阿拉伯、中文数字、年份数字串、百分比、单位后缀），返回答案里**证据不支持的数字字符跨度**（不是只给个 flag）。实测（粤语数字误归因 870 行：435 有换数、435 干净）：字符 **P .9905 / R 1.0 / F1 .9952**、行检出 **1.0**、干净行**误报 0.0%**。⚠️**必须由调用方设闸**：换成中文数字写法后 F1 掉到 .9473、误报升到 7.8%；在「版本核对」这类答案本来就含证据没有的新数字的数据上误报 **82.1%**——它是"同一句换了个数"的高精度探测器，不是通用判定器。 |
+| `span_route.py` | **规则优先 / 模型设闸 的跨度路由**：规则先答；规则沉默且模型自身行置信度 ≥ gate（默认 .95）才用模型，否则**弃权**（不是退回模型）。实测同一 870 行：路由 **F1 .9952 / 干净行误报 0.0%**；模型单独 **F1 .7091 且干净行误报 61.8%**；不加闸直接回退模型 **F1 .7574、误报仍 61.8%**——**回退比弃权更差**，这就是必须设闸的证据。`--pred-out` 出带 `source` 字段的 pred jsonl 可直接喂 `span_eval.py`。 |
 | `build_showcase.py` | **N 模型一览记分卡（离线 HTML）**：`--model NAME=probs.jsonl`（可重复，N 个模型）+ `--data --by domain --mode` → 自包含离线 HTML：绝对指标表（acc 带 bootstrap 95% CI / macro-F1 / 自动归档覆盖与准确率）+ accuracy 条形 + 按域分层；旧 `--results` legacy 模式保留。 |
 | `quickstart_check.py` / `check_examples.py` | 上手自检、示例完整性检查。 |
 

@@ -2,6 +2,32 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.19
+
+### Rule-primary / model-gated span routing (`tools/span_route.py`) - and the number that motivated it
+- Same 870 real rows, same model (L27 3-seed character scores dumped over the full set):
+
+  | | char P | char R | char F1 | clean-row false alarms |
+  |---|---:|---:|---:|---:|
+  | model alone @thr .5 | .5769 | .9197 | .7091 | **61.8%** |
+  | numeric-slot rule | .9905 | 1.0 | **.9952** | **0.0%** |
+  | naive fallback (model whenever the rule is silent) | .6095 | 1.0 | .7574 | 61.8% |
+  | **gated route (this tool, gate .95)** | .9905 | 1.0 | **.9952** | **0.0%** |
+
+- The headline is the last column: the span model fires on **61.8% of clean rows** at threshold .5. Its char F1 .7091 hid
+  that (precision .5769 / recall .9197). Any pipeline that "falls back to the model" inherits that false-alarm rate -
+  measured here, the naive fallback is **worse than abstaining** (.7574 vs .9952 F1, same 61.8% FA).
+- So `span_route.py` consumes the rule first and only asks the model when the rule is silent **and** the model's own row
+  confidence >= gate (default .95); otherwise it abstains and labels the row `source: none`, so the caller can send it to a
+  human instead of silently trusting a model. Measured: gate .90 -> FA 0.2%; gate .95 -> the model contributes nothing
+  (the honest finding, not a defect).
+- `--pred-out` emits pred jsonl with a `source` field, directly ingestible by `tools/span_eval.py`.
+- 8 new tests (**661 total**) and a 72nd smoke gate asserting the routed F1, zero false alarms, model-alone F1 < .75, and
+  that the un-gated fallback really does inherit > 50% false alarms.
+- (0.5.18, recorded here for continuity: `slot_num`'s numeral normaliser was fixed - 萬/千/百 multipliers became values
+  while spans stay digit-only, thousands separators only in `1,234` form, idiom runs like 千萬/十分/百分 are not numbers:
+  surface F1 .9931 -> .9952, cross-form false alarms 14.0% -> 7.8%.) — 2026-12-24
+
 ## 0.5.17
 
 ### Deterministic numeric slot-consistency detector (`tools/slot_num.py`)
