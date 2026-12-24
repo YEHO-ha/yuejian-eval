@@ -2,6 +2,25 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.29 — 2026-12-24
+
+`tools/gate_fit.py`: the auto-archive gate (`conf>=` / `margin>=`) becomes a fitted, per-artifact object
+instead of a constant that gets copied between models.
+
+- **`fit`**: maximise coverage subject to archived accuracy >= target (default .95), per probabilities file;
+  returns the gate plus the realised coverage/accuracy, or an explicit `ok: false` when no gate can reach the target.
+- **`check`**: score one file under one explicit gate; exits 1 when the target is missed, so a release job can gate on it.
+- **`compare`**: quantifies the drop-in fallacy - artifact B under artifact A's gate vs each under its own fitted
+  gate - and says `refit required` when transferring silently raised coverage while lowering archived accuracy.
+- Rows without gold are counted and skipped rather than scored as errors; the gate is never fitted blind.
+- Tests: `test_gate_fit.py` (12 cases, synthetic so no torch needed), incl. one that reproduces the measured L47
+  pattern (more coverage, lower archived accuracy) and asserts it is flagged. New smoke gate: 79 total.
+
+Measured on real data (same probs the research side used): g25 1500-step artifact fits `conf>=.86 & margin>=.80`
+(dev2 coverage .543, archived acc .950), the 4500-step artifact fits `conf>=.95 & margin>=.00` (.521 / .955);
+dropping the newer artifact into the older artifact's gate would archive 70.1% of dev2 at .924 instead of 52.1% at
+.955 - exactly the failure `compare` reports as `refit required`.
+
 ## 0.5.28 — 2026-12-24
 
 **真实使用中撞到的第二个集成崩溃：`task_stress run` 配 `kind: local_tristate` 后端直接 TypeError。**

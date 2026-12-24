@@ -116,3 +116,29 @@ python3 dev2_e2e.py        # 安装后的 wheel + 真实权重，maxlen 384
 
 配对复算：+1.17pp，McNemar p=.427，CI [-3.67,+1.33]pp；`power.py --n 600 --pi-d .095` 给的 MDE 是 3.75pp
 ⇒ **本集不足以判定**，只能算方向一致。这是本轮最重要的一句诚实结论。
+
+## 9. 0.5.29：`gate_fit` 把「闸门」变成可拟合、可复现的工件属性
+起因是一次真实更新：把更训练充分的工件（g25s4500）直接捷到「现行闸门」`conf≥.90 & margin≥.50`
+下，dev2 自动归档从 48.3% 涨到 67.0%，但**归档里的精度从 .9632 掉到 .9284**——没任何报错，运行点被偷挪了。
+所以 0.5.29 把这一步变成工具（stdlib-only）：
+
+```
+python tools/gate_fit.py fit probs_s1500.jsonl probs_s4500.jsonl --target-acc .95 --out gate.json
+python tools/gate_fit.py check probs.jsonl --conf .95 --margin 0     # 不达标 exit 1
+python tools/gate_fit.py compare --a old.jsonl --b new.jsonl --names "g25-1500,g25s4500"
+```
+
+真实数据（研究侧同一批 probs，dev2 3 seed 合并 n=8400）：
+
+| 工件 | 拟合闸门 | dev2 覆盖 / 归档精度 | n03_v2b 留出 | 123 真粤留出 |
+|---|---|---|---|---|
+| g25（1500 步） | `conf≥.86 & margin≥.80` | .543 / .950 | .5544 / .9218 | .5772 / .9014 |
+| **g25s4500** | **`conf≥.95 & margin≥.00`** | .521 / **.955** | .5400 / **.9249** | .5610 / **.9275** |
+
+`compare` 在 dev2 上的原始输出：把 g25s4500 直接套 g25-1500 的闸闸门，覆盖 .7008、归档精度 .9237
+⇒ `refit required`（warnings: coverage +15.8pp / archived accuracy −2.7pp）。这正是人工审核队列会被偷偷压它的那种失败，
+且任何单看「acc」的汇报都发现不了。
+
+注意留出精度都低于 .95（拟合集上才达标）——这是真实的迁移损耗，`check` 会以 `passes_target: false`
+如实报出，不会因为「工具跑完了」就显示成功。同时也提醒：闸门只能在标注可观测的地方拟合，
+无 gold 的行会被计数并跳过，不会被当成错误。

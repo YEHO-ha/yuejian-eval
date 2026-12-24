@@ -1124,6 +1124,21 @@ def main():
     assert (_asum["ok"], _asum["error"], _asum["error_rate"]) == (1, 1, 0.5), _asum
     print("PASS api_backend dry-run/prompt/label/summary (mock server covered by test_api_backend)")
 
+    import gate_fit as _gf
+    _hrows = list(_load_jsonl(EXH / "probs.jsonl"))
+    _gf_fit = _gf.fit(_hrows, target_acc=0.95, min_coverage=0.1)
+    assert _gf_fit["ok"] and 0.0 < _gf_fit["coverage"] <= 1.0, _gf_fit
+    _gf_chk = _gf.score(_hrows, _gf_fit["gate"]["conf"], _gf_fit["gate"]["margin"])
+    assert _gf_chk["auto_n"] == _gf_fit["auto_n"], (_gf_chk, _gf_fit)
+    # the fitted gate must actually satisfy the declared rule on the data it was fitted on
+    assert _gf_chk["auto_acc"] >= 0.95 - 1e-9, _gf_chk
+    # a stricter gate can never archive more rows than a looser one
+    assert _gf.score(_hrows, 0.99, 0.9)["auto_n"] <= _gf_chk["auto_n"]
+    _gf_cmp = _gf.compare(_hrows, _hrows, target_acc=0.95, min_coverage=0.1, names=("a", "b"))
+    assert _gf_cmp["verdict"] == "gate transfers cleanly", _gf_cmp
+    print(f"PASS gate_fit gate={_gf_fit['gate']} coverage={_gf_fit['coverage']:.3f} "
+          f"acc={_gf_fit['auto_acc']:.3f} n={_gf_fit['n']}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 
