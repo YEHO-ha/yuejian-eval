@@ -1110,6 +1110,20 @@ def main():
     print(f"PASS span_service curve 6 points, detect {_cv[0]['detect']}->{_cv[-1]['detect']}, false flags 0 throughout, "
           f"auto-clean miss {_cv[0]['auto_clean_miss']}, decisions {len(_dec)}")
 
+    import api_backend as _api
+    _acfg = {"base_url": "http://127.0.0.1:9/v1/chat/completions", "model": "m", "temperature": 0.0, "max_tokens": 8,
+             "labels": ["supports", "refutes", "insufficient"]}
+    _areq = _api.build_request({"id": "x", "question": "claim", "evidence": ["e1", "e2"]}, _acfg)
+    assert _areq["payload"]["messages"][0]["content"].count("e1") == 1, _areq["payload"]
+    assert "Authorization" not in _areq["headers"], "no key must be invented when api_key_env is unset"
+    _adry = _api.predict([{"id": "x", "question": "claim", "evidence": "ev"}], _acfg, dry_run=True)
+    assert _adry[0]["ok"] and _adry[0]["dry_run"], _adry
+    assert _api.parse_label("insufficient", _acfg) == "insufficient"
+    assert _api.parse_label("maybe", _acfg) is None
+    _asum = _api.summarize([{"ok": True, "label": "refutes"}, {"ok": False, "error": "http_500"}])
+    assert (_asum["ok"], _asum["error"], _asum["error_rate"]) == (1, 1, 0.5), _asum
+    print("PASS api_backend dry-run/prompt/label/summary (mock server covered by test_api_backend)")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

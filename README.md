@@ -4,7 +4,7 @@ Evaluate evidence-grounded answers in English, Chinese and Cantonese. The projec
 
 粤鉴 AI 面向知识库问答开发者。我们希望让开发者能从一条可疑回答追溯到原始证据，检查模型标出的字符，并看清误报、漏报和未完成的样本。
 
-**v0.5.24 · 离线评测工作台**  Python 3.10+，核心运行时仅用标准库（模型后端另需 torch/transformers）。可审计数据、导入外部预测、计算指标、做校准/选择性诊断、跑证据压力测试与版本回归、以配置驱动的方式对服务阈值做 fail-closed 上线闸门、校验文档指标可复现，并生成可离线阅读的单文件 HTML 报告/交互工作台。**包内不含内置模型，也不发起任何网络请求。**
+**v0.5.25 · 离线评测工作台**  Python 3.10+，核心运行时仅用标准库（模型后端另需 torch/transformers）。可审计数据、导入外部预测、计算指标、做校准/选择性诊断、跑证据压力测试与版本回归、以配置驱动的方式对服务阈值做 fail-closed 上线闸门、校验文档指标可复现，并生成可离线阅读的单文件 HTML 报告/交互工作台。**包内不含内置模型，也不发起任何网络请求。**
 
 Audit JSONL, score external predictions and compare two runs locally. The demo predictions are synthetic. No model runs in this package.
 
@@ -200,6 +200,7 @@ Real measured evidence for all of the above lives in [docs/CASE_STUDIES.md](docs
 | `record_select.py` | **从题面选出适用记录**：多版本上下文里按题目指令挑出"适用"那一份，覆盖 5 种指令模板（`請用第N組` / `版本號大` / `編號N適用` / `最先發布` / `獲批版本`，含中文数字）。yue_test 800 行实测：**覆盖 1.000、与金标一致 1.000**（五种模板各自 100%），被选记录的文本 diff 对金标平均字符 F1 **.7929**，另一份只有 **.0013**——选择是决定性的，不是抛硬币。`span_service` 的 `preselect: true` 会先选记录再判定；指令看不懂时**返回 unknown 不猜**。0.5.22 加了**关键词层**吸收同义改写：自造 30 种改写的 dev 集覆盖率 **1.000**（in-sample）；**泛化前**在一组独立 60 题上只有 **.600**（24 题弃权、**0 题选错**），补通用词形后同一组 **1.000**、另写一组全新 60 题 **1.000**。**所有集合 agreement 恒为 1.000——错只以弃权形式出现，从不选错记录**；但自造集都被我「看过答案」，真正干净的自然语言泛化仍需第三方/真实用户指令（已登记缺口）。另附回归锁：空证据会让规则全线开火（FA .821），这正是被撤回的"82.1%"的来源。 |
 | `pool_holdout_1k`（夹具） | **外部留出验收夹具**：取 `yue_fix_pool_eval`（8000 行池）里**与 yue_test(800)/yue_misattr(870) id 与 split_group 双重零重叠**的 1000 行（525 正），在这套服务链**建好之后**才第一次跑：A-L0.10 模型 **F1 .9950 / 干净行误报 0.0%**、规则 **精度 1.0 / 召回 .5665**、`rule_then_model` **.9801 < 模型 .9950**（所以版本核对配 `model_only`）、选择器 **1.000/1.000**。8000 行全量：模型 .9960/0%、规则 P1.0/R.5830、rule_then_model .9736。**边界**：同一生成器族，零重叠但不等于新领域、不是自然粤语——是分布偏移检查，不是泛化证明。 |
 | `span_service --curve / --decisions-out` | **操作曲线与人工队列**：`--curve` 按阈值扫出**自动标记占比 / 自动归档占比 / 行检出 / 自动归档漏检(=1-检出) / 干净行误报 / 字符 F1**；`--decisions-out` 出 `decisions.csv`（每行 `flagged`=报可疑 或 `auto_clean`=归档，带 source 与片段）——这就是"正常自动归档、疑点送人工"的落地件。外部 8000 行实测：thr .5 检出 .9995 / 自动归档漏检 **0.05%** / 干净行误报 **0%**；thr .9 → .9942 / 0.58% / 0%；thr .99 → .9888 / 1.12% / 0%。**每个阈值上 4000 干净行都是 0 误报**，唯一代价就是自动归档漏检本身。 |
+| `api_backend.py` | **接入任意 OpenAI 兼容模型/API**：配置文件只写 `base_url`/`model`/`api_key_env`（密钥只放环境变量，配置里不出现），`--dry-run` 先渲染请求不花钱；输出统一成 `{id,label,spans,raw,ok,error}`。**失败绝不当结果**：解析不出标签记 `unparsable_label`，HTTP/传输错误逐行记 `error`，`error_rate` 单列——接口坏掉不会伪装成模型分数低。仅在 429/5xx 重试。用本地 mock HTTP 服务器测（无需真网络/密钥）。 |
 | `build_showcase.py` | **N 模型一览记分卡（离线 HTML）**：`--model NAME=probs.jsonl`（可重复，N 个模型）+ `--data --by domain --mode` → 自包含离线 HTML：绝对指标表（acc 带 bootstrap 95% CI / macro-F1 / 自动归档覆盖与准确率）+ accuracy 条形 + 按域分层；旧 `--results` legacy 模式保留。 |
 | `quickstart_check.py` / `check_examples.py` | 上手自检、示例完整性检查。 |
 

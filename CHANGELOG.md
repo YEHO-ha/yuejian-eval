@@ -2,6 +2,25 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.25
+
+### `api_backend`: plug any OpenAI-compatible model into the workbench (offline-testable)
+- Fills the "支持多种模型和 API" gap: until now every tool consumed stored scores or a local checkpoint. Now a config plus
+  an API key environment variable turns any OpenAI-compatible chat endpoint into normalised predictions
+  (`{"id","label","spans","raw","ok","error"}`) that `span_eval` / relation metrics / the HTML report already understand.
+- Rules that keep it honest:
+  - **A failure is never a result.** Each row ends `ok` or `error` with the failing stage; output that contains no known
+    label is `unparsable_label`, *not* silently "insufficient". (`summarize()` reports `error_rate` so a broken endpoint
+    cannot masquerade as a low-scoring model.)
+  - **The secret lives in the environment, never in the config** - config only names the variable
+    (`api_key_env`); tests assert no Authorization header is invented when it is unset.
+  - **`--dry-run` renders the exact request and touches no network**, so a user can inspect the prompt before spending a
+    token.
+  - Retries only on 429/5xx with exponential backoff; other HTTP errors and transport errors are recorded per row.
+- Tested against a **local mock HTTP server** (no real network, no credentials): request shape, list-evidence joining,
+  retry-then-success, hard-error reporting, unparsable output, mixed-batch summary, CLI exit codes.
+- 9 new tests (**702 total**) + a 78th smoke gate. — 2026-12-24
+
 ## 0.5.24
 
 ### Operating curve + operator decisions (`span_service --curve / --decisions-out / --allow-partial`)
