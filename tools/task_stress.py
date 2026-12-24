@@ -24,7 +24,7 @@ TASKS_EXPECTED = ("qa", "summary", "table")
 
 
 def _load(path):
-    with open(path, encoding="utf-8") as fh:
+    with open(path, encoding="utf-8-sig") as fh:
         return [json.loads(l) for l in fh if l.strip()]
 
 
@@ -224,7 +224,7 @@ def main(argv=None):
         if not backend or not out:
             print("run needs --backend cfg.json --out preds.jsonl")
             return 2
-        with open(backend, encoding="utf-8") as fh:
+        with open(backend, encoding="utf-8-sig") as fh:
             cfg = json.load(fh)
         print(json.dumps(run(pairs, cfg, out), ensure_ascii=False, indent=2))
         return 0

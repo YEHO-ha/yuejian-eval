@@ -26,7 +26,7 @@ COLORS = {"supports": "#2f7d4f", "refutes": "#a33", "insufficient": "#888"}
 
 
 def _load(path):
-    with open(path, encoding="utf-8") as fh:
+    with open(path, encoding="utf-8-sig") as fh:
         return [json.loads(line) for line in fh if line.strip()]
 
 

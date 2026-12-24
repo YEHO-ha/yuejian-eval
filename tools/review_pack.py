@@ -41,7 +41,7 @@ FALSIFIED = [
 
 
 def _load(path):
-    with open(path, encoding="utf-8") as fh:
+    with open(path, encoding="utf-8-sig") as fh:
         return [json.loads(line) for line in fh if line.strip()]
 
 
@@ -109,7 +109,7 @@ def _xling(specs, conf_min=0.90, margin_min=0.50):
 def _audit(audit_json):
     if not audit_json or not os.path.exists(audit_json):
         return {"present": False}
-    with open(audit_json, encoding="utf-8") as fh:
+    with open(audit_json, encoding="utf-8-sig") as fh:
         d = json.load(fh)
     return {"present": True, "monotone": d.get("monotone_decline"), "spread_pp": d.get("spread_pp"),
             "verdict": d.get("verdict"), "tiers": d.get("tiers")}

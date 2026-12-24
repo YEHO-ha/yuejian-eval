@@ -33,7 +33,7 @@ import calib_check as cck  # noqa: E402
 
 
 def _load(path):
-    with open(path, encoding="utf-8") as fh:
+    with open(path, encoding="utf-8-sig") as fh:
         return [json.loads(line) for line in fh if line.strip()]
 
 
@@ -102,7 +102,7 @@ def main(argv=None):
     ap.add_argument("--out", default=None)
     ap.add_argument("--allow-mismatch", action="store_true", help="exit 0 even if mismatches exist")
     ns = ap.parse_args(argv)
-    spec = json.load(open(ns.spec, encoding="utf-8"))
+    spec = json.load(open(ns.spec, encoding="utf-8-sig"))
     rep = run(spec, base_dir=os.path.dirname(os.path.abspath(ns.spec)), tol=ns.tol)
     if ns.out:
         with open(ns.out, "w", encoding="utf-8") as fh:

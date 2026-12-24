@@ -26,7 +26,7 @@ DEFAULT_TAUS = (0.60, 0.70, 0.75, 0.80, 0.85, 0.90, 0.92, 0.95, 0.97)
 
 
 def _load(path):
-    with open(path, encoding="utf-8") as fh:
+    with open(path, encoding="utf-8-sig") as fh:
         return [json.loads(line) for line in fh if line.strip()]
 
 

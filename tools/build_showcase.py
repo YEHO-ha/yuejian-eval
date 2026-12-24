@@ -207,7 +207,7 @@ def main():
         return 0
     if not args.results:
         parser.error("either --results (legacy) or --model NAME=path (generic) is required")
-    load = lambda p: json.load(open(p, encoding="utf-8")) if p else None
+    load = lambda p: json.load(open(p, encoding="utf-8-sig")) if p else None
     doc = build_html(load(args.results), load(args.calib), load(args.regression),
                      load(args.ensemble), load(args.stress_ensemble))
     with open(args.out, "w", encoding="utf-8") as fh:

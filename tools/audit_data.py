@@ -15,7 +15,7 @@ import statistics
 
 def _load(path):
     rows = []
-    with open(path, encoding="utf-8") as fh:
+    with open(path, encoding="utf-8-sig") as fh:
         for i, line in enumerate(fh, 1):
             line = line.strip()
             if not line:

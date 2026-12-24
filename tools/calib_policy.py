@@ -27,7 +27,7 @@ FIXED_DOMAIN_OK = ("en",)
 
 
 def _load(path):
-    with open(path, encoding="utf-8") as fh:
+    with open(path, encoding="utf-8-sig") as fh:
         rows = [json.loads(line) for line in fh if line.strip()]
     for i, r in enumerate(rows):
         for k in ("gold", "order", "probs"):

@@ -53,7 +53,7 @@ def _validate_calib(name, calib, temp):
 
 
 def load(path):
-    with open(path, encoding="utf-8") as fh:
+    with open(path, encoding="utf-8-sig") as fh:
         cfg = json.load(fh)
     base = os.path.dirname(os.path.abspath(path))
     scenarios = cfg.get("scenarios")

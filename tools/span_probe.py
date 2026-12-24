@@ -13,7 +13,7 @@ from span_backend import char_span_prf, load_preds, validate_spans  # noqa: E402
 
 
 def _load(path):
-    with open(path, encoding="utf-8") as fh:
+    with open(path, encoding="utf-8-sig") as fh:
         return [json.loads(l) for l in fh if l.strip()]
 
 

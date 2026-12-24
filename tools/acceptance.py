@@ -16,7 +16,7 @@ import math
 
 def _load(path):
     rows = []
-    with open(path, encoding="utf-8") as fh:
+    with open(path, encoding="utf-8-sig") as fh:
         for line in fh:
             line = line.strip()
             if line:

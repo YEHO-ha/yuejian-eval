@@ -14,8 +14,8 @@ def main(sr=None, out=None):
     sr = Path(sr) if sr else (ROOT.parent / "_server_run")
     out = Path(out) if out else (ROOT / "examples" / "compose_demo")
     os.makedirs(out, exist_ok=True)
-    zh_gold = {json.loads(l)["id"]: json.loads(l) for l in open(os.path.join(sr, "out_n03_q15.jsonl"), encoding="utf-8")}
-    cant_gold = {json.loads(l)["id"]: json.loads(l) for l in open(os.path.join(sr, "out_g11_hard.jsonl"), encoding="utf-8")}
+    zh_gold = {json.loads(l)["id"]: json.loads(l) for l in open(os.path.join(sr, "out_n03_q15.jsonl"), encoding="utf-8-sig")}
+    cant_gold = {json.loads(l)["id"]: json.loads(l) for l in open(os.path.join(sr, "out_g11_hard.jsonl"), encoding="utf-8-sig")}
 
     samples, pzh, pyue = [], [], []
     for rid, r in zh_gold.items():

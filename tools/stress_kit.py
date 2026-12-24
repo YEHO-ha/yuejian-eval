@@ -41,7 +41,7 @@ FIELDS = ("id", "category", "lang", "claim", "evidence_gold", "evidence_probe", 
 
 def load_pairs(path):
     pairs = []
-    with open(path, encoding="utf-8") as fh:
+    with open(path, encoding="utf-8-sig") as fh:
         for i, line in enumerate(fh, 1):
             if not line.strip():
                 continue
@@ -139,7 +139,7 @@ def score(pairs, probe_preds, hold_preds=None):
 
 
 def _read_jsonl(path):
-    with open(path, encoding="utf-8") as fh:
+    with open(path, encoding="utf-8-sig") as fh:
         return [json.loads(l) for l in fh if l.strip()]
 
 

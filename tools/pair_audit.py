@@ -44,7 +44,7 @@ def audit(rows, allow_same_label=False, require_diff=True):
 
 def _load(path):
     out = []
-    with open(path, encoding="utf-8") as fh:
+    with open(path, encoding="utf-8-sig") as fh:
         for line in fh:
             line = line.strip()
             if line:

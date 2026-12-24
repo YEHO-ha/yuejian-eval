@@ -85,7 +85,7 @@ def min_human_for_targets(rows, targets=(0.9, 0.93, 0.95)):
 
 def _load(path):
     rows = []
-    with open(path, encoding="utf-8") as fh:
+    with open(path, encoding="utf-8-sig") as fh:
         for line in fh:
             line = line.strip()
             if line:

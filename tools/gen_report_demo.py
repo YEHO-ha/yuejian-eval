@@ -13,8 +13,8 @@ ROOT = Path(__file__).resolve().parents[2]   # <repo>/yuejian-eval
 def main(sw=None, out_dir=None):
     sw = Path(sw) if sw else ROOT
     out_dir = Path(out_dir) if out_dir else (sw / "examples" / "report_demo")
-    bal = json.load(open(os.path.join(sw, "examples", "stress_balanced_real", "report_balanced.json"), encoding="utf-8"))
-    reg = json.load(open(os.path.join(sw, "examples", "regionsel", "regression_rule_vs_first.json"), encoding="utf-8"))
+    bal = json.load(open(os.path.join(sw, "examples", "stress_balanced_real", "report_balanced.json"), encoding="utf-8-sig"))
+    reg = json.load(open(os.path.join(sw, "examples", "regionsel", "regression_rule_vs_first.json"), encoding="utf-8-sig"))
 
     rows = []
     for lab in bal["per_label"]:

@@ -2,6 +2,20 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.27 — 2026-12-24
+
+**真实使用中发现并修掉的输入健壮性缺陷：UTF-8 BOM。** 中文 Windows 上由 Excel / PowerShell `Set-Content` /
+`Out-File` / 记事本导出的 JSONL 与 JSON 常带 BOM；此时 `encoding="utf-8"` 会让 `json.loads` 在第 1 行抛
+`Unexpected UTF-8 BOM (decode using utf-8-sig)`，而文件在编辑器里看起来完全正常。
+
+这个坑是在把**真实的概率 dump** 喂给 `tools/paired_test.py` 时撞上的（不是构造出来的），因此：
+
+- `tools/` 下 50 个文件的 **66 处读取**统一改为 `utf-8-sig`（严格超集：剥掉 BOM，其余字节不变）；
+  **写入仍用 `utf-8`**——写 `utf-8-sig` 会反过来给别人的文件塞 BOM。
+- 新增 `test_bom_inputs.py`：①BOM 的预测 dump 能被 `paired_test` 正常配对；②CLI 能读 BOM 的 samples 与
+  predictions 并正确计数；③**扫描式守卫**：任何 `tools/*.py` 用裸 `utf-8` 读文件即失败（写模式排除）。
+- 706 单测 OK / 78 门 smoke 全过 / `verify_install` 全绿，装 wheel 后用真实权重跑通 123 条真实粤语样本。
+
 ## 0.5.26
 - **Packaging fix (found by a real install, not by tests):** `labels` was missing from
   `[tool.setuptools] py-modules`, so an installed wheel could not resolve the label order and

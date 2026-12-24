@@ -59,7 +59,7 @@ def dump(ckpts, data_path, out_path, maxlen=2048, batch=8, device=None):
         m.load_state_dict(st["state_dict"])
         m.eval()
         models.append(m)
-    rows = [json.loads(l) for l in open(data_path, encoding="utf-8") if l.strip()]
+    rows = [json.loads(l) for l in open(data_path, encoding="utf-8-sig") if l.strip()]
     out = []
     for i in range(0, len(rows), batch):
         chunk = rows[i:i + batch]

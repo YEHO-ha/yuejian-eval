@@ -85,7 +85,7 @@ def stress_report(rows, imbalance_ratio=1.5):
 
 
 def load(p):
-    with open(p, encoding="utf-8") as fh:
+    with open(p, encoding="utf-8-sig") as fh:
         return [json.loads(x) for x in fh if x.strip()]
 
 

@@ -315,9 +315,9 @@ def main():
         rc = ak_mod.main(["sample", "--data", dpath, "--n", "1", "--out", sheet,
                           "--gold-from", "expected", "--blind", "--key-out", keyf])
     assert rc == 0, "annotate_kit blind sample failed"
-    rec = json.loads(open(sheet, encoding="utf-8").readline())
+    rec = json.loads(open(sheet, encoding="utf-8-sig").readline())
     assert "gold" not in rec and "expected" not in rec and rec["label"] is None, rec
-    keyrec = json.loads(open(keyf, encoding="utf-8").readline())
+    keyrec = json.loads(open(keyf, encoding="utf-8-sig").readline())
     assert keyrec["gold"] == "supports", keyrec
     print("PASS annotate_blind blind_sheet=True key_separated=True")
 
@@ -372,7 +372,7 @@ def main():
     _payload = swb.build_payload()
     _tmp = os.path.join(tempfile.mkdtemp(), "studio.html")
     swb.build_html(_payload, _tmp)
-    with open(_tmp, encoding="utf-8") as fh:
+    with open(_tmp, encoding="utf-8-sig") as fh:
         _html = fh.read()
     for _bad in ("http://", "https://", "<script src", "<link "):
         assert _bad not in _html, _bad
@@ -516,7 +516,7 @@ def main():
     assert set(_rep["per_task"]) == {"qa", "summary", "table"}, _rep["per_task"]
     _preds = {r["id"]: r for r in ts_mod._load(str(ROOT / "examples" / "stress_tasks" / "task_preds_g25s17.jsonl"))}
     _out = ts_mod.score(_pairs, _preds)
-    _recorded = _json.load(open(ROOT / "examples" / "stress_tasks" / "task_score_g25s17.json", encoding="utf-8"))
+    _recorded = _json.load(open(ROOT / "examples" / "stress_tasks" / "task_score_g25s17.json", encoding="utf-8-sig"))
     assert _out["accuracy"] == _recorded["accuracy"], (_out["accuracy"], _recorded["accuracy"])
     assert _out["n"] == len(_pairs) and _out["unknown"] == 0 and _out["failed"] == 0, (_out["n"], _out["unknown"], _out["failed"])
     assert all(v["accuracy"] > 0 for v in _out["per_task"].values()), _out["per_task"]
@@ -530,7 +530,7 @@ def main():
     assert set(_rrep["per_task"]) == {"qa_short", "summary_para", "table_kv"}, _rrep["per_task"]
     _rpreds = {r["id"]: r for r in ts_mod._load(str(ROOT / "examples" / "stress_tasks" / "task_preds_real_g25s17.jsonl"))}
     _rout = ts_mod.score(_rpairs, _rpreds)
-    _rrec = _json.load(open(ROOT / "examples" / "stress_tasks" / "task_real_score_g25s17.json", encoding="utf-8"))
+    _rrec = _json.load(open(ROOT / "examples" / "stress_tasks" / "task_real_score_g25s17.json", encoding="utf-8-sig"))
     assert _rout["accuracy"] == _rrec["accuracy"], (_rout["accuracy"], _rrec["accuracy"])
     assert _rout["n"] == 120 and _rout["unknown"] == 0 and _rout["failed"] == 0
     for _k, _v in _rrec["per_task"].items():
@@ -545,7 +545,7 @@ def main():
     assert {p["source"] for p in _dpairs} == {"CFEVER-dev"}, "held-out set must be dev-split only"
     _dpreds = {r["id"]: r for r in ts_mod._load(str(ROOT / "examples" / "stress_tasks" / "task_preds_real_dev_g25s17.jsonl"))}
     _dout = ts_mod.score(_dpairs, _dpreds)
-    _drec = _json.load(open(ROOT / "examples" / "stress_tasks" / "task_real_dev_score_g25s17.json", encoding="utf-8"))
+    _drec = _json.load(open(ROOT / "examples" / "stress_tasks" / "task_real_dev_score_g25s17.json", encoding="utf-8-sig"))
     assert _dout["accuracy"] == _drec["accuracy"], (_dout["accuracy"], _drec["accuracy"])
     assert _dout["n"] == 120 and _dout["unknown"] == 0 and _dout["failed"] == 0
     print(f"PASS task_stress_heldout pairs={_dout['n']} accuracy={_dout['accuracy']} "
@@ -559,7 +559,7 @@ def main():
     assert len({p["page_title"] for p in _ppairs}) >= 300, "power set must not reuse a handful of pages"
     _ppreds = {r["id"]: r for r in ts_mod._load(str(ROOT / "examples" / "stress_tasks" / "task_preds_600_g25s17.jsonl"))}
     _pout = ts_mod.score(_ppairs, _ppreds)
-    _prec = _json.load(open(ROOT / "examples" / "stress_tasks" / "task600_score_g25s17.json", encoding="utf-8"))
+    _prec = _json.load(open(ROOT / "examples" / "stress_tasks" / "task600_score_g25s17.json", encoding="utf-8-sig"))
     assert _pout["accuracy"] == _prec["accuracy"], (_pout["accuracy"], _prec["accuracy"])
     assert _pout["n"] == 600 and _pout["unknown"] == 0 and _pout["failed"] == 0
     print(f"PASS task_stress_power pairs={_pout['n']} accuracy={_pout['accuracy']} "
@@ -863,7 +863,7 @@ def main():
         _out = _ss.run(_pp, _mm, 0.90, 0.50, _d)
         assert _out["n"] == 600 and abs(_out["accuracy"] - 0.805) < 1e-3, _out
         assert set(_out["per_shape"]) == {"qa_short", "summary_para", "table_kv"}, _out["per_shape"]
-        _h = open(_out["html"], encoding="utf-8").read()
+        _h = open(_out["html"], encoding="utf-8-sig").read()
         assert "http" not in _h and "<script" not in _h, "scenario sheet must stay offline"
         print(f"PASS scenario_sheet n={_out['n']} acc={_out['accuracy']} cov={_out['coverage']} "
               f"auto={_out['auto_acc']} ece={_out['ece']}")
@@ -884,7 +884,7 @@ def main():
         for _f in ("index.html", "review_pack.html", "scenario_sheet.html", "pipeline.json"):
             assert os.path.exists(os.path.join(_dd, _f)), _f
         assert abs(_bo["coverage"] - 0.35) < 1e-3 and abs(_bo["sheet_coverage"] - 0.2733) < 1e-3, _bo
-        _ix = open(os.path.join(_dd, "index.html"), encoding="utf-8").read()
+        _ix = open(os.path.join(_dd, "index.html"), encoding="utf-8-sig").read()
         assert "<script" not in _ix and "review_pack.html" in _ix and "scenario_sheet.html" in _ix
         print(f"PASS bundle n={_bo['n']} pipeline_cov={_bo['coverage']} sheet_cov={_bo['sheet_coverage']} "
               f"pages=4 offline=ok")

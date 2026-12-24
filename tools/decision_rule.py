@@ -106,7 +106,7 @@ def audit(fit_table, holdout_table, min_net=MIN_NET):
 
 
 def _load(path):
-    with open(path, encoding="utf-8") as fh:
+    with open(path, encoding="utf-8-sig") as fh:
         return [json.loads(line) for line in fh if line.strip()]
 
 

@@ -82,7 +82,7 @@ def score(rows, mode="argmax", priors=None, tau=0.0, conf=0.9, margin=0.5, temp=
 
 
 def _load(path):
-    with open(path, encoding="utf-8") as fh:
+    with open(path, encoding="utf-8-sig") as fh:
         return [json.loads(l) for l in fh if l.strip()]
 
 

@@ -25,7 +25,7 @@ def load(p):
         except ImportError:
             from preds_normalize import decode_row
     rows = {}
-    with open(p, encoding="utf-8") as fh:
+    with open(p, encoding="utf-8-sig") as fh:
         for x in fh:
             if not x.strip():
                 continue

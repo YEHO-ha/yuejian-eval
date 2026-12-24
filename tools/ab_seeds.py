@@ -36,7 +36,7 @@ import paired_test as pt  # noqa: E402
 def load_dump(path):
     """-> {id: (gold, pred)}. Accepts decision or probability dumps."""
     out = {}
-    with open(path, encoding="utf-8") as fh:
+    with open(path, encoding="utf-8-sig") as fh:
         for line in fh:
             if not line.strip():
                 continue

@@ -120,7 +120,7 @@ def main(argv=None):
     if not args.model.startswith("local:"):
         print("only local: models are supported by this CLI")
         return 2
-    items = [json.loads(l) for l in open(args.corpus, encoding="utf-8") if l.strip()]
+    items = [json.loads(l) for l in open(args.corpus, encoding="utf-8-sig") if l.strip()]
     judge = make_local_judge(args.model.split(":", 1)[1])
     rep = audit(items, judge, max_evidence=args.max_evidence, progress=lambda n: print("judged", n, flush=True))
     text = json.dumps(rep, ensure_ascii=False, indent=2)

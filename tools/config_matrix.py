@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 def _load(path):
-    with open(path, encoding="utf-8") as fh:
+    with open(path, encoding="utf-8-sig") as fh:
         return [json.loads(line) for line in fh if line.strip()]
 
 
@@ -39,7 +39,7 @@ def build(config_path, conf_default=0.90, margin_default=0.50):
     import service_config as scfg
 
     base = os.path.dirname(os.path.abspath(config_path))
-    with open(config_path, encoding="utf-8") as fh:
+    with open(config_path, encoding="utf-8-sig") as fh:
         raw = json.load(fh).get("scenarios", {})
     scenarios = scfg.load(config_path)
     out = []

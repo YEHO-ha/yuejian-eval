@@ -85,7 +85,7 @@ def main(argv=None):
     args = ap.parse_args(argv)
     if not args.insuff_prior and not args.priors:
         ap.error("pass either --insuff-prior or --priors")
-    rows = [json.loads(l) for l in open(args.probs, encoding="utf-8") if l.strip()]
+    rows = [json.loads(l) for l in open(args.probs, encoding="utf-8-sig") if l.strip()]
     if args.priors:
         labels = ["supports", "refutes", "insufficient"]
         vals = [float(x) for x in args.priors.split(",")]

@@ -27,7 +27,7 @@ FORBIDDEN_IN_ITEMS = ("gold", "label", "probs", "pred", "prediction", "scores", 
 
 
 def _load(path):
-    with open(path, encoding="utf-8") as fh:
+    with open(path, encoding="utf-8-sig") as fh:
         return [json.loads(line) for line in fh if line.strip()]
 
 
@@ -226,7 +226,7 @@ def main(argv=None):
             if not path:
                 ap.error("--sheet must be NAME=path")
             sheets[name] = ag.sheet_of(_load(path))
-        key_doc = json.load(open(ns.key, encoding="utf-8"))
+        key_doc = json.load(open(ns.key, encoding="utf-8-sig"))
         print(json.dumps(score(sheets, key_doc), ensure_ascii=False, indent=2))
         return 0
     return 2

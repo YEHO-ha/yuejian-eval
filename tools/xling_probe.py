@@ -18,7 +18,7 @@ DEFAULT_LABELS = ("supports", "refutes", "insufficient")
 
 
 def _load(path):
-    return [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
+    return [json.loads(l) for l in open(path, encoding="utf-8-sig") if l.strip()]
 
 
 def _pred(row, labels):

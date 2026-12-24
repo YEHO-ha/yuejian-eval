@@ -115,7 +115,7 @@ def aggregate_file(items, strategy="mean", key="label_group", drop_prefix=None):
 
 def _load(path):
     rows = []
-    with open(path, encoding="utf-8") as fh:
+    with open(path, encoding="utf-8-sig") as fh:
         for line in fh:
             line = line.strip()
             if line:
