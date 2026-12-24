@@ -91,3 +91,12 @@ python3 dev2_e2e.py        # 安装后的 wheel + 真实权重，maxlen 384
 1. 装 wheel（离线即可，核心零依赖；跑模型需 `pip install "yuejian-eval[ml]"` 或自备 torch/transformers）；
 2. 有真实三态模型 → 用 §2 的命令；没模型 → `--stub` 可验证管道（数字无意义，只验流程）；
 3. 报告的 `match: true` 才是"软件指标可信"的信号；只看到 `report.html` 生成**不算**通过。
+
+## 7. 0.5.27 复跑（BOM 修复后，逐位不变）
+`yuejian_eval-0.5.27-py3-none-any.whl`（750311 B）离线装到同一台服务器后重跑 §2 的命令 A：
+`total 123 / completed 123 / coverage 1.0 / macro_f1 0.7615504535147393 / normal_fpr 0.0 / match true`
+——与 0.5.26 **逐位相同**，符合预期：0.5.27 只改文件读取编码（`utf-8-sig`），不动任何指标口径。
+若这类纯健壮性版本导致指标变化，反而是 bug 信号。
+
+本轮触发点值得记一笔：把真实概率 dump 喂给 `tools/paired_test.py` 时，中文 Windows 导出的 JSONL 带 BOM，
+`encoding="utf-8"` 直接抛 `Unexpected UTF-8 BOM`，而文件在编辑器里完全正常。修法与守卫见 `test_bom_inputs.py`。
