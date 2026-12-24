@@ -143,6 +143,8 @@ def main(argv=None):
     if args.stub:
         adapter = StubAdapter()
     else:
+        from backend_preflight import assert_backend_available
+        assert_backend_available()  # fail loud if torch/transformers can't actually run (no silent coverage 0)
         from local_backend import LocalRelationAdapter
         from labels import resolve_order
         order = resolve_order(args.label_order, args.model_dir)
