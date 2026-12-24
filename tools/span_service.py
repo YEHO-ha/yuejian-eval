@@ -30,13 +30,16 @@ import os
 try:
     from .slot_num import mismatch_spans
     from .span_route import spans_from_char_scores
+    from .record_select import evidence_of as _evidence_of
 except ImportError:  # source checkout
     try:
         from tools.slot_num import mismatch_spans
         from tools.span_route import spans_from_char_scores
+        from tools.record_select import evidence_of as _evidence_of
     except ImportError:
         from slot_num import mismatch_spans
         from span_route import spans_from_char_scores
+        from record_select import evidence_of as _evidence_of
 
 __version__ = "0.5.20"
 
@@ -62,8 +65,25 @@ def validate_config(cfg):
     return tasks
 
 
+def prepare_row(row, task_cfg):
+    """Optionally turn a raw row (question + multi-version context, no evidence) into a servable row by selecting the
+    applicable record. This is the prerequisite for the rule on a version-check task: handed the whole context the rule
+    sees no mismatch at all (measured recall 0), so the record must be chosen first."""
+    if not task_cfg.get("preselect"):
+        return row
+    if not row.get("context"):
+        return row
+    text = _evidence_of(row.get("question"), row.get("context"))
+    if not text:                      # instruction not understood: never silently widen or empty the evidence
+        return row
+    out = dict(row)
+    out["evidence"] = text
+    return out
+
+
 def serve_row(row, task_cfg):
     """Return (spans, source) under this task's policy."""
+    row = prepare_row(row, task_cfg)
     pol = task_cfg["policy"]
     gate = float(task_cfg.get("gate", 0.95))
     thr = float(task_cfg.get("thr", 0.5))

@@ -13,7 +13,8 @@
       "scores": "examples/num_slot/chars_yue_test_800.jsonl",
       "gate": 0.0,
       "thr": 0.5,
-      "note": "the numeric slot rule is NOT usable here: with the full multi-version context it goes silent (0 recall), and only 13.4% of the changed spans are numeric at all. The A-L0.10 character model (which was trained for this sub-task) is the detector."
+      "note": "the numeric slot rule is NOT usable here: with the full multi-version context it goes silent (0 recall), and only 13.4% of the changed spans are numeric at all. preselect=true picks the applicable record from the question's instruction (5 templates, 800/800 agreement on yue_test), then the A-L0.10 character model, which was trained for this sub-task, is the detector.",
+      "preselect": true
     }
   }
 }

@@ -1060,6 +1060,23 @@ def main():
           f"| ver {_all['tasks']['version_check']['f1']} | model-only-on-mis fa={_mo['row_false_alarm_neg']} "
           f"| rule-only-on-ver recall={_ro['recall']}")
 
+    import record_select as _rsel
+    _ver = _rsel.load(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                   "examples", "num_slot", "chars_yue_test_800.jsonl"))
+    _sel = _rsel.audit(_ver)
+    assert _sel["coverage"] == 1.0 and _sel["agreement"] == 1.0, _sel
+    assert len(_sel["per_rule"]) == 5 and all(v["agree"] == 1.0 for v in _sel["per_rule"].values()), _sel["per_rule"]
+    assert _sel["mean_diff_f1_selected"] > 0.7 and _sel["mean_diff_f1_alternative"] < 0.05, _sel
+    # end to end: raw rows (no evidence) -> preselect -> model reproduces the service number
+    _raw = []
+    for _r in _ver:
+        _c = dict(_r); _c.pop("evidence", None); _raw.append(_c)
+    _rep = _svc.audit_task(_raw, _cfg["tasks"]["version_check"])
+    assert _rep["f1"] >= 0.99 and _rep["row_false_alarm_neg"] == 0.0 and _rep["sources"]["model"] == 532, _rep
+    print(f"PASS record_select 5 templates coverage={_sel['coverage']} agreement={_sel['agreement']} "
+          f"diffF1 sel={_sel['mean_diff_f1_selected']} alt={_sel['mean_diff_f1_alternative']} "
+          f"| preselect e2e f1={_rep['f1']} fa={_rep['row_false_alarm_neg']}")
+
     print("ALL SMOKE CHECKS PASSED - eval pipeline OK (no ML deps required)")
     return 0
 

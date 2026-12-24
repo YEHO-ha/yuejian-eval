@@ -2,6 +2,27 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.21
+
+### Applicable-record selection (`tools/record_select.py`) - the prerequisite the version-check service was missing
+- Version-check rows carry several candidate records and the question says which applies. Five instruction templates
+  cover all 800 rows of yue_test; each is a pure function of the question:
+  `請用第N組嘅資料` (by group) / `邊份版本號大就用邊份` (max version) / `只核對編號N適用嘅記載` (by 適用編號 range,
+  Chinese numerals included) / `核對最先發布嘅記載` (earliest publish day) / `根據獲批版本核對` (the 已通過審批 record).
+- **Measured on all 800 rows: coverage 1.000, agreement with the gold-implied record 1.000, and every template at 100%.**
+  The chosen record's textual diff against the answer has mean char-F1 **.7929** vs gold; the other record's is **.0013** -
+  so the selection is decisive rather than a coin flip. Agreement is judged by argmax of diff-F1 because gold spans are
+  token-expanded, not char-minimal (a plain set-equality check reports a misleading 51%).
+- `span_service` gained `preselect: true`: raw rows (question + multi-version context, **no** evidence) are servable end to
+  end - preselect picks the record, the A-L0.10 model then reproduces **F1 .9966 / 0.0% clean-row false alarms**. This is
+  what unlocks the numeric-slot rule on version check too (silent on the whole context, .134 recall after selection).
+- An unrecognised instruction returns `rule: "unknown"` and empty evidence - the tool abstains instead of guessing. Natural
+  instructions ("the version in force on 2019-03-01") are NOT covered and are logged as an open gap.
+- **Regression lock on my own withdrawn number:** with an empty evidence string the rule fires on everything (measured
+  clean-row FA **.8209**) - that is literally where the withdrawn "82.1%" came from. It is now an executed test, so it can
+  never be re-reported as a property of the rule.
+- 11 new tests (**681 total**) and a 74th smoke gate (per-template agreement + preselect end-to-end). — 2026-12-24
+
 ## 0.5.20
 
 ### Per-sub-task span service + a withdrawn number of my own (`tools/span_service.py`)
