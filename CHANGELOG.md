@@ -2,6 +2,10 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.68 - 2026-12-26
+- **新增可部署 V9 服务策略工件 `examples/service_v9_policy.json`**：编码 r493 语言相关结论——粤语场景（`YUE_tristate_knob_on`，臂A conf.95）启用 `autocalib down_insufficient .5`；中文场景于固定 .95 闸门下**禁用**（文档说明，dev2 probs 不入 examples）。
+- 可复现索引第 10 项（覆盖 .7103 / auto_acc .9612）+ 守卫测试；`test_reproducible_results_index` +1 述；全量 **931 通过**。
+
 ## 0.5.67 - 2026-12-26
 - **`knob_audit` 增加可选闸门（服务）指标**：`--gate-conf/--gate-margin`，报告每集闸门前后的覆盖率/覆盖精度，并给**等覆盖率精度**（matched_coverage_acc_after）与 `matched_acc_delta`；`summary.gate.any_gate_harmful` 标出某集等覆盖精度跌 >1pp。动机（r493）：压 insufficient 在**中文 dev2 闸门下有害**（s43 matched −2.84pp、覆盖 .289→.086）而在**粤语 n05 利好**（+1~2pp、覆盖不降）——macro 无伤害 ≠ 闸门无伤害，语言相关。
 - `test_knob_audit.py` +1 述（4 述）；全量 **930 通过**。

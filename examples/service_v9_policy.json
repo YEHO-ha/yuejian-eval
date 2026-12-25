@@ -1,0 +1,16 @@
+{
+  "_note": "V9 service policy (r493/r494). Language-dependent: Cantonese MAY enable press-insufficient knob (gate-beneficial); Chinese MUST NOT under fixed conf .95 gate (gate-harmful). zh scenario intentionally omitted here because dev2 probs are not shipped in examples; see research doc V9_SERVICE_POLICY_20261226.md.",
+  "scenarios": {
+    "YUE_tristate_knob_on": {
+      "probs": "data/n05_ref_probs_s17.jsonl",
+      "mode": "argmax",
+      "conf": 0.95,
+      "margin": 0.0,
+      "autocalib": {
+        "target": "insufficient",
+        "down_insufficient": 0.5
+      },
+      "title": "粤语三态(n05 s17) — 臂A conf.95 + 压 insufficient .5（r493 利好，粤语可启用）"
+    }
+  }
+}

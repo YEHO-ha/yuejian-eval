@@ -17,6 +17,7 @@
 | 7 | 任意目标类校准（护栏抬欠预测类 + 压过预测类） | `python -m yuejian_tools.calib_auto --probs examples/data/n05_ref_probs_s17.jsonl --target-class refutes --down-insufficient 0.5` | `enabled=true`（mean_p_refutes **.2387 < .28**）；macro **.8474 → .8561（+0.87pp）**、boosted 2 / down_insufficient_changed 3 | 中粤迁移·后处理旋钮（r483） |
 | 8 | 场景配置内联自动校准（部署工件） | `python -m yuejian_tools.service_pipeline --config examples/service_autocalib_demo.json` | n=145；`model_acc` **.8621**（baseline argmax .8552，压 insufficient 生效）；`auto` 覆盖 **.7931**、auto_acc **.9304**；`auto_calib.target_class=insufficient`（enabled=false=不抬欠预测类，仅压制） | autocalib 场景块（r485；依赖 r483/r472） |
 | 9 | 旋钮无伤害审计（涨 macro 不打垮某类） | `python -m yuejian_tools.knob_audit --set "n05\|examples/data/n05_ref_eval.jsonl\|examples/data/n05_ref_probs_s17.jsonl" --down-insufficient 0.5` | macro **.8474 → .8552（+0.78pp）**；per-class Δ sup −.009 / ref +.015 / ins +.017；`harmful=false`（无类下跌 >1pp） | 无伤害审计（r488） |
+| 10 | V9 服务策略（粤语启用压 insufficient，臂A conf.95） | `python -m yuejian_tools.service_pipeline --config examples/service_v9_policy.json` | n=145；auto `coverage` **.7103**、`auto_acc` **.9612**（压 insufficient 生效）；`auto_calib.down_insufficient=.5`/`target_class=insufficient` | 服务策略（r493/r494；中文闸门下禁用，见 V9_SERVICE_POLICY 文档） |
 
 
 ## 一键离线 demo（合成数据，机制演示）

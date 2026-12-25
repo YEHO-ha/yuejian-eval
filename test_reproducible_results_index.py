@@ -59,6 +59,17 @@ class Index(unittest.TestCase):
         self.assertFalse(s["harmful"])
         self.assertEqual(rep["summary"]["n_sets"], 1)
 
+    def test_row10_service_v9_policy_yue(self):
+        out = _run(["tools/service_pipeline.py", "--config", "examples/service_v9_policy.json"])
+        s = json.loads(out)["scenarios"]["YUE_tristate_knob_on"]
+        self.assertEqual(s["n"], 145)
+        self.assertEqual(s["conf"], 0.95)
+        self.assertAlmostEqual(s["auto"]["coverage"], 0.7103, places=4)
+        self.assertAlmostEqual(s["auto"]["auto_acc"], 0.9612, places=4)
+        # the down-insufficient knob is applied (down_insufficient recorded) even though boost disabled
+        self.assertEqual(s["auto_calib"]["down_insufficient"], 0.5)
+        self.assertEqual(s["auto_calib"]["target_class"], "insufficient")
+
 
 if __name__ == "__main__":
     unittest.main()
