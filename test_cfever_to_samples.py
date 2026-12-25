@@ -1,12 +1,14 @@
-"""Tests for tools/cfever_to_samples.py.
+"""Tests for tools/cfever_to_samples.py (honest relation-only schema, post-P0 fix).
 
 What matters here:
 - a relation-only (sentence-level) open dataset converts into a *schema-valid* samples file that
-  the workbench loader (`yuejian_eval.load`) accepts without error;
-- supports/insufficient carry empty spans while refutes carries a whole-answer placeholder span
-  whose text matches the slice (so the loader's Unicode-span check passes);
-- evidence_ids follow the workbench rule bool(ids) == (relation != 'insufficient');
-- the relation label and answer text are preserved verbatim.
+  `yuejian_eval.load` accepts, WITHOUT fabricating spans or evidence selections;
+- reference.spans / evidence_ids are **null = unknown** (not a whole-sentence placeholder, not []),
+  for every relation including refutes and supports;
+- provided_evidence_ids preserves the actual input evidence ids (known), distinct from the unknown gold;
+- relation metrics still compute normally, while span/citation metrics report NA (denominator 0),
+  and normal_fpr is NA (no known-span supports);
+- a *known* empty span list [] is still scored as known-empty (distinct from null unknown).
 """
 import io
 import json
@@ -47,23 +49,75 @@ class TestCfeverToSamples(unittest.TestCase):
         d, src = dump(ROWS)
         out = os.path.join(d, "samples.jsonl")
         self.assertEqual(cv.convert(src, out), 3)
-        # the workbench loader must accept it (this is the actual gap being closed)
-        loaded = yje.load(out)
+        loaded = yje.load(out)  # must accept relation-only references
         self.assertEqual(set(loaded), {"c1", "c2", "c3"})
 
-    def test_relation_span_and_citation_rules(self):
+    def test_unknown_truth_is_null_not_placeholder(self):
         d, src = dump(ROWS)
         out = os.path.join(d, "samples.jsonl")
         cv.convert(src, out)
         loaded = yje.load(out)
         for key, row in loaded.items():
             ref = row["reference"]
-            rel = ref["relation"]
-            self.assertEqual(bool(ref["spans"]), rel == "refutes")          # loader invariant
-            self.assertEqual(bool(ref["evidence_ids"]), rel != "insufficient")
+            # NO fabricated span / evidence selection for ANY relation (incl. refutes & supports)
+            self.assertIsNone(ref["spans"])
+            self.assertIsNone(ref["evidence_ids"])
+            self.assertEqual(ref["span_status"], "unknown")
+            self.assertEqual(ref["evidence_status"], "unknown")
+            self.assertTrue(row["relation_only"])
+            # actual input evidence is preserved and its ids are reported as *provided*
+            self.assertEqual([e["id"] for e in row["evidence"]], ["e0"])
+            self.assertEqual(row["provided_evidence_ids"], ["e0"])
+            # relation label + answer preserved verbatim
+            self.assertEqual(ref["relation"], next(r["expected"] for r in ROWS if r["id"] == key))
             self.assertEqual(row["answer"], next(r["claim"] for r in ROWS if r["id"] == key))
-            for s in ref["spans"]:
-                self.assertEqual(row["answer"][s["start"]:s["end"]], s["text"])
+
+    def test_relation_metrics_scored_span_metrics_na(self):
+        d, src = dump(ROWS)
+        out = os.path.join(d, "samples.jsonl")
+        cv.convert(src, out)
+        loaded = yje.load(out)
+        # model predicts the correct relation for all three, with empty output spans/citations
+        preds = {k: {"status": "completed", "relation": row["reference"]["relation"],
+                     "evidence_ids": [], "spans": []} for k, row in loaded.items()}
+        res = yje.evaluate(loaded, preds)
+        self.assertEqual(res["scored"], 3)              # relation truth is fully scored
+        self.assertAlmostEqual(res["macro_f1"], 1.0)    # perfectly correct relations
+        self.assertIsNone(res["char_f1"])               # span truth unknown -> NA, not 0
+        self.assertEqual(res["char_scored"], 0)
+        self.assertEqual(res["span_unknown"], 3)
+        self.assertIsNone(res["normal_fpr"])            # no known-span supports -> NA
+        for item in res["items"].values():
+            self.assertIsNone(item["span_ok"])          # unknown, not False
+            self.assertIsNone(item["citation_ok"])      # unknown, not False
+            self.assertTrue(item["relation_ok"])
+
+    def test_known_empty_spans_are_scored(self):
+        # a reference with a *known* empty span list [] is known-empty (scored), distinct from null
+        sample = {"id": "s1", "group_id": "g", "lang": "zh", "question": "q", "answer": "abc",
+                  "evidence": [{"id": "e0", "text": "abc"}],
+                  "reference": {"relation": "supports", "evidence_ids": ["e0"], "spans": []}}
+        samples = {"s1": sample}
+        preds = {"s1": {"status": "completed", "relation": "supports", "evidence_ids": ["e0"], "spans": []}}
+        res = yje.evaluate(samples, preds)
+        self.assertEqual(res["span_unknown"], 0)
+        self.assertEqual(res["char_scored"], 1)         # known span participates in denominator
+        self.assertEqual(res["normal_fpr"], 0.0)        # known-span supports, no false alarm
+        self.assertTrue(res["items"]["s1"]["span_ok"])
+
+    def test_relation_only_reference_rejects_fabricated_span(self):
+        # relation_only flag + a non-null span should be rejected (no pseudo-label admission)
+        bad = {"id": "x", "group_id": "g", "lang": "zh", "question": "q", "answer": "abc",
+               "evidence": [{"id": "e0", "text": "abc"}],
+               "relation_only": True,
+               "reference": {"relation": "refutes", "evidence_ids": None,
+                             "spans": [{"start": 0, "end": 3, "text": "abc"}]}}
+        d = tempfile.mkdtemp()
+        p = os.path.join(d, "bad.jsonl")
+        with io.open(p, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(json.dumps(bad) + "\n")
+        with self.assertRaises(ValueError):
+            yje.load(p)
 
     def test_bad_label_raises(self):
         with self.assertRaises(ValueError):

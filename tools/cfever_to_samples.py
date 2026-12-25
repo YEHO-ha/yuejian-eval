@@ -1,9 +1,22 @@
 """CFEVER -> YueJian Eval samples 适配器（relation-only / 句级开源数据集接入）。
 
-CFEVER、RAGTruth-NLI 等是 **句级 relation、无字符 span** 的数据集；工作台 samples schema 要求
-relationship==refutes 时必须带合法 span(dict: start/end/text 且 answer[a:b]==text)。
-本适配器把 refutes 的 span 设为【整句占位】(start=0,end=len(answer),text=answer)，只为通过 schema 校验；
-**span 指标对该类数据无意义，只读关系指标**。supports 用空 span；insufficient 用空 evidence_ids。
+CFEVER、RAGTruth-NLI 等是 **句级 relation、无字符 span、也无人工证据选择标注** 的数据集。
+
+0.5.33 及更早的本适配器为了骗过旧 schema，把 refutes 的 span 设成【整句占位】
+(start=0,end=len(answer),text=answer)、supports 用空 span、insufficient 用空 evidence_ids——
+**这是把关系金标伪造成 span 真值 / 把"证据不足"伪造成"没有证据"**，属于 P0 缺陷。本版按
+「关系真值独立于 span 真值」重写：
+
+  - reference.relation  = 关系金标（supports/refutes/insufficient），唯一真实的标注；
+  - reference.spans          = null  —— 无人工 span 标注（未知），**不再造整句占位**；supports 也未知，
+                               除非来源能证明确认空 span；
+  - reference.evidence_ids   = null  —— 无人工 gold 证据选择（未知）；**insufficient ≠ 没有证据**；
+  - reference.span_status / evidence_status = "unknown"  显式标注；
+  - provided_evidence_ids    = 实际输入里给了的证据 id（已知，是"给了什么"，不是"金标该选什么"）；
+  - relation_only = true。
+
+下游：关系指标照常计算；span / 引用指标分母为 0 → NA（不计占位/伪标签），训练准入拒绝把 null
+span 当占位 span 用。
 
 CLI: python tools/cfever_to_samples.py IN.jsonl OUT.jsonl
 （IN 字段: id, evidence(str), claim, expected|gold）
@@ -19,16 +32,25 @@ def convert_one(r):
     if rel not in REL_LABELS:
         raise ValueError("bad label %r for id %r" % (rel, r.get("id")))
     ans = r["claim"]
-    spans = [{"start": 0, "end": len(ans), "text": ans}] if rel == "refutes" else []
-    eids = [] if rel == "insufficient" else ["e0"]
+    evid = [{"id": "e0", "text": r["evidence"]}]
     return {
         "id": r["id"],
         "group_id": r.get("group_id") or r["id"],
         "lang": r.get("lang") or "zh",
         "question": "请判断这句话是否被所给证据支持。",
         "answer": ans,
-        "evidence": [{"id": "e0", "text": r["evidence"]}],
-        "reference": {"relation": rel, "evidence_ids": eids, "spans": spans},
+        "evidence": evid,
+        # relation-only: relationship is real, but span/evidence-selection truth is UNKNOWN, not empty.
+        "provided_evidence_ids": [e["id"] for e in evid],
+        "relation_only": True,
+        "reference": {
+            "relation": rel,
+            "spans": None,
+            "evidence_ids": None,
+            "span_status": "unknown",
+            "evidence_status": "unknown",
+            "relation_only": True,
+        },
     }
 
 

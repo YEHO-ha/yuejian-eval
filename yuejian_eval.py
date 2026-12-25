@@ -10,7 +10,7 @@ from pathlib import Path
 
 LABELS = ("supports", "refutes", "insufficient")
 SCHEMA_VERSION = "0.1"
-__version__ = "0.5.34"
+__version__ = "0.5.35"
 STATUSES = ("completed", "partial", "abstained", "failed", "missing")
 
 
@@ -28,24 +28,47 @@ def string(value):
 
 
 def positions(record):
-    return {i for span in record["spans"] for i in range(span["start"], span["end"])}
+    """Character positions covered by a record's spans.
 
-
-def validate_label(record, sample):
-    check(isinstance(record, dict) and record.get("relation") in LABELS, "invalid relation")
-    ids = record.get("evidence_ids")
-    valid = {e["id"] for e in sample["evidence"]}
-    check(isinstance(ids, list) and all(string(x) and x in valid for x in ids)
-          and len(ids) == len(set(ids)), "invalid citation")
-    check(bool(ids) == (record["relation"] != "insufficient"), "citation required or unexpected")
+    `spans` may be None on a *reference* that has no human span annotation (relation-only data).
+    None (unknown) and [] (known-empty) both contribute no positions here; the difference between
+    unknown and known-empty is handled in evaluate(), not by silently treating unknown as empty.
+    """
     spans = record.get("spans")
-    check(isinstance(spans, list), "expected spans list")
-    answer = sample["answer"]
-    for s in spans:
-        check(isinstance(s, dict), "invalid span")
-        a, b = s.get("start"), s.get("end")
-        check(type(a) is int and type(b) is int and 0 <= a < b <= len(answer)
-              and answer[a:b] == s.get("text"), "invalid Unicode span")
+    if not spans:
+        return set()
+    return {i for span in spans for i in range(span["start"], span["end"])}
+
+
+def validate_label(record, sample, allow_unknown=False):
+    """Validate a gold reference (allow_unknown=True) or a model output (allow_unknown=False).
+
+    Unknown fields are represented by **null**, never a fabricated placeholder or an empty list that
+    would pretend "known empty":
+      - spans=None        -> span truth not annotated (relation-only dataset)
+      - evidence_ids=None  -> gold evidence selection not annotated (insufficient != no evidence)
+    A list (including []) is a *known* value and is validated as before.
+    """
+    check(isinstance(record, dict) and record.get("relation") in LABELS, "invalid relation")
+    valid = {e["id"] for e in sample["evidence"]}
+    ids = record.get("evidence_ids")
+    if ids is None:
+        check(allow_unknown, "invalid citation")
+    else:
+        check(isinstance(ids, list) and all(string(x) and x in valid for x in ids)
+              and len(ids) == len(set(ids)), "invalid citation")
+        check(bool(ids) == (record["relation"] != "insufficient"), "citation required or unexpected")
+    spans = record.get("spans")
+    if spans is None:
+        check(allow_unknown, "expected spans list")
+    else:
+        check(isinstance(spans, list), "expected spans list")
+        answer = sample["answer"]
+        for s in spans:
+            check(isinstance(s, dict), "invalid span")
+            a, b = s.get("start"), s.get("end")
+            check(type(a) is int and type(b) is int and 0 <= a < b <= len(answer)
+                  and answer[a:b] == s.get("text"), "invalid Unicode span")
 
 
 def validate_output(output, sample, require_citation=True):
@@ -87,9 +110,13 @@ def load(path, samples=None):
                     check(len({e["id"] for e in ev}) == len(ev), "duplicate evidence")
                     if "reference" in row:
                         ref = row["reference"]
-                        validate_label(ref, row)
-                        check(bool(ref["spans"]) == (ref["relation"] == "refutes"),
-                              "reference span inconsistent with relation")
+                        validate_label(ref, row, allow_unknown=True)
+                        # A relation-only reference (spans/evidence_ids null = unknown) is allowed for ANY
+                        # relation. There is intentionally NO rule forcing "refutes <=> non-empty spans":
+                        # that old rule is what turned a sentence-level label into a fake whole-answer span.
+                        if row.get("relation_only") or ref.get("relation_only"):
+                            check(ref.get("spans") is None and ref.get("evidence_ids") is None,
+                                  "relation_only reference must carry unknown (null) spans and evidence_ids")
                 else:
                     check(key in samples, "unknown sample id")
                     if row.get("status") == "completed":
@@ -134,6 +161,7 @@ def fingerprint(samples, predictions=None, config=None):
 def evaluate(samples, predictions):
     counts, gold, pred, hits = Counter(), Counter(), Counter(), Counter()
     tp = actual = guessed = false_alarms = unprocessed = 0
+    span_scored = supports_span_known = char_scored = span_unknown = 0
     details = {}
     for key, sample in samples.items():
         output = predictions.get(key, {"status": "missing"})
@@ -152,14 +180,29 @@ def evaluate(samples, predictions):
         gold[a] += 1
         pred[b] += 1
         hits[a] += int(a == b)
-        x, y = positions(ref), positions(output)
-        if a != "insufficient":
-            tp += len(x & y)
-            actual += len(x)
-            guessed += len(y)
-        false_alarms += int(a == "supports" and bool(y))
-        info.update(reference=a, relation_ok=a == b, span_ok=x == y,
-                    citation_ok=set(ref["evidence_ids"]) == set(output["evidence_ids"]))
+        # Span / citation truth may be *unknown* (null) on relation-only references. Unknown is NOT
+        # known-empty: such samples are excluded from the span/citation denominator (NA) but still count
+        # for relation metrics. A known list (including []) is scored as before.
+        spans_known = ref.get("spans") is not None
+        eids_known = ref.get("evidence_ids") is not None
+        span_scored += 1
+        if not spans_known:
+            span_unknown += 1
+        span_ok = citation_ok = None
+        if spans_known:
+            x, y = positions(ref), positions(output)
+            if a != "insufficient":
+                tp += len(x & y)
+                actual += len(x)
+                guessed += len(y)
+                char_scored += 1
+            span_ok = x == y
+            if a == "supports":
+                supports_span_known += 1
+                false_alarms += int(bool(y))
+        if eids_known:
+            citation_ok = set(ref["evidence_ids"]) == set(output.get("evidence_ids") or [])
+        info.update(reference=a, relation_ok=a == b, span_ok=span_ok, citation_ok=citation_ok)
     macro = None
     if all(gold[k] for k in LABELS):
         macro = sum(2 * hits[k] / (gold[k] + pred[k]) for k in LABELS) / 3
@@ -171,9 +214,10 @@ def evaluate(samples, predictions):
             "scored": sum(gold.values()), "class_counts": dict(gold),
             "char_precision": ratio(tp, guessed), "char_recall": ratio(tp, actual),
             "macro_f1": macro, "char_f1": ratio(2 * tp, actual + guessed),
+            "char_scored": char_scored, "span_scored": span_scored, "span_unknown": span_unknown,
             "per_class": per_class,
-            "normal_fpr": ratio(false_alarms, gold["supports"]),
-            "worst_case_normal_fpr": ratio(false_alarms + unprocessed, gold["supports"]),
+            "normal_fpr": ratio(false_alarms, supports_span_known),
+            "worst_case_normal_fpr": ratio(false_alarms + unprocessed, supports_span_known),
             "unfinished_normal": unprocessed, "items": details}
 
 
@@ -495,9 +539,12 @@ def render(result, samples, predictions, include_text, baseline=None):
     def show(row, out):
         if out.get("status") != "completed":
             return esc(str(out.get("reason", "缺失")))
-        pts = positions(out)
-        return "".join("<mark>"+esc(c)+"</mark>" if i in pts else esc(c)
-                       for i,c in enumerate(row["answer"])) + " · " + esc(", ".join(out["evidence_ids"]))
+        pts = positions(out)  # spans may be None (unknown) -> no marks
+        body = "".join("<mark>"+esc(c)+"</mark>" if i in pts else esc(c)
+                       for i,c in enumerate(row["answer"]))
+        ids = out.get("evidence_ids")
+        ids_txt = "（证据引用未知）" if ids is None else ", ".join(ids)
+        return body + " · " + esc(ids_txt)
     lines = ["""<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>YueJian Studio</title><style>
 body{margin:0;background:#f3f6fa;color:#142f42;font:16px/1.65 system-ui}

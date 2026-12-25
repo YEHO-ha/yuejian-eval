@@ -2,6 +2,14 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.35 - 2026-12-25
+- **P0 fix — relation-only truth is no longer faked as spans (cfever_to_samples + schema + evaluate).** 0.5.33's `cfever_to_samples.py` put a whole-answer placeholder span on `refutes`, an empty span on `supports`, and an empty `evidence_ids` on `insufficient`, i.e. it turned a sentence-level relation label into pseudo span/citation truth. Now:
+  - `reference.spans` / `reference.evidence_ids` are **null = unknown** for every relation (supports included, unless a source proves an empty span); the old "refutes ⇔ non-empty spans" schema rule is removed. `provided_evidence_ids` preserves the actual input evidence ids (known) and `relation_only: true` is set.
+  - `evaluate()` counts relation metrics normally, but a null (unknown) span/evidence reference is **excluded from the span/citation denominator → NA, not 0**; `span_ok`/`citation_ok` are `None` (unknown) rather than `False`. A *known* empty list `[]` is still scored as known-empty (distinct from null). New fields `char_scored`, `span_scored`, `span_unknown`.
+  - Renderer shows "（证据引用未知）" for unknown citations and marks nothing for unknown spans.
+  - Training admission rejects a `relation_only` reference that still carries a fabricated span.
+- Backward compatible for all known-span datasets (refutes/supports with real span lists behave exactly as before). **782 tests OK**; `verify_install` ok.
+
 ## 0.5.34 - 2026-12-25
 - New tool `pr_metrics.py`: row-level **average precision reported together with equal-FPR F1** (and the false-alarm cost of the unconstrained best-F1 point), one-vs-rest per class (`--positive`) or macro over all classes (`--macro`), with `--fail-on-ap-below` / `--fail-on-eq-fpr-f1-below` release gates. Fills the README Scope "AP 待开发" gap; undefined denominators (no positives → AP, no negatives → FPR) are reported as **null, never 0**.
 - Dogfooded on real V9 dev2 dumps (2,800 rows, 3-class): baseline g25s4500 **macro AP .8960 / equal-FPR F1@5% .8110** vs Erlangshen-330M capacity arm **macro AP .8962 (ranking ~flat) / equal-FPR F1@5% .8313 (+2.0pp at the operating point)** — exactly the AP-vs-equal-FPR split this discipline exists to expose.
