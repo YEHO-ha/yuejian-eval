@@ -35,6 +35,7 @@ CLI:
   python -m yuejian_tools.gen_judge_eval --demo --task relation|select|span
 """
 import argparse
+import difflib
 import json
 import random
 import re
@@ -303,8 +304,32 @@ def build_span_prompt(claim, context):
     )
 
 
-def evaluate_span(records, predict_fn, limit=None):
-    """records: [{id,answer,context(list|str),gold_spans:[[s,e],...]}]; predict_fn(prompt)->text."""
+def difflib_spans(answer, ref):
+    """Deterministic baseline: char ranges in `answer` that differ from `ref` (difflib opcodes)."""
+    a = str(answer or "")
+    b = str(ref or "")
+    sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
+    out = []
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag != "equal" and i2 > i1:
+            out.append((i1, i2))
+    return out
+
+
+def pick_ref(answer, context):
+    """Pick the reference string to diff against: a context entry that != answer (else context[0])."""
+    if isinstance(context, (list, tuple)):
+        others = [c for c in context if str(c) != str(answer)]
+        return str(others[0]) if others else (str(context[0]) if context else "")
+    return str(context or "")
+
+
+def evaluate_span(records, predict_fn=None, limit=None, baseline=None):
+    """records: [{id,answer,context(list|str),gold_spans:[[s,e],...]}].
+
+    predict_fn(prompt)->text for a generative judge. If `baseline="difflib"`, ignore predict_fn and use
+    the deterministic char-diff baseline (offline, no model) -- useful as a reproducible reference.
+    """
     rows = records[:limit] if limit else records
     tot = {"tp": 0, "fp": 0, "fn": 0}
     row_f1s = []
@@ -318,6 +343,16 @@ def evaluate_span(records, predict_fn, limit=None):
         gold = r.get("gold_spans") or []
         if gold:
             with_gold += 1
+        if baseline == "difflib":
+            spans = difflib_spans(answer, pick_ref(answer, context))
+            pr = char_span_prf(gold, spans, len(answer))
+            if spans:
+                cover += 1
+            for k in tot:
+                tot[k] += pr[k]
+            row_f1s.append(pr["F1"])
+            preds.append({"id": r.get("id"), "gold": gold, "pred": spans, "raw": "difflib"})
+            continue
         prompt = build_span_prompt(answer, context)
         try:
             text = predict_fn(prompt)
@@ -350,6 +385,8 @@ def evaluate_span(records, predict_fn, limit=None):
            "row_macroF1": round(sum(row_f1s) / len(row_f1s), 4) if row_f1s else 0.0,
            "rows_with_gold": with_gold, "coverage": round(cover / n, 4) if n else 0.0,
            "failures": fails}
+    if baseline:
+        rep["baseline"] = baseline
     return {"report": rep, "preds": preds}
 
 
@@ -624,6 +661,8 @@ def main(argv=None):
     ap.add_argument("--task", choices=["relation", "select", "span"], default="relation")
     ap.add_argument("--data", default=None, help="JSONL or JSON list with the task records")
     ap.add_argument("--model", default=None, help="HF causal-LM dir (optional; else use --self-test/--demo)")
+    ap.add_argument("--baseline", choices=["none", "difflib"], default="none",
+                    help="span task only: use built-in deterministic difflib baseline (needs no model)")
     ap.add_argument("--max-new", type=int, default=24)
     ap.add_argument("--device", default="cuda:0")
     ap.add_argument("--limit", type=int, default=0)
@@ -650,18 +689,21 @@ def main(argv=None):
     with open(args.data, encoding="utf-8-sig") as f:
         txt = f.read().strip()
     records = json.loads(txt) if txt.startswith("[") else [json.loads(l) for l in txt.splitlines() if l.strip()]
-    if not args.model:
-        print("provide --model DIR for a real run (or --demo/--self-test)", file=sys.stderr)
-        return 2
-    predict_fn = make_hf_predictor(args.model, max_new=args.max_new, device=args.device)
     limit = args.limit or None
-    if args.task == "relation":
-        out = evaluate_relation(records, predict_fn, limit=limit)
-    elif args.task == "select":
-        out = evaluate_select(records, predict_fn, limit=limit)
+    if args.task == "span" and args.baseline != "none":
+        out = evaluate_span(records, None, limit=limit, baseline=args.baseline)
+    elif not args.model:
+        print("provide --model DIR for a real run (or --demo/--self-test; span offline baseline: --task span --baseline difflib)", file=sys.stderr)
+        return 2
     else:
-        out = evaluate_span(records, predict_fn, limit=limit)
-    out["report"]["model"] = args.model
+        predict_fn = make_hf_predictor(args.model, max_new=args.max_new, device=args.device)
+        if args.task == "relation":
+            out = evaluate_relation(records, predict_fn, limit=limit)
+        elif args.task == "select":
+            out = evaluate_select(records, predict_fn, limit=limit)
+        else:
+            out = evaluate_span(records, predict_fn, limit=limit)
+        out["report"]["model"] = args.model
     out["report"]["source"] = args.data
     print(json.dumps(out["report"], ensure_ascii=False))
     if args.out:

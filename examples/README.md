@@ -32,4 +32,5 @@ python examples/run_demos.py
 - 风险-覆盖：`select_riskcov --dump dump.jsonl --scores "listwise=list.jsonl" --out r.json --html r.html`
 - 生成式 LLM 判官：`gen_judge_eval --task relation --data d.jsonl --model /path/to/hf-causal-lm --out r.json`（`d.jsonl` 每行 `{id,claim,evidence,gold}`；证据选择用 `--task select`，行含 `candidates:[{text,correct}]`）
 - 字符定位判官：`gen_judge_eval --task span --data p.jsonl --model DIR --out r.json`（`p.jsonl` 每行 `{id,answer,context:[...],gold_spans:[[s,e],...]}`，偏移针对 answer；模型需原样抄出与来源不符的片段）
+- **字符定位·离线基线（无需模型/GPU）**：`gen_judge_eval --task span --baseline difflib --data examples/data/span_valslice_150.jsonl --html out.html`——随包附真实粤语证据定位 150 抽样，一键复现 char-F1≈0.3325，可作任何模型的对照基线。
 详见各工具 `--help` 与 `docs/`。

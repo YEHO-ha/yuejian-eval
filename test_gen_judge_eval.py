@@ -194,6 +194,33 @@ class SpanTest(unittest.TestCase):
         self.assertIn("<svg", html)
         self.assertIn("span localization", html)
 
+    def test_difflib_spans(self):
+        self.assertEqual(gj.difflib_spans("abcXdef", "abcdef"), [(3, 4)])
+        self.assertEqual(gj.difflib_spans("abc", "abc"), [])
+        self.assertEqual(gj.pick_ref("a", ["b", "a"]), "b")
+
+    def test_span_baseline_difflib_on_shipped_data(self):
+        # offline, no model: shipped real Cantonese val_slice sample reproduces the documented baseline
+        path = os.path.join(HERE, "examples", "data", "span_valslice_150.jsonl")
+        recs = [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
+        rep = gj.evaluate_span(recs, None, baseline="difflib")["report"]
+        self.assertEqual(rep["n"], 150)
+        self.assertEqual(rep["baseline"], "difflib")
+        self.assertAlmostEqual(rep["char_F1"], 0.3325, places=3)
+
+    def test_cli_span_baseline_no_model(self):
+        d = tempfile.mkdtemp()
+        op = os.path.join(d, "b.json")
+        r = subprocess.run([sys.executable, os.path.join(HERE, "tools", "gen_judge_eval.py"),
+                            "--task", "span", "--baseline", "difflib",
+                            "--data", os.path.join(HERE, "examples", "data", "span_valslice_150.jsonl"),
+                            "--out", op],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        rep = json.load(open(op, encoding="utf-8"))["report"]
+        self.assertEqual(rep["baseline"], "difflib")
+        self.assertAlmostEqual(rep["char_F1"], 0.3325, places=3)
+
 
 class HtmlReportTest(unittest.TestCase):
     def test_render_relation_html(self):
