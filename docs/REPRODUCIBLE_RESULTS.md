@@ -1,0 +1,20 @@
+# 可复现结果（Reproducible Results）
+
+本文件列出 YueJian Eval 随包真实样例的**一键复现命令 → 实测数值 → 研究出处**。除注明外**全部离线、无需模型/GPU**，数值由单元测试锁定，防止漂移。
+
+> 运行方式：软件 `pip install` 后用 `python -m yuejian_tools.<tool> ...`；在源码树内亦可 `python tools/<tool>.py ...`（等价）。
+
+| # | 结果 | 一键命令（随包真实数据） | 实测数值 | 研究出处 |
+|---|---|---|---|---|
+| 1 | 字符定位·difflib 离线基线 | `python -m yuejian_tools.gen_judge_eval --task span --baseline difflib --data examples/data/span_valslice_150.jsonl` | char-F1 **0.3325**（P .6239 / R .2267，n=150，coverage .5267，failures 0） | QMAX-02 |
+| 2 | 构造候选鲁棒性筛查 | `python -m yuejian_tools.robust_screen screen --cands examples/data/s2_cands_110.jsonl --probs examples/data/s2_g25_probs.jsonl --thresholds 0.10` | 整体误判率 **0.2091**（23/110）；干净桶(≤0.10,n=55) FP **0.0182**（1/55） | G1-S2（r448） |
+| 3 | 服务闸门安全 | 同上 + `--gate-conf 0.90 --gate-margin 0.00` | 干净桶覆盖 **92.7%（51/55）**、接受集错误 **0.0%**；整体接受集错误 7.46% | G1-S2 闸门（r451） |
+| 4 | 多模型一致性（标签噪声 vs 模型误差） | `python -m yuejian_tools.cross_model_agree screen --cands examples/data/cm_cands.jsonl --probs g25=examples/data/cm_probs_g25.jsonl --probs g22=examples/data/cm_probs_g22.jsonl --probs g18b=examples/data/cm_probs_g18b.jsonl --thresholds 0.10` | 干净桶(≤0.10,n=125) 三模型误判 **3/0/0**；高重叠桶(n=89) **≥2 模型一致 30/89、三模型全一致 17/89**；干净桶 ≥2 一致 **0** | G1-S2 跨模型（r453） |
+| 5 | 三 seed 数值稳健性（数值结果，需服务器权重，不随包） | `eval_probs.py g25s4500_s{17,29,43} pos s2_cands_v2.jsonl` | 干净桶 FP **0.024 ± 0.000**（三 seed 均 3/125）；闸门干净桶覆盖 **0.9467 ± 0.0075**、接受集错误 0% | G1-S2 3-seed（r455） |
+
+## 一键离线 demo（合成数据，机制演示）
+- `python examples/run_demos.py` → **8/8 demos OK**（rel_evid_stress / span_evid_stress / rerank_select / service_select_judge / select_riskcov / gen_judge_eval 等，产物写 `examples/_out/`）。
+
+## 诚实边界
+- 第 2–4 项为**构造候选、assumed 标签、非金标（`_NOT_gold=true`）**的鲁棒性/一致性筛查，测量的是"对明显不相关项的误判率与标签噪声分层"，**不是**金标评测、也不宣称粤语三态能力（自然粤语金标=0、粤三态合格=0）。
+- 上述数值与本仓单元测试一一对应（`test_gen_judge_eval` / `test_robust_screen` / `test_cross_model_agree`），改动若使数值漂移会被测试拦下。
