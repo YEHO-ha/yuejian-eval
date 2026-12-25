@@ -47,6 +47,23 @@ class TestReportBuild(unittest.TestCase):
         self.assertNotIn(rel[0]["claim"], doc)
 
 
+class TestExternalSelector(unittest.TestCase):
+    def test_external_selector_arm_equals_coverage_when_scores_are_coverage(self):
+        rel = R.synthetic_demo(n=8, seed=1, n_distract=3)
+        table = {str(r["id"]): [R.coverage(r["claim"], c["text"]) for c in r["candidates"]] for r in rel}
+        rep = ssj.build_report(rel, None, [1, 2, 4], rel_selectors=[("rerankX", table)])
+        self.assertEqual(rep.get("rel_extra"), ["rerankX"])
+        ck = rep["tasks"]["relation"]["curve"]
+        for K in ("1", "2", "4"):
+            self.assertIn("ext_sel_rerankX", ck[K])
+            self.assertIn("ext_selacc_rerankX", ck[K])
+            # injected scores == coverage => external selector_acc must equal the coverage baseline exactly
+            self.assertAlmostEqual(ck[K]["ext_selacc_rerankX"], ck[K]["selector_acc"], places=4)
+        doc = ssj.render_html(rep)
+        self.assertIn("sel:rerankX", doc)          # extra series rendered in legend/svg
+        self.assertIn("外部选择器", doc)            # verdict/extra note present
+
+
 class TestCli(unittest.TestCase):
     def test_cli_demo_writes_html(self):
         with tempfile.TemporaryDirectory() as d:
