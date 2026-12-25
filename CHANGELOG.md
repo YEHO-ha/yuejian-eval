@@ -2,6 +2,10 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.45 - 2026-12-25
+- **新增工具 `tools/rerank_select.py`（可插拔外部证据选择器评估 / 模型适配插件接口）**：把**任意**证据选择模型（训练重排器 / LLM / API）插入工作台，量化其"选证据"对验证准确率的恢复程度（对比 oracle 上界与训练无关覆盖度基线）。四种后端：`coverage`（内置训练无关基线）、`scores`（离线 `{id,scores[]}` 注入）、`python`（`module:func(claim,texts)->[scores]`）、`command`（任意 CLI/API 实现 JSON-lines ABI：stdin `{id,claim,texts[]}`→stdout `{id,scores[]}`）。设计铁律：**失败即 error 计行、绝不静默当预测**；默认离线确定（`--demo` 无网络）。报告逐 K 的 oracle/all_mean/coverage_selected/coverage_selector_acc/ext_selected/ext_selector_acc。CLI：`python tools/rerank_select.py --dump d.jsonl --backend command --cmd "python3 scorer.py" --K 1,2,3,4,5`，或 `--backend scores --scores s.jsonl`，或 `--demo`。
+- 新增 `test_rerank_select.py`（5 测试：覆盖度自洽/与 rel_evid_stress 基线一致/scores 复现覆盖度/command 后端分歧/错误计行）；全量单测 **839 通过**。
+
 ## 0.5.44 - 2026-12-25
 - **新增工具 `tools/service_select_judge.py`（两阶段“先选证据→再判断/定位”服务评估 + 离线可视化报告）**：合并 rel_evid_stress 与 span_evid_stress，一次跑出关系+定位两类 K-证据压力曲线，生成**自包含 HTML（内联 SVG，无外部依赖）**，含各臂曲线、K 表与服务裁决（selected vs all 在 Kmax 的对比）。报告只含曲线数值、不含原文，可安全分享/演示。CLI：`python tools/service_select_judge.py --rel_dump rel.jsonl --span_dump span.jsonl --out report.html`（或 `--demo`）。
 - 新增 `test_service_select_judge.py`（4 例，含“报告不含原文”守卫）；全量单测增至 834。
