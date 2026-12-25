@@ -698,3 +698,12 @@ L10/L17/L18 三组实验把"温度缩放能干什么"测清楚了，本节把它
 
 ⚠️ **ECE 绝对值不可横向相减**：本工具的 `lang_calib.ece` 是 **top-label ECE**（最高分标签置信度 vs 该箱正确率），
 科研 L18 报的是**正类（span）校准误差**（只对 `p(span)` 分箱）。两者方向一致、绝对值不同，报数必须注明是哪种。
+
+## 24. 真实用户操作回执：自带文件 → 高亮/证据 → 比较 → 导出（scripts/w04_user_receipt.py，W04 收口）
+一次完整用户闭环，**从装好的 wheel 0.5.36**（非源码树、中性 cwd、PYTHONPATH=target）跑通并对产物断言：用户自带
+3 条样本（refutes span / supports 引用 / insufficient relation-only）+ 两版预测（v1 错关系与错 span，v2 修好但把
+insufficient 误判 supports → 1 修复 + 1 回归）。命令四步：yuejian_eval --baseline --html --report md、studio_workbench
+sanitize（脱敏 JSON 无正文+输入 sha）、studio_workbench build（离线单文件 62,928 B）。断言全 	rue（scripts/w04_receipt.json）：
+html_has_mark / html_has_baseline / html_no_remote / eport_has_metric / stdout_has_regression / sanitize_has_sha
+/ sanitize_no_text 等；观测到 s1 span_ok False→True、s2 efutes→supports、s3 elation_ok True→False（回归被正确标出）。
+详见 docs/USER_FLOW.md。**边界**：夹具样本仅验流程/接口，**不代表模型性能**；浏览器导入交互与打印属手工验证。

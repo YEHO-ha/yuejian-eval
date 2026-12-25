@@ -1,0 +1,54 @@
+{
+  "passed": true,
+  "temp_dir": "C:\\Users\\YEHO\\AppData\\Local\\Temp\\w04_p1pp91s6",
+  "commands": [
+    {
+      "cmd": "C:\\Users\\YEHO\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe -m yuejian_eval --version",
+      "exit": 0,
+      "stdout": "yuejian-eval 0.5.36\n",
+      "stdout_tail": "yuejian-eval 0.5.36\n",
+      "stderr_tail": ""
+    },
+    {
+      "cmd": "C:\\Users\\YEHO\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe -m yuejian_eval C:\\Users\\YEHO\\AppData\\Local\\Temp\\w04_p1pp91s6\\my_samples.jsonl --predictions C:\\Users\\YEHO\\AppData\\Local\\Temp\\w04_p1pp91s6\\preds_v2.jsonl --baseline C:\\Users\\YEHO\\AppData\\Local\\Temp\\w04_p1pp91s6\\preds_v1.jsonl --html C:\\Users\\YEHO\\AppData\\Local\\Temp\\w04_p1pp91s6\\workbench_report.html --include-text --report C:\\Users\\YEHO\\AppData\\Local\\Temp\\w04_p1pp91s6\\summary.md --report-format md",
+      "exit": 0,
+      "stdout": "{\n  \"total\": 3,\n  \"status\": {\n    \"completed\": 3\n  },\n  \"coverage\": 1.0,\n  \"scored\": 3,\n  \"class_counts\": {\n    \"refutes\": 1,\n    \"supports\": 1,\n    \"insufficient\": 1\n  },\n  \"char_precision\": 1.0,\n  \"char_recall\": 1.0,\n  \"macro_f1\": 0.5555555555555555,\n  \"char_f1\": 1.0,\n  \"char_scored\": 2,\n  \"span_scored\": 3,\n  \"span_unknown\": 1,\n  \"per_class\": {\n    \"supports\": {\n      \"precision\": 0.5,\n      \"recall\": 1.0,\n      \"f1\": 0.6666666666666666\n    },\n    \"refutes\": {\n      \"precision\": 1.0,\n      \"recall\": 1.0,\n      \"f1\": 1.0\n    },\n    \"insufficient\": {\n      \"precision\": null,\n      \"recall\": 0.0,\n      \"f1\": 0.0\n    }\n  },\n  \"normal_fpr\": 0.0,\n  \"worst_case_normal_fpr\": 0.0,\n  \"unfinished_normal\": 0,\n  \"items\": {\n    \"s1\": {\n      \"status\": \"completed\",\n      \"lang\": \"zh\",\n      \"prediction\": \"refutes\",\n      \"reference\": \"refutes\",\n      \"relation_ok\": true,\n      \"span_ok\": true,\n      \"citation_ok\": null,\n      \"changes\": [\n        \"span_ok: False \\u2192 True\"\n      ],\n      \"outcome\": \"\\u4fdd\\u6301\\u6b63\\u786e\"\n    },\n    \"s2\": {\n      \"status\": \"completed\",\n      \"lang\": \"zh\",\n      \"prediction\": \"supports\",\n      \"reference\": \"supports\",\n      \"relation_ok\": true,\n      \"span_ok\": true,\n      \"citation_ok\": true,\n      \"changes\": [\n        \"prediction: refutes \\u2192 supports\",\n        \"relation_ok: False \\u2192 True\"\n      ],\n      \"outcome\": \"\\u4fee\\u590d\"\n    },\n    \"s3\": {\n      \"status\": \"completed\",\n      \"lang\": \"zh\",\n      \"prediction\": \"supports\",\n      \"reference\": \"insufficient\",\n      \"relation_ok\": false,\n      \"span_ok\": null,\n      \"citation_ok\": null,\n      \"changes\": [\n        \"prediction: insufficient \\u2192 supports\",\n        \"relation_ok: True \\u2192 False\"\n      ],\n      \"outcome\": \"\\u9000\\u5316\"\n    }\n  },\n  \"by_language\": {\n    \"zh\": {\n      \"total\": 3,\n      \"status\": {\n        \"completed\": 3\n      },\n      \"coverage\": 1.0,\n      \"scored\": 3,\n      \"class_counts\": {\n        \"refutes\": 1,\n        \"supports\": 1,\n        \"insufficient\": 1\n      },\n      \"char_precision\": 1.0,\n      \"char_recall\": 1.0,\n      \"macro_f1\": 0.5555555555555555,\n      \"char_f1\": 1.0,\n      \"char_scored\": 2,\n      \"span_scored\": 3,\n      \"span_unknown\": 1,\n      \"per_class\": {\n        \"supports\": {\n          \"precision\": 0.5,\n          \"recall\": 1.0,\n          \"f1\": 0.6666666666666666\n        },\n        \"refutes\": {\n          \"precision\": 1.0,\n          \"recall\": 1.0,\n          \"f1\": 1.0\n        },\n        \"insufficient\": {\n          \"precision\": null,\n          \"recall\": 0.0,\n          \"f1\": 0.0\n        }\n      },\n      \"normal_fpr\": 0.0,\n      \"worst_case_normal_fpr\": 0.0,\n      \"unfinished_normal\": 0\n    }\n  },\n  \"schema_version\": \"0.1\",\n  \"audit\": {\n    \"languages\": {\n      \"zh\": 3\n    },\n    \"relations\": {\n      \"refutes\": 1,\n      \"supports\": 1,\n      \"insufficient\": 1\n    },\n    \"duplicate_inputs\": [],\n    \"label_conflicts\": [],\n    \"cross_split_groups\": []\n  },\n  \"demo\": false,\n  \"sha256\": {\n    \"samples\": \"1eb80c9afe0db7f9d6fc268f24dcc4984be6f0991b2870863175f457cf78da4d\",\n    \"predictions\": \"8daa9bd8529f7863747472979c7c8b579bd250850430148911e5acd525c294a3\",\n    \"baseline\": \"613cff642dbe30ab7a7152c917d883254b3d5b7eae4bd222858f79aadf4de363\"\n  },\n  \"regression\": {\n    \"\\u4fdd\\u6301\\u6b63\\u786e\": 1,\n    \"\\u4fee\\u590d\": 1,\n    \"\\u9000\\u5316\": 1\n  },\n  \"baseline\": {\n    \"total\": 3,\n    \"status\": {\n      \"completed\": 3\n    },\n    \"coverage\": 1.0,\n    \"scored\": 3,\n    \"class_counts\": {\n      \"refutes\": 1,\n      \"supports\": 1,\n      \"insufficient\": 1\n    },\n    \"char_precision\": 1.0,\n    \"char_recall\": 0.8571428571428571,\n    \"macro_f1\": 0.5555555555555555,\n    \"char_f1\": 0.9230769230769231,\n    \"char_scored\": 2,\n    \"span_scored\": 3,\n    \"span_unknown\": 1,\n    \"per_class\": {\n      \"supports\": {\n        \"precision\": null,\n        \"recall\": 0.0,\n        \"f1\": 0.0\n      },\n      \"refutes\": {\n        \"precision\": 0.5,\n        \"recall\": 1.0,\n        \"f1\": 0.6666666666666666\n      },\n      \"insufficient\": {\n        \"precision\": 1.0,\n        \"recall\": 1.0,\n        \"f1\": 1.0\n      }\n    },\n    \"normal_fpr\": 0.0,\n    \"worst_case_normal_fpr\": 0.0,\n    \"unfinished_normal\": 0,\n    \"by_language\": {\n      \"zh\": {\n        \"total\": 3,\n        \"status\": {\n          \"completed\": 3\n        },\n        \"coverage\": 1.0,\n        \"scored\": 3,\n        \"class_counts\": {\n          \"refutes\": 1,\n          \"supports\": 1,\n          \"insufficient\": 1\n        },\n        \"char_precision\": 1.0,\n        \"char_recall\": 0.8571428571428571,\n        \"macro_f1\": 0.5555555555555555,\n        \"char_f1\": 0.9230769230769231,\n        \"char_scored\": 2,\n        \"span_scored\": 3,\n        \"span_unknown\": 1,\n        \"per_class\": {\n          \"supports\": {\n            \"precision\": null,\n            \"recall\": 0.0,\n            \"f1\": 0.0\n          },\n          \"refutes\": {\n            \"precision\": 0.5,\n            \"recall\": 1.0,\n            \"f1\": 0.6666666666666666\n          },\n          \"insufficient\": {\n            \"precision\": 1.0,\n            \"recall\": 1.0,\n            \"f1\": 1.0\n          }\n        },\n        \"normal_fpr\": 0.0,\n        \"worst_case_normal_fpr\": 0.0,\n        \"unfinished_normal\": 0\n      }\n    }\n  }\n}\n",
+      "stdout_tail": " \"f1\": 0.0\n          },\n          \"refutes\": {\n            \"precision\": 0.5,\n            \"recall\": 1.0,\n            \"f1\": 0.6666666666666666\n          },\n          \"insufficient\": {\n            \"precision\": 1.0,\n            \"recall\": 1.0,\n            \"f1\": 1.0\n          }\n        },\n        \"normal_fpr\": 0.0,\n        \"worst_case_normal_fpr\": 0.0,\n        \"unfinished_normal\": 0\n      }\n    }\n  }\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "cmd": "C:\\Users\\YEHO\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe -m yuejian_tools.studio_workbench sanitize --samples C:\\Users\\YEHO\\AppData\\Local\\Temp\\w04_p1pp91s6\\my_samples.jsonl --preds C:\\Users\\YEHO\\AppData\\Local\\Temp\\w04_p1pp91s6\\preds_v2.jsonl --out C:\\Users\\YEHO\\AppData\\Local\\Temp\\w04_p1pp91s6\\sanitized.json",
+      "exit": 0,
+      "stdout": "{\"wrote\": \"C:\\\\Users\\\\YEHO\\\\AppData\\\\Local\\\\Temp\\\\w04_p1pp91s6\\\\sanitized.json\", \"samples\": 3, \"accuracy\": 0.6667}\n",
+      "stdout_tail": "{\"wrote\": \"C:\\\\Users\\\\YEHO\\\\AppData\\\\Local\\\\Temp\\\\w04_p1pp91s6\\\\sanitized.json\", \"samples\": 3, \"accuracy\": 0.6667}\n",
+      "stderr_tail": ""
+    },
+    {
+      "cmd": "C:\\Users\\YEHO\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe -m yuejian_tools.studio_workbench build C:\\Users\\YEHO\\AppData\\Local\\Temp\\w04_p1pp91s6\\studio_wb.html",
+      "exit": 0,
+      "stdout": "{\"wrote\": \"C:\\\\Users\\\\YEHO\\\\AppData\\\\Local\\\\Temp\\\\w04_p1pp91s6\\\\studio_wb.html\", \"bytes\": 62928, \"span_f1\": 0.8676, \"stress_acc\": 0.9286}\n",
+      "stdout_tail": "{\"wrote\": \"C:\\\\Users\\\\YEHO\\\\AppData\\\\Local\\\\Temp\\\\w04_p1pp91s6\\\\studio_wb.html\", \"bytes\": 62928, \"span_f1\": 0.8676, \"stress_acc\": 0.9286}\n",
+      "stderr_tail": ""
+    }
+  ],
+  "checks": {
+    "all_exit_0": true,
+    "html_has_mark": true,
+    "html_has_baseline": true,
+    "html_no_remote": true,
+    "html_bytes": 4175,
+    "report_bytes": 477,
+    "report_has_metric": true,
+    "stdout_has_regression": true,
+    "sanitize_samples": 3,
+    "sanitize_has_sha": true,
+    "sanitize_has_metrics": true,
+    "sanitize_no_text": true,
+    "studio_wb_bytes": 62928
+  },
+  "inputs_sha256": {
+    "samples": "1eb80c9afe0db7f9d6fc268f24dcc4984be6f0991b2870863175f457cf78da4d",
+    "preds_v1": "613cff642dbe30ab7a7152c917d883254b3d5b7eae4bd222858f79aadf4de363",
+    "preds_v2": "8daa9bd8529f7863747472979c7c8b579bd250850430148911e5acd525c294a3"
+  }
+}
