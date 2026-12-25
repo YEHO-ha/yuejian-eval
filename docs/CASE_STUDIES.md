@@ -752,3 +752,27 @@ python -m yuejian_tools.calib_auto --probs examples/data/n05_ref_probs_s17.jsonl
 **结论**：模型"对 supports 过度保守"是**可用无标签先验/阈值校正改善**的现象，但**类别间不对称、且场景相关**——抬某类只在它欠预测时有效、抬 insufficient 永远有害；唯一稳健通用操作是**压过预测类**（`prior_adjust` 式）。`calib_auto` 用 `mean_p_supports` 做**无标签场景开关**，把这条经验固化为可复现工具。
 
 **边界**：5 个集均为**同域子集**（CFEVER/n05 派生，非真正外部语料）、**半自然/机翻弱标**；阈值属经验拟合（有过拟合风险，须按语料复核）。**不宣称**自然粤语三态能力（自然粤语金标=0、粤三态合格=0）。一键复现见 `docs/REPRODUCIBLE_RESULTS.md` 第 6 行。
+
+## §35 校准 + 数据审计一体化工作台 `calib_audit_report`（r468–r481）
+
+把前几轮的**有效插件**串成一份可复现的**离线 HTML 工作台报告**：一次给 `--data` 和若干个 `--probs` 视图，输出
+
+1. **各视图指标**（`error_attrib.diagnose`）：macro-F1 / accuracy / per-class P·R·F1；
+2. **label-free 自动校准**（`calib_auto.adjust_probs`）：按 `mean_p_supports<trigger`（默认 .28）决定"是否护栏抬 supports"，报 macro 前后与 Δpp——**场景开关，非全局增益**；
+3. **多视图标签噪声分桶**（`error_attrib.triage`，≥2 视图）：correct/recoverable/unstable/hard_representation/suspected_label_noise + `recall_if_exclude_suspected`（一致性=噪声代理，非金标）。
+
+一条命令（随包真数据，英文 n05 refutes 单视图）：
+```
+python -m yuejian_tools.calib_audit_report --data examples/data/n05_ref_eval.jsonl \
+    --probs examples/data/n05_ref_probs_s17.jsonl --label refutes --html r.html
+```
+三条视图（粤语构造候选池，`--label insufficient`，展示多视图分桶）：
+```
+python -m yuejian_tools.calib_audit_report --data examples/data/cm_cands.jsonl \
+    --probs examples/data/cm_probs_g25.jsonl --probs examples/data/cm_probs_g22.jsonl \
+    --probs examples/data/cm_probs_g18b.jsonl --label insufficient --html cm.html
+```
+
+**为什么这样做**：r468–r481 的实验反复得到同一个结论——"抬某类"只在**它被欠预测**时有效、**场景相关**（r469 先验 / r472 多类 / r477 训练皆同构），且 dev2 supports 高置信错里约 **28% 疑标签噪声**（低重叠 + 跨 seed 一致判非）。所以交付形态不是"再刷一个分数"，而是**把"何时可信、何时该送审"做成可操作的审计报告**：模型指标、校准决策、可疑标签三件事一页看清。
+
+**边界**：报告只做**与 gold 的重算和一致性分桶**，一致性是标签噪声**代理**、不是金标裁定；示例 `cm_cands` 为**构造的粤语候选池**（gold 全 insufficient，仅演示多视图分桶机制），非自然金标。**不宣称**自然粤语三态能力（自然粤语金标=0、粤三态合格=0）。一键复现见 `docs/REPRODUCIBLE_RESULTS.md`。

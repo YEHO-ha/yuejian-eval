@@ -2,6 +2,10 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.60 - 2026-12-26
+- **新增 `calib_audit_report`（校准 + 数据审计一体化离线报告）**：一次输入 `--data` + ≥1 个 `--probs` 视图，输出 JSON/HTML 工作台报告——各视图 macro-F1/accuracy（error_attrib.diagnose）、label-free 自动校准决策与 macro 前后（calib_auto.adjust_probs）、≥2 视图时多视图标签噪声分桶（error_attrib.triage）。把 r468–r481 的有效插件串成可复现交付。自包含 HTML、纯离线。
+- `test_calib_audit_report.py` 4 述；全量 **912 通过**；工具 **94** 个。
+
 ## 0.5.59 - 2026-12-26
 - **`error_attrib` 增 `triage` 子命令（多视图标签噪声分桶，r479）**：输入同一批数据的 ≥2 个概率视图（多 seed / 多模型），对某一 gold 类（如 supports）按"跨视图一致性 + 2-gram 重叠"分桶：correct_multiview / recoverable_multiview / unstable / hard_representation / suspected_label_noise，并报 `recall_if_exclude_suspected`。**一致性=标签噪声代理，非金标裁定**。
 - `test_error_attrib_triage.py` 3 述；全量 **908 通过**。

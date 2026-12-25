@@ -4,7 +4,7 @@
 
 ## 安装后（推荐）
 ```
-pip install yuejian_eval-0.5.59-py3-none-any.whl
+pip install yuejian_eval-0.5.60-py3-none-any.whl
 python examples/run_demos.py
 ```
 
@@ -40,3 +40,4 @@ python examples/run_demos.py
 详见各工具 `--help` 与 `docs/`。
 - **服务流水线接入自动校准（场景开关）**：`service_pipeline --probs p.jsonl --auto-calib [--ac-trigger .28 --ac-weight 2.5 --ac-ratio .6 --ac-down-insufficient .5]`——整批 `mean_p_supports<.28` 才护栏抬 supports（可选压 insufficient），调整后 probs 重归一，报告含 `auto_calib`（enabled/proxies）。**场景开关、非全局增益**。
 - **多视图标签噪声分桶**：`error_attrib triage --data set.jsonl --probs s1.jsonl --probs s2.jsonl [--probs s3.jsonl] --label supports`——按"跨视图一致 + 2-gram 重叠"把某 gold 类切成 correct/recoverable/unstable/hard_representation/suspected_label_noise，并报 `recall_if_exclude_suspected`。一致性是标签噪声代理、非金标裁定。
+- **校准+数据审计一体化离线报告**：`calib_audit_report --data set.jsonl --probs p1.jsonl [--probs p2.jsonl ...] --label refutes --html r.html`——一页 HTML 汇总各视图 macro-F1、label-free 自动校准决策与 macro 前后、≥2 视图标签噪声分桶。自包含、纯离线。

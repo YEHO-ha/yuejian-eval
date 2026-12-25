@@ -2,6 +2,21 @@
 
 一行一件实物；只记录**真实构建并实际验证过**的产物。回执文件在 `dist/`（不入库，SHA 见下）。
 
+## 0.5.60 — 2026-12-26（calib_audit_report 校准+数据审计一体化离线报告）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.5.60（四文件 `__version__` 一致） |
+| 单元测试 | **912 passed** |
+| 工具数 | **94** |
+| verify_install | **ok=true（12 步全过）** |
+| wheel | `yuejian_eval-0.5.60-py3-none-any.whl` |
+| wheel SHA256 | 见 verify_install 输出 |
+
+### 本版内容
+- 新增 `calib_audit_report`：`--data` + ≥1 `--probs` → JSON/HTML：各视图指标（diagnose）、label-free 自动校准决策与 macro 前后（adjust_probs）、≥2 视图标签噪声分桶（triage）。串起 r468–r481 有效插件为可复现工作台。自包含纯离线。
+- `test_calib_audit_report.py` 4 述；全量 **912**。
+
 ## 0.5.59 — 2026-12-26（error_attrib 增 triage 多视图标签噪声分桶）
 
 | 项 | 值 |
