@@ -2,6 +2,10 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.59 - 2026-12-26
+- **`error_attrib` 增 `triage` 子命令（多视图标签噪声分桶，r479）**：输入同一批数据的 ≥2 个概率视图（多 seed / 多模型），对某一 gold 类（如 supports）按"跨视图一致性 + 2-gram 重叠"分桶：correct_multiview / recoverable_multiview / unstable / hard_representation / suspected_label_noise，并报 `recall_if_exclude_suspected`。**一致性=标签噪声代理，非金标裁定**。
+- `test_error_attrib_triage.py` 3 述；全量 **908 通过**。
+
 ## 0.5.58 - 2026-12-26
 - **`service_pipeline.py` 接入自动校准插件（`--auto-calib`）**：把 r468–r477 的 `calib_auto` 作为生产开关接进服务流水线——按整批 `mean_p_supports<--ac-trigger`(.28) 决定是否护栏式抬 supports（`--ac-weight` 2.5/`--ac-ratio` .6），可选 `--ac-down-insufficient` 压过度预测 insufficient；调整后 probs 重归一，下游 conf/margin 一致；报告新增 `auto_calib`（enabled/proxies）。`calib_auto` 增 `adjust_probs()` 返回调整行。**场景开关、非全局增益**。
 - `test_auto_calib_pipeline.py` 4 述；全量 **905 通过**。

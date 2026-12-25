@@ -4,7 +4,7 @@
 
 ## 安装后（推荐）
 ```
-pip install yuejian_eval-0.5.58-py3-none-any.whl
+pip install yuejian_eval-0.5.59-py3-none-any.whl
 python examples/run_demos.py
 ```
 
@@ -39,3 +39,4 @@ python examples/run_demos.py
 - **无标签自动校准（场景开关）**：`calib_auto --probs p.jsonl [--trigger .28 --weight 2.5 --ratio .6] [--down-insufficient .5]` 仅看模型 `mean_p_supports`，低于阈值才护栏式抬 supports；`--down-insufficient<1` 先按 prior_adjust 式下压过度预测的 insufficient（两者可组合）。例：`calib_auto --probs examples/data/n05_ref_probs_s17.jsonl --down-insufficient 0.5`（n05 mean p_supports≈.35 > .28 ⇒ 不抬 supports，可选压 insufficient）。
 详见各工具 `--help` 与 `docs/`。
 - **服务流水线接入自动校准（场景开关）**：`service_pipeline --probs p.jsonl --auto-calib [--ac-trigger .28 --ac-weight 2.5 --ac-ratio .6 --ac-down-insufficient .5]`——整批 `mean_p_supports<.28` 才护栏抬 supports（可选压 insufficient），调整后 probs 重归一，报告含 `auto_calib`（enabled/proxies）。**场景开关、非全局增益**。
+- **多视图标签噪声分桶**：`error_attrib triage --data set.jsonl --probs s1.jsonl --probs s2.jsonl [--probs s3.jsonl] --label supports`——按"跨视图一致 + 2-gram 重叠"把某 gold 类切成 correct/recoverable/unstable/hard_representation/suspected_label_noise，并报 `recall_if_exclude_suspected`。一致性是标签噪声代理、非金标裁定。

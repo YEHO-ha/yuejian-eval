@@ -20,6 +20,8 @@ surface features (2-gram overlap / digit coverage), NOT gold annotation.
 CLI:
   python -m yuejian_tools.error_attrib diagnose --data set.jsonl --probs p.jsonl \
       --label refutes [--overlap-min 0.20] [--digitcov-min 0.5] [--out r.json]
+  python -m yuejian_tools.error_attrib triage --data set.jsonl \
+      --probs s1.jsonl --probs s2.jsonl [--probs s3.jsonl] --label supports [--out r.json]
 """
 import argparse
 import json
@@ -149,6 +151,85 @@ def diagnose(data, probs_rows, label, overlap_min=0.20, digitcov_min=0.5,
     }
 
 
+def triage(data, probs_lists, label, overlap_min=0.20, evidence_key="evidence",
+           claim_key="claim", gold_key="gold"):
+    """Multi-view label-noise triage for one gold class (e.g. supports).
+
+    probs_lists: >=2 probability dumps over the SAME rows (different seeds / models).
+    For rows whose gold == label, classify by cross-view agreement + surface overlap:
+      - recoverable_multiview : at least one view predicts the label (a view "sees" it)
+      - unstable              : views disagree and none... (some predict label handled above);
+                                i.e. all views agree it is NOT the label but disagree on WHICH other
+      - hard_representation   : all views agree non-label (same alt pred optional) AND overlap >= min
+      - suspected_label_noise : all views agree non-label AND overlap < min (evidence sparse/unrelated
+                                -> the gold label is questionable; predicting another label defensible)
+    Agreement (all views non-label) is a label-noise PROXY, not a gold ruling.
+    """
+    if not probs_lists or len(probs_lists) < 2:
+        raise ValueError("triage needs >=2 probability views")
+    n = len(data)
+    for j, pl in enumerate(probs_lists):
+        if len(pl) != n:
+            raise ValueError("probs view %d length %d != data %d" % (j, len(pl), n))
+    order = None
+    for p in probs_lists[0]:
+        if "order" in p:
+            order = p["order"]; break
+    if not order:
+        raise ValueError("probs need an 'order' field")
+
+    buckets = {"correct_multiview": [], "recoverable_multiview": [],
+               "unstable": [], "hard_representation": [], "suspected_label_noise": []}
+    total_label = 0
+    for i, d in enumerate(data):
+        if d.get(gold_key) != label:
+            continue
+        total_label += 1
+        preds = [_argmax(pl[i].get("order", order), pl[i]["probs"]) for pl in probs_lists]
+        n_label = sum(1 for x in preds if x == label)
+        ov = bigram_overlap(d.get(claim_key, ""), d.get(evidence_key, ""))
+        rec = (d, preds, ov)
+        if n_label == len(preds):
+            buckets["correct_multiview"].append(rec)
+        elif n_label > 0:
+            buckets["recoverable_multiview"].append(rec)
+        else:
+            # all views say "not label"
+            same_alt = len(set(preds)) == 1
+            if not same_alt:
+                buckets["unstable"].append(rec)
+            elif ov < overlap_min:
+                buckets["suspected_label_noise"].append(rec)
+            else:
+                buckets["hard_representation"].append(rec)
+
+    def summ(items):
+        if not items:
+            return {"n": 0}
+        ovs = [x[2] for x in items]
+        from collections import Counter
+        alt = Counter(tuple(x[1]) for x in items)
+        return {"n": len(items),
+                "frac_of_label": round(len(items) / float(total_label), 4),
+                "mean_bigram_overlap": round(sum(ovs) / len(ovs), 4),
+                "top_alt_pred_tuples": [list(k) for k, _ in alt.most_common(3)]}
+
+    out_b = {k: summ(v) for k, v in buckets.items()}
+    rec_if_excl = None
+    if total_label:
+        excluded = len(buckets["suspected_label_noise"])
+        correct = len(buckets["correct_multiview"])
+        rec_if_excl = round(correct / float(total_label - excluded), 4) if (total_label - excluded) else None
+    return {
+        "n": n, "label": label, "views": len(probs_lists),
+        "overlap_min": overlap_min, "label_total": total_label,
+        "buckets": out_b,
+        "recall_multiview": round(len(buckets["correct_multiview"]) / float(total_label), 4) if total_label else None,
+        "recall_if_exclude_suspected": rec_if_excl,
+        "note": "cross-view agreement = label-noise PROXY (not gold); buckets by agreement + 2-gram overlap",
+    }
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="error_attrib", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -163,11 +244,29 @@ def main(argv=None):
     s.add_argument("--evidence-key", default="evidence")
     s.add_argument("--gold-key", default="gold")
     s.add_argument("--out", default=None)
+    t = sub.add_parser("triage", help="multi-view (>=2 probs) label-noise triage for a gold class")
+    t.add_argument("--data", required=True)
+    t.add_argument("--probs", action="append", required=True,
+                   help="probability dump; repeat for each view/seed (>=2)")
+    t.add_argument("--label", required=True, help="gold class to triage, e.g. supports")
+    t.add_argument("--overlap-min", type=float, default=0.20)
+    t.add_argument("--claim-key", default="claim")
+    t.add_argument("--evidence-key", default="evidence")
+    t.add_argument("--gold-key", default="gold")
+    t.add_argument("--out", default=None)
     a = ap.parse_args(argv)
     if a.cmd == "diagnose":
         rep = diagnose(_load(a.data), _load(a.probs), a.label,
                        overlap_min=a.overlap_min, digitcov_min=a.digitcov_min,
                        claim_key=a.claim_key, evidence_key=a.evidence_key, gold_key=a.gold_key)
+        if a.out:
+            json.dump(rep, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+        print(json.dumps(rep, ensure_ascii=False))
+        return 0
+    if a.cmd == "triage":
+        rep = triage(_load(a.data), [_load(p) for p in a.probs], a.label,
+                     overlap_min=a.overlap_min, claim_key=a.claim_key,
+                     evidence_key=a.evidence_key, gold_key=a.gold_key)
         if a.out:
             json.dump(rep, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
         print(json.dumps(rep, ensure_ascii=False))

@@ -2,6 +2,20 @@
 
 一行一件实物；只记录**真实构建并实际验证过**的产物。回执文件在 `dist/`（不入库，SHA 见下）。
 
+## 0.5.59 — 2026-12-26（error_attrib 增 triage 多视图标签噪声分桶）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.5.59（四文件 `__version__` 一致） |
+| 单元测试 | **908 passed** |
+| verify_install | **ok=true（12 步全过）** |
+| wheel | `yuejian_eval-0.5.59-py3-none-any.whl`，832,747 B |
+| wheel SHA256 | `3b18793bd1695a23fd5ca23945697c997b6f0763b1de81ef9473bb4b35162bb6` |
+
+### 本版内容
+- `error_attrib triage`（≥2 概率视图）：按"跨视图一致 + 2-gram 重叠"分 correct/recoverable/unstable/hard_representation/suspected_label_noise，报 `recall_if_exclude_suspected`。依据 r479（dev2 supports 高置信错 95% 视图一致、28% 低重叠疑噪声）。一致性=代理，非金标。
+- `test_error_attrib_triage.py` 3 述；全量 **908**。
+
 ## 0.5.58 — 2026-12-26（service_pipeline 接入 --auto-calib）
 
 | 项 | 值 |
