@@ -707,3 +707,26 @@ sanitize（脱敏 JSON 无正文+输入 sha）、studio_workbench build（离线
 html_has_mark / html_has_baseline / html_no_remote / eport_has_metric / stdout_has_regression / sanitize_has_sha
 / sanitize_no_text 等；观测到 s1 span_ok False→True、s2 efutes→supports、s3 elation_ok True→False（回归被正确标出）。
 详见 docs/USER_FLOW.md。**边界**：夹具样本仅验流程/接口，**不代表模型性能**；浏览器导入交互与打印属手工验证。
+
+## §33 自然粤语可靠性审计：一条研究轴，五次「科研→软件」闭环（r448–r459，2026-12-26）
+
+问题：自然粤语**没有人工金标**，如何评估"关系模型会不会把明显不相关的同页句对错判成有关（insufficient 误判）"，并把"模型误差"与"候选标签噪声"分开？答案是一条研究轴连着五次科研→软件闭环，全部离线、可复现、单测锁定：
+
+| 闭环 | 科研 | 软件工具 | 随包真实数据复现数值 |
+|---|---|---|---|
+| 1 | r448 构造"同页异句"候选 + 误判率/噪声分桶 | `robust_screen construct/screen` | 110 条→整体误判 **0.2091**、干净桶 **0.0182**(n55) |
+| 2 | r451 服务闸门（conf≥.90 & margin≥.00） | `robust_screen screen --gate-conf/--gate-margin` | 干净桶覆盖 **92.7%(51/55)**、接受集错误 **0%** |
+| 3 | r453 跨模型一致性（区分候选集属性 vs 模型） | `cross_model_agree screen`（多 `--probs`） | 214 条→干净桶 FP **3/0/0**；高重叠桶 **≥2 一致 30/89、三模型全一致 17/89** |
+| 4 | r455 三 seed 稳健性 | 同上（多 seed 概率） | 干净桶 FP **0.024±0.000**；闸门覆盖 **0.9467±0.0075**、0 错误 |
+| 5 | r458 误差定量分解 | `cross_model_agree screen --target g25` | 27 FP = **17 标签噪声 + 10 真误差**（噪声 63%、真 4.67%） |
+
+一条命令即可看到全部（随包真数据）：
+```
+python -m yuejian_tools.cross_model_agree screen --cands examples/data/cm_cands.jsonl \
+  --probs g25=examples/data/cm_probs_g25.jsonl --probs g22=examples/data/cm_probs_g22.jsonl \
+  --probs g18b=examples/data/cm_probs_g18b.jsonl --target g25
+```
+
+**结论**：该模型在"明显不相关"自然粤语上的表观误判约 **2/3 是候选标签噪声**（多模型一致认为该对其实相关），真模型误差被显著高估；服务闸门在干净桶 ~95% 覆盖、0 错误，seed 稳健。
+**边界**：项目为**构造候选、assumed 标签、非金标（`_NOT_gold=true`）**；"相关"为双模型弱代理（g22 有已知 shortcut 风险）。数字仅作可靠性初筛，**不宣称**自然粤语三态能力（自然粤语金标=0、粤语三态合格=0）。一键复现清单见 `docs/REPRODUCIBLE_RESULTS.md`。
+
