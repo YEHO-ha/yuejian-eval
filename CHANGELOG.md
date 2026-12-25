@@ -2,6 +2,10 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.44 - 2026-12-25
+- **新增工具 `tools/service_select_judge.py`（两阶段“先选证据→再判断/定位”服务评估 + 离线可视化报告）**：合并 rel_evid_stress 与 span_evid_stress，一次跑出关系+定位两类 K-证据压力曲线，生成**自包含 HTML（内联 SVG，无外部依赖）**，含各臂曲线、K 表与服务裁决（selected vs all 在 Kmax 的对比）。报告只含曲线数值、不含原文，可安全分享/演示。CLI：`python tools/service_select_judge.py --rel_dump rel.jsonl --span_dump span.jsonl --out report.html`（或 `--demo`）。
+- 新增 `test_service_select_judge.py`（4 例，含“报告不含原文”守卫）；全量单测增至 834。
+
 ## 0.5.43 - 2026-12-25
 - **新增工具 `tools/rel_evid_stress.py`（关系级证据压力 K 曲线）**：`span_evid_stress` 的关系孪生。纯 python、关系概率注入式。给定每条 claim 的候选证据及其 (supports/refutes/insufficient) 概率 dump，对 K=1..N 条证据算四臂：`oracle`(仅正确证据)、`all_mean`(全证据均值→argmax)、`all_maxcf`(取最自信证据)、`selected`(claim 覆盖度选 top-1)，报各臂准确率+selector_acc。复刻研究 SELECTION_PREREQ_20261225：全证据混 1 条干扰准确率 .807→.402，覆盖度选择器≈oracle .80。CLI：`python tools/rel_evid_stress.py --demo` / `--dump file.jsonl --K 1,2,3,4,5`。
 - 新增 `test_rel_evid_stress.py`（7 例，ML-free）；全量单测增至 830。
