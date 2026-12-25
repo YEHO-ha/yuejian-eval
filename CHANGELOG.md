@@ -2,6 +2,11 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.56 - 2026-12-26
+- **新增 `tools/calib_auto.py`（无标签自动校准 / 场景开关）**：三态模型在"证据稀疏/信息框"语料上会过度保守（过度判 insufficient/refutes，supports 召回低），在已均衡语料上再抬 supports 会掉分。本工具**只读模型输出**：算 `mean_p_supports`（及 pred-supports%/pred-insuff%/mean_max_prob），**低于 `--trigger`（默认 .28）才启用**，并只对"supports 是接近次高（≥`--ratio`·p_top，默认 .6）"的行做护栏式抬权（`--weight` 默认 2.5）。有 gold 时输出前后 macroF1/逐类。纯 stdlib、`utf-8-sig`。
+- 依据 r468–r470（触发阈值在 5 个同域子集上拟合，启发式、需按语料复核）。
+- `test_calib_auto.py` 4 述；全量 **899 通过**。
+
 ## 0.5.55 - 2026-12-26
 - **新增 `tools/error_attrib.py`（错误归因）**：给定标注集 + 一个模型的概率，输出混淆矩阵 + 逐类 P/R/F1，并对指定 `--label`（如 `refutes`）的错误按**表面证据充分性**拆成两类：`error/low_evidence_artifact`（证据稀疏：2-gram 重合 < `--overlap-min` 且 claim 数字覆盖 < `--digitcov-min` ⇒ 判其它标签、常为 insufficient 其实可辩护 ⇒ 疑构造/标签瑕疵）与 `error/fine_conflict_missed`（证据重合/含 claim 数字但仍漏判 ⇒ 真模型弱）。每桶报 n / 平均置信 / 平均重合 / 平均数字覆盖 / 预测分布。纯 stdlib。
 - 随包真实数据复现 r461+r462：`n05_ref_eval.jsonl`（145 粤语三态受控集）+ `n05_ref_probs_s17.jsonl` → acc .8552 / macroF1 .8474 / refutes 召回 .6458；refutes 桶 **正确 31 / 疑标签瑕疵 6（全→insufficient、重合 .088、数字覆盖 0）/ 真冲突漏判 11（9→supports、2→insufficient）**。

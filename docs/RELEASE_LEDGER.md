@@ -2,6 +2,21 @@
 
 一行一件实物；只记录**真实构建并实际验证过**的产物。回执文件在 `dist/`（不入库，SHA 见下）。
 
+## 0.5.56 — 2026-12-26（calib_auto 无标签自动校准）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.5.56（四文件 `__version__` 一致） |
+| 单元测试 | **899 passed** |
+| verify_install | **ok=true（12 步全过）** |
+| wheel | `yuejian_eval-0.5.56-py3-none-any.whl`，830,663 B |
+| wheel SHA256 | `e773f34f0dc0e2daa3653efb044c957b36db5baa26759dd26edf0c51df972738` |
+
+### 本版内容
+- 新增 `tools/calib_auto.py`：只读模型输出 `mean_p_supports`（<`--trigger` .28 才启用），对"supports 接近次高（≥`--ratio` .6）"的行护栏式抬权（`--weight` 2.5）；有 gold 报前后 macroF1/逐类。纯 stdlib、`utf-8-sig`。
+- 依据 r468–470（dev2 held-out +2.3pp；但高召回集有害 ⇒ 场景开关；触发阈值 5 集 5/5）。启发式阈值，需按语料复核。
+- `test_calib_auto.py` 4 述；全量 **899**。
+
 ## 0.5.55 — 2026-12-26（error_attrib 错误归因）
 
 | 项 | 值 |

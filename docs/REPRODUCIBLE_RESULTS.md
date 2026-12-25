@@ -12,6 +12,7 @@
 | 4 | 多模型一致性（标签噪声 vs 模型误差） | `python -m yuejian_tools.cross_model_agree screen --cands examples/data/cm_cands.jsonl --probs g25=examples/data/cm_probs_g25.jsonl --probs g22=examples/data/cm_probs_g22.jsonl --probs g18b=examples/data/cm_probs_g18b.jsonl --thresholds 0.10` | 干净桶(≤0.10,n=125) 三模型误判 **3/0/0**；高重叠桶(n=89) **≥2 模型一致 30/89、三模型全一致 17/89**；干净桶 ≥2 一致 **0** | G1-S2 跨模型（r453） |
 | 4b | 误差分解：标签噪声 vs 真误差 | 上条 + `--target g25` | g25 整体 27 FP = **17 标签噪声 + 10 真误差**（噪声占 63.0%，真误差率 4.67%）；干净桶 3 FP 全真误差、0 噪声；高重叠桶 24 = 17 噪声 + 7 真误差 | G1-S2 误差分解（r458） |
 | 5 | 错误归因（目标类错误拆标签瑕疵 vs 真弱） | `python -m yuejian_tools.error_attrib diagnose --data examples/data/n05_ref_eval.jsonl --probs examples/data/n05_ref_probs_s17.jsonl --label refutes` | 145 粤语三态：acc **.8552**、macroF1 **.8474**、refutes 召回 **.6458**；refutes 桶 **正确 31 / 疑标签瑕疵 6（全→insufficient）/ 真冲突漏判 11（9→supports、2→insufficient）** | n05 refutes 诊断（r461+r462） |
+| 6 | 无标签自动校准（场景开关） | `python -m yuejian_tools.calib_auto --probs examples/data/n05_ref_probs_s17.jsonl` | mean_p_supports≈**.345 > .28 ⇒ enabled=False**（不抬权、不改已均衡集）；r468–470 在 dev2 上 w=2.5 时 held-out macroF1 +2.3pp，但对高召回集有害 ⇒ 仅欠支持集启用 | 校准触发代理（r468–r470） |
 | 5 | 三 seed 数值稳健性（数值结果，需服务器权重，不随包） | `eval_probs.py g25s4500_s{17,29,43} pos s2_cands_v2.jsonl` | 干净桶 FP **0.024 ± 0.000**（三 seed 均 3/125）；闸门干净桶覆盖 **0.9467 ± 0.0075**、接受集错误 0% | G1-S2 3-seed（r455） |
 
 ## 一键离线 demo（合成数据，机制演示）
