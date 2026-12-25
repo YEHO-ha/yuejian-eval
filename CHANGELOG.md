@@ -2,6 +2,10 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.66 - 2026-12-26
+- **修复 `contamination_audit` 短文本近重复假阳性**：新增 `--near-minlen`（默认 48 规范化字符）；不足该长度的 claim/evidence 跳过启发式 near-dup 层（记入 `near_skipped_short`），不再误报。来源：M2 净池泄漏审计中 dev2 15 条 insuff 行 32 字模板残句 `{{Infobox Roman Catholic diocese` 被 12-gram 覆盖率虚高成假阳性；修复后 dev2/n03_v2/n05 三集 exact=0、flagged=0。
+- `test_contamination_audit.py` +1 述（11 述）；全量 **929 通过**。
+
 ## 0.5.65 - 2026-12-26
 - **新增工具 `results_dashboard`（审计可视化，第 96 个工具）**：把 `knob_audit` 等审计 JSON 渲染成**单张自包含 HTML**（per-class F1 前后条形 + macro Δ + 无伤害/有类下跌徽标），无 JS、无外部资源，可直接随参赛材料打开。`--in a.json [--in b.json ...] --out dash.html`。
 - `test_results_dashboard.py` 3 述；全量 **928 通过**。

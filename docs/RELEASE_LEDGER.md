@@ -2,6 +2,19 @@
 
 一行一件实物；只记录**真实构建并实际验证过**的产物。回执文件在 `dist/`（不入库，SHA 见下）。
 
+## 0.5.66 — 2026-12-26（contamination_audit 短文本近重复护栏）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.5.66（四文件 `__version__` 一致） |
+| 单元测试 | **929 passed** |
+| 工具数 | 96 |
+| verify_install | **ok=true（12 步全过）** |
+| wheel | `yuejian_eval-0.5.66-py3-none-any.whl` |
+
+### 本版内容
+- `contamination_audit` 新增 `--near-minlen`（默认 48）：短文本跳过 near-dup 启发式层（`near_skipped_short`），修 dev2 15 条 32 字模板残句假阳性。修复后 M2 净池 vs dev2/n03_v2/n05 三集 exact=0/flagged=0。+1 测（11）；全量 **929**。
+
 ## 0.5.65 — 2026-12-26（results_dashboard 审计可视化）
 
 | 项 | 值 |

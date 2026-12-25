@@ -32,6 +32,11 @@ import sys
 
 NGRAM = 12
 NEAR = 0.5
+# Near-dup coverage on very short text is unreliable: a 32-char template stub like
+# "{{Infobox Roman Catholic diocese" shares ~half its 12-grams with any page containing that
+# boilerplate, producing false positives. Only run the heuristic tiers when that side is at
+# least this many normalised chars; shorter sides are reported as skipped, not flagged.
+NEAR_MINLEN = 48
 TIERS = ("exact_claim", "exact_pair", "exact_evidence", "near_dup_claim", "near_dup_ev")
 
 
@@ -93,10 +98,11 @@ class Index(object):
             self.ev_grams |= grams(e)
 
 
-def audit_rows(index, rows, near=NEAR, keep_ids=200):
+def audit_rows(index, rows, near=NEAR, near_minlen=NEAR_MINLEN, keep_ids=200):
     flags = collections.Counter()
     ids = collections.defaultdict(list)
     flagged_rows = 0
+    near_skipped_short = 0
     for r in rows:
         rid = r.get("id")
         c = claim_of(r)
@@ -111,21 +117,27 @@ def audit_rows(index, rows, near=NEAR, keep_ids=200):
         # the heuristic tier only speaks when no exact tier fired, so "possible" stays meaningful
         if not hits:
             if c:
-                g = grams(c)
-                if g:
-                    cov = len(g & index.claim_grams) / float(len(g))
-                    if cov >= near:
-                        hits.append("near_dup_claim")
-                        if len(ids["near_dup_claim"]) < keep_ids:
-                            ids["near_dup_claim"].append({"id": rid, "coverage": round(cov, 3)})
+                if len(c) < near_minlen:
+                    near_skipped_short += 1
+                else:
+                    g = grams(c)
+                    if g:
+                        cov = len(g & index.claim_grams) / float(len(g))
+                        if cov >= near:
+                            hits.append("near_dup_claim")
+                            if len(ids["near_dup_claim"]) < keep_ids:
+                                ids["near_dup_claim"].append({"id": rid, "coverage": round(cov, 3)})
             if not hits and e:
-                g = grams(e)
-                if g:
-                    cov = len(g & index.ev_grams) / float(len(g))
-                    if cov >= near:
-                        hits.append("near_dup_ev")
-                        if len(ids["near_dup_ev"]) < keep_ids:
-                            ids["near_dup_ev"].append({"id": rid, "coverage": round(cov, 3)})
+                if len(e) < near_minlen:
+                    near_skipped_short += 1
+                else:
+                    g = grams(e)
+                    if g:
+                        cov = len(g & index.ev_grams) / float(len(g))
+                        if cov >= near:
+                            hits.append("near_dup_ev")
+                            if len(ids["near_dup_ev"]) < keep_ids:
+                                ids["near_dup_ev"].append({"id": rid, "coverage": round(cov, 3)})
         for tier in hits:
             flags[tier] += 1
             if tier in ("exact_claim", "exact_pair", "exact_evidence") and len(ids[tier]) < keep_ids:
@@ -134,21 +146,24 @@ def audit_rows(index, rows, near=NEAR, keep_ids=200):
             flagged_rows += 1
     return {"n": len(rows), "flags": dict(flags), "flagged_rows": flagged_rows,
             "flagged_rate": round(flagged_rows / float(len(rows)), 4) if rows else 0.0,
+            "near_skipped_short": near_skipped_short,
+            "near_minlen": near_minlen,
             "examples": {k: v for k, v in ids.items()}}
 
 
-def audit(train_rows, eval_sets, near=NEAR):
+def audit(train_rows, eval_sets, near=NEAR, near_minlen=NEAR_MINLEN):
     if not train_rows:
         raise ValueError("no training rows")
     index = Index(train_rows)
     out = {"train_rows": len(train_rows), "train_unique_claims": len(index.claims),
            "train_unique_evidence": len(index.evidence), "ngram": NGRAM, "near_threshold": near,
+           "near_minlen": near_minlen,
            "sets": {}}
     exact_hits = 0
     for name, rows in eval_sets:
         if not rows:
             raise ValueError("no eval rows in %r" % name)
-        rep = audit_rows(index, rows, near)
+        rep = audit_rows(index, rows, near, near_minlen)
         rep["verdict"] = _verdict(rep)
         out["sets"][name] = rep
         exact_hits += rep["flags"].get("exact_claim", 0)
@@ -180,6 +195,8 @@ def main(argv=None):
     ap.add_argument("--train", required=True, help="training rows (claim/evidence, or question/answer)")
     ap.add_argument("--eval", action="append", required=True, help="evaluation rows; repeatable")
     ap.add_argument("--near-threshold", type=float, default=NEAR)
+    ap.add_argument("--near-minlen", type=int, default=NEAR_MINLEN,
+                    help="skip near-dup heuristic on sides shorter than this many normalised chars (default: %d)" % NEAR_MINLEN)
     ap.add_argument("--fail-on", choices=("none", "exact_evidence", "exact_pair", "exact_claim"), default="none",
                     help="exit 1 when this tier fires (default: report only)")
     ap.add_argument("--out")
@@ -188,7 +205,7 @@ def main(argv=None):
     try:
         train_rows = load(args.train)
         sets = [(os.path.basename(p), load(p)) for p in args.eval]
-        res = audit(train_rows, sets, near=args.near_threshold)
+        res = audit(train_rows, sets, near=args.near_threshold, near_minlen=args.near_minlen)
     except (ValueError, OSError) as exc:
         print("error: %s" % exc, file=sys.stderr)
         return 2
