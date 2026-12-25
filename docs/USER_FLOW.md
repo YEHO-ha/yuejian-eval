@@ -34,3 +34,8 @@
 - 边界：这是**接口/流程核验**（3 条夹具样本，含刻意制造的修复与回归），**不代表模型性能**；偏移与关系均为夹具。
   多用户并发、浏览器端文件导入的交互路径与打印/PDF 属手工验证，不在本回执断言内。
 - 复现：`python scripts/w04_user_receipt.py --out scripts/w04_receipt.json`（须 `PYTHONPATH` 指向装好的 wheel，cwd 取中性目录以免用到源码树）。
+
+## 跨平台：Linux 复核（0.5.37）
+同一 scripts/w04_user_receipt.py 在 **Linux**（/usr/bin/python3、装好的 wheel、中性 cwd、PYTHONPATH=target）重跑：
+RECEIPT_RC=0，全部 checks true；span F1 **.8676** / stress acc **.9286** 与 Windows 一致（HTML 4,158B、离线工作台 62,628B 因换行略有字节差）。
+回执 scripts/w04_receipt_linux.json。⇒ 用户闭环在 Win/Linux 双平台均实跑通过。

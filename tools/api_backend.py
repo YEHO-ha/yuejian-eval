@@ -120,7 +120,23 @@ def extract_text(resp):
     raise ValueError("no text in response")
 
 
-def predict(rows, cfg, dry_run=False, _opener=None, sleep=time.sleep):
+def _remote_authorized(flag=None):
+    """Fail-closed egress gate: real network is allowed only when explicitly authorized.
+
+    Project-wide rule: "G_REMOTE unauthorized => zero external calls". A dry run (or a caller-injected
+    opener, i.e. tests/mocks) never touches the network, so it is always allowed.
+    """
+    if flag is not None:
+        return bool(flag)
+    return os.environ.get("G_REMOTE", "").strip().lower() in ("1", "true", "yes", "on", "authorized")
+
+
+def predict(rows, cfg, dry_run=False, _opener=None, sleep=time.sleep, authorized=None):
+    real_network = (not dry_run) and (_opener is None)
+    if real_network and not _remote_authorized(authorized):
+        raise PermissionError(
+            "G_REMOTE not authorized: refusing to make external API calls. "
+            "Set G_REMOTE=1 to authorize real egress, or use --dry-run to only render requests.")
     out = []
     for row in rows:
         req = build_request(row, cfg)
@@ -199,7 +215,16 @@ def main(argv=None):
                 rows.append(json.loads(line))
     if a.limit:
         rows = rows[:a.limit]
-    results = predict(rows, cfg, dry_run=a.dry_run)
+    try:
+        results = predict(rows, cfg, dry_run=a.dry_run)
+    except PermissionError as e:
+        rep = {"n": len(rows), "ok": 0, "error": len(rows),
+               "error_rate": 1.0 if rows else None,
+               "errors": {"g_remote_not_authorized": len(rows)}, "labels": {},
+               "dry_run": bool(a.dry_run), "model": cfg["model"], "authorized": False,
+               "message": str(e)}
+        print(json.dumps(rep, ensure_ascii=False))
+        return 3
     rep = summarize(results)
     rep["dry_run"] = bool(a.dry_run)
     rep["model"] = cfg["model"]

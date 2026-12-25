@@ -1,7 +1,9 @@
 """Offline tests for api_backend: a local mock HTTP server, no real network, no credentials."""
 import json
 import os
+import subprocess
 import sys
+import tempfile
 import threading
 import unittest
 import urllib.error
@@ -57,6 +59,14 @@ class ApiBackendTest(unittest.TestCase):
     def setUp(self):
         _Handler.calls = []
         _Handler.script = []
+        self._prev_gremote = os.environ.get("G_REMOTE")
+        os.environ["G_REMOTE"] = "1"   # authorize egress to the LOCAL mock server only
+
+    def tearDown(self):
+        if self._prev_gremote is None:
+            os.environ.pop("G_REMOTE", None)
+        else:
+            os.environ["G_REMOTE"] = self._prev_gremote
 
     def test_dry_run_makes_no_request_and_renders_the_prompt(self):
         res = ab.predict(ROWS, self.cfg, dry_run=True)
@@ -136,6 +146,49 @@ class ApiBackendTest(unittest.TestCase):
             self.assertEqual(proc.returncode, 0, proc.stderr[-800:])
             self.assertEqual(len(open(outp, encoding="utf-8").read().strip().splitlines()), 3)
             self.assertEqual(json.load(open(js, encoding="utf-8"))["ok"], 3)
+
+
+    def test_real_call_without_g_remote_fails_closed_without_network(self):
+        # Fail-closed: no G_REMOTE authorization => refuse BEFORE any network, no row sent.
+        prev = os.environ.pop("G_REMOTE", None)
+        try:
+            with self.assertRaises(PermissionError):
+                ab.predict(ROWS, self.cfg)          # dry_run=False, no injected opener
+            self.assertEqual(_Handler.calls, [], "no request may leave when unauthorized")
+        finally:
+            if prev is not None:
+                os.environ["G_REMOTE"] = prev
+
+    def test_cli_without_g_remote_exits_3_and_sends_nothing(self):
+        prev = os.environ.pop("G_REMOTE", None)
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                cfgp = os.path.join(td, "cfg.json")
+                json.dump(self.cfg, open(cfgp, "w", encoding="utf-8"))
+                rowsp = os.path.join(td, "rows.jsonl")
+                with open(rowsp, "w", encoding="utf-8", newline="\n") as fh:
+                    for r in ROWS:
+                        fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+                env = {k: v for k, v in os.environ.items() if k != "G_REMOTE"}
+                proc = subprocess.run([sys.executable, os.path.join(HERE, "tools", "api_backend.py"),
+                                       "--config", cfgp, "--rows", rowsp],
+                                      capture_output=True, text=True, cwd=HERE, env=env)
+                self.assertEqual(proc.returncode, 3, proc.stderr[-800:])
+                self.assertEqual(_Handler.calls, [], "unauthorized run must not hit the network")
+                self.assertIn("g_remote_not_authorized", proc.stdout)
+        finally:
+            if prev is not None:
+                os.environ["G_REMOTE"] = prev
+
+    def test_dry_run_never_needs_authorization(self):
+        prev = os.environ.pop("G_REMOTE", None)
+        try:
+            res = ab.predict(ROWS, self.cfg, dry_run=True)  # no env, no network path
+            self.assertTrue(all(r["ok"] and r["dry_run"] for r in res))
+            self.assertEqual(_Handler.calls, [])
+        finally:
+            if prev is not None:
+                os.environ["G_REMOTE"] = prev
 
 
 if __name__ == "__main__":

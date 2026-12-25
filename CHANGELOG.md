@@ -2,6 +2,10 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.37 - 2026-12-25
+- **Fail-closed egress fix — `api_backend.py` real network now requires explicit `G_REMOTE` authorization.** Previously a run without `--dry-run` POSTed to the configured `base_url` with no authorization check, i.e. "unauthorized ⇒ zero external calls" was not actually enforced. Now `predict()` **raises `PermissionError` before any request** unless `G_REMOTE` is an affirmative value (`1/true/yes/on/authorized`); the CLI prints `g_remote_not_authorized` and **exits 3 with nothing sent**; `--dry-run` and test-injected openers (no real egress) always work. 3 new unit tests (fail-closed no-network, CLI exit 3, dry-run unaffected); `test_api_backend` 12 OK.
+- **Cross-platform user-flow receipt (Linux).** The W04 real user-operation receipt (`scripts/w04_user_receipt.py`) re-run on the **installed wheel under Linux** (`/usr/bin/python3`, neutral cwd, `PYTHONPATH=target`): all checks green, span F1 `.8676` / stress acc `.9286` identical to Windows. Receipt `scripts/w04_receipt_linux.json`.
+
 ## 0.5.36 - 2026-12-25
 - **P0 fix — `branch_align.py` no longer passes a common-row intersection off as the system metric.** The paired McNemar verdict and intersection accuracy remain, but are now clearly a *paired diagnostic*. Added per-branch `coverage` (covered / missing / extra ids), a **full-denominator `metrics_full` where a gold row with no prediction counts as WRONG** (never silently dropped), `coverage_ok`, `warnings`, duplicate-id rejection (silent last-wins would corrupt the denominator), and a `--strict` CLI flag that exits non-zero when branches do not all cover the full gold id set. Backward compatible: `n`/`metrics`/`pairs` keep their intersection meaning. Tests 7→ OK.
 

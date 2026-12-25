@@ -1,0 +1,54 @@
+{
+  "passed": true,
+  "temp_dir": "/tmp/w04_h8pqmj27",
+  "commands": [
+    {
+      "cmd": "/usr/bin/python3 -m yuejian_eval --version",
+      "exit": 0,
+      "stdout": "yuejian-eval 0.5.36\n",
+      "stdout_tail": "yuejian-eval 0.5.36\n",
+      "stderr_tail": ""
+    },
+    {
+      "cmd": "/usr/bin/python3 -m yuejian_eval /tmp/w04_h8pqmj27/my_samples.jsonl --predictions /tmp/w04_h8pqmj27/preds_v2.jsonl --baseline /tmp/w04_h8pqmj27/preds_v1.jsonl --html /tmp/w04_h8pqmj27/workbench_report.html --include-text --report /tmp/w04_h8pqmj27/summary.md --report-format md",
+      "exit": 0,
+      "stdout": "{\n  \"total\": 3,\n  \"status\": {\n    \"completed\": 3\n  },\n  \"coverage\": 1.0,\n  \"scored\": 3,\n  \"class_counts\": {\n    \"refutes\": 1,\n    \"supports\": 1,\n    \"insufficient\": 1\n  },\n  \"char_precision\": 1.0,\n  \"char_recall\": 1.0,\n  \"macro_f1\": 0.5555555555555555,\n  \"char_f1\": 1.0,\n  \"char_scored\": 2,\n  \"span_scored\": 3,\n  \"span_unknown\": 1,\n  \"per_class\": {\n    \"supports\": {\n      \"precision\": 0.5,\n      \"recall\": 1.0,\n      \"f1\": 0.6666666666666666\n    },\n    \"refutes\": {\n      \"precision\": 1.0,\n      \"recall\": 1.0,\n      \"f1\": 1.0\n    },\n    \"insufficient\": {\n      \"precision\": null,\n      \"recall\": 0.0,\n      \"f1\": 0.0\n    }\n  },\n  \"normal_fpr\": 0.0,\n  \"worst_case_normal_fpr\": 0.0,\n  \"unfinished_normal\": 0,\n  \"items\": {\n    \"s1\": {\n      \"status\": \"completed\",\n      \"lang\": \"zh\",\n      \"prediction\": \"refutes\",\n      \"reference\": \"refutes\",\n      \"relation_ok\": true,\n      \"span_ok\": true,\n      \"citation_ok\": null,\n      \"changes\": [\n        \"span_ok: False \\u2192 True\"\n      ],\n      \"outcome\": \"\\u4fdd\\u6301\\u6b63\\u786e\"\n    },\n    \"s2\": {\n      \"status\": \"completed\",\n      \"lang\": \"zh\",\n      \"prediction\": \"supports\",\n      \"reference\": \"supports\",\n      \"relation_ok\": true,\n      \"span_ok\": true,\n      \"citation_ok\": true,\n      \"changes\": [\n        \"prediction: refutes \\u2192 supports\",\n        \"relation_ok: False \\u2192 True\"\n      ],\n      \"outcome\": \"\\u4fee\\u590d\"\n    },\n    \"s3\": {\n      \"status\": \"completed\",\n      \"lang\": \"zh\",\n      \"prediction\": \"supports\",\n      \"reference\": \"insufficient\",\n      \"relation_ok\": false,\n      \"span_ok\": null,\n      \"citation_ok\": null,\n      \"changes\": [\n        \"prediction: insufficient \\u2192 supports\",\n        \"relation_ok: True \\u2192 False\"\n      ],\n      \"outcome\": \"\\u9000\\u5316\"\n    }\n  },\n  \"by_language\": {\n    \"zh\": {\n      \"total\": 3,\n      \"status\": {\n        \"completed\": 3\n      },\n      \"coverage\": 1.0,\n      \"scored\": 3,\n      \"class_counts\": {\n        \"refutes\": 1,\n        \"supports\": 1,\n        \"insufficient\": 1\n      },\n      \"char_precision\": 1.0,\n      \"char_recall\": 1.0,\n      \"macro_f1\": 0.5555555555555555,\n      \"char_f1\": 1.0,\n      \"char_scored\": 2,\n      \"span_scored\": 3,\n      \"span_unknown\": 1,\n      \"per_class\": {\n        \"supports\": {\n          \"precision\": 0.5,\n          \"recall\": 1.0,\n          \"f1\": 0.6666666666666666\n        },\n        \"refutes\": {\n          \"precision\": 1.0,\n          \"recall\": 1.0,\n          \"f1\": 1.0\n        },\n        \"insufficient\": {\n          \"precision\": null,\n          \"recall\": 0.0,\n          \"f1\": 0.0\n        }\n      },\n      \"normal_fpr\": 0.0,\n      \"worst_case_normal_fpr\": 0.0,\n      \"unfinished_normal\": 0\n    }\n  },\n  \"schema_version\": \"0.1\",\n  \"audit\": {\n    \"languages\": {\n      \"zh\": 3\n    },\n    \"relations\": {\n      \"refutes\": 1,\n      \"supports\": 1,\n      \"insufficient\": 1\n    },\n    \"duplicate_inputs\": [],\n    \"label_conflicts\": [],\n    \"cross_split_groups\": []\n  },\n  \"demo\": false,\n  \"sha256\": {\n    \"samples\": \"4f3cdbfb968bc434dc7aa118bf9236c8039103f14d7df6c8dc80fbe581ddf1b5\",\n    \"predictions\": \"e84d6d82d8452a7f0894bf9c6ac895dcec1d25e5f9a82c895265230d876876eb\",\n    \"baseline\": \"89ef21c223e31d30c6594f04c446af79d79eca7a17adb508ffecf48189444177\"\n  },\n  \"regression\": {\n    \"\\u4fdd\\u6301\\u6b63\\u786e\": 1,\n    \"\\u4fee\\u590d\": 1,\n    \"\\u9000\\u5316\": 1\n  },\n  \"baseline\": {\n    \"total\": 3,\n    \"status\": {\n      \"completed\": 3\n    },\n    \"coverage\": 1.0,\n    \"scored\": 3,\n    \"class_counts\": {\n      \"refutes\": 1,\n      \"supports\": 1,\n      \"insufficient\": 1\n    },\n    \"char_precision\": 1.0,\n    \"char_recall\": 0.8571428571428571,\n    \"macro_f1\": 0.5555555555555555,\n    \"char_f1\": 0.9230769230769231,\n    \"char_scored\": 2,\n    \"span_scored\": 3,\n    \"span_unknown\": 1,\n    \"per_class\": {\n      \"supports\": {\n        \"precision\": null,\n        \"recall\": 0.0,\n        \"f1\": 0.0\n      },\n      \"refutes\": {\n        \"precision\": 0.5,\n        \"recall\": 1.0,\n        \"f1\": 0.6666666666666666\n      },\n      \"insufficient\": {\n        \"precision\": 1.0,\n        \"recall\": 1.0,\n        \"f1\": 1.0\n      }\n    },\n    \"normal_fpr\": 0.0,\n    \"worst_case_normal_fpr\": 0.0,\n    \"unfinished_normal\": 0,\n    \"by_language\": {\n      \"zh\": {\n        \"total\": 3,\n        \"status\": {\n          \"completed\": 3\n        },\n        \"coverage\": 1.0,\n        \"scored\": 3,\n        \"class_counts\": {\n          \"refutes\": 1,\n          \"supports\": 1,\n          \"insufficient\": 1\n        },\n        \"char_precision\": 1.0,\n        \"char_recall\": 0.8571428571428571,\n        \"macro_f1\": 0.5555555555555555,\n        \"char_f1\": 0.9230769230769231,\n        \"char_scored\": 2,\n        \"span_scored\": 3,\n        \"span_unknown\": 1,\n        \"per_class\": {\n          \"supports\": {\n            \"precision\": null,\n            \"recall\": 0.0,\n            \"f1\": 0.0\n          },\n          \"refutes\": {\n            \"precision\": 0.5,\n            \"recall\": 1.0,\n            \"f1\": 0.6666666666666666\n          },\n          \"insufficient\": {\n            \"precision\": 1.0,\n            \"recall\": 1.0,\n            \"f1\": 1.0\n          }\n        },\n        \"normal_fpr\": 0.0,\n        \"worst_case_normal_fpr\": 0.0,\n        \"unfinished_normal\": 0\n      }\n    }\n  }\n}\n",
+      "stdout_tail": " \"f1\": 0.0\n          },\n          \"refutes\": {\n            \"precision\": 0.5,\n            \"recall\": 1.0,\n            \"f1\": 0.6666666666666666\n          },\n          \"insufficient\": {\n            \"precision\": 1.0,\n            \"recall\": 1.0,\n            \"f1\": 1.0\n          }\n        },\n        \"normal_fpr\": 0.0,\n        \"worst_case_normal_fpr\": 0.0,\n        \"unfinished_normal\": 0\n      }\n    }\n  }\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "cmd": "/usr/bin/python3 -m yuejian_tools.studio_workbench sanitize --samples /tmp/w04_h8pqmj27/my_samples.jsonl --preds /tmp/w04_h8pqmj27/preds_v2.jsonl --out /tmp/w04_h8pqmj27/sanitized.json",
+      "exit": 0,
+      "stdout": "{\"wrote\": \"/tmp/w04_h8pqmj27/sanitized.json\", \"samples\": 3, \"accuracy\": 0.6667}\n",
+      "stdout_tail": "{\"wrote\": \"/tmp/w04_h8pqmj27/sanitized.json\", \"samples\": 3, \"accuracy\": 0.6667}\n",
+      "stderr_tail": ""
+    },
+    {
+      "cmd": "/usr/bin/python3 -m yuejian_tools.studio_workbench build /tmp/w04_h8pqmj27/studio_wb.html",
+      "exit": 0,
+      "stdout": "{\"wrote\": \"/tmp/w04_h8pqmj27/studio_wb.html\", \"bytes\": 62628, \"span_f1\": 0.8676, \"stress_acc\": 0.9286}\n",
+      "stdout_tail": "{\"wrote\": \"/tmp/w04_h8pqmj27/studio_wb.html\", \"bytes\": 62628, \"span_f1\": 0.8676, \"stress_acc\": 0.9286}\n",
+      "stderr_tail": ""
+    }
+  ],
+  "checks": {
+    "all_exit_0": true,
+    "html_has_mark": true,
+    "html_has_baseline": true,
+    "html_no_remote": true,
+    "html_bytes": 4158,
+    "report_bytes": 456,
+    "report_has_metric": true,
+    "stdout_has_regression": true,
+    "sanitize_samples": 3,
+    "sanitize_has_sha": true,
+    "sanitize_has_metrics": true,
+    "sanitize_no_text": true,
+    "studio_wb_bytes": 62628
+  },
+  "inputs_sha256": {
+    "samples": "4f3cdbfb968bc434dc7aa118bf9236c8039103f14d7df6c8dc80fbe581ddf1b5",
+    "preds_v1": "89ef21c223e31d30c6594f04c446af79d79eca7a17adb508ffecf48189444177",
+    "preds_v2": "e84d6d82d8452a7f0894bf9c6ac895dcec1d25e5f9a82c895265230d876876eb"
+  }
+}
