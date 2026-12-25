@@ -49,10 +49,11 @@ def _argmax(order, probs):
     return order[max(range(len(probs)), key=lambda i: probs[i])]
 
 
-def _proxies(rows):
+def _proxies(rows, target="supports"):
     n = len(rows)
     ps = pi = 0
     sp = 0.0
+    pt = 0.0
     mx = 0.0
     for r in rows:
         o = r["order"]
@@ -62,12 +63,16 @@ def _proxies(rows):
         elif lab == "insufficient":
             pi += 1
         sp += r["probs"][o.index("supports")]
+        if target in o:
+            pt += r["probs"][o.index(target)]
         mx += max(r["probs"])
     return {
         "n": n,
+        "target": target,
         "pred_supports_pct": round(100.0 * ps / n, 1),
         "pred_insufficient_pct": round(100.0 * pi / n, 1),
         "mean_p_supports": round(sp / n, 4),
+        "mean_p_target": round(pt / n, 4),
         "mean_max_prob": round(mx / n, 4),
     }
 
@@ -91,13 +96,15 @@ def _macro_and_per_class(rows, preds, labels):
     return round(macro, 4), per
 
 
-def calibrate(rows, trigger=0.28, weight=2.5, ratio=0.6, down_insufficient=1.0):
+def calibrate(rows, trigger=0.28, weight=2.5, ratio=0.6, down_insufficient=1.0,
+              target_class="supports"):
     if not rows:
         raise ValueError("no rows")
     labels = rows[0].get("order") or LABELS_FALLBACK
-    # proxies / enable decision use ORIGINAL p(supports) (unaffected by insufficient scaling)
-    proxies = _proxies(rows)
-    enabled = proxies["mean_p_supports"] < trigger
+    target = target_class
+    # proxies / enable decision use ORIGINAL p(target) (unaffected by insufficient scaling)
+    proxies = _proxies(rows, target)
+    enabled = proxies["mean_p_target"] < trigger
     preds = []
     out_rows = []
     boosted = 0
@@ -110,29 +117,29 @@ def calibrate(rows, trigger=0.28, weight=2.5, ratio=0.6, down_insufficient=1.0):
         adj = list(p)
         if down_insufficient != 1.0 and "insufficient" in o:
             adj[o.index("insufficient")] = adj[o.index("insufficient")] * down_insufficient
-        si = o.index("supports")
+        si = o.index(target)
         top = max(adj)
         pred = _argmax(o, adj)
         b = False
-        # step 2: guarded supports boost only if enabled and supports is a close runner-up
-        if enabled and pred != "supports" and adj[si] >= ratio * top:
+        # step 2: guarded target boost only if enabled and target is a close runner-up
+        if enabled and pred != target and adj[si] >= ratio * top:
             adj[si] = adj[si] * weight
             pred = _argmax(o, adj)
-            b = (pred == "supports")
+            b = (pred == target)
             if b:
                 boosted += 1
         if down_insufficient != 1.0 and pred != orig_pred:
             deinsuff += 1
         preds.append(pred)
         out_rows.append({"id": r.get("id"), "pred": pred,
-                         "p_supports": round(p[si], 6), "boosted": b})
+                         "p_target": round(p[si], 6), "boosted": b})
     rep = {
-        "n": len(rows), "labels": labels,
+        "n": len(rows), "labels": labels, "target_class": target,
         "trigger": trigger, "weight": weight, "ratio": ratio,
         "down_insufficient": down_insufficient,
         "proxies": proxies, "enabled": enabled, "boosted_rows": boosted,
         "down_insufficient_changed": deinsuff,
-        "note": "label-free auto supports calibration; guarded boost only if mean_p_supports<trigger; optional suppress insufficient (down_insufficient<1); heuristic thresholds (validate per corpus)",
+        "note": "label-free auto calibration; guarded boost of target_class only if mean_p_target<trigger; optional suppress insufficient (down_insufficient<1); heuristic thresholds (validate per corpus)",
     }
     if all(r.get("gold") in labels for r in rows):
         macro_b, per_b = _macro_and_per_class(rows, [_argmax(r["order"], r["probs"]) for r in rows], labels)
@@ -145,31 +152,34 @@ def calibrate(rows, trigger=0.28, weight=2.5, ratio=0.6, down_insufficient=1.0):
     return rep, out_rows
 
 
-def adjust_probs(rows, trigger=0.28, weight=2.5, ratio=0.6, down_insufficient=1.0):
+def adjust_probs(rows, trigger=0.28, weight=2.5, ratio=0.6, down_insufficient=1.0,
+                 target_class="supports"):
     """Same label-free scenario logic as `calibrate`, but returns ADJUSTED rows (renormalised
     probs) so a downstream confidence / margin pipeline sees consistent probabilities.
     Returns (adjusted_rows, info_dict)."""
     if not rows:
         raise ValueError("no rows")
-    proxies = _proxies(rows)
-    enabled = proxies["mean_p_supports"] < trigger
+    target = target_class
+    proxies = _proxies(rows, target)
+    enabled = proxies["mean_p_target"] < trigger
     out = []
     for r in rows:
         o = r["order"]
-        si = o.index("supports")
+        si = o.index(target)
         adj = list(r["probs"])
         if down_insufficient != 1.0 and "insufficient" in o:
             adj[o.index("insufficient")] *= down_insufficient
         top = max(adj)
-        if enabled and _argmax(o, adj) != "supports" and adj[si] >= ratio * top:
+        if enabled and _argmax(o, adj) != target and adj[si] >= ratio * top:
             adj[si] *= weight
         tot = sum(adj) or 1.0
         nr = dict(r)
         nr["probs"] = [a / tot for a in adj]
         nr["_auto_calib"] = enabled
         out.append(nr)
-    info = {"enabled": enabled, "trigger": trigger, "weight": weight, "ratio": ratio,
-            "down_insufficient": down_insufficient, **{k: proxies[k] for k in proxies}}
+    info = {"enabled": enabled, "target_class": target, "trigger": trigger,
+            "weight": weight, "ratio": ratio, "down_insufficient": down_insufficient,
+            **{k: proxies[k] for k in proxies}}
     return out, info
 
 
@@ -182,10 +192,13 @@ def main(argv=None):
     ap.add_argument("--ratio", type=float, default=0.6)
     ap.add_argument("--down-insufficient", type=float, default=1.0,
                     help="multiply p(insufficient) by this (<1 suppresses over-predicted insufficient); 1.0=off")
+    ap.add_argument("--target-class", default="supports",
+                    help="class to guarded-boost when under-predicted (default supports; e.g. refutes for Cantonese transfer)")
     ap.add_argument("--out-preds", default=None)
     ap.add_argument("--out", default=None)
     a = ap.parse_args(argv)
-    rep, preds = calibrate(_load(a.probs), a.trigger, a.weight, a.ratio, a.down_insufficient)
+    rep, preds = calibrate(_load(a.probs), a.trigger, a.weight, a.ratio, a.down_insufficient,
+                           a.target_class)
     if a.out_preds:
         with open(a.out_preds, "w", encoding="utf-8", newline="\n") as fh:
             for row in preds:

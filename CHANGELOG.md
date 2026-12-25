@@ -2,6 +2,10 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.61 - 2026-12-26
+- **`calib_auto` 泛化目标类（`--target-class`，默认 supports）**：护栏抬升对象可为任意类（如粤语迁移里的 `refutes`），触发用 `mean_p_<target><trigger`；`adjust_probs`/`calibrate` 增 `target_class` 参数并报 `mean_p_target`。`calib_audit_report`/`service_pipeline` 同步 `--target-class`/`--ac-target` 透传。**后处理旋钮，非模型能力**。依据 r483（中粤迁移：压 insufficient +0.97pp 3/3）。
+- `test_calib_auto_target.py` 3 述；全量 **915 通过**。
+
 ## 0.5.60 - 2026-12-26
 - **新增 `calib_audit_report`（校准 + 数据审计一体化离线报告）**：一次输入 `--data` + ≥1 个 `--probs` 视图，输出 JSON/HTML 工作台报告——各视图 macro-F1/accuracy（error_attrib.diagnose）、label-free 自动校准决策与 macro 前后（calib_auto.adjust_probs）、≥2 视图时多视图标签噪声分桶（error_attrib.triage）。把 r468–r481 的有效插件串成可复现交付。自包含 HTML、纯离线。
 - `test_calib_audit_report.py` 4 述；全量 **912 通过**；工具 **94** 个。

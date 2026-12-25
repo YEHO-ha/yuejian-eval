@@ -2,6 +2,20 @@
 
 一行一件实物；只记录**真实构建并实际验证过**的产物。回执文件在 `dist/`（不入库，SHA 见下）。
 
+## 0.5.61 — 2026-12-26（calib_auto 泛化目标类 --target-class）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.5.61（四文件 `__version__` 一致） |
+| 单元测试 | **915 passed** |
+| 工具数 | **94** |
+| verify_install | **ok=true（12 步全过）** |
+| wheel | `yuejian_eval-0.5.61-py3-none-any.whl` |
+
+### 本版内容
+- `calib_auto --target-class`：护栏抬任意类（默认 supports，可 refutes），触发 `mean_p_<target><trigger`；`adjust_probs/calibrate` 增 `target_class`，报 `mean_p_target`；`calib_audit_report`/`service_pipeline` 透传。后处理旋钮非模型能力。依据 r483。
+- `test_calib_auto_target.py` 3 述；全量 **915**。
+
 ## 0.5.60 — 2026-12-26（calib_audit_report 校准+数据审计一体化离线报告）
 
 | 项 | 值 |

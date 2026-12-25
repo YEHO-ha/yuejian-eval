@@ -488,6 +488,7 @@ def main(argv=None):
     ap.add_argument("--ac-weight", type=float, default=2.5)
     ap.add_argument("--ac-ratio", type=float, default=0.6)
     ap.add_argument("--ac-down-insufficient", type=float, default=1.0)
+    ap.add_argument("--ac-target", default="supports")
     ap.add_argument("--out")
     ap.add_argument("--html", help="also render an offline HTML report to this path")
     ap.add_argument("--plan", action="store_true", help="print ranked operating plans")
@@ -525,7 +526,7 @@ def main(argv=None):
         rows = binarize(rows)
     if a.auto_calib:
         rows, auto_calib_info = calib_auto.adjust_probs(
-            rows, a.ac_trigger, a.ac_weight, a.ac_ratio, a.ac_down_insufficient)
+            rows, a.ac_trigger, a.ac_weight, a.ac_ratio, a.ac_down_insufficient, a.ac_target)
     if a.priors:
         vals = [float(x) for x in a.priors.split(",")]
         if len(vals) != 3 or any(v <= 0 for v in vals):

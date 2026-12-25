@@ -34,7 +34,8 @@ def _load(path):
     return rows
 
 
-def build(data, views, label, trigger=0.28, weight=2.5, ratio=0.6, down_insufficient=1.0):
+def build(data, views, label, trigger=0.28, weight=2.5, ratio=0.6, down_insufficient=1.0,
+          target_class="supports"):
     if not views:
         raise ValueError("need >=1 prob view")
     for j, v in enumerate(views):
@@ -45,7 +46,7 @@ def build(data, views, label, trigger=0.28, weight=2.5, ratio=0.6, down_insuffic
         rep = ea.diagnose(data, v, label)
         per_view.append({"view": j, "macro_f1": rep["macro_f1"],
                          "accuracy": rep["accuracy"], "per_class": rep["per_class"]})
-    adj, info = ca.adjust_probs(views[0], trigger, weight, ratio, down_insufficient)
+    adj, info = ca.adjust_probs(views[0], trigger, weight, ratio, down_insufficient, target_class)
     before = ea.diagnose(data, views[0], label)
     after = ea.diagnose(data, adj, label)
     ac = dict(info)
@@ -114,11 +115,13 @@ def main(argv=None):
     ap.add_argument("--weight", type=float, default=2.5)
     ap.add_argument("--ratio", type=float, default=0.6)
     ap.add_argument("--down-insufficient", type=float, default=1.0)
+    ap.add_argument("--target-class", default="supports")
     ap.add_argument("--out", default=None)
     ap.add_argument("--html", default=None)
     a = ap.parse_args(argv)
     rep = build(_load(a.data), [_load(p) for p in a.probs], a.label,
-                a.auto_calib_trigger, a.weight, a.ratio, a.down_insufficient)
+                a.auto_calib_trigger, a.weight, a.ratio, a.down_insufficient,
+                a.target_class)
     if a.out:
         json.dump(rep, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     if a.html:
