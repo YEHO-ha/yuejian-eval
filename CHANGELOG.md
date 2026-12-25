@@ -2,6 +2,10 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.57 - 2026-12-26
+- **`calib_auto` 增 `--down-insufficient <w<1>`**：先按 `prior_adjust` 式下压过度预测的 `insufficient`（×w），再叠加门控式 supports 抬权（`mean_p_supports<trigger` 且 supports 为接近次高）。两者可单独或组合使用；报告新增 `down_insufficient_changed`。依据 r472（压 insufficient 是最稳健单操作 4/5 集；组合在部分集协同）。
+- `test_calib_auto.py` 6 述（含压 ins 恢复 supports / 关闭不变）；全量 **901 通过**。
+
 ## 0.5.56 - 2026-12-26
 - **新增 `tools/calib_auto.py`（无标签自动校准 / 场景开关）**：三态模型在"证据稀疏/信息框"语料上会过度保守（过度判 insufficient/refutes，supports 召回低），在已均衡语料上再抬 supports 会掉分。本工具**只读模型输出**：算 `mean_p_supports`（及 pred-supports%/pred-insuff%/mean_max_prob），**低于 `--trigger`（默认 .28）才启用**，并只对"supports 是接近次高（≥`--ratio`·p_top，默认 .6）"的行做护栏式抬权（`--weight` 默认 2.5）。有 gold 时输出前后 macroF1/逐类。纯 stdlib、`utf-8-sig`。
 - 依据 r468–r470（触发阈值在 5 个同域子集上拟合，启发式、需按语料复核）。

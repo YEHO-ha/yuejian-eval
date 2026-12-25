@@ -12,6 +12,11 @@ decides, WITHOUT labels, whether to apply a guarded supports boost, using only m
 
 When enabled, it applies a *guarded* boost to rows where supports is a close runner-up
 (argmax != supports and p_supports >= --ratio * p_top): p_supports *= --weight.
+
+Optionally `--down-insufficient <w<1>` first suppresses the (often over-predicted)
+insufficient class before argmax -- the prior_adjust-style operation that research r472 shows
+is the most robust single knob. The two combine (suppress insufficient + gated supports boost),
+which helped the most on some corpora.
 Rows where supports already wins, or where it is far behind, are left alone.
 
 If `gold` is present in the rows, it reports macro-F1 per-class before/after; otherwise it
@@ -21,7 +26,7 @@ heuristic, not a guarantee -- validate on your corpus.
 
 CLI:
   python -m yuejian_tools.calib_auto --probs p.jsonl [--trigger 0.28] [--weight 2.5]
-      [--ratio 0.6] [--out-preds preds.jsonl] [--out report.json]
+      [--ratio 0.6] [--down-insufficient 1.0] [--out-preds preds.jsonl] [--out report.json]
 """
 import argparse
 import json
@@ -86,37 +91,48 @@ def _macro_and_per_class(rows, preds, labels):
     return round(macro, 4), per
 
 
-def calibrate(rows, trigger=0.28, weight=2.5, ratio=0.6):
+def calibrate(rows, trigger=0.28, weight=2.5, ratio=0.6, down_insufficient=1.0):
     if not rows:
         raise ValueError("no rows")
     labels = rows[0].get("order") or LABELS_FALLBACK
+    # proxies / enable decision use ORIGINAL p(supports) (unaffected by insufficient scaling)
     proxies = _proxies(rows)
     enabled = proxies["mean_p_supports"] < trigger
     preds = []
     out_rows = []
     boosted = 0
+    deinsuff = 0
     for r in rows:
         o = r["order"]
         p = r["probs"]
-        top = max(p)
+        orig_pred = _argmax(o, p)
+        # step 1: optional suppress over-predicted insufficient (prior_adjust-style)
+        adj = list(p)
+        if down_insufficient != 1.0 and "insufficient" in o:
+            adj[o.index("insufficient")] = adj[o.index("insufficient")] * down_insufficient
         si = o.index("supports")
-        pred = _argmax(o, p)
+        top = max(adj)
+        pred = _argmax(o, adj)
         b = False
-        if enabled and pred != "supports" and p[si] >= ratio * top:
-            adj = list(p)
-            adj[si] = p[si] * weight
+        # step 2: guarded supports boost only if enabled and supports is a close runner-up
+        if enabled and pred != "supports" and adj[si] >= ratio * top:
+            adj[si] = adj[si] * weight
             pred = _argmax(o, adj)
             b = (pred == "supports")
             if b:
                 boosted += 1
+        if down_insufficient != 1.0 and pred != orig_pred:
+            deinsuff += 1
         preds.append(pred)
         out_rows.append({"id": r.get("id"), "pred": pred,
                          "p_supports": round(p[si], 6), "boosted": b})
     rep = {
         "n": len(rows), "labels": labels,
         "trigger": trigger, "weight": weight, "ratio": ratio,
+        "down_insufficient": down_insufficient,
         "proxies": proxies, "enabled": enabled, "boosted_rows": boosted,
-        "note": "label-free auto supports calibration; guarded boost only if mean_p_supports<trigger; heuristic trigger (validate per corpus)",
+        "down_insufficient_changed": deinsuff,
+        "note": "label-free auto supports calibration; guarded boost only if mean_p_supports<trigger; optional suppress insufficient (down_insufficient<1); heuristic thresholds (validate per corpus)",
     }
     if all(r.get("gold") in labels for r in rows):
         macro_b, per_b = _macro_and_per_class(rows, [_argmax(r["order"], r["probs"]) for r in rows], labels)
@@ -136,10 +152,12 @@ def main(argv=None):
     ap.add_argument("--trigger", type=float, default=0.28)
     ap.add_argument("--weight", type=float, default=2.5)
     ap.add_argument("--ratio", type=float, default=0.6)
+    ap.add_argument("--down-insufficient", type=float, default=1.0,
+                    help="multiply p(insufficient) by this (<1 suppresses over-predicted insufficient); 1.0=off")
     ap.add_argument("--out-preds", default=None)
     ap.add_argument("--out", default=None)
     a = ap.parse_args(argv)
-    rep, preds = calibrate(_load(a.probs), a.trigger, a.weight, a.ratio)
+    rep, preds = calibrate(_load(a.probs), a.trigger, a.weight, a.ratio, a.down_insufficient)
     if a.out_preds:
         with open(a.out_preds, "w", encoding="utf-8", newline="\n") as fh:
             for row in preds:

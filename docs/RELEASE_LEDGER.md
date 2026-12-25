@@ -2,6 +2,20 @@
 
 一行一件实物；只记录**真实构建并实际验证过**的产物。回执文件在 `dist/`（不入库，SHA 见下）。
 
+## 0.5.57 — 2026-12-26（calib_auto 增 --down-insufficient）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.5.57（四文件 `__version__` 一致） |
+| 单元测试 | **901 passed** |
+| verify_install | **ok=true（12 步全过）** |
+| wheel | `yuejian_eval-0.5.57-py3-none-any.whl`，831,058 B |
+| wheel SHA256 | `bb7e9e12d4bad2c1600d9740654a257f98732c43af383449005f3e3ddb50dad6` |
+
+### 本版内容
+- `calib_auto` 增 `--down-insufficient <w<1>`：先 prior_adjust 式下压过度预测的 insufficient（×w），可叠加门控式 supports 抬权；报告加 `down_insufficient_changed`。依据 r472（压 insuff 最稳健单操作 4/5；组合部分集协同）。
+- `test_calib_auto.py` 6 述；全量 **901**。
+
 ## 0.5.56 — 2026-12-26（calib_auto 无标签自动校准）
 
 | 项 | 值 |

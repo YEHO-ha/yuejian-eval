@@ -53,6 +53,23 @@ class Unit(unittest.TestCase):
         self.assertTrue(rep["enabled"])
         self.assertEqual(rep["boosted_rows"], 0)
 
+    def test_down_insufficient_recovers_abstained_supports(self):
+        # over-abstained to insufficient; mean p_sup .30 >= .28 -> boost disabled;
+        # suppressing insufficient (x0.4) alone recovers supports.
+        spec = [([0.30, 0.05, 0.65], "supports") for _ in range(10)]
+        rep, preds = ca.calibrate(_rows(spec), trigger=0.28, down_insufficient=0.4)
+        self.assertFalse(rep["enabled"])
+        self.assertGreater(rep["down_insufficient_changed"], 0)
+        self.assertGreater(rep["macro_f1_after"], rep["macro_f1_before"])
+        self.assertTrue(all(p["pred"] == "supports" for p in preds))
+
+    def test_down_insufficient_off_unchanged(self):
+        spec = [([0.30, 0.05, 0.65], "insufficient") for _ in range(10)]
+        rep1, p1 = ca.calibrate(_rows(spec), down_insufficient=1.0)
+        self.assertEqual(rep1["down_insufficient_changed"], 0)
+        # stays insufficient baseline
+        self.assertTrue(all(x["pred"] == "insufficient" for x in p1))
+
 
 class Cli(unittest.TestCase):
     def test_shipped_n05_disabled(self):
