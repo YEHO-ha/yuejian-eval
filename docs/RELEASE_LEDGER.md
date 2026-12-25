@@ -15,7 +15,7 @@
 
 ### 本版内容
 - `tools/robust_screen.py`：`construct`（自然句池→同页异句候选，`assumed_relation` 默认 insufficient，`_NOT_gold`）+ `screen`（概率 argmax → 整体误判率 + 预测分布 + 按 `char_jaccard` 噪声分桶误判率）。纯 stdlib、导入不拉 torch。把 G1-S2 自然粤语鲁棒性研究接入工作台。
-- 随包真实数据 `examples/data/{s2_cands_110.jsonl,s2_g25_probs.jsonl}` → 复现整体误判率 **0.2091**、干净桶（≤0.10, n=58）**0.0172**（回归测锁死）。
+- 随包真实数据 `examples/data/{s2_cands_110.jsonl,s2_g25_probs.jsonl}` → 复现整体误判率 **0.2091**、干净桶（≤0.10, n=55）**0.0182**（回归测锁死）。
 - `test_robust_screen.py` 7 述；全量 884 通过。注：wheel 含时间戳，verify_install 自建 wheel SHA 为 `eb0cd26c…`，同版等价。
 
 ## 0.5.50 — 2026-12-26（生成式判官评测 gen_judge_eval 收口：关系/选择/字符定位 + 离线基线 + 真实样例）

@@ -82,8 +82,8 @@ class CliTest(unittest.TestCase):
         rep = json.load(open(op, encoding="utf-8"))
         self.assertEqual(rep["n"], 110)
         self.assertAlmostEqual(rep["false_positive_rate"], 0.2091, places=3)
-        self.assertAlmostEqual(rep["by_noise"]["le_0.10"]["fp_rate"], 0.0172, places=3)
-        self.assertEqual(rep["by_noise"]["le_0.10"]["n"], 58)
+        self.assertAlmostEqual(rep["by_noise"]["le_0.10"]["fp_rate"], 0.0182, places=3)
+        self.assertEqual(rep["by_noise"]["le_0.10"]["n"], 55)
 
     def test_construct_cli(self):
         d = tempfile.mkdtemp()

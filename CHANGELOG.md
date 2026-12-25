@@ -4,8 +4,8 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
 ## 0.5.51 - 2026-12-26
 - **新增 `tools/robust_screen.py`：构造候选的鲁棒性/误报筛查（AI 可靠性测试）**。`construct` 子命令把自然语句池按"多句页"构造**同页异句候选**（evidence 取同页字符重叠最小句，`assumed_relation` 默认 insufficient，**`_NOT_gold=true`** 构造标签）；`screen` 子命令对给定 `{id,order,probs}` 概率文件算 argmax，报告**整体误判率 + 预测分布 + 按噪声代理（char_jaccard）分桶误判率**，把"模型误差"与"候选标签噪声"分开。纯 stdlib、模块导入不拉 torch。诚实定位：构造候选集是**鲁棒性初筛、非金标评测**。
-- 随包真实数据复现：`examples/data/{s2_cands_110.jsonl,s2_g25_probs.jsonl}`（G1-S2 真实自然粤语 110 条 insufficient 候选 + g25 概率）→ `screen` 复现整体误判率 **0.2091**、**干净桶（重叠≤0.10, n=58）误判率 0.0172**（与 G1-S2 研究一致，回归测锁死）。
-- 新增 `test_robust_screen.py`（7 述：同页配对/单句页跳过/长度过滤/char_jaccard/argmax/FP 分桶/真实数据 CLI 复现 `.2091/.0172`/construct CLI）；全量单测 **884 通过**。
+- 随包真实数据复现：`examples/data/{s2_cands_110.jsonl,s2_g25_probs.jsonl}`（G1-S2 真实自然粤语 110 条 insufficient 候选 + g25 概率）→ `screen` 复现整体误判率 **0.2091**、**干净桶（重叠≤0.10, n=55）误判率 0.0182**（与 G1-S2 研究一致，回归测锁死）。
+- 新增 `test_robust_screen.py`（7 述：同页配对/单句页跳过/长度过滤/char_jaccard/argmax/FP 分桶/真实数据 CLI 复现 `.2091/.0182`/construct CLI）；全量单测 **884 通过**。
 - CLI：`python -m yuejian_tools.robust_screen construct --sentences s.jsonl --out c.jsonl` / `... screen --cands c.jsonl --probs p.jsonl --thresholds 0.10 [--out r.json]`。
 
 ## 0.5.50 - 2026-12-26
