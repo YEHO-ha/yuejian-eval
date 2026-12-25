@@ -2,6 +2,21 @@
 
 一行一件实物；只记录**真实构建并实际验证过**的产物。回执文件在 `dist/`（不入库，SHA 见下）。
 
+## 0.5.55 — 2026-12-26（error_attrib 错误归因）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.5.55（四文件 `__version__` 一致） |
+| 单元测试 | **895 passed** |
+| verify_install | **ok=true（12 步全过）** |
+| wheel | `yuejian_eval-0.5.55-py3-none-any.whl`，828,159 B |
+| wheel SHA256 | `1ece16fb90c4c834e345d26a57a84dd10b3c61b0a15a8bf238de45a3ca63de97` |
+
+### 本版内容
+- 新增 `tools/error_attrib.py`：混淆 + 逐类 P/R/F1；对 `--label`（如 refutes）错误按表面证据充分性拆 `low_evidence_artifact`（稀疏→疑标签瑕疵）vs `fine_conflict_missed`（真弱）。纯 stdlib、`utf-8-sig` 读。
+- 随包真实数据 `examples/data/n05_ref_eval.jsonl`(145 粤语三态)+`n05_ref_probs_s17.jsonl`：复现 r461+r462（acc .8552/macroF1 .8474/refutes 召回 .6458；正确 31/疑标签瑕疵 6/真冲突漏判 11）。
+- `test_error_attrib.py` 3 述；全量 **895**。
+
 ## 0.5.54 — 2026-12-26（cross_model_agree 增 --target 误差分解）
 
 | 项 | 值 |

@@ -16,13 +16,14 @@
 | 生成式模型/多模型评测 | `gen_judge_eval`（关系 macroF1 / 证据选择 selector_acc / 字符定位 char-PRF 三任务；内置 difflib 离线基线 + 随包真实粤语样例；内联 SVG HTML） |
 | 鲁棒性/误报筛查 | `robust_screen`（构造同页异句候选 + 误判率 + 噪声分桶，把模型误差与候选标签噪声分开；`_NOT_gold`） |
 | 多模型鲁棒性/标签噪声 | `cross_model_agree`（多模型逐项误判率 + 跨模型一致性 + `--target` 误差分解：误判拆「标签噪声 vs 真误差」；`_NOT_gold`） |
+| 错误归因（标签瑕疵 vs 真弱） | `error_attrib`（目标类逐项 P/R/F1 + 按「证据充分性」拆错误：证据稀疏→疑标签瑕疵、高重合→细粒度冲突漏判；表面特征启发式） |
 
-共计 **91 个工具模块**、**892 项单元测试**、**37 篇 docs**。全部纯离线、无外部依赖（核心路径），HTML 报告单文件内联 SVG、只含聚合数值不含原文。随包真实样例的**一键命令→实测数值→研究出处**见 `docs/REPRODUCIBLE_RESULTS.md`。
+共计 **92 个工具模块**、**895 项单元测试**、**37 篇 docs**。全部纯离线、无外部依赖（核心路径），HTML 报告单文件内联 SVG、只含聚合数值不含原文。随包真实样例的**一键命令→实测数值→研究出处**见 `docs/REPRODUCIBLE_RESULTS.md`。
 
 ## 安装
 - 本地 wheel（私有包，不发布公有 PyPI）：
   ```
-  pip install yuejian_eval-0.5.54-py3-none-any.whl
+  pip install yuejian_eval-0.5.55-py3-none-any.whl
   ```
 - 或源码树直接用 `PYTHONPATH` 指向仓库根（`python -m yuejian_tools.<tool>`）。
 

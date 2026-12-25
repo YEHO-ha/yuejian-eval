@@ -2,6 +2,11 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.55 - 2026-12-26
+- **新增 `tools/error_attrib.py`（错误归因）**：给定标注集 + 一个模型的概率，输出混淆矩阵 + 逐类 P/R/F1，并对指定 `--label`（如 `refutes`）的错误按**表面证据充分性**拆成两类：`error/low_evidence_artifact`（证据稀疏：2-gram 重合 < `--overlap-min` 且 claim 数字覆盖 < `--digitcov-min` ⇒ 判其它标签、常为 insufficient 其实可辩护 ⇒ 疑构造/标签瑕疵）与 `error/fine_conflict_missed`（证据重合/含 claim 数字但仍漏判 ⇒ 真模型弱）。每桶报 n / 平均置信 / 平均重合 / 平均数字覆盖 / 预测分布。纯 stdlib。
+- 随包真实数据复现 r461+r462：`n05_ref_eval.jsonl`（145 粤语三态受控集）+ `n05_ref_probs_s17.jsonl` → acc .8552 / macroF1 .8474 / refutes 召回 .6458；refutes 桶 **正确 31 / 疑标签瑕疵 6（全→insufficient、重合 .088、数字覆盖 0）/ 真冲突漏判 11（9→supports、2→insufficient）**。
+- `test_error_attrib.py` 3 述；全量 **895 通过**。
+
 ## 0.5.54 - 2026-12-26
 - **`cross_model_agree` 增 `--target NAME` 误差分解**：把目标模型的误判（相对 assumed 标签）拆成【候选标签噪声】（≥`--consensus-min`（默认 2）个其它模型也判非标签 ⇒ 该对其实相关、标签本身错）与【真误差/目标特异】（附和的其他模型不足）。输出 `decomposition`：整体 + 按噪声桶的 `target_fp / label_noise_fp / genuine_fp / label_noise_share_of_fp / genuine_rate`。
 - 随包真实数据复现研究 r458：`--target g25` → 整体 27 FP = **17 标签噪声 + 10 真误差**（噪声占 63.0%，真误差率 4.67%）；干净桶 3 FP 全为真误差（0 噪声），高重叠桶 24 = 17 噪声 + 7 真误差。
