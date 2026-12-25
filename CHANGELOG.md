@@ -2,6 +2,9 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.41 - 2026-12-25
+- **Real fix — `span_backend.predict` no longer silently scores on EMPTY context when the sample uses `context` instead of `evidence`.** RAGTruth-style datasets put passages under `context`; the old `predict` only read `evidence`, so such a sample was run with an empty passage block and produced a *wrong* prediction with **no error** (this bit the r394 localization run). Added `context_texts(sample)` which prefers `evidence` but falls back to `context` (string or list, dict/str entries), and returns `[""]` only when neither is present (answer-only). 5 new unit tests (`test_span_backend` 26→31 OK). Backward compatible.
+
 ## 0.5.40 - 2026-12-25
 - **New research-plugin tool `collab_gate.py` (cross-model conditional collaboration gate).** Ports the validated §3 arm (r391/r392) into the workbench as a **model-agnostic** CLI: feed two models' per-item relation probabilities (`--probs-a` primary, `--probs-b` secondary; rows may be `{id,gold?,order?,probs[3]}` or relation-preds `{id,scores[3]}`), and it **auto-accepts when the two argmax agree, sends the item to human review when they disagree**, with an optional `--conf-accept` high-confidence-primary overrule. Outputs a per-sample trace (a_label/b_label/conf_a/decision/reason) + summary (auto_cov, handoff_rate, a_acc, b_acc, auto_acc, handoff_acc_ifA/ifB) + offline HTML (`--html`). Rationale: naive probability fusion helps Chinese but collapses Cantonese (r391 .8105→.30–.53); the agreement→handoff gate trades coverage for safety and kept Cantonese auto accuracy at .79–.84. **Cross-impl verified** on dev2 (g25s4500_s17 vs L55 s17: auto_cov .8882 / auto_acc .9043 / handoff .1118, identical to research). 9 new unit tests. Auto-packaged as `yuejian_tools.collab_gate`.
 

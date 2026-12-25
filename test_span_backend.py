@@ -5,9 +5,28 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from span_backend import (char_span_prf, merge_token_predictions, validate_spans,  # noqa: E402
-                          answer_token_range)
+                          answer_token_range, context_texts)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+class ContextTextsTest(unittest.TestCase):
+    def test_evidence_preferred(self):
+        self.assertEqual(context_texts({"evidence": [{"text": "e1"}, "e2"]}), ["e1", "e2"])
+
+    def test_context_used_when_no_evidence(self):
+        # RAGTruth-style: passages under "context" must not be silently dropped
+        s = {"context": [{"text": "passage A"}, "passage B"]}
+        self.assertEqual(context_texts(s), ["passage A", "passage B"])
+
+    def test_context_string_wrapped(self):
+        self.assertEqual(context_texts({"context": "only one"}), ["only one"])
+
+    def test_empty_evidence_falls_back_to_context(self):
+        self.assertEqual(context_texts({"evidence": [], "context": ["ctx"]}), ["ctx"])
+
+    def test_none_gives_empty_passage(self):
+        self.assertEqual(context_texts({"answer": "x"}), [""])
 
 
 class MergeTokensTest(unittest.TestCase):

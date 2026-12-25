@@ -22,11 +22,25 @@ import json
 import os
 from string import Template
 
-__version__ = "0.5.40"
+__version__ = "0.5.41"
 
 QUESTION_DEFAULT = "以下主张是否被给定段落支持？"
 PROMPT_PATH_DEFAULT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                                    "examples", "span_w02", "prompt_qa_prompt_cn.txt")
+
+
+def context_texts(sample):
+    """Extract passage texts from a sample. Accepts `evidence` OR `context` (RAGTruth-style
+    datasets use `context`); a sample with neither yields [""] (answer-only prediction). This
+    prevents a sample that carries `context` only from silently being scored on EMPTY context."""
+    ev = sample.get("evidence")
+    if not ev:
+        ev = sample.get("context")
+    if isinstance(ev, str):
+        ev = [ev]
+    if not ev:
+        return [""]
+    return [e.get("text", "") if isinstance(e, dict) else str(e) for e in ev]
 
 
 def format_context(context, question, template_text):
@@ -179,10 +193,7 @@ class HFCharSpanBackend:
 
     def predict(self, sample):
         answer = sample.get("answer") or sample.get("text") or ""
-        evidences = sample.get("evidence") or []
-        if isinstance(evidences, str):
-            evidences = [evidences]
-        context = [e.get("text", "") if isinstance(e, dict) else str(e) for e in evidences] or [""]
+        context = context_texts(sample)
         try:  # W02: model/tokenizer load is inside try so a load failure returns status=failed, not a crash
             if self._model is None:
                 self._load()
