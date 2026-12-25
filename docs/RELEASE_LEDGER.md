@@ -2,6 +2,21 @@
 
 一行一件实物；只记录**真实构建并实际验证过**的产物。回执文件在 `dist/`（不入库，SHA 见下）。
 
+## 0.5.38 — 2026-12-25（paired_test 统计严谨性：MDE + 非等效声明）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.5.38（`yuejian_eval` / `local_backend` / `span_backend` 一致） |
+| 单元测试 | **792 passed**（Windows CPython 3.12） |
+| verify_install | **ok=true（12 步 CLI 全过）** |
+| wheel | `yuejian_eval-0.5.38-py3-none-any.whl`，780,997 B |
+| wheel SHA256 | `a570be68d117428bdb7203f7fb234017171ab69032df924f26e90dbdd72cb29f` |
+| sdist | `yuejian_eval-0.5.38.tar.gz`，748,704 B |
+| sdist SHA256 | `f85d2fd83658853bc66e77eaf1ab2f803cf037358beba30313a3010a8e32f04a` |
+
+### 修复的真实缺陷
+- `paired_test.compare()` 只报 McNemar p，易被误读成「p 不显著=等效/无退化」。新增 `discordant_rate` + 近似 **`mde`**（≈2.8·√(p_d/n)，α=.05 / power .80）+ `note` 明确 p≥.05 仅表示「本次 n 下未检出差异」；McNemar 本就按**逐条正确率**（非 macroF1）。2 守卫测试锁死；`test_paired_test`+`test_ab_seeds` 20 OK。
+
 ## 0.5.37 — 2026-12-25（fail-closed 出网闸 + Linux 用户回执 + sdist）
 
 | 项 | 值 |

@@ -2,6 +2,9 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.38 - 2026-12-25
+- **Statistical-rigour fix (`paired_test.py`) — a non-significant McNemar p can no longer be silently read as "equivalent / no regression".** `compare()` already ran the exact McNemar on per-item **correctness** (discordant b/c), never on macro-F1; it now also reports `discordant_rate` and an approximate **`mde`** (minimum detectable accuracy difference ≈ `2.8·√(p_d/n)` at α=.05 / power .80), plus a `note` stating that `p>=.05` means *no difference was detected at this n* — **not** equivalence or proof of no regression. Two guard tests lock that McNemar counts item correctness and that `mde`/`note` are present. `test_paired_test`+`test_ab_seeds` 20 OK.
+
 ## 0.5.37 - 2026-12-25
 - **Fail-closed egress fix — `api_backend.py` real network now requires explicit `G_REMOTE` authorization.** Previously a run without `--dry-run` POSTed to the configured `base_url` with no authorization check, i.e. "unauthorized ⇒ zero external calls" was not actually enforced. Now `predict()` **raises `PermissionError` before any request** unless `G_REMOTE` is an affirmative value (`1/true/yes/on/authorized`); the CLI prints `g_remote_not_authorized` and **exits 3 with nothing sent**; `--dry-run` and test-injected openers (no real egress) always work. 3 new unit tests (fail-closed no-network, CLI exit 3, dry-run unaffected); `test_api_backend` 12 OK.
 - **sdist published and install-verified.** `yuejian_eval-0.5.37.tar.gz` (748,494 B, sha256 `7d6e58598fdf007827bd5bf5a36d6d0ccfbb6f24a7bc2da1dbeb51d215a82fae`) built via the setuptools PEP 517 backend; `pip install --no-index --no-deps --no-build-isolation --target <t> <sdist>` succeeds offline and `python -m yuejian_eval --version` → 0.5.37. Wheel **and** sdist now buildable/installable at the same version.

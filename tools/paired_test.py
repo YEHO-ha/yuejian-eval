@@ -115,6 +115,9 @@ def compare(a, b, boot=5000, seed=7, name_a="A", name_b="B"):
         cb.append(1 if pb_ == g else 0)
     n = len(ids)
     acc_a, acc_b = sum(ca) / n, sum(cb) / n
+    mc = mcnemar(ca, cb)
+    p_d = (mc["b"] + mc["c"]) / n                 # discordant proportion drives the paired variance
+    mde = round(2.8 * math.sqrt(p_d / n), 4) if n else None   # ~ (z_.975 + z_.80)=2.8 * sqrt(p_d/n)
     shifts = {}
     for x, y in zip(pa, pb):
         if x != y:
@@ -122,11 +125,16 @@ def compare(a, b, boot=5000, seed=7, name_a="A", name_b="B"):
     return {"n": n, "names": [name_a, name_b],
             "acc": {name_a: round(acc_a, 4), name_b: round(acc_b, 4)},
             "diff": round(acc_a - acc_b, 4),
-            "mcnemar": mcnemar(ca, cb),
+            "mcnemar": mc,
+            "discordant_rate": round(p_d, 4),
+            "mde": mde,
             "bootstrap": paired_bootstrap(ca, cb, boot, seed),
             "prediction_shifts": dict(sorted(shifts.items(), key=lambda kv: -kv[1])),
             "both_right": sum(1 for x, y in zip(ca, cb) if x and y),
-            "both_wrong": sum(1 for x, y in zip(ca, cb) if not x and not y)}
+            "both_wrong": sum(1 for x, y in zip(ca, cb) if not x and not y),
+            "note": ("p>=.05 means no difference was DETECTED at this n - it is NOT equivalence or proof of no "
+                     "regression; judge against `mde` (approx minimum detectable accuracy difference) and "
+                     "equal_coverage, not the p-value alone.")}
 
 
 def main(argv=None):

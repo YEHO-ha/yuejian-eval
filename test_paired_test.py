@@ -129,5 +129,34 @@ class CliTest(unittest.TestCase):
                 self.assertEqual(json.load(fh)["n"], 360)
 
 
+class PairedMdeTest(unittest.TestCase):
+    """Item3 discipline: McNemar must be on per-item CORRECTNESS (not macro-F1), and a non-significant p
+    must never be read as equivalence -- the report exposes `mde` and a `note` saying so."""
+
+    def test_mcnemar_counts_item_correctness_not_f1(self):
+        # 4 items. A right on 3, B right on 3 -> equal accuracy. Discordance is 1 vs 1 (symmetric) -> p=1.
+        a = {"1": _rec("1", "supports", "supports"), "2": _rec("2", "refutes", "refutes"),
+             "3": _rec("3", "insufficient", "insufficient"), "4": _rec("4", "supports", "refutes")}
+        b = {"1": _rec("1", "supports", "supports"), "2": _rec("2", "refutes", "refutes"),
+             "3": _rec("3", "insufficient", "supports"), "4": _rec("4", "supports", "supports")}
+        rep = pt.compare(a, b, boot=200)
+        # discordant pairs come from per-item correctness: b=A-right&b-wrong (item4), c=B-right&a-wrong (item3)
+        self.assertEqual((rep["mcnemar"]["b"], rep["mcnemar"]["c"]), (1, 1))
+        self.assertEqual(rep["diff"], 0.0)
+        self.assertGreater(rep["mcnemar"]["p"], 0.99)
+
+    def test_mde_and_non_equivalence_note_present(self):
+        a = {"1": _rec("1", "supports", "supports"), "2": _rec("2", "refutes", "refutes"),
+             "3": _rec("3", "supports", "supports"), "4": _rec("4", "refutes", "refutes")}
+        b = {"1": _rec("1", "supports", "supports"), "2": _rec("2", "refutes", "refutes"),
+             "3": _rec("3", "supports", "refutes"), "4": _rec("4", "refutes", "supports")}
+        rep = pt.compare(a, b, boot=200)
+        self.assertIn("mde", rep)
+        self.assertIsNotNone(rep["mde"])
+        self.assertGreater(rep["mde"], 0.0)
+        self.assertIn("discordant_rate", rep)
+        self.assertIn("NOT equivalence", rep["note"])
+
+
 if __name__ == "__main__":
     unittest.main()
