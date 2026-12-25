@@ -199,6 +199,83 @@ def evaluate_select(records, predict_fn, shuffle=True, limit=None):
     return {"report": rep, "preds": preds}
 
 
+# ----------------------------- html report -----------------------------
+def _confusion_relation(preds):
+    """preds: list of dicts with gold/pred -> 3x3 counts [gold][pred]."""
+    idx = {c: i for i, c in enumerate(LABELS)}
+    m = [[0, 0, 0] for _ in range(3)]
+    none_row = 0
+    for p in preds:
+        g = norm_label(p.get("gold"))
+        pr = norm_label(p.get("pred"))
+        if g is None:
+            none_row += 1
+            continue
+        j = idx.get(pr, None)
+        if j is None:
+            continue  # predicted None/unparseable -> not placed in matrix (already counted wrong)
+        m[idx[g]][j] += 1
+    return m, none_row
+
+
+def render_html(report, preds):
+    """Self-contained HTML report (inline SVG, no external deps). Charts carry values only, no raw text."""
+    task = report.get("task")
+    if task == "relation":
+        m, _ = _confusion_relation(preds)
+        # per-class F1 recomputed from the matrix for the bar chart
+        f1s = []
+        for c in range(3):
+            tp = m[c][c]
+            fp = sum(m[r][c] for r in range(3)) - tp
+            fn = sum(m[c]) - tp
+            P = tp / (tp + fp) if (tp + fp) else 0.0
+            R = tp / (tp + fn) if (tp + fn) else 0.0
+            f1s.append(2 * P * R / (P + R) if (P + R) else 0.0)
+        bars = []
+        for i, lab in enumerate(LABELS):
+            w = int(round(300 * f1s[i]))
+            y = 18 + i * 40
+            bars.append('<text x="0" y="%d" font-size="13" fill="#333">%s</text>' % (y + 4, lab))
+            bars.append('<rect x="110" y="%d" width="300" height="22" fill="#eee"/>' % (y - 12))
+            bars.append('<rect x="110" y="%d" width="%d" height="22" fill="#4a90d9"/>' % (y - 12, w))
+            bars.append('<text x="%d" y="%d" font-size="12" fill="#222">%.3f</text>' % (118 + w, y + 4, f1s[i]))
+        svg = ('<svg width="470" height="150" xmlns="http://www.w3.org/2000/svg">'
+               '<text x="0" y="10" font-size="13" font-weight="bold">per-class F1</text>'
+               + "".join(bars) + '</svg>')
+        rows = []
+        for i, g in enumerate(LABELS):
+            cells = "".join('<td style="padding:4px 10px;text-align:center;%s">%d</td>'
+                            % (("background:#dfe9f5;" if i == j else ""), m[i][j])
+                            for j in range(3))
+            rows.append("<tr><th style='text-align:left'>%s</th>%s</tr>" % (g, cells))
+        conf = ("<table style='border-collapse:collapse;border:1px solid #ccc'>"
+                "<tr><th></th>%s</tr>%s</table>" % (
+                    "".join("<th style='padding:4px 10px'>pred:%s</th>" % c for c in LABELS),
+                    "".join(rows)))
+        headline = "macro-F1 <b>%.4f</b> · acc <b>%.4f</b> · n=%d · failures=%d" % (
+            report.get("macroF1", 0), report.get("acc", 0), report.get("n", 0), report.get("failures", 0))
+        body = "<h2>gen_judge_eval — relation</h2><p>%s</p>%s<h3>confusion (gold × pred)</h3>%s" % (
+            headline, svg, conf)
+    else:
+        acc = report.get("selector_acc", 0)
+        n = report.get("n", 0)
+        c = report.get("correct", 0)
+        w = int(round(300 * acc))
+        svg = ('<svg width="470" height="60" xmlns="http://www.w3.org/2000/svg">'
+               '<text x="0" y="14" font-size="13">selector_acc %.3f (%d/%d)</text>'
+               '<rect x="0" y="24" width="300" height="22" fill="#eee"/>'
+               '<rect x="0" y="24" width="%d" height="22" fill="#4a90d9"/>' % (acc, c, n, w) + '</svg>')
+        headline = "selector_acc <b>%.4f</b> · correct <b>%d/%d</b> · errors=%d" % (
+            acc, c, n, report.get("errors", 0))
+        body = "<h2>gen_judge_eval — evidence selection</h2><p>%s</p>%s" % (headline, svg)
+    return ("<!doctype html><html><head><meta charset='utf-8'><title>gen_judge_eval report</title>"
+            "<style>body{font-family:system-ui,Arial,sans-serif;margin:24px;color:#222}"
+            "h2{margin:0 0 8px}</style></head><body>%s"
+            "<p style='color:#888;font-size:12px'>Self-contained offline report; charts carry values only, no source text.</p>"
+            "</body></html>" % body)
+
+
 # ----------------------------- optional HF backend -----------------------------
 def make_hf_predictor(model_dir, max_new=24, device="cuda:0"):
     """Lazy HF causal-LM predictor. Imports torch/transformers ONLY when called."""
@@ -334,6 +411,7 @@ def main(argv=None):
     ap.add_argument("--device", default="cuda:0")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--html", default=None, help="write a self-contained HTML report (inline SVG)")
     ap.add_argument("--demo", action="store_true")
     ap.add_argument("--self-test", dest="self_test", action="store_true")
     args = ap.parse_args(argv)
@@ -345,6 +423,9 @@ def main(argv=None):
         out = _demo(args.task)
         out["report"]["source"] = "demo(simulated)"
         print(json.dumps(out["report"], ensure_ascii=False))
+        if args.html:
+            with open(args.html, "w", encoding="utf-8") as f:
+                f.write(render_html(out["report"], out["preds"]))
         return 0
     if not args.data:
         print("provide --data FILE, or --demo / --self-test", file=sys.stderr)
@@ -365,6 +446,9 @@ def main(argv=None):
     if args.out:
         with open(args.out, "w", encoding="utf-8") as f:
             json.dump(out, f, ensure_ascii=False, indent=1)
+    if args.html:
+        with open(args.html, "w", encoding="utf-8") as f:
+            f.write(render_html(out["report"], out["preds"]))
     return 0
 
 

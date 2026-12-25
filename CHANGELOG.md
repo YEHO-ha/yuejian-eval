@@ -4,8 +4,9 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
 ## 0.5.49 - 2026-12-26
 - **新增 `tools/gen_judge_eval.py`：通用生成式 LLM / 任意文本预测器的证据判别评测**，填工作台"多模型/API"缺口（既有工具只覆盖 encoder 选择器）。给定带标签集，跑判官并报告 **关系 macro-F1**（supports/refutes/insufficient，含 per-class recall、gold 分布）或 **证据选择 selector_acc**（候选确定性洗牌去位置偏置）。设计铁律同全仓：模块导入**不拉 torch**（核心纯 stdlib，模型经 `predict_fn` 注入）；`make_hf_predictor` 为可选懒加载后端（AutoModelForCausalLM，关 thinking）；**失败/空/不可解析=计错、绝不静默当对**。CLI：`python -m yuejian_tools.gen_judge_eval --self-test` / `--demo --task relation|select` / `--task relation|select --data d.jsonl --model DIR --out r.json`。
-- 新增 `test_gen_judge_eval.py`（18 述：norm_label/parse_pick/macro_f1 完美与全错与部分已知、prompt 构建、HF 懒加载、evaluate 的 raising/empty 计错、select 正确/错位/不可解析、CLI self-test/demo/缺参返回 2）；全量单测 **867 通过**。
-- **接入一键 demo**：`examples/run_demos.py` 增 `gen_judge_eval --demo --task relation|select` 两行（模拟预测器，离线），`examples/README.md` 升为七个核心 Demo 并补真实数据用法，`test_showcase_docs.py` 的 `DEMO_TOOLS` 纳入 `gen_judge_eval`。全量单测仍全绿。
+- 新增 `test_gen_judge_eval.py`（21 述：norm_label/parse_pick/macro_f1 完美与全错与部分已知、prompt 构建、HF 懒加载、evaluate 的 raising/empty 计错、select 正确/错位/不可解析、CLI self-test/demo/缺参返回 2、HTML 报告 relation/select/CLI 写文件）；全量单测 **870 通过**。
+- **接入一键 demo**：`examples/run_demos.py` 增 `gen_judge_eval --demo --task relation|select` 两行（模拟预测器，离线，含 `--html`），`examples/README.md` 升为七个核心 Demo 并补真实数据用法，`test_showcase_docs.py` 的 `DEMO_TOOLS` 纳入 `gen_judge_eval`。
+- **内联 SVG 可视化 HTML 报告**：`--html PATH` 生成自包含离线报告（relation：per-class F1 条形图 + 3×3 混淆矩阵 + macro-F1/acc；select：selector_acc 条），图表只含数值不含原文，可安全分享演示。全量单测仍全绿。
 ## 0.5.48 - 2026-12-26
 - **新增 `tools/select_riskcov.py`：选择器风险-覆盖（选择性弃权）可靠性测试**。给定关系证据 dump（候选带 g25 probs + 正确性）与一个或多个外部选择器分数（`--scores name=path`，可重复），按选择器自身置信（top1−top2 分差）从高到低接受，输出**覆盖率曲线**（选择精度 / 端到端关系准确率）与**信任闸门**（达到目标精度如 .95 时的最大自动覆盖率）。离线确定、纯 stdlib、含可选离线 HTML（内联 SVG 精度曲线）。把 RISKCOVERAGE_20261226 研究（自动覆盖 50% 精度 .883）接入工作台。
 - 新增 `test_select_riskcov.py`（4 测试：100% 精度=整体、单调、错误行计、CLI demo）；全量单测 **845 通过**。CLI：`python tools/select_riskcov.py --dump d.jsonl --scores listwise=s.jsonl --out r.json --html r.html`。

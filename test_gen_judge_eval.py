@@ -151,5 +151,36 @@ class CliTest(unittest.TestCase):
         self.assertEqual(json.load(open(op, encoding="utf-8"))["report"]["macroF1"], 1.0)
 
 
+class HtmlReportTest(unittest.TestCase):
+    def test_render_relation_html(self):
+        preds = [{"gold": "supports", "pred": "supports"},
+                 {"gold": "refutes", "pred": "insufficient"},
+                 {"gold": "insufficient", "pred": "insufficient"}]
+        rep = gj.macro_f1([(gj.norm_label(p["gold"]), gj.norm_label(p["pred"])) for p in preds])
+        rep["task"] = "relation"
+        rep["failures"] = 0
+        html = gj.render_html(rep, preds)
+        self.assertIn("<svg", html)
+        self.assertIn("macro-F1", html)
+        self.assertIn("confusion", html)
+        self.assertIn("<!doctype html>", html)
+
+    def test_render_select_html(self):
+        rep = {"task": "select", "selector_acc": 0.5, "n": 4, "correct": 2, "errors": 0}
+        html = gj.render_html(rep, [])
+        self.assertIn("<svg", html)
+        self.assertIn("selector_acc", html)
+
+    def test_cli_demo_writes_html(self):
+        d = tempfile.mkdtemp()
+        hp = os.path.join(d, "r.html")
+        r = subprocess.run([sys.executable, os.path.join(HERE, "tools", "gen_judge_eval.py"),
+                            "--demo", "--task", "relation", "--html", hp],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertTrue(os.path.exists(hp))
+        self.assertIn("<svg", open(hp, encoding="utf-8").read())
+
+
 if __name__ == "__main__":
     unittest.main()
