@@ -2,6 +2,10 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.43 - 2026-12-25
+- **新增工具 `tools/rel_evid_stress.py`（关系级证据压力 K 曲线）**：`span_evid_stress` 的关系孪生。纯 python、关系概率注入式。给定每条 claim 的候选证据及其 (supports/refutes/insufficient) 概率 dump，对 K=1..N 条证据算四臂：`oracle`(仅正确证据)、`all_mean`(全证据均值→argmax)、`all_maxcf`(取最自信证据)、`selected`(claim 覆盖度选 top-1)，报各臂准确率+selector_acc。复刻研究 SELECTION_PREREQ_20261225：全证据混 1 条干扰准确率 .807→.402，覆盖度选择器≈oracle .80。CLI：`python tools/rel_evid_stress.py --demo` / `--dump file.jsonl --K 1,2,3,4,5`。
+- 新增 `test_rel_evid_stress.py`（7 例，ML-free）；全量单测增至 830。
+
 ## 0.5.42 - 2026-12-25
 - **新增工具 `tools/span_evid_stress.py`（字符定位级证据压力测试）**：纯 python、无第三方依赖、char-prob 注入式。给定每条 answer 的逐字符"幻觉/无据"概率 dump（schema 见模块 docstring），对 K=1..N 条证据（正确+干扰）计算三臂 char AP/best-F1：`oracle`(仅正确证据上界)、`all`(全证据逐字符取 max)、`selected`(按答案覆盖度选 top-1 passage)，并报 selector_acc。复刻研究 EVIDSTRESS_20261225 的实测：全证据混入 1 条干扰即崩(AP .529→.279)，覆盖度选择器近无损恢复(≈oracle, 选对率 .98)。CLI：`python tools/span_evid_stress.py --demo` / `--dump file.jsonl --K 1,2,3,4`。
 - 新增 `test_span_evid_stress.py`（8 例，ML-free）；全量单测增至 823。
