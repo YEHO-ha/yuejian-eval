@@ -4,7 +4,7 @@
 
 ## 安装后（推荐）
 ```
-pip install yuejian_eval-0.5.57-py3-none-any.whl
+pip install yuejian_eval-0.5.58-py3-none-any.whl
 python examples/run_demos.py
 ```
 
@@ -38,3 +38,4 @@ python examples/run_demos.py
 - **错误归因（表面特征启发式）**：`error_attrib diagnose --data set.jsonl --probs p.jsonl --label refutes` 出混淆 + 逐类 P/R/F1，并把目标类错误按「证据充分性」拆成疑标签瑕疵 / 细粒度冲突漏判。随包真实数据复现：`error_attrib diagnose --data examples/data/n05_ref_eval.jsonl --probs examples/data/n05_ref_probs_s17.jsonl --label refutes`（145 粤语三态：acc .8552、refutes 召回 .6458；正确 31 / 疑标签瑕疵 6 / 真冲突漏判 11）。
 - **无标签自动校准（场景开关）**：`calib_auto --probs p.jsonl [--trigger .28 --weight 2.5 --ratio .6] [--down-insufficient .5]` 仅看模型 `mean_p_supports`，低于阈值才护栏式抬 supports；`--down-insufficient<1` 先按 prior_adjust 式下压过度预测的 insufficient（两者可组合）。例：`calib_auto --probs examples/data/n05_ref_probs_s17.jsonl --down-insufficient 0.5`（n05 mean p_supports≈.35 > .28 ⇒ 不抬 supports，可选压 insufficient）。
 详见各工具 `--help` 与 `docs/`。
+- **服务流水线接入自动校准（场景开关）**：`service_pipeline --probs p.jsonl --auto-calib [--ac-trigger .28 --ac-weight 2.5 --ac-ratio .6 --ac-down-insufficient .5]`——整批 `mean_p_supports<.28` 才护栏抬 supports（可选压 insufficient），调整后 probs 重归一，报告含 `auto_calib`（enabled/proxies）。**场景开关、非全局增益**。

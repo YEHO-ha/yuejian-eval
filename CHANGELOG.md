@@ -2,6 +2,10 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.58 - 2026-12-26
+- **`service_pipeline.py` 接入自动校准插件（`--auto-calib`）**：把 r468–r477 的 `calib_auto` 作为生产开关接进服务流水线——按整批 `mean_p_supports<--ac-trigger`(.28) 决定是否护栏式抬 supports（`--ac-weight` 2.5/`--ac-ratio` .6），可选 `--ac-down-insufficient` 压过度预测 insufficient；调整后 probs 重归一，下游 conf/margin 一致；报告新增 `auto_calib`（enabled/proxies）。`calib_auto` 增 `adjust_probs()` 返回调整行。**场景开关、非全局增益**。
+- `test_auto_calib_pipeline.py` 4 述；全量 **905 通过**。
+
 ## 0.5.57 - 2026-12-26
 - **`calib_auto` 增 `--down-insufficient <w<1>`**：先按 `prior_adjust` 式下压过度预测的 `insufficient`（×w），再叠加门控式 supports 抬权（`mean_p_supports<trigger` 且 supports 为接近次高）。两者可单独或组合使用；报告新增 `down_insufficient_changed`。依据 r472（压 insufficient 是最稳健单操作 4/5 集；组合在部分集协同）。
 - `test_calib_auto.py` 6 述（含压 ins 恢复 supports / 关闭不变）；全量 **901 通过**。

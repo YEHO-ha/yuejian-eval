@@ -2,6 +2,21 @@
 
 一行一件实物；只记录**真实构建并实际验证过**的产物。回执文件在 `dist/`（不入库，SHA 见下）。
 
+## 0.5.58 — 2026-12-26（service_pipeline 接入 --auto-calib）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.5.58（四文件 `__version__` 一致） |
+| 单元测试 | **905 passed** |
+| verify_install | **ok=true（12 步全过）** |
+| wheel | `yuejian_eval-0.5.58-py3-none-any.whl`，831,562 B |
+| wheel SHA256 | `0b3e40d5ea1b0ee982f4b34b9d241a5004f175490078d394ef12f922d6ec3587` |
+
+### 本版内容
+- `service_pipeline` 接入 `calib_auto`（`--auto-calib`）：整批 `mean_p_supports<--ac-trigger`(.28) 才护栏抬 supports，可选 `--ac-down-insufficient`；probs 重归一、报告含 `auto_calib`。`calib_auto.adjust_probs()` 新增。
+- 依据 r468–r477（场景开关，非全局增益）。
+- `test_auto_calib_pipeline.py` 4 述；全量 **905**。
+
 ## 0.5.57 — 2026-12-26（calib_auto 增 --down-insufficient）
 
 | 项 | 值 |

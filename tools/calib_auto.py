@@ -145,6 +145,34 @@ def calibrate(rows, trigger=0.28, weight=2.5, ratio=0.6, down_insufficient=1.0):
     return rep, out_rows
 
 
+def adjust_probs(rows, trigger=0.28, weight=2.5, ratio=0.6, down_insufficient=1.0):
+    """Same label-free scenario logic as `calibrate`, but returns ADJUSTED rows (renormalised
+    probs) so a downstream confidence / margin pipeline sees consistent probabilities.
+    Returns (adjusted_rows, info_dict)."""
+    if not rows:
+        raise ValueError("no rows")
+    proxies = _proxies(rows)
+    enabled = proxies["mean_p_supports"] < trigger
+    out = []
+    for r in rows:
+        o = r["order"]
+        si = o.index("supports")
+        adj = list(r["probs"])
+        if down_insufficient != 1.0 and "insufficient" in o:
+            adj[o.index("insufficient")] *= down_insufficient
+        top = max(adj)
+        if enabled and _argmax(o, adj) != "supports" and adj[si] >= ratio * top:
+            adj[si] *= weight
+        tot = sum(adj) or 1.0
+        nr = dict(r)
+        nr["probs"] = [a / tot for a in adj]
+        nr["_auto_calib"] = enabled
+        out.append(nr)
+    info = {"enabled": enabled, "trigger": trigger, "weight": weight, "ratio": ratio,
+            "down_insufficient": down_insufficient, **{k: proxies[k] for k in proxies}}
+    return out, info
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="calib_auto", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)

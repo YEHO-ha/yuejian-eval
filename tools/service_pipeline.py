@@ -17,6 +17,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from annotate_kit import auto_archive  # noqa: E402
 from audit_plan import plan as audit_plan  # noqa: E402
+import calib_auto  # noqa: E402
 
 
 def binarize(rows):
@@ -481,6 +482,12 @@ def main(argv=None):
     ap.add_argument("--prior-tau", type=float, default=1.0, help="strength of --priors correction (0=off)")
     ap.add_argument("--temp", type=float, default=1.0, help="temperature scaling before archiving (<1 sharpens under-confident models)")
     ap.add_argument("--platt", help="Platt scaling for BINARY row scores as a,b (q=sigmoid(a*logit(p)+b)); fit on held-out data")
+    ap.add_argument("--auto-calib", action="store_true",
+                    help="label-free auto calibration (r468-477): if mean_p_supports<--ac-trigger, guarded supports boost; optionally suppress insufficient. Scenario switch, not a global gain.")
+    ap.add_argument("--ac-trigger", type=float, default=0.28)
+    ap.add_argument("--ac-weight", type=float, default=2.5)
+    ap.add_argument("--ac-ratio", type=float, default=0.6)
+    ap.add_argument("--ac-down-insufficient", type=float, default=1.0)
     ap.add_argument("--out")
     ap.add_argument("--html", help="also render an offline HTML report to this path")
     ap.add_argument("--plan", action="store_true", help="print ranked operating plans")
@@ -513,8 +520,12 @@ def main(argv=None):
     if not a.probs:
         ap.error("give --probs or --config")
     rows = _load(a.probs)
+    auto_calib_info = None
     if a.mode == "binary":
         rows = binarize(rows)
+    if a.auto_calib:
+        rows, auto_calib_info = calib_auto.adjust_probs(
+            rows, a.ac_trigger, a.ac_weight, a.ac_ratio, a.ac_down_insufficient)
     if a.priors:
         vals = [float(x) for x in a.priors.split(",")]
         if len(vals) != 3 or any(v <= 0 for v in vals):
@@ -528,6 +539,8 @@ def main(argv=None):
         rows = platt(rows, vals[0], vals[1])
     rep = run(rows, a.conf, a.margin, a.assumed_err)
     rep["mode"] = a.mode
+    if auto_calib_info is not None:
+        rep["auto_calib"] = auto_calib_info
     if a.temp and a.temp != 1.0:
         rep["temp"] = a.temp
     if a.priors:
