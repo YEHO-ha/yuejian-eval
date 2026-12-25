@@ -2,6 +2,9 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.39 - 2026-12-25
+- **New research-plugin tool `emc_select.py` (multi-evidence aggregation & selection: MAX vs EMC).** Ports the validated Rank-EMC plugin (`service_emc.py`, I09/I10) into the workbench as a **model-agnostic** CLI: input rows `{id,gold?,evidences:[{entail,contradict,neutral,own?,text?}]}` (probabilities from *any* backend/API; optional `--thr`), output a **per-sample trace** (`max`/`emc` label + cited index) + summary (acc_max/acc_emc, fixed/broke, decided) + optional offline HTML (`--html`). EMC decides by max-entail vs max-contradict across sentences (neutral/insufficient only when both are below threshold), so a high-neutral distractor no longer vetoes a genuine sentence. **Cross-implementation equivalence verified:** on the real R1 per-evidence probabilities (n03_v2 sub48, K=1 distractor) the tool reproduces the research service *exactly* (acc MAX .7917 / EMC .8958, fixed 6 / broke 1). The gain appears **only under distractors** (no-distractor MAX==EMC) and is documented as such. 9 new unit tests; full suite **801 OK**. Auto-packaged as `yuejian_tools.emc_select` (package-dir tools).
+
 ## 0.5.38 - 2026-12-25
 - **Statistical-rigour fix (`paired_test.py`) — a non-significant McNemar p can no longer be silently read as "equivalent / no regression".** `compare()` already ran the exact McNemar on per-item **correctness** (discordant b/c), never on macro-F1; it now also reports `discordant_rate` and an approximate **`mde`** (minimum detectable accuracy difference ≈ `2.8·√(p_d/n)` at α=.05 / power .80), plus a `note` stating that `p>=.05` means *no difference was detected at this n* — **not** equivalence or proof of no regression. Two guard tests lock that McNemar counts item correctness and that `mde`/`note` are present. `test_paired_test`+`test_ab_seeds` 20 OK.
 
