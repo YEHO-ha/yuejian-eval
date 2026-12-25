@@ -85,17 +85,25 @@ def argmax_label(probs, order):
     return order[k] if k < len(order) else str(k)
 
 
-def screen(cands, probs, label_key="assumed_relation", noise_key="char_jaccard", thresholds=(0.10,)):
+def screen(cands, probs, label_key="assumed_relation", noise_key="char_jaccard", thresholds=(0.10,),
+           gate_conf=None, gate_margin=None):
     cmap = {}
     for c in cands:
         cmap[str(c.get("id"))] = c
     dist = {}
     n = 0
     fp = 0
+    conf_sum = 0.0
+    margin_sum = 0.0
     buckets = {}
     for t in thresholds:
-        buckets["le_%.2f" % t] = {"n": 0, "fp": 0}
-        buckets["gt_%.2f" % t] = {"n": 0, "fp": 0}
+        buckets["le_%.2f" % t] = {"n": 0, "fp": 0, "conf": 0.0, "margin": 0.0}
+        buckets["gt_%.2f" % t] = {"n": 0, "fp": 0, "conf": 0.0, "margin": 0.0}
+    use_gate = gate_conf is not None or gate_margin is not None
+    gc = gate_conf if gate_conf is not None else 0.0
+    gm = gate_margin if gate_margin is not None else 0.0
+    gate_acc = {"acc_n": 0, "acc_fp": 0}
+    gate_buckets = {k: {"acc_n": 0, "acc_fp": 0} for k in buckets} if use_gate else {}
     for r in probs:
         c = cmap.get(str(r.get("id")))
         if c is None:
@@ -104,27 +112,55 @@ def screen(cands, probs, label_key="assumed_relation", noise_key="char_jaccard",
         if label is None:
             continue
         order = r.get("order") or DEFAULT_ORDER
-        pred = argmax_label(r.get("probs") or [], order)
+        pr = r.get("probs") or []
+        pred = argmax_label(pr, order)
         is_fp = (pred != label)
+        conf = max(pr) if pr else 0.0
+        margin = (sorted(pr, reverse=True)[0] - sorted(pr, reverse=True)[1]) if len(pr) >= 2 else conf
         n += 1
         fp += 1 if is_fp else 0
+        conf_sum += conf
+        margin_sum += margin
         dist[pred] = dist.get(pred, 0) + 1
+        accepted = use_gate and conf >= gc and margin >= gm
+        if accepted:
+            gate_acc["acc_n"] += 1
+            gate_acc["acc_fp"] += 1 if is_fp else 0
         if noise_key and noise_key in c:
             v = c.get(noise_key)
             for t in thresholds:
                 bn = ("le_%.2f" % t) if v <= t else ("gt_%.2f" % t)
                 buckets[bn]["n"] += 1
                 buckets[bn]["fp"] += 1 if is_fp else 0
+                buckets[bn]["conf"] += conf
+                buckets[bn]["margin"] += margin
+                if accepted:
+                    gate_buckets[bn]["acc_n"] += 1
+                    gate_buckets[bn]["acc_fp"] += 1 if is_fp else 0
     rep = {
         "n": n,
         "pred_dist": dist,
         "false_positive_rate": round(fp / n, 4) if n else None,
         "false_positives": fp,
+        "mean_conf": round(conf_sum / n, 4) if n else None,
+        "mean_margin": round(margin_sum / n, 4) if n else None,
         "by_noise": {k: {"n": v["n"], "fp_rate": round(v["fp"] / v["n"], 4) if v["n"] else None,
-                         "fp": v["fp"]} for k, v in buckets.items()} if noise_key else {},
+                         "fp": v["fp"],
+                         "mean_conf": round(v["conf"] / v["n"], 4) if v["n"] else None,
+                         "mean_margin": round(v["margin"] / v["n"], 4) if v["n"] else None}
+                     for k, v in buckets.items()} if noise_key else {},
         "_NOT_gold": True,
         "note": "constructed candidates, ASSUMED labels -> robustness screen only, not a gold eval",
     }
+    if use_gate:
+        rep["gate"] = {"conf": gc, "margin": gm,
+                       "overall": {"coverage": round(gate_acc["acc_n"] / n, 4) if n else None,
+                                   "accepted_n": gate_acc["acc_n"],
+                                   "accepted_error": round(gate_acc["acc_fp"] / gate_acc["acc_n"], 4) if gate_acc["acc_n"] else None},
+                       "by_noise": {k: {"coverage": round(v["acc_n"] / buckets[k]["n"], 4) if buckets[k]["n"] else None,
+                                        "accepted_n": v["acc_n"],
+                                        "accepted_error": round(v["acc_fp"] / v["acc_n"], 4) if v["acc_n"] else None}
+                                    for k, v in gate_buckets.items()}}
     return rep
 
 
@@ -146,6 +182,8 @@ def main(argv=None):
     s.add_argument("--label-key", default="assumed_relation")
     s.add_argument("--noise-key", default="char_jaccard")
     s.add_argument("--thresholds", default="0.10")
+    s.add_argument("--gate-conf", type=float, default=None, help="confidence gate: accept if max_prob >= this")
+    s.add_argument("--gate-margin", type=float, default=None, help="confidence gate: accept if top1-top2 >= this")
     s.add_argument("--out", default=None)
 
     a = ap.parse_args(argv)
@@ -160,7 +198,8 @@ def main(argv=None):
     if a.cmd == "screen":
         th = tuple(float(x) for x in str(a.thresholds).split(",") if x.strip())
         rep = screen(_load(a.cands), _load(a.probs), label_key=a.label_key,
-                     noise_key=a.noise_key or None, thresholds=th)
+                     noise_key=a.noise_key or None, thresholds=th,
+                     gate_conf=a.gate_conf, gate_margin=a.gate_margin)
         if a.out:
             json.dump(rep, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
         print(json.dumps(rep, ensure_ascii=False))

@@ -68,6 +68,24 @@ class ScreenTest(unittest.TestCase):
         self.assertEqual(rep["by_noise"]["gt_0.10"]["fp"], 1)   # noisy item FP
         self.assertTrue(rep["_NOT_gold"])
 
+    def test_gate_accepts_only_confident(self):
+        cands = [
+            {"id": "a", "assumed_relation": "insufficient", "char_jaccard": 0.05},
+            {"id": "b", "assumed_relation": "insufficient", "char_jaccard": 0.50},
+        ]
+        probs = [
+            {"id": "a", "order": ["supports", "refutes", "insufficient"], "probs": [0.05, 0.05, 0.90]},
+            {"id": "b", "order": ["supports", "refutes", "insufficient"], "probs": [0.80, 0.10, 0.10]},
+        ]
+        rep = rs.screen(cands, probs, thresholds=(0.10,), gate_conf=0.85, gate_margin=0.0)
+        g = rep["gate"]
+        self.assertEqual(g["overall"]["accepted_n"], 1)          # only confident clean item a passes
+        self.assertEqual(g["overall"]["accepted_error"], 0.0)    # and it is correct
+        self.assertAlmostEqual(g["by_noise"]["le_0.10"]["coverage"], 1.0, places=4)
+        self.assertEqual(g["by_noise"]["gt_0.10"]["accepted_n"], 0)  # low-conf noisy item not accepted
+        self.assertIn("mean_conf", rep)
+        self.assertIn("mean_margin", rep)
+
 
 class CliTest(unittest.TestCase):
     def test_screen_on_shipped_real_data(self):
@@ -84,6 +102,23 @@ class CliTest(unittest.TestCase):
         self.assertAlmostEqual(rep["false_positive_rate"], 0.2091, places=3)
         self.assertAlmostEqual(rep["by_noise"]["le_0.10"]["fp_rate"], 0.0182, places=3)
         self.assertEqual(rep["by_noise"]["le_0.10"]["n"], 55)
+
+    def test_gate_on_shipped_real_data(self):
+        d = tempfile.mkdtemp()
+        op = os.path.join(d, "g.json")
+        r = subprocess.run([sys.executable, TOOL, "screen",
+                            "--cands", os.path.join(DATA, "s2_cands_110.jsonl"),
+                            "--probs", os.path.join(DATA, "s2_g25_probs.jsonl"),
+                            "--thresholds", "0.10", "--gate-conf", "0.90", "--gate-margin", "0.00",
+                            "--out", op],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        rep = json.load(open(op, encoding="utf-8"))
+        g = rep["gate"]["by_noise"]["le_0.10"]
+        self.assertAlmostEqual(g["coverage"], 0.9273, places=3)   # 51/55 clean items auto-accepted
+        self.assertEqual(g["accepted_n"], 51)
+        self.assertEqual(g["accepted_error"], 0.0)                # 0 errors on accepted clean items
+        self.assertAlmostEqual(rep["gate"]["overall"]["accepted_error"], 0.0746, places=3)
 
     def test_construct_cli(self):
         d = tempfile.mkdtemp()

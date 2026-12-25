@@ -2,6 +2,11 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.52 - 2026-12-26
+- **`robust_screen screen` 增"服务闸门"评估**：新增 `--gate-conf F` / `--gate-margin F`——模拟部署闸门（accept 需 `max_prob≥conf` 且 `top1−top2≥margin`），在整体与各噪声桶上报告**覆盖率 / 自动接受数 / 接受集错误率**；并给 `by_noise` 每桶补 `mean_conf` / `mean_margin`，把"数据鲁棒性"直接接到"服务闸门安全"（研究 r451 G1 S2-v2 闸门分析的软件化）。
+- 随包真实数据回收锁死：`screen --gate-conf 0.90 --gate-margin 0.00` → 干净桶（≤0.10）覆盖 **92.7%（51/55）**、接受集错误 **0.0%**、整体接受集错误 7.46%。
+- 新增 2 述（gate 只接受高置信、随包真实数据 gate 回收）；`test_robust_screen.py` 9 述；全量单测 **886 通过**。
+
 ## 0.5.51 - 2026-12-26
 - **新增 `tools/robust_screen.py`：构造候选的鲁棒性/误报筛查（AI 可靠性测试）**。`construct` 子命令把自然语句池按"多句页"构造**同页异句候选**（evidence 取同页字符重叠最小句，`assumed_relation` 默认 insufficient，**`_NOT_gold=true`** 构造标签）；`screen` 子命令对给定 `{id,order,probs}` 概率文件算 argmax，报告**整体误判率 + 预测分布 + 按噪声代理（char_jaccard）分桶误判率**，把"模型误差"与"候选标签噪声"分开。纯 stdlib、模块导入不拉 torch。诚实定位：构造候选集是**鲁棒性初筛、非金标评测**。
 - 随包真实数据复现：`examples/data/{s2_cands_110.jsonl,s2_g25_probs.jsonl}`（G1-S2 真实自然粤语 110 条 insufficient 候选 + g25 概率）→ `screen` 复现整体误判率 **0.2091**、**干净桶（重叠≤0.10, n=55）误判率 0.0182**（与 G1-S2 研究一致，回归测锁死）。

@@ -2,6 +2,21 @@
 
 一行一件实物；只记录**真实构建并实际验证过**的产物。回执文件在 `dist/`（不入库，SHA 见下）。
 
+## 0.5.52 — 2026-12-26（robust_screen 增服务闸门评估）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.5.52（四文件 `__version__` 一致） |
+| 单元测试 | **886 passed** |
+| verify_install | **ok=true（12 步全过）** |
+| wheel | `yuejian_eval-0.5.52-py3-none-any.whl`，821,979 B |
+| wheel SHA256 | `a87ea8b33868a43b67a89bee71344cad0b8a8a6954c046369f0b81b49e0469b2` |
+
+### 本版内容
+- `robust_screen screen` 增 `--gate-conf` / `--gate-margin`：模拟部署闸门（`max_prob≥conf` 且 `top1−top2≥margin`），报告整体与各噪声桶的**覆盖率 / 自动接受数 / 接受集错误率**；`by_noise` 每桶补 `mean_conf`/`mean_margin`。研究 r451 G1 S2-v2 闸门分析软件化。
+- 回收：`--gate-conf 0.90 --gate-margin 0.00` → 干净桶覆盖 **92.7%（51/55）**、接受集错误 **0.0%**、整体接受集错误 7.46%（测试锁）。
+- `test_robust_screen.py` 9 述（+2：gate 只收高置信、随包真实数据 gate 回收）。注：wheel 含时间戳，verify_install 自建 SHA `7df78a45…` 同版等价。
+
 ## 0.5.51 — 2026-12-26（鲁棒性/误报筛查 robust_screen：构造候选 + 噪声分桶）
 
 | 项 | 值 |
