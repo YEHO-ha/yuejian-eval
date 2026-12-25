@@ -123,6 +123,21 @@ class TestCfeverToSamples(unittest.TestCase):
         with self.assertRaises(ValueError):
             cv.convert_one({"id": "x", "evidence": "e", "claim": "c", "expected": "maybe"})
 
+    def test_render_and_export_handle_unknown_truth(self):
+        # Studio HTML + md export must not crash on null span/evidence truth and must show NA / 未知
+        d, src = dump(ROWS)
+        out = os.path.join(d, "samples.jsonl")
+        cv.convert(src, out)
+        loaded = yje.load(out)
+        preds = {k: {"status": "completed", "relation": row["reference"]["relation"],
+                     "evidence_ids": [], "spans": []} for k, row in loaded.items()}
+        res = yje.evaluate(loaded, preds)
+        html = yje.render(res, loaded, preds, include_text=True)
+        self.assertIn("证据引用未知", html)          # unknown citation surfaced, not empty ""
+        md = yje.export_report(res, "md")
+        self.assertIn("| char_f1 | None |", md)        # span metric NA, not 0
+        self.assertIn("| macro_f1 | 1.0 |", md)        # relation metric still reported
+
 
 if __name__ == "__main__":
     unittest.main()
