@@ -730,3 +730,25 @@ python -m yuejian_tools.cross_model_agree screen --cands examples/data/cm_cands.
 **结论**：该模型在"明显不相关"自然粤语上的表观误判约 **2/3 是候选标签噪声**（多模型一致认为该对其实相关），真模型误差被显著高估；服务闸门在干净桶 ~95% 覆盖、0 错误，seed 稳健。
 **边界**：项目为**构造候选、assumed 标签、非金标（`_NOT_gold=true`）**；"相关"为双模型弱代理（g22 有已知 shortcut 风险）。数字仅作可靠性初筛，**不宣称**自然粤语三态能力（自然粤语金标=0、粤语三态合格=0）。一键复现清单见 `docs/REPRODUCIBLE_RESULTS.md`。
 
+
+## §34 校准主线闭环：从 dev2 短板到 `calib_auto` 场景开关（r468–r473，2026-12-26）
+
+**问题**：某三类模型在部分语料上对 `supports` **过度保守**（证据稀疏/信息框 → 宁可判 insufficient/refutes），拉低 macroF1。能否用无标签手段校正、又不伤已均衡的语料？
+
+| 闭环 | 科研 | 软件工具 | 关键数值（3 seed / 5 集） |
+|---|---|---|---|
+| 6 (r467) | 定位 dev2 真短板：supports 召回最弱、高重叠实体对调非主源 | `error_attrib` | dev2 supports 召回 **.638**（800→错 265）；refutes 高重叠误判仅 14/600 |
+| 7 (r468) | supports 先验 w=2.5 半集验证 | `calib_auto` | dev2 held-out macroF1 **.7872→.8102（+2.3pp）**，supports F1 +5.1pp，refutes 不动 |
+| 8 (r469) | 跨集外部留出 | `calib_auto` | 仅欠支持集有效（dev2/n03v2b +2~2.7pp）；高召回集 **有害**（n03v2 −2.5pp）⇒ **否决全局默认** |
+| (r470) | 无标签触发代理 | `calib_auto` | `mean_p_supports<0.28` 判"欠支持"，5 集 **5/5** 与真实增益一致 |
+| 9 (r472–473) | 多类别对称性 | `calib_auto --down-insufficient` | 抬 insufficient 处处有害；**压 insufficient 最稳健 4/5**；组合部分集协同 |
+
+一条命令（随包真数据）：
+```
+python -m yuejian_tools.calib_auto --probs examples/data/n05_ref_probs_s17.jsonl --down-insufficient 0.5
+```
+（n05 `mean_p_supports≈.345 > .28` ⇒ 不抬 supports，仅按需压 insufficient —— 对已均衡集"不乱喂"。）
+
+**结论**：模型"对 supports 过度保守"是**可用无标签先验/阈值校正改善**的现象，但**类别间不对称、且场景相关**——抬某类只在它欠预测时有效、抬 insufficient 永远有害；唯一稳健通用操作是**压过预测类**（`prior_adjust` 式）。`calib_auto` 用 `mean_p_supports` 做**无标签场景开关**，把这条经验固化为可复现工具。
+
+**边界**：5 个集均为**同域子集**（CFEVER/n05 派生，非真正外部语料）、**半自然/机翻弱标**；阈值属经验拟合（有过拟合风险，须按语料复核）。**不宣称**自然粤语三态能力（自然粤语金标=0、粤三态合格=0）。一键复现见 `docs/REPRODUCIBLE_RESULTS.md` 第 6 行。
