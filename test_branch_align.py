@@ -54,6 +54,49 @@ class TestBranchAlign(unittest.TestCase):
         rep = ba.align(ba.load_gold(gold), {"A": ba.load_preds(a), "B": ba.load_preds(b)})
         self.assertEqual(rep["pairs"][0]["verdict"], "inconclusive")
 
+    def test_coverage_and_full_denominator(self):
+        # p2 is missing c -> intersection is a paired diagnostic, NOT the system metric.
+        gold = dump([{"id": "a", "relation": "supports"}, {"id": "b", "relation": "refutes"},
+                     {"id": "c", "relation": "supports"}])
+        p1 = dump([{"id": "a", "pred": "supports"}, {"id": "b", "pred": "supports"},
+                   {"id": "c", "pred": "supports"}])
+        p2 = dump([{"id": "a", "pred": "supports"}, {"id": "b", "pred": "supports"}])  # missing c
+        rep = ba.align(ba.load_gold(gold), {"p1": ba.load_preds(p1), "p2": ba.load_preds(p2)})
+        self.assertEqual(rep["n"], 2)                 # paired denominator = intersection
+        self.assertEqual(rep["n_gold"], 3)
+        self.assertFalse(rep["coverage_ok"])
+        self.assertEqual(rep["coverage"]["p2"]["missing"], 1)
+        # full-denominator acc: missing gold row counts as WRONG (not excluded)
+        # p1: a ok, b wrong, c ok -> 2/3 ; p2: a ok, b wrong, c missing(wrong) -> 1/3
+        self.assertAlmostEqual(rep["metrics_full"]["p1"], 0.6667, places=3)
+        self.assertAlmostEqual(rep["metrics_full"]["p2"], 0.3333, places=3)
+        self.assertTrue(rep["warnings"])
+
+    def test_identical_full_coverage_ok(self):
+        gold = dump([{"id": str(i), "relation": "supports"} for i in range(5)])
+        a = dump([{"id": str(i), "pred": "supports"} for i in range(5)])
+        b = dump([{"id": str(i), "pred": "refutes"} for i in range(5)])
+        rep = ba.align(ba.load_gold(gold), {"A": ba.load_preds(a), "B": ba.load_preds(b)})
+        self.assertTrue(rep["coverage_ok"])
+        self.assertEqual(rep["warnings"], [])
+        self.assertEqual(rep["metrics_full"]["A"], 1.0)
+        self.assertEqual(rep["metrics_full"]["B"], 0.0)
+        self.assertEqual(rep["metrics"]["A"], rep["metrics_full"]["A"])  # full coverage -> equal
+
+    def test_duplicate_ids_rejected(self):
+        p = dump([{"id": "a", "pred": "supports"}, {"id": "a", "pred": "refutes"}])
+        with self.assertRaises(ValueError):
+            ba.load_preds(p)
+
+    def test_strict_exit_on_coverage_mismatch(self):
+        gold = dump([{"id": "a", "relation": "supports"}, {"id": "b", "relation": "supports"}])
+        p1 = dump([{"id": "a", "pred": "supports"}, {"id": "b", "pred": "supports"}])
+        p2 = dump([{"id": "a", "pred": "supports"}])  # missing b
+        rc = ba.main(["--gold", gold, "--branch", "p1=" + p1, "--branch", "p2=" + p2, "--strict"])
+        self.assertEqual(rc, 1)
+        rc_ok = ba.main(["--gold", gold, "--branch", "p1=" + p1])
+        self.assertEqual(rc_ok, 0)
+
 
 if __name__ == "__main__":
     unittest.main()

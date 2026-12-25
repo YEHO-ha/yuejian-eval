@@ -2,6 +2,9 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.36 - 2026-12-25
+- **P0 fix — `branch_align.py` no longer passes a common-row intersection off as the system metric.** The paired McNemar verdict and intersection accuracy remain, but are now clearly a *paired diagnostic*. Added per-branch `coverage` (covered / missing / extra ids), a **full-denominator `metrics_full` where a gold row with no prediction counts as WRONG** (never silently dropped), `coverage_ok`, `warnings`, duplicate-id rejection (silent last-wins would corrupt the denominator), and a `--strict` CLI flag that exits non-zero when branches do not all cover the full gold id set. Backward compatible: `n`/`metrics`/`pairs` keep their intersection meaning. Tests 7→ OK.
+
 ## 0.5.35 - 2026-12-25
 - **P0 fix — relation-only truth is no longer faked as spans (cfever_to_samples + schema + evaluate).** 0.5.33's `cfever_to_samples.py` put a whole-answer placeholder span on `refutes`, an empty span on `supports`, and an empty `evidence_ids` on `insufficient`, i.e. it turned a sentence-level relation label into pseudo span/citation truth. Now:
   - `reference.spans` / `reference.evidence_ids` are **null = unknown** for every relation (supports included, unless a source proves an empty span); the old "refutes ⇔ non-empty spans" schema rule is removed. `provided_evidence_ids` preserves the actual input evidence ids (known) and `relation_only: true` is set.
