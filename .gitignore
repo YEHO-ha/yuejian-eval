@@ -18,3 +18,4 @@ build/
 *.egg-info/
 dist_build/
 dist_local/
+examples/_out/

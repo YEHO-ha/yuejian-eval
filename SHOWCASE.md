@@ -1,0 +1,41 @@
+# YUEJIAN Eval — 证据核验与 AI 可靠性测试工作台（Showcase）
+
+> 一个可**离线独立安装运行**、面向多语言/多场景的**证据核验 + AI 可靠性测试**工作台。
+> 核心命题：真实检索会给出「1 条正确证据 + 若干干扰证据」；把干扰一起喂模型会**灾难性崩塌**，**先选证据再做判断/定位**可拉回 oracle；本工作台把"选证据、测压力、评模型、看报告、定服务闸门"全做成可复现工具。
+
+## 能做什么（能力分类）
+| 类别 | 代表工具（部分） |
+|---|---|
+| 证据压力测试 | `rel_evid_stress`（关系 K-干扰）、`span_evid_stress`（字符定位 K-干扰） |
+| 重排/选择器接入 | `rerank_select`、`service_select_judge`（多选择器 3 臂对比 + 小结） |
+| AI 可靠性 / 选择性弃权 | `select_riskcov`（覆盖率-精度 + 信任闸门"自动 vs 人工"） |
+| 统一评测 / 版本回归 | `stratified_eval`、`compare_models`、`version_regression`、`regression_summary` |
+| 数据审计 | `audit_data`、`pair_audit`、`contamination_audit`、`abstain_audit` |
+| 校准 / 路由 / 服务 | `span_calib`、`quality_route`、`rule_select`、`service_pipeline`、`service_config` |
+| 离线报告 / 可视化 | `report_html`、`compose`、`service_select_judge`（内联 SVG HTML） |
+
+共计 **88 个工具模块**、**845 项单元测试**、**36 篇 docs**。全部纯离线、无外部依赖（核心路径），HTML 报告单文件内联 SVG、只含聚合数值不含原文。
+
+## 安装
+- 本地 wheel（私有包，不发布公有 PyPI）：
+  ```
+  pip install yuejian_eval-0.5.48-py3-none-any.whl
+  ```
+- 或源码树直接用 `PYTHONPATH` 指向仓库根（`python -m yuejian_tools.<tool>`）。
+
+## 一键 Demo（离线、确定性、无需权重）
+见 [`examples/README.md`](examples/README.md)，或直接跑：
+```
+python examples/run_demos.py     # 或 examples/run_demos.ps1 / .sh
+```
+产出到 `examples/_out/`：两份压力曲线 JSON + 两份内联 SVG HTML（服务选择-判断、风险-覆盖弃权）。
+
+## 与粤鉴AI科研的衔接（已接入的有效插件）
+- 选择器风险-覆盖弃权（`select_riskcov`）= 研究 RISKCOVERAGE_20261226 的工程化。
+- 多选择器 3 臂对比（`service_select_judge --rel_scores`）= 研究 v2/listwise 重排器的对比可视化。
+
+## 边界与口径（诚实声明）
+- 软件为**私有本地**版本（不 push 公有仓库）。
+- 不宣称"超越原生大模型"或"粤语达标"；粤语三态正式合格=0。
+- 六数 40000/40000/14154/5600/3750、EN1·粤0、R09 BLOCKED 口径不变。
+- Demo 用合成数据演示机制；真实指标须用真实模型与数据复算（见各 tool 的 `--help`）。
