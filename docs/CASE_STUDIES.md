@@ -833,3 +833,12 @@ python -m yuejian_tools.service_pipeline --config c.json --sweep
 python -m yuejian_tools.results_dashboard --in a.json --out dash.html
 \
 实例：6 集(dev2×3+n05×3) 审计 → 12KB 自包含 HTML，均值 +1.29pp、无伤害。
+
+
+## §40 span 监督密度审计（span_pool_audit）
+
+训 token-classification 前先查“多少是真 span”：M2 净池 25963 行仅 **19.4%** 带 span（narrow_proof 100% / replay 24.5% / SQuAD normal **0%**）——整池训会被 80% 空标签稀释成 all-zero。工具对任意 span 池按桶报承载率并标 diluted（有稀释桶 exit 1）。
+
+\python -m yuejian_tools.span_pool_audit --in m2_net_pool_span_full.jsonl
+\
+结论：span 监督只取正例桶(5031 行/7882 span)；SQuAD 正常桶不充 span。依据 r496。

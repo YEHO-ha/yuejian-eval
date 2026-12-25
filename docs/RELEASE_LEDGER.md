@@ -2,6 +2,19 @@
 
 一行一件实物；只记录**真实构建并实际验证过**的产物。回执文件在 `dist/`（不入库，SHA 见下）。
 
+## 0.5.69 — 2026-12-26（span_pool_audit 监督密度审计）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.5.69（四文件 `__version__` 一致） |
+| 单元测试 | **934 passed** |
+| 工具数 | **97** |
+| verify_install | **ok=true（12 步全过）** |
+| wheel | `yuejian_eval-0.5.69-py3-none-any.whl` |
+
+### 本版内容
+- 新增 `span_pool_audit`：span 池按桶承载率/span 数/坐标审计 + `diluted` 警告（空标签稀释）。r496：M2 净池仅 19.4% 带 span（narrow_proof 100%/replay 24.5%/normal 0%）。+3 测；全量 **934**。
+
 ## 0.5.68 — 2026-12-26（V9 服务策略工件）
 
 | 项 | 值 |

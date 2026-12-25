@@ -2,6 +2,10 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.69 - 2026-12-26
+- **新增工具 `span_pool_audit`（span 监督密度审计，第 97 个工具）**：对一个 span 训练池按桶报 n / span 承载数 / 承载率 / span 总数 / 均值 / 坐标越界数，承载率 < `--min-ratio`（默认 .5）的桶标 `diluted`（空标签行教 all-zero）；有稀释桶则 exit 1。动机（r496）：M2 净池 25963 行仅 **19.4%** 带 span（normal_hard_normal 0%、replay_expand 24.5%、narrow_proof 100%），全量训练会被 80.6% 空标签稀释——先审计再烧 GPU。
+- `test_span_pool_audit.py` 3 述；全量 **934 通过**。
+
 ## 0.5.68 - 2026-12-26
 - **新增可部署 V9 服务策略工件 `examples/service_v9_policy.json`**：编码 r493 语言相关结论——粤语场景（`YUE_tristate_knob_on`，臂A conf.95）启用 `autocalib down_insufficient .5`；中文场景于固定 .95 闸门下**禁用**（文档说明，dev2 probs 不入 examples）。
 - 可复现索引第 10 项（覆盖 .7103 / auto_acc .9612）+ 守卫测试；`test_reproducible_results_index` +1 述；全量 **931 通过**。

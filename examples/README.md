@@ -4,7 +4,7 @@
 
 ## 安装后（推荐）
 ```
-pip install yuejian_eval-0.5.68-py3-none-any.whl
+pip install yuejian_eval-0.5.69-py3-none-any.whl
 python examples/run_demos.py
 ```
 
@@ -45,3 +45,4 @@ python examples/run_demos.py
 - **场景配置内联自动校准**：在 config 的场景里写 `"autocalib": {"target":"insufficient","down_insufficient":0.5}`，`service_pipeline --config c.json` 会自动应用并写 `rep.auto_calib`——把已验证"压过预测类"旋钮接入部署，无需手写 `--auto-calib`。
 - **旋钮无伤害/原能力保持审计**：`knob_audit --set "n05|examples/data/n05_ref_eval.jsonl|examples/data/n05_ref_probs_s17.jsonl" --down-insufficient .5`——逐集逐类 F1 前后对比，标出下跌>tol 的类，防"涨 macro 拆某类"。
 - **审计可视化（自包含 HTML）**：`knob_audit ... --out a.json` 后 `results_dashboard --in a.json --out dash.html`——渲染成单张离线 HTML（每类 F1 前后条形 + 无伤害徽标），无 JS/外部资源，随参赛材料打开。
+- **span 监督密度审计**：span_pool_audit --in pool.jsonl——按桶报 span 承载率/坐标，承载率<min-ratio 标 diluted（空标签稀释），有稀释桶 exit 1。
