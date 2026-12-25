@@ -14,13 +14,14 @@
 | 校准 / 路由 / 服务 | `span_calib`、`quality_route`、`rule_select`、`service_pipeline`、`service_config` |
 | 离线报告 / 可视化 | `report_html`、`compose`、`service_select_judge`（内联 SVG HTML） |
 | 生成式模型/多模型评测 | `gen_judge_eval`（关系 macroF1 / 证据选择 selector_acc / 字符定位 char-PRF 三任务；内置 difflib 离线基线 + 随包真实粤语样例；内联 SVG HTML） |
+| 鲁棒性/误报筛查 | `robust_screen`（构造同页异句候选 + 误判率 + 噪声分桶，把模型误差与候选标签噪声分开；`_NOT_gold`） |
 
-共计 **89 个工具模块**、**877 项单元测试**、**36 篇 docs**。全部纯离线、无外部依赖（核心路径），HTML 报告单文件内联 SVG、只含聚合数值不含原文。
+共计 **90 个工具模块**、**884 项单元测试**、**36 篇 docs**。全部纯离线、无外部依赖（核心路径），HTML 报告单文件内联 SVG、只含聚合数值不含原文。
 
 ## 安装
 - 本地 wheel（私有包，不发布公有 PyPI）：
   ```
-  pip install yuejian_eval-0.5.50-py3-none-any.whl
+  pip install yuejian_eval-0.5.51-py3-none-any.whl
   ```
 - 或源码树直接用 `PYTHONPATH` 指向仓库根（`python -m yuejian_tools.<tool>`）。
 

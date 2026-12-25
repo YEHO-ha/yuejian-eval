@@ -2,6 +2,22 @@
 
 一行一件实物；只记录**真实构建并实际验证过**的产物。回执文件在 `dist/`（不入库，SHA 见下）。
 
+## 0.5.51 — 2026-12-26（鲁棒性/误报筛查 robust_screen：构造候选 + 噪声分桶）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.5.51（`yuejian_eval` / `local_backend` / `span_backend` 一致） |
+| 单元测试 | **884 passed**（Windows CPython 3.12） |
+| verify_install | **ok=true（12 步全过；external_cli 36、backend_cli 36 coverage 1.0）** |
+| wheel | `yuejian_eval-0.5.51-py3-none-any.whl`，821,488 B |
+| wheel SHA256 | `5dafd42a685b49a5df9a705b8c67f33a7c98de3f3f6dbe7611171213b693eaf9` |
+| sdist | 本轮未构建 |
+
+### 本版内容
+- `tools/robust_screen.py`：`construct`（自然句池→同页异句候选，`assumed_relation` 默认 insufficient，`_NOT_gold`）+ `screen`（概率 argmax → 整体误判率 + 预测分布 + 按 `char_jaccard` 噪声分桶误判率）。纯 stdlib、导入不拉 torch。把 G1-S2 自然粤语鲁棒性研究接入工作台。
+- 随包真实数据 `examples/data/{s2_cands_110.jsonl,s2_g25_probs.jsonl}` → 复现整体误判率 **0.2091**、干净桶（≤0.10, n=58）**0.0172**（回归测锁死）。
+- `test_robust_screen.py` 7 述；全量 884 通过。注：wheel 含时间戳，verify_install 自建 wheel SHA 为 `eb0cd26c…`，同版等价。
+
 ## 0.5.50 — 2026-12-26（生成式判官评测 gen_judge_eval 收口：关系/选择/字符定位 + 离线基线 + 真实样例）
 
 | 项 | 值 |
