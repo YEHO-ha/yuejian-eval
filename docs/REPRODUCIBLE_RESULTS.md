@@ -16,6 +16,7 @@
 | 5 | 三 seed 数值稳健性（数值结果，需服务器权重，不随包） | `eval_probs.py g25s4500_s{17,29,43} pos s2_cands_v2.jsonl` | 干净桶 FP **0.024 ± 0.000**（三 seed 均 3/125）；闸门干净桶覆盖 **0.9467 ± 0.0075**、接受集错误 0% | G1-S2 3-seed（r455） |
 | 7 | 任意目标类校准（护栏抬欠预测类 + 压过预测类） | `python -m yuejian_tools.calib_auto --probs examples/data/n05_ref_probs_s17.jsonl --target-class refutes --down-insufficient 0.5` | `enabled=true`（mean_p_refutes **.2387 < .28**）；macro **.8474 → .8561（+0.87pp）**、boosted 2 / down_insufficient_changed 3 | 中粤迁移·后处理旋钮（r483） |
 | 8 | 场景配置内联自动校准（部署工件） | `python -m yuejian_tools.service_pipeline --config examples/service_autocalib_demo.json` | n=145；`model_acc` **.8621**（baseline argmax .8552，压 insufficient 生效）；`auto` 覆盖 **.7931**、auto_acc **.9304**；`auto_calib.target_class=insufficient`（enabled=false=不抬欠预测类，仅压制） | autocalib 场景块（r485；依赖 r483/r472） |
+| 9 | 旋钮无伤害审计（涨 macro 不打垮某类） | `python -m yuejian_tools.knob_audit --set "n05\|examples/data/n05_ref_eval.jsonl\|examples/data/n05_ref_probs_s17.jsonl" --down-insufficient 0.5` | macro **.8474 → .8552（+0.78pp）**；per-class Δ sup −.009 / ref +.015 / ins +.017；`harmful=false`（无类下跌 >1pp） | 无伤害审计（r488） |
 
 
 ## 一键离线 demo（合成数据，机制演示）

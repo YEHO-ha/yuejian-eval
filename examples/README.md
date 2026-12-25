@@ -4,7 +4,7 @@
 
 ## 安装后（推荐）
 ```
-pip install yuejian_eval-0.5.63-py3-none-any.whl
+pip install yuejian_eval-0.5.64-py3-none-any.whl
 python examples/run_demos.py
 ```
 
@@ -43,3 +43,4 @@ python examples/run_demos.py
 - **校准+数据审计一体化离线报告**：`calib_audit_report --data set.jsonl --probs p1.jsonl [--probs p2.jsonl ...] --label refutes --html r.html`——一页 HTML 汇总各视图 macro-F1、label-free 自动校准决策与 macro 前后、≥2 视图标签噪声分桶。自包含、纯离线。
 - **任意目标类校准（跨场景/跨语言）**：`calib_auto --probs p.jsonl --target-class refutes --down-insufficient .5`——护栏抬任意欠预测类（默认 supports，可 refutes），触发按 `mean_p_<target><trigger`；后处理旋钮、非模型能力。
 - **场景配置内联自动校准**：在 config 的场景里写 `"autocalib": {"target":"insufficient","down_insufficient":0.5}`，`service_pipeline --config c.json` 会自动应用并写 `rep.auto_calib`——把已验证"压过预测类"旋钮接入部署，无需手写 `--auto-calib`。
+- **旋钮无伤害/原能力保持审计**：knob_audit --set "n05|examples/data/n05_ref_eval.jsonl|examples/data/n05_ref_probs_s17.jsonl" --down-insufficient .5——逐集逐类 F1 前后对比，标出下跌>tol 的类，防“涨 macro 拆某类”。

@@ -816,3 +816,11 @@ ep.auto_calib。边界：后处理校准、**非模型能力**；阈值为启发
 \python -m yuejian_tools.service_config c.json --check-paths
 python -m yuejian_tools.service_pipeline --config c.json --sweep
 \
+
+## §38 旋钮无伤害审计（knob_audit）
+
+验证旋钮“涨 macro”是否靠拆某类：对推荐的“压过预测类 insufficient”在 dev2×3 与 n05×3 逐类前后对比——均债 +1.29pp、**0 类下跌 >1pp**；dev2 上 supports F1 反升（被 insuff 吞的救回）、refutes 几乎不动。
+
+\python -m yuejian_tools.knob_audit --set n05|examples/data/n05_ref_eval.jsonl|examples/data/n05_ref_probs_s17.jsonl --down-insufficient 0.5
+\
+边界：后处理旋钮、**非模型能力**；阈值启发式需逐语料校验。依据 r488。

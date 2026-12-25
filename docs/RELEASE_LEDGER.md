@@ -2,6 +2,20 @@
 
 一行一件实物；只记录**真实构建并实际验证过**的产物。回执文件在 `dist/`（不入库，SHA 见下）。
 
+## 0.5.64 — 2026-12-26（knob_audit 无伤害/原能力保持审计）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.5.64（四文件 `__version__` 一致） |
+| 单元测试 | **925 passed** |
+| 工具数 | **95** |
+| verify_install | **ok=true（12 步全过）** |
+| wheel | `yuejian_eval-0.5.64-py3-none-any.whl` |
+
+### 本版内容
+- 新增 `knob_audit`：多集逐类 F1 前后对比 + `harmful_classes`/`summary.any_harmful`。依据 r488（压 insufficient .5 在 dev2×3+n05×3 均值 +1.29pp、0 类受伤）。
+- 可复现索引第 9 项；`test_knob_audit.py` 3 述；全量 **925**。
+
 ## 0.5.63 — 2026-12-26（可复现结果索引扩容 + 漂移守卫）
 
 | 项 | 值 |

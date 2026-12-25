@@ -48,6 +48,17 @@ class Index(unittest.TestCase):
         self.assertAlmostEqual(rep["auto"]["coverage"], 0.7931, places=4)
         self.assertAlmostEqual(rep["auto"]["auto_acc"], 0.9304, places=4)
 
+    def test_row9_knob_audit(self):
+        out = _run(["tools/knob_audit.py", "--set",
+                    "n05|examples/data/n05_ref_eval.jsonl|examples/data/n05_ref_probs_s17.jsonl",
+                    "--down-insufficient", "0.5"])
+        rep = json.loads(out)
+        s = rep["sets"][0]
+        self.assertAlmostEqual(s["macro_before"], 0.8474, places=4)
+        self.assertAlmostEqual(s["macro_after"], 0.8552, places=4)
+        self.assertFalse(s["harmful"])
+        self.assertEqual(rep["summary"]["n_sets"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()

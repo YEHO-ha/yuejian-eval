@@ -2,6 +2,10 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.64 - 2026-12-26
+- **新增工具 `knob_audit`（无伤害/原能力保持审计，第 95 个工具）**：把后处理旋钮（压过预测类/护栏抬欠预测类）应用到**多个**评测集，逐集逐类 F1 前后对比，`harmful_classes` 标出下跌 >tol 的类、`summary.any_harmful` 汇总。`--set name|DATA|PROBS`（可重复）× `--down-insufficient/--target/--trigger/--weight/--ratio/--tol`。用于"涨 macro 但打垮某类"的安全闸。依据 r488（压 insufficient .5 在 dev2×3+n05×3 均值 +1.29pp、0 类受伤）。
+- 可复现索引增第 9 项；`test_knob_audit.py` 3 述；全量 **925 通过**。
+
 ## 0.5.63 - 2026-12-26
 - **可复现结果索引扩容 + 漂移守卫测试**：`docs/REPRODUCIBLE_RESULTS.md` 新增第 7 项（`calib_auto --target-class refutes --down-insufficient .5` → macro .8474→.8561 +0.87pp）与第 8 项（`service_pipeline --config examples/service_autocalib_demo.json` → model_acc .8621、auto 覆盖 .7931/acc .9304）。新增 `examples/service_autocalib_demo.json` 与守卫测试 `test_reproducible_results_index.py`（3 述：引用文件必须存在 + 第7/8项离线命令数值锁定防漂移）。
 - 全量 **922 通过**。
