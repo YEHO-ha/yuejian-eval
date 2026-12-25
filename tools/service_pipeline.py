@@ -358,11 +358,18 @@ def _run_config(a):
         rows = temperature(rows, sc.get("temp") or 1.0)
         if sc.get("platt"):
             rows = platt(rows, sc["platt"][0], sc["platt"][1])
+        ac = sc.get("autocalib")
+        ac_info = None
+        if ac:
+            rows, ac_info = calib_auto.adjust_probs(
+                rows, ac["trigger"], ac["weight"], ac["ratio"], ac["down_insufficient"], ac["target"])
         rep = run(rows, sc["conf"], sc["margin"], a.assumed_err)
         rep.update({"mode": sc["mode"], "conf": sc["conf"], "margin": sc["margin"],
                     "platt": sc.get("platt"),
                     "tau": sc["tau"] if sc["priors"] else None,
                     "temp": sc.get("temp") or 1.0, "title": sc["title"]})
+        if ac_info is not None:
+            rep["auto_calib"] = ac_info
         if a.sweep:
             rep["frontier"] = frontier(rows, mode=sc["mode"])
         if sc.get("conflict_queue"):

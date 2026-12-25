@@ -2,6 +2,19 @@
 
 一行一件实物；只记录**真实构建并实际验证过**的产物。回执文件在 `dist/`（不入库，SHA 见下）。
 
+## 0.5.62 — 2026-12-26（service_config 增 autocalib 场景块）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.5.62（四文件 `__version__` 一致） |
+| 单元测试 | **919 passed** |
+| verify_install | **ok=true（12 步全过）** |
+| wheel | `yuejian_eval-0.5.62-py3-none-any.whl` |
+
+### 本版内容
+- `service_config` 场景块 `autocalib {target,trigger,weight,ratio,down_insufficient}`；`service_pipeline --config` 在温度/platt 后应用 `calib_auto.adjust_probs` 并写 `rep.auto_calib`。把已验证"压过预测类"旋钮接入场景配置（r472/r483）。校验范围。
+- `test_service_config_autocalib.py` 4 述；全量 **919**。
+
 ## 0.5.61 — 2026-12-26（calib_auto 泛化目标类 --target-class）
 
 | 项 | 值 |

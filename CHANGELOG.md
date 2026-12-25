@@ -2,6 +2,10 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.62 - 2026-12-26
+- **`service_config` 增 `autocalib` 场景块（把"压过预测类"科研插件接入场景配置）**：每场景可写 `"autocalib": {"target","trigger","weight","ratio","down_insufficient"}`，`service_pipeline --config` 在温度/platt 之后自动应用 `calib_auto.adjust_probs` 并写入 `rep.auto_calib`。简化部署已验证的稳健旋钮（r472/r483），无需手写 `--auto-calib` 参数。校验范围（target∈标签集、trigger∈(0,1]、weight∈[1,10]、ratio∈[0,1]、down_insufficient∈(0,1]）。
+- `test_service_config_autocalib.py` 4 述；全量 **919 通过**。
+
 ## 0.5.61 - 2026-12-26
 - **`calib_auto` 泛化目标类（`--target-class`，默认 supports）**：护栏抬升对象可为任意类（如粤语迁移里的 `refutes`），触发用 `mean_p_<target><trigger`；`adjust_probs`/`calibrate` 增 `target_class` 参数并报 `mean_p_target`。`calib_audit_report`/`service_pipeline` 同步 `--target-class`/`--ac-target` 透传。**后处理旋钮，非模型能力**。依据 r483（中粤迁移：压 insufficient +0.97pp 3/3）。
 - `test_calib_auto_target.py` 3 述；全量 **915 通过**。

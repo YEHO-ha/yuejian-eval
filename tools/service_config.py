@@ -52,6 +52,30 @@ def _validate_calib(name, calib, temp):
                   "temp": temp, "notes": calib.get("notes")}
 
 
+def _validate_autocalib(name, block):
+    """Validate an optional per-scenario `autocalib` block (verified robust knob:
+    press over-predicted insufficient + guarded boost of an under-predicted target)."""
+    if not isinstance(block, dict):
+        raise ValueError("scenario %r: 'autocalib' must be an object" % name)
+    target = str(block.get("target", "supports"))
+    if target not in LABELS:
+        raise ValueError("scenario %r: autocalib.target must be one of %s" % (name, LABELS))
+    trigger = float(block.get("trigger", 0.28))
+    weight = float(block.get("weight", 2.5))
+    ratio = float(block.get("ratio", 0.6))
+    down_ins = float(block.get("down_insufficient", 1.0))
+    if not (0.0 < trigger <= 1.0):
+        raise ValueError("scenario %r: autocalib.trigger must be in (0,1]" % name)
+    if not (1.0 <= weight <= 10.0):
+        raise ValueError("scenario %r: autocalib.weight must be in [1,10]" % name)
+    if not (0.0 <= ratio <= 1.0):
+        raise ValueError("scenario %r: autocalib.ratio must be in [0,1]" % name)
+    if not (0.0 < down_ins <= 1.0):
+        raise ValueError("scenario %r: autocalib.down_insufficient must be in (0,1]" % name)
+    return {"target": target, "trigger": trigger, "weight": weight,
+            "ratio": ratio, "down_insufficient": down_ins}
+
+
 def load(path):
     with open(path, encoding="utf-8-sig") as fh:
         cfg = json.load(fh)
@@ -91,6 +115,9 @@ def load(path):
         calib_out = None
         if sc.get("calib") is not None:
             temp, calib_out = _validate_calib(name, sc["calib"], temp)
+        ac_out = None
+        if sc.get("autocalib") is not None:
+            ac_out = _validate_autocalib(name, sc["autocalib"])
         out[name] = {"probs": probs if os.path.isabs(probs) else os.path.join(base, probs),
                      "mode": mode, "conf": conf, "margin": margin,
                      "priors": priors, "tau": float(sc.get("tau", 0.0)),
@@ -99,6 +126,7 @@ def load(path):
                      "conflict_queue": bool(sc.get("conflict_queue")),
                      "platt": platt,
                      "calib": calib_out,
+                     "autocalib": ac_out,
                      "title": sc.get("title") or name}
     return out
 

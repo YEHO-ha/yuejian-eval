@@ -4,7 +4,7 @@
 
 ## 安装后（推荐）
 ```
-pip install yuejian_eval-0.5.61-py3-none-any.whl
+pip install yuejian_eval-0.5.62-py3-none-any.whl
 python examples/run_demos.py
 ```
 
@@ -42,3 +42,4 @@ python examples/run_demos.py
 - **多视图标签噪声分桶**：`error_attrib triage --data set.jsonl --probs s1.jsonl --probs s2.jsonl [--probs s3.jsonl] --label supports`——按"跨视图一致 + 2-gram 重叠"把某 gold 类切成 correct/recoverable/unstable/hard_representation/suspected_label_noise，并报 `recall_if_exclude_suspected`。一致性是标签噪声代理、非金标裁定。
 - **校准+数据审计一体化离线报告**：`calib_audit_report --data set.jsonl --probs p1.jsonl [--probs p2.jsonl ...] --label refutes --html r.html`——一页 HTML 汇总各视图 macro-F1、label-free 自动校准决策与 macro 前后、≥2 视图标签噪声分桶。自包含、纯离线。
 - **任意目标类校准（跨场景/跨语言）**：`calib_auto --probs p.jsonl --target-class refutes --down-insufficient .5`——护栏抬任意欠预测类（默认 supports，可 refutes），触发按 `mean_p_<target><trigger`；后处理旋钮、非模型能力。
+- **场景配置内联自动校准**：在 config 的场景里写 `"autocalib": {"target":"insufficient","down_insufficient":0.5}`，`service_pipeline --config c.json` 会自动应用并写 `rep.auto_calib`——把已验证"压过预测类"旋钮接入部署，无需手写 `--auto-calib`。

@@ -802,3 +802,17 @@ python -m yuejian_tools.calib_auto --probs n05_g25_probs_s17.jsonl --target-clas
 **为什么这样做**：迁移价值不应以"再训一个粤语模型"包装，而应把**已验证的后处理校准**用 `--target-class` 表达成通用能力，并在受控粤语上诚实验证其增益（+0.97pp 稳健）。**这是后处理校准，不是模型能力提升**。
 
 **边界**：145 条为**受控/机翻粤语弱标**，非自然金标；规范 3 seed 来自服务臂 g25s4500。**不宣称**粤语三态达标（粤语三态合格=0、自然粤语金标=0）。真正提升粤语需自然粤语数据（G1/Issue#4 缺口）。
+
+## §37 将“压过预测类”接入场景配置（service_config autocalib）
+
+将已验证的稳健旋钮从 CLI 参数提升为**场景配置声明**：配置里写
+`json
+{scenarios: {A_tristate_zh: {probs: p.jsonl, conf: 0.9, margin: 0.0,
+  autocalib: {target: insufficient, down_insufficient: 0.5}}}}
+`
+service_pipeline --config c.json 在温度/platt 之后自动调 calib_auto.adjust_probs 并写 
+ep.auto_calib。边界：后处理校准、**非模型能力**；阈值为启发式，需逐语料校验；依据 r472/r483。
+
+\python -m yuejian_tools.service_config c.json --check-paths
+python -m yuejian_tools.service_pipeline --config c.json --sweep
+\
