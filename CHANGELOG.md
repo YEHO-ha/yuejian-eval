@@ -2,6 +2,10 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.65 - 2026-12-26
+- **新增工具 `results_dashboard`（审计可视化，第 96 个工具）**：把 `knob_audit` 等审计 JSON 渲染成**单张自包含 HTML**（per-class F1 前后条形 + macro Δ + 无伤害/有类下跌徽标），无 JS、无外部资源，可直接随参赛材料打开。`--in a.json [--in b.json ...] --out dash.html`。
+- `test_results_dashboard.py` 3 述；全量 **928 通过**。
+
 ## 0.5.64 - 2026-12-26
 - **新增工具 `knob_audit`（无伤害/原能力保持审计，第 95 个工具）**：把后处理旋钮（压过预测类/护栏抬欠预测类）应用到**多个**评测集，逐集逐类 F1 前后对比，`harmful_classes` 标出下跌 >tol 的类、`summary.any_harmful` 汇总。`--set name|DATA|PROBS`（可重复）× `--down-insufficient/--target/--trigger/--weight/--ratio/--tol`。用于"涨 macro 但打垮某类"的安全闸。依据 r488（压 insufficient .5 在 dev2×3+n05×3 均值 +1.29pp、0 类受伤）。
 - 可复现索引增第 9 项；`test_knob_audit.py` 3 述；全量 **925 通过**。

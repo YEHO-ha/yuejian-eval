@@ -2,6 +2,19 @@
 
 一行一件实物；只记录**真实构建并实际验证过**的产物。回执文件在 `dist/`（不入库，SHA 见下）。
 
+## 0.5.65 — 2026-12-26（results_dashboard 审计可视化）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.5.65（四文件 `__version__` 一致） |
+| 单元测试 | **928 passed** |
+| 工具数 | **96** |
+| verify_install | **ok=true（12 步全过）** |
+| wheel | `yuejian_eval-0.5.65-py3-none-any.whl` |
+
+### 本版内容
+- 新增 `results_dashboard`：knob_audit 等审计 JSON → 单张自包含 HTML（per-class F1 前后条形 + macro Δ + 无伤害徽标），无 JS/外部资源。`test_results_dashboard.py` 3 述；全量 **928**。
+
 ## 0.5.64 — 2026-12-26（knob_audit 无伤害/原能力保持审计）
 
 | 项 | 值 |

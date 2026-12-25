@@ -19,12 +19,12 @@
 | 错误归因（标签瑕疵 vs 真弱） | `error_attrib`（目标类逐项 P/R/F1 + 按「证据充分性」拆错误：证据稀疏→疑标签瑕疵、高重合→细粒度冲突漏判；表面特征启发式） |
 | 自动校准（无标签场景开关） | `calib_auto`（仅看模型 p(supports) 判"欠支持"→护栏式抬 supports 权重；mean_p_supports<0.28 才启用；有 gold 则报前后 macroF1） |
 
-共计 **95 个工具模块**、**925 项单元测试**、**37 篇 docs**。全部纯离线、无外部依赖（核心路径），HTML 报告单文件内联 SVG、只含聚合数值不含原文。随包真实样例的**一键命令→实测数值→研究出处**见 `docs/REPRODUCIBLE_RESULTS.md`。
+共计 **96 个工具模块**、**928 项单元测试**、**37 篇 docs**。全部纯离线、无外部依赖（核心路径），HTML 报告单文件内联 SVG、只含聚合数值不含原文。随包真实样例的**一键命令→实测数值→研究出处**见 `docs/REPRODUCIBLE_RESULTS.md`。
 
 ## 安装
 - 本地 wheel（私有包，不发布公有 PyPI）：
   ```
-  pip install yuejian_eval-0.5.64-py3-none-any.whl
+  pip install yuejian_eval-0.5.65-py3-none-any.whl
   ```
 - 或源码树直接用 `PYTHONPATH` 指向仓库根（`python -m yuejian_tools.<tool>`）。
 

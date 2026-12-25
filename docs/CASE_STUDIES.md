@@ -824,3 +824,12 @@ python -m yuejian_tools.service_pipeline --config c.json --sweep
 \python -m yuejian_tools.knob_audit --set n05|examples/data/n05_ref_eval.jsonl|examples/data/n05_ref_probs_s17.jsonl --down-insufficient 0.5
 \
 边界：后处理旋钮、**非模型能力**；阈值启发式需逐语料校验。依据 r488。
+
+## §39 审计可视化（results_dashboard）
+
+把机器审计 JSON 渲染成**单张自包含 HTML**：每集每类 F1 前后横条、macro Δ、无伤害/有类下跌徽标。无 JS、无外部资源，可直接随参赛材料打开。
+
+\python -m yuejian_tools.knob_audit --set n05|examples/data/n05_ref_eval.jsonl|examples/data/n05_ref_probs_s17.jsonl --down-insufficient 0.5 --out a.json
+python -m yuejian_tools.results_dashboard --in a.json --out dash.html
+\
+实例：6 集(dev2×3+n05×3) 审计 → 12KB 自包含 HTML，均值 +1.29pp、无伤害。
