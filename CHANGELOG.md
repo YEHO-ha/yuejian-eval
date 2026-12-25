@@ -4,6 +4,7 @@ All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
 ## 0.5.37 - 2026-12-25
 - **Fail-closed egress fix — `api_backend.py` real network now requires explicit `G_REMOTE` authorization.** Previously a run without `--dry-run` POSTed to the configured `base_url` with no authorization check, i.e. "unauthorized ⇒ zero external calls" was not actually enforced. Now `predict()` **raises `PermissionError` before any request** unless `G_REMOTE` is an affirmative value (`1/true/yes/on/authorized`); the CLI prints `g_remote_not_authorized` and **exits 3 with nothing sent**; `--dry-run` and test-injected openers (no real egress) always work. 3 new unit tests (fail-closed no-network, CLI exit 3, dry-run unaffected); `test_api_backend` 12 OK.
+- **sdist published and install-verified.** `yuejian_eval-0.5.37.tar.gz` (748,494 B, sha256 `7d6e58598fdf007827bd5bf5a36d6d0ccfbb6f24a7bc2da1dbeb51d215a82fae`) built via the setuptools PEP 517 backend; `pip install --no-index --no-deps --no-build-isolation --target <t> <sdist>` succeeds offline and `python -m yuejian_eval --version` → 0.5.37. Wheel **and** sdist now buildable/installable at the same version.
 - **Cross-platform user-flow receipt (Linux).** The W04 real user-operation receipt (`scripts/w04_user_receipt.py`) re-run on the **installed wheel under Linux** (`/usr/bin/python3`, neutral cwd, `PYTHONPATH=target`): all checks green, span F1 `.8676` / stress acc `.9286` identical to Windows. Receipt `scripts/w04_receipt_linux.json`.
 
 ## 0.5.36 - 2026-12-25

@@ -2,6 +2,23 @@
 
 一行一件实物；只记录**真实构建并实际验证过**的产物。回执文件在 `dist/`（不入库，SHA 见下）。
 
+## 0.5.37 — 2026-12-25（fail-closed 出网闸 + Linux 用户回执 + sdist）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.5.37（`yuejian_eval` / `local_backend` / `span_backend` 一致） |
+| 单元测试 | **790 passed**（Windows CPython 3.12） |
+| verify_install | **ok=true（12 步 CLI 全过）** |
+| wheel | `yuejian_eval-0.5.37-py3-none-any.whl`，780,751 B |
+| wheel SHA256 | `c5ed68d5c52bc8b536c7e7da6ae5f93b5488ce68fd08e3fc884ab1305ea9ba4e` |
+| sdist | `yuejian_eval-0.5.37.tar.gz`，748,494 B |
+| sdist SHA256 | `7d6e58598fdf007827bd5bf5a36d6d0ccfbb6f24a7bc2da1dbeb51d215a82fae` |
+| sdist 安装 | `pip install --no-index --no-deps --no-build-isolation --target <t> <sdist>` → Successfully installed 0.5.37；`python -m yuejian_eval --version` → 0.5.37 |
+| Linux 用户回执 | `scripts/w04_user_receipt.py`（装好 wheel、中性 cwd、PYTHONPATH=target）RC=0，checks 全 true，spanF1 .8676 / stress .9286（与 Windows 一致）；回执 `scripts/w04_receipt_linux.json` |
+
+### 修复的真实缺陷
+- `tools/api_backend.py` 非 `--dry-run` 直接对 `base_url` 发 POST，**无授权校验**（"未授权⇒零外发"未落实）。新增 `G_REMOTE` **fail-closed 闸**：发请求前校验，缺失即 `PermissionError` / CLI 退出码 3 / 零请求；`--dry-run` 与测试注入 opener 不受影响。3 新单测。
+
 ## 0.3.7 — 2026-12-22（W01 打包修复 + 首次 Linux 验证）
 
 | 项 | 值 |
