@@ -63,6 +63,19 @@ class TestExternalSelector(unittest.TestCase):
         self.assertIn("sel:rerankX", doc)          # extra series rendered in legend/svg
         self.assertIn("外部选择器", doc)            # verdict/extra note present
 
+    def test_selector_summary_and_render(self):
+        rel = R.synthetic_demo(n=8, seed=1, n_distract=3)
+        table = {str(r["id"]): [R.coverage(r["claim"], c["text"]) for c in r["candidates"]] for r in rel}
+        rep = ssj.build_report(rel, None, [1, 2, 4], rel_selectors=[("rr", table)])
+        s = ssj.selector_summary(rep)
+        self.assertEqual(s["K"], 4)
+        self.assertEqual(len(s["rows"]), 2)                 # coverage + rr
+        self.assertEqual(s["rows"][0]["selector"], "coverage")
+        # injected == coverage => gain over coverage must be ~0
+        self.assertAlmostEqual(s["rows"][1]["gain_vs_coverage"], 0.0, places=4)
+        doc = ssj.render_html(rep)
+        self.assertIn("选择器对比小结", doc)
+
 
 class TestCli(unittest.TestCase):
     def test_cli_demo_writes_html(self):

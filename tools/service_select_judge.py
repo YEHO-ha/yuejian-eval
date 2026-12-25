@@ -78,6 +78,43 @@ def _meta(task, report):
     return base
 
 
+def selector_summary(report):
+    """Per-selector comparison at Kmax for the relation task: selacc, sel, and gain over coverage."""
+    rel = report["tasks"].get("relation")
+    if not rel:
+        return None
+    Kmax = str(report["K"][-1])
+    ck = rel.get("curve", {}).get(Kmax, {})
+    base_cov = ck.get("selector_acc")
+    rows = [{"selector": "coverage", "selacc": ck.get("selector_acc"), "sel": ck.get("selected"),
+             "gain_vs_coverage": 0.0 if ck.get("selector_acc") is not None else None}]
+    for n in report.get("rel_extra") or []:
+        sa = ck.get("ext_selacc_" + n)
+        se = ck.get("ext_sel_" + n)
+        gain = round(sa - base_cov, 4) if (sa is not None and base_cov is not None) else None
+        rows.append({"selector": n, "selacc": sa, "sel": se, "gain_vs_coverage": gain})
+    return {"K": int(Kmax), "oracle": ck.get("oracle"), "all_mean": ck.get("all_mean"), "rows": rows}
+
+
+def _summary_html(report):
+    s = selector_summary(report)
+    if not s or len(s["rows"]) < 2:
+        return ""
+    best = max((r["selacc"] for r in s["rows"] if r.get("selacc") is not None), default=None)
+    body = []
+    for r in s["rows"]:
+        g = r.get("gain_vs_coverage")
+        gt = "" if g is None else ("+%.4f" % g if g > 0 else "%.4f" % g)
+        mark = " <b>(best)</b>" if (best is not None and r.get("selacc") == best) else ""
+        body.append("<tr><td>%s</td><td>%s</td><td>%s</td><td>%s%s</td></tr>" % (
+            r["selector"], r.get("selacc"), r.get("sel"), gt, mark))
+    return ("<h3>选择器对比小结（K=%d）</h3><table border='1' cellspacing='0' cellpadding='4' "
+            "style='border-collapse:collapse;font-family:monospace'><thead><tr><th>选择器</th>"
+            "<th>selector_acc</th><th>selected_acc</th><th>Δselacc vs coverage</th></tr></thead><tbody>%s"
+            "</tbody></table><p style='font-size:12px;color:#555'>oracle=%s，all_mean=%s。</p>" % (
+                s["K"], "".join(body), s["oracle"], s["all_mean"]))
+
+
 def build_report(rel_rows=None, span_rows=None, K_list=(1, 2, 3, 4, 5), rel_selectors=None):
     """rel_selectors: optional list of (name, {id: [scores...]}) external relation selectors."""
     K_list = list(K_list)
@@ -172,15 +209,16 @@ def render_html(report):
             es = ck.get("ext_selacc_" + n)
             if es is not None:
                 verdict += "；外部选择器 %s selacc=%s" % (n, es)
+        summ = _summary_html(report) if task == "relation" else ""
         rows_html.append(
-            "<section><h2>%s</h2><p>%s</p>%s<table border='1' cellspacing='0' cellpadding='4' "
+            "<section><h2>%s</h2>%s<p>%s</p>%s<table border='1' cellspacing='0' cellpadding='4' "
             "style='border-collapse:collapse;font-family:monospace'>%s<thead><tr><th>用K条证据</th>%s</tr></thead>"
             "<tbody>%s</tbody></table><p style='font-size:13px'>%s</p></section>" % (
-                meta["title"], _legend(meta), _svg_curve(meta, curve, K_list), "", th, "".join(body), verdict))
+                meta["title"], summ, _legend(meta), _svg_curve(meta, curve, K_list), "", th, "".join(body), verdict))
     extra_note = ""
     if report.get("rel_extra"):
         extra_note = ("外部关系选择器（%s）经工作台 model-adapter 注入，与训练无关覆盖度基线并列，"
-                      "用于展示真实训练重排器（RERANKER2_20261225）的选择收益。" % ", ".join(report["rel_extra"]))
+                      "用于展示训练型重排器（如 v2 逐点 RERANKER2 / listwise LISTWISE）的选择收益。" % ", ".join(report["rel_extra"]))
     return ("<!DOCTYPE html>\n<html lang='zh'><head><meta charset='utf-8'>"
             "<title>YueJian · 选择→判断/定位 两阶段服务评估</title></head><body "
             "style='font-family:sans-serif;max-width:900px;margin:24px auto;color:#222'>"
@@ -225,6 +263,9 @@ def main(argv=None):
                 table[str(o.get("id"))] = [float(x) for x in (o.get("scores") or [])]
             rel_selectors.append((name.strip(), table))
     rep = build_report(rel_rows, span_rows, K_list, rel_selectors=rel_selectors)
+    summ = selector_summary(rep)
+    if summ is not None:
+        rep["selector_summary"] = summ
     html_doc = render_html(rep)
     if args.out:
         with open(args.out, "w", encoding="utf-8") as f:

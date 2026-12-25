@@ -2,6 +2,10 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.47 - 2026-12-26
+- **`tools/service_select_judge.py` 增加"选择器对比小结"**：在 K=Kmax 处给出每个选择器（coverage 基线 + 所有注入的外部选择器）的 `selector_acc`、`selected_acc` 及 **Δselacc vs coverage**，标注 best，渲染到 HTML 并把 `selector_summary` 写入 `--json_out`。这样多选择器（如 v2 逐点 vs listwise）一眼可见相对增益，`--rel_scores` 支持重复注入多臂。向后兼容（无外部选择器时小结不出）。
+- 集成 r419 **listwise 重排器（LISTWISE_20261226，有效）** 作为新选择臂：真实分数经工作台生成对比 HTML（coverage vs v2 vs listwise vs oracle）。扩展 `test_service_select_judge.py`（小结结构 + Δ=0 正确 + HTML 含小结）；全量单测 **841 通过**。
+
 ## 0.5.46 - 2026-12-25
 - **`tools/service_select_judge.py` 扩展：可选外部选择器 arm（模型适配 → 可视化）**。新增 `--rel_scores name=path.jsonl`（可重复，`{id,scores[]}` 每候选分数），把**任意外部关系选择器**（如训练 cross-encoder 重排器 RERANKER2_20261225）作为额外曲线/列，与训练无关覆盖度基线、oracle、all_mean 并排渲染在同一离线 HTML（内联 SVG，无外部依赖）。外部选择用 `rerank_select.evaluate` 同口径计算；图仍只含曲线数值、不含原文。这样"训练重排器→适配层→服务可视化"闭环，可直接作演示/参赛材料。
 - 扩展 `test_service_select_judge.py`（新增外部选择器=覆盖度时逐值相等 + 渲染含 `sel:` 系列），全量单测 **840 通过**。CLI：`python tools/service_select_judge.py --rel_dump rel.jsonl --rel_scores rerank2=s.jsonl --out cmp.html`。
