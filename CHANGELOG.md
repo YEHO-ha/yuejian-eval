@@ -2,6 +2,11 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.54 - 2026-12-26
+- **`cross_model_agree` 增 `--target NAME` 误差分解**：把目标模型的误判（相对 assumed 标签）拆成【候选标签噪声】（≥`--consensus-min`（默认 2）个其它模型也判非标签 ⇒ 该对其实相关、标签本身错）与【真误差/目标特异】（附和的其他模型不足）。输出 `decomposition`：整体 + 按噪声桶的 `target_fp / label_noise_fp / genuine_fp / label_noise_share_of_fp / genuine_rate`。
+- 随包真实数据复现研究 r458：`--target g25` → 整体 27 FP = **17 标签噪声 + 10 真误差**（噪声占 63.0%，真误差率 4.67%）；干净桶 3 FP 全为真误差（0 噪声），高重叠桶 24 = 17 噪声 + 7 真误差。
+- `test_cross_model_agree.py` +2 述（合成分解 + 真实数据分解）；全量 **892 通过**。
+
 ## 0.5.53 - 2026-12-26
 - **新增 `tools/cross_model_agree.py`：多模型鲁棒性 + 一致性筛查（区分"模型误差"与"候选标签噪声"）**。给定一份构造候选集（每项含 assumed 标签 + 噪声代理如 char_jaccard）与多个模型在同一批上的 argmax 概率，报告**每个模型整体/分桶误判率**，以及**跨模型一致性**（任一/≥2/全部模型判"非 assumed"的条数与比例）。若多模型一致判"非不足"，则更可能是候选本身相关（标签噪声）而非模型弱。纯 stdlib、导入不拉 torch；`_NOT_gold=true`（鲁棒性筛查、非金标）。CLI：`python -m yuejian_tools.cross_model_agree screen --cands c.jsonl --probs g25=p1.jsonl --probs g22=p2.jsonl [--label-key --noise-key --thresholds --out]`。
 - 随包真实数据回收：`examples/data/{cm_cands.jsonl,cm_probs_g25.jsonl,cm_probs_g22.jsonl,cm_probs_g18b.jsonl}`（214 自然粤语 insufficient 候选 + 3 模型概率）→ 复现研究 r453：干净桶(≤0.10) g25/g22/g18b 误判 3/0/0；高重叠桶(>0.10) **≥2 模型一致判"非不足" 30/89、三模型全一致 17/89**、干净桶 ≥2 一致 0（回归测锁死）。

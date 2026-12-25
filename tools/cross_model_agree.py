@@ -141,7 +141,53 @@ def agreement(cands, per_model_preds, label_key="assumed_relation", noise_key="c
     return res
 
 
-def screen(cands, model_probs, label_key="assumed_relation", noise_key="char_jaccard", thresholds=(0.10,)):
+def _decompose(cands, preds, target, label_key="assumed_relation", noise_key="char_jaccard",
+               thresholds=(0.10,), consensus_min=2):
+    """Split target model's FPs into label-noise (>=consensus_min OTHER models say non-label)
+    vs genuine/target-specific (fewer others agree)."""
+    names = list(preds.keys())
+    others = [n for n in names if n != target]
+    if target not in preds:
+        return None
+    n = len(cands)
+    tp = preds[target]
+
+    def is_fp(i):
+        label = cands[i].get(label_key, cands[i].get("gold"))
+        return label is not None and tp[i][0] != label
+
+    def others_nonlabel(i):
+        c = 0
+        for nm in others:
+            label = cands[i].get(label_key, cands[i].get("gold"))
+            if label is not None and preds[nm][i][0] != label:
+                c += 1
+        return c
+
+    def summarize(idx):
+        fp = [i for i in idx if is_fp(i)]
+        noise = [i for i in fp if others_nonlabel(i) >= consensus_min]
+        genuine = [i for i in fp if others_nonlabel(i) < consensus_min]
+        m = len(idx)
+        return {"n": m, "target_fp": len(fp),
+                "label_noise_fp": len(noise), "genuine_fp": len(genuine),
+                "label_noise_share_of_fp": round(len(noise) / len(fp), 4) if fp else None,
+                "genuine_rate": round(len(genuine) / m, 4) if m else None}
+
+    res = {"target": target, "consensus_min": consensus_min,
+           "assumption": "if >=%d other models judge an item non-<label>, treat target FP as candidate label noise" % consensus_min,
+           "overall": summarize(list(range(n))), "by_noise": {}}
+    if noise_key:
+        buckets = {}
+        for i, c in enumerate(cands):
+            if noise_key in c:
+                buckets.setdefault(_bucket_of(c[noise_key], thresholds), []).append(i)
+        res["by_noise"] = {b: summarize(idx) for b, idx in buckets.items()}
+    return res
+
+
+def screen(cands, model_probs, label_key="assumed_relation", noise_key="char_jaccard", thresholds=(0.10,),
+           target=None, consensus_min=2):
     """model_probs: dict name -> list-of-probs-rows."""
     preds = {}
     pm = {}
@@ -149,7 +195,7 @@ def screen(cands, model_probs, label_key="assumed_relation", noise_key="char_jac
         pr = _predictions(cands, rows)
         preds[name] = pr
         pm[name] = per_model(cands, pr, label_key=label_key, noise_key=noise_key, thresholds=thresholds)
-    return {
+    rep = {
         "n": len(cands),
         "models": list(model_probs.keys()),
         "per_model": pm,
@@ -157,6 +203,11 @@ def screen(cands, model_probs, label_key="assumed_relation", noise_key="char_jac
         "_NOT_gold": True,
         "note": "constructed candidates, ASSUMED labels -> multi-model robustness/agreement screen only, not a gold eval",
     }
+    if target:
+        rep["decomposition"] = _decompose(cands, preds, target, label_key=label_key,
+                                          noise_key=noise_key, thresholds=thresholds,
+                                          consensus_min=consensus_min)
+    return rep
 
 
 def main(argv=None):
@@ -169,6 +220,8 @@ def main(argv=None):
     s.add_argument("--label-key", default="assumed_relation")
     s.add_argument("--noise-key", default="char_jaccard")
     s.add_argument("--thresholds", default="0.10")
+    s.add_argument("--target", default=None, help="decompose this model's FPs into label-noise vs genuine")
+    s.add_argument("--consensus-min", type=int, default=2, help=">=N other models agree => label noise")
     s.add_argument("--out", default=None)
     a = ap.parse_args(argv)
     if a.cmd == "screen":
@@ -180,7 +233,8 @@ def main(argv=None):
             model_probs[name] = _load(path)
         th = tuple(float(x) for x in str(a.thresholds).split(",") if x.strip())
         rep = screen(_load(a.cands), model_probs, label_key=a.label_key,
-                     noise_key=a.noise_key or None, thresholds=th)
+                     noise_key=a.noise_key or None, thresholds=th,
+                     target=a.target, consensus_min=a.consensus_min)
         if a.out:
             json.dump(rep, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
         print(json.dumps(rep, ensure_ascii=False))

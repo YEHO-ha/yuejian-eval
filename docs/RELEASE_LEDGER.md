@@ -2,6 +2,21 @@
 
 一行一件实物；只记录**真实构建并实际验证过**的产物。回执文件在 `dist/`（不入库，SHA 见下）。
 
+## 0.5.54 — 2026-12-26（cross_model_agree 增 --target 误差分解）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.5.54（四文件 `__version__` 一致） |
+| 单元测试 | **892 passed** |
+| verify_install | **ok=true（12 步全过）** |
+| wheel | `yuejian_eval-0.5.54-py3-none-any.whl`，825,402 B |
+| wheel SHA256 | `deb5c92ffa5535cd107872d5e19fc253eb9f627137d418d9dc5a7a961ed5a527` |
+
+### 本版内容
+- `cross_model_agree screen` 增 `--target NAME`（+`--consensus-min`，默认 2）：把目标模型误判拆成【标签噪声】（≥N 其它模型也判非标签 ⇒ 该对其实相关）与【真误差/目标特异】；输出 `decomposition`（整体 + 按噪声桶的 target_fp/label_noise_fp/genuine_fp/label_noise_share_of_fp/genuine_rate）。
+- 随包真实数据复现研究 r458：`--target g25` → 整体 27 FP = **17 标签噪声 + 10 真误差**（噪声占 63.0%、真误差率 4.67%）；干净桶 3 FP 全真误差；高重叠桶 24 = 17+7。
+- `test_cross_model_agree.py` +2 述（合成分解 + 真实数据分解）；全量 **892**。读取 utf-8-sig（BOM 容错）。
+
 ## 0.5.53 — 2026-12-26（cross_model_agree 多模型鲁棒性/一致性）
 
 | 项 | 值 |

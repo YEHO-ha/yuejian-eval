@@ -53,6 +53,28 @@ class UnitTest(unittest.TestCase):
         self.assertEqual(rep["per_model"]["M"]["fp"], 1)
         self.assertEqual(rep["per_model"]["M"]["by_noise"]["gt_0.10"]["fp"], 1)
 
+    def test_decomposition_label_noise_vs_genuine(self):
+        cands = [
+            {"id": "0", "gold": "insufficient", "char_jaccard": 0.05},  # all correct
+            {"id": "1", "gold": "insufficient", "char_jaccard": 0.50},  # A,B,C all flag -> noise
+            {"id": "2", "gold": "insufficient", "char_jaccard": 0.60},  # A,B flag only -> genuine
+        ]
+        o = ["supports", "refutes", "insufficient"]
+        A = [{"id": "0", "order": o, "probs": [0.05, 0.05, 0.90]},
+             {"id": "1", "order": o, "probs": [0.80, 0.10, 0.10]},
+             {"id": "2", "order": o, "probs": [0.80, 0.10, 0.10]}]
+        B = [{"id": "0", "order": o, "probs": [0.10, 0.10, 0.80]},
+             {"id": "1", "order": o, "probs": [0.70, 0.20, 0.10]},
+             {"id": "2", "order": o, "probs": [0.80, 0.10, 0.10]}]
+        Cm = [{"id": "0", "order": o, "probs": [0.10, 0.10, 0.80]},
+              {"id": "1", "order": o, "probs": [0.60, 0.30, 0.10]},
+              {"id": "2", "order": o, "probs": [0.10, 0.10, 0.80]}]
+        rep = cma.screen(cands, {"A": A, "B": B, "C": Cm}, thresholds=(0.10,), target="A")
+        dec = rep["decomposition"]["overall"]
+        self.assertEqual(dec["target_fp"], 2)     # items 1,2 flagged by A
+        self.assertEqual(dec["label_noise_fp"], 1)  # item1: B,C also flag (>=2)
+        self.assertEqual(dec["genuine_fp"], 1)      # item2: only B also flags (<2)
+
 
 class CliTest(unittest.TestCase):
     def test_screen_on_shipped_real_data(self):
@@ -77,6 +99,28 @@ class CliTest(unittest.TestCase):
         self.assertEqual(gt["ge2_model_fp"], 30)
         self.assertEqual(gt["all_model_fp"], 17)
         self.assertEqual(rep["agreement"]["by_noise"]["le_0.10"]["ge2_model_fp"], 0)
+
+    def test_decomposition_on_shipped_real_data(self):
+        d = tempfile.mkdtemp()
+        op = os.path.join(d, "r.json")
+        r = subprocess.run([sys.executable, TOOL, "screen",
+                            "--cands", os.path.join(DATA, "cm_cands.jsonl"),
+                            "--probs", "g25=" + os.path.join(DATA, "cm_probs_g25.jsonl"),
+                            "--probs", "g22=" + os.path.join(DATA, "cm_probs_g22.jsonl"),
+                            "--probs", "g18b=" + os.path.join(DATA, "cm_probs_g18b.jsonl"),
+                            "--target", "g25", "--out", op],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        rep = json.load(open(op, encoding="utf-8"))
+        dec = rep["decomposition"]
+        self.assertEqual(dec["target"], "g25")
+        # reproduces research r458 (s17 == cm_probs_g25): 27 FP = 17 label-noise + 10 genuine
+        self.assertEqual(dec["overall"]["target_fp"], 27)
+        self.assertEqual(dec["overall"]["label_noise_fp"], 17)
+        self.assertEqual(dec["overall"]["genuine_fp"], 10)
+        self.assertEqual(dec["by_noise"]["le_0.10"]["genuine_fp"], 3)
+        self.assertEqual(dec["by_noise"]["le_0.10"]["label_noise_fp"], 0)
+        self.assertEqual(dec["by_noise"]["gt_0.10"]["label_noise_fp"], 17)
 
 
 if __name__ == "__main__":

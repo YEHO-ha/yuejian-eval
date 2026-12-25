@@ -10,6 +10,7 @@
 | 2 | 构造候选鲁棒性筛查 | `python -m yuejian_tools.robust_screen screen --cands examples/data/s2_cands_110.jsonl --probs examples/data/s2_g25_probs.jsonl --thresholds 0.10` | 整体误判率 **0.2091**（23/110）；干净桶(≤0.10,n=55) FP **0.0182**（1/55） | G1-S2（r448） |
 | 3 | 服务闸门安全 | 同上 + `--gate-conf 0.90 --gate-margin 0.00` | 干净桶覆盖 **92.7%（51/55）**、接受集错误 **0.0%**；整体接受集错误 7.46% | G1-S2 闸门（r451） |
 | 4 | 多模型一致性（标签噪声 vs 模型误差） | `python -m yuejian_tools.cross_model_agree screen --cands examples/data/cm_cands.jsonl --probs g25=examples/data/cm_probs_g25.jsonl --probs g22=examples/data/cm_probs_g22.jsonl --probs g18b=examples/data/cm_probs_g18b.jsonl --thresholds 0.10` | 干净桶(≤0.10,n=125) 三模型误判 **3/0/0**；高重叠桶(n=89) **≥2 模型一致 30/89、三模型全一致 17/89**；干净桶 ≥2 一致 **0** | G1-S2 跨模型（r453） |
+| 4b | 误差分解：标签噪声 vs 真误差 | 上条 + `--target g25` | g25 整体 27 FP = **17 标签噪声 + 10 真误差**（噪声占 63.0%，真误差率 4.67%）；干净桶 3 FP 全真误差、0 噪声；高重叠桶 24 = 17 噪声 + 7 真误差 | G1-S2 误差分解（r458） |
 | 5 | 三 seed 数值稳健性（数值结果，需服务器权重，不随包） | `eval_probs.py g25s4500_s{17,29,43} pos s2_cands_v2.jsonl` | 干净桶 FP **0.024 ± 0.000**（三 seed 均 3/125）；闸门干净桶覆盖 **0.9467 ± 0.0075**、接受集错误 0% | G1-S2 3-seed（r455） |
 
 ## 一键离线 demo（合成数据，机制演示）
