@@ -2,6 +2,10 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.48 - 2026-12-26
+- **新增 `tools/select_riskcov.py`：选择器风险-覆盖（选择性弃权）可靠性测试**。给定关系证据 dump（候选带 g25 probs + 正确性）与一个或多个外部选择器分数（`--scores name=path`，可重复），按选择器自身置信（top1−top2 分差）从高到低接受，输出**覆盖率曲线**（选择精度 / 端到端关系准确率）与**信任闸门**（达到目标精度如 .95 时的最大自动覆盖率）。离线确定、纯 stdlib、含可选离线 HTML（内联 SVG 精度曲线）。把 RISKCOVERAGE_20261226 研究（自动覆盖 50% 精度 .883）接入工作台。
+- 新增 `test_select_riskcov.py`（4 测试：100% 精度=整体、单调、错误行计、CLI demo）；全量单测 **845 通过**。CLI：`python tools/select_riskcov.py --dump d.jsonl --scores listwise=s.jsonl --out r.json --html r.html`。
+
 ## 0.5.47 - 2026-12-26
 - **`tools/service_select_judge.py` 增加"选择器对比小结"**：在 K=Kmax 处给出每个选择器（coverage 基线 + 所有注入的外部选择器）的 `selector_acc`、`selected_acc` 及 **Δselacc vs coverage**，标注 best，渲染到 HTML 并把 `selector_summary` 写入 `--json_out`。这样多选择器（如 v2 逐点 vs listwise）一眼可见相对增益，`--rel_scores` 支持重复注入多臂。向后兼容（无外部选择器时小结不出）。
 - 集成 r419 **listwise 重排器（LISTWISE_20261226，有效）** 作为新选择臂：真实分数经工作台生成对比 HTML（coverage vs v2 vs listwise vs oracle）。扩展 `test_service_select_judge.py`（小结结构 + Δ=0 正确 + HTML 含小结）；全量单测 **841 通过**。
