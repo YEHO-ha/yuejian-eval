@@ -2,6 +2,19 @@
 
 一行一件实物；只记录**真实构建并实际验证过**的产物。回执文件在 `dist/`（不入库，SHA 见下）。
 
+## 0.5.67 — 2026-12-26（knob_audit 增加闸门/服务指标）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.5.67（四文件 `__version__` 一致） |
+| 单元测试 | **930 passed** |
+| 工具数 | 96 |
+| verify_install | **ok=true（12 步全过）** |
+| wheel | `yuejian_eval-0.5.67-py3-none-any.whl` |
+
+### 本版内容
+- `knob_audit --gate-conf/--gate-margin`：每集闸门前后覆盖率/覆盖精度 + 等覆盖率精度（`matched_coverage_acc_after`/`matched_acc_delta`）+ `summary.gate.any_gate_harmful`。r493：压 insufficient 中文 dev2 闸门下有害、粤语利好——macro 无伤害≠闸门无伤害。+1 测（4）；全量 **930**。
+
 ## 0.5.66 — 2026-12-26（contamination_audit 短文本近重复护栏）
 
 | 项 | 值 |

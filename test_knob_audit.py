@@ -70,6 +70,22 @@ class Audit(unittest.TestCase):
         rep = json.loads(pr.stdout)
         self.assertEqual(rep["summary"]["n_sets"], 1)
 
+    def test_gate_metrics_when_requested(self):
+        rows, probs = _case()
+        dp, pp = _write(rows, probs)
+        rep = ka.audit([{"name": "x", "data": dp, "probs": pp}], down_insufficient=0.5,
+                       gate_conf=0.5, gate_margin=0.0)
+        s = rep["sets"][0]
+        self.assertIn("gate", s)
+        g = s["gate"]
+        for k in ("coverage_before", "coverage_after", "acc_before", "acc_after",
+                  "matched_coverage_acc_after", "matched_acc_delta"):
+            self.assertIn(k, g)
+        self.assertIn("gate", rep["summary"])
+        # no gate block when not requested
+        rep2 = ka.audit([{"name": "x", "data": dp, "probs": pp}], down_insufficient=0.5)
+        self.assertNotIn("gate", rep2["sets"][0])
+
 
 if __name__ == "__main__":
     unittest.main()
