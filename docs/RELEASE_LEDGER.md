@@ -2,6 +2,19 @@
 
 一行一件实物；只记录**真实构建并实际验证过**的产物。回执文件在 `dist/`（不入库，SHA 见下）。
 
+## 0.5.63 — 2026-12-26（可复现结果索引扩容 + 漂移守卫）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.5.63（四文件 `__version__` 一致） |
+| 单元测试 | **922 passed** |
+| verify_install | **ok=true（12 步全过）** |
+| wheel | `yuejian_eval-0.5.63-py3-none-any.whl` |
+
+### 本版内容
+- `docs/REPRODUCIBLE_RESULTS.md` 增第 7 项（calib_auto target refutes macro +0.87pp）与第 8 项（service_pipeline autocalib demo：model_acc .8621、auto 覆盖 .7931/acc .9304）；新增 `examples/service_autocalib_demo.json`。
+- `test_reproducible_results_index.py` 3 述：引用文件存在性 + 第7/8项数值锁定（防漂移）。全量 **922**。
+
 ## 0.5.62 — 2026-12-26（service_config 增 autocalib 场景块）
 
 | 项 | 值 |

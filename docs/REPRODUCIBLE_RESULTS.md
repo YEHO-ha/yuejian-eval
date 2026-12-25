@@ -14,10 +14,14 @@
 | 5 | 错误归因（目标类错误拆标签瑕疵 vs 真弱） | `python -m yuejian_tools.error_attrib diagnose --data examples/data/n05_ref_eval.jsonl --probs examples/data/n05_ref_probs_s17.jsonl --label refutes` | 145 粤语三态：acc **.8552**、macroF1 **.8474**、refutes 召回 **.6458**；refutes 桶 **正确 31 / 疑标签瑕疵 6（全→insufficient）/ 真冲突漏判 11（9→supports、2→insufficient）** | n05 refutes 诊断（r461+r462） |
 | 6 | 无标签自动校准（场景开关） | `python -m yuejian_tools.calib_auto --probs examples/data/n05_ref_probs_s17.jsonl` | mean_p_supports≈**.345 > .28 ⇒ enabled=False**（不抬权、不改已均衡集）；r468–470 在 dev2 上 w=2.5 时 held-out macroF1 +2.3pp，但对高召回集有害 ⇒ 仅欠支持集启用 | 校准触发代理（r468–r470） |
 | 5 | 三 seed 数值稳健性（数值结果，需服务器权重，不随包） | `eval_probs.py g25s4500_s{17,29,43} pos s2_cands_v2.jsonl` | 干净桶 FP **0.024 ± 0.000**（三 seed 均 3/125）；闸门干净桶覆盖 **0.9467 ± 0.0075**、接受集错误 0% | G1-S2 3-seed（r455） |
+| 7 | 任意目标类校准（护栏抬欠预测类 + 压过预测类） | `python -m yuejian_tools.calib_auto --probs examples/data/n05_ref_probs_s17.jsonl --target-class refutes --down-insufficient 0.5` | `enabled=true`（mean_p_refutes **.2387 < .28**）；macro **.8474 → .8561（+0.87pp）**、boosted 2 / down_insufficient_changed 3 | 中粤迁移·后处理旋钮（r483） |
+| 8 | 场景配置内联自动校准（部署工件） | `python -m yuejian_tools.service_pipeline --config examples/service_autocalib_demo.json` | n=145；`model_acc` **.8621**（baseline argmax .8552，压 insufficient 生效）；`auto` 覆盖 **.7931**、auto_acc **.9304**；`auto_calib.target_class=insufficient`（enabled=false=不抬欠预测类，仅压制） | autocalib 场景块（r485；依赖 r483/r472） |
+
 
 ## 一键离线 demo（合成数据，机制演示）
 - `python examples/run_demos.py` → **8/8 demos OK**（rel_evid_stress / span_evid_stress / rerank_select / service_select_judge / select_riskcov / gen_judge_eval 等，产物写 `examples/_out/`）。
 
 ## 诚实边界
 - 第 2–4 项为**构造候选、assumed 标签、非金标（`_NOT_gold=true`）**的鲁棒性/一致性筛查，测量的是"对明显不相关项的误判率与标签噪声分层"，**不是**金标评测、也不宣称粤语三态能力（自然粤语金标=0、粤三态合格=0）。
-- 上述数值与本仓单元测试一一对应（`test_gen_judge_eval` / `test_robust_screen` / `test_cross_model_agree`），改动若使数值漂移会被测试拦下。
+- 上述数值与本仓单元测试一一对应（`test_gen_judge_eval` / `test_robust_screen` / `test_cross_model_agree` / `test_reproducible_results_index`），改动若使数值漂移会被测试拦下。
+- 第 7–8 项为**后处理校准**（压过预测类 / 护栏抬欠预测类），是部署旋钮、**非模型能力**；阈值启发式、需逐语料校验；粤语三态合格=0、自然金标=0。

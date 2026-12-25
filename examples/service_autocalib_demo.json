@@ -1,0 +1,12 @@
+{
+  "scenarios": {
+    "A_yue_tristate_autocalib": {
+      "probs": "data/n05_ref_probs_s17.jsonl",
+      "mode": "argmax",
+      "conf": 0.90,
+      "margin": 0.0,
+      "autocalib": {"target": "insufficient", "down_insufficient": 0.5},
+      "title": "粤语三态(n05 s17) + 压 insufficient 自动校准"
+    }
+  }
+}
