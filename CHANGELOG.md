@@ -2,6 +2,10 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.42 - 2026-12-25
+- **新增工具 `tools/span_evid_stress.py`（字符定位级证据压力测试）**：纯 python、无第三方依赖、char-prob 注入式。给定每条 answer 的逐字符"幻觉/无据"概率 dump（schema 见模块 docstring），对 K=1..N 条证据（正确+干扰）计算三臂 char AP/best-F1：`oracle`(仅正确证据上界)、`all`(全证据逐字符取 max)、`selected`(按答案覆盖度选 top-1 passage)，并报 selector_acc。复刻研究 EVIDSTRESS_20261225 的实测：全证据混入 1 条干扰即崩(AP .529→.279)，覆盖度选择器近无损恢复(≈oracle, 选对率 .98)。CLI：`python tools/span_evid_stress.py --demo` / `--dump file.jsonl --K 1,2,3,4`。
+- 新增 `test_span_evid_stress.py`（8 例，ML-free）；全量单测增至 823。
+
 ## 0.5.41 - 2026-12-25
 - **Real fix — `span_backend.predict` no longer silently scores on EMPTY context when the sample uses `context` instead of `evidence`.** RAGTruth-style datasets put passages under `context`; the old `predict` only read `evidence`, so such a sample was run with an empty passage block and produced a *wrong* prediction with **no error** (this bit the r394 localization run). Added `context_texts(sample)` which prefers `evidence` but falls back to `context` (string or list, dict/str entries), and returns `[""]` only when neither is present (answer-only). 5 new unit tests (`test_span_backend` 26→31 OK). Backward compatible.
 
