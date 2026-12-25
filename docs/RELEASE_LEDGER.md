@@ -2,6 +2,24 @@
 
 一行一件实物；只记录**真实构建并实际验证过**的产物。回执文件在 `dist/`（不入库，SHA 见下）。
 
+## 0.5.50 — 2026-12-26（生成式判官评测 gen_judge_eval 收口：关系/选择/字符定位 + 离线基线 + 真实样例）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.5.50（`yuejian_eval` / `local_backend` / `span_backend` 一致） |
+| 单元测试 | **877 passed**（Windows CPython 3.12） |
+| verify_install | **ok=true（12 步全过；external_cli 36、backend_cli 36 coverage 1.0）** |
+| wheel | `yuejian_eval-0.5.50-py3-none-any.whl`，818,832 B |
+| wheel SHA256 | `16ec462cc950022dbc9c8da303588dce4e93d758add89f44840a1412e78c36fd` |
+| sdist | 本轮未构建（可 `python -m build --sdist`） |
+
+### 本版内容（由 0.5.49 的多次本地迭代收口为一个发布）
+- `tools/gen_judge_eval.py`：通用**生成式/任意文本预测器**判官评测，三任务 —— 关系 `macroF1`、证据选择 `selector_acc`（候选洗牌去偏）、字符定位 `char-P/R/F1`（quote→字符偏移，`无误`→空、漏计不伪造）。纯 stdlib 核心、模型经 `predict_fn` 注入、`make_hf_predictor` 懒加载。失败/空/不可解析=计错。
+- **内联 SVG HTML 报告**（`--html`）：relation 每类 F1 条+3×3 混淆矩阵；select/span 条形图；只含数值不含原文。
+- **内置 difflib 离线基线**（`--task span --baseline difflib`，无需模型/GPU）+ 随包真实粤语样例 `examples/data/span_valslice_150.jsonl`（150 抽样，金标 106）→ 复现 char-F1≈**0.3325**（回归测锁死）。
+- 接入一键 demo（八个 demo 全离线）；`examples/README` 补真实数据/基线用法。
+- 注：wheel 含时间戳，同源码两次构建 SHA 不同（verify_install 自建 wheel SHA 为 `7c9ad90a…`），均属本版等价产物。
+
 ## 0.5.38 — 2026-12-25（paired_test 统计严谨性：MDE + 非等效声明）
 
 | 项 | 值 |

@@ -13,13 +13,14 @@
 | 数据审计 | `audit_data`、`pair_audit`、`contamination_audit`、`abstain_audit` |
 | 校准 / 路由 / 服务 | `span_calib`、`quality_route`、`rule_select`、`service_pipeline`、`service_config` |
 | 离线报告 / 可视化 | `report_html`、`compose`、`service_select_judge`（内联 SVG HTML） |
+| 生成式模型/多模型评测 | `gen_judge_eval`（关系 macroF1 / 证据选择 selector_acc / 字符定位 char-PRF 三任务；内置 difflib 离线基线 + 随包真实粤语样例；内联 SVG HTML） |
 
-共计 **88 个工具模块**、**845 项单元测试**、**36 篇 docs**。全部纯离线、无外部依赖（核心路径），HTML 报告单文件内联 SVG、只含聚合数值不含原文。
+共计 **89 个工具模块**、**877 项单元测试**、**36 篇 docs**。全部纯离线、无外部依赖（核心路径），HTML 报告单文件内联 SVG、只含聚合数值不含原文。
 
 ## 安装
 - 本地 wheel（私有包，不发布公有 PyPI）：
   ```
-  pip install yuejian_eval-0.5.49-py3-none-any.whl
+  pip install yuejian_eval-0.5.50-py3-none-any.whl
   ```
 - 或源码树直接用 `PYTHONPATH` 指向仓库根（`python -m yuejian_tools.<tool>`）。
 
@@ -28,11 +29,12 @@
 ```
 python examples/run_demos.py     # 或 examples/run_demos.ps1 / .sh
 ```
-产出到 `examples/_out/`：两份压力曲线 JSON + 两份内联 SVG HTML（服务选择-判断、风险-覆盖弃权）。
+产出到 `examples/_out/`：8 个 demo（两份压力曲线 + 服务选择-判断/风险-覆盖弃权/生成式判官关系-选择-定位 的内联 SVG HTML + JSON）。
 
 ## 与粤鉴AI科研的衔接（已接入的有效插件）
 - 选择器风险-覆盖弃权（`select_riskcov`）= 研究 RISKCOVERAGE_20261226 的工程化。
 - 多选择器 3 臂对比（`service_select_judge --rel_scores`）= 研究 v2/listwise 重排器的对比可视化。
+- 生成式判官评测（`gen_judge_eval`）= QMAX-02 研究（Qwen3-8B vs 域内小专模：关系/选择/长证据/字符定位）的工程化；字符定位的 char-PRF 与内置 difflib 基线、随包真实粤语样例即该研究的可复现成品。
 
 ## 边界与口径（诚实声明）
 - 软件为**私有本地**版本（不 push 公有仓库）。

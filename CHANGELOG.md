@@ -2,7 +2,7 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
-## 0.5.49 - 2026-12-26
+## 0.5.50 - 2026-12-26
 - **新增 `tools/gen_judge_eval.py`：通用生成式 LLM / 任意文本预测器的证据判别评测**，填工作台"多模型/API"缺口（既有工具只覆盖 encoder 选择器）。给定带标签集，跑判官并报告 **关系 macro-F1**（supports/refutes/insufficient，含 per-class recall、gold 分布）或 **证据选择 selector_acc**（候选确定性洗牌去位置偏置）。设计铁律同全仓：模块导入**不拉 torch**（核心纯 stdlib，模型经 `predict_fn` 注入）；`make_hf_predictor` 为可选懒加载后端（AutoModelForCausalLM，关 thinking）；**失败/空/不可解析=计错、绝不静默当对**。CLI：`python -m yuejian_tools.gen_judge_eval --self-test` / `--demo --task relation|select` / `--task relation|select --data d.jsonl --model DIR --out r.json`。
 - 新增 `test_gen_judge_eval.py`（28 述：norm_label/parse_pick/macro_f1 完美与全错与部分已知、prompt 构建、HF 懒加载、evaluate 的 raising/empty 计错、select 正确/错位/不可解析、span char_span_prf/locate/parse/merge/evaluate+raising、difflib 基线、随包真实数据复现 .3325、CLI self-test/demo/缺参返回 2/离线 baseline、HTML 报告 relation/select/span/CLI 写文件）；全量单测 **877 通过**。
 - **接入一键 demo**：`examples/run_demos.py` 增 `gen_judge_eval --demo --task relation|select|span` 三行（模拟预测器，离线，含 `--html`），`examples/README.md` 升为八个核心 Demo 并补真实数据用法，`test_showcase_docs.py` 的 `DEMO_TOOLS` 纳入 `gen_judge_eval`。
