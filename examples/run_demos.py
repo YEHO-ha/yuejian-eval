@@ -20,6 +20,7 @@ JOBS = [
     ("yuejian_tools.select_riskcov", ["--demo"], "riskcov.json", "riskcov.html", "--html"),
     ("yuejian_tools.gen_judge_eval", ["--demo", "--task", "relation"], "gen_judge_rel.json", "gen_judge_rel.html", "--html"),
     ("yuejian_tools.gen_judge_eval", ["--demo", "--task", "select"], "gen_judge_sel.json", "gen_judge_sel.html", "--html"),
+    ("yuejian_tools.gen_judge_eval", ["--demo", "--task", "span"], "gen_judge_span.json", "gen_judge_span.html", "--html"),
 ]
 
 

@@ -151,6 +151,50 @@ class CliTest(unittest.TestCase):
         self.assertEqual(json.load(open(op, encoding="utf-8"))["report"]["macroF1"], 1.0)
 
 
+class SpanTest(unittest.TestCase):
+    def test_char_span_prf(self):
+        self.assertEqual(gj.char_span_prf([[2, 5]], [[2, 5]], 10)["F1"], 1.0)
+        r = gj.char_span_prf([[2, 5]], [[3, 5]], 10)
+        self.assertEqual(r["P"], 1.0)
+        self.assertEqual(r["fn"], 1)
+        self.assertEqual(gj.char_span_prf([], [], 10)["F1"], 1.0)
+        self.assertEqual(gj.char_span_prf([[1, 3]], [], 10)["F1"], 0.0)
+
+    def test_locate_parse_merge(self):
+        self.assertEqual(gj.locate_quote("abcdabcd", "bc"), [(1, 3), (5, 7)])
+        self.assertEqual(gj.locate_quote("abc", "zz"), [])
+        ans = "2021年人口约960万"
+        self.assertEqual(gj.parse_span_output("无误", ans), [])
+        i0 = ans.find("960万")
+        self.assertEqual(gj.parse_span_output("960万", ans), [(i0, i0 + len("960万"))])
+        self.assertEqual(gj.merge_spans([(1, 3), (2, 5), (8, 9)]), [(1, 5), (8, 9)])
+
+    def test_evaluate_span_and_raise(self):
+        recs = [{"id": "a", "answer": "xy12", "context": ["xy12"], "gold_spans": [[2, 4]]},
+                {"id": "b", "answer": "noerr", "context": ["noerr"], "gold_spans": []}]
+        rep = gj.evaluate_span(recs, lambda p: ("12" if "xy12" in p else "无误"))["report"]
+        self.assertEqual(rep["char_F1"], 1.0)
+        self.assertEqual(rep["failures"], 0)
+        self.assertEqual(rep["rows_with_gold"], 1)
+
+        def boom(p):
+            raise RuntimeError("x")
+        rep = gj.evaluate_span(recs, boom)["report"]
+        self.assertEqual(rep["failures"], 2)
+        self.assertEqual(rep["char_F1"], 0.0)
+
+    def test_cli_demo_span_html(self):
+        d = tempfile.mkdtemp()
+        hp = os.path.join(d, "sp.html")
+        r = subprocess.run([sys.executable, os.path.join(HERE, "tools", "gen_judge_eval.py"),
+                            "--demo", "--task", "span", "--html", hp],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        html = open(hp, encoding="utf-8").read()
+        self.assertIn("<svg", html)
+        self.assertIn("span localization", html)
+
+
 class HtmlReportTest(unittest.TestCase):
     def test_render_relation_html(self):
         preds = [{"gold": "supports", "pred": "supports"},

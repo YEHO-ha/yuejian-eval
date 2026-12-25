@@ -24,12 +24,15 @@ Data schemas (JSONL / JSON list)
   relation: {"id","claim","evidence","gold" in {supports,refutes,insufficient}}
   select:   {"id","claim","gold","candidates":[{"text","correct":true/false}, ...]}
             (candidate order is SHUFFLED deterministically before judging, to remove position bias)
+  span:     {"id","answer","context":[...] or "...","gold_spans":[[start,end],...]}
+            (char offsets into `answer`; the judge must quote the unsupported fragments verbatim)
 
 CLI:
   python -m yuejian_tools.gen_judge_eval --self-test
   python -m yuejian_tools.gen_judge_eval --task relation --data d.jsonl --model /path/qwen3-8b --out r.json
   python -m yuejian_tools.gen_judge_eval --task select   --data s.jsonl --model /path/qwen3-8b --out r.json
-  python -m yuejian_tools.gen_judge_eval --demo --task relation
+  python -m yuejian_tools.gen_judge_eval --task span     --data p.jsonl --model /path/qwen3-8b --out r.json
+  python -m yuejian_tools.gen_judge_eval --demo --task relation|select|span
 """
 import argparse
 import json
@@ -199,6 +202,157 @@ def evaluate_select(records, predict_fn, shuffle=True, limit=None):
     return {"report": rep, "preds": preds}
 
 
+# ----------------------------- span (char localization) -----------------------------
+def _chars_of(spans):
+    s = set()
+    for sp in spans or []:
+        try:
+            a, b = int(sp[0]), int(sp[1])
+        except Exception:
+            continue
+        for i in range(max(0, a), max(0, b)):
+            s.add(i)
+    return s
+
+
+def char_span_prf(gold_spans, pred_spans, n_chars):
+    """Char-level P/R/F1 between two span sets (offsets into a shared text of n_chars)."""
+    g = _chars_of(gold_spans)
+    p = _chars_of(pred_spans)
+    tp = len(g & p)
+    fp = len(p - g)
+    fn = len(g - p)
+    if tp + fp + fn == 0:  # nothing to find, nothing predicted -> perfect no-error
+        P = R = F1 = 1.0
+    else:
+        P = tp / (tp + fp) if (tp + fp) else 0.0
+        R = tp / (tp + fn) if (tp + fn) else 0.0
+        F1 = 2 * P * R / (P + R) if (P + R) else 0.0
+    return {"tp": tp, "fp": fp, "fn": fn, "P": P, "R": R, "F1": F1}
+
+
+def merge_spans(spans):
+    if not spans:
+        return []
+    spans = sorted((int(a), int(b)) for a, b in spans)
+    out = [[spans[0][0], spans[0][1]]]
+    for a, b in spans[1:]:
+        if a <= out[-1][1]:
+            out[-1][1] = max(out[-1][1], b)
+        else:
+            out.append([a, b])
+    return [(a, b) for a, b in out]
+
+
+def locate_quote(text, quote):
+    """All non-overlapping [start,end) occurrences of quote inside text (after light quote-stripping)."""
+    text = str(text or "")
+    q = str(quote or "").strip().strip('"').strip("\u201c\u201d").strip("'").strip()
+    out = []
+    if not q:
+        return out
+    start = 0
+    while True:
+        i = text.find(q, start)
+        if i < 0:
+            break
+        out.append((i, i + len(q)))
+        start = i + len(q)
+        if len(out) >= 20:
+            break
+    return out
+
+
+def parse_span_output(text, answer):
+    """Parse a generative reply into predicted char spans (offsets into `answer`).
+
+    No-error markers -> []; otherwise each |/;/newline segment is treated as a quoted fragment and
+    located verbatim in `answer`. Segments not found verbatim contribute nothing (missed, not faked).
+    """
+    t = str(text or "").strip()
+    if not t:
+        return []
+    multi = bool(re.search(r"[|\uff5c;\uff1b\n]", t))
+    if not multi and re.search(r"无误|无错|无异常|沒有|没有|無需|^none$|no error|all correct", t, re.I):
+        return []
+    segs = re.split(r"[|\uff5c;\uff1b\n]+", t)
+    spans = []
+    for seg in segs:
+        seg = seg.strip()
+        if not seg:
+            continue
+        # drop a leading "标签：" if present
+        if "\uff1a" in seg or ":" in seg:
+            seg = re.split(r"[\uff1a:]", seg, 1)[-1]
+        seg = seg.strip().strip('"').strip("\u201c\u201d").strip("'").strip()
+        if not seg or re.fullmatch(r"无误|无错|无异常|沒有|没有|無", seg):
+            continue
+        spans += locate_quote(answer, seg)
+    return merge_spans(spans)
+
+
+def build_span_prompt(claim, context):
+    if isinstance(context, (list, tuple)):
+        ctx = "\n---\n".join(str(c) for c in context)
+    else:
+        ctx = str(context)
+    return (
+        "你是严谨的事实核验助手。对照来源文件核验下面的声明：找出声明中与来源不符或没有依据的片段，"
+        "**原样抄出这些片段的原文**（多个用 | 分隔，不得改写）；若声明全部有依据，只输出：无误。\n"
+        "来源:\n%s\n声明:%s\n" % (ctx[:1600], str(claim)[:600])
+    )
+
+
+def evaluate_span(records, predict_fn, limit=None):
+    """records: [{id,answer,context(list|str),gold_spans:[[s,e],...]}]; predict_fn(prompt)->text."""
+    rows = records[:limit] if limit else records
+    tot = {"tp": 0, "fp": 0, "fn": 0}
+    row_f1s = []
+    fails = 0
+    cover = 0
+    with_gold = 0
+    preds = []
+    for r in rows:
+        answer = str(r.get("answer") or r.get("claim") or "")
+        context = r.get("context", r.get("evidence", ""))
+        gold = r.get("gold_spans") or []
+        if gold:
+            with_gold += 1
+        prompt = build_span_prompt(answer, context)
+        try:
+            text = predict_fn(prompt)
+        except Exception as e:
+            fails += 1
+            pr = char_span_prf(gold, [], len(answer))
+            for k in tot:
+                tot[k] += pr[k]
+            row_f1s.append(pr["F1"])
+            preds.append({"id": r.get("id"), "gold": gold, "pred": [], "error": repr(e)[:160]})
+            continue
+        spans = parse_span_output(text, answer)
+        if spans:
+            cover += 1
+        pr = char_span_prf(gold, spans, len(answer))
+        for k in tot:
+            tot[k] += pr[k]
+        row_f1s.append(pr["F1"])
+        preds.append({"id": r.get("id"), "gold": gold, "pred": spans, "raw": str(text)[:120]})
+    tp, fp, fn = tot["tp"], tot["fp"], tot["fn"]
+    if tp + fp + fn == 0:
+        P = R = F1 = 1.0
+    else:
+        P = tp / (tp + fp) if (tp + fp) else 0.0
+        R = tp / (tp + fn) if (tp + fn) else 0.0
+        F1 = 2 * P * R / (P + R) if (P + R) else 0.0
+    n = len(rows)
+    rep = {"task": "span", "n": n,
+           "char_P": round(P, 4), "char_R": round(R, 4), "char_F1": round(F1, 4),
+           "row_macroF1": round(sum(row_f1s) / len(row_f1s), 4) if row_f1s else 0.0,
+           "rows_with_gold": with_gold, "coverage": round(cover / n, 4) if n else 0.0,
+           "failures": fails}
+    return {"report": rep, "preds": preds}
+
+
 # ----------------------------- html report -----------------------------
 def _confusion_relation(preds):
     """preds: list of dicts with gold/pred -> 3x3 counts [gold][pred]."""
@@ -257,6 +411,25 @@ def render_html(report, preds):
             report.get("macroF1", 0), report.get("acc", 0), report.get("n", 0), report.get("failures", 0))
         body = "<h2>gen_judge_eval — relation</h2><p>%s</p>%s<h3>confusion (gold × pred)</h3>%s" % (
             headline, svg, conf)
+    elif task == "span":
+        vals = [("char-P", report.get("char_P", 0)), ("char-R", report.get("char_R", 0)),
+                ("char-F1", report.get("char_F1", 0))]
+        bars = []
+        for i, (lab, v) in enumerate(vals):
+            w = int(round(300 * float(v)))
+            y = 18 + i * 40
+            bars.append('<text x="0" y="%d" font-size="13" fill="#333">%s</text>' % (y + 4, lab))
+            bars.append('<rect x="110" y="%d" width="300" height="22" fill="#eee"/>' % (y - 12))
+            bars.append('<rect x="110" y="%d" width="%d" height="22" fill="#4a90d9"/>' % (y - 12, w))
+            bars.append('<text x="%d" y="%d" font-size="12" fill="#222">%.3f</text>' % (118 + w, y + 4, float(v)))
+        svg = ('<svg width="470" height="150" xmlns="http://www.w3.org/2000/svg">'
+               '<text x="0" y="10" font-size="13" font-weight="bold">char-span P / R / F1</text>'
+               + "".join(bars) + '</svg>')
+        headline = "char-F1 <b>%.4f</b> · P %.4f · R %.4f · n=%d · rows_with_gold=%d · coverage=%.3f · failures=%d" % (
+            report.get("char_F1", 0), report.get("char_P", 0), report.get("char_R", 0),
+            report.get("n", 0), report.get("rows_with_gold", 0), report.get("coverage", 0),
+            report.get("failures", 0))
+        body = "<h2>gen_judge_eval — span localization</h2><p>%s</p>%s" % (headline, svg)
     else:
         acc = report.get("selector_acc", 0)
         n = report.get("n", 0)
@@ -376,24 +549,68 @@ def _self_test():
     # unparseable pick -> error counted, not correct
     rep = evaluate_select(srecs, lambda p: 'garbage', shuffle=False)["report"]
     assert rep["selector_acc"] == 0.0 and rep["errors"] == 1, rep
+    # ---- span: char_span_prf ----
+    assert char_span_prf([[2, 5]], [[2, 5]], 10)["F1"] == 1.0
+    r = char_span_prf([[2, 5]], [[3, 5]], 10)  # tp=2, fp=0, fn=1 -> P=1, R=2/3
+    assert r["P"] == 1.0 and abs(r["R"] - 2 / 3) < 1e-9 and r["fn"] == 1, r
+    assert char_span_prf([], [], 10)["F1"] == 1.0
+    assert char_span_prf([[1, 3]], [], 10)["F1"] == 0.0
+    # ---- span: locate_quote / parse_span_output ----
+    assert locate_quote("abcdabcd", "bc") == [(1, 3), (5, 7)]
+    assert locate_quote("abc", "zz") == []
+    ans = "2021年人口约960万"
+    assert parse_span_output("无误", ans) == []
+    q = "960万"; i0 = ans.find(q)
+    assert parse_span_output(q, ans) == [(i0, i0 + len(q))]
+    assert merge_spans([(1, 3), (2, 5), (8, 9)]) == [(1, 5), (8, 9)]
+    # ---- span: evaluate_span perfect + raising-counted ----
+    srecs2 = [{"id": "a", "answer": "xy12", "context": ["xy12"], "gold_spans": [[2, 4]]},
+              {"id": "b", "answer": "noerr", "context": ["noerr"], "gold_spans": []}]
+    rep = evaluate_span(srecs2, lambda p: ("12" if "xy12" in p else "无误"))["report"]
+    assert rep["char_F1"] == 1.0 and rep["failures"] == 0 and rep["rows_with_gold"] == 1, rep
+    rep = evaluate_span(srecs2, boom)["report"]
+    assert rep["failures"] == 2 and rep["char_F1"] == 0.0, rep
     print("SELF_TEST OK")
 
 
+def _demo_span_records():
+    a1 = "2021年佛山市常住人口约为960万人。"
+    a2 = "苏联解体后，阿塞拜疆政府喺1992年以依首曲作为共和国国歌。"
+    a3 = "永康街是位於北臺灣的著名美食街，爲南北走向。"
+    g2 = a2.find("1992"); g3 = a3.find("北臺灣")
+    return [
+        {"id": "p1", "answer": a1, "context": ["2021年佛山市常住人口约为960万人，佛山位於廣東省中部。"],
+         "gold_spans": []},  # no error
+        {"id": "p2", "answer": a2, "context": ["苏联解体后，阿塞拜疆政府喺1989年以依首曲作为共和国国歌。"],
+         "gold_spans": [[g2, g2 + 4]]},  # wrong year 1992 vs 1989
+        {"id": "p3", "answer": a3, "context": ["永康街是位於臺灣台北市大安區信義路二段上的著名美食街，大致爲南北走向。"],
+         "gold_spans": [[g3, g3 + 3]]},  # inserted 北
+    ]
+
+
 def _demo(task):
+    if task == "span":
+        recs = _demo_span_records()
+        tbl = {}
+        # hit p1 (无误), hit p2 (quote gold), miss p3 (says 无误) -> non-trivial demo
+        for r in recs:
+            ans = r["answer"]
+            if r["id"] == "p3" or not r["gold_spans"]:
+                ans_out = "无误"
+            else:
+                s, e = r["gold_spans"][0]
+                ans_out = ans[s:e]
+            tbl[build_span_prompt(ans, r["context"])] = ans_out
+        return evaluate_span(recs, lambda p: tbl[p])
     rel, sel = _demo_records()
     if task == "relation":
-        # simulated predictor: hit ~2/3 deterministically by index for a readable demo
         hits = [True, False, True]
-        order = []
         tbl = {}
         for i, r in enumerate(rel):
             tbl[build_relation_prompt(r["claim"], r["evidence"])] = (
                 '{"relation":"%s"}' % (r["gold"] if hits[i] else "insufficient"))
-        pred = lambda p: tbl[p]
-        out = evaluate_relation(rel, pred)
+        out = evaluate_relation(rel, lambda p: tbl[p])
     else:
-        # simulated: pick correct by reading shuffled order? build via evaluate_select helper is hard;
-        # use shuffle=False demo with a predictor that always picks the correct index for each row.
         oks_tbl = {}
         for r in sel:
             ci = next(k for k, c in enumerate(r["candidates"]) if c.get("correct"))
@@ -404,7 +621,7 @@ def _demo(task):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Evaluate a generative LLM / any text predictor as an evidence judge")
-    ap.add_argument("--task", choices=["relation", "select"], default="relation")
+    ap.add_argument("--task", choices=["relation", "select", "span"], default="relation")
     ap.add_argument("--data", default=None, help="JSONL or JSON list with the task records")
     ap.add_argument("--model", default=None, help="HF causal-LM dir (optional; else use --self-test/--demo)")
     ap.add_argument("--max-new", type=int, default=24)
@@ -438,8 +655,12 @@ def main(argv=None):
         return 2
     predict_fn = make_hf_predictor(args.model, max_new=args.max_new, device=args.device)
     limit = args.limit or None
-    out = evaluate_relation(records, predict_fn, limit=limit) if args.task == "relation" \
-        else evaluate_select(records, predict_fn, limit=limit)
+    if args.task == "relation":
+        out = evaluate_relation(records, predict_fn, limit=limit)
+    elif args.task == "select":
+        out = evaluate_select(records, predict_fn, limit=limit)
+    else:
+        out = evaluate_span(records, predict_fn, limit=limit)
     out["report"]["model"] = args.model
     out["report"]["source"] = args.data
     print(json.dumps(out["report"], ensure_ascii=False))
