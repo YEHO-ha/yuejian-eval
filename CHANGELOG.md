@@ -2,6 +2,11 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.34 - 2026-12-25
+- New tool `pr_metrics.py`: row-level **average precision reported together with equal-FPR F1** (and the false-alarm cost of the unconstrained best-F1 point), one-vs-rest per class (`--positive`) or macro over all classes (`--macro`), with `--fail-on-ap-below` / `--fail-on-eq-fpr-f1-below` release gates. Fills the README Scope "AP 待开发" gap; undefined denominators (no positives → AP, no negatives → FPR) are reported as **null, never 0**.
+- Dogfooded on real V9 dev2 dumps (2,800 rows, 3-class): baseline g25s4500 **macro AP .8960 / equal-FPR F1@5% .8110** vs Erlangshen-330M capacity arm **macro AP .8962 (ranking ~flat) / equal-FPR F1@5% .8313 (+2.0pp at the operating point)** — exactly the AP-vs-equal-FPR split this discipline exists to expose.
+- 10 new unit tests (`test_pr_metrics.py`).
+
 ## 0.5.33 - 2026-12-25
 
 Four additive workbench tools that turn milestone-B research findings into reusable, ML-free CI pieces
