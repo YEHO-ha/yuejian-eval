@@ -8,7 +8,7 @@ import unittest
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DEMO_TOOLS = ["rel_evid_stress", "span_evid_stress", "rerank_select",
-              "service_select_judge", "select_riskcov"]
+              "service_select_judge", "select_riskcov", "gen_judge_eval"]
 
 
 class TestShowcaseDocs(unittest.TestCase):

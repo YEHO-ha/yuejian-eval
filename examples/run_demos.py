@@ -18,6 +18,8 @@ JOBS = [
     ("yuejian_tools.rerank_select", ["--demo"], "rerank_select.json", None, None),
     ("yuejian_tools.service_select_judge", ["--demo"], "service_select.json", "service_select.html", "--out"),
     ("yuejian_tools.select_riskcov", ["--demo"], "riskcov.json", "riskcov.html", "--html"),
+    ("yuejian_tools.gen_judge_eval", ["--demo", "--task", "relation"], "gen_judge_rel.json", None, None),
+    ("yuejian_tools.gen_judge_eval", ["--demo", "--task", "select"], "gen_judge_sel.json", None, None),
 ]
 
 

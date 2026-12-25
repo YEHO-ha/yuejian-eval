@@ -4,7 +4,7 @@
 
 ## 安装后（推荐）
 ```
-pip install yuejian_eval-0.5.48-py3-none-any.whl
+pip install yuejian_eval-0.5.49-py3-none-any.whl
 python examples/run_demos.py
 ```
 
@@ -14,7 +14,7 @@ set PYTHONPATH=<repo-root>
 python examples/run_demos.py
 ```
 
-## 五个核心 Demo
+## 七个核心 Demo
 | # | 命令 | 演示什么 | 产物 |
 |---|---|---|---|
 | 1 | `python -m yuejian_tools.rel_evid_stress --demo` | 关系 K-干扰压力：all_mean 崩塌 vs 覆盖度选择≈oracle | JSON（stdout） |
@@ -22,9 +22,12 @@ python examples/run_demos.py
 | 3 | `python -m yuejian_tools.rerank_select --demo` | 注入外部重排器后的选择曲线（多臂） | JSON |
 | 4 | `python -m yuejian_tools.service_select_judge --demo --html _out/service_select.html` | 服务选择-判断（关系+定位）可视化 | 内联 SVG HTML |
 | 5 | `python -m yuejian_tools.select_riskcov --demo --html _out/riskcov.html` | 风险-覆盖弃权：自动 vs 人工闸门曲线 | 内联 SVG HTML |
+| 6 | `python -m yuejian_tools.gen_judge_eval --demo --task relation` | 生成式 LLM/任意预测器判别评测：关系 macro-F1（模拟预测器） | JSON |
+| 7 | `python -m yuejian_tools.gen_judge_eval --demo --task select` | 同上：证据选择 selector_acc（候选洗牌去偏） | JSON |
 
 ## 真实数据（可选，需真实分数/模型）
 - 证据压力（真实 dump）：`rel_evid_stress --rel_dump dump.jsonl`
 - 多选择器对比：`service_select_judge --rel_dump dump.jsonl --rel_scores "a=a.jsonl" --rel_scores "b=b.jsonl" --html out.html`
 - 风险-覆盖：`select_riskcov --dump dump.jsonl --scores "listwise=list.jsonl" --out r.json --html r.html`
+- 生成式 LLM 判官：`gen_judge_eval --task relation --data d.jsonl --model /path/to/hf-causal-lm --out r.json`（`d.jsonl` 每行 `{id,claim,evidence,gold}`；证据选择用 `--task select`，行含 `candidates:[{text,correct}]`）
 详见各工具 `--help` 与 `docs/`。
