@@ -2,6 +2,11 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.53 - 2026-12-26
+- **新增 `tools/cross_model_agree.py`：多模型鲁棒性 + 一致性筛查（区分"模型误差"与"候选标签噪声"）**。给定一份构造候选集（每项含 assumed 标签 + 噪声代理如 char_jaccard）与多个模型在同一批上的 argmax 概率，报告**每个模型整体/分桶误判率**，以及**跨模型一致性**（任一/≥2/全部模型判"非 assumed"的条数与比例）。若多模型一致判"非不足"，则更可能是候选本身相关（标签噪声）而非模型弱。纯 stdlib、导入不拉 torch；`_NOT_gold=true`（鲁棒性筛查、非金标）。CLI：`python -m yuejian_tools.cross_model_agree screen --cands c.jsonl --probs g25=p1.jsonl --probs g22=p2.jsonl [--label-key --noise-key --thresholds --out]`。
+- 随包真实数据回收：`examples/data/{cm_cands.jsonl,cm_probs_g25.jsonl,cm_probs_g22.jsonl,cm_probs_g18b.jsonl}`（214 自然粤语 insufficient 候选 + 3 模型概率）→ 复现研究 r453：干净桶(≤0.10) g25/g22/g18b 误判 3/0/0；高重叠桶(>0.10) **≥2 模型一致判"非不足" 30/89、三模型全一致 17/89**、干净桶 ≥2 一致 0（回归测锁死）。
+- 新增 `test_cross_model_agree.py`（4 述）；全量单测 **890 通过**。
+
 ## 0.5.52 - 2026-12-26
 - **`robust_screen screen` 增"服务闸门"评估**：新增 `--gate-conf F` / `--gate-margin F`——模拟部署闸门（accept 需 `max_prob≥conf` 且 `top1−top2≥margin`），在整体与各噪声桶上报告**覆盖率 / 自动接受数 / 接受集错误率**；并给 `by_noise` 每桶补 `mean_conf` / `mean_margin`，把"数据鲁棒性"直接接到"服务闸门安全"（研究 r451 G1 S2-v2 闸门分析的软件化）。
 - 随包真实数据回收锁死：`screen --gate-conf 0.90 --gate-margin 0.00` → 干净桶（≤0.10）覆盖 **92.7%（51/55）**、接受集错误 **0.0%**、整体接受集错误 7.46%。

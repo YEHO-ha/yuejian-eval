@@ -4,7 +4,7 @@
 
 ## 安装后（推荐）
 ```
-pip install yuejian_eval-0.5.52-py3-none-any.whl
+pip install yuejian_eval-0.5.53-py3-none-any.whl
 python examples/run_demos.py
 ```
 
@@ -34,4 +34,5 @@ python examples/run_demos.py
 - 字符定位判官：`gen_judge_eval --task span --data p.jsonl --model DIR --out r.json`（`p.jsonl` 每行 `{id,answer,context:[...],gold_spans:[[s,e],...]}`，偏移针对 answer；模型需原样抄出与来源不符的片段）
 - **字符定位·离线基线（无需模型/GPU）**：`gen_judge_eval --task span --baseline difflib --data examples/data/span_valslice_150.jsonl --html out.html`——随包附真实粤语证据定位 150 抽样，一键复现 char-F1≈0.3325，可作任何模型的对照基线。
 - **鲁棒性/误报筛查（构造候选，非金标）**：`robust_screen construct --sentences sents.jsonl --out cands.jsonl` 构造"同页异句"候选；`robust_screen screen --cands cands.jsonl --probs probs.jsonl --thresholds 0.10` 出误判率+噪声分桶。随包真实数据一键复现：`robust_screen screen --cands examples/data/s2_cands_110.jsonl --probs examples/data/s2_g25_probs.jsonl --thresholds 0.10`（真实自然粤语 110 条→整体误判率 0.2091，干净桶 0.0182（n=55））；加 `--gate-conf 0.90 --gate-margin 0.00` 还可看**服务闸门**覆盖率与接受集错误率（干净桶 92.7% 覆盖 / 0% 错误）。
+- **多模型鲁棒性/标签噪声筛查（构造候选，非金标）**：`cross_model_agree screen --cands c.jsonl --probs g25=p25.jsonl --probs g22=p22.jsonl` 出各模型整体/分桶误判率与跨模型一致性。随包真实数据一键复现：`cross_model_agree screen --cands examples/data/cm_cands.jsonl --probs g25=examples/data/cm_probs_g25.jsonl --probs g22=examples/data/cm_probs_g22.jsonl --probs g18b=examples/data/cm_probs_g18b.jsonl`（214 自然粤语不足候选：干净桶三模型误判 3/0/0；高重叠桶 ≥2 模型一致判"非不足" 30/89、三模型全一致 17/89 ⇒ 标签噪声而非模型弱）。
 详见各工具 `--help` 与 `docs/`。

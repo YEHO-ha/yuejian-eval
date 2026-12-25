@@ -2,6 +2,21 @@
 
 一行一件实物；只记录**真实构建并实际验证过**的产物。回执文件在 `dist/`（不入库，SHA 见下）。
 
+## 0.5.53 — 2026-12-26（cross_model_agree 多模型鲁棒性/一致性）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.5.53（四文件 `__version__` 一致） |
+| 单元测试 | **890 passed** |
+| verify_install | **ok=true（12 步全过）** |
+| wheel | `yuejian_eval-0.5.53-py3-none-any.whl`，824,870 B |
+| wheel SHA256 | `f4a69412f837a8d5a7c6c6c841c810100125d823b8561e9188b0a2a6075313c6` |
+
+### 本版内容
+- 新增 `tools/cross_model_agree.py`：多模型鲁棒性+一致性筛查（区分模型误差 vs 候选标签噪声）。per-model 整体/分桶误判率 + 跨模型一致性（任一/≥2/全部模型判"非 assumed"）。纯 stdlib、导入不拉 torch、`_NOT_gold`。
+- 随包真实数据 `examples/data/{cm_cands.jsonl,cm_probs_g25,cm_probs_g22,cm_probs_g18b}.jsonl`（214 自然粤语不足候选+3模型）→ 复现研究 r453：干净桶 FP 3/0/0；高重叠桶 ≥2 模型一致 30/89、三模型全一致 17/89；干净桶 ≥2 一致 0。
+- `test_cross_model_agree.py` 4 述；全量 **890**。注：读取用 utf-8-sig（BOM 容错）；wheel 含时间戳，verify_install 自建 SHA `2ba55528…` 同版等价。
+
 ## 0.5.52 — 2026-12-26（robust_screen 增服务闸门评估）
 
 | 项 | 值 |
