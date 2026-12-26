@@ -1,0 +1,16 @@
+{"id": "nattest_CFEVER::10317", "gold": "refutes", "status": "completed", "spans": [{"start": 22, "end": 23, "prob": 0.5502, "text": "，"}], "coverage": 1.0, "positive_label": 1}
+{"id": "nattest_CFEVER::10318", "gold": "refutes", "status": "completed", "spans": [{"start": 0, "end": 1, "prob": 0.5477, "text": "左"}, {"start": 4, "end": 65, "prob": 0.5517, "text": "湖南人，也是世界著名的農業、菸草專家，和專家共同撰寫《中國農業：1949-2030》和《透視中國農業2050年》兩部著作。"}], "coverage": 1.0, "positive_label": 1}
+{"id": "nattest_CFEVER::10320", "gold": "refutes", "status": "completed", "spans": [{"start": 4, "end": 25, "prob": 0.5148, "text": "菸草領域並無過多涉獵，而是專研農業的學者。"}], "coverage": 1.0, "positive_label": 1}
+{"id": "nattest_CFEVER::10445", "gold": "refutes", "status": "completed", "spans": [{"start": 5, "end": 7, "prob": 0.5103, "text": "臺灣"}, {"start": 11, "end": 14, "prob": 0.5125, "text": "於臺北"}, {"start": 16, "end": 18, "prob": 0.5411, "text": "行政"}, {"start": 19, "end": 20, "prob": 0.7027, "text": "。"}], "coverage": 1.0, "positive_label": 1}
+{"id": "nattest_CFEVER::10447", "gold": "refutes", "status": "completed", "spans": [], "coverage": 1.0, "positive_label": 1}
+{"id": "nattest_CFEVER::10485", "gold": "refutes", "status": "completed", "spans": [{"start": 0, "end": 30, "prob": 0.5713, "text": "威爾斯王妃戴安娜與查爾斯婚後育有兩女，他們於1992年分居。"}], "coverage": 1.0, "positive_label": 1}
+{"id": "nattest_CFEVER::10488", "gold": "refutes", "status": "completed", "spans": [{"start": 0, "end": 30, "prob": 0.5904, "text": "威爾斯王妃戴安娜與查爾斯婚後育有兩子，他們於1992年複合。"}], "coverage": 1.0, "positive_label": 1}
+{"id": "nattest_CFEVER::10489", "gold": "refutes", "status": "completed", "spans": [{"start": 0, "end": 32, "prob": 0.5685, "text": "威爾斯王妃戴安娜與查爾斯婚後育有兩子，他們並無於1992年分居。"}], "coverage": 1.0, "positive_label": 1}
+{"id": "nattest_CFEVER::10315", "gold": "supports", "status": "completed", "spans": [], "coverage": 1.0, "positive_label": 1}
+{"id": "nattest_CFEVER::10316", "gold": "supports", "status": "completed", "spans": [], "coverage": 1.0, "positive_label": 1}
+{"id": "nattest_CFEVER::10319", "gold": "supports", "status": "completed", "spans": [], "coverage": 1.0, "positive_label": 1}
+{"id": "nattest_CFEVER::10321", "gold": "supports", "status": "completed", "spans": [{"start": 26, "end": 27, "prob": 0.5936, "text": "。"}], "coverage": 1.0, "positive_label": 1}
+{"id": "nattest_CFEVER::10441", "gold": "supports", "status": "completed", "spans": [], "coverage": 1.0, "positive_label": 1}
+{"id": "nattest_CFEVER::10443", "gold": "supports", "status": "completed", "spans": [], "coverage": 1.0, "positive_label": 1}
+{"id": "nattest_CFEVER::10444", "gold": "supports", "status": "completed", "spans": [], "coverage": 1.0, "positive_label": 1}
+{"id": "nattest_CFEVER::10446", "gold": "supports", "status": "completed", "spans": [{"start": 12, "end": 14, "prob": 0.5955, "text": "臺灣"}], "coverage": 1.0, "positive_label": 1}

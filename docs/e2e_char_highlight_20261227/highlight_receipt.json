@@ -1,0 +1,183 @@
+{
+  "task": "Software P0 char-highlight real-span E2E (packaged span_backend + real token-cls model)",
+  "model": "/data/audio/yehaochuan/v84work/l05_m1_span_reload",
+  "device": "cuda",
+  "prompt": "/tmp/yj_soft/soft_inst/yuejian_tools/data/span_w02/prompt_qa_prompt_cn.txt",
+  "n": 16,
+  "status_dist": {
+    "completed": 16
+  },
+  "total_spans": 13,
+  "cases_with_span": 9,
+  "elapsed_sec": 21.35,
+  "mean_latency_sec": 1.334,
+  "per_case": [
+    {
+      "id": "nattest_CFEVER::10317",
+      "gold": "refutes",
+      "status": "completed",
+      "n_spans": 1,
+      "cov": 1.0,
+      "sec": 20.762,
+      "span_text": [
+        "，"
+      ]
+    },
+    {
+      "id": "nattest_CFEVER::10318",
+      "gold": "refutes",
+      "status": "completed",
+      "n_spans": 2,
+      "cov": 1.0,
+      "sec": 0.035,
+      "span_text": [
+        "左",
+        "湖南人，也是世界著名的農業、菸草專家，和專家共同撰寫《中國農業：1949-2030》和《透視中國農業2050年》兩部著作。"
+      ]
+    },
+    {
+      "id": "nattest_CFEVER::10320",
+      "gold": "refutes",
+      "status": "completed",
+      "n_spans": 1,
+      "cov": 1.0,
+      "sec": 0.021,
+      "span_text": [
+        "菸草領域並無過多涉獵，而是專研農業的學者。"
+      ]
+    },
+    {
+      "id": "nattest_CFEVER::10445",
+      "gold": "refutes",
+      "status": "completed",
+      "n_spans": 4,
+      "cov": 1.0,
+      "sec": 0.026,
+      "span_text": [
+        "臺灣",
+        "於臺北",
+        "行政",
+        "。"
+      ]
+    },
+    {
+      "id": "nattest_CFEVER::10447",
+      "gold": "refutes",
+      "status": "completed",
+      "n_spans": 0,
+      "cov": 1.0,
+      "sec": 0.046,
+      "span_text": []
+    },
+    {
+      "id": "nattest_CFEVER::10485",
+      "gold": "refutes",
+      "status": "completed",
+      "n_spans": 1,
+      "cov": 1.0,
+      "sec": 0.018,
+      "span_text": [
+        "威爾斯王妃戴安娜與查爾斯婚後育有兩女，他們於1992年分居。"
+      ]
+    },
+    {
+      "id": "nattest_CFEVER::10488",
+      "gold": "refutes",
+      "status": "completed",
+      "n_spans": 1,
+      "cov": 1.0,
+      "sec": 0.017,
+      "span_text": [
+        "威爾斯王妃戴安娜與查爾斯婚後育有兩子，他們於1992年複合。"
+      ]
+    },
+    {
+      "id": "nattest_CFEVER::10489",
+      "gold": "refutes",
+      "status": "completed",
+      "n_spans": 1,
+      "cov": 1.0,
+      "sec": 0.017,
+      "span_text": [
+        "威爾斯王妃戴安娜與查爾斯婚後育有兩子，他們並無於1992年分居。"
+      ]
+    },
+    {
+      "id": "nattest_CFEVER::10315",
+      "gold": "supports",
+      "status": "completed",
+      "n_spans": 0,
+      "cov": 1.0,
+      "sec": 0.254,
+      "span_text": []
+    },
+    {
+      "id": "nattest_CFEVER::10316",
+      "gold": "supports",
+      "status": "completed",
+      "n_spans": 0,
+      "cov": 1.0,
+      "sec": 0.02,
+      "span_text": []
+    },
+    {
+      "id": "nattest_CFEVER::10319",
+      "gold": "supports",
+      "status": "completed",
+      "n_spans": 0,
+      "cov": 1.0,
+      "sec": 0.021,
+      "span_text": []
+    },
+    {
+      "id": "nattest_CFEVER::10321",
+      "gold": "supports",
+      "status": "completed",
+      "n_spans": 1,
+      "cov": 1.0,
+      "sec": 0.018,
+      "span_text": [
+        "。"
+      ]
+    },
+    {
+      "id": "nattest_CFEVER::10441",
+      "gold": "supports",
+      "status": "completed",
+      "n_spans": 0,
+      "cov": 1.0,
+      "sec": 0.045,
+      "span_text": []
+    },
+    {
+      "id": "nattest_CFEVER::10443",
+      "gold": "supports",
+      "status": "completed",
+      "n_spans": 0,
+      "cov": 1.0,
+      "sec": 0.017,
+      "span_text": []
+    },
+    {
+      "id": "nattest_CFEVER::10444",
+      "gold": "supports",
+      "status": "completed",
+      "n_spans": 0,
+      "cov": 1.0,
+      "sec": 0.017,
+      "span_text": []
+    },
+    {
+      "id": "nattest_CFEVER::10446",
+      "gold": "supports",
+      "status": "completed",
+      "n_spans": 1,
+      "cov": 1.0,
+      "sec": 0.017,
+      "span_text": [
+        "臺灣"
+      ]
+    }
+  ],
+  "note": "real forward on GPU; spans validated answer[start:end]==text by tool; highlight.html self-contained. zh CFEVER cases; span model l05_m1_span_reload (2-class supported/hallucinated). Not a Cantonese-span capability claim."
+}

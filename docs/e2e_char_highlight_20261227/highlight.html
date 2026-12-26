@@ -1,0 +1,45 @@
+<!doctype html><meta charset=utf-8><title>字符高亮 E2E</title>
+<style>body{font-family:sans-serif;max-width:900px;margin:2rem auto}mark{background:#ffd54f}.c{border:1px solid #ddd;border-radius:8px;padding:12px;margin:12px 0}.m{color:#888;font-size:12px}</style>
+<h1>真实模型字符高亮（span 定位）E2E</h1>
+<p class=m>模型 l05_m1_span_reload · device=cuda · n=16 · 13 spans 总</p>
+<div class=c><div class=m>id=nattest_CFEVER::10317 · gold=refutes · status=completed · coverage=1.0 · spans=1</div><div>左天覺是湖北人，也是世界著名的農業、菸草專家<mark title="p=0.5502">，</mark>和家人共同撰寫《中國農業：1949-2030》和《透視中國農業2050年》兩部著作。</div>
+<div class=m>高亮:，[22:23 p=0.5502]</div>
+</div>
+<div class=c><div class=m>id=nattest_CFEVER::10318 · gold=refutes · status=completed · coverage=1.0 · spans=2</div><div><mark title="p=0.5477">左</mark>天覺是<mark title="p=0.5517">湖南人，也是世界著名的農業、菸草專家，和專家共同撰寫《中國農業：1949-2030》和《透視中國農業2050年》兩部著作。</mark></div>
+<div class=m>高亮:左[0:1 p=0.5477] ; 湖南人，也是世界著名的農業、菸草專家，和專家共同撰寫《中國農業：1949-2030》和《透視中國農業2050年》兩部著作。[4:65 p=0.5517]</div>
+</div>
+<div class=c><div class=m>id=nattest_CFEVER::10320 · gold=refutes · status=completed · coverage=1.0 · spans=1</div><div>左天覺在<mark title="p=0.5148">菸草領域並無過多涉獵，而是專研農業的學者。</mark></div>
+<div class=m>高亮:菸草領域並無過多涉獵，而是專研農業的學者。[4:25 p=0.5148]</div>
+</div>
+<div class=c><div class=m>id=nattest_CFEVER::10445 · gold=refutes · status=completed · coverage=1.0 · spans=4</div><div>千歲町並非<mark title="p=0.5103">臺灣</mark>日治時期<mark title="p=0.5125">於臺北</mark>市的<mark title="p=0.5411">行政</mark>區<mark title="p=0.7027">。</mark></div>
+<div class=m>高亮:臺灣[5:7 p=0.5103] ; 於臺北[11:14 p=0.5125] ; 行政[16:18 p=0.5411] ; 。[19:20 p=0.7027]</div>
+</div>
+<div class=c><div class=m>id=nattest_CFEVER::10447 · gold=refutes · status=completed · coverage=1.0 · spans=0</div><div>千歲町是臺灣日治時期於臺中市的行政區。</div>
+</div>
+<div class=c><div class=m>id=nattest_CFEVER::10485 · gold=refutes · status=completed · coverage=1.0 · spans=1</div><div><mark title="p=0.5713">威爾斯王妃戴安娜與查爾斯婚後育有兩女，他們於1992年分居。</mark></div>
+<div class=m>高亮:威爾斯王妃戴安娜與查爾斯婚後育有兩女，他們於1992年分居。[0:30 p=0.5713]</div>
+</div>
+<div class=c><div class=m>id=nattest_CFEVER::10488 · gold=refutes · status=completed · coverage=1.0 · spans=1</div><div><mark title="p=0.5904">威爾斯王妃戴安娜與查爾斯婚後育有兩子，他們於1992年複合。</mark></div>
+<div class=m>高亮:威爾斯王妃戴安娜與查爾斯婚後育有兩子，他們於1992年複合。[0:30 p=0.5904]</div>
+</div>
+<div class=c><div class=m>id=nattest_CFEVER::10489 · gold=refutes · status=completed · coverage=1.0 · spans=1</div><div><mark title="p=0.5685">威爾斯王妃戴安娜與查爾斯婚後育有兩子，他們並無於1992年分居。</mark></div>
+<div class=m>高亮:威爾斯王妃戴安娜與查爾斯婚後育有兩子，他們並無於1992年分居。[0:32 p=0.5685]</div>
+</div>
+<div class=c><div class=m>id=nattest_CFEVER::10315 · gold=supports · status=completed · coverage=1.0 · spans=0</div><div>左天覺是湖北人，也是世界著名的農業、菸草專家，和專家共同撰寫《中國農業：1949-2030》和《透視中國農業2050年》兩部著作。</div>
+</div>
+<div class=c><div class=m>id=nattest_CFEVER::10316 · gold=supports · status=completed · coverage=1.0 · spans=0</div><div>左天覺是湖北雲夢人，也是世界著名的農業、菸草專家，和專家共同撰寫《中國農業：1949-2030》和《透視中國農業2050年》兩部著作。</div>
+</div>
+<div class=c><div class=m>id=nattest_CFEVER::10319 · gold=supports · status=completed · coverage=1.0 · spans=0</div><div>《中國農業：1949-2030》和《透視中國農業2050年》的作者是世界著名的農業、菸草專家，叫做左天覺，來自湖北。</div>
+</div>
+<div class=c><div class=m>id=nattest_CFEVER::10321 · gold=supports · status=completed · coverage=1.0 · spans=1</div><div>左天覺是湖北人，也是世界著名的農業、菸草專家，出過書<mark title="p=0.5936">。</mark></div>
+<div class=m>高亮:。[26:27 p=0.5936]</div>
+</div>
+<div class=c><div class=m>id=nattest_CFEVER::10441 · gold=supports · status=completed · coverage=1.0 · spans=0</div><div>千歲町是臺灣日治時期於臺北市的行政區。</div>
+</div>
+<div class=c><div class=m>id=nattest_CFEVER::10443 · gold=supports · status=completed · coverage=1.0 · spans=0</div><div>臺灣日治時期的千歲町爲當時臺北市的行政區。</div>
+</div>
+<div class=c><div class=m>id=nattest_CFEVER::10444 · gold=supports · status=completed · coverage=1.0 · spans=0</div><div>千歲町是北臺灣日治時期於臺北市的行政區。</div>
+</div>
+<div class=c><div class=m>id=nattest_CFEVER::10446 · gold=supports · status=completed · coverage=1.0 · spans=1</div><div>千歲町是臺灣日治時期於北<mark title="p=0.5955">臺灣</mark>的行政區。</div>
+<div class=m>高亮:臺灣[12:14 p=0.5955]</div>
+</div>
