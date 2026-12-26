@@ -1,3 +1,7 @@
+## 0.5.90
+- service_config: autocalib 增加**语种来源(provenance)守卫**。scenario 可声明 `lang`，autocalib 可声明 `lang`；二者均给出且**不一致即报错**，防止把某语种拟合的逐类偏置/先验套到另一语种（r639：跨语言偏置不可迁移、错用约 −2pp 伤害）。向后兼容：`lang` 均可选，缺省不校验。扩展既有 calib.policy refit_required 的同类纪律。
+- tests: test_service_config_autocalib 新增 3 项（lang 匹配通过 / 失配拒绝 / 无 scenario.lang 兼容）。
+
 ## 0.5.89 - 2026-12-27
 
 - 扩展工具 `tools/prior_adjust.py`（`python -m yuejian_tools.prior_adjust`）：新增 **`--class-bias bs,br,bi`**（对数空间逐类偏置，argmax(log p + b)，可抬某类召回，如提 supports 修"支持被判信息不足"）与 **`--cv K`**（K 折**样本外**评估该偏置旋钮：每折在训练折按 macro-F1 网格拟合、在留出折打分，汇总 OOS 准确率/macro-F1/逐类）。向后兼容原 `--insuff-prior`/`--priors`。承 r630 科研发现（g25s4500 dev2：supports 召回 .6687→.7662、macroF1 +0.69pp OOS，但原始 acc McNemar p=.41 不显著）——把该"可行旋钮 + OOS 诚实评估"固化为可复用工作台能力。单测 test_prior_adjust.py（新增 4，共 8）。

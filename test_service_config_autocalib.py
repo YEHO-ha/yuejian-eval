@@ -49,6 +49,37 @@ class Config(unittest.TestCase):
         cp = os.path.join(d, "c.json"); open(cp, "w", encoding="utf-8").write(json.dumps(cfg))
         self.assertIsNone(sc.load(cp)["A"]["autocalib"])
 
+    def test_autocalib_lang_match_ok(self):
+        d = tempfile.mkdtemp()
+        pf = os.path.join(d, "p.jsonl"); open(pf, "w", encoding="utf-8").write("{}")
+        cfg = {"scenarios": {"A": {"probs": "p.jsonl", "lang": "yue",
+                                   "autocalib": {"target": "refutes", "lang": "yue"}}}}
+        cp = os.path.join(d, "c.json"); open(cp, "w", encoding="utf-8").write(json.dumps(cfg))
+        got = sc.load(cp)
+        self.assertEqual(got["A"]["lang"], "yue")
+        self.assertEqual(got["A"]["autocalib"]["lang"], "yue")
+
+    def test_autocalib_lang_mismatch_rejected(self):
+        d = tempfile.mkdtemp()
+        pf = os.path.join(d, "p.jsonl"); open(pf, "w", encoding="utf-8").write("{}")
+        # bias fitted on zh (supports) must not be reused on a yue scenario (r639 cross-language harm)
+        cfg = {"scenarios": {"A": {"probs": "p.jsonl", "lang": "yue",
+                                   "autocalib": {"target": "supports", "lang": "zh"}}}}
+        cp = os.path.join(d, "c.json"); open(cp, "w", encoding="utf-8").write(json.dumps(cfg))
+        with self.assertRaises(ValueError):
+            sc.load(cp)
+
+    def test_autocalib_lang_no_scenario_lang_ok(self):
+        # backward compatible: lang unset on scenario -> no cross-language assertion
+        d = tempfile.mkdtemp()
+        pf = os.path.join(d, "p.jsonl"); open(pf, "w", encoding="utf-8").write("{}")
+        cfg = {"scenarios": {"A": {"probs": "p.jsonl",
+                                   "autocalib": {"target": "supports", "lang": "zh"}}}}
+        cp = os.path.join(d, "c.json"); open(cp, "w", encoding="utf-8").write(json.dumps(cfg))
+        got = sc.load(cp)
+        self.assertEqual(got["A"]["autocalib"]["lang"], "zh")
+        self.assertIsNone(got["A"]["lang"])
+
 
 class PipelineConfig(unittest.TestCase):
     def test_pipeline_applies_autocalib(self):

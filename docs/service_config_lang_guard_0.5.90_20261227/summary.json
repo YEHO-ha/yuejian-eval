@@ -1,0 +1,10 @@
+{
+  "version": "0.5.90",
+  "feature": "service_config autocalib language-provenance guard",
+  "rationale": "r639: per-class bias is language-specific; cross-language reuse degrades ~2pp. Guard rejects scenario.lang != autocalib.lang.",
+  "tests": {"full_suite": "1067 OK (was 1064, +3)", "new": ["lang match ok", "lang mismatch rejected", "no scenario.lang backward-compatible"]},
+  "wheel": {"file": "yuejian_eval-0.5.90-py3-none-any.whl", "bytes": 884539, "sha256": "d66a1efe25cbb343fecfa724cf81aa612277d9c7050fbad87c1adf9a53727593"},
+  "sdist": {"file": "yuejian_eval-0.5.90.tar.gz", "bytes": 837942, "sha256": "b8bb48599798b15c2f3ea15ae660b00dceda947e410186c7cd4a1fa86e07cb28"},
+  "verify_install": {"ok": true, "note": "build/install/import_from_site/demo self_contained/examples 36/backend_cli 36/preflight/repro_audit/error_decomp/ab_seeds all ok"},
+  "e2e": {"import_version": "0.5.90", "ok_load_lang_match": true, "bad_rejected": "ValueError scenario 'bad': autocalib.lang='zh' != scenario lang='yue'", "pipeline_ok": true}
+}

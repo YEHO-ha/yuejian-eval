@@ -72,8 +72,15 @@ def _validate_autocalib(name, block):
         raise ValueError("scenario %r: autocalib.ratio must be in [0,1]" % name)
     if not (0.0 < down_ins <= 1.0):
         raise ValueError("scenario %r: autocalib.down_insufficient must be in (0,1]" % name)
+    # Language provenance (optional): the per-class bias/prior knob is LANGUAGE-SPECIFIC --
+    # a bias fitted on one language can DEGRADE another by ~2pp (r630 temperature and r639 bias both
+    # fail to transfer). Recording `lang` lets load() refuse a scenario that reuses a knob fitted on a
+    # different language, extending the same refit-required discipline as calib.policy.
+    alang = block.get("lang")
+    if alang is not None and not (isinstance(alang, str) and alang.strip()):
+        raise ValueError("scenario %r: autocalib.lang must be a non-empty string when provided" % name)
     return {"target": target, "trigger": trigger, "weight": weight,
-            "ratio": ratio, "down_insufficient": down_ins}
+            "ratio": ratio, "down_insufficient": down_ins, "lang": alang}
 
 
 def load(path):
@@ -118,6 +125,15 @@ def load(path):
         ac_out = None
         if sc.get("autocalib") is not None:
             ac_out = _validate_autocalib(name, sc["autocalib"])
+        # Scenario language (optional) guards against cross-language reuse of a fitted autocalib knob.
+        sl = sc.get("lang")
+        if sl is not None and not (isinstance(sl, str) and sl.strip()):
+            raise ValueError("scenario %r: 'lang' must be a non-empty string when provided" % name)
+        if ac_out is not None and ac_out.get("lang") and sl and ac_out["lang"] != sl:
+            raise ValueError(
+                "scenario %r: autocalib.lang=%r != scenario lang=%r -- a per-class bias fitted on one "
+                "language must not be reused on another (cross-language bias transfer degrades ~2pp, r639); "
+                "refit on the target language or leave lang unset" % (name, ac_out["lang"], sl))
         out[name] = {"probs": probs if os.path.isabs(probs) else os.path.join(base, probs),
                      "mode": mode, "conf": conf, "margin": margin,
                      "priors": priors, "tau": float(sc.get("tau", 0.0)),
@@ -127,6 +143,7 @@ def load(path):
                      "platt": platt,
                      "calib": calib_out,
                      "autocalib": ac_out,
+                     "lang": sl,
                      "title": sc.get("title") or name}
     return out
 
