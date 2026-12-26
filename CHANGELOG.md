@@ -1,3 +1,7 @@
+## 0.5.81 - 2026-12-27
+
+- new tool `tools/calib_service.py` (`-m yuejian_tools.calib_service`): turn a probability dump (single or multi-seed ensemble) into a *calibrated + gated* service recipe in one command. Fits cross-validated temperature (honest out-of-fold ECE before/after), then fits the auto-archive gate on the **temperature-scaled** confidences (the correct order; gating on raw probs then serving a temperature is a silent mismatch), and emits a service_config-compatible scenario JSON + a markdown card + JSON summary. `--mode binary` projects a 3-class dump to supports/refutes. Honest by construction: ECE is out-of-fold, accuracy reported unchanged, gate reported with the coverage/accuracy it actually achieved. Tests `test_calib_service.py` (6).
+
 ## 0.5.80 - 2026-12-27
 - 新增 `tools/capability_card.py`：把项目各项已验证能力（含来源/泄漏/备注）汇总为**单个自包含离线 HTML 能力看板**；内置**诚实闸门**——某能力声称 verified 但缺 provenance 时 status=blocked 且 CLI 退出码 1（`--allow-unverified` 可显式放行并仍告警）；仅当所有已验能力同指标时才画条形图，避免跨指标误读。stdlib-only、可离线。
 - 单测 `test_capability_card.py`（14 项）。
