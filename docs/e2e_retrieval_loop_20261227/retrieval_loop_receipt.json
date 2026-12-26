@@ -1,0 +1,277 @@
+{
+  "task": "Software P0 closed-loop: claim->BM25 retrieval->real relation forward->tristate",
+  "model": "/data/audio/yehaochuan/v84work/g25_joint_s17",
+  "device": "cuda",
+  "n_queries": 20,
+  "corpus_size": 1266,
+  "retrieval_recall_at3": 0.45,
+  "acc_retrieved_evidence": 0.65,
+  "acc_oracle_evidence": 0.9,
+  "retrieval_gap_pp": 25.0,
+  "elapsed_sec": 21.38,
+  "mean_latency_sec": 0.535,
+  "logits_sha256": "aa7bdfef299a22fb89ed62466885f50e428ae9909464050c3cb98f9e1f9916d9",
+  "real_forward_proof": "real torch forward (g25) twice per query (retrieved+oracle); device logged; distinct scores hashed",
+  "per_case": [
+    {
+      "id": "nattest_CFEVER::10315",
+      "gold": "supports",
+      "ret_ids": [
+        "nattest_CFEVER::10319",
+        "nattest_CFEVER::10315",
+        "nattest_CFEVER::10321"
+      ],
+      "retrieval_hit": true,
+      "pred_retrieved": "supports",
+      "pred_oracle": "supports",
+      "conf_retrieved": 0.7723
+    },
+    {
+      "id": "nattest_CFEVER::10316",
+      "gold": "supports",
+      "ret_ids": [
+        "nattest_CFEVER::10319",
+        "nattest_CFEVER::10315",
+        "nattest_CFEVER::10321"
+      ],
+      "retrieval_hit": false,
+      "pred_retrieved": "supports",
+      "pred_oracle": "supports",
+      "conf_retrieved": 0.8542
+    },
+    {
+      "id": "nattest_CFEVER::10319",
+      "gold": "supports",
+      "ret_ids": [
+        "nattest_CFEVER::10319",
+        "nattest_CFEVER::10315",
+        "nattest_CFEVER::10321"
+      ],
+      "retrieval_hit": true,
+      "pred_retrieved": "supports",
+      "pred_oracle": "supports",
+      "conf_retrieved": 0.9176
+    },
+    {
+      "id": "nattest_CFEVER::10321",
+      "gold": "supports",
+      "ret_ids": [
+        "nattest_CFEVER::10321",
+        "nattest_CFEVER::10316",
+        "nattest_CFEVER::10319"
+      ],
+      "retrieval_hit": true,
+      "pred_retrieved": "supports",
+      "pred_oracle": "supports",
+      "conf_retrieved": 0.7721
+    },
+    {
+      "id": "nattest_CFEVER::10441",
+      "gold": "supports",
+      "ret_ids": [
+        "nattest_CFEVER::10446",
+        "nattest_CFEVER::10444",
+        "nattest_CFEVER::10443"
+      ],
+      "retrieval_hit": false,
+      "pred_retrieved": "supports",
+      "pred_oracle": "supports",
+      "conf_retrieved": 0.9312
+    },
+    {
+      "id": "nattest_CFEVER::10443",
+      "gold": "supports",
+      "ret_ids": [
+        "nattest_CFEVER::10446",
+        "nattest_CFEVER::10444",
+        "nattest_CFEVER::10443"
+      ],
+      "retrieval_hit": true,
+      "pred_retrieved": "supports",
+      "pred_oracle": "supports",
+      "conf_retrieved": 0.8951
+    },
+    {
+      "id": "nattest_CFEVER::10444",
+      "gold": "supports",
+      "ret_ids": [
+        "nattest_CFEVER::10446",
+        "nattest_CFEVER::10444",
+        "nattest_CFEVER::10443"
+      ],
+      "retrieval_hit": true,
+      "pred_retrieved": "supports",
+      "pred_oracle": "supports",
+      "conf_retrieved": 0.9253
+    },
+    {
+      "id": "nattest_CFEVER::10446",
+      "gold": "supports",
+      "ret_ids": [
+        "nattest_CFEVER::10446",
+        "nattest_CFEVER::10444",
+        "nattest_CFEVER::10443"
+      ],
+      "retrieval_hit": true,
+      "pred_retrieved": "supports",
+      "pred_oracle": "supports",
+      "conf_retrieved": 0.8899
+    },
+    {
+      "id": "nattest_CFEVER::10483",
+      "gold": "supports",
+      "ret_ids": [
+        "nattest_CFEVER::10486",
+        "nattest_CFEVER::10484",
+        "nattest_CFEVER::10483"
+      ],
+      "retrieval_hit": true,
+      "pred_retrieved": "supports",
+      "pred_oracle": "supports",
+      "conf_retrieved": 0.9442
+    },
+    {
+      "id": "nattest_CFEVER::10484",
+      "gold": "supports",
+      "ret_ids": [
+        "nattest_CFEVER::10486",
+        "nattest_CFEVER::10484",
+        "nattest_CFEVER::10483"
+      ],
+      "retrieval_hit": true,
+      "pred_retrieved": "supports",
+      "pred_oracle": "supports",
+      "conf_retrieved": 0.8662
+    },
+    {
+      "id": "nattest_CFEVER::10317",
+      "gold": "refutes",
+      "ret_ids": [
+        "nattest_CFEVER::10319",
+        "nattest_CFEVER::10315",
+        "nattest_CFEVER::10321"
+      ],
+      "retrieval_hit": false,
+      "pred_retrieved": "supports",
+      "pred_oracle": "insufficient",
+      "conf_retrieved": 0.6329
+    },
+    {
+      "id": "nattest_CFEVER::10318",
+      "gold": "refutes",
+      "ret_ids": [
+        "nattest_CFEVER::10319",
+        "nattest_CFEVER::10315",
+        "nattest_CFEVER::10321"
+      ],
+      "retrieval_hit": false,
+      "pred_retrieved": "insufficient",
+      "pred_oracle": "refutes",
+      "conf_retrieved": 0.4587
+    },
+    {
+      "id": "nattest_CFEVER::10320",
+      "gold": "refutes",
+      "ret_ids": [
+        "nattest_CFEVER::10320",
+        "nattest_CFEVER::10321",
+        "nattest_CFEVER::10316"
+      ],
+      "retrieval_hit": true,
+      "pred_retrieved": "insufficient",
+      "pred_oracle": "refutes",
+      "conf_retrieved": 0.8943
+    },
+    {
+      "id": "nattest_CFEVER::10445",
+      "gold": "refutes",
+      "ret_ids": [
+        "nattest_CFEVER::10446",
+        "nattest_CFEVER::10444",
+        "nattest_CFEVER::10443"
+      ],
+      "retrieval_hit": false,
+      "pred_retrieved": "refutes",
+      "pred_oracle": "refutes",
+      "conf_retrieved": 0.9223
+    },
+    {
+      "id": "nattest_CFEVER::10447",
+      "gold": "refutes",
+      "ret_ids": [
+        "nattest_CFEVER::10446",
+        "nattest_CFEVER::10444",
+        "nattest_CFEVER::10443"
+      ],
+      "retrieval_hit": false,
+      "pred_retrieved": "insufficient",
+      "pred_oracle": "refutes",
+      "conf_retrieved": 0.5385
+    },
+    {
+      "id": "nattest_CFEVER::10485",
+      "gold": "refutes",
+      "ret_ids": [
+        "nattest_CFEVER::10486",
+        "nattest_CFEVER::10484",
+        "nattest_CFEVER::10483"
+      ],
+      "retrieval_hit": false,
+      "pred_retrieved": "supports",
+      "pred_oracle": "refutes",
+      "conf_retrieved": 0.9219
+    },
+    {
+      "id": "nattest_CFEVER::10488",
+      "gold": "refutes",
+      "ret_ids": [
+        "nattest_CFEVER::10486",
+        "nattest_CFEVER::10484",
+        "nattest_CFEVER::10483"
+      ],
+      "retrieval_hit": false,
+      "pred_retrieved": "supports",
+      "pred_oracle": "refutes",
+      "conf_retrieved": 0.7235
+    },
+    {
+      "id": "nattest_CFEVER::10489",
+      "gold": "refutes",
+      "ret_ids": [
+        "nattest_CFEVER::10486",
+        "nattest_CFEVER::10484",
+        "nattest_CFEVER::10483"
+      ],
+      "retrieval_hit": false,
+      "pred_retrieved": "refutes",
+      "pred_oracle": "refutes",
+      "conf_retrieved": 0.9248
+    },
+    {
+      "id": "nattest_CFEVER::10653",
+      "gold": "refutes",
+      "ret_ids": [
+        "nattest_CFEVER::10657",
+        "nattest_CFEVER::10656",
+        "nattest_CFEVER::10655"
+      ],
+      "retrieval_hit": false,
+      "pred_retrieved": "refutes",
+      "pred_oracle": "refutes",
+      "conf_retrieved": 0.6617
+    },
+    {
+      "id": "nattest_CFEVER::10697",
+      "gold": "refutes",
+      "ret_ids": [
+        "nattest_CFEVER::10699",
+        "nattest_CFEVER::10696",
+        "nattest_CFEVER::10695"
+      ],
+      "retrieval_hit": false,
+      "pred_retrieved": "insufficient",
+      "pred_oracle": "supports",
+      "conf_retrieved": 0.6075
+    }
+  ]
+}
