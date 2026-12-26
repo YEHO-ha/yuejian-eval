@@ -2,6 +2,10 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.72 - 2026-12-26
+- **新增工具 `split_provenance_audit`（评测集来源/域公平性审计，第 100 个工具）**：读每条评测行声明的 `source_family` / `natural_gold` / `construction` / `license` / `language` 分布，并在给 `--train` 时比对评测集 source_family 是否与训练集重叠——**即使文本零逐字重叠，同源语料=域内，不能当域外泛化基准**。verdict 优先级：in-domain risk > constructed/translated labels（natural_gold 多为 False）> provenance unknown > clean（仍须 `contamination_audit` 查文本泄漏）。`--fail-on-source-match` 命中 exit 1。依据 r513/r514：n05 属 g05 同源(N03)域内、n05_v2/n03 为 CFEVER 译粤，零文本重叠仍非公平集。CLI：`python -m yuejian_tools.split_provenance_audit --eval e.jsonl [--train t.jsonl] [--fail-on-source-match]`。
+- `test_split_provenance_audit.py` 11 项；全量 **956 通过**。
+
 ## 0.5.71 - 2026-12-26
 - **新增工具 `span_context_audit`（span 定位对 context 的依赖审计，第 99 个工具）**：输入每行 `gold` / `with_context` / `without_context` 的字符 span；输出两条件的 char-P/R/F1、delta_F1、precision_gap 与 verdict（`context_load_bearing` / `context_hurts` / `robust` / `mixed`）。delta_F1 ≥ gap(默认 .20) 即判"分数依赖源文 context"，不得当作纯输入能力。依据 r502（粤语 span 带 context .9916 但无 context 崩到 .1352）。CLI：`python -m yuejian_tools.span_context_audit --in rows.jsonl [--load-bearing-gap .20]`，load-bearing 时 exit 1。
 - `test_span_context_audit.py` 5 述；全量 **945 通过**。

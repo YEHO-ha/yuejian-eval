@@ -2,6 +2,17 @@
 
 一行一件实物；只记录**真实构建并实际验证过**的产物。回执文件在 `dist/`（不入库，SHA 见下）。
 
+## 0.5.72 — 2026-12-26（split_provenance_audit 来源/域公平性审计）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.5.72（四文件 `__version__` 一致） |
+| 新增工具 | `split_provenance_audit`（第 100 个）；评测集 source_family/natural_gold provenance 审计，0 文本重叠≠公平 |
+| 单元测试 | **956 passed** |
+| 工具数 | **100** |
+| 依据 | r513/r514：n05 属 g05 同源(N03)域内、n05_v2/n03 为 CFEVER 译粤；文本零重叠仍非域外 |
+| wheel | `yuejian_eval-0.5.72-py3-none-any.whl` |
+
 ## 0.5.71 — 2026-12-26（span_context_audit）
 
 | 项 | 值 |

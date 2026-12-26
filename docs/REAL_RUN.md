@@ -231,3 +231,9 @@ insufficient acc .9286（2 错），合计 23 错 / 91.3% 自信错 ⇒ 判定�
 - 结果：n=120 / completed 120 / coverage 1.0；**software_macro_f1=0.6351817 与 independent_macro_f1=0.635182 完全一致（match=true, per_class_match=true）**，independent_accuracy=0.725。exit 0。
 - 结论：打包（含 `labels.py` 顶层模块）在 Linux 真实权重下可导入运行，软件自算指标 = 独立重算，端到端通过。
 
+## 0.5.72 Linux + 真实权重端到端（2026-12-26，r516）
+- 新增工具 `split_provenance_audit`（第 100 个；评测集来源/域 provenance 审计，补 contamination_audit 明确声明的"同源不同句"盲区）。
+- 单元测试 **956 passed**（含 `test_split_provenance_audit.py` 11 项）。
+- wheel `yuejian_eval-0.5.72-py3-none-any.whl`（851071 B，sha256 `f05590c1a82bac4f9ca6b756a92ab15134e9a2d00bce41fae8596410878fa51f`）；本地 `pip install --target` 与服务器离线装均通过，`yuejian_eval.__version__ == 0.5.72`。
+- **真实数据 E2E**：`python -m yuejian_tools.split_provenance_audit --train n03_tristate_dev.jsonl --eval n05_v2_canto_tristate_dev.jsonl` → 正确判 **in-domain risk**（eval 与 train 的 source_family 同为 CFEVER，`source_in_train=["CFEVER"]`，natural_gold_true_frac .6738，language yue），`--fail-on-source-match` exit 1。
+- **真实权重 E2E**（服务器 Linux，inst072 装 wheel）：`real_backend_check --model-dir g05_canto_model_v4 --device cpu` on balanced n=30（每类 10）→ coverage 1.0，`software_macro_f1 1.0 == independent_macro_f1 1.0`，`match=true`（软件自算与独立重算一致，仅验证打包/链路，非能力结论）。
