@@ -1,0 +1,10 @@
+dry_run rows=5 (no network touched)
+id=a  ok=True  label=supports   error=None
+id=b  ok=True  label=refutes    error=None
+id=c  ok=False label=None       error=http_500 {"error":"mock 500"}
+id=d  ok=False label=None       error=unparsable_label
+id=e  ok=True  label=insufficient error=None
+
+SUMMARY {"n": 5, "ok": 3, "error": 2, "error_rate": 0.4, "errors": {"http_500 {\"error\":\"mock 500\"}": 1, "unparsable_label": 1}, "labels": {"supports": 1, "refutes": 1, "insufficient": 1}}
+
+python 3.12.14 | yuejian_eval 0.5.90 | real HTTP round-trip to 127.0.0.1:60398

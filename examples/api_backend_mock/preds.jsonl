@@ -1,0 +1,5 @@
+{"id": "a", "label": "supports", "spans": null, "raw": "supports", "ok": true, "error": null}
+{"id": "b", "label": "refutes", "spans": null, "raw": "refutes", "ok": true, "error": null}
+{"id": "c", "label": null, "spans": null, "raw": null, "ok": false, "error": "http_500 {\"error\":\"mock 500\"}"}
+{"id": "d", "label": null, "spans": null, "raw": "I am unable to comply.", "ok": false, "error": "unparsable_label"}
+{"id": "e", "label": "insufficient", "spans": null, "raw": "insufficient", "ok": true, "error": null}

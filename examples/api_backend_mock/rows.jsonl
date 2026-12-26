@@ -1,0 +1,5 @@
+{"id":"a","question":"Claim A is true","evidence":"This report confirms Claim A is true."}
+{"id":"b","question":"Claim B is true","evidence":"The audit found this does not hold; the claim is not supported."}
+{"id":"c","question":"Claim C under 500","evidence":"[[500]] transient backend failure"}
+{"id":"d","question":"Claim D garbage","evidence":"[[garbage]] model output will be unparsable"}
+{"id":"e","question":"Claim E no evidence","evidence":""}
