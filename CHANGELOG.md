@@ -2,6 +2,9 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.76 - 2026-12-26
+- **`data_admission_audit` 支持多文件排除并集**：`--exclusions` 现接受逗号分隔的多个 `.json`（`excluded_ids`/`excluded_groups`）与 `.jsonl`（每行 `{"id":...}`）文件，合并取并集，对齐 A6 加载门的 A1/A2/A5 历史组排除接线。新增 1 项多文件并集单测（共 12 项）。轮子/安装 E2E：对真实 A3 DS09 池（6529 行，去重后）配 A1(15 id+1 组)+A2(1 id) 排除并集跑审计 → `n=6529, blocker_rows=0, exit 0`。
+
 ## 0.5.75 - 2026-12-26
 - **新增工具 `data_admission_audit`（数据准入审计 / 训练前守门，第 103 个工具）**：把 A3/A6 研究加载门固化为通用、可安装的工作台数据审计步骤（stdlib）。扫 JSONL 数据集，逐行查准入阻断类：`invalid_label`（char_reference 非 {None,0,1}）/ `duplicate`（同 id 重）/ `cross_group`（同 `input_sha256` 落不同 group，泄漏风险）/ `no_answer`（answer 空且无 context/evidence，不可答≠正常）/ `unknown_as_negative`（char_reference 含 0 但 `reference_quality≠verified_negative`，未知不可当负）/ `unmapped_source`（`--known-source` 给定但 source 不在内）/ `historical_exclusion`（id/group 命中 `--exclusions`）。输出逐类计数 + `blocked`；缺文件退出 2、有阻断退出 1、干净退出 0；`--out` 落 JSON 报告。脱敏（只报 id/index/issue，不含正文）。11 项单测。
 

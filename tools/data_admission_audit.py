@@ -33,12 +33,35 @@ def load_rows(path):
     return out
 
 
-def load_exclusions(path):
-    if not path:
+def load_exclusions(paths):
+    """Merge excluded ids/groups from several files. Each may be:
+      - .json  with {"excluded_ids":[...], "excluded_groups":[...]}
+      - .jsonl with one {"id": ...} per line (also accepts "group")
+    `paths` may be a single path string or a list of paths."""
+    if not paths:
         return set(), set()
-    with open(path, encoding="utf-8-sig") as f:
-        d = json.load(f)
-    return set(d.get("excluded_ids", [])), set(d.get("excluded_groups", []))
+    if isinstance(paths, str):
+        paths = [paths]
+    ids, groups = set(), set()
+    for path in paths:
+        if not path:
+            continue
+        if str(path).lower().endswith(".jsonl"):
+            with open(path, encoding="utf-8-sig") as f:
+                for line in f:
+                    line = line.strip()
+                    if line:
+                        d = json.loads(line)
+                        if d.get("id") is not None:
+                            ids.add(d["id"])
+                        if d.get("group") is not None:
+                            groups.add(d["group"])
+        else:
+            with open(path, encoding="utf-8-sig") as f:
+                d = json.load(f)
+            ids |= set(d.get("excluded_ids", []))
+            groups |= set(d.get("excluded_groups", []))
+    return ids, groups
 
 
 def _cr(row):
@@ -87,7 +110,7 @@ def audit(rows, ex_ids=None, ex_groups=None, known_sources=None, require_answer=
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Screen a JSONL dataset for training-admission blockers.")
     ap.add_argument("--data", required=True, help="JSONL data file to audit")
-    ap.add_argument("--exclusions", help="JSON with excluded_ids / excluded_groups")
+    ap.add_argument("--exclusions", help="one or more comma-separated .json/.jsonl exclusion files (ids/groups merged)")
     ap.add_argument("--known-source", help="comma-separated allowed source families (enables unmapped_source)")
     ap.add_argument("--require-answer", action="store_true", help="flag empty-answer rows without context as no_answer")
     ap.add_argument("--out", help="write the JSON report here")
@@ -97,7 +120,7 @@ def main(argv=None):
     except FileNotFoundError:
         print("ERROR: data file not found: %s" % a.data, file=sys.stderr)
         return 2
-    ex_ids, ex_groups = load_exclusions(a.exclusions)
+    ex_ids, ex_groups = load_exclusions([s for s in (a.exclusions or "").split(",") if s.strip()])
     known = set(s.strip() for s in a.known_source.split(",") if s.strip()) if a.known_source else None
     report = audit(rows, ex_ids, ex_groups, known, a.require_answer)
     report["data"] = a.data

@@ -57,6 +57,21 @@ class DetectorsTest(unittest.TestCase):
         rep = da.audit([r(0)], ex_ids={0})
         self.assertEqual(rep["counts"].get("historical_exclusion"), 1)
 
+    def test_multi_file_exclusion_union(self):
+        with tempfile.TemporaryDirectory() as d:
+            j = os.path.join(d, "a1.json")
+            with open(j, "w", encoding="utf-8") as f:
+                json.dump({"excluded_ids": ["x1"], "excluded_groups": ["gg1"]}, f)
+            jl = os.path.join(d, "a2.jsonl")
+            with open(jl, "w", encoding="utf-8") as f:
+                f.write(json.dumps({"id": "x2"}) + "\n")
+            ids, groups = da.load_exclusions([j, jl])
+            self.assertEqual(ids, {"x1", "x2"})
+            self.assertEqual(groups, {"gg1"})
+            # a row hitting the second-file id is flagged
+            rep = da.audit([r(0, id="x2")], ids, groups)
+            self.assertEqual(rep["counts"].get("historical_exclusion"), 1)
+
 
 class CliTest(unittest.TestCase):
     def test_cli_blocked_and_missing(self):
