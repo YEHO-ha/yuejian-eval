@@ -1,3 +1,7 @@
+## 0.5.82 - 2026-12-27
+
+- `calib_service`: **honest out-of-sample by default**. New `--holdout-frac` (default 0.5) splits the dump, fits temperature + gate on the calib half, and reports gate coverage/accuracy **out-of-sample** on the held-out half (plus in-sample for reference), so an in-sample-optimistic gate can't masquerade as a real one. Card now shows both calib-in and holdout-OOS numbers with an explicit honesty line. `--holdout-frac 0` keeps the old in-sample-only behaviour. Tests `test_calib_service.py` (8). Embeds the r577 lesson (OOS gate Δcov<=0.8pp / Δacc<=+1pp on real data).
+
 ## 0.5.81 - 2026-12-27
 
 - new tool `tools/calib_service.py` (`-m yuejian_tools.calib_service`): turn a probability dump (single or multi-seed ensemble) into a *calibrated + gated* service recipe in one command. Fits cross-validated temperature (honest out-of-fold ECE before/after), then fits the auto-archive gate on the **temperature-scaled** confidences (the correct order; gating on raw probs then serving a temperature is a silent mismatch), and emits a service_config-compatible scenario JSON + a markdown card + JSON summary. `--mode binary` projects a 3-class dump to supports/refutes. Honest by construction: ECE is out-of-fold, accuracy reported unchanged, gate reported with the coverage/accuracy it actually achieved. Tests `test_calib_service.py` (6).

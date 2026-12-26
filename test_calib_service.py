@@ -120,6 +120,25 @@ class TestCalibService(unittest.TestCase):
         card = io.open(card_path, encoding="utf-8").read()
         self.assertIn("校准服务配方卡", card)
 
+    def test_out_of_sample_reported_by_default(self):
+        p = _write(self.tmp, _overconfident(), "oos.jsonl")
+        rec = CS.build_recipe([p], mode="argmax", target_acc=0.65, min_coverage=0.2)
+        self.assertIsNotNone(rec["out_of_sample"])
+        self.assertGreater(rec["n_holdout"], 0)
+        self.assertEqual(rec["n_calib"] + rec["n_holdout"], rec["n"])
+        oos = rec["out_of_sample"]
+        for k in ("coverage", "auto_acc", "n"):
+            self.assertIn(k, oos)
+        self.assertGreaterEqual(oos["coverage"], 0.0)
+        self.assertLessEqual(oos["coverage"], 1.0)
+
+    def test_holdout_disabled_gives_in_sample_only(self):
+        p = _write(self.tmp, _well_calibrated(), "nosplit.jsonl")
+        rec = CS.build_recipe([p], mode="argmax", target_acc=0.90, min_coverage=0.2, holdout_frac=0.0)
+        self.assertIsNone(rec["out_of_sample"])
+        self.assertEqual(rec["n_holdout"], 0)
+        self.assertEqual(rec["n_calib"], rec["n"])
+
     def test_unreachable_gate_returns_negative_no_config(self):
         # 50% accuracy, gate target 0.99 unreachable -> no config, exit 1 from main
         rows = []
