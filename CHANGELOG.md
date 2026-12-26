@@ -1,3 +1,7 @@
+## 0.5.88 - 2026-12-27
+
+- 新增工具 `tools/domain_breakdown.py`（`python -m yuejian_tools.domain_breakdown`）：**分域表现拆解 + 跨 split 稳定性**——给概率 dump 与 id→域映射，报逐域 n/准确率/Wilson 95% CI/insufficient-argmax 率与总体准确率；可选第二份 dump 给**跨 split 秩稳定性**（Spearman 秩相关、逐域 Δ、各 split 最低域、bottom-k 交集）。二分类口径与 service_pipeline 一致（投影 {supports,refutes}）。stdlib-only、可离线。单测 `test_domain_breakdown.py`（7）。真实 E2E：CFEVER dev 2841 逐域 → 总体 .8902、12 域、自然科學 .8466 [.804,.881]，与 r604 逐位一致；把 r604/r605 分域分析固化为可复用工作台能力。
+
 ## 0.5.87 - 2026-12-27
 
 - 新增工具 `tools/recipe_transfer.py`（`python -m yuejian_tools.recipe_transfer`）：**配方迁移审计**——给定一个服务配方（温度+门控）与目标概率 dump，判定该配方可**直接借用**还是**必须重拟合**：借温是否恶化目标 ECE（vs T=1）、借温与目标自拟合温度的差距；输出 `transfer_ok`/`refit_required`，并附借温/目标基线/目标重拟合三方 ECE 与门控覆盖/归档精度。复用 `lang_calib`+`calib_service`，stdlib-only、可离线。单测 `test_recipe_transfer.py`（7）。真实 E2E：用 dev 配方（T=1.95）审 CFEVER 官方 test 的 g25 probs → 判定 `refit_required`（test 自拟合 T≈1.15、已校准），复现 r601 发现。
