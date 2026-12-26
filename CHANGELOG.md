@@ -2,6 +2,10 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.74 - 2026-12-26
+- **新增工具 `native_baseline`（原生 vs 训练后基线对比 + 配对 McNemar 精确检验，第 102 个工具）**：读两路概率 dump（`{id,order,probs,gold}`），按 id 配对；原生侧可经 `--native-map src:dst,...` 把任意标签名（如 CONTRADICTION/NEUTRAL/ENTAILMENT）翻译到规范三态后聚合成规范标签序，再逐行 argmax。输出两路 acc / macro-F1 / per-class F1、Δpp（acc/macro），以及不一致对 (b=native错trained对, c=native对trained错) 的双侧**精确** McNemar p 值（binomial n=b+c, p=.5，lgamma 稳定求和）。目的：把"超过原生基座"从一次性脚本变成可审计、可复现的工作台步骤（只出数、不下结论）。gold 不一致或标签非规范即拒跑。CLI：`python -m yuejian_tools.native_baseline --native n.jsonl --trained t.jsonl [--native-map ...] [--out gap.json]`。
+- `test_native_baseline.py` 11 项；全套 **974 通过**。E2E：Erlangshen-330M 零样本 vs 同基座 4500 步 3seed 集成（dev2 n=2800）→ native acc .6546/macro .6040，trained acc .8671/macro .8455，Δ **+21.25pp / +24.16pp**，McNemar b=663 c=68 **p≈1.8e-123**（复现 r535）。
+
 ## 0.5.73 - 2026-12-26
 - **新增工具 `ensemble_eval`（多模型概率集成评测，第 101 个工具）**：读 N 个模型的概率 dump（`{id,order,probs,gold}`，同一批 item），输出每个成员的 acc / macro-F1 / per-class recall，等权概率平均集成的同套指标，以及“集成 − 成员均值”的 Δ。目的：把“挑最好 seed”换成可测的集成增益——同 config 种子集成本应向上（方差收敛），异质 config 可能向下（r512）。`--mode binary` 可再加二元视角（`--binary-positive` 指定正类）。order 标签不一致或 probs 长度不符即拒跑（不按位对齐）。CLI：`python -m yuejian_tools.ensemble_eval --member s17=a.jsonl --member s29=b.jsonl ...`。
 - `test_ensemble_eval.py` 7 项；全套 **963 通过**。E2E：R-Drop@4500 三 seed dev2 真实 probs → 集成 acc .8507 / macro .8257（member_mean .8482，Δ+0.25pp，复现 r523）。
