@@ -1,0 +1,17 @@
+{
+  "scenarios": {
+    "demo_calib": {
+      "probs": "demo_calib.jsonl",
+      "mode": "binary",
+      "conf": 0.72,
+      "margin": 0.0,
+      "calib": {
+        "policy": "refit_required",
+        "domain": "zh",
+        "fitted_on": "bundled synthetic fixture",
+        "temp": 2.7
+      },
+      "title": "calib_service demo (2-seed ensemble, synthetic)"
+    }
+  }
+}

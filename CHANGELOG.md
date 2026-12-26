@@ -1,3 +1,7 @@
+## 0.5.83 - 2026-12-27
+
+- Docs + runnable example for the calibrated-service plugin: new `examples/calib_service_demo/` (two synthetic over-confident prob dumps + README) that reproduces `python -m yuejian_tools.calib_service` end-to-end (T≈2.70 fixes ECE .1646→.0561, gate conf≥.72, holdout OOS acc .825). New `docs/CASE_STUDIES.md §43` documenting the calib_service research→software loop (r576–r582: out-of-sample honest-by-default, per-domain refit / refit_required, real CFEVER dev holdout .950/.9111). No runtime code change; 1023 tests unchanged.
+
 ## 0.5.82 - 2026-12-27
 
 - `calib_service`: **honest out-of-sample by default**. New `--holdout-frac` (default 0.5) splits the dump, fits temperature + gate on the calib half, and reports gate coverage/accuracy **out-of-sample** on the held-out half (plus in-sample for reference), so an in-sample-optimistic gate can't masquerade as a real one. Card now shows both calib-in and holdout-OOS numbers with an explicit honesty line. `--holdout-frac 0` keeps the old in-sample-only behaviour. Tests `test_calib_service.py` (8). Embeds the r577 lesson (OOS gate Δcov<=0.8pp / Δacc<=+1pp on real data).

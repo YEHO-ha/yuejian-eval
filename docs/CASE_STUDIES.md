@@ -864,3 +864,22 @@ python -m yuejian_tools.span_context_audit --in rows.jsonl [--load-bearing-gap 0
 
 行格式 `{"gold":[[s,e]],"with_context":[[s,e]],"without_context":[[s,e]]}`；`delta_F1 >= gap` 判 `context_load_bearing` 并 exit 1，提示"该分数依赖源文"。
 
+## §43 校准服务配方：从概率 dump 一键到可部署闸门服务（`calib_service` 0.5.81/0.5.82，r576–r582）
+
+`calib_service` 把一条"概率 dump"（单模型或多模型/多 seed 集成）一键变成**校准后、闸门化**的可部署服务配方：折外(5 折 CV) 温度 → **在温度缩放后的置信度上**拟合 `conf/margin` 闸门（顺序不可反）→ 输出 service_config + 诚实配方卡 + `recipe.json` + binary 投影。这是把前面 §30/§32/§34 的校准研究**固化成一个可复算、可部署的工件**。
+
+**样本外诚实化（r577→0.5.82）**：闸门覆盖/精度若在拟合集内报会乐观。0.5.82 起默认 `--holdout-frac 0.5`——在 calib 半拟合 T+闸门、holdout 半报**样本外**。真实 CFEVER dev（3seed 集成 binary）：holdout `.950/.9111 @ .90 闸门`（vs calib 内 .958/.9074，Δcov −0.8pp/Δacc +0.4pp）；holdout ECE `.0674→.0340`。→ 非过拟合。
+
+**按域 refit（r582 跨场景）**：同一命令对三场景得到**不同**的 (T, 闸门)：CFEVER 自然 binary `T=1.95`；dev2 半自然三态 `T=1.55、margin≥.40`；n03v2b `T=1.90` —— 实证 `refit_required`：**校准与闸门必须按域重拟合，不可借他域**。
+
+```bash
+# 最小可运行示例（合成过度自信数据，确定性可复现）：见 examples/calib_service_demo/README.md
+python -m yuejian_tools.calib_service \
+  --probs examples/calib_service_demo/probs_s11.jsonl \
+  --probs examples/calib_service_demo/probs_s22.jsonl \
+  --mode binary --target-acc 0.80 --min-coverage 0.2 --holdout-frac 0.5 \
+  --out-config cfg.json --out-card CARD.md --out recipe.json
+```
+
+> 诚实：ECE 为折外 CV；闸门覆盖/精度默认 **holdout 样本外**；仍仅**同域**验证，跨异构域须各自域校准集重拟合 T+闸门。合成 demo 数字无科研含义；真实结果见上文与 V9 论文 §5.2。
+

@@ -1,0 +1,60 @@
+{
+  "title": "calib_service demo (2-seed ensemble, synthetic)",
+  "mode": "binary",
+  "n": 400,
+  "n_calib": 200,
+  "n_holdout": 200,
+  "temp": 2.7,
+  "ece_before": 0.1646,
+  "ece_after": 0.0561,
+  "aurc_before": 0.1931,
+  "aurc_after": 0.2106,
+  "accuracy": 0.815,
+  "target_acc": 0.8,
+  "min_coverage": 0.2,
+  "in_sample": {
+    "coverage": 1.0,
+    "auto_acc": 0.805,
+    "auto_n": 200,
+    "n": 200
+  },
+  "out_of_sample": {
+    "coverage": 1.0,
+    "auto_acc": 0.825,
+    "auto_n": 200,
+    "n": 200,
+    "ece_before": 0.1429,
+    "ece_after": 0.0389,
+    "accuracy": 0.825
+  },
+  "gate": {
+    "ok": true,
+    "gate": {
+      "conf": 0.72,
+      "margin": 0.0
+    },
+    "coverage": 1.0,
+    "auto_acc": 0.805,
+    "auto_n": 200,
+    "n": 200,
+    "target_acc": 0.8,
+    "min_coverage": 0.2
+  },
+  "config": {
+    "scenarios": {
+      "demo_calib": {
+        "probs": "demo_calib.jsonl",
+        "mode": "binary",
+        "conf": 0.72,
+        "margin": 0.0,
+        "calib": {
+          "policy": "refit_required",
+          "domain": "zh",
+          "fitted_on": "bundled synthetic fixture",
+          "temp": 2.7
+        },
+        "title": "calib_service demo (2-seed ensemble, synthetic)"
+      }
+    }
+  }
+}
