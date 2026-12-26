@@ -1,0 +1,4 @@
+{"id": "n1", "premise": "外面落緊大雨。", "hypothesis": "今日會落雨。", "label": "entailment"}
+{"id": "n2", "premise": "佢昨日去咗公園散步。", "hypothesis": "佢昨日喺屋企睇電視。", "label": "not_entailment"}
+{"id": "n3", "premise": "會議改到三點開始。", "hypothesis": "會議三點開始。", "label": "entailment"}
+{"id": "n4", "premise": "呢本書好厚。", "hypothesis": "呢本書得一頁。", "label": "not_entailment"}

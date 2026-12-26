@@ -1,3 +1,7 @@
+## 0.5.86 - 2026-12-27
+
+- 新增可运行端到端示例 `examples/annotation_campaign_demo/`（全合成数据）：演示 `source_screen`（筛源→规范化候选池，非金标）→ `pilot_pack`（盲包，可选）→ `consensus`（多标注员→共识/仲裁→金标）完整人工标注流水线，README 含四步命令与预期结果；新增 `test_annotation_campaign_demo.py`（3）自动跑通并断言（cand_hk 2 / cand_nli 4 / gold 4 = 2 unanimous + 2 adjudicated / disputes 0）。无运行时代码变更。
+
 ## 0.5.85 - 2026-12-27
 
 - 新增工具 `tools/consensus.py`（`python -m yuejian_tools.consensus`）：把 **≥2 份标注员表（+可选仲裁表）合并成 gold 文件**——逐 id 取**严格多数**（票数 ≥ `--min-agree` 且多于次高）→ consensus gold（unanimous/majority）；否则取 `--adjudicator` 仲裁表 → adjudicated gold；再否则**不进 gold、写入 `--disputes`** 待人工。支持 `unknown`、缺失标注（abstain）、claim/evidence/source_id/group_id/license 等 passthrough，输出 `--report` 计数。补齐标注生命周期最后一环：**筛源(source_screen)→盲包(pilot_pack)→κ(annotate_kit)→共识/仲裁→金标(consensus)**，使 G1 等标注活动可按同一可复现流程产 gold。stdlib-only、可离线。单测 `test_consensus.py`（10）。
