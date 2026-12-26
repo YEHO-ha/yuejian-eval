@@ -1,0 +1,32 @@
+{
+  "n": 145,
+  "auto": {
+    "n": 145,
+    "auto_n": 114,
+    "human_n": 31,
+    "coverage": 0.7862,
+    "auto_acc": 0.9211,
+    "conf_min": 0.9,
+    "margin_min": 0.5,
+    "err_n": 9,
+    "err_rate": 0.0789
+  },
+  "human_n": 31,
+  "model_acc": 0.8552,
+  "audit": {
+    "auto_n": 114,
+    "assumed_err_rate": 0.07894736842105263,
+    "expected_errors": 9.0,
+    "target_detection": 0.95,
+    "audit_n_for_detection": 37,
+    "audit_fraction": 0.3246
+  },
+  "strategies": {
+    "accept_as_is": 0.8552,
+    "audit_only": 0.8753,
+    "detect_then_rework": 0.9143,
+    "full_rework": 0.9172,
+    "p_detect": 0.9523
+  },
+  "mode": "argmax"
+}

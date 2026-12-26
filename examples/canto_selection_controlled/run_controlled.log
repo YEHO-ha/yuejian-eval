@@ -1,0 +1,97 @@
+=== Canto model selection (CONTROLLED/translated Cantonese, NOT natural) ===
+python 3.12.14 | Windows-11-10.0.26300-SP0 | yuejian_eval 0.5.89
+[compare_models] rc=0
+{
+  "g05v4": {
+    "n": 145,
+    "acc": 0.9103,
+    "recall_supports": 0.9149,
+    "recall_refutes": 0.8333,
+    "recall_insufficient": 0.98,
+    "macro_f1": 0.9089,
+    "auto_n": 139,
+    "coverage": 0.9586,
+    "auto_acc": 0.9281
+  },
+  "g25s4500": {
+    "n": 145,
+    "acc": 0.8552,
+    "recall_supports": 0.9149,
+    "recall_refutes": 0.6458,
+    "recall_insufficient": 1.0,
+    "macro_f1": 0.8474,
+    "auto_n": 114,
+    "coverage": 0.7862,
+    "auto_acc": 0.9211
+  }
+}
+[service_pipeline g05v4] rc=0
+{
+  "n": 145,
+  "auto": {
+    "n": 145,
+    "auto_n": 139,
+    "human_n": 6,
+    "coverage": 0.9586,
+    "auto_acc": 0.9281,
+    "conf_min": 0.9,
+    "margin_min": 0.5,
+    "err_n": 10,
+    "err_rate": 0.0719
+  },
+  "human_n": 6,
+  "model_acc": 0.9103,
+  "audit": {
+    "auto_n": 139,
+    "assumed_err_rate": 0.07194244604316546,
+    "expected_errors": 10.0,
+    "target_detection": 0.95,
+    "audit_n_for_detection": 41,
+    "audit_fraction": 0.295
+  },
+  "strategies": {
+    "accept_as_is": 0.9103,
+    "audit_only": 0.9307,
+    "detect_then_rework": 0.9761,
+    "full_rework": 0.9793,
+    "p_detect": 0.9532
+  },
+  "mode": "argmax"
+}
+[service_pipeline g25s4500] rc=0
+{
+  "n": 145,
+  "auto": {
+    "n": 145,
+    "auto_n": 114,
+    "human_n": 31,
+    "coverage": 0.7862,
+    "auto_acc": 0.9211,
+    "conf_min": 0.9,
+    "margin_min": 0.5,
+    "err_n": 9,
+    "err_rate": 0.0789
+  },
+  "human_n": 31,
+  "model_acc": 0.8552,
+  "audit": {
+    "auto_n": 114,
+    "assumed_err_rate": 0.07894736842105263,
+    "expected_errors": 9.0,
+    "target_detection": 0.95,
+    "audit_n_for_detection": 37,
+    "audit_fraction": 0.3246
+  },
+  "strategies": {
+    "accept_as_is": 0.8552,
+    "audit_only": 0.8753,
+    "detect_then_rework": 0.9143,
+    "full_rework": 0.9172,
+    "p_detect": 0.9523
+  },
+  "mode": "argmax"
+}
+
+--- SUMMARY ---
+g05v4     n=145 acc=0.9103 mF=0.9089 Rsup=0.915 Rref=0.833 Rins=0.980
+g25s4500  n=145 acc=0.8552 mF=0.8474 Rsup=0.915 Rref=0.646 Rins=1.000
