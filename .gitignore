@@ -19,3 +19,6 @@ build/
 dist_build/
 dist_local/
 examples/_out/
+dist_e2e/
+_instE2E/
+_inst*/

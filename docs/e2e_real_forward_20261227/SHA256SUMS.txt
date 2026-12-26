@@ -1,0 +1,2 @@
+8f89cfadb61beb841d5f1b76329eb33797432b6aa38b1409cf7afad9fe948c4e  yuejian_eval-0.5.88-py3-none-any.whl
+cf64d34263997fbb6033f7e4d4e92ca0566a175edd6ae880fea33c68856c058d  yuejian_eval-0.5.88.tar.gz

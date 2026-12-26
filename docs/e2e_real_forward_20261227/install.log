@@ -1,0 +1,7 @@
+Looking in indexes: https://pypi.org/simple, https://pypi.ngc.nvidia.com
+Processing ./soft/yuejian_eval-0.5.88-py3-none-any.whl
+Installing collected packages: yuejian-eval
+Successfully installed yuejian-eval-0.5.88
+
+[notice] A new release of pip is available: 24.0 -> 26.3.1
+[notice] To update, run: python3 -m pip install --upgrade pip

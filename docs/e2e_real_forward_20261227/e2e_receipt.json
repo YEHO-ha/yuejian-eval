@@ -1,0 +1,187 @@
+{
+  "task": "Software P0 real-user-flow E2E (real model forward g25 -> tristate -> route -> export)",
+  "model": "/data/audio/yehaochuan/v84work/g25_joint_s17",
+  "device": "cuda",
+  "n_cases": 20,
+  "lang_counts": {
+    "yue": 10,
+    "zh": 10
+  },
+  "gold_dist": {
+    "supports": 10,
+    "refutes": 10
+  },
+  "elapsed_sec": 17.32,
+  "mean_latency_sec": 0.808,
+  "accuracy": 0.7,
+  "correct": 14,
+  "pred_dist": {
+    "supports": 12,
+    "insufficient": 2,
+    "refutes": 6
+  },
+  "logits_sha256": "6bd917dbf097314f531578f89519b14ceed2a7429296af713e2532aaaaabc68f",
+  "real_forward_proof": "distinct per-case raw logits hashed (sha above); latency >= tens of ms/case; loaded real weights from MODEL dir; NOT cached",
+  "per_case": [
+    {
+      "id": "zh-nattest_CFEVER::10315",
+      "lang": "zh",
+      "gold": "supports",
+      "pred": "supports",
+      "conf": 0.880181097357608,
+      "sec": 15.694
+    },
+    {
+      "id": "zh-nattest_CFEVER::10316",
+      "lang": "zh",
+      "gold": "supports",
+      "pred": "supports",
+      "conf": 0.8486921426792258,
+      "sec": 0.016
+    },
+    {
+      "id": "zh-nattest_CFEVER::10319",
+      "lang": "zh",
+      "gold": "supports",
+      "pred": "supports",
+      "conf": 0.9339178022621316,
+      "sec": 0.052
+    },
+    {
+      "id": "zh-nattest_CFEVER::10321",
+      "lang": "zh",
+      "gold": "supports",
+      "pred": "supports",
+      "conf": 0.9122600482499579,
+      "sec": 0.015
+    },
+    {
+      "id": "zh-nattest_CFEVER::10441",
+      "lang": "zh",
+      "gold": "supports",
+      "pred": "supports",
+      "conf": 0.9508598533951473,
+      "sec": 0.015
+    },
+    {
+      "id": "zh-nattest_CFEVER::10317",
+      "lang": "zh",
+      "gold": "refutes",
+      "pred": "insufficient",
+      "conf": 0.7858518224371492,
+      "sec": 0.048
+    },
+    {
+      "id": "zh-nattest_CFEVER::10318",
+      "lang": "zh",
+      "gold": "refutes",
+      "pred": "refutes",
+      "conf": 0.5559480316844063,
+      "sec": 0.015
+    },
+    {
+      "id": "zh-nattest_CFEVER::10320",
+      "lang": "zh",
+      "gold": "refutes",
+      "pred": "refutes",
+      "conf": 0.8973376859930539,
+      "sec": 0.049
+    },
+    {
+      "id": "zh-nattest_CFEVER::10445",
+      "lang": "zh",
+      "gold": "refutes",
+      "pred": "refutes",
+      "conf": 0.9450087285081331,
+      "sec": 0.015
+    },
+    {
+      "id": "zh-nattest_CFEVER::10447",
+      "lang": "zh",
+      "gold": "refutes",
+      "pred": "refutes",
+      "conf": 0.9422682863733655,
+      "sec": 0.014
+    },
+    {
+      "id": "yue-e943fd72160c9b24",
+      "lang": "yue",
+      "gold": "supports",
+      "pred": "refutes",
+      "conf": 0.5671955070692025,
+      "sec": 0.015
+    },
+    {
+      "id": "yue-0478175002d017b8",
+      "lang": "yue",
+      "gold": "supports",
+      "pred": "supports",
+      "conf": 0.709797516535423,
+      "sec": 0.015
+    },
+    {
+      "id": "yue-1f98e909fcfc98b1",
+      "lang": "yue",
+      "gold": "supports",
+      "pred": "supports",
+      "conf": 0.852501651450918,
+      "sec": 0.043
+    },
+    {
+      "id": "yue-1a26bbbed5a4347a",
+      "lang": "yue",
+      "gold": "supports",
+      "pred": "supports",
+      "conf": 0.7488397511914731,
+      "sec": 0.015
+    },
+    {
+      "id": "yue-5afd072f2d248510",
+      "lang": "yue",
+      "gold": "supports",
+      "pred": "supports",
+      "conf": 0.43442591885368403,
+      "sec": 0.015
+    },
+    {
+      "id": "yue-96f55670379422c7",
+      "lang": "yue",
+      "gold": "refutes",
+      "pred": "supports",
+      "conf": 0.7874754775287065,
+      "sec": 0.015
+    },
+    {
+      "id": "yue-b018fbc175d8485d",
+      "lang": "yue",
+      "gold": "refutes",
+      "pred": "supports",
+      "conf": 0.7530344986086375,
+      "sec": 0.044
+    },
+    {
+      "id": "yue-81fd21538730a464",
+      "lang": "yue",
+      "gold": "refutes",
+      "pred": "supports",
+      "conf": 0.8090935312624189,
+      "sec": 0.015
+    },
+    {
+      "id": "yue-9c078520fb038d8e",
+      "lang": "yue",
+      "gold": "refutes",
+      "pred": "refutes",
+      "conf": 0.7787621364780128,
+      "sec": 0.042
+    },
+    {
+      "id": "yue-b4fb8247b410e100",
+      "lang": "yue",
+      "gold": "refutes",
+      "pred": "insufficient",
+      "conf": 0.382427410895338,
+      "sec": 0.015
+    }
+  ]
+}

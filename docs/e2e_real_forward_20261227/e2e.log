@@ -1,0 +1,28 @@
+[HAMI-core Msg(366541:139865881981952:libvgpu.c:837)]: Initializing.....
+[HAMI-core Msg(366541:139865881981952:libvgpu.c:853)]: Initialized
+{
+  "task": "Software P0 real-user-flow E2E (real model forward g25 -> tristate -> route -> export)",
+  "model": "/data/audio/yehaochuan/v84work/g25_joint_s17",
+  "device": "cuda",
+  "n_cases": 20,
+  "lang_counts": {
+    "yue": 10,
+    "zh": 10
+  },
+  "gold_dist": {
+    "supports": 10,
+    "refutes": 10
+  },
+  "elapsed_sec": 17.32,
+  "mean_latency_sec": 0.808,
+  "accuracy": 0.7,
+  "correct": 14,
+  "pred_dist": {
+    "supports": 12,
+    "insufficient": 2,
+    "refutes": 6
+  },
+  "logits_sha256": "6bd917dbf097314f531578f89519b14ceed2a7429296af713e2532aaaaabc68f",
+  "real_forward_proof": "distinct per-case raw logits hashed (sha above); latency >= tens of ms/case; loaded real weights from MODEL dir; NOT cached"
+}
+[HAMI-core Msg(366541:139865881981952:multiprocess_memory_limit.c:459)]: Calling exit handler 366541
