@@ -1,0 +1,83 @@
+{
+  "title": "YUEJIAN Eval · 中粤英混合用户流程演示 (21 cases)",
+  "subtitle": "data audit → unified eval by language → model compare → offline report",
+  "blocks": [
+    {
+      "type": "text",
+      "title": "数据审计 (Data audit)",
+      "text": "n=21，重复id=0，缺失字段行=0，近重复组=0，verdict=OK。标签分布={'supports': 9, 'refutes': 6, 'insufficient': 6}。"
+    },
+    {
+      "type": "table",
+      "title": "按语种准确率（model A / model B）",
+      "columns": [
+        "语种",
+        "n",
+        "acc(A)",
+        "acc(B)"
+      ],
+      "rows": [
+        [
+          "zh",
+          7,
+          0.8571,
+          0.2857
+        ],
+        [
+          "yue",
+          7,
+          0.5714,
+          1.0
+        ],
+        [
+          "en",
+          7,
+          0.8571,
+          0.4286
+        ]
+      ]
+    },
+    {
+      "type": "bars",
+      "title": "总体 accuracy / macro-F1（A vs B）",
+      "data": {
+        "A acc": 0.7619,
+        "A macroF1": 0.7274,
+        "B acc": 0.5714,
+        "B macroF1": 0.5684
+      },
+      "max": 1.0
+    },
+    {
+      "type": "table",
+      "title": "逐类召回（A vs B）",
+      "columns": [
+        "类别",
+        "recall(A)",
+        "recall(B)"
+      ],
+      "rows": [
+        [
+          "supports",
+          1.0,
+          0.5556
+        ],
+        [
+          "refutes",
+          0.5,
+          0.6667
+        ],
+        [
+          "insufficient",
+          0.6667,
+          0.5
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "title": "说明 (Honest note)",
+      "text": "合成演示数据（self-authored-demo，非金标）；预测概率为演示用、非真实模型输出。本报告演示工作台流程：数据审计→按语种统一评测→多模型对比→离线可视化。不代表任何模型真实能力。"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "by": "lang",
+  "mode": "argmax",
+  "conf": 0.9,
+  "margin": 0.5,
+  "strata": {
+    "en": {
+      "n": 7,
+      "accuracy": 0.8571,
+      "mean_conf": 0.7643,
+      "auto_n": 0,
+      "auto_coverage": 0.0,
+      "auto_accuracy": null
+    },
+    "yue": {
+      "n": 7,
+      "accuracy": 0.5714,
+      "mean_conf": 0.6929,
+      "auto_n": 0,
+      "auto_coverage": 0.0,
+      "auto_accuracy": null
+    },
+    "zh": {
+      "n": 7,
+      "accuracy": 0.8571,
+      "mean_conf": 0.7643,
+      "auto_n": 0,
+      "auto_coverage": 0.0,
+      "auto_accuracy": null
+    }
+  }
+}

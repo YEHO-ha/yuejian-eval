@@ -1,0 +1,24 @@
+{
+  "A": {
+    "n": 21,
+    "acc": 0.7619,
+    "recall_supports": 1.0,
+    "recall_refutes": 0.5,
+    "recall_insufficient": 0.6667,
+    "macro_f1": 0.7274,
+    "auto_n": 0,
+    "coverage": 0.0,
+    "auto_acc": null
+  },
+  "B": {
+    "n": 21,
+    "acc": 0.5714,
+    "recall_supports": 0.5556,
+    "recall_refutes": 0.6667,
+    "recall_insufficient": 0.5,
+    "macro_f1": 0.5684,
+    "auto_n": 0,
+    "coverage": 0.0,
+    "auto_acc": null
+  }
+}

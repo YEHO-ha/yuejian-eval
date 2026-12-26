@@ -1,0 +1,129 @@
+=== YUEJIAN Eval user-flow run ===
+python 3.12.14 | Windows-11-10.0.26300-SP0
+yuejian_eval 0.5.89 @ C:\Users\YEHO\Documents\ChatGPT\粤鉴AI\_uf_win\yuejian_eval.py
+
+[1 audit_data] rc=0
+{
+  "n": 21,
+  "parse_errors": 0,
+  "duplicate_ids": [],
+  "duplicate_id_count": 0,
+  "missing": {
+    "id": 0,
+    "claim": 0,
+    "evidence": 0
+  },
+  "label_counts": {
+    "supports": 9,
+    "refutes": 6,
+    "insufficient": 6
+  },
+  "imbalanced": false,
+  "text_len": {
+    "min": 11,
+    "max": 73,
+    "mean": 32.0,
+    "median": 20
+  },
+  "near_duplicate_groups": 0,
+  "verdict": "OK"
+}
+[2 stratified_eval(A,by=lang)] rc=0
+{
+  "by": "lang",
+  "mode": "argmax",
+  "conf": 0.9,
+  "margin": 0.5,
+  "strata": {
+    "en": {
+      "n": 7,
+      "accuracy": 0.8571,
+      "mean_conf": 0.7643,
+      "auto_n": 0,
+      "auto_coverage": 0.0,
+      "auto_accuracy": null
+    },
+    "yue": {
+      "n": 7,
+      "accuracy": 0.5714,
+      "mean_conf": 0.6929,
+      "auto_n": 0,
+      "auto_coverage": 0.0,
+      "auto_accuracy": null
+    },
+    "zh": {
+      "n": 7,
+      "accuracy": 0.8571,
+      "mean_conf": 0.7643,
+      "auto_n": 0,
+      "auto_coverage": 0.0,
+      "auto_accuracy": null
+    }
+  }
+}
+[3 stratified_eval(B,by=lang)] rc=0
+{
+  "by": "lang",
+  "mode": "argmax",
+  "conf": 0.9,
+  "margin": 0.5,
+  "strata": {
+    "en": {
+      "n": 7,
+      "accuracy": 0.4286,
+      "mean_conf": 0.6571,
+      "auto_n": 0,
+      "auto_coverage": 0.0,
+      "auto_accuracy": null
+    },
+    "yue": {
+      "n": 7,
+      "accuracy": 1.0,
+      "mean_conf": 0.8,
+      "auto_n": 0,
+      "auto_coverage": 0.0,
+      "auto_accuracy": null
+    },
+    "zh": {
+      "n": 7,
+      "accuracy": 0.2857,
+      "mean_conf": 0.6214,
+      "auto_n": 0,
+      "auto_coverage": 0.0,
+      "auto_accuracy": null
+    }
+  }
+}
+[4 compare_models] rc=0
+{
+  "A": {
+    "n": 21,
+    "acc": 0.7619,
+    "recall_supports": 1.0,
+    "recall_refutes": 0.5,
+    "recall_insufficient": 0.6667,
+    "macro_f1": 0.7274,
+    "auto_n": 0,
+    "coverage": 0.0,
+    "auto_acc": null
+  },
+  "B": {
+    "n": 21,
+    "acc": 0.5714,
+    "recall_supports": 0.5556,
+    "recall_refutes": 0.6667,
+    "recall_insufficient": 0.5,
+    "macro_f1": 0.5684,
+    "auto_n": 0,
+    "coverage": 0.0,
+    "auto_acc": null
+  }
+}
+[5 report_html] rc=0
+wrote report.html
+
+--- SUMMARY ---
+audit: n=21 verdict=OK label_counts={'supports': 9, 'refutes': 6, 'insufficient': 6} dup=0 missing={'id': 0, 'claim': 0, 'evidence': 0}
+acc by lang: zh A=0.857 B=0.286, yue A=0.571 B=1.000, en A=0.857 B=0.429
+overall: A acc=0.7619 mf=0.7274 | B acc=0.5714 mf=0.5684
+report.html self-contained: no external refs

@@ -1,0 +1,25 @@
+{
+  "n": 21,
+  "parse_errors": 0,
+  "duplicate_ids": [],
+  "duplicate_id_count": 0,
+  "missing": {
+    "id": 0,
+    "claim": 0,
+    "evidence": 0
+  },
+  "label_counts": {
+    "supports": 9,
+    "refutes": 6,
+    "insufficient": 6
+  },
+  "imbalanced": false,
+  "text_len": {
+    "min": 11,
+    "max": 73,
+    "mean": 32.0,
+    "median": 20
+  },
+  "near_duplicate_groups": 0,
+  "verdict": "OK"
+}
