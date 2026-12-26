@@ -1,0 +1,42 @@
+{
+  "task": "yuejian-eval version regression / health check (0.5.88)",
+  "version": "0.5.88",
+  "date": "2026-12-27",
+  "python": "3.12.14",
+  "tools_count": 110,
+  "tools_frozen_hash": "9dda059fe9314bac4565b7992efbd4c4ff04f8bef3c76f6fad2d4584153588e1",
+  "tools_sample_first": [
+    "ab_seeds",
+    "abstain_audit",
+    "acceptance",
+    "aggregate",
+    "aggregate_audit"
+  ],
+  "tools_sample_last": [
+    "studio_workbench",
+    "task_stress",
+    "threshold_transfer",
+    "version_regression",
+    "xling_probe"
+  ],
+  "unittest": {
+    "total": 1060,
+    "result": "OK",
+    "runtime_sec": 30.5,
+    "exit_code": 0,
+    "cmd": "python -m unittest discover -p test_*.py"
+  },
+  "artifacts": {
+    "yuejian_eval-0.5.88-py3-none-any.whl": {
+      "sha256": "8f89cfadb61beb841d5f1b76329eb33797432b6aa38b1409cf7afad9fe948c4e",
+      "bytes": 882953
+    },
+    "yuejian_eval-0.5.88.tar.gz": {
+      "sha256": "cf64d34263997fbb6033f7e4d4e92ca0566a175edd6ae880fea33c68856c058d",
+      "bytes": 836286
+    }
+  },
+  "verify_install_windows": "12/12 OK exit0 (see docs/e2e_real_forward_20261227/verify_install_windows.log)",
+  "client_frozen": "tool count frozen at 110 for 0.5.88; regression only, no code change",
+  "note": "no code change since 0.5.88 build; full suite green; tool scale frozen."
+}
