@@ -718,3 +718,12 @@
 | 新增 | `tools/power.py`（精确二项 McNemar：smallest_n / mde / se_pp / n_for_ci）+ `docs/POWER.md` |
 | 关键数 | n=600、π_d=.10 → **MDE 4.0pp**；δ=3pp 需 **915** 条；δ=5pp 需 **295**；单一准确率 ±3pp 需 **1,068**，±2pp 需 **2,401** |
 | 纪律 | 报"无显著差异"必须给 MDE，否则等于没说；比较用 smallest_n、描述用 n_for_ci，不可互换 |
+
+## 0.5.73（2026-12-26）ensemble_eval（多模型概率集成评测）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.5.73 |
+| 单元测试 | **963 passed**（新增 test_ensemble_eval 7 项） |
+| 新增 | `tools/ensemble_eval.py`（第 101 个工具）：N 个模型概率 dump 同 id → 各成员 acc/macro-F1/per-class recall + 等权概率平均集成 + 集成−成员均值Δ；`--mode binary` 分组；order/长度不一致即拒（不按位对齐） |
+| E2E | R-Drop@4500 三 seed dev2 真实 probs → 集成 acc .8507 / macro .8257，member_mean .8482，Δ+0.25pp（复现 r523） |

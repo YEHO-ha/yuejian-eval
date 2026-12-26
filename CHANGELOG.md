@@ -2,6 +2,10 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.73 - 2026-12-26
+- **新增工具 `ensemble_eval`（多模型概率集成评测，第 101 个工具）**：读 N 个模型的概率 dump（`{id,order,probs,gold}`，同一批 item），输出每个成员的 acc / macro-F1 / per-class recall，等权概率平均集成的同套指标，以及“集成 − 成员均值”的 Δ。目的：把“挑最好 seed”换成可测的集成增益——同 config 种子集成本应向上（方差收敛），异质 config 可能向下（r512）。`--mode binary` 可再加二元视角（`--binary-positive` 指定正类）。order 标签不一致或 probs 长度不符即拒跑（不按位对齐）。CLI：`python -m yuejian_tools.ensemble_eval --member s17=a.jsonl --member s29=b.jsonl ...`。
+- `test_ensemble_eval.py` 7 项；全套 **963 通过**。E2E：R-Drop@4500 三 seed dev2 真实 probs → 集成 acc .8507 / macro .8257（member_mean .8482，Δ+0.25pp，复现 r523）。
+
 ## 0.5.72 - 2026-12-26
 - **新增工具 `split_provenance_audit`（评测集来源/域公平性审计，第 100 个工具）**：读每条评测行声明的 `source_family` / `natural_gold` / `construction` / `license` / `language` 分布，并在给 `--train` 时比对评测集 source_family 是否与训练集重叠——**即使文本零逐字重叠，同源语料=域内，不能当域外泛化基准**。verdict 优先级：in-domain risk > constructed/translated labels（natural_gold 多为 False）> provenance unknown > clean（仍须 `contamination_audit` 查文本泄漏）。`--fail-on-source-match` 命中 exit 1。依据 r513/r514：n05 属 g05 同源(N03)域内、n05_v2/n03 为 CFEVER 译粤，零文本重叠仍非公平集。CLI：`python -m yuejian_tools.split_provenance_audit --eval e.jsonl [--train t.jsonl] [--fail-on-source-match]`。
 - `test_split_provenance_audit.py` 11 项；全量 **956 通过**。
