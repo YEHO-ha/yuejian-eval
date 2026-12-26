@@ -1,3 +1,7 @@
+## 0.5.80 - 2026-12-27
+- 新增 `tools/capability_card.py`：把项目各项已验证能力（含来源/泄漏/备注）汇总为**单个自包含离线 HTML 能力看板**；内置**诚实闸门**——某能力声称 verified 但缺 provenance 时 status=blocked 且 CLI 退出码 1（`--allow-unverified` 可显式放行并仍告警）；仅当所有已验能力同指标时才画条形图，避免跨指标误读。stdlib-only、可离线。
+- 单测 `test_capability_card.py`（14 项）。
+
 # Changelog
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
