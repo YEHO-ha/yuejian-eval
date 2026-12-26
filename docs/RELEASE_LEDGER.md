@@ -2,6 +2,17 @@
 
 一行一件实物；只记录**真实构建并实际验证过**的产物。回执文件在 `dist/`（不入库，SHA 见下）。
 
+## 0.5.71 — 2026-12-26（span_context_audit）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.5.71（四文件 `__version__` 一致） |
+| 新增工具 | `span_context_audit`（第 99 个）；span 定位对 context 的依赖审计 |
+| 单元测试 | **945 passed** |
+| 工具数 | **99** |
+| 依据 | r502：粤语 span 带 context char-F1 .9916，无 context 崩到 .1352（P .073）；context 承重 |
+| wheel | `yuejian_eval-0.5.71-py3-none-any.whl` |
+
 ## 0.5.70 — 2026-12-26（seed_stability 多 seed 出货闸）
 
 | 项 | 值 |

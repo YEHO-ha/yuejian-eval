@@ -4,7 +4,7 @@
 
 ## 安装后（推荐）
 ```
-pip install yuejian_eval-0.5.70-py3-none-any.whl
+pip install yuejian_eval-0.5.71-py3-none-any.whl
 python examples/run_demos.py
 ```
 

@@ -853,3 +853,14 @@ python -m yuejian_tools.seed_stability --in results.json
 ```
 
 用 r498 真实 deltas [0.0064,-0.0288,-0.0078] → verdict **unstable**、CI[-0.0288,0.0064]跨 0、not shippable。依据 r499。
+
+## §42 span 定位对 context 的依赖审计（span_context_audit）
+
+span 定位（疑点=答案与源文不符的字符）常靠"答案 vs 源文"差异求解。`span_context_audit` 用同一模型在**有 / 无源文 context** 两条件下的预测，算 char-P/R/F1 与 delta，判定分数是否"context 承重"。依据 r502：粤语 span 模型带 context char-F1 .9916，但在无 context 的留出粤语池崩到 .1352（精确率 .073、召回 .979，几乎全标）——**context 是承重件**，.99 不可当纯输入能力。
+
+```
+python -m yuejian_tools.span_context_audit --in rows.jsonl [--load-bearing-gap 0.20]
+```
+
+行格式 `{"gold":[[s,e]],"with_context":[[s,e]],"without_context":[[s,e]]}`；`delta_F1 >= gap` 判 `context_load_bearing` 并 exit 1，提示"该分数依赖源文"。
+

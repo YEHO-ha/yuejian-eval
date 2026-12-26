@@ -2,6 +2,10 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.71 - 2026-12-26
+- **新增工具 `span_context_audit`（span 定位对 context 的依赖审计，第 99 个工具）**：输入每行 `gold` / `with_context` / `without_context` 的字符 span；输出两条件的 char-P/R/F1、delta_F1、precision_gap 与 verdict（`context_load_bearing` / `context_hurts` / `robust` / `mixed`）。delta_F1 ≥ gap(默认 .20) 即判"分数依赖源文 context"，不得当作纯输入能力。依据 r502（粤语 span 带 context .9916 但无 context 崩到 .1352）。CLI：`python -m yuejian_tools.span_context_audit --in rows.jsonl [--load-bearing-gap .20]`，load-bearing 时 exit 1。
+- `test_span_context_audit.py` 5 述；全量 **945 通过**。
+
 ## 0.5.70 - 2026-12-26
 - **新增工具 `seed_stability`（多 seed 结论出货闸，第 98 个工具）**：输入各指标逐 seed 效果值，输出 n/mean/样本 sd/min/max/bootstrap 95% CI/同号性/verdict（`stable_positive|stable_negative|unstable|insufficient_seeds`）；仅当每指标 ≥min_seeds(3) 且同号且 CI 不含 0 才 `all_shippable`，否则 exit 1，可作 CI 闸。动机（r497→r498）：单 seed A/B +7.2pp 三 seed 后 −1.0pp±1.45pp 不稳定，此工具把"3 seed 且同号"铁律变成可执行检查。
 - `test_seed_stability.py` 5 述；全量 **940 通过**。

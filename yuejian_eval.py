@@ -10,7 +10,7 @@ from pathlib import Path
 
 LABELS = ("supports", "refutes", "insufficient")
 SCHEMA_VERSION = "0.1"
-__version__ = "0.5.70"
+__version__ = "0.5.71"
 STATUSES = ("completed", "partial", "abstained", "failed", "missing")
 
 
