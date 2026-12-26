@@ -2,6 +2,9 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.78 - 2026-12-26
+- **data_admission_audit 新增 --require-answer-in-context（span 数据集准入）**：spans==[] 时须 answer 非空且 answer∈context 才算 verified_normal，否则标 unknown_as_normal（unknown≠[]）。报告新增 erified_normal_span。新增 2 单测（共 16 项）。真实 E2E：M2 m2_span_pool_full.jsonl(25963) 独立复现 r549 审计——verified_normal_span=18386、unknown_as_normal=2546、blocked exit1（与手写审计逐数一致）。
+
 ## 0.5.77 - 2026-12-26
 - **data_admission_audit 升级为准入就绪闸门（编码 A3 硬教训：干净≠有足够正常）**：新增 erified_negative 计数（fully-observed：char_reference 全 0 且 quality==verified_negative）；新增数据集级 --require-verified-normal N（不足则 insufficient_verified_normal）与 --min-total N（不足则 elow_min_total，如正式启动 40000）；locked = 行级阻断 OR 数据集级。新增 2 项单测（共 14 项）。真实 E2E：A3 DS09 池 6529 行 + --require-verified-normal 12000 --min-total 40000 → verified_negative=0、insufficient_verified_normal + below_min_total、blocked=true exit1（正确拒绝，与 A3 正常率 RETRACTED 一致）。
 

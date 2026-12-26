@@ -68,12 +68,14 @@ def _cr(row):
     return row.get("char_reference", row.get("character_reference")) or []
 
 
-def audit(rows, ex_ids=None, ex_groups=None, known_sources=None, require_answer=False):
+def audit(rows, ex_ids=None, ex_groups=None, known_sources=None, require_answer=False,
+          require_answer_in_context=False):
     ex_ids = ex_ids or set()
     ex_groups = ex_groups or set()
     counts = {}
     flagged = []
     verified_negative = 0          # fully-observed normal: char_reference all 0 AND quality==verified_negative
+    verified_normal_span = 0       # span datasets: spans==[] AND answer non-empty AND answer in context
     seen_ids = set()
     seen_fp = {}
     for i, r in enumerate(rows):
@@ -99,6 +101,15 @@ def audit(rows, ex_ids=None, ex_groups=None, known_sources=None, require_answer=
             issues.append("no_answer")
         if any(v == 0 for v in cr) and r.get("reference_quality") != "verified_negative":
             issues.append("unknown_as_negative")
+        # span-dataset verified-normal: spans==[] must have answer present & in context, else it is unknown (unknown != [])
+        if require_answer_in_context:
+            spans = r.get("spans")
+            if isinstance(spans, list) and len(spans) == 0:
+                a2 = r.get("answer")
+                if a2 and isinstance(ctx, str) and a2 in ctx:
+                    verified_normal_span += 1
+                else:
+                    issues.append("unknown_as_normal")
         if known_sources and (r.get("source") or "unknown") not in known_sources:
             issues.append("unmapped_source")
         if (rid in ex_ids) or (grp in ex_groups):
@@ -108,7 +119,7 @@ def audit(rows, ex_ids=None, ex_groups=None, known_sources=None, require_answer=
                 counts[k] = counts.get(k, 0) + 1
             flagged.append({"row_index": i, "id": rid, "issues": sorted(set(issues))})
     return dict(n=len(rows), blocker_rows=len(flagged), counts=counts, flagged=flagged,
-                verified_negative=verified_negative)
+                verified_negative=verified_negative, verified_normal_span=verified_normal_span)
 
 
 def main(argv=None):
@@ -117,6 +128,8 @@ def main(argv=None):
     ap.add_argument("--exclusions", help="one or more comma-separated .json/.jsonl exclusion files (ids/groups merged)")
     ap.add_argument("--known-source", help="comma-separated allowed source families (enables unmapped_source)")
     ap.add_argument("--require-answer", action="store_true", help="flag empty-answer rows without context as no_answer")
+    ap.add_argument("--require-answer-in-context", action="store_true",
+                    help="span datasets: rows with empty spans must have answer present & in context, else flag unknown_as_normal (unknown != [])")
     ap.add_argument("--require-verified-normal", type=int, default=None,
                     help="dataset-level: reject if fully-observed verified-normal (all-0 char_reference & quality==verified_negative) < N")
     ap.add_argument("--min-total", type=int, default=None,
@@ -130,7 +143,7 @@ def main(argv=None):
         return 2
     ex_ids, ex_groups = load_exclusions([s for s in (a.exclusions or "").split(",") if s.strip()])
     known = set(s.strip() for s in a.known_source.split(",") if s.strip()) if a.known_source else None
-    report = audit(rows, ex_ids, ex_groups, known, a.require_answer)
+    report = audit(rows, ex_ids, ex_groups, known, a.require_answer, a.require_answer_in_context)
     dataset_issues = []
     if a.require_verified_normal is not None and report["verified_negative"] < a.require_verified_normal:
         dataset_issues.append("insufficient_verified_normal")
@@ -143,7 +156,7 @@ def main(argv=None):
         with open(a.out, "w", encoding="utf-8") as f:
             f.write(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps({k: report[k] for k in ("n", "blocker_rows", "counts", "verified_negative",
-                                             "dataset_issues", "blocked")},
+                                             "verified_normal_span", "dataset_issues", "blocked")},
                      ensure_ascii=False, indent=2))
     return 1 if report["blocked"] else 0
 

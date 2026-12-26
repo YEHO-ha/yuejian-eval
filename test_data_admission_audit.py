@@ -96,6 +96,34 @@ class ReadinessTest(unittest.TestCase):
             self.assertTrue(rep["blocked"])
 
 
+class SpanAnswerInContextTest(unittest.TestCase):
+    def test_span_answer_in_context_flags_unknown_as_normal(self):
+        rows = [
+            {"id": "a", "spans": [], "answer": "foo", "context": "xx foo yy"},        # verified normal
+            {"id": "b", "spans": [], "answer": "I am unable to", "context": "xx yy"},  # unknown_as_normal
+            {"id": "c", "spans": [{"start": 0, "end": 2}], "answer": "foo", "context": "foo"},  # positive -> skip
+        ]
+        rep = da.audit(rows, require_answer_in_context=True)
+        self.assertEqual(rep["verified_normal_span"], 1)
+        self.assertEqual(rep["counts"].get("unknown_as_normal"), 1)
+        # off by default: no such flag
+        rep2 = da.audit(rows)
+        self.assertIsNone(rep2["counts"].get("unknown_as_normal"))
+        self.assertEqual(rep2["verified_normal_span"], 0)
+
+    def test_cli_span_blocked(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "s.jsonl")
+            with open(p, "w", encoding="utf-8") as f:
+                f.write(json.dumps({"id": "b", "spans": [], "answer": "no", "context": "x"}) + "\n")
+            out = os.path.join(d, "r.json")
+            rc = da.main(["--data", p, "--require-answer-in-context", "--out", out])
+            self.assertEqual(rc, 1)
+            rep = json.load(open(out, encoding="utf-8"))
+            self.assertEqual(rep["counts"].get("unknown_as_normal"), 1)
+            self.assertTrue(rep["blocked"])
+
+
 class CliTest(unittest.TestCase):
     def test_cli_blocked_and_missing(self):
         with tempfile.TemporaryDirectory() as d:
