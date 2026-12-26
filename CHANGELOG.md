@@ -2,6 +2,10 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.70 - 2026-12-26
+- **新增工具 `seed_stability`（多 seed 结论出货闸，第 98 个工具）**：输入各指标逐 seed 效果值，输出 n/mean/样本 sd/min/max/bootstrap 95% CI/同号性/verdict（`stable_positive|stable_negative|unstable|insufficient_seeds`）；仅当每指标 ≥min_seeds(3) 且同号且 CI 不含 0 才 `all_shippable`，否则 exit 1，可作 CI 闸。动机（r497→r498）：单 seed A/B +7.2pp 三 seed 后 −1.0pp±1.45pp 不稳定，此工具把"3 seed 且同号"铁律变成可执行检查。
+- `test_seed_stability.py` 5 述；全量 **940 通过**。
+
 ## 0.5.69 - 2026-12-26
 - **新增工具 `span_pool_audit`（span 监督密度审计，第 97 个工具）**：对一个 span 训练池按桶报 n / span 承载数 / 承载率 / span 总数 / 均值 / 坐标越界数，承载率 < `--min-ratio`（默认 .5）的桶标 `diluted`（空标签行教 all-zero）；有稀释桶则 exit 1。动机（r496）：M2 净池 25963 行仅 **19.4%** 带 span（normal_hard_normal 0%、replay_expand 24.5%、narrow_proof 100%），全量训练会被 80.6% 空标签稀释——先审计再烧 GPU。
 - `test_span_pool_audit.py` 3 述；全量 **934 通过**。

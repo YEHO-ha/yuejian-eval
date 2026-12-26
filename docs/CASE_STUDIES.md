@@ -842,3 +842,14 @@ python -m yuejian_tools.results_dashboard --in a.json --out dash.html
 \python -m yuejian_tools.span_pool_audit --in m2_net_pool_span_full.jsonl
 \
 结论：span 监督只取正例桶(5031 行/7882 span)；SQuAD 正常桶不充 span。依据 r496。
+
+
+## §41 多 seed 结论出货闸（seed_stability）
+
+单 seed 训练 A/B 很容易报出假胜利（r497 +7.2pp）；3 seed 后变成 −1.0pp 不稳定（r498）。本工具把“≥3 seed 且同号且 bootstrap 95% CI 不含 0”做成可执行闸：任一指标不达标即 exit 1。
+
+```
+python -m yuejian_tools.seed_stability --in results.json
+```
+
+用 r498 真实 deltas [0.0064,-0.0288,-0.0078] → verdict **unstable**、CI[-0.0288,0.0064]跨 0、not shippable。依据 r499。

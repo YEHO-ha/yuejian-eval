@@ -2,6 +2,19 @@
 
 一行一件实物；只记录**真实构建并实际验证过**的产物。回执文件在 `dist/`（不入库，SHA 见下）。
 
+## 0.5.70 — 2026-12-26（seed_stability 多 seed 出货闸）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.5.70（四文件 `__version__` 一致） |
+| 单元测试 | **940 passed** |
+| 工具数 | **98** |
+| verify_install | **ok=true（12 步全过）** |
+| wheel | `yuejian_eval-0.5.70-py3-none-any.whl` |
+
+### 本版内容
+- 新增 `seed_stability`：逐 seed 效果值 → mean/sd/bootstrap95%CI/同号性/verdict；`all_shippable` 否则 exit 1。把"3 seed 且同号"铁律落成 CI 闸（r497→r498 单 seed 假结论教训）。+5 测；全量 **940**。
+
 ## 0.5.69 — 2026-12-26（span_pool_audit 监督密度审计）
 
 | 项 | 值 |
