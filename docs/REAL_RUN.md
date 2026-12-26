@@ -219,3 +219,15 @@ insufficient acc .9286（2 错），合计 23 错 / 91.3% 自信错 ⇒ 判定�
 ### 与 `abstain_audit` 的分工
 - `abstain_audit` 回答「涨幅是不是弃权换来的」（同一批行两个视图）。
 - `error_anatomy` 回答「这批错该用哪种预算修」（阈值 vs 训练）。两者都不产出 headline 数字。
+
+## 0.5.71 Linux + 真实权重端到端（2026-12-26，r506）
+
+满足"每个版本离线装 wheel + 真实权重跑一条端到端"铁律（Linux 侧）：
+
+- 环境：服务器 Linux，`pip install --target` 装 `yuejian_eval-0.5.71` wheel；torch/transformers 用 v84libs。
+- 模型：真实权重 `g05_canto_model_v4`（DebertaV2 三态，positional POS）。
+- 样本：`examples/v6_canto/samples.jsonl`（真实粤语，--limit 120）。
+- 命令：`python -m yuejian_tools.real_backend_check --samples samples.jsonl --model-dir <g05> --out-dir out --device cuda --max-length 256 --limit 120`
+- 结果：n=120 / completed 120 / coverage 1.0；**software_macro_f1=0.6351817 与 independent_macro_f1=0.635182 完全一致（match=true, per_class_match=true）**，independent_accuracy=0.725。exit 0。
+- 结论：打包（含 `labels.py` 顶层模块）在 Linux 真实权重下可导入运行，软件自算指标 = 独立重算，端到端通过。
+
