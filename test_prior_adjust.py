@@ -42,6 +42,38 @@ class PriorAdjustTest(unittest.TestCase):
             got = json.loads(open(out, encoding="utf-8").readline())
             self.assertEqual(got["pred"], "refutes")
 
+    def test_class_bias_boosts_supports(self):
+        # argmax = insufficient (0.4 < 0.5); boosting supports by +1.0 log flips to supports
+        probs = [0.4, 0.1, 0.5]
+        self.assertEqual(pa.bias_adjust(ORDER, probs, {}), "insufficient")
+        self.assertEqual(pa.bias_adjust(ORDER, probs, {"supports": 1.0, "refutes": 0.0, "insufficient": 0.0}), "supports")
+
+    def test_class_bias_zero_is_argmax(self):
+        probs = [0.2, 0.3, 0.5]
+        self.assertEqual(pa.bias_adjust(ORDER, probs, {"supports": 0.0, "refutes": 0.0, "insufficient": 0.0}), "insufficient")
+
+    def test_cv_bias_runs_and_is_oos_bounded(self):
+        # 40 balanced synthetic rows; cv must return metrics over all ids and k chosen biases
+        rows = []
+        for i in range(40):
+            g = ORDER[i % 3]
+            # give correct class a slight edge but not always dominant
+            probs = [0.4, 0.4, 0.2]
+            probs[i % 3] = 0.6
+            rows.append({"id": "r%d" % i, "order": ORDER, "probs": probs, "gold": g})
+        res, chosen = pa.cv_bias(rows, k=5, seed=7)
+        self.assertEqual(res["n"], 40)
+        self.assertEqual(len(chosen), 5)
+        self.assertTrue(0.0 <= res["accuracy"] <= 1.0)
+
+    def test_class_bias_cli(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "p.jsonl")
+            with open(p, "w", encoding="utf-8") as fh:
+                fh.write(json.dumps({"id": "a", "order": ORDER, "probs": [0.4, 0.1, 0.5], "gold": "supports"}) + "\n")
+            rc = pa.main(["--probs", p, "--class-bias", "1.0,0,0"])
+            self.assertEqual(rc, 0)
+
 
 if __name__ == "__main__":
     unittest.main()

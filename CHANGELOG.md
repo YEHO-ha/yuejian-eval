@@ -1,3 +1,7 @@
+## 0.5.89 - 2026-12-27
+
+- 扩展工具 `tools/prior_adjust.py`（`python -m yuejian_tools.prior_adjust`）：新增 **`--class-bias bs,br,bi`**（对数空间逐类偏置，argmax(log p + b)，可抬某类召回，如提 supports 修"支持被判信息不足"）与 **`--cv K`**（K 折**样本外**评估该偏置旋钮：每折在训练折按 macro-F1 网格拟合、在留出折打分，汇总 OOS 准确率/macro-F1/逐类）。向后兼容原 `--insuff-prior`/`--priors`。承 r630 科研发现（g25s4500 dev2：supports 召回 .6687→.7662、macroF1 +0.69pp OOS，但原始 acc McNemar p=.41 不显著）——把该"可行旋钮 + OOS 诚实评估"固化为可复用工作台能力。单测 test_prior_adjust.py（新增 4，共 8）。
+
 ## 0.5.88 - 2026-12-27
 
 - 新增工具 `tools/domain_breakdown.py`（`python -m yuejian_tools.domain_breakdown`）：**分域表现拆解 + 跨 split 稳定性**——给概率 dump 与 id→域映射，报逐域 n/准确率/Wilson 95% CI/insufficient-argmax 率与总体准确率；可选第二份 dump 给**跨 split 秩稳定性**（Spearman 秩相关、逐域 Δ、各 split 最低域、bottom-k 交集）。二分类口径与 service_pipeline 一致（投影 {supports,refutes}）。stdlib-only、可离线。单测 `test_domain_breakdown.py`（7）。真实 E2E：CFEVER dev 2841 逐域 → 总体 .8902、12 域、自然科學 .8466 [.804,.881]，与 r604 逐位一致；把 r604/r605 分域分析固化为可复用工作台能力。
