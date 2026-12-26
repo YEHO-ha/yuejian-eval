@@ -2,6 +2,9 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.77 - 2026-12-26
+- **data_admission_audit 升级为准入就绪闸门（编码 A3 硬教训：干净≠有足够正常）**：新增 erified_negative 计数（fully-observed：char_reference 全 0 且 quality==verified_negative）；新增数据集级 --require-verified-normal N（不足则 insufficient_verified_normal）与 --min-total N（不足则 elow_min_total，如正式启动 40000）；locked = 行级阻断 OR 数据集级。新增 2 项单测（共 14 项）。真实 E2E：A3 DS09 池 6529 行 + --require-verified-normal 12000 --min-total 40000 → verified_negative=0、insufficient_verified_normal + below_min_total、blocked=true exit1（正确拒绝，与 A3 正常率 RETRACTED 一致）。
+
 ## 0.5.76 - 2026-12-26
 - **`data_admission_audit` 支持多文件排除并集**：`--exclusions` 现接受逗号分隔的多个 `.json`（`excluded_ids`/`excluded_groups`）与 `.jsonl`（每行 `{"id":...}`）文件，合并取并集，对齐 A6 加载门的 A1/A2/A5 历史组排除接线。新增 1 项多文件并集单测（共 12 项）。轮子/安装 E2E：对真实 A3 DS09 池（6529 行，去重后）配 A1(15 id+1 组)+A2(1 id) 排除并集跑审计 → `n=6529, blocker_rows=0, exit 0`。
 

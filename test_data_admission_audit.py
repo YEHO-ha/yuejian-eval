@@ -73,6 +73,29 @@ class DetectorsTest(unittest.TestCase):
             self.assertEqual(rep["counts"].get("historical_exclusion"), 1)
 
 
+class ReadinessTest(unittest.TestCase):
+    def test_verified_negative_count(self):
+        rows = [r(0, char_reference=[0, 0], reference_quality="verified_negative"),
+                r(1, char_reference=[0, None], reference_quality="verified_negative"),
+                r(2, char_reference=[1, None])]
+        rep = da.audit(rows)
+        self.assertEqual(rep["verified_negative"], 1)  # only fully-observed all-0
+
+    def test_require_verified_normal_and_min_total(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "c.jsonl")
+            with open(p, "w", encoding="utf-8") as f:
+                for i in range(3):
+                    f.write(json.dumps(r(i, char_reference=[1, None])) + "\n")
+            out = os.path.join(d, "r.json")
+            rc = da.main(["--data", p, "--require-verified-normal", "5", "--min-total", "40000", "--out", out])
+            self.assertEqual(rc, 1)
+            rep = json.load(open(out, encoding="utf-8"))
+            self.assertIn("insufficient_verified_normal", rep["dataset_issues"])
+            self.assertIn("below_min_total", rep["dataset_issues"])
+            self.assertTrue(rep["blocked"])
+
+
 class CliTest(unittest.TestCase):
     def test_cli_blocked_and_missing(self):
         with tempfile.TemporaryDirectory() as d:

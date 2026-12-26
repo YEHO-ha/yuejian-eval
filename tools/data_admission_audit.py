@@ -73,6 +73,7 @@ def audit(rows, ex_ids=None, ex_groups=None, known_sources=None, require_answer=
     ex_groups = ex_groups or set()
     counts = {}
     flagged = []
+    verified_negative = 0          # fully-observed normal: char_reference all 0 AND quality==verified_negative
     seen_ids = set()
     seen_fp = {}
     for i, r in enumerate(rows):
@@ -80,6 +81,8 @@ def audit(rows, ex_ids=None, ex_groups=None, known_sources=None, require_answer=
         rid = r.get("id")
         grp = r.get("group")
         cr = _cr(r)
+        if cr and all(v == 0 for v in cr) and r.get("reference_quality") == "verified_negative":
+            verified_negative += 1
         if any(v is not None and (type(v) is not int or v not in (0, 1)) for v in cr):
             issues.append("invalid_label")
         if rid is not None and rid in seen_ids:
@@ -104,7 +107,8 @@ def audit(rows, ex_ids=None, ex_groups=None, known_sources=None, require_answer=
             for k in set(issues):
                 counts[k] = counts.get(k, 0) + 1
             flagged.append({"row_index": i, "id": rid, "issues": sorted(set(issues))})
-    return dict(n=len(rows), blocker_rows=len(flagged), counts=counts, flagged=flagged)
+    return dict(n=len(rows), blocker_rows=len(flagged), counts=counts, flagged=flagged,
+                verified_negative=verified_negative)
 
 
 def main(argv=None):
@@ -113,6 +117,10 @@ def main(argv=None):
     ap.add_argument("--exclusions", help="one or more comma-separated .json/.jsonl exclusion files (ids/groups merged)")
     ap.add_argument("--known-source", help="comma-separated allowed source families (enables unmapped_source)")
     ap.add_argument("--require-answer", action="store_true", help="flag empty-answer rows without context as no_answer")
+    ap.add_argument("--require-verified-normal", type=int, default=None,
+                    help="dataset-level: reject if fully-observed verified-normal (all-0 char_reference & quality==verified_negative) < N")
+    ap.add_argument("--min-total", type=int, default=None,
+                    help="dataset-level: reject if row count < N (e.g. 40000 for formal start)")
     ap.add_argument("--out", help="write the JSON report here")
     a = ap.parse_args(argv)
     try:
@@ -123,12 +131,19 @@ def main(argv=None):
     ex_ids, ex_groups = load_exclusions([s for s in (a.exclusions or "").split(",") if s.strip()])
     known = set(s.strip() for s in a.known_source.split(",") if s.strip()) if a.known_source else None
     report = audit(rows, ex_ids, ex_groups, known, a.require_answer)
+    dataset_issues = []
+    if a.require_verified_normal is not None and report["verified_negative"] < a.require_verified_normal:
+        dataset_issues.append("insufficient_verified_normal")
+    if a.min_total is not None and report["n"] < a.min_total:
+        dataset_issues.append("below_min_total")
     report["data"] = a.data
-    report["blocked"] = report["blocker_rows"] > 0
+    report["dataset_issues"] = dataset_issues
+    report["blocked"] = (report["blocker_rows"] > 0) or bool(dataset_issues)
     if a.out:
         with open(a.out, "w", encoding="utf-8") as f:
             f.write(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
-    print(json.dumps({k: report[k] for k in ("n", "blocker_rows", "counts", "blocked")},
+    print(json.dumps({k: report[k] for k in ("n", "blocker_rows", "counts", "verified_negative",
+                                             "dataset_issues", "blocked")},
                      ensure_ascii=False, indent=2))
     return 1 if report["blocked"] else 0
 
