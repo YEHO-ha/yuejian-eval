@@ -4,7 +4,7 @@ Evaluate evidence-grounded answers in English, Chinese and Cantonese. The projec
 
 粤鉴 AI 面向知识库问答开发者。我们希望让开发者能从一条可疑回答追溯到原始证据，检查模型标出的字符，并看清误报、漏报和未完成的样本。
 
-**v0.5.86 · 离线评测工作台**  Python 3.10+，核心运行时仅用标准库（模型后端另需 torch/transformers）。可审计数据、导入外部预测、计算指标、做校准/选择性诊断、跑证据压力测试与版本回归、以配置驱动的方式对服务阈值做 fail-closed 上线闸门、校验文档指标可复现，并生成可离线阅读的单文件 HTML 报告/交互工作台。**包内不含内置模型，也不发起任何网络请求。**
+**v0.5.87 · 离线评测工作台**  Python 3.10+，核心运行时仅用标准库（模型后端另需 torch/transformers）。可审计数据、导入外部预测、计算指标、做校准/选择性诊断、跑证据压力测试与版本回归、以配置驱动的方式对服务阈值做 fail-closed 上线闸门、校验文档指标可复现，并生成可离线阅读的单文件 HTML 报告/交互工作台。**包内不含内置模型，也不发起任何网络请求。**
 
 Audit JSONL, score external predictions and compare two runs locally. The demo predictions are synthetic. No model runs in this package.
 
@@ -156,6 +156,7 @@ yuejian samples.jsonl --pairwise-stage1 ./m_stage1 --pairwise-stage2 ./m_stage2 
 | `annotate_kit.py` | **三态人工标注**：`sample`（按标签分层，可选按模型不确定性优选边界样本）/ `check`（完整性校验）/ `kappa`（Cohen's κ + 各标签一致率）。配合 `docs/ANNOTATION_PROTOCOL.md`。 |
 | `calib_check.py` | **校准/选择性上线判定**：对单个概率 dump 报 acc/ECE(10)/AURC/温度CV，并按**声明规则**（`--min-acc/--min-coverage`）给出 SHIP / DO NOT ship 与选定 τ（诚实回答"这条规则下到底能不能上线"）。 |
 | `threshold_transfer.py` | **阈值可迁移性**：`within`（同一 dump 多切分 dev→holdout 通过率）/ `cross`（一个 dump 拟合阈值迁移到其余）→ 说明小样本定阈是否可靠。 |
+| `recipe_transfer.py` | **配方迁移审计**：给定服务配方（温度+门控）与目标概率 dump，判定配方可**直接借用**还是**必须重拟合**——借温是否恶化目标 ECE、与目标自拟合温度差距；输出 `transfer_ok`/`refit_required`（把「温度不跨 split 迁移」结论固化为可复用上线门）。 |
 | `service_preflight.py` | **配置驱动 fail-closed 上线闸门**：逐场景用自身概率跑声明规则，报配置 `(conf,margin)` 实际接纳刀；任一场景不达标 **exit≠0**（`--allow-fail` 可暂缓）。 |
 | `lang_report.py` | **跨语言/跨条件诊断**：同批 items 两臂并排 acc/ECE/AURC/ship + A→B 位移 + **逐臂置信阈值带表**（τ .80/.85/.90/.95 的覆盖/带内acc/Wilson CI，并给"是否达到声明规则"结论；只报可部署阈值带，不报乐观 top-k 切片），出**单文件离线 HTML**（无外链）。 |
 | `repro_audit.py` | **可复现审计**：给定原始概率 dump 与归档**已记载指标**，独立重算并逐字段比对，任一不符 **exit≠0**——把"可追溯"变成可执行能力。仓库 `examples/repro_specs/` 为回归清单。 |

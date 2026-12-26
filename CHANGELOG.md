@@ -1,3 +1,7 @@
+## 0.5.87 - 2026-12-27
+
+- 新增工具 `tools/recipe_transfer.py`（`python -m yuejian_tools.recipe_transfer`）：**配方迁移审计**——给定一个服务配方（温度+门控）与目标概率 dump，判定该配方可**直接借用**还是**必须重拟合**：借温是否恶化目标 ECE（vs T=1）、借温与目标自拟合温度的差距；输出 `transfer_ok`/`refit_required`，并附借温/目标基线/目标重拟合三方 ECE 与门控覆盖/归档精度。复用 `lang_calib`+`calib_service`，stdlib-only、可离线。单测 `test_recipe_transfer.py`（7）。真实 E2E：用 dev 配方（T=1.95）审 CFEVER 官方 test 的 g25 probs → 判定 `refit_required`（test 自拟合 T≈1.15、已校准），复现 r601 发现。
+
 ## 0.5.86 - 2026-12-27
 
 - 新增可运行端到端示例 `examples/annotation_campaign_demo/`（全合成数据）：演示 `source_screen`（筛源→规范化候选池，非金标）→ `pilot_pack`（盲包，可选）→ `consensus`（多标注员→共识/仲裁→金标）完整人工标注流水线，README 含四步命令与预期结果；新增 `test_annotation_campaign_demo.py`（3）自动跑通并断言（cand_hk 2 / cand_nli 4 / gold 4 = 2 unanimous + 2 adjudicated / disputes 0）。无运行时代码变更。
