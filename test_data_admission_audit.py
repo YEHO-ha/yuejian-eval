@@ -1,0 +1,85 @@
+import json
+import os
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools"))
+import data_admission_audit as da  # noqa: E402
+
+
+def r(i, **kw):
+    base = {"id": i, "group": "g%s" % i, "char_reference": [1, None],
+            "reference_quality": "trusted", "answer": "ok", "context": ["ev"]}
+    base.update(kw)
+    return base
+
+
+class CleanTest(unittest.TestCase):
+    def test_clean_pass(self):
+        rep = da.audit([r(i) for i in range(5)])
+        self.assertEqual(rep["blocker_rows"], 0)
+        self.assertFalse(rep["blocked"] if "blocked" in rep else rep["blocker_rows"] > 0)
+
+
+class DetectorsTest(unittest.TestCase):
+    def test_invalid_label(self):
+        rep = da.audit([r(0, char_reference=[1, 2])])
+        self.assertEqual(rep["counts"].get("invalid_label"), 1)
+
+    def test_duplicate_id(self):
+        rep = da.audit([r(0), r(0)])
+        self.assertEqual(rep["counts"].get("duplicate"), 1)
+
+    def test_cross_group(self):
+        a = r(0, input_sha256="SAME", group="gA")
+        b = r(1, input_sha256="SAME", group="gB")
+        rep = da.audit([a, b])
+        self.assertEqual(rep["counts"].get("cross_group"), 1)
+
+    def test_no_answer(self):
+        rep = da.audit([r(0, answer="", context=[])])
+        self.assertEqual(rep["counts"].get("no_answer"), 1)
+
+    def test_unknown_as_negative(self):
+        rep = da.audit([r(0, char_reference=[1, 0], reference_quality="trusted")])
+        self.assertEqual(rep["counts"].get("unknown_as_negative"), 1)
+
+    def test_verified_negative_not_flagged(self):
+        rep = da.audit([r(0, char_reference=[0, 0], reference_quality="verified_negative")])
+        self.assertNotIn("unknown_as_negative", rep["counts"])
+
+    def test_unmapped_source(self):
+        rep = da.audit([r(0, source="Mystery")], known_sources={"MARCO"})
+        self.assertEqual(rep["counts"].get("unmapped_source"), 1)
+
+    def test_historical_exclusion(self):
+        rep = da.audit([r(0)], ex_ids={0})
+        self.assertEqual(rep["counts"].get("historical_exclusion"), 1)
+
+
+class CliTest(unittest.TestCase):
+    def test_cli_blocked_and_missing(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "x.jsonl")
+            with open(p, "w", encoding="utf-8") as f:
+                f.write(json.dumps(r(0)) + "\n" + json.dumps(r(0)) + "\n")
+            out = os.path.join(d, "rep.json")
+            rc = da.main(["--data", p, "--out", out])
+            self.assertEqual(rc, 1)  # duplicate blocks
+            rep = json.load(open(out, encoding="utf-8"))
+            self.assertTrue(rep["blocked"])
+            self.assertEqual(rep["n"], 2)
+            self.assertEqual(da.main(["--data", os.path.join(d, "nope.jsonl")]), 2)
+
+    def test_cli_clean_exit0(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "clean.jsonl")
+            with open(p, "w", encoding="utf-8") as f:
+                for i in range(3):
+                    f.write(json.dumps(r(i)) + "\n")
+            self.assertEqual(da.main(["--data", p]), 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

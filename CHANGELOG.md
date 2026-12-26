@@ -2,6 +2,9 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.75 - 2026-12-26
+- **新增工具 `data_admission_audit`（数据准入审计 / 训练前守门，第 103 个工具）**：把 A3/A6 研究加载门固化为通用、可安装的工作台数据审计步骤（stdlib）。扫 JSONL 数据集，逐行查准入阻断类：`invalid_label`（char_reference 非 {None,0,1}）/ `duplicate`（同 id 重）/ `cross_group`（同 `input_sha256` 落不同 group，泄漏风险）/ `no_answer`（answer 空且无 context/evidence，不可答≠正常）/ `unknown_as_negative`（char_reference 含 0 但 `reference_quality≠verified_negative`，未知不可当负）/ `unmapped_source`（`--known-source` 给定但 source 不在内）/ `historical_exclusion`（id/group 命中 `--exclusions`）。输出逐类计数 + `blocked`；缺文件退出 2、有阻断退出 1、干净退出 0；`--out` 落 JSON 报告。脱敏（只报 id/index/issue，不含正文）。11 项单测。
+
 ## 0.5.74 - 2026-12-26
 - **新增工具 `native_baseline`（原生 vs 训练后基线对比 + 配对 McNemar 精确检验，第 102 个工具）**：读两路概率 dump（`{id,order,probs,gold}`），按 id 配对；原生侧可经 `--native-map src:dst,...` 把任意标签名（如 CONTRADICTION/NEUTRAL/ENTAILMENT）翻译到规范三态后聚合成规范标签序，再逐行 argmax。输出两路 acc / macro-F1 / per-class F1、Δpp（acc/macro），以及不一致对 (b=native错trained对, c=native对trained错) 的双侧**精确** McNemar p 值（binomial n=b+c, p=.5，lgamma 稳定求和）。目的：把"超过原生基座"从一次性脚本变成可审计、可复现的工作台步骤（只出数、不下结论）。gold 不一致或标签非规范即拒跑。CLI：`python -m yuejian_tools.native_baseline --native n.jsonl --trained t.jsonl [--native-map ...] [--out gap.json]`。
 - `test_native_baseline.py` 11 项；全套 **974 通过**。E2E：Erlangshen-330M 零样本 vs 同基座 4500 步 3seed 集成（dev2 n=2800）→ native acc .6546/macro .6040，trained acc .8671/macro .8455，Δ **+21.25pp / +24.16pp**，McNemar b=663 c=68 **p≈1.8e-123**（复现 r535）。

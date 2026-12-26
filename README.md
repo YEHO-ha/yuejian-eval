@@ -4,7 +4,7 @@ Evaluate evidence-grounded answers in English, Chinese and Cantonese. The projec
 
 粤鉴 AI 面向知识库问答开发者。我们希望让开发者能从一条可疑回答追溯到原始证据，检查模型标出的字符，并看清误报、漏报和未完成的样本。
 
-**v0.5.74 · 离线评测工作台**  Python 3.10+，核心运行时仅用标准库（模型后端另需 torch/transformers）。可审计数据、导入外部预测、计算指标、做校准/选择性诊断、跑证据压力测试与版本回归、以配置驱动的方式对服务阈值做 fail-closed 上线闸门、校验文档指标可复现，并生成可离线阅读的单文件 HTML 报告/交互工作台。**包内不含内置模型，也不发起任何网络请求。**
+**v0.5.75 · 离线评测工作台**  Python 3.10+，核心运行时仅用标准库（模型后端另需 torch/transformers）。可审计数据、导入外部预测、计算指标、做校准/选择性诊断、跑证据压力测试与版本回归、以配置驱动的方式对服务阈值做 fail-closed 上线闸门、校验文档指标可复现，并生成可离线阅读的单文件 HTML 报告/交互工作台。**包内不含内置模型，也不发起任何网络请求。**
 
 Audit JSONL, score external predictions and compare two runs locally. The demo predictions are synthetic. No model runs in this package.
 
@@ -230,6 +230,7 @@ Real measured evidence for all of the above lives in [docs/CASE_STUDIES.md](docs
 | `stratified_eval.py` | 分层可靠性：按 `--by len|count|sent`（数值）**或任意类别字段**（domain/lang/source/scenario）分层，报每层准确率、自动归档覆盖与归档准确率（与 probs 按 id 关联，免训练），`--min_n` 过滤小层。 |
 | `compare_models.py` | 多模型并排比较（acc/macro-F1/各类召回/自动归档覆盖与准确率），支持 binary、先验校正；用于 g22/g25 这类「场景选型」。 |
 | `native_baseline.py` | **原生 vs 训练后基线对比 + 配对 McNemar 精确检验**：两路概率 dump 按 id 配对；原生侧可用 `--native-map src:dst,...` 把任意标签名（CONTRADICTION/NEUTRAL/ENTAILMENT）翻译到规范三态后聚合；输出两路 acc/macro-F1/per-class F1、Δpp（acc/macro）与不一致对 (b=native错trained对, c=native对trained错) 的双侧精确 McNemar p 值。把「超过原生基座」做成可审计可复现的工作台步骤（只出数、不下结论）。E2E：Erlangshen-330M 零样本 .6546 vs 同基座训练集成 .8671（+21.25pp，b=663 c=68 p≈1.8e-123）。 |
+| `data_admission_audit.py` | **数据准入审计（训练前守门）**：扫 JSONL 数据集查准入阻断类——非法标签 / 重复 id / 跨组泄漏(same input_sha256 不同 group) / 无答案(answer 空且无证据≠正常) / 未知当负(char=0 但 quality≠verified_negative) / 来源未映射 / 历史排除穿透。逐类计数 + blocked，缺文件退出2、有阻断退出1。stdlib，脱敏。 |
 | `acceptance.py` | **多 seed 验收表**：每个场景给多份概率 dump（每 seed 一份），输出准确率/归档覆盖/归档准确率的均值±std，并可渲染 markdown；一条命令产出可核对的验收页。 |
 | `ab_seeds.py` | **臂×seed A/B 判定**：每臂给多份 dump（每 seed 一份，决策 `{id,gold,pred}` 或概率 `{id,gold,order,probs}`），输出每臂 acc 逐 seed/均值/样本 sd/**MDE(3×SE)**，每对按 seed 配对精确 McNemar + 合并 b/c，并给出 `significant / directional_only / inconclusive / inconsistent` 判定；所有 seed 与两臂按 id 等覆盖对齐。回答"这个改动是真提升，还是 seed 噪声"。 |
 | `rule_select.py` | 带规则/标签化版本记录（修訂次數/其他地區·本區/仍然有效·失效）确定性选适用记录（`--filter`）。 |
