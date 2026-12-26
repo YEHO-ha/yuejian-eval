@@ -1,0 +1,73 @@
+{
+  "n": 2800,
+  "accuracy": 0.8443,
+  "accuracy_wilson95": [
+    0.8304,
+    0.8572
+  ],
+  "macro_F1": 0.8172,
+  "per_label": {
+    "supports": {
+      "n": 800,
+      "P": 0.8785,
+      "R": 0.6687,
+      "F1": 0.7594
+    },
+    "refutes": {
+      "n": 600,
+      "P": 0.7582,
+      "R": 0.805,
+      "F1": 0.7809
+    },
+    "insufficient": {
+      "n": 1400,
+      "P": 0.8662,
+      "R": 0.9614,
+      "F1": 0.9113
+    }
+  },
+  "label_counts": {
+    "supports": 800,
+    "refutes": 600,
+    "insufficient": 1400
+  },
+  "confusion": {
+    "supports": {
+      "supports": 535,
+      "refutes": 117,
+      "insufficient": 148
+    },
+    "refutes": {
+      "supports": 57,
+      "refutes": 483,
+      "insufficient": 60
+    },
+    "insufficient": {
+      "supports": 17,
+      "refutes": 37,
+      "insufficient": 1346
+    }
+  },
+  "errors": 436,
+  "error_pairs": {
+    "supports->refutes": 117,
+    "refutes->supports": 57,
+    "supports->insufficient": 148,
+    "refutes->insufficient": 60,
+    "insufficient->refutes": 37,
+    "insufficient->supports": 17
+  },
+  "top_error": {
+    "pair": "supports->insufficient",
+    "n": 148
+  },
+  "imbalance_ratio": 2.33,
+  "imbalanced": true,
+  "by_kind": {
+    "baseline": {
+      "n": 2800,
+      "acc": 0.8443
+    }
+  },
+  "note": "Report macro-F1 + per-label + Wilson CI; a single accuracy on an imbalanced set over-estimates robustness. See confusion/error_pairs for error direction."
+}
