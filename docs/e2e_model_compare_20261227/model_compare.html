@@ -1,0 +1,26 @@
+<!doctype html><meta charset=utf-8><title>多模型对比</title>
+<style>body{font-family:sans-serif;max-width:980px;margin:2rem auto}table{border-collapse:collapse;width:100%%}td,th{border:1px solid #ccc;padding:6px;font-size:13px}.ok{color:#2e7d32}.bad{color:#c62828}.dis{background:#fff3e0}.m{color:#666;font-size:13px}</style>
+<h1>多模型对比：g25 vs g22（真实前向，20 中粤混合）</h1>
+<p class=m>acc g25=0.70 · acc g22=0.65 · 一致率=0.80 (n=20) · 一致时 acc=0.75 · 分歧时 acc(g25)=0.50</p>
+<table><tr><th>id</th><th>lang</th><th>gold</th><th>g25</th><th>g22</th><th>一致</th></tr>
+<tr class=><td>zh-nattest_CFEVER::10315</td><td>zh</td><td>supports</td><td class='ok'>supports</td><td class='ok'>supports</td><td>✔</td></tr>
+<tr class=><td>zh-nattest_CFEVER::10316</td><td>zh</td><td>supports</td><td class='ok'>supports</td><td class='ok'>supports</td><td>✔</td></tr>
+<tr class=><td>zh-nattest_CFEVER::10319</td><td>zh</td><td>supports</td><td class='ok'>supports</td><td class='ok'>supports</td><td>✔</td></tr>
+<tr class=><td>zh-nattest_CFEVER::10321</td><td>zh</td><td>supports</td><td class='ok'>supports</td><td class='ok'>supports</td><td>✔</td></tr>
+<tr class=><td>zh-nattest_CFEVER::10441</td><td>zh</td><td>supports</td><td class='ok'>supports</td><td class='ok'>supports</td><td>✔</td></tr>
+<tr class=><td>zh-nattest_CFEVER::10317</td><td>zh</td><td>refutes</td><td class='bad'>insufficient</td><td class='bad'>insufficient</td><td>✔</td></tr>
+<tr class=dis><td>zh-nattest_CFEVER::10318</td><td>zh</td><td>refutes</td><td class='ok'>refutes</td><td class='bad'>insufficient</td><td>✘</td></tr>
+<tr class=><td>zh-nattest_CFEVER::10320</td><td>zh</td><td>refutes</td><td class='ok'>refutes</td><td class='ok'>refutes</td><td>✔</td></tr>
+<tr class=><td>zh-nattest_CFEVER::10445</td><td>zh</td><td>refutes</td><td class='ok'>refutes</td><td class='ok'>refutes</td><td>✔</td></tr>
+<tr class=><td>zh-nattest_CFEVER::10447</td><td>zh</td><td>refutes</td><td class='ok'>refutes</td><td class='ok'>refutes</td><td>✔</td></tr>
+<tr class=dis><td>yue-e943fd72160c9b24</td><td>yue</td><td>supports</td><td class='bad'>refutes</td><td class='ok'>supports</td><td>✘</td></tr>
+<tr class=><td>yue-0478175002d017b8</td><td>yue</td><td>supports</td><td class='ok'>supports</td><td class='ok'>supports</td><td>✔</td></tr>
+<tr class=><td>yue-1f98e909fcfc98b1</td><td>yue</td><td>supports</td><td class='ok'>supports</td><td class='ok'>supports</td><td>✔</td></tr>
+<tr class=><td>yue-1a26bbbed5a4347a</td><td>yue</td><td>supports</td><td class='ok'>supports</td><td class='ok'>supports</td><td>✔</td></tr>
+<tr class=><td>yue-5afd072f2d248510</td><td>yue</td><td>supports</td><td class='ok'>supports</td><td class='ok'>supports</td><td>✔</td></tr>
+<tr class=><td>yue-96f55670379422c7</td><td>yue</td><td>refutes</td><td class='bad'>supports</td><td class='bad'>supports</td><td>✔</td></tr>
+<tr class=><td>yue-b018fbc175d8485d</td><td>yue</td><td>refutes</td><td class='bad'>supports</td><td class='bad'>supports</td><td>✔</td></tr>
+<tr class=><td>yue-81fd21538730a464</td><td>yue</td><td>refutes</td><td class='bad'>supports</td><td class='bad'>supports</td><td>✔</td></tr>
+<tr class=dis><td>yue-9c078520fb038d8e</td><td>yue</td><td>refutes</td><td class='ok'>refutes</td><td class='bad'>supports</td><td>✘</td></tr>
+<tr class=dis><td>yue-b4fb8247b410e100</td><td>yue</td><td>refutes</td><td class='bad'>insufficient</td><td class='bad'>supports</td><td>✘</td></tr>
+</table>

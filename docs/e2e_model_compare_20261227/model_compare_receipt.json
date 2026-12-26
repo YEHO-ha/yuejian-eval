@@ -1,0 +1,222 @@
+{
+  "task": "Software P0 multi-model comparison (g25 vs g22), real forward, 20 mixed zh/yue",
+  "m1": "/data/audio/yehaochuan/v84work/g25_joint_s17",
+  "m2": "/data/audio/yehaochuan/v84work/g22_joint_s17",
+  "device": "cuda",
+  "n": 20,
+  "acc_g25": 0.7,
+  "acc_g22": 0.65,
+  "agreement_rate": 0.8,
+  "n_agree": 16,
+  "n_disagree": 4,
+  "acc_on_agree": 0.75,
+  "acc_disagree_g25": 0.5,
+  "acc_disagree_g22": 0.25,
+  "disagreement_flags_error": "agree",
+  "elapsed_sec": 32.54,
+  "mean_latency_sec": 0.814,
+  "logits_sha256": "71009ff1781eb106c2df8faf8ae5b6cbc2ec0c246b924ed393ce44c847ac09a6",
+  "real_forward_proof": "two real models forward per case; distinct score vectors hashed",
+  "per_case": [
+    {
+      "id": "zh-nattest_CFEVER::10315",
+      "lang": "zh",
+      "gold": "supports",
+      "p1": "supports",
+      "p2": "supports",
+      "c1": 0.8802,
+      "c2": 0.8948,
+      "agree": true
+    },
+    {
+      "id": "zh-nattest_CFEVER::10316",
+      "lang": "zh",
+      "gold": "supports",
+      "p1": "supports",
+      "p2": "supports",
+      "c1": 0.8487,
+      "c2": 0.8685,
+      "agree": true
+    },
+    {
+      "id": "zh-nattest_CFEVER::10319",
+      "lang": "zh",
+      "gold": "supports",
+      "p1": "supports",
+      "p2": "supports",
+      "c1": 0.9339,
+      "c2": 0.9479,
+      "agree": true
+    },
+    {
+      "id": "zh-nattest_CFEVER::10321",
+      "lang": "zh",
+      "gold": "supports",
+      "p1": "supports",
+      "p2": "supports",
+      "c1": 0.9123,
+      "c2": 0.9363,
+      "agree": true
+    },
+    {
+      "id": "zh-nattest_CFEVER::10441",
+      "lang": "zh",
+      "gold": "supports",
+      "p1": "supports",
+      "p2": "supports",
+      "c1": 0.9509,
+      "c2": 0.9625,
+      "agree": true
+    },
+    {
+      "id": "zh-nattest_CFEVER::10317",
+      "lang": "zh",
+      "gold": "refutes",
+      "p1": "insufficient",
+      "p2": "insufficient",
+      "c1": 0.7859,
+      "c2": 0.6857,
+      "agree": true
+    },
+    {
+      "id": "zh-nattest_CFEVER::10318",
+      "lang": "zh",
+      "gold": "refutes",
+      "p1": "refutes",
+      "p2": "insufficient",
+      "c1": 0.5559,
+      "c2": 0.6962,
+      "agree": false
+    },
+    {
+      "id": "zh-nattest_CFEVER::10320",
+      "lang": "zh",
+      "gold": "refutes",
+      "p1": "refutes",
+      "p2": "refutes",
+      "c1": 0.8973,
+      "c2": 0.7663,
+      "agree": true
+    },
+    {
+      "id": "zh-nattest_CFEVER::10445",
+      "lang": "zh",
+      "gold": "refutes",
+      "p1": "refutes",
+      "p2": "refutes",
+      "c1": 0.945,
+      "c2": 0.9233,
+      "agree": true
+    },
+    {
+      "id": "zh-nattest_CFEVER::10447",
+      "lang": "zh",
+      "gold": "refutes",
+      "p1": "refutes",
+      "p2": "refutes",
+      "c1": 0.9423,
+      "c2": 0.92,
+      "agree": true
+    },
+    {
+      "id": "yue-e943fd72160c9b24",
+      "lang": "yue",
+      "gold": "supports",
+      "p1": "refutes",
+      "p2": "supports",
+      "c1": 0.5672,
+      "c2": 0.7521,
+      "agree": false
+    },
+    {
+      "id": "yue-0478175002d017b8",
+      "lang": "yue",
+      "gold": "supports",
+      "p1": "supports",
+      "p2": "supports",
+      "c1": 0.7098,
+      "c2": 0.8842,
+      "agree": true
+    },
+    {
+      "id": "yue-1f98e909fcfc98b1",
+      "lang": "yue",
+      "gold": "supports",
+      "p1": "supports",
+      "p2": "supports",
+      "c1": 0.8525,
+      "c2": 0.9281,
+      "agree": true
+    },
+    {
+      "id": "yue-1a26bbbed5a4347a",
+      "lang": "yue",
+      "gold": "supports",
+      "p1": "supports",
+      "p2": "supports",
+      "c1": 0.7488,
+      "c2": 0.907,
+      "agree": true
+    },
+    {
+      "id": "yue-5afd072f2d248510",
+      "lang": "yue",
+      "gold": "supports",
+      "p1": "supports",
+      "p2": "supports",
+      "c1": 0.4344,
+      "c2": 0.7769,
+      "agree": true
+    },
+    {
+      "id": "yue-96f55670379422c7",
+      "lang": "yue",
+      "gold": "refutes",
+      "p1": "supports",
+      "p2": "supports",
+      "c1": 0.7875,
+      "c2": 0.8773,
+      "agree": true
+    },
+    {
+      "id": "yue-b018fbc175d8485d",
+      "lang": "yue",
+      "gold": "refutes",
+      "p1": "supports",
+      "p2": "supports",
+      "c1": 0.753,
+      "c2": 0.891,
+      "agree": true
+    },
+    {
+      "id": "yue-81fd21538730a464",
+      "lang": "yue",
+      "gold": "refutes",
+      "p1": "supports",
+      "p2": "supports",
+      "c1": 0.8091,
+      "c2": 0.9148,
+      "agree": true
+    },
+    {
+      "id": "yue-9c078520fb038d8e",
+      "lang": "yue",
+      "gold": "refutes",
+      "p1": "refutes",
+      "p2": "supports",
+      "c1": 0.7788,
+      "c2": 0.6183,
+      "agree": false
+    },
+    {
+      "id": "yue-b4fb8247b410e100",
+      "lang": "yue",
+      "gold": "refutes",
+      "p1": "insufficient",
+      "p2": "supports",
+      "c1": 0.3824,
+      "c2": 0.8435,
+      "agree": false
+    }
+  ]
+}
