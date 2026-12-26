@@ -1,3 +1,7 @@
+## 0.5.84 - 2026-12-27
+
+- 新增工具 `tools/source_screen.py`（`python -m yuejian_tools.source_screen`）：把**异构原始数据集**（不同字段名、嵌套 payload、逐记录 licence/质量旗标、需分组隔离）筛成**规范化标注候选池**——字段路径映射（支持 `payload.text` 点路径）、按 claim 长度/质量旗标/许可要求/重复过滤、保留 provenance/分组/许可，输出 `relation/unknown/char_span` 全空（非金标）的候选行，供 `pilot_pack make`（盲包+封存键）与 `annotate_kit` 下游消费；附 `--report` 合规汇总（按源/组/许可分布/丢弃原因）。stdlib-only、可离线。单测 `test_source_screen.py`（10）。真实 E2E：HKCanCor 3 文件 303→199 候选（全 CC-BY-4.0，3 组），CantoNLU NLI 100 候选 → `pilot_pack make` 生成盲包且 `check`=clean（无金标泄漏）。研究侧 G1 数据建设（r592）候选筛选由此工具固化，不再靠一次性脚本。
+
 ## 0.5.83 - 2026-12-27
 
 - Docs + runnable example for the calibrated-service plugin: new `examples/calib_service_demo/` (two synthetic over-confident prob dumps + README) that reproduces `python -m yuejian_tools.calib_service` end-to-end (T≈2.70 fixes ECE .1646→.0561, gate conf≥.72, holdout OOS acc .825). New `docs/CASE_STUDIES.md §43` documenting the calib_service research→software loop (r576–r582: out-of-sample honest-by-default, per-domain refit / refit_required, real CFEVER dev holdout .950/.9111). No runtime code change; 1023 tests unchanged.
