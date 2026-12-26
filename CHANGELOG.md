@@ -2,6 +2,9 @@
 
 All notable changes to YUEJIAN Eval. Versions follow the CLI `__version__`.
 
+## 0.5.79 - 2026-12-27
+- **新增工具 `holdout_gap_audit`（in-domain vs held-out 泄漏检测，第 105 个工具）**：把 r555/r556 研究教训固化为通用工作台步骤——逐模型比较同一指标的 **in-domain(dev)** 与 **held-out(lock/OOD)**，当落差**同时**超过绝对阈值（默认 0.10）与相对阈值（默认 0.15）即标 `leakage_suspect`；只报落差与旗标、不下真值结论。输入 JSON（裸列表或 `{"models":[{"name","dev":{...},"holdout":{...}}]}`），`--metric` 选指标键（默认 char_F1），`--abs-gap`/`--rel-gap` 调阈值，`--out` 落报告；有疑似退出 1、干净退出 0、缺文件退出 2。11 项单测。真实 E2E：中文 l1_zh_fix2 dev .7776/lock .7132→ok；粤语 canto dev .9903/held-out .1352→`leakage_suspect` blocked exit1（正复现 r555/r556「粤 span .99 是泄漏、真实 .14」结论）。
+
 ## 0.5.78 - 2026-12-26
 - **data_admission_audit 新增 --require-answer-in-context（span 数据集准入）**：spans==[] 时须 answer 非空且 answer∈context 才算 verified_normal，否则标 unknown_as_normal（unknown≠[]）。报告新增 erified_normal_span。新增 2 单测（共 16 项）。真实 E2E：M2 m2_span_pool_full.jsonl(25963) 独立复现 r549 审计——verified_normal_span=18386、unknown_as_normal=2546、blocked exit1（与手写审计逐数一致）。
 
