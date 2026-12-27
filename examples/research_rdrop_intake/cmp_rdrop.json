@@ -1,0 +1,24 @@
+{
+  "g330_45_s17": {
+    "n": 2800,
+    "acc": 0.8646,
+    "recall_supports": 0.73,
+    "recall_refutes": 0.805,
+    "recall_insufficient": 0.9671,
+    "macro_f1": 0.8424,
+    "auto_n": 2245,
+    "coverage": 0.8018,
+    "auto_acc": 0.9171
+  },
+  "g330rd_45_s17": {
+    "n": 2800,
+    "acc": 0.865,
+    "recall_supports": 0.7175,
+    "recall_refutes": 0.7967,
+    "recall_insufficient": 0.9786,
+    "macro_f1": 0.8421,
+    "auto_n": 2259,
+    "coverage": 0.8068,
+    "auto_acc": 0.9247
+  }
+}
