@@ -1,0 +1,398 @@
+{
+  "workbench_version": "0.5.90",
+  "note": "DEMO only: 3 pluggable backends, same schema; NO real model; numbers are not capability.",
+  "backends": [
+    "mock",
+    "command",
+    "openai"
+  ],
+  "descriptors": {
+    "mock": {
+      "name": "MockAdapter（确定性，非模型）",
+      "version": "demo",
+      "license": "n/a-demo",
+      "role": "测试/演示后端",
+      "capabilities": {
+        "relation": true,
+        "localization": true,
+        "source": "mock"
+      }
+    },
+    "command": {
+      "name": "_demo_model.py（本地程序，关键词启发式，非真模型）",
+      "version": "demo",
+      "license": "self-authored-demo",
+      "role": "项目模式：本地模型/任意程序走 command 契约",
+      "capabilities": {
+        "relation": true,
+        "localization": false,
+        "citation": false,
+        "continuous_scores": false,
+        "source": "command:C:\\Users\\YEHO\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe"
+      }
+    },
+    "openai": {
+      "name": "loopback 罐装 mock（非真模型）",
+      "version": "demo",
+      "license": "n/a-demo",
+      "role": "通用模式：任意 OpenAI 兼容 API（此处回环罐装）",
+      "capabilities": {
+        "relation": true,
+        "localization": true,
+        "continuous_scores": false,
+        "usage": true,
+        "source": "openai-compatible",
+        "prompt_version": "v1"
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "r1",
+      "lang": "zh",
+      "answer": "公司营收增长15%。"
+    },
+    {
+      "id": "r2",
+      "lang": "zh",
+      "answer": "该药物不会引起嗜睡。"
+    },
+    {
+      "id": "r3",
+      "lang": "en",
+      "answer": "The device does not require a license."
+    },
+    {
+      "id": "r4",
+      "lang": "en",
+      "answer": "Unemployment fell by 2.0 points."
+    },
+    {
+      "id": "r5",
+      "lang": "yue",
+      "answer": "營業額升咗一成。"
+    },
+    {
+      "id": "r6",
+      "lang": "yue",
+      "answer": "呢款藥唔會引起眼瞓。"
+    },
+    {
+      "id": "r7",
+      "lang": "zh",
+      "answer": "实际参会人数约三千人，并非一万人。"
+    },
+    {
+      "id": "r8",
+      "lang": "en",
+      "answer": "The system is online."
+    }
+  ],
+  "results": [
+    {
+      "id": "r1",
+      "backend": "mock",
+      "lang": "zh",
+      "status": "completed",
+      "relation": "supports",
+      "evidence_ids": [
+        "E1"
+      ],
+      "spans": [],
+      "reason": ""
+    },
+    {
+      "id": "r2",
+      "backend": "mock",
+      "lang": "zh",
+      "status": "completed",
+      "relation": "refutes",
+      "evidence_ids": [
+        "E1"
+      ],
+      "spans": [],
+      "reason": ""
+    },
+    {
+      "id": "r3",
+      "backend": "mock",
+      "lang": "en",
+      "status": "completed",
+      "relation": "refutes",
+      "evidence_ids": [
+        "E1"
+      ],
+      "spans": [],
+      "reason": ""
+    },
+    {
+      "id": "r4",
+      "backend": "mock",
+      "lang": "en",
+      "status": "completed",
+      "relation": "supports",
+      "evidence_ids": [
+        "E1"
+      ],
+      "spans": [],
+      "reason": ""
+    },
+    {
+      "id": "r5",
+      "backend": "mock",
+      "lang": "yue",
+      "status": "completed",
+      "relation": "insufficient",
+      "evidence_ids": [],
+      "spans": [],
+      "reason": ""
+    },
+    {
+      "id": "r6",
+      "backend": "mock",
+      "lang": "yue",
+      "status": "completed",
+      "relation": "refutes",
+      "evidence_ids": [
+        "E1"
+      ],
+      "spans": [],
+      "reason": ""
+    },
+    {
+      "id": "r7",
+      "backend": "mock",
+      "lang": "zh",
+      "status": "completed",
+      "relation": "refutes",
+      "evidence_ids": [
+        "E1"
+      ],
+      "spans": [
+        {
+          "start": 7,
+          "end": 10,
+          "text": "三千人"
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "id": "r8",
+      "backend": "mock",
+      "lang": "en",
+      "status": "completed",
+      "relation": "supports",
+      "evidence_ids": [
+        "E1"
+      ],
+      "spans": [],
+      "reason": ""
+    },
+    {
+      "id": "r1",
+      "backend": "command",
+      "lang": "zh",
+      "status": "completed",
+      "relation": "supports",
+      "evidence_ids": [
+        "E1"
+      ],
+      "spans": [],
+      "reason": "plain"
+    },
+    {
+      "id": "r2",
+      "backend": "command",
+      "lang": "zh",
+      "status": "completed",
+      "relation": "refutes",
+      "evidence_ids": [
+        "E1"
+      ],
+      "spans": [],
+      "reason": "negation cue"
+    },
+    {
+      "id": "r3",
+      "backend": "command",
+      "lang": "en",
+      "status": "completed",
+      "relation": "refutes",
+      "evidence_ids": [
+        "E1"
+      ],
+      "spans": [],
+      "reason": "negation cue"
+    },
+    {
+      "id": "r4",
+      "backend": "command",
+      "lang": "en",
+      "status": "completed",
+      "relation": "supports",
+      "evidence_ids": [
+        "E1"
+      ],
+      "spans": [],
+      "reason": "plain"
+    },
+    {
+      "id": "r5",
+      "backend": "command",
+      "lang": "yue",
+      "status": "completed",
+      "relation": "supports",
+      "evidence_ids": [
+        "E1"
+      ],
+      "spans": [],
+      "reason": "plain"
+    },
+    {
+      "id": "r6",
+      "backend": "command",
+      "lang": "yue",
+      "status": "completed",
+      "relation": "refutes",
+      "evidence_ids": [
+        "E1"
+      ],
+      "spans": [],
+      "reason": "negation cue"
+    },
+    {
+      "id": "r7",
+      "backend": "command",
+      "lang": "zh",
+      "status": "completed",
+      "relation": "refutes",
+      "evidence_ids": [
+        "E1"
+      ],
+      "spans": [],
+      "reason": "negation cue"
+    },
+    {
+      "id": "r8",
+      "backend": "command",
+      "lang": "en",
+      "status": "completed",
+      "relation": "supports",
+      "evidence_ids": [
+        "E1"
+      ],
+      "spans": [],
+      "reason": "plain"
+    },
+    {
+      "id": "r1",
+      "backend": "openai",
+      "lang": "zh",
+      "status": "completed",
+      "relation": "supports",
+      "evidence_ids": [
+        "E1"
+      ],
+      "spans": [],
+      "reason": ""
+    },
+    {
+      "id": "r2",
+      "backend": "openai",
+      "lang": "zh",
+      "status": "completed",
+      "relation": "supports",
+      "evidence_ids": [
+        "E1"
+      ],
+      "spans": [],
+      "reason": ""
+    },
+    {
+      "id": "r3",
+      "backend": "openai",
+      "lang": "en",
+      "status": "completed",
+      "relation": "supports",
+      "evidence_ids": [
+        "E1"
+      ],
+      "spans": [],
+      "reason": ""
+    },
+    {
+      "id": "r4",
+      "backend": "openai",
+      "lang": "en",
+      "status": "completed",
+      "relation": "supports",
+      "evidence_ids": [
+        "E1"
+      ],
+      "spans": [],
+      "reason": ""
+    },
+    {
+      "id": "r5",
+      "backend": "openai",
+      "lang": "yue",
+      "status": "completed",
+      "relation": "supports",
+      "evidence_ids": [
+        "E1"
+      ],
+      "spans": [],
+      "reason": ""
+    },
+    {
+      "id": "r6",
+      "backend": "openai",
+      "lang": "yue",
+      "status": "completed",
+      "relation": "supports",
+      "evidence_ids": [
+        "E1"
+      ],
+      "spans": [],
+      "reason": ""
+    },
+    {
+      "id": "r7",
+      "backend": "openai",
+      "lang": "zh",
+      "status": "completed",
+      "relation": "supports",
+      "evidence_ids": [
+        "E1"
+      ],
+      "spans": [],
+      "reason": ""
+    },
+    {
+      "id": "r8",
+      "backend": "openai",
+      "lang": "en",
+      "status": "completed",
+      "relation": "supports",
+      "evidence_ids": [
+        "E1"
+      ],
+      "spans": [],
+      "reason": ""
+    }
+  ],
+  "result_schema_keys": [
+    [
+      "backend",
+      "evidence_ids",
+      "id",
+      "lang",
+      "reason",
+      "relation",
+      "spans",
+      "status"
+    ]
+  ],
+  "schema_uniform": true
+}

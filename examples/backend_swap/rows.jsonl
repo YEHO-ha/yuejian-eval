@@ -1,0 +1,8 @@
+{"id": "r1", "lang": "zh", "question": "公司2023年营收是否增长15%？", "answer": "公司营收增长15%。", "evidence": [{"id": "E1", "text": "营收增长15%"}]}
+{"id": "r2", "lang": "zh", "question": "该药物是否会引起嗜睡？", "answer": "该药物不会引起嗜睡。", "evidence": [{"id": "E1", "text": "可能引起嗜睡"}]}
+{"id": "r3", "lang": "en", "question": "Does the device require a license?", "answer": "The device does not require a license.", "evidence": [{"id": "E1", "text": "a license is required"}]}
+{"id": "r4", "lang": "en", "question": "Did unemployment fall by 2 points?", "answer": "Unemployment fell by 2.0 points.", "evidence": [{"id": "E1", "text": "fell by 2.0 points"}]}
+{"id": "r5", "lang": "yue", "question": "呢間公司營業額有冇升？", "answer": "營業額升咗一成。", "evidence": [{"id": "E1", "text": "升咗一成"}]}
+{"id": "r6", "lang": "yue", "question": "呢款藥會唔會引起眼瞓？", "answer": "呢款藥唔會引起眼瞓。", "evidence": [{"id": "E1", "text": "會引起眼瞓"}]}
+{"id": "r7", "lang": "zh", "question": "参会人数是否超过一万人？", "answer": "实际参会人数约三千人，并非一万人。", "evidence": [{"id": "E1", "text": "约三千人"}]}
+{"id": "r8", "lang": "en", "question": "Is the system online?", "answer": "The system is online.", "evidence": [{"id": "E1", "text": "system is online"}]}
