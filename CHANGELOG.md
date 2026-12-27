@@ -1,3 +1,8 @@
+## 0.5.93
+
+- **New tool `paper_tables`**: render paper-ready Markdown/LaTeX tables directly from research result JSONs by pointing at fields with a slash path — every number is pulled from the source JSON, never retyped. `--check <md>` regenerates the table and exits non-zero on drift, so a committed paper table provably equals the experiments. BOM-tolerant readers; cells may be a path string, `{ptr,fmt}` / `{ci:[lo,hi]}` / `{lit}` / `{file,ptr}`. LaTeX auto-escapes.
+- 4 new tests in `test_paper_tables` (resolve/format, BOM, check-drift, latex escape).
+
 ## 0.5.92
 - tools: 新增 `per_class_diag`——从 per-example 概率 dump（id/gold/order/probs）计算 **per-class P/R/F1 + 混淆矩阵 + 主导误差流**（binary / 3class / auto），补 `error_decomp`（硬标签分桶误差质量）之外的「哪一类欠召回、错误流向何处」视角。源自 r686 科研误差诊断方法，模型无关、离线。
 - tests: 新增 `test_per_class_diag`（3 类数值、二分类排除 insufficient、auto 识别、CLI 写出）通过；全量单测通过；wheel 安装 + 工具 CLI 端到端通过。
