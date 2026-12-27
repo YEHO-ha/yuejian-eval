@@ -18,13 +18,15 @@
 | 多模型鲁棒性/标签噪声 | `cross_model_agree`（多模型逐项误判率 + 跨模型一致性 + `--target` 误差分解：误判拆「标签噪声 vs 真误差」；`_NOT_gold`） |
 | 错误归因（标签瑕疵 vs 真弱） | `error_attrib`（目标类逐项 P/R/F1 + 按「证据充分性」拆错误：证据稀疏→疑标签瑕疵、高重合→细粒度冲突漏判；表面特征启发式） |
 | 自动校准（无标签场景开关） | `calib_auto`（仅看模型 p(supports) 判"欠支持"→护栏式抬 supports 权重；mean_p_supports<0.28 才启用；有 gold 则报前后 macroF1） |
+| 模型适配（真实 checkpoint） | `local_checkpoint_backend`（离线可安装；`--selftest`/`--demo` 内置启发式、`--ckpt` 接真实 HF 权重；产出工作台统一 preds；真权重 20 行 demo macro_f1 .8611） |
+| 论文取数 / 诊断 | `paper_tables`（结果 JSON→MD/LaTeX 表 + `--check` 防漂移）、`per_class_diag`（逐类 P/R/F1 诊断） |
 
-共计 **99 个工具模块**、**945 项单元测试**、**37 篇 docs**。全部纯离线、无外部依赖（核心路径），HTML 报告单文件内联 SVG、只含聚合数值不含原文。随包真实样例的**一键命令→实测数值→研究出处**见 `docs/REPRODUCIBLE_RESULTS.md`。
+共计 **111 个可执行工具模块**（tools 共 113 模块）、**1080 项单元测试**、**37 篇 docs**。全部纯离线、无外部依赖（核心路径），HTML 报告单文件内联 SVG、只含聚合数值不含原文。随包真实样例的**一键命令→实测数值→研究出处**见 `docs/REPRODUCIBLE_RESULTS.md`。
 
 ## 安装
 - 本地 wheel（私有包，不发布公有 PyPI）：
   ```
-  pip install yuejian_eval-0.5.73-py3-none-any.whl
+  pip install yuejian_eval-0.5.94-py3-none-any.whl
   ```
 - 或源码树直接用 `PYTHONPATH` 指向仓库根（`python -m yuejian_tools.<tool>`）。
 

@@ -883,3 +883,20 @@ python -m yuejian_tools.calib_service \
 
 > 诚实：ECE 为折外 CV；闸门覆盖/精度默认 **holdout 样本外**；仍仅**同域**验证，跨异构域须各自域校准集重拟合 T+闸门。合成 demo 数字无科研含义；真实结果见上文与 V9 论文 §5.2。
 
+## §44 本地 checkpoint 适配：把真实权重接进统一评测工作台（`local_checkpoint_backend` 0.5.94，r698）
+
+`local_checkpoint_backend` 把**一个本地 HF checkpoint**（或内置启发式）接进工作台的统一评测口径：产出标准 workbench preds `{id,status,relation,evidence_ids,spans}`，从而 `report`/对比流程对"真实模型"和"离线基线"一视同仁。它让"模型适配"这一软件支柱**可离线、可复现、不依赖远端 API**。
+
+**两种用法**：`--selftest`/`--demo` 用**内置启发式**（离线、零依赖，仅作自检/演示，**不是科研指标**）；`--ckpt <hf_dir>` 用真实 HF 权重（Python 侧如有 torch/transformers 则真跑，否则给出清晰报错）。
+
+**输入契约（samples.jsonl）**：每行需非空 `question`、`answer`、`group_id`、`lang`；**仅关系参考**（无证据/字符定位）时 `evidence_ids:null, spans:null`；预测引用规则——`relation != insufficient` 时 `evidence_ids` 必须非空，`insufficient` 时为空。schema 不符会给出行号级报错。
+
+**真权重端到端（r698）**：真实 HF checkpoint `g25s4500_s17` 在 dev2 的 20 行切片上经工作台统一评测 → `total=20 / coverage=1.0 / macro_f1 .8611`（supports .75 / refutes .833 / insufficient 1.0），直接 acc .9。这是**单 seed、20 行 demo**，用于证明"工作台能接真权重非 mock"，**不是**官方集成指标。
+
+```bash
+python -m yuejian_tools.local_checkpoint_backend --selftest
+python -m yuejian_tools.local_checkpoint_backend --demo --samples examples/local_checkpoint/rows.jsonl --out preds.jsonl
+python -m yuejian_tools.local_checkpoint_backend --ckpt /path/to/hf_dir --samples rows.jsonl --out preds.jsonl
+```
+
+> 诚实：`--selftest/--demo` 为启发式自检，**非模型能力**、无科研含义；真实指标见 `R_REAL_CKPT`（单 seed 20 行 demo）与论文 §5。工作台对"真权重/离线基线"统一口径，但不替代官方集成评测。
