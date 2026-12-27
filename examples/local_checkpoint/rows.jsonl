@@ -1,0 +1,6 @@
+{"id": "lc1", "claim": "该政策由某部门发布", "evidence": "官方公告确认该政策由该部门发布并生效", "gold": "supports"}
+{"id": "lc2", "claim": "该产品销量第一", "evidence": "多方数据反驳此事，行业报告认为并不成立", "gold": "refutes"}
+{"id": "lc3", "claim": "该人物曾获奖", "evidence": "现有资料并未提及此事，无法判断", "gold": "insufficient"}
+{"id": "lc4", "claim": "该事件发生于去年", "evidence": "档案记录证实该事件确于去年发生", "gold": "supports"}
+{"id": "lc5", "claim": "该研究结论可靠", "evidence": "后续复现实验否认该结论，认为错误", "gold": "refutes"}
+{"id": "lc6", "claim": "该地气温将骤降", "evidence": "文档没有提到任何气温信息", "gold": "insufficient"}

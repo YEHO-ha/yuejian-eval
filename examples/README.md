@@ -47,3 +47,5 @@ python examples/run_demos.py
 - **审计可视化（自包含 HTML）**：`knob_audit ... --out a.json` 后 `results_dashboard --in a.json --out dash.html`——渲染成单张离线 HTML（每类 F1 前后条形 + 无伤害徽标），无 JS/外部资源，随参赛材料打开。
 - **span 监督密度审计**：span_pool_audit --in pool.jsonl——按桶报 span 承载率/坐标，承载率<min-ratio 标 diluted（空标签稀释），有稀释桶 exit 1。
 - **多 seed 出货闸**：`seed_stability --in results.json`——逐 seed 效果值报 mean/sd/bootstrap95%CI/同号，不稳定或<3 seed exit 1。
+
+- **local_checkpoint/**: 本地 checkpoint 适配示例；工具 yuejian_tools.local_checkpoint_backend（离线 --selftest/--demo 自校验，真权重 --ckpt 需 GPU/torch）。真权重 E2E 见 R_REAL_CKPT。

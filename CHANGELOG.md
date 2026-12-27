@@ -1,3 +1,6 @@
+## 0.5.94
+- New packaged tool `yuejian_tools.local_checkpoint_backend`: adapt a LOCAL HuggingFace sequence-classification checkpoint into workbench prediction JSONL ({id,status,relation,evidence_ids,spans}). Offline `--selftest`/`--demo` (keyword heuristic, no torch) prove the I/O contract and run in CI; `--ckpt` real mode (torch+transformers, GPU) is documented and validated on the server (R_REAL_CKPT: g25s4500_s17 single-seed 20-row slice -> macro_f1 .8611). Adds example `examples/local_checkpoint/` + 4 tests.
+
 ## 0.5.93
 
 - **New tool `paper_tables`**: render paper-ready Markdown/LaTeX tables directly from research result JSONs by pointing at fields with a slash path — every number is pulled from the source JSON, never retyped. `--check <md>` regenerates the table and exits non-zero on drift, so a committed paper table provably equals the experiments. BOM-tolerant readers; cells may be a path string, `{ptr,fmt}` / `{ci:[lo,hi]}` / `{lit}` / `{file,ptr}`. LaTeX auto-escapes.
