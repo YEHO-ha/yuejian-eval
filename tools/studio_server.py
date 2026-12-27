@@ -335,6 +335,52 @@ def _export(payload, fmt, title):
     return "report." + ext, body
 
 
+def _span_html(m, title):
+    rows = "".join("<tr><td>%s</td><td>%s</td></tr>" % (k, m.get(k)) for k in
+                   ("n_rows", "precision", "recall", "f1", "char_tp", "char_fp", "char_fn",
+                    "gold_unknown", "unknown", "failed", "partial", "clean_rows",
+                    "clean_scored", "clean_false_alarm_rate"))
+    return ('<!doctype html><html><head><meta charset="utf-8"><title>%s</title>'
+            '<style>body{font:14px system-ui;margin:24px}table{border-collapse:collapse}'
+            'td,th{border:1px solid #ccc;padding:6px 10px}th{background:#eee}</style></head><body>'
+            '<h2>%s</h2><table><tr><th>metric</th><th>value</th></tr>%s</table></body></html>'
+            % (title, title, rows))
+
+
+def export_html(body, title):
+    """Rebuild from the user's real file text and render the SAME engine output as a standalone HTML."""
+    s_rows = parse_rows(body.get("samples_text", ""))
+    p_rows = parse_rows(body.get("preds_text", "")) if body.get("preds_text") else []
+    mapping = body.get("mapping") or auto_map(s_rows, p_rows)
+    task = body.get("task") or task_guess(s_rows, p_rows)
+    if task == "span":
+        gold, pred_map = build_span(s_rows, p_rows, mapping)
+        _validate_gold(gold)
+        _validate_preds(pred_map, {r["id"]: r["answer"] for r in gold})
+        m = char_span_prf(gold, pred_map)
+        return "span_report.html", _span_html(m, title)
+    samples_c, preds_c = build_classification(s_rows, p_rows, mapping)
+    tmp = _workdir()
+    try:
+        sp = _tmp_write(tmp, "s.jsonl", samples_c)
+        pp = _tmp_write(tmp, "p.jsonl", preds_c)
+        samples = yj.load(sp)
+        preds = yj.load(pp, samples)
+        res = yj.evaluate(samples, preds)
+        html = yj.render(res, samples, preds, include_text=True)
+        return "report.html", html
+    finally:
+        for f in os.listdir(tmp):
+            try:
+                os.unlink(os.path.join(tmp, f))
+            except OSError:
+                pass
+        try:
+            os.rmdir(tmp)
+        except OSError:
+            pass
+
+
 # ---------------------------------------------------------------- HTTP layer
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
@@ -409,10 +455,13 @@ class Handler(BaseHTTPRequestHandler):
         return self._json(200, run_classification(s_rows, p_rows, base_rows, mapping))
 
     def _api_export(self, body):
-        payload = body.get("payload") or {}
         fmt = body.get("fmt", "json")
         title = body.get("title", "YueJian Studio report")
-        name, content = _export(payload, fmt, title)
+        if fmt == "html":
+            name, content = export_html(body, title)
+        else:
+            payload = body.get("payload") or {}
+            name, content = _export(payload, fmt, title)
         return self._json(200, {"ok": True, "filename": name, "content": content})
 
 
@@ -533,7 +582,7 @@ function render(r,cmp){
  h+='<table style="margin-top:10px"><thead><tr><th>class</th><th>P</th><th>R</th><th>F1</th></tr></thead><tbody>'+Object.entries(m.per_class||{}).map(([k,v])=>'<tr><td>'+k+'</td><td>'+fmt(v.precision)+'</td><td>'+fmt(v.recall)+'</td><td>'+fmt(v.f1)+'</td></tr>').join('')+'</tbody></table></div>';
  if(cmp&&r.baseline_metrics){h+='<div class="card"><h3>模型对比（baseline → current）</h3><div class="grid">'+kpi(fmt(r.baseline_metrics.macro_f1),'baseline macro-F1')+kpi(fmt(r.metrics.macro_f1),'current macro-F1')+'</div>'+buckets(r.regression||{})+'</div>';}
  h+='<div class="card"><h3>逐样本错误复核</h3><div class="flex"><input type="text" id="q" placeholder="搜索 id / 文本" style="flex:1" oninput="filt()"><label><input type="checkbox" id="onlyErr" onchange="filt()"> 仅错误/异常</label></div><div class="scroll"><table id="tbl"><thead><tr><th>id</th><th>status</th><th>gold</th><th>pred</th><th>relation</th><th>outcome</th><th>文本</th></tr></thead><tbody>'+r.items.map(it=>row(it)).join('')+'</tbody></table></div></div>';
- h+='<div class="card"><h3>导出</h3><div class="flex"><button class="ghost" onclick="exp(\'json\')">JSON</button><button class="ghost" onclick="exp(\'csv\')">CSV</button><button class="ghost" onclick="exp(\'md\')">Markdown</button></div></div>';
+ h+='<div class="card"><h3>导出</h3><div class="flex"><button class="ghost" onclick="exp(\'json\')">JSON</button><button class="ghost" onclick="exp(\'csv\')">CSV</button><button class="ghost" onclick="exp(\'md\')">Markdown</button><button class="ghost" onclick="exp(\'html\')">HTML</button></div></div>';
  $('#out').innerHTML=h; window._items=r.items;
 }
 function fmt(v){return v==null?'N/A':(+v).toFixed(4);}
@@ -542,7 +591,7 @@ function esc(s){return (s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':
 function buckets(reg){return '<table style="margin-top:8px"><tbody>'+['保持正确','修复','退化','持续错误','未完成','预测变化','预测不变'].filter(k=>reg[k]).map(k=>'<tr><td>'+k+'</td><td>'+(reg[k]||0)+'</td></tr>').join('')+'</tbody></table>';}
 function hl(ans,gold,pred){ans=ans||'';let marks=[];(gold||[]).forEach(s=>marks.push([s[0],s[1],'#2ea86b'])); (pred||[]).forEach(s=>marks.push([s.start,s.end,'#d98a2b']));marks.sort((a,b)=>a[0]-b[0]);let out='',pos=0;for(const[m0,m1,c]of marks){if(m0<pos)continue;out+=esc(ans.slice(pos,m0))+'<span class="hl" style="background:'+c+'33;color:#fff">'+esc(ans.slice(m0,m1))+'</span>';pos=m1;}out+=esc(ans.slice(pos));return out;}
 function filt(){const q=($('#q').value||'').toLowerCase();const oe=$('#onlyErr').checked;[...document.querySelectorAll('#tbl tbody tr')].forEach(tr=>{const t=tr.textContent.toLowerCase();tr.style.display=((!q||t.includes(q))&&(!oe||tr.dataset.err==='1'))?'':'none';});}
-async function exp(fmt2){const r=await post('/api/export',{payload:ST.lastPayload,fmt:fmt2,title:'YueJian Studio report'});if(!r.ok){alert(r.error);return;}const blob=new Blob([r.content],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=r.filename;a.click();}
+async function exp(fmt2){const r=await post('/api/export',{payload:ST.lastPayload,fmt:fmt2,title:'YueJian Studio report',samples_text:ST.s,preds_text:ST.p,baseline_text:ST.b,task:ST.task,mapping:ST.map});if(!r.ok){alert(r.error);return;}const blob=new Blob([r.content],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=r.filename;a.click();}
 $('#btnInspect').onclick=inspect;$('#btnRun').onclick=()=>run(false);$('#btnCompare').onclick=()=>run(true);
 </script></body></html>'''
 
