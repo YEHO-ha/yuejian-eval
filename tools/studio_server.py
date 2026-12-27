@@ -411,9 +411,9 @@ class Handler(BaseHTTPRequestHandler):
     def _demo(self):
         d = os.path.join(_ROOT, "tools", "data", "span_w02")
         try:
-            with open(os.path.join(d, "spans_w02_samples.jsonl"), encoding="utf-8") as f:
+            with open(os.path.join(d, "spans_w02_samples.jsonl"), encoding="utf-8-sig") as f:
                 s = f.read()
-            with open(os.path.join(d, "w02_h0_preds.jsonl"), encoding="utf-8") as f:
+            with open(os.path.join(d, "w02_h0_preds.jsonl"), encoding="utf-8-sig") as f:
                 p = f.read()
             return {"ok": True, "task": "span", "samples_text": s, "preds_text": p}
         except OSError as exc:
