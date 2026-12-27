@@ -1,3 +1,6 @@
+## 0.5.97
+- New packaged tool yuejian_tools.redact: mask sensitive values before sharing prediction/report files -- absolute paths (Windows + home|tmp|data Unix), API keys / bearer tokens / long hex secrets, emails, CN mobile phones, IPv4, and URL userinfo. Works on JSON / JSONL / text / HTML; emits a redacted copy plus an optional findings JSON (counts per kind, no original values). Pure stdlib, offline; --selftest/--demo deterministic. yuejian --list-tools now reports 115 modules. Unit-test count unchanged (1086).
+
 ## 0.5.96
 - `yuejian` top-level CLI now supports `--list-tools` (prints JSON: installed `yuejian_tools` module names + count) alongside the existing `--version`, giving a single discoverable entry point to the ~112 tools. Verified on the installed wheel (`yuejian --version` / `yuejian --list-tools`). No change to evaluation behavior; unit-test count unchanged (1086).
 
