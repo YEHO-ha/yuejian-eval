@@ -1,0 +1,6 @@
+{"id": "g1-1", "gold": "supports", "order": ["supports", "refutes", "insufficient"], "probs": [0.6, 0.3, 0.1]}
+{"id": "g1-2", "gold": "supports", "order": ["supports", "refutes", "insufficient"], "probs": [0.2, 0.3, 0.5]}
+{"id": "g1-3", "gold": "refutes", "order": ["supports", "refutes", "insufficient"], "probs": [0.1, 0.7, 0.2]}
+{"id": "g1-4", "gold": "refutes", "order": ["supports", "refutes", "insufficient"], "probs": [0.5, 0.4, 0.1]}
+{"id": "g1-5", "gold": "insufficient", "order": ["supports", "refutes", "insufficient"], "probs": [0.1, 0.2, 0.7]}
+{"id": "g1-6", "gold": "insufficient", "order": ["supports", "refutes", "insufficient"], "probs": [0.2, 0.6, 0.2]}

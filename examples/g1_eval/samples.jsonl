@@ -1,0 +1,6 @@
+{"id": "g1-1", "claim": "出生於黑龍江省的運動員身高符合籃球中鋒標準", "evidence": "身高2米13的運動員是籃球中鋒", "gold": "supports"}
+{"id": "g1-2", "claim": "該公司去年營收增長", "evidence": "公司年報顯示營收同比增長百分之二十", "gold": "supports"}
+{"id": "g1-3", "claim": "該藥物已獲批准上市", "evidence": "監管機構明確拒絕該藥物的上市申請", "gold": "refutes"}
+{"id": "g1-4", "claim": "比賽因雨延期", "evidence": "賽事如期在晴天舉行", "gold": "refutes"}
+{"id": "g1-5", "claim": "該城市人口超過千萬", "evidence": "該城市以製造業聞名", "gold": "insufficient"}
+{"id": "g1-6", "claim": "該論文被高頻引用", "evidence": "作者任職於某大學", "gold": "insufficient"}

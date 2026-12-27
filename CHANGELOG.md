@@ -1,3 +1,6 @@
+## 0.5.95
+- New packaged tool `yuejian_tools.g1_eval`: 3-class evidence-relation evaluation straight from a probability dump (rows {id,gold,order,probs}) -> accuracy / macro-F1 / per-class P-R-F1 / 3x3 confusion / bootstrap 95% CI (B=2000, seeded, deterministic) / optional confidence gate (coverage, precision-on-covered) / optional claim contamination overlap gate (exact-dup and near-dup>=0.9 by char-3gram Jaccard). Pure stdlib, offline; `--selftest` deterministic, `--demo` example in `examples/g1_eval/`. 6 tests. Implements the research G1 natural-tristate evaluation protocol (R_G1_PROTOCOL) as a reusable workbench plugin.
+
 ## 0.5.94
 - New packaged tool `yuejian_tools.local_checkpoint_backend`: adapt a LOCAL HuggingFace sequence-classification checkpoint into workbench prediction JSONL ({id,status,relation,evidence_ids,spans}). Offline `--selftest`/`--demo` (keyword heuristic, no torch) prove the I/O contract and run in CI; `--ckpt` real mode (torch+transformers, GPU) is documented and validated on the server (R_REAL_CKPT: g25s4500_s17 single-seed 20-row slice -> macro_f1 .8611). Adds example `examples/local_checkpoint/` + 4 tests.
 

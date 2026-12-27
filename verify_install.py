@@ -273,7 +273,41 @@ def main():
     if not pcd_ok:
         result["error"] = "per_class_diag_cli_failed"; result["stderr"] = pcd.stderr[-1500:]; print(json.dumps(result, ensure_ascii=False)); return 1
 
-    # 14) api_backend from the installed copy: OpenAI-compatible adapter renders requests offline (--dry-run, no network),
+    # 14) g1_eval from the installed copy: probs dump -> 3class macro-F1/CI + gate + overlap must RUN
+    g1_rows = [{"id": "a", "gold": "supports", "order": ["supports", "refutes", "insufficient"], "probs": [0.6, 0.3, 0.1]},
+               {"id": "b", "gold": "supports", "order": ["supports", "refutes", "insufficient"], "probs": [0.2, 0.3, 0.5]},
+               {"id": "c", "gold": "refutes", "order": ["supports", "refutes", "insufficient"], "probs": [0.1, 0.7, 0.2]},
+               {"id": "d", "gold": "insufficient", "order": ["supports", "refutes", "insufficient"], "probs": [0.1, 0.2, 0.7]}]
+    g1_data = os.path.join(ext, "g1_demo.jsonl")
+    with open(g1_data, "w", encoding="utf-8") as fh:
+        for r in g1_rows:
+            fh.write(json.dumps(r) + "\n")
+    g1_samp = os.path.join(ext, "g1_samples.jsonl")
+    with open(g1_samp, "w", encoding="utf-8") as fh:
+        for r in g1_rows:
+            fh.write(json.dumps({"id": r["id"], "claim": "the claim " + r["id"]}) + "\n")
+    g1_ref = os.path.join(ext, "g1_claims_ref.jsonl")
+    with open(g1_ref, "w", encoding="utf-8") as fh:
+        for c in ["the claim a", "unrelated ref"]:
+            fh.write(json.dumps({"claim": c}) + "\n")
+    g1_out = os.path.join(ext, "g1_report.json")
+    g1 = _run([PY, "-m", "yuejian_tools.g1_eval", "--data", g1_data, "--samples", g1_samp,
+               "--overlap-ref", g1_ref, "--gate", "0.6", "--out", g1_out], work, env)
+    g1_rep = None
+    if os.path.exists(g1_out):
+        with open(g1_out, encoding="utf-8") as fh:
+            g1_rep = json.load(fh)
+    g1_ok = (g1.returncode == 0 and g1_rep is not None and g1_rep.get("n") == 4
+             and g1_rep.get("accuracy") == 0.5 and (g1_rep.get("gate") or {}).get("coverage") == 0.75
+             and (g1_rep.get("overlap") or {}).get("exact_dup", 0) >= 1)
+    result["steps"]["g1_eval_cli"] = {"rc": g1.returncode, "n": (g1_rep or {}).get("n"),
+                                       "acc": (g1_rep or {}).get("accuracy"),
+                                       "gate_cov": ((g1_rep or {}).get("gate") or {}).get("coverage"),
+                                       "ok": bool(g1_ok)}
+    if not g1_ok:
+        result["error"] = "g1_eval_cli_failed"; result["stderr"] = g1.stderr[-1500:]; print(json.dumps(result, ensure_ascii=False)); return 1
+
+    # 15) api_backend from the installed copy: OpenAI-compatible adapter renders requests offline (--dry-run, no network),
     #     across zh/en/yue rows -> proves the "bring your own API model" interface ships and runs.
     api_rows = os.path.join(ext, "api_rows.jsonl")
     with open(api_rows, "w", encoding="utf-8") as fh:

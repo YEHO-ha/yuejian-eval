@@ -20,13 +20,14 @@
 | 自动校准（无标签场景开关） | `calib_auto`（仅看模型 p(supports) 判"欠支持"→护栏式抬 supports 权重；mean_p_supports<0.28 才启用；有 gold 则报前后 macroF1） |
 | 模型适配（真实 checkpoint） | `local_checkpoint_backend`（离线可安装；`--selftest`/`--demo` 内置启发式、`--ckpt` 接真实 HF 权重；产出工作台统一 preds；真权重 20 行 demo macro_f1 .8611） |
 | 论文取数 / 诊断 | `paper_tables`（结果 JSON→MD/LaTeX 表 + `--check` 防漂移）、`per_class_diag`（逐类 P/R/F1 诊断） |
+| 三分类评测 / 污染门 | `g1_eval`（probs dump→macro-F1/per-class/混淆/bootstrap 95%CI + 置信闸门 + claim 污染重叠门；`--selftest` 确定性；通往 G1 自然三分类评测协议） |
 
-共计 **111 个可执行工具模块**（tools 共 113 模块）、**1080 项单元测试**、**37 篇 docs**。全部纯离线、无外部依赖（核心路径），HTML 报告单文件内联 SVG、只含聚合数值不含原文。随包真实样例的**一键命令→实测数值→研究出处**见 `docs/REPRODUCIBLE_RESULTS.md`。
+共计 **112 个可执行工具模块**（tools 共 114 模块）、**1086 项单元测试**、**37 篇 docs**。全部纯离线、无外部依赖（核心路径），HTML 报告单文件内联 SVG、只含聚合数值不含原文。随包真实样例的**一键命令→实测数值→研究出处**见 `docs/REPRODUCIBLE_RESULTS.md`。
 
 ## 安装
 - 本地 wheel（私有包，不发布公有 PyPI）：
   ```
-  pip install yuejian_eval-0.5.94-py3-none-any.whl
+  pip install yuejian_eval-0.5.95-py3-none-any.whl
   ```
 - 或源码树直接用 `PYTHONPATH` 指向仓库根（`python -m yuejian_tools.<tool>`）。
 

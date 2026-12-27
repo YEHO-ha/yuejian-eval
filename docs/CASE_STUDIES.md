@@ -900,3 +900,15 @@ python -m yuejian_tools.local_checkpoint_backend --ckpt /path/to/hf_dir --sample
 ```
 
 > 诚实：`--selftest/--demo` 为启发式自检，**非模型能力**、无科研含义；真实指标见 `R_REAL_CKPT`（单 seed 20 行 demo）与论文 §5。工作台对"真权重/离线基线"统一口径，但不替代官方集成评测。
+
+## §45 G1 三分类评测插件：概率 dump 一键出 macro-F1/CI/闸门/污染门（`g1_eval` 0.5.95）
+
+`g1_eval` 把研究侧的 G1 自然三分类评测协议（R_G1_PROTOCOL）做成**可独立安装的工作台插件**：输入一份概率 dump（`id,gold,order,probs`），一键得到 **accuracy / macro-F1 / per-class P-R-F1 / 3×3 混淆 / bootstrap 95%CI（B=2000，seed 固定、确定性）**，并可选 **置信闸门**（coverage / precision-on-covered）与 **claim 污染重叠门**（exact-dup 与 char-3gram Jaccard≥0.9 的 near-dup 比例）。
+
+```bash
+python -m yuejian_tools.g1_eval --data probs.jsonl --samples samples.jsonl \
+  --overlap-ref cfever_claims.jsonl --gate 0.6 --out report.json
+python -m yuejian_tools.g1_eval --selftest     # 确定性自检，无需数据
+```
+
+> 诚实：`--selftest` 为合成自检，非科研指标；真实评测须用**自然标注**数据（G1，Issue#4）。示例见 `examples/g1_eval/`（合成，仅演示 I/O 与口径）。
