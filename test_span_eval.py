@@ -75,5 +75,44 @@ class SpanEvalTest(unittest.TestCase):
         self.assertIn("<svg", open(out, encoding="utf-8").read())
 
 
+class SpanEvalExportAndFaultTest(unittest.TestCase):
+    """Regression for MVP: JSON/Markdown export + friendly non-zero exit on bad input."""
+
+    def setUp(self):
+        self.d = tempfile.mkdtemp()
+
+    def _write(self, rows, name):
+        p = os.path.join(self.d, name)
+        with open(p, "w", encoding="utf-8") as fh:
+            for r in rows:
+                fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+        return p
+
+    def test_json_md_export(self):
+        g = self._write([{"id": "a", "answer": "0123456789", "gold_spans": [[2, 5]]}], "g.jsonl")
+        p = self._write([{"id": "a", "status": "completed", "spans": [{"start": 2, "end": 5}]}], "p.jsonl")
+        j = os.path.join(self.d, "m.json"); md = os.path.join(self.d, "m.md")
+        rc = se.main(["--gold", g, "--pred", p, "--json-out", j, "--md-out", md])
+        self.assertEqual(rc, 0)
+        self.assertTrue(os.path.exists(j) and os.path.exists(md))
+        self.assertEqual(json.load(open(j, encoding="utf-8"))["metrics"]["char_tp"], 3)
+
+    def test_pred_span_out_of_range_exit2(self):
+        g = self._write([{"id": "a", "answer": "0123456789", "gold_spans": [[2, 5]]}], "g.jsonl")
+        p = self._write([{"id": "a", "status": "completed", "spans": [{"start": 2, "end": 99}]}], "p.jsonl")
+        self.assertEqual(se.main(["--gold", g, "--pred", p, "--out", os.path.join(self.d, "x.html")]), 2)
+
+    def test_empty_gold_exit2(self):
+        g = os.path.join(self.d, "g.jsonl"); open(g, "w").close()
+        p = self._write([{"id": "a", "status": "completed", "spans": []}], "p.jsonl")
+        self.assertEqual(se.main(["--gold", g, "--pred", p, "--out", os.path.join(self.d, "x.html")]), 2)
+
+    def test_duplicate_pred_id_exit2(self):
+        g = self._write([{"id": "a", "answer": "ab", "gold_spans": [[0, 1]]}], "g.jsonl")
+        p = self._write([{"id": "a", "status": "completed", "spans": []},
+                         {"id": "a", "status": "completed", "spans": []}], "p.jsonl")
+        self.assertEqual(se.main(["--gold", g, "--pred", p, "--out", os.path.join(self.d, "x.html")]), 2)
+
+
 if __name__ == "__main__":
     unittest.main()
