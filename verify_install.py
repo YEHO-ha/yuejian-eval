@@ -250,6 +250,29 @@ def main():
     if not ab_ok:
         result["error"] = "ab_seeds_cli_failed"; result["stderr"] = abr.stderr[-1500:]; print(json.dumps(result, ensure_ascii=False)); return 1
 
+    # 13) per_class_diag from the installed copy: probs dump -> per-class P/R/F1 + confusion + error flows must RUN
+    pcd_data = os.path.join(ext, "pcd_demo.jsonl")
+    with open(pcd_data, "w", encoding="utf-8") as fh:
+        for r in ({"id": "a", "gold": "supports", "order": ["supports", "refutes", "insufficient"], "probs": [0.6, 0.3, 0.1]},
+                  {"id": "b", "gold": "supports", "order": ["supports", "refutes", "insufficient"], "probs": [0.2, 0.3, 0.5]},
+                  {"id": "c", "gold": "refutes", "order": ["supports", "refutes", "insufficient"], "probs": [0.1, 0.7, 0.2]},
+                  {"id": "d", "gold": "insufficient", "order": ["supports", "refutes", "insufficient"], "probs": [0.1, 0.2, 0.7]}):
+            fh.write(json.dumps(r) + "\n")
+    pcd_out = os.path.join(ext, "per_class_diag_report.json")
+    pcd = _run([PY, "-m", "yuejian_tools.per_class_diag", "--data", pcd_data, "--mode", "auto", "--out", pcd_out], work, env)
+    pcd_rep = None
+    if os.path.exists(pcd_out):
+        with open(pcd_out, encoding="utf-8") as fh:
+            pcd_rep = json.load(fh)
+    pcd_ok = (pcd.returncode == 0 and pcd_rep is not None and pcd_rep.get("mode") == "3class"
+              and pcd_rep.get("n") == 4 and pcd_rep.get("acc") == 0.75
+              and (pcd_rep.get("error_flows") or [[None]])[0][:3] == ["supports", "insufficient", 1])
+    result["steps"]["per_class_diag_cli"] = {"rc": pcd.returncode, "mode": (pcd_rep or {}).get("mode"),
+                                             "n": (pcd_rep or {}).get("n"), "acc": (pcd_rep or {}).get("acc"),
+                                             "ok": bool(pcd_ok)}
+    if not pcd_ok:
+        result["error"] = "per_class_diag_cli_failed"; result["stderr"] = pcd.stderr[-1500:]; print(json.dumps(result, ensure_ascii=False)); return 1
+
     result["ok"] = all(s.get("ok", s.get("rc") == 0) for s in result["steps"].values())
     print(json.dumps(result, ensure_ascii=False))
     shutil.rmtree(work, ignore_errors=True)
