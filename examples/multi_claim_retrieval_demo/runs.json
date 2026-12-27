@@ -1,0 +1,238 @@
+{
+  "workbench_version": "unknown",
+  "gold_token": {
+    "6.8": "D_gdp",
+    "950": "D_pop",
+    "42": "D_forest",
+    "12 percent": "D_rev",
+    "30 new": "D_stores",
+    "5,000": "D_emp",
+    "二千": "D_att",
+    "週六": "D_day",
+    "五十": "D_booth"
+  },
+  "passages": [
+    {
+      "id": "P1",
+      "lang": "zh",
+      "passage_len": 57,
+      "n_claims": 3,
+      "claims": [
+        {
+          "claim": "據統計，該市2023年生產總值同比增長6.8%。",
+          "start": 0,
+          "end": 24,
+          "retrieved": [
+            {
+              "doc_id": "D_gdp",
+              "score": 0.6154,
+              "text": "該市2023年地區生產總值同比增長6.8%。"
+            },
+            {
+              "doc_id": "D_att",
+              "score": 0.0,
+              "text": "活動參加人數大約二千人"
+            },
+            {
+              "doc_id": "D_booth",
+              "score": 0.0,
+              "text": "現場設有五十個攤位"
+            }
+          ]
+        },
+        {
+          "claim": "同時，該市常住人口約為950萬人。",
+          "start": 24,
+          "end": 41,
+          "retrieved": [
+            {
+              "doc_id": "D_pop",
+              "score": 0.5294,
+              "text": "該市常住人口約950萬人。"
+            },
+            {
+              "doc_id": "D_att",
+              "score": 0.0,
+              "text": "活動參加人數大約二千人"
+            },
+            {
+              "doc_id": "D_booth",
+              "score": 0.0,
+              "text": "現場設有五十個攤位"
+            }
+          ]
+        },
+        {
+          "claim": "此外，該市森林覆蓋率達到42%。",
+          "start": 41,
+          "end": 57,
+          "retrieved": [
+            {
+              "doc_id": "D_forest",
+              "score": 0.7857,
+              "text": "該市森林覆蓋率達到42%。"
+            },
+            {
+              "doc_id": "D_att",
+              "score": 0.0,
+              "text": "活動參加人數大約二千人"
+            },
+            {
+              "doc_id": "D_booth",
+              "score": 0.0,
+              "text": "現場設有五十個攤位"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "lang": "en",
+      "passage_len": 115,
+      "n_claims": 3,
+      "claims": [
+        {
+          "claim": "The company's revenue grew 12 percent last year.",
+          "start": 0,
+          "end": 48,
+          "retrieved": [
+            {
+              "doc_id": "D_rev",
+              "score": 0.8913,
+              "text": "company's revenue grew 12 percent last year"
+            },
+            {
+              "doc_id": "D_stores",
+              "score": 0.1385,
+              "text": "opened 30 new stores last year"
+            },
+            {
+              "doc_id": "D_hq",
+              "score": 0.1268,
+              "text": "the company is headquartered downtown"
+            }
+          ]
+        },
+        {
+          "claim": "It also opened 30 new stores.",
+          "start": 49,
+          "end": 78,
+          "retrieved": [
+            {
+              "doc_id": "D_stores",
+              "score": 0.4865,
+              "text": "opened 30 new stores last year"
+            },
+            {
+              "doc_id": "D_hq",
+              "score": 0.0167,
+              "text": "the company is headquartered downtown"
+            },
+            {
+              "doc_id": "D_rev",
+              "score": 0.0149,
+              "text": "company's revenue grew 12 percent last year"
+            }
+          ]
+        },
+        {
+          "claim": "The firm employs about 5,000 people.",
+          "start": 79,
+          "end": 115,
+          "retrieved": [
+            {
+              "doc_id": "D_emp",
+              "score": 0.9706,
+              "text": "the firm employs about 5,000 people"
+            },
+            {
+              "doc_id": "D_hq",
+              "score": 0.0303,
+              "text": "the company is headquartered downtown"
+            },
+            {
+              "doc_id": "D_rev",
+              "score": 0.0135,
+              "text": "company's revenue grew 12 percent last year"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "lang": "yue",
+      "passage_len": 36,
+      "n_claims": 3,
+      "claims": [
+        {
+          "claim": "主辦方公布，活動參加人數大約二千人。",
+          "start": 0,
+          "end": 18,
+          "retrieved": [
+            {
+              "doc_id": "D_att",
+              "score": 0.5625,
+              "text": "活動參加人數大約二千人"
+            },
+            {
+              "doc_id": "D_booth",
+              "score": 0.0,
+              "text": "現場設有五十個攤位"
+            },
+            {
+              "doc_id": "D_coast",
+              "score": 0.0,
+              "text": "該市位於沿海地區，氣候溫和濕潤。"
+            }
+          ]
+        },
+        {
+          "claim": "活動於週六舉行。",
+          "start": 18,
+          "end": 26,
+          "retrieved": [
+            {
+              "doc_id": "D_day",
+              "score": 0.8333,
+              "text": "活動於週六舉行"
+            },
+            {
+              "doc_id": "D_att",
+              "score": 0.0,
+              "text": "活動參加人數大約二千人"
+            },
+            {
+              "doc_id": "D_booth",
+              "score": 0.0,
+              "text": "現場設有五十個攤位"
+            }
+          ]
+        },
+        {
+          "claim": "現場設有五十個攤位。",
+          "start": 26,
+          "end": 36,
+          "retrieved": [
+            {
+              "doc_id": "D_booth",
+              "score": 0.875,
+              "text": "現場設有五十個攤位"
+            },
+            {
+              "doc_id": "D_att",
+              "score": 0.0,
+              "text": "活動參加人數大約二千人"
+            },
+            {
+              "doc_id": "D_coast",
+              "score": 0.0,
+              "text": "該市位於沿海地區，氣候溫和濕潤。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
