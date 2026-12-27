@@ -1,3 +1,8 @@
+## 0.5.92
+- tools: 新增 `per_class_diag`——从 per-example 概率 dump（id/gold/order/probs）计算 **per-class P/R/F1 + 混淆矩阵 + 主导误差流**（binary / 3class / auto），补 `error_decomp`（硬标签分桶误差质量）之外的「哪一类欠召回、错误流向何处」视角。源自 r686 科研误差诊断方法，模型无关、离线。
+- tests: 新增 `test_per_class_diag`（3 类数值、二分类排除 insufficient、auto 识别、CLI 写出）通过；全量单测通过；wheel 安装 + 工具 CLI 端到端通过。
+- 说明：工具不含数据/权重，仅为方法复用；粤语三态正式合格=0 不变。
+
 ## 0.5.91
 - examples: 新增 S2 数据审计工作台 `examples/data_audit_workbench`（植入 7 类已知缺陷→独立校验 7/7 全部检出；组合 audit_data.audit/conflict_report/leakage_audit→HTML 审计报告）。
 - examples: 新增 S4.2 多 claim 拆分+检索 `examples/multi_claim_retrieval_demo`（一段→多claim精确偏移→逐claim trigram 检索 top-k；3段全多claim/9/9偏移/9/9检索命中）。
