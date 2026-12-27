@@ -516,6 +516,8 @@ th{color:var(--mut);font-weight:600;position:sticky;top:0;background:var(--card)
 .scroll{max-height:420px;overflow:auto}
 .muted{color:var(--mut)}.err{color:var(--bad)}
 .flex{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.clickable{cursor:pointer}.clickable:hover{background:#1b2735}
+.detail>td{background:#0b1219;color:#c8d4df;font-size:12px;white-space:pre-wrap}
 </style></head><body>
 <header><b>🐟 YueJian Studio</b><span class="tag">local-first · 离线 · 仅本机 127.0.0.1 · 数据不上传</span>
 <span class="tag" id="ver"></span></header>
@@ -588,7 +590,8 @@ function render(r,cmp){
  if(r.task==='span'){
   const m=r.metrics;
   h+='<div class="card"><h3>Span 指标</h3><div class="grid">'+kpi(m.precision,'precision')+kpi(m.recall,'recall')+kpi(m.f1,'F1')+kpi(m.n_rows,'rows')+kpi(m.clean_false_alarm_rate,'clean 误报率')+'</div></div>';
-  h+='<div class="card"><h3>逐样本（Span 高亮）</h3><div class="scroll"><table><thead><tr><th>id</th><th>status</th><th>answer · gold/pred 高亮</th></tr></thead><tbody>'+r.gold.map(g=>{const pm=r.pred[g.id]||{};return '<tr><td>'+g.id+'</td><td>'+(pm.status||'unknown')+'</td><td>'+hl(g.answer,g.gold_spans,pm.spans)+'</td></tr>';}).join('')+'</tbody></table></div></div>';
+  h+='<div class="card"><h3>逐样本（Span 高亮）</h3><div class="scroll"><table><thead><tr><th>id</th><th>status</th><th>answer · gold/pred 高亮</th></tr></thead><tbody>'+r.gold.map(g=>{const pm=r.pred[g.id]||{};return '<tr class="clickable" data-id="'+g.id+'" onclick="detail(this)"><td>'+g.id+'</td><td>'+(pm.status||'unknown')+'</td><td>'+hl(g.answer,g.gold_spans,pm.spans)+'</td></tr>';}).join('')+'</tbody></table></div></div>';
+  window._span={gold:r.gold,pred:r.pred};
   $('#out').innerHTML=h;return;
  }
  const m=r.metrics;
@@ -600,7 +603,21 @@ function render(r,cmp){
  $('#out').innerHTML=h; window._items=r.items;
 }
 function fmt(v){return v==null?'N/A':(+v).toFixed(4);}
-function row(it){const ok=it.relation_ok;const b=it.status!=='completed'?'<span class="badge b-warn">'+it.status+'</span>':(ok?'<span class="badge b-ok">✓</span>':'<span class="badge b-bad">✗</span>');const txt=((it.question||'')+' '+(it.answer||'')).slice(0,80);return '<tr data-err="'+(it.status!=='completed'||ok===false?1:0)+'"><td>'+it.id+'</td><td>'+it.status+'</td><td>'+it.reference+'</td><td>'+(it.prediction||'')+'</td><td>'+b+'</td><td>'+(it.outcome||'')+'</td><td class="muted">'+esc(txt)+'</td></tr>';}
+function row(it){const ok=it.relation_ok;const b=it.status!=='completed'?'<span class="badge b-warn">'+it.status+'</span>':(ok?'<span class="badge b-ok">✓</span>':'<span class="badge b-bad">✗</span>');const txt=((it.question||'')+' '+(it.answer||'')).slice(0,80);return '<tr class="clickable" data-id="'+it.id+'" data-err="'+(it.status!=='completed'||ok===false?1:0)+'" onclick="detail(this)"><td>'+it.id+'</td><td>'+it.status+'</td><td>'+it.reference+'</td><td>'+(it.prediction||'')+'</td><td>'+b+'</td><td>'+(it.outcome||'')+'</td><td class="muted">'+esc(txt)+'</td></tr>';}
+function detail(tr){
+ const id=tr.getAttribute('data-id');const nx=tr.nextElementSibling;
+ if(nx&&nx.classList&&nx.classList.contains('detail')){nx.remove();return;}
+ let h='';
+ const it=(window._items||[]).find(x=>String(x.id)===String(id));
+ const sp=window._span;
+ if(it){
+  h='<td colspan="7"><b>'+esc(String(it.id))+'</b> · status='+esc(it.status||'')+' · gold='+esc(it.reference||'')+' · pred='+esc(it.prediction||'')+' · relation_ok='+it.relation_ok+'<br>Q: '+esc(it.question||'')+'<br>A: '+esc(it.answer||'')+'</td>';
+ }else if(sp){
+  const g=(sp.gold||[]).find(x=>String(x.id)===String(id));const p=(sp.pred||{})[id]||{};
+  h='<td colspan="3"><b>'+esc(String(id))+'</b> · status='+esc(p.status||'')+'<br>answer: '+esc(g&&g.answer||'')+'<br>gold_spans: '+JSON.stringify(g&&g.gold_spans)+'<br>pred_spans: '+JSON.stringify(p.spans)+'</td>';
+ }else{h='<td colspan="7">id='+esc(String(id))+'</td>';}
+ const dr=document.createElement('tr');dr.className='detail';dr.innerHTML=h;tr.parentNode.insertBefore(dr,tr.nextSibling);
+}
 function esc(s){return (s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
 function buckets(reg){return '<table style="margin-top:8px"><tbody>'+['保持正确','修复','退化','持续错误','未完成','预测变化','预测不变'].filter(k=>reg[k]).map(k=>'<tr><td>'+k+'</td><td>'+(reg[k]||0)+'</td></tr>').join('')+'</tbody></table>';}
 function hl(ans,gold,pred){ans=ans||'';let marks=[];(gold||[]).forEach(s=>marks.push([s[0],s[1],'#2ea86b'])); (pred||[]).forEach(s=>marks.push([s.start,s.end,'#d98a2b']));marks.sort((a,b)=>a[0]-b[0]);let out='',pos=0;for(const[m0,m1,c]of marks){if(m0<pos)continue;out+=esc(ans.slice(pos,m0))+'<span class="hl" style="background:'+c+'33;color:#fff">'+esc(ans.slice(m0,m1))+'</span>';pos=m1;}out+=esc(ans.slice(pos));return out;}
@@ -614,7 +631,8 @@ if(location.search.indexOf('selftest')>=0){(async()=>{try{
  const m=(ST.lastPayload&&ST.lastPayload.metrics)||{};
  const rows=document.querySelectorAll('#out table tbody tr').length;
  const hl=document.querySelectorAll('#out .hl').length;
- document.getElementById('selftest').textContent='SELFTEST '+JSON.stringify({ok:!!ST.lastPayload,task:ST.task,f1:m.f1,n_rows:m.n_rows,rows,hl});
+ let dlen=0;try{const first=(window._items&&window._items[0])||(window._span&&window._span.gold[0])||{id:'x'};const fake={getAttribute:()=>String(first.id),nextElementSibling:null,parentNode:{insertBefore:(dr)=>{window.__d=dr.innerHTML;}}};detail(fake);dlen=(window.__d||'').length;}catch(e){}
+ document.getElementById('selftest').textContent='SELFTEST '+JSON.stringify({ok:!!ST.lastPayload,task:ST.task,f1:m.f1,n_rows:m.n_rows,rows,hl,detail:dlen});
 }catch(e){document.getElementById('selftest').textContent='SELFTEST_ERR '+(e&&e.message||e);}})();}
 </script></body></html>'''
 

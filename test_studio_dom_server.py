@@ -52,6 +52,7 @@ class StudioDomServerTest(unittest.TestCase):
         self.assertEqual(d["task"], "span")
         self.assertGreater(d["rows"], 30)     # 30 gold + header row
         self.assertGreater(d["hl"], 0)        # span highlights actually rendered
+        self.assertGreater(d.get("detail", 0), 0)  # per-sample detail drawer content generated
         self.assertAlmostEqual(d["f1"], 0.8676, places=3)
 
 
