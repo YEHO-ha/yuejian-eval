@@ -403,8 +403,21 @@ class Handler(BaseHTTPRequestHandler):
         elif self.path == "/api/health":
             self._json(200, {"ok": True, "app": "yuejian-studio", "version": VERSION,
                              "engine": "yuejian_eval", "bind": "127.0.0.1"})
+        elif self.path == "/api/demo":
+            self._json(200, self._demo())
         else:
             self._json(404, {"ok": False, "error": "not found"})
+
+    def _demo(self):
+        d = os.path.join(_ROOT, "tools", "data", "span_w02")
+        try:
+            with open(os.path.join(d, "spans_w02_samples.jsonl"), encoding="utf-8") as f:
+                s = f.read()
+            with open(os.path.join(d, "w02_h0_preds.jsonl"), encoding="utf-8") as f:
+                p = f.read()
+            return {"ok": True, "task": "span", "samples_text": s, "preds_text": p}
+        except OSError as exc:
+            return {"ok": False, "error": "demo data unavailable: %s" % exc}
 
     def do_POST(self):
         length = int(self.headers.get("Content-Length", 0) or 0)
@@ -531,6 +544,7 @@ th{color:var(--mut);font-weight:600;position:sticky;top:0;background:var(--card)
    <span id="runMsg" class="muted"></span></div>
  </div>
  <div id="out"></div>
+ <div id="selftest" style="display:none"></div>
 </main>
 <script>
 const $=s=>document.querySelector(s);
@@ -593,6 +607,15 @@ function hl(ans,gold,pred){ans=ans||'';let marks=[];(gold||[]).forEach(s=>marks.
 function filt(){const q=($('#q').value||'').toLowerCase();const oe=$('#onlyErr').checked;[...document.querySelectorAll('#tbl tbody tr')].forEach(tr=>{const t=tr.textContent.toLowerCase();tr.style.display=((!q||t.includes(q))&&(!oe||tr.dataset.err==='1'))?'':'none';});}
 async function exp(fmt2){const r=await post('/api/export',{payload:ST.lastPayload,fmt:fmt2,title:'YueJian Studio report',samples_text:ST.s,preds_text:ST.p,baseline_text:ST.b,task:ST.task,mapping:ST.map});if(!r.ok){alert(r.error);return;}const blob=new Blob([r.content],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=r.filename;a.click();}
 $('#btnInspect').onclick=inspect;$('#btnRun').onclick=()=>run(false);$('#btnCompare').onclick=()=>run(true);
+if(location.search.indexOf('selftest')>=0){(async()=>{try{
+ const d=await (await fetch('/api/demo')).json();
+ ST.s=d.samples_text;ST.p=d.preds_text;ST.task=d.task;document.querySelector('#task').value=d.task;
+ await run(false);
+ const m=(ST.lastPayload&&ST.lastPayload.metrics)||{};
+ const rows=document.querySelectorAll('#out table tbody tr').length;
+ const hl=document.querySelectorAll('#out .hl').length;
+ document.getElementById('selftest').textContent='SELFTEST '+JSON.stringify({ok:!!ST.lastPayload,task:ST.task,f1:m.f1,n_rows:m.n_rows,rows,hl});
+}catch(e){document.getElementById('selftest').textContent='SELFTEST_ERR '+(e&&e.message||e);}})();}
 </script></body></html>'''
 
 
