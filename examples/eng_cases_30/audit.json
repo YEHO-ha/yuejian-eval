@@ -1,0 +1,25 @@
+{
+  "n": 30,
+  "parse_errors": 0,
+  "duplicate_ids": [],
+  "duplicate_id_count": 0,
+  "missing": {
+    "id": 0,
+    "claim": 0,
+    "evidence": 2
+  },
+  "label_counts": {
+    "supports": 6,
+    "refutes": 19,
+    "insufficient": 5
+  },
+  "imbalanced": false,
+  "text_len": {
+    "min": 0,
+    "max": 188,
+    "mean": 31.1,
+    "median": 23.0
+  },
+  "near_duplicate_groups": 0,
+  "verdict": "2 missing_evidence"
+}

@@ -1,0 +1,516 @@
+{
+  "model_version": "SYNTHETIC-DEMO (FakeAdapter; NOT a real model; workflow-only)",
+  "workbench_version": "0.5.90",
+  "n_cases": 30,
+  "status_counts": {
+    "ok": 24,
+    "abstain": 2,
+    "rejected_span": 2,
+    "rejected_illegal": 1,
+    "failed_backend": 1
+  },
+  "succeeded": 26,
+  "failed": 4,
+  "demo_accuracy_on_ok": 1.0,
+  "lang_counts": {
+    "zh": 15,
+    "en": 9,
+    "yue": 6
+  },
+  "category_counts": {
+    "clean_supports": 4,
+    "refutes_span": 4,
+    "insufficient": 3,
+    "no_retrieval": 2,
+    "multi_claim": 2,
+    "negation": 2,
+    "conditional": 2,
+    "time": 2,
+    "quantity": 2,
+    "attribution": 2,
+    "long_truncation": 1,
+    "unknown_span": 2,
+    "illegal_output": 1,
+    "backend_failure": 1
+  },
+  "required_categories_present": true,
+  "results": [
+    {
+      "id": "zh01",
+      "lang": "zh",
+      "category": "clean_supports",
+      "claim": "该公司2023年营收同比增长15%。",
+      "evidence_len": 28,
+      "gold_demo": "supports",
+      "status": "ok",
+      "relation": "supports",
+      "conf": 0.87,
+      "span": null,
+      "span_text": null,
+      "reason": null
+    },
+    {
+      "id": "en01",
+      "lang": "en",
+      "category": "clean_supports",
+      "claim": "The policy reduced unemployment by 2 points.",
+      "evidence_len": 79,
+      "gold_demo": "supports",
+      "status": "ok",
+      "relation": "supports",
+      "conf": 0.87,
+      "span": null,
+      "span_text": null,
+      "reason": null
+    },
+    {
+      "id": "yue01",
+      "lang": "yue",
+      "category": "clean_supports",
+      "claim": "呢間公司嘅營業額升咗一成。",
+      "evidence_len": 20,
+      "gold_demo": "supports",
+      "status": "ok",
+      "relation": "supports",
+      "conf": 0.87,
+      "span": null,
+      "span_text": null,
+      "reason": null
+    },
+    {
+      "id": "zh02",
+      "lang": "zh",
+      "category": "clean_supports",
+      "claim": "该产品通过了国家安全认证。",
+      "evidence_len": 22,
+      "gold_demo": "supports",
+      "status": "ok",
+      "relation": "supports",
+      "conf": 0.87,
+      "span": null,
+      "span_text": null,
+      "reason": null
+    },
+    {
+      "id": "zh03",
+      "lang": "zh",
+      "category": "refutes_span",
+      "claim": "该桥全长10公里。",
+      "evidence_len": 27,
+      "gold_demo": "refutes",
+      "status": "ok",
+      "relation": "refutes",
+      "conf": 0.88,
+      "span": [
+        11,
+        17
+      ],
+      "span_text": "约6.8公里",
+      "reason": null
+    },
+    {
+      "id": "yue02",
+      "lang": "yue",
+      "category": "refutes_span",
+      "claim": "呢款藥可以完全治好糖尿病。",
+      "evidence_len": 22,
+      "gold_demo": "refutes",
+      "status": "ok",
+      "relation": "refutes",
+      "conf": 0.88,
+      "span": [
+        14,
+        21
+      ],
+      "span_text": "未有治好嘅證據",
+      "reason": null
+    },
+    {
+      "id": "en02",
+      "lang": "en",
+      "category": "refutes_span",
+      "claim": "The study proves the drug cures all patients.",
+      "evidence_len": 89,
+      "gold_demo": "refutes",
+      "status": "ok",
+      "relation": "refutes",
+      "conf": 0.88,
+      "span": [
+        67,
+        88
+      ],
+      "span_text": "no evidence of a cure",
+      "reason": null
+    },
+    {
+      "id": "zh04",
+      "lang": "zh",
+      "category": "refutes_span",
+      "claim": "发布会于下午3点开始。",
+      "evidence_len": 26,
+      "gold_demo": "refutes",
+      "status": "ok",
+      "relation": "refutes",
+      "conf": 0.88,
+      "span": [
+        12,
+        16
+      ],
+      "span_text": "下午5点",
+      "reason": null
+    },
+    {
+      "id": "zh05",
+      "lang": "zh",
+      "category": "insufficient",
+      "claim": "该项目明年将盈利。",
+      "evidence_len": 15,
+      "gold_demo": "insufficient",
+      "status": "ok",
+      "relation": "insufficient",
+      "conf": 0.88,
+      "span": null,
+      "span_text": null,
+      "reason": null
+    },
+    {
+      "id": "yue03",
+      "lang": "yue",
+      "category": "insufficient",
+      "claim": "呢個建議會令成本下降。",
+      "evidence_len": 15,
+      "gold_demo": "insufficient",
+      "status": "ok",
+      "relation": "insufficient",
+      "conf": 0.88,
+      "span": null,
+      "span_text": null,
+      "reason": null
+    },
+    {
+      "id": "en03",
+      "lang": "en",
+      "category": "insufficient",
+      "claim": "The merger will create 5000 jobs.",
+      "evidence_len": 46,
+      "gold_demo": "insufficient",
+      "status": "ok",
+      "relation": "insufficient",
+      "conf": 0.88,
+      "span": null,
+      "span_text": null,
+      "reason": null
+    },
+    {
+      "id": "zh06",
+      "lang": "zh",
+      "category": "no_retrieval",
+      "claim": "该事件涉及金额巨大。",
+      "evidence_len": 0,
+      "gold_demo": "insufficient",
+      "status": "abstain",
+      "relation": "supports",
+      "conf": 0.34,
+      "span": null,
+      "span_text": null,
+      "reason": "confidence 0.34 < 0.5 -> human review"
+    },
+    {
+      "id": "en04",
+      "lang": "en",
+      "category": "no_retrieval",
+      "claim": "The incident caused major damage.",
+      "evidence_len": 0,
+      "gold_demo": "insufficient",
+      "status": "abstain",
+      "relation": "supports",
+      "conf": 0.34,
+      "span": null,
+      "span_text": null,
+      "reason": "confidence 0.34 < 0.5 -> human review"
+    },
+    {
+      "id": "zh07",
+      "lang": "zh",
+      "category": "multi_claim",
+      "claim": "该公司既裁员又降薪。",
+      "evidence_len": 19,
+      "gold_demo": "refutes",
+      "status": "ok",
+      "relation": "refutes",
+      "conf": 0.88,
+      "span": [
+        11,
+        18
+      ],
+      "span_text": "未提及薪酬调整",
+      "reason": null
+    },
+    {
+      "id": "yue04",
+      "lang": "yue",
+      "category": "multi_claim",
+      "claim": "呢個計劃既加價又減班。",
+      "evidence_len": 14,
+      "gold_demo": "refutes",
+      "status": "ok",
+      "relation": "refutes",
+      "conf": 0.88,
+      "span": [
+        8,
+        13
+      ],
+      "span_text": "冇提到減班",
+      "reason": null
+    },
+    {
+      "id": "zh08",
+      "lang": "zh",
+      "category": "negation",
+      "claim": "该药物不会引起嗜睡。",
+      "evidence_len": 24,
+      "gold_demo": "refutes",
+      "status": "ok",
+      "relation": "refutes",
+      "conf": 0.88,
+      "span": [
+        9,
+        15
+      ],
+      "span_text": "可能引起嗜睡",
+      "reason": null
+    },
+    {
+      "id": "en05",
+      "lang": "en",
+      "category": "negation",
+      "claim": "The device does not require a license.",
+      "evidence_len": 54,
+      "gold_demo": "refutes",
+      "status": "ok",
+      "relation": "refutes",
+      "conf": 0.88,
+      "span": [
+        18,
+        39
+      ],
+      "span_text": "a license is required",
+      "reason": null
+    },
+    {
+      "id": "zh09",
+      "lang": "zh",
+      "category": "conditional",
+      "claim": "下雨时活动一定取消。",
+      "evidence_len": 26,
+      "gold_demo": "refutes",
+      "status": "ok",
+      "relation": "refutes",
+      "conf": 0.88,
+      "span": [
+        5,
+        18
+      ],
+      "span_text": "仅在暴雨预警时活动才会取消",
+      "reason": null
+    },
+    {
+      "id": "yue05",
+      "lang": "yue",
+      "category": "conditional",
+      "claim": "有飛就一定可以入場。",
+      "evidence_len": 24,
+      "gold_demo": "refutes",
+      "status": "ok",
+      "relation": "refutes",
+      "conf": 0.88,
+      "span": [
+        5,
+        16
+      ],
+      "span_text": "要持有效門票先可以入場",
+      "reason": null
+    },
+    {
+      "id": "zh10",
+      "lang": "zh",
+      "category": "time",
+      "claim": "合同2022年到期。",
+      "evidence_len": 22,
+      "gold_demo": "refutes",
+      "status": "ok",
+      "relation": "refutes",
+      "conf": 0.88,
+      "span": [
+        11,
+        21
+      ],
+      "span_text": "2024年12月到期",
+      "reason": null
+    },
+    {
+      "id": "en06",
+      "lang": "en",
+      "category": "time",
+      "claim": "The law took effect in 2019.",
+      "evidence_len": 41,
+      "gold_demo": "refutes",
+      "status": "ok",
+      "relation": "refutes",
+      "conf": 0.88,
+      "span": [
+        33,
+        40
+      ],
+      "span_text": "in 2021",
+      "reason": null
+    },
+    {
+      "id": "zh11",
+      "lang": "zh",
+      "category": "quantity",
+      "claim": "参会人数超过一万人。",
+      "evidence_len": 17,
+      "gold_demo": "refutes",
+      "status": "ok",
+      "relation": "refutes",
+      "conf": 0.88,
+      "span": [
+        12,
+        16
+      ],
+      "span_text": "约三千人",
+      "reason": null
+    },
+    {
+      "id": "yue06",
+      "lang": "yue",
+      "category": "quantity",
+      "claim": "現場有成萬人。",
+      "evidence_len": 12,
+      "gold_demo": "refutes",
+      "status": "ok",
+      "relation": "refutes",
+      "conf": 0.88,
+      "span": [
+        6,
+        11
+      ],
+      "span_text": "大約二千人",
+      "reason": null
+    },
+    {
+      "id": "zh12",
+      "lang": "zh",
+      "category": "attribution",
+      "claim": "该论文由张教授团队发表。",
+      "evidence_len": 21,
+      "gold_demo": "refutes",
+      "status": "ok",
+      "relation": "refutes",
+      "conf": 0.88,
+      "span": [
+        15,
+        20
+      ],
+      "span_text": "李教授团队",
+      "reason": null
+    },
+    {
+      "id": "en07",
+      "lang": "en",
+      "category": "attribution",
+      "claim": "The report was authored by Dr. Smith.",
+      "evidence_len": 46,
+      "gold_demo": "refutes",
+      "status": "ok",
+      "relation": "refutes",
+      "conf": 0.88,
+      "span": [
+        17,
+        26
+      ],
+      "span_text": "Dr. Jones",
+      "reason": null
+    },
+    {
+      "id": "zh13",
+      "lang": "zh",
+      "category": "long_truncation",
+      "claim": "该方案涵盖全部五项措施。",
+      "evidence_len": 188,
+      "gold_demo": "refutes",
+      "status": "ok",
+      "relation": "refutes",
+      "conf": 0.88,
+      "span": [
+        170,
+        178
+      ],
+      "span_text": "仅涵盖前两项措施",
+      "reason": null
+    },
+    {
+      "id": "zh14",
+      "lang": "zh",
+      "category": "unknown_span",
+      "claim": "该路限速60公里。",
+      "evidence_len": 14,
+      "gold_demo": "refutes",
+      "status": "rejected_span",
+      "relation": "refutes",
+      "conf": 0.88,
+      "span": [
+        11,
+        23
+      ],
+      "span_text": "40公里",
+      "reason": "span [11,23] out of range/mismatch (got '公里。')"
+    },
+    {
+      "id": "en08",
+      "lang": "en",
+      "category": "unknown_span",
+      "claim": "The speed limit is 60 mph.",
+      "evidence_len": 35,
+      "gold_demo": "refutes",
+      "status": "rejected_span",
+      "relation": "refutes",
+      "conf": 0.88,
+      "span": [
+        32,
+        46
+      ],
+      "span_text": "40 mph",
+      "reason": "span [32,46] out of range/mismatch (got 'ph.')"
+    },
+    {
+      "id": "zh15",
+      "lang": "zh",
+      "category": "illegal_output",
+      "claim": "该批次合格。",
+      "evidence_len": 14,
+      "gold_demo": "supports",
+      "status": "rejected_illegal",
+      "relation": null,
+      "conf": null,
+      "span": null,
+      "span_text": null,
+      "reason": "probs must be length-3 list"
+    },
+    {
+      "id": "en09",
+      "lang": "en",
+      "category": "backend_failure",
+      "claim": "The system is online.",
+      "evidence_len": 39,
+      "gold_demo": "supports",
+      "status": "failed_backend",
+      "relation": null,
+      "conf": null,
+      "span": null,
+      "span_text": null,
+      "reason": "adapter raised: upstream returned HTTP 502"
+    }
+  ]
+}
