@@ -18,10 +18,13 @@ import csv
 import io
 import json
 import os
+import shutil
 import sys
 import tempfile
 import threading
+import uuid
 import webbrowser
+from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
@@ -381,6 +384,48 @@ def export_html(body, title):
             pass
 
 
+# ---------------------------------------------------------------- local project store (datasets + run history)
+def _data_root():
+    """Return a writable, persistent Studio data directory (first writable candidate)."""
+    cands = []
+    if os.environ.get("YJ_STUDIO_HOME"):
+        cands.append(os.environ["YJ_STUDIO_HOME"])
+    cands.append(os.path.join(os.getcwd(), ".yuejian_studio"))
+    cands.append(os.path.join(os.path.expanduser("~"), ".yuejian_studio"))
+    cands.append(os.path.join(tempfile.gettempdir(), ".yuejian_studio"))
+    for c in cands:
+        try:
+            os.makedirs(c, exist_ok=True)
+            probe = os.path.join(c, ".w")
+            with open(probe, "w", encoding="utf-8") as f:
+                f.write("ok")
+            os.remove(probe)
+            return c
+        except OSError:
+            continue
+    raise RuntimeError("no writable Studio data directory")
+
+
+def _now():
+    return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+
+def _load_index(root):
+    p = os.path.join(root, "index.json")
+    if os.path.exists(p):
+        try:
+            with open(p, encoding="utf-8-sig") as f:
+                return json.load(f)
+        except (OSError, ValueError):
+            pass
+    return {"datasets": [], "runs": []}
+
+
+def _save_index(root, idx):
+    with open(os.path.join(root, "index.json"), "w", encoding="utf-8", newline="\n") as f:
+        json.dump(idx, f, ensure_ascii=False, indent=1)
+
+
 # ---------------------------------------------------------------- HTTP layer
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
@@ -405,6 +450,8 @@ class Handler(BaseHTTPRequestHandler):
                              "engine": "yuejian_eval", "bind": "127.0.0.1"})
         elif self.path == "/api/demo":
             self._json(200, self._demo())
+        elif self.path == "/api/store":
+            self._json(200, self._store_list())
         else:
             self._json(404, {"ok": False, "error": "not found"})
 
@@ -433,6 +480,15 @@ class Handler(BaseHTTPRequestHandler):
                 return self._api_run(body)
             if self.path == "/api/export":
                 return self._api_export(body)
+            if self.path == "/api/dataset_save":
+                return self._json(200, self._dataset_save(body))
+            if self.path == "/api/dataset_load":
+                return self._json(200, self._dataset_load(body))
+            if self.path == "/api/dataset_delete":
+                return self._json(200, self._dataset_delete(body))
+            if self.path == "/api/history_clear":
+                root = _data_root(); idx = _load_index(root); idx["runs"] = []; _save_index(root, idx)
+                return self._json(200, {"ok": True})
             return self._json(404, {"ok": False, "error": "not found"})
         except ValueError as exc:
             return self._json(200, {"ok": False, "error": str(exc)})
@@ -460,12 +516,91 @@ class Handler(BaseHTTPRequestHandler):
         mapping = body.get("mapping")
         task = body.get("task") or task_guess(s_rows, p_rows)
         if task == "span":
-            return self._json(200, run_span(s_rows, p_rows, mapping))
-        if not p_rows:
+            res = run_span(s_rows, p_rows, mapping)
+        elif not p_rows:
             return self._json(200, {"ok": False, "error": "classification needs a predictions file"})
-        if not mapping:
-            mapping = auto_map(s_rows, p_rows)
-        return self._json(200, run_classification(s_rows, p_rows, base_rows, mapping))
+        else:
+            if not mapping:
+                mapping = auto_map(s_rows, p_rows)
+            res = run_classification(s_rows, p_rows, base_rows, mapping)
+        if res.get("ok") and body.get("record"):
+            self._record_run(body, res)
+        return self._json(200, res)
+
+    # ---- local project store (datasets + run history) ----
+    def _store_list(self):
+        root = _data_root(); idx = _load_index(root)
+        return {"ok": True, "datasets": idx.get("datasets", []), "runs": idx.get("runs", [])}
+
+    def _dataset_save(self, body):
+        name = (body.get("name") or "").strip() or ("dataset " + _now())
+        s = body.get("samples_text", "") or ""
+        if not s.strip():
+            return {"ok": False, "error": "samples data is empty; import files first"}
+        root = _data_root(); idx = _load_index(root)
+        did = "ds_" + uuid.uuid4().hex[:10]
+        ddir = os.path.join(root, "datasets", did)
+        os.makedirs(ddir, exist_ok=True)
+        with open(os.path.join(ddir, "samples.jsonl"), "w", encoding="utf-8", newline="\n") as f:
+            f.write(s)
+        p = body.get("preds_text", "") or ""
+        if p.strip():
+            with open(os.path.join(ddir, "preds.jsonl"), "w", encoding="utf-8", newline="\n") as f:
+                f.write(p)
+        b = body.get("baseline_text", "") or ""
+        if b.strip():
+            with open(os.path.join(ddir, "baseline.jsonl"), "w", encoding="utf-8", newline="\n") as f:
+                f.write(b)
+        meta = {"id": did, "name": name, "task": body.get("task") or "classification",
+                "created": _now(), "has_preds": bool(p.strip()), "has_baseline": bool(b.strip())}
+        idx.setdefault("datasets", []).insert(0, meta)
+        _save_index(root, idx)
+        return {"ok": True, "id": did, "dataset": meta}
+
+    def _dataset_load(self, body):
+        did = body.get("id")
+        root = _data_root(); idx = _load_index(root)
+        meta = next((d for d in idx.get("datasets", []) if d["id"] == did), None)
+        if not meta:
+            return {"ok": False, "error": "dataset not found: %r" % did}
+        ddir = os.path.join(root, "datasets", did)
+
+        def rd(n):
+            pth = os.path.join(ddir, n)
+            if os.path.exists(pth):
+                with open(pth, encoding="utf-8-sig") as f:
+                    return f.read()
+            return ""
+        return {"ok": True, "task": meta["task"], "name": meta["name"],
+                "samples_text": rd("samples.jsonl"), "preds_text": rd("preds.jsonl"),
+                "baseline_text": rd("baseline.jsonl")}
+
+    def _dataset_delete(self, body):
+        did = body.get("id")
+        root = _data_root(); idx = _load_index(root)
+        before = len(idx.get("datasets", []))
+        idx["datasets"] = [d for d in idx.get("datasets", []) if d["id"] != did]
+        if len(idx["datasets"]) == before:
+            return {"ok": False, "error": "dataset not found: %r" % did}
+        _save_index(root, idx)
+        shutil.rmtree(os.path.join(root, "datasets", did), ignore_errors=True)
+        return {"ok": True}
+
+    def _record_run(self, body, res):
+        try:
+            root = _data_root(); idx = _load_index(root)
+            m = res.get("metrics", {}) or {}
+            if res.get("task") == "span":
+                summ = {k: m.get(k) for k in ("f1", "precision", "recall")}
+            else:
+                summ = {k: m.get(k) for k in ("macro_f1", "accuracy")}
+            run = {"ts": _now(), "task": res.get("task"), "n_samples": res.get("n_samples"),
+                   "dataset_id": body.get("dataset_id") or None, "metrics": summ}
+            idx.setdefault("runs", []).insert(0, run)
+            idx["runs"] = idx["runs"][:100]
+            _save_index(root, idx)
+        except OSError:
+            pass
 
     def _api_export(self, body):
         fmt = body.get("fmt", "json")
@@ -546,6 +681,7 @@ th{color:var(--mut);font-weight:600;position:sticky;top:0;background:var(--card)
    <span id="runMsg" class="muted"></span></div>
  </div>
  <div id="out"></div>
+ <div class="card" id="store"><h3>📚 数据集 & 历史（本地保存，离线）</h3><span class="muted">加载中…</span></div>
  <div id="selftest" style="display:none"></div>
 </main>
 <script>
@@ -554,9 +690,10 @@ let ST={s:'',p:'',b:'',map:null,task:'classification',lastPayload:null};
 async function post(url,body){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});return await r.json();}
 function readFile(inp){return new Promise(res=>{const f=inp.files[0];if(!f)return res('');const rd=new FileReader();rd.onload=()=>res(rd.result);rd.readAsText(f,'utf-8');});}
 fetch('/api/health').then(r=>r.json()).then(h=>{$('#ver').textContent='v'+h.version;});
-async function inspect(){
- ST.s=await readFile($('#fs'));ST.p=await readFile($('#fp'));ST.b=await readFile($('#fb'));
- ST.task=$('#task').value;
+loadStore();
+async function inspect(){ST.s=await readFile($('#fs'));ST.p=await readFile($('#fp'));ST.b=await readFile($('#fb'));await inspectText();}
+async function inspectText(){
+ ST.task=$('#task').value||ST.task;
  const r=await post('/api/inspect',{samples_text:ST.s,preds_text:ST.p});
  if(!r.ok){$('#insMsg').innerHTML='<span class="err">'+r.error+'</span>';return;}
  ST.task=r.task; $('#task').value=r.task;
@@ -577,12 +714,12 @@ function buildMap(am,sc,pc){
 function curMap(){return{samples:{s_id:$('#m_sid').value,s_question:$('#m_q').value,s_answer:$('#m_a').value,s_gold:$('#m_g').value,s_evidence:$('#m_e').value,s_lang:$('#m_l').value,s_group:$('#m_gr').value},preds:{p_id:$('#m_pid')?$('#m_pid').value:'',p_label:$('#m_pl')?$('#m_pl').value:'',p_status:$('#m_ps')?$('#m_ps').value:''}};}
 async function run(cmp){
  ST.map=curMap();$('#runMsg').textContent='运行中…';
- const body={samples_text:ST.s,preds_text:ST.p,task:ST.task,mapping:ST.map};
+ const body={samples_text:ST.s,preds_text:ST.p,task:ST.task,mapping:ST.map,record:true,dataset_id:window._curDs||null};
  if(cmp&&ST.b)body.baseline_text=ST.b;
  const r=await post('/api/run',body);
  if(!r.ok){$('#runMsg').innerHTML='<span class="err">'+r.error+'</span>';return;}
  $('#runMsg').textContent='完成 · '+r.n_samples+' 样本';ST.lastPayload=r;
- render(r,cmp);
+ render(r,cmp); if(typeof loadStore==='function')loadStore();
 }
 function kpi(v,l){return '<div class="kpi"><div class="v">'+(v==null?'N/A':v)+'</div><div class="l">'+l+'</div></div>';}
 function render(r,cmp){
@@ -623,6 +760,21 @@ function buckets(reg){return '<table style="margin-top:8px"><tbody>'+['保持正
 function hl(ans,gold,pred){ans=ans||'';let marks=[];(gold||[]).forEach(s=>marks.push([s[0],s[1],'#2ea86b'])); (pred||[]).forEach(s=>marks.push([s.start,s.end,'#d98a2b']));marks.sort((a,b)=>a[0]-b[0]);let out='',pos=0;for(const[m0,m1,c]of marks){if(m0<pos)continue;out+=esc(ans.slice(pos,m0))+'<span class="hl" style="background:'+c+'33;color:#fff">'+esc(ans.slice(m0,m1))+'</span>';pos=m1;}out+=esc(ans.slice(pos));return out;}
 function filt(){const q=($('#q').value||'').toLowerCase();const oe=$('#onlyErr').checked;[...document.querySelectorAll('#tbl tbody tr')].forEach(tr=>{const t=tr.textContent.toLowerCase();tr.style.display=((!q||t.includes(q))&&(!oe||tr.dataset.err==='1'))?'':'none';});}
 async function exp(fmt2){const r=await post('/api/export',{payload:ST.lastPayload,fmt:fmt2,title:'YueJian Studio report',samples_text:ST.s,preds_text:ST.p,baseline_text:ST.b,task:ST.task,mapping:ST.map});if(!r.ok){alert(r.error);return;}const blob=new Blob([r.content],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=r.filename;a.click();}
+async function loadStore(){try{const s=await (await fetch('/api/store')).json();if(s.ok)renderStore(s);}catch(e){}}
+function renderStore(s){
+ let h='<h3>📚 数据集 & 历史（本地保存，离线）</h3>';
+ h+='<div class="flex"><input type="text" id="dsName" placeholder="数据集名称" style="flex:1"><button id="btnSaveDs">保存当前导入为数据集</button><span id="storeMsg" class="muted"></span></div>';
+ h+='<div style="margin-top:10px"><b>数据集</b> '+(s.datasets.length?'':'<span class="muted">（空）</span>');
+ if(s.datasets.length)h+='<table><tbody>'+s.datasets.map(d=>'<tr><td>'+esc(d.name)+'</td><td class="muted">'+esc(d.task)+' · '+esc(d.created)+'</td><td><button class="ghost" onclick="loadDs(\''+d.id+'\')">打开</button> <button class="ghost" onclick="delDs(\''+d.id+'\')">删除</button></td></tr>').join('')+'</tbody></table>';
+ h+='</div>';
+ h+='<div style="margin-top:10px"><b>运行历史</b> '+(s.runs.length?'':'<span class="muted">（空）</span>');
+ if(s.runs.length)h+='<table><tbody>'+s.runs.slice(0,20).map(r=>'<tr><td class="muted">'+esc(r.ts)+'</td><td>'+esc(r.task)+'</td><td>n='+r.n_samples+'</td><td class="muted">'+esc(JSON.stringify(r.metrics))+'</td></tr>').join('')+'</tbody></table>';
+ h+='</div>';
+ $('#store').innerHTML=h; $('#btnSaveDs').onclick=saveDs;
+}
+async function saveDs(){const name=($('#dsName').value||'').trim();const r=await post('/api/dataset_save',{name:name,samples_text:ST.s,preds_text:ST.p,baseline_text:ST.b,task:ST.task});if(!r.ok){alert(r.error);return;}window._curDs=r.id;loadStore();}
+async function loadDs(id){const r=await post('/api/dataset_load',{id:id});if(!r.ok){alert(r.error);return;}ST.s=r.samples_text;ST.p=r.preds_text;ST.b=r.baseline_text||'';ST.task=r.task;window._curDs=id;document.querySelector('#task').value=r.task;await inspectText();const m=$('#storeMsg');if(m)m.textContent='已载入 '+r.name;}
+async function delDs(id){if(!confirm('删除该数据集？'))return;await post('/api/dataset_delete',{id:id});if(window._curDs===id)window._curDs=null;loadStore();}
 $('#btnInspect').onclick=inspect;$('#btnRun').onclick=()=>run(false);$('#btnCompare').onclick=()=>run(true);
 if(location.search.indexOf('selftest')>=0){(async()=>{try{
  const d=await (await fetch('/api/demo')).json();
