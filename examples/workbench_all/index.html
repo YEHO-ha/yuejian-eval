@@ -1,0 +1,61 @@
+<!doctype html><html lang='zh'><head><meta charset='utf-8'><title>YUEJIAN Eval · 一键工作台总览</title><style>body{font-family:system-ui,'Microsoft YaHei',sans-serif;margin:24px;color:#1c1c1c}table{border-collapse:collapse;width:100%;font-size:13px}th,td{border:1px solid #ddd;padding:6px;vertical-align:top}th{background:#f3f6fa}tr.ok td:first-child{border-left:4px solid #1a9850}tr.bad td:first-child{border-left:4px solid #d73027}pre{margin:0;white-space:pre-wrap;max-height:120px;overflow:auto;font-size:11px;color:#444}.hd{background:#eef4ff;padding:12px;border-radius:8px;margin-bottom:14px}</style></head><body><div class='hd'><h2>YUEJIAN Eval · 一键工作台总览</h2><p>示例 6 个；PASS <b>6</b> / FAIL <b>0</b>；全部通过 ✅</p><p style='color:#666;font-size:12px'>自动发现 examples/*/（含 _run*.py+_check*.py），逐个 run→check；本页为离线总览，无外链。</p></div><table><thead><tr><th>示例</th><th>状态</th><th>run_rc</th><th>check_rc</th><th>秒</th><th>check 尾部</th></tr></thead><tbody><tr class='ok'><td>backend_swap</td><td>PASS</td><td>0</td><td>0</td><td>1.1</td><td><pre>    ]
+  ],
+  &quot;spans_validated&quot;: 1,
+  &quot;per_backend&quot;: {
+    &quot;mock&quot;: [
+      &quot;completed&quot;
+    ],
+    &quot;command&quot;: [
+      &quot;completed&quot;
+    ],
+    &quot;openai&quot;: [
+      &quot;completed&quot;
+    ]
+  }
+}
+CHECK_PASS: 3 pluggable backends, same 8 rows/ids, ONE unified result schema, traceable, spans resolvable, report clean</pre></td></tr><tr class='ok'><td>claim_extract_demo</td><td>PASS</td><td>0</td><td>0</td><td>0.1</td><td><pre>{
+  &quot;claims&quot;: 6,
+  &quot;langs&quot;: [
+    &quot;en&quot;,
+    &quot;yue&quot;,
+    &quot;zh&quot;
+  ],
+  &quot;offset_verified&quot;: 6
+}
+CHECK_PASS: every claim is an exact substring of its passage at [start,end); offsets verified; report clean</pre></td></tr><tr class='ok'><td>data_audit_workbench</td><td>PASS</td><td>0</td><td>0</td><td>0.2</td><td><pre> true,
+    &quot;near_dup detected&quot;: true,
+    &quot;missing_evidence detected&quot;: true,
+    &quot;label_imbalanced detected&quot;: true,
+    &quot;negation_conflict detected&quot;: true,
+    &quot;leak_group detected&quot;: true,
+    &quot;leak_content detected&quot;: true
+  }
+}
+CHECK_PASS: all 7 planted defects DETECTED by audit tools; report clean</pre></td></tr><tr class='ok'><td>eng_cases_30</td><td>PASS</td><td>0</td><td>0</td><td>0.2</td><td><pre>n&quot;: 2,
+    &quot;rejected_span&quot;: 2,
+    &quot;rejected_illegal&quot;: 1,
+    &quot;failed_backend&quot;: 1
+  },
+  &quot;succeeded&quot;: 26,
+  &quot;failed&quot;: 4,
+  &quot;ok_spans_validated&quot;: 17,
+  &quot;rejected_spans&quot;: 2,
+  &quot;audit_verdict&quot;: &quot;2 missing_evidence&quot;
+}
+CHECK_PASS: 30 cases, coverage ok, no silent failure, offsets resolvable, report clean</pre></td></tr><tr class='ok'><td>multi_claim_retrieval_demo</td><td>PASS</td><td>0</td><td>0</td><td>0.1</td><td><pre>{
+  &quot;passages&quot;: 3,
+  &quot;total_claims&quot;: 9,
+  &quot;multi_claim_passages&quot;: 3,
+  &quot;offsets_exact&quot;: 9,
+  &quot;retrieval_top1_hit&quot;: 9
+}
+CHECK_PASS: 3 passages all multi-claim(&gt;=2), 9/9 offsets exact, 9/9 retrieval top-1 hit, report clean</pre></td></tr><tr class='ok'><td>user_flow_mixed_20</td><td>PASS</td><td>0</td><td>0</td><td>0.2</td><td><pre>audit n 21 label_counts {&#x27;supports&#x27;: 9, &#x27;refutes&#x27;: 6, &#x27;insufficient&#x27;: 6} dup 0 missing {&#x27;id&#x27;: 0, &#x27;claim&#x27;: 0, &#x27;evidence&#x27;: 0} verdict OK
+cases.jsonl 5276
+preds_modelA.jsonl 2366
+preds_modelB.jsonl 2374
+audit.json 417
+strat_A.json 603
+strat_B.json 597
+cmp.json 466
+report_spec.json 1968
+report.html 3477</pre></td></tr></tbody></table></body></html>

@@ -1,0 +1,63 @@
+{
+  "workbench": "examples-all",
+  "n_examples": 6,
+  "n_pass": 6,
+  "n_fail": 0,
+  "all_pass": true,
+  "results": [
+    {
+      "example": "backend_swap",
+      "status": "PASS",
+      "run_rc": 0,
+      "check_rc": 0,
+      "seconds": 1.1,
+      "run_tail": "{\n  \"n_rows\": 8,\n  \"backends\": [\n    \"mock\",\n    \"command\",\n    \"openai\"\n  ],\n  \"schema_uniform\": true,\n  \"result_schema_keys\": [\n    [\n      \"backend\",\n      \"evidence_ids\",\n      \"id\",\n      \"lang\",\n      \"reason\",\n      \"relation\",\n      \"spans\",\n      \"status\"\n    ]\n  ],\n  \"per_backend_status\": {\n    \"mock\": {\n      \"completed\": 8\n    },\n    \"command\": {\n      \"completed\": 8\n    },\n    \"openai\": {\n      \"completed\": 8\n    }\n  }\n}\nWROTE rows.jsonl results.json report.html\nS3_DONE",
+      "check_tail": "{\n  \"backends\": [\n    \"mock\",\n    \"command\",\n    \"openai\"\n  ],\n  \"rows\": 8,\n  \"results\": 24,\n  \"schema_uniform\": true,\n  \"schema_keys\": [\n    [\n      \"backend\",\n      \"evidence_ids\",\n      \"id\",\n      \"lang\",\n      \"reason\",\n      \"relation\",\n      \"spans\",\n      \"status\"\n    ]\n  ],\n  \"spans_validated\": 1,\n  \"per_backend\": {\n    \"mock\": [\n      \"completed\"\n    ],\n    \"command\": [\n      \"completed\"\n    ],\n    \"openai\": [\n      \"completed\"\n    ]\n  }\n}\nCHECK_PASS: 3 pluggable backends, same 8 rows/ids, ONE unified result schema, traceable, spans resolvable, report clean"
+    },
+    {
+      "example": "claim_extract_demo",
+      "status": "PASS",
+      "run_rc": 0,
+      "check_rc": 0,
+      "seconds": 0.1,
+      "run_tail": ",\n        113\n      ]\n    },\n    {\n      \"id\": \"p3\",\n      \"claim\": \"主辦方公布，活動參加人數大約二千人。\",\n      \"span\": [\n        12,\n        30\n      ]\n    },\n    {\n      \"id\": \"p4\",\n      \"claim\": \"公告显示，该项目总投资约50亿元，预计明年完工。\",\n      \"span\": [\n        10,\n        34\n      ]\n    },\n    {\n      \"id\": \"p5\",\n      \"claim\": \"The report states the bridge is 6.8 km long, not 10 km as claimed.\",\n      \"span\": [\n        39,\n        105\n      ]\n    },\n    {\n      \"id\": \"p6\",\n      \"claim\": \"检测报告显示，该批次产品合格率为98.5%，符合相关标准。\",\n      \"span\": [\n        8,\n        37\n      ]\n    }\n  ]\n}\nWROTE claims.jsonl report.html\nCLAIM_DONE",
+      "check_tail": "{\n  \"claims\": 6,\n  \"langs\": [\n    \"en\",\n    \"yue\",\n    \"zh\"\n  ],\n  \"offset_verified\": 6\n}\nCHECK_PASS: every claim is an exact substring of its passage at [start,end); offsets verified; report clean"
+    },
+    {
+      "example": "data_audit_workbench",
+      "status": "PASS",
+      "run_rc": 0,
+      "check_rc": 0,
+      "seconds": 0.2,
+      "run_tail": "{\n  \"train\": 13,\n  \"eval\": 2,\n  \"audit_verdict\": \"1 duplicate_ids; 1 missing_evidence; label_imbalanced\",\n  \"dup_id\": 1,\n  \"near_dup\": 1,\n  \"missing_evidence\": 1,\n  \"imbalanced\": true,\n  \"conflict_flagged\": 6,\n  \"conflict_by_reason\": {\n    \"low_lexical_overlap\": 5,\n    \"number_missing_from_evidence\": 1,\n    \"negation_polarity_opposite\": 1\n  },\n  \"leak_group\": 1,\n  \"leak_content\": 1\n}\nWROTE train.jsonl eval.jsonl audit.json report.html\nAUDITWB_DONE",
+      "check_tail": "{\n  \"planted\": {\n    \"dup_id\": true,\n    \"dup_evidence\": true,\n    \"missing\": true,\n    \"imbalanced\": true,\n    \"negation\": true\n  },\n  \"detected\": {\n    \"dup_id detected\": true,\n    \"near_dup detected\": true,\n    \"missing_evidence detected\": true,\n    \"label_imbalanced detected\": true,\n    \"negation_conflict detected\": true,\n    \"leak_group detected\": true,\n    \"leak_content detected\": true\n  }\n}\nCHECK_PASS: all 7 planted defects DETECTED by audit tools; report clean"
+    },
+    {
+      "example": "eng_cases_30",
+      "status": "PASS",
+      "run_rc": 0,
+      "check_rc": 0,
+      "seconds": 0.2,
+      "run_tail": "abel_counts\": {\n    \"supports\": 6,\n    \"refutes\": 19,\n    \"insufficient\": 5\n  },\n  \"imbalanced\": false,\n  \"text_len\": {\n    \"min\": 0,\n    \"max\": 188,\n    \"mean\": 31.1,\n    \"median\": 23.0\n  },\n  \"near_duplicate_groups\": 0,\n  \"verdict\": \"2 missing_evidence\"\n}\n{\n  \"n\": 30,\n  \"status_counts\": {\n    \"ok\": 24,\n    \"abstain\": 2,\n    \"rejected_span\": 2,\n    \"rejected_illegal\": 1,\n    \"failed_backend\": 1\n  },\n  \"succeeded\": 26,\n  \"failed\": 4,\n  \"langs\": {\n    \"zh\": 15,\n    \"en\": 9,\n    \"yue\": 6\n  },\n  \"cats_ok\": true,\n  \"demo_acc_ok\": 1.0\n}\nWROTE cases.jsonl audit.json report.json report.html\nFLOW_DONE",
+      "check_tail": "{\n  \"cases\": 30,\n  \"langs\": [\n    \"en\",\n    \"yue\",\n    \"zh\"\n  ],\n  \"cats\": 14,\n  \"status_counts\": {\n    \"ok\": 24,\n    \"abstain\": 2,\n    \"rejected_span\": 2,\n    \"rejected_illegal\": 1,\n    \"failed_backend\": 1\n  },\n  \"succeeded\": 26,\n  \"failed\": 4,\n  \"ok_spans_validated\": 17,\n  \"rejected_spans\": 2,\n  \"audit_verdict\": \"2 missing_evidence\"\n}\nCHECK_PASS: 30 cases, coverage ok, no silent failure, offsets resolvable, report clean"
+    },
+    {
+      "example": "multi_claim_retrieval_demo",
+      "status": "PASS",
+      "run_rc": 0,
+      "check_rc": 0,
+      "seconds": 0.1,
+      "run_tail": "{\n  \"passages\": 3,\n  \"claims_per_passage\": {\n    \"P1\": 3,\n    \"P2\": 3,\n    \"P3\": 3\n  },\n  \"total_claims\": 9\n}\nWROTE passages.jsonl docs.jsonl runs.json report.html\nMULTI_DONE",
+      "check_tail": "{\n  \"passages\": 3,\n  \"total_claims\": 9,\n  \"multi_claim_passages\": 3,\n  \"offsets_exact\": 9,\n  \"retrieval_top1_hit\": 9\n}\nCHECK_PASS: 3 passages all multi-claim(>=2), 9/9 offsets exact, 9/9 retrieval top-1 hit, report clean"
+    },
+    {
+      "example": "user_flow_mixed_20",
+      "status": "PASS",
+      "run_rc": 0,
+      "check_rc": 0,
+      "seconds": 0.2,
+      "run_tail": "WROTE run.log | summary ok",
+      "check_tail": "html bytes 3453\nexternal http refs: []\nhas script tag: False\naudit n 21 label_counts {'supports': 9, 'refutes': 6, 'insufficient': 6} dup 0 missing {'id': 0, 'claim': 0, 'evidence': 0} verdict OK\ncases.jsonl 5276\npreds_modelA.jsonl 2366\npreds_modelB.jsonl 2374\naudit.json 417\nstrat_A.json 603\nstrat_B.json 597\ncmp.json 466\nreport_spec.json 1968\nreport.html 3477"
+    }
+  ]
+}
