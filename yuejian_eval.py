@@ -10,7 +10,7 @@ from pathlib import Path
 
 LABELS = ("supports", "refutes", "insufficient")
 SCHEMA_VERSION = "0.1"
-__version__ = "0.5.95"
+__version__ = "0.5.96"
 STATUSES = ("completed", "partial", "abstained", "failed", "missing")
 
 
@@ -700,7 +700,15 @@ def main():
     parser.add_argument("--soft-band-weak-refutes", action="store_true", help="also emit the symmetric partially_refutes band")
     parser.add_argument("--save-predictions", type=Path, help="write the produced predictions as JSONL")
     parser.add_argument("--stress-eval", type=Path, help="evaluate a stress-pairs JSONL with --local-model")
+    parser.add_argument("--list-tools", action="store_true",
+                        help="list installed yuejian_tools module names (JSON) and exit")
     args = parser.parse_args()
+    if getattr(args, "list_tools", False):
+        import pkgutil
+        import yuejian_tools
+        names = sorted(m.name for m in pkgutil.iter_modules(yuejian_tools.__path__))
+        print(json.dumps({"yuejian_eval": __version__, "n_tools": len(names), "tools": names}, ensure_ascii=False, indent=2))
+        return 0
     if args.profile:
         prof = json.loads(args.profile.read_text(encoding="utf-8-sig"))
         base = args.profile.parent
