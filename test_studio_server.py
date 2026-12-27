@@ -87,7 +87,10 @@ class StudioServerTest(unittest.TestCase):
             os.rmdir(tmp)
 
     def test_index_and_health(self):
-        self.assertIn("YueJian Studio", self.get("/"))
+        html = self.get("/")
+        self.assertIn("YueJian Studio", html)
+        for marker in ("view-home", "view-work", "view-data", "view-hist", 'class="tab active"', "运行历史"):
+            self.assertIn(marker, html)  # multi-view workspace present
         h = json.loads(self.get("/api/health"))
         self.assertTrue(h["ok"])
         self.assertEqual(h["bind"], "127.0.0.1")

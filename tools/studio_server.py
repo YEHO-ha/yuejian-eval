@@ -653,35 +653,56 @@ th{color:var(--mut);font-weight:600;position:sticky;top:0;background:var(--card)
 .flex{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .clickable{cursor:pointer}.clickable:hover{background:#1b2735}
 .detail>td{background:#0b1219;color:#c8d4df;font-size:12px;white-space:pre-wrap}
+.nav{display:flex;gap:6px;margin-left:12px}
+.tab{background:#243241;color:var(--fg);border:0;border-radius:6px;padding:6px 12px;cursor:pointer;font-weight:600}
+.tab.active{background:var(--acc);color:#04121f}
 </style></head><body>
-<header><b>🐟 YueJian Studio</b><span class="tag">local-first · 离线 · 仅本机 127.0.0.1 · 数据不上传</span>
+<header><b>🐟 YueJian Studio</b>
+<nav class="nav"><button class="tab active" onclick="show('home')">🏠 首页</button><button class="tab" onclick="show('work')">🧪 评测工作台</button><button class="tab" onclick="show('data')">📚 数据集</button><button class="tab" onclick="show('hist')">🕘 历史</button></nav>
 <span class="tag" id="ver"></span></header>
 <main>
- <div class="card">
-  <h3>1 · 导入数据（真实文件，本地读取）</h3>
-  <div class="grid">
-   <div><label>Samples 文件（JSONL / CSV）</label><br><input type="file" id="fs" accept=".jsonl,.json,.csv,.txt"></div>
-   <div><label>Predictions 文件（可选·分类必需）</label><br><input type="file" id="fp" accept=".jsonl,.json,.csv,.txt"></div>
-   <div><label>Baseline 预测（可选·用于对比）</label><br><input type="file" id="fb" accept=".jsonl,.json,.csv,.txt"></div>
+ <section id="view-home" class="view">
+  <div class="card"><h3>欢迎使用 YueJian Studio</h3>
+   <p class="muted">本地离线科研评测工作台：导入样本与预测 → 字段映射 → 分类 / 字符级 Span 评测 → 指标总览 · 逐样本错误 · Span 高亮 → 模型对比 → 导出 JSON/CSV/MD/HTML。也可保存数据集、查看运行历史。数据全程不出本机。</p>
+   <div id="homeStats" class="grid"></div>
+   <div class="flex" style="margin-top:12px"><button onclick="show('work')">开始评测 →</button><button class="ghost" onclick="show('data')">📚 数据集</button><button class="ghost" onclick="show('hist')">🕘 历史</button></div>
   </div>
-  <div class="flex" style="margin-top:10px">
-   <label>任务：</label>
-   <select id="task"><option value="classification">分类/关系</option><option value="span">字符级 Span</option></select>
-   <button class="ghost" id="btnInspect">检查 & 预览</button>
-   <span id="insMsg" class="muted"></span>
+ </section>
+ <section id="view-work" class="view" style="display:none">
+  <div class="card">
+   <h3>1 · 导入数据（真实文件，本地读取）</h3>
+   <div class="grid">
+    <div><label>Samples 文件（JSONL / CSV）</label><br><input type="file" id="fs" accept=".jsonl,.json,.csv,.txt"></div>
+    <div><label>Predictions 文件（可选·分类必需）</label><br><input type="file" id="fp" accept=".jsonl,.json,.csv,.txt"></div>
+    <div><label>Baseline 预测（可选·用于对比）</label><br><input type="file" id="fb" accept=".jsonl,.json,.csv,.txt"></div>
+   </div>
+   <div class="flex" style="margin-top:10px">
+    <label>任务：</label>
+    <select id="task"><option value="classification">分类/关系</option><option value="span">字符级 Span</option></select>
+    <button class="ghost" id="btnInspect">检查 & 预览</button>
+    <span id="insMsg" class="muted"></span>
+   </div>
   </div>
- </div>
- <div class="card" id="mapCard" style="display:none">
-  <h3>2 · 字段映射（自动识别，可手动改）</h3>
-  <div class="map" id="mapArea"></div>
- </div>
- <div class="card" id="runCard" style="display:none">
-  <h3>3 · 运行评测</h3>
-  <div class="flex"><button id="btnRun">▶ 运行</button><button class="ghost" id="btnCompare" style="display:none">⇄ 与 baseline 对比</button>
-   <span id="runMsg" class="muted"></span></div>
- </div>
- <div id="out"></div>
- <div class="card" id="store"><h3>📚 数据集 & 历史（本地保存，离线）</h3><span class="muted">加载中…</span></div>
+  <div class="card" id="mapCard" style="display:none">
+   <h3>2 · 字段映射（自动识别，可手动改）</h3>
+   <div class="map" id="mapArea"></div>
+  </div>
+  <div class="card" id="runCard" style="display:none">
+   <h3>3 · 运行评测</h3>
+   <div class="flex"><button id="btnRun">▶ 运行</button><button class="ghost" id="btnCompare" style="display:none">⇄ 与 baseline 对比</button>
+    <span id="runMsg" class="muted"></span></div>
+  </div>
+  <div id="out"></div>
+ </section>
+ <section id="view-data" class="view" style="display:none">
+  <div class="card"><h3>📚 数据集（本地保存，离线）</h3>
+   <div class="flex"><input type="text" id="dsName" placeholder="数据集名称" style="flex:1"><button id="btnSaveDs">保存当前导入为数据集</button><span id="storeMsg" class="muted"></span></div>
+   <div id="dsTable" style="margin-top:10px"></div>
+  </div>
+ </section>
+ <section id="view-hist" class="view" style="display:none">
+  <div class="card"><h3>🕘 运行历史</h3><div class="flex"><button class="ghost" id="btnClearHist">清空历史</button><span class="muted">最近 20 条</span></div><div id="runTable" style="margin-top:10px"></div></div>
+ </section>
  <div id="selftest" style="display:none"></div>
 </main>
 <script>
@@ -761,19 +782,17 @@ function hl(ans,gold,pred){ans=ans||'';let marks=[];(gold||[]).forEach(s=>marks.
 function filt(){const q=($('#q').value||'').toLowerCase();const oe=$('#onlyErr').checked;[...document.querySelectorAll('#tbl tbody tr')].forEach(tr=>{const t=tr.textContent.toLowerCase();tr.style.display=((!q||t.includes(q))&&(!oe||tr.dataset.err==='1'))?'':'none';});}
 async function exp(fmt2){const r=await post('/api/export',{payload:ST.lastPayload,fmt:fmt2,title:'YueJian Studio report',samples_text:ST.s,preds_text:ST.p,baseline_text:ST.b,task:ST.task,mapping:ST.map});if(!r.ok){alert(r.error);return;}const blob=new Blob([r.content],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=r.filename;a.click();}
 async function loadStore(){try{const s=await (await fetch('/api/store')).json();if(s.ok)renderStore(s);}catch(e){}}
+function show(v){['home','work','data','hist'].forEach(k=>{const el=document.getElementById('view-'+k);if(el)el.style.display=(k===v?'block':'none');});try{const bs=document.querySelectorAll('.tab');bs.forEach(b=>b.classList&&b.classList.remove('active'));}catch(e){}try{if(typeof event!=='undefined'&&event&&event.target&&event.target.classList)event.target.classList.add('active');}catch(e){}}
 function renderStore(s){
- let h='<h3>📚 数据集 & 历史（本地保存，离线）</h3>';
- h+='<div class="flex"><input type="text" id="dsName" placeholder="数据集名称" style="flex:1"><button id="btnSaveDs">保存当前导入为数据集</button><span id="storeMsg" class="muted"></span></div>';
- h+='<div style="margin-top:10px"><b>数据集</b> '+(s.datasets.length?'':'<span class="muted">（空）</span>');
- if(s.datasets.length)h+='<table><tbody>'+s.datasets.map(d=>'<tr><td>'+esc(d.name)+'</td><td class="muted">'+esc(d.task)+' · '+esc(d.created)+'</td><td><button class="ghost" onclick="loadDs(\''+d.id+'\')">打开</button> <button class="ghost" onclick="delDs(\''+d.id+'\')">删除</button></td></tr>').join('')+'</tbody></table>';
- h+='</div>';
- h+='<div style="margin-top:10px"><b>运行历史</b> '+(s.runs.length?'':'<span class="muted">（空）</span>');
- if(s.runs.length)h+='<table><tbody>'+s.runs.slice(0,20).map(r=>'<tr><td class="muted">'+esc(r.ts)+'</td><td>'+esc(r.task)+'</td><td>n='+r.n_samples+'</td><td class="muted">'+esc(JSON.stringify(r.metrics))+'</td></tr>').join('')+'</tbody></table>';
- h+='</div>';
- $('#store').innerHTML=h; $('#btnSaveDs').onclick=saveDs;
+ const nd=s.datasets.length,nr=s.runs.length,lr=s.runs[0];
+ const hs=document.getElementById('homeStats'); if(hs)hs.innerHTML='<div class="kpi"><div class="v">'+nd+'</div><div class="l">数据集</div></div><div class="kpi"><div class="v">'+nr+'</div><div class="l">运行次数</div></div>'+(lr?'<div class="kpi"><div class="v">'+esc(lr.task)+'</div><div class="l">最近任务</div></div>':'');
+ const dt=document.getElementById('dsTable'); if(dt)dt.innerHTML=s.datasets.length?'<table><tbody>'+s.datasets.map(d=>'<tr><td>'+esc(d.name)+'</td><td class="muted">'+esc(d.task)+' · '+esc(d.created)+'</td><td><button class="ghost" onclick="loadDs(\''+d.id+'\')">打开</button> <button class="ghost" onclick="delDs(\''+d.id+'\')">删除</button></td></tr>').join('')+'</tbody></table>':'<span class="muted">（还没有保存的数据集）</span>';
+ const rt=document.getElementById('runTable'); if(rt)rt.innerHTML=s.runs.length?'<table><tbody>'+s.runs.slice(0,20).map(r=>'<tr><td class="muted">'+esc(r.ts)+'</td><td>'+esc(r.task)+'</td><td>n='+r.n_samples+'</td><td class="muted">'+esc(JSON.stringify(r.metrics))+'</td></tr>').join('')+'</tbody></table>':'<span class="muted">（还没有运行记录）</span>';
+ const b=document.getElementById('btnSaveDs');if(b)b.onclick=saveDs;const c=document.getElementById('btnClearHist');if(c)c.onclick=clearHist;
 }
-async function saveDs(){const name=($('#dsName').value||'').trim();const r=await post('/api/dataset_save',{name:name,samples_text:ST.s,preds_text:ST.p,baseline_text:ST.b,task:ST.task});if(!r.ok){alert(r.error);return;}window._curDs=r.id;loadStore();}
-async function loadDs(id){const r=await post('/api/dataset_load',{id:id});if(!r.ok){alert(r.error);return;}ST.s=r.samples_text;ST.p=r.preds_text;ST.b=r.baseline_text||'';ST.task=r.task;window._curDs=id;document.querySelector('#task').value=r.task;await inspectText();const m=$('#storeMsg');if(m)m.textContent='已载入 '+r.name;}
+async function clearHist(){if(!confirm('清空运行历史？'))return;await post('/api/history_clear',{});loadStore();}
+async function saveDs(){const name=($('#dsName').value||'').trim();const r=await post('/api/dataset_save',{name:name,samples_text:ST.s,preds_text:ST.p,baseline_text:ST.b,task:ST.task});if(!r.ok){alert(r.error);return;}window._curDs=r.id;loadStore();const m=$('#storeMsg');if(m)m.textContent='已保存 '+(r.dataset&&r.dataset.name||'');}
+async function loadDs(id){const r=await post('/api/dataset_load',{id:id});if(!r.ok){alert(r.error);return;}ST.s=r.samples_text;ST.p=r.preds_text;ST.b=r.baseline_text||'';ST.task=r.task;window._curDs=id;document.querySelector('#task').value=r.task;await inspectText();show('work');const m=$('#storeMsg');if(m)m.textContent='已载入 '+r.name;}
 async function delDs(id){if(!confirm('删除该数据集？'))return;await post('/api/dataset_delete',{id:id});if(window._curDs===id)window._curDs=null;loadStore();}
 $('#btnInspect').onclick=inspect;$('#btnRun').onclick=()=>run(false);$('#btnCompare').onclick=()=>run(true);
 if(location.search.indexOf('selftest')>=0){(async()=>{try{

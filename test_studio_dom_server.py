@@ -29,6 +29,9 @@ class StudioDomServerTest(unittest.TestCase):
         cls.node = shutil.which("node")
         if not cls.node:
             raise unittest.SkipTest("node not found")
+        import uuid
+        cls.home = os.path.join(os.getcwd(), ".yjdom_" + uuid.uuid4().hex[:8])
+        os.environ["YJ_STUDIO_HOME"] = cls.home
         cls.httpd = ThreadingHTTPServer(("127.0.0.1", 0), ss.Handler)
         cls.port = cls.httpd.server_address[1]
         cls.thread = threading.Thread(target=cls.httpd.serve_forever, daemon=True)
@@ -40,6 +43,8 @@ class StudioDomServerTest(unittest.TestCase):
         cls.httpd.shutdown()
         cls.thread.join(2)
         cls.httpd.server_close()
+        os.environ.pop("YJ_STUDIO_HOME", None)
+        shutil.rmtree(cls.home, ignore_errors=True)
 
     def test_dom_interaction(self):
         p = subprocess.run([self.node, HARNESS, self.base], capture_output=True, text=True,
