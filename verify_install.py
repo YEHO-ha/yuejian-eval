@@ -273,6 +273,40 @@ def main():
     if not pcd_ok:
         result["error"] = "per_class_diag_cli_failed"; result["stderr"] = pcd.stderr[-1500:]; print(json.dumps(result, ensure_ascii=False)); return 1
 
+    # 14) api_backend from the installed copy: OpenAI-compatible adapter renders requests offline (--dry-run, no network),
+    #     across zh/en/yue rows -> proves the "bring your own API model" interface ships and runs.
+    api_rows = os.path.join(ext, "api_rows.jsonl")
+    with open(api_rows, "w", encoding="utf-8") as fh:
+        for r in ({"id": "a1", "lang": "zh", "question": "公司营收是否增长15%？", "evidence": [{"id": "E1", "text": "增长15%"}]},
+                  {"id": "a2", "lang": "en", "question": "Is the device online?", "evidence": "system online"},
+                  {"id": "a3", "lang": "yue", "question": "呢款藥會唔會眼瞓？", "evidence": "會引起眼瞓"}):
+            fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+    api_cfg = os.path.join(ext, "api_cfg.json")
+    with open(api_cfg, "w", encoding="utf-8") as fh:
+        json.dump({"base_url": "https://api.invalid/v1/chat/completions", "model": "demo-model",
+                   "api_key_env": "DEMO_KEY_NOT_SET", "labels": ["supports", "refutes", "insufficient"]}, fh)
+    api_preds = os.path.join(ext, "api_preds.jsonl")
+    api_rep_p = os.path.join(ext, "api_rep.json")
+    apir = _run([PY, "-m", "yuejian_tools.api_backend", "--config", api_cfg, "--rows", api_rows,
+                 "--out", api_preds, "--json-out", api_rep_p, "--dry-run"], work, env)
+    api_rep = None
+    if os.path.exists(api_rep_p):
+        with open(api_rep_p, encoding="utf-8") as fh:
+            api_rep = json.load(fh)
+    api_pred_rows = []
+    if os.path.exists(api_preds):
+        with open(api_preds, encoding="utf-8") as fh:
+            api_pred_rows = [json.loads(x) for x in fh if x.strip()]
+    api_ok = (apir.returncode == 0 and api_rep is not None and api_rep.get("n") == 3
+              and api_rep.get("ok") == 3 and api_rep.get("dry_run") is True
+              and api_rep.get("model") == "demo-model"
+              and len(api_pred_rows) == 3 and all(r.get("dry_run") and r.get("ok") and r.get("raw") for r in api_pred_rows))
+    result["steps"]["api_backend_dryrun"] = {"rc": apir.returncode, "n": (api_rep or {}).get("n"),
+                                             "ok": (api_rep or {}).get("ok"), "dry_run": (api_rep or {}).get("dry_run"),
+                                             "ok_flag": bool(api_ok)}
+    if not api_ok:
+        result["error"] = "api_backend_dryrun_failed"; result["stderr"] = apir.stderr[-1500:]; print(json.dumps(result, ensure_ascii=False)); return 1
+
     result["ok"] = all(s.get("ok", s.get("rc") == 0) for s in result["steps"].values())
     print(json.dumps(result, ensure_ascii=False))
     shutil.rmtree(work, ignore_errors=True)
