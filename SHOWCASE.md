@@ -22,7 +22,7 @@
 | 论文取数 / 诊断 | `paper_tables`（结果 JSON→MD/LaTeX 表 + `--check` 防漂移）、`per_class_diag`（逐类 P/R/F1 诊断） |
 | 三分类评测 / 污染门 | `g1_eval`（probs dump→macro-F1/per-class/混淆/bootstrap 95%CI + 置信闸门 + claim 污染重叠门；`--selftest` 确定性；通往 G1 自然三分类评测协议） |
 
-共计 **113 个可执行工具模块**（tools 共 115 模块）、**1086 项单元测试**、**37 篇 docs**。全部纯离线、无外部依赖（核心路径），HTML 报告单文件内联 SVG、只含聚合数值不含原文。随包真实样例的**一键命令→实测数值→研究出处**见 `docs/REPRODUCIBLE_RESULTS.md`。
+共计 **113 个可执行工具模块**（tools 共 115 模块）、**1091 项单元测试**、**37 篇 docs**。全部纯离线、无外部依赖（核心路径），HTML 报告单文件内联 SVG、只含聚合数值不含原文。随包真实样例的**一键命令→实测数值→研究出处**见 `docs/REPRODUCIBLE_RESULTS.md`。
 
 ## 安装
 - 本地 wheel（私有包，不发布公有 PyPI）：

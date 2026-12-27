@@ -1,3 +1,6 @@
+## 0.5.98
+- 5 unit tests for `yuejian_tools.redact` (per-kind text masking, plain passthrough, nested-object recursion, JSONL roundtrip, JSON + findings report); full suite 1086 -> 1091. No behavior change; wheel code unchanged.
+
 ## 0.5.97
 - New packaged tool yuejian_tools.redact: mask sensitive values before sharing prediction/report files -- absolute paths (Windows + home|tmp|data Unix), API keys / bearer tokens / long hex secrets, emails, CN mobile phones, IPv4, and URL userinfo. Works on JSON / JSONL / text / HTML; emits a redacted copy plus an optional findings JSON (counts per kind, no original values). Pure stdlib, offline; --selftest/--demo deterministic. yuejian --list-tools now reports 115 modules. Unit-test count unchanged (1086).
 
