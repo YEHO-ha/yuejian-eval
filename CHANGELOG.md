@@ -1,3 +1,10 @@
+## 0.5.91
+- examples: 新增 S2 数据审计工作台 `examples/data_audit_workbench`（植入 7 类已知缺陷→独立校验 7/7 全部检出；组合 audit_data.audit/conflict_report/leakage_audit→HTML 审计报告）。
+- examples: 新增 S4.2 多 claim 拆分+检索 `examples/multi_claim_retrieval_demo`（一段→多claim精确偏移→逐claim trigram 检索 top-k；3段全多claim/9/9偏移/9/9检索命中）。
+- examples: 新增一键工作台 `examples/workbench_all`（自动发现 examples 的 run+check 逐个跑→离线 index.html；6/6 示例 PASS；golden 漂移守卫防静默丢/未登记增）+ `examples/CATALOG.md` 能力矩阵。
+- tests: 回归守卫 test_showcase_docs/test_docs_consistency 通过；全量单测通过；wheel 安装+verify_install 通过。
+- 说明：examples 为演示（数据合成/受控，PASS=示例自校验，非模型能力）；示例与 repo-docs 不打包进 wheel；粤语三态正式合格=0 不变。
+
 ## 0.5.90
 - service_config: autocalib 增加**语种来源(provenance)守卫**。scenario 可声明 `lang`，autocalib 可声明 `lang`；二者均给出且**不一致即报错**，防止把某语种拟合的逐类偏置/先验套到另一语种（r639：跨语言偏置不可迁移、错用约 −2pp 伤害）。向后兼容：`lang` 均可选，缺省不校验。扩展既有 calib.policy refit_required 的同类纪律。
 - tests: test_service_config_autocalib 新增 3 项（lang 匹配通过 / 失配拒绝 / 无 scenario.lang 兼容）。
