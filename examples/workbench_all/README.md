@@ -30,3 +30,6 @@ python examples/workbench_all/check_all.py   # 独立校验 index.json 全 PASS 
 
 ## 文件
 `run_all.py`（发现+编排+报告）、`check_all.py`（总览校验）、`index.json`、`index.html`。
+
+## 数值防漂移（golden_metrics）
+check_metrics.py + golden_metrics.json：不重跑示例，直接读取各示例**产出工件**（audit.json / runs.json / claims.jsonl / results.json / report.json），重算关键数字并与快照**精确比对**（5 示例 / 27 项）。数字漂移即 CHECK_FAIL。负测试已验证（改一个数→立即报错），仅校验可复现数值、不含时间戳。运行：python examples/workbench_all/check_metrics.py。

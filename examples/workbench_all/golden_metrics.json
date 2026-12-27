@@ -1,0 +1,45 @@
+{
+  "note": "Cross-example GOLDEN NUMERIC snapshot (r684). Each value is recomputed by check_metrics.py from the example's own output artifact; a mismatch means a substantive number drifted. Examples are repo-only (not packaged); version stays 0.5.91.",
+  "data_audit_workbench": {
+    "artifact": "examples/data_audit_workbench/audit.json",
+    "n": 13,
+    "duplicate_id_count": 1,
+    "near_duplicate_groups": 1,
+    "missing_evidence": 1,
+    "imbalanced": true,
+    "conflict_flagged": 6,
+    "leak_group_across_splits": 1,
+    "leak_content_across_splits": 1,
+    "eval_split_rows": 2
+  },
+  "multi_claim_retrieval_demo": {
+    "artifact": "examples/multi_claim_retrieval_demo/runs.json",
+    "n_passages": 3,
+    "total_claims": 9,
+    "offsets_exact": 9,
+    "top1_score_positive": 9,
+    "retrieved_len_each": 3
+  },
+  "claim_extract_demo": {
+    "artifact": "examples/claim_extract_demo/claims.jsonl",
+    "n_claims": 6,
+    "offset_ok_all": true
+  },
+  "backend_swap": {
+    "artifact": "examples/backend_swap/results.json",
+    "n_backends": 3,
+    "n_rows": 8,
+    "n_results": 24,
+    "schema_uniform": true
+  },
+  "eng_cases_30": {
+    "artifact": "examples/eng_cases_30/report.json",
+    "n_cases": 30,
+    "succeeded": 26,
+    "failed": 4,
+    "demo_accuracy_on_ok": 1.0,
+    "lang_zh": 15,
+    "lang_en": 9,
+    "lang_yue": 6
+  }
+}
