@@ -1,0 +1,12 @@
+{
+  "note": "Golden set for workbench_all drift guard: the discovered example set must match exactly (no silent drop, no unregistered add) and all must PASS. Update intentionally when adding/removing a runnable example.",
+  "expected_examples": [
+    "backend_swap",
+    "claim_extract_demo",
+    "data_audit_workbench",
+    "eng_cases_30",
+    "multi_claim_retrieval_demo",
+    "user_flow_mixed_20"
+  ],
+  "require_all_pass": true
+}
