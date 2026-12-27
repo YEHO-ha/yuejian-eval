@@ -1,0 +1,6 @@
+{"id": "p1", "lang": "zh", "passage_len": 67, "claim": "据当地统计部门通报，该市2023年地区生产总值同比增长6.8%。", "claim_start": 17, "claim_end": 49, "method": "heuristic:digit/pct/cue/unit", "n_sentences": 3, "offset_ok": true}
+{"id": "p2", "lang": "en", "passage_len": 157, "claim": "According to the filing, the company's revenue grew 12 percent last year.", "claim_start": 40, "claim_end": 113, "method": "heuristic:digit/pct/cue/unit", "n_sentences": 3, "offset_ok": true}
+{"id": "p3", "lang": "yue", "passage_len": 40, "claim": "主辦方公布，活動參加人數大約二千人。", "claim_start": 12, "claim_end": 30, "method": "heuristic:digit/pct/cue/unit", "n_sentences": 3, "offset_ok": true}
+{"id": "p4", "lang": "zh", "passage_len": 42, "claim": "公告显示，该项目总投资约50亿元，预计明年完工。", "claim_start": 10, "claim_end": 34, "method": "heuristic:digit/pct/cue/unit", "n_sentences": 3, "offset_ok": true}
+{"id": "p5", "lang": "en", "passage_len": 135, "claim": "The report states the bridge is 6.8 km long, not 10 km as claimed.", "claim_start": 39, "claim_end": 105, "method": "heuristic:digit/pct/cue/unit", "n_sentences": 3, "offset_ok": true}
+{"id": "p6", "lang": "zh", "passage_len": 46, "claim": "检测报告显示，该批次产品合格率为98.5%，符合相关标准。", "claim_start": 8, "claim_end": 37, "method": "heuristic:digit/pct/cue/unit", "n_sentences": 3, "offset_ok": true}
