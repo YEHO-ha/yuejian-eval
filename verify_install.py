@@ -97,6 +97,39 @@ def main():
     if not demo_ok:
         result["error"] = "demo_failed"; result["stderr"] = dmet.stderr[-1500:]; print(json.dumps(result, ensure_ascii=False)); return 1
 
+    # 4b) Studio e2e from the installed copy: task-stress check + redact selftest + compare report
+    sdata = os.path.join(site, "yuejian_tools", "data")
+    tp = os.path.join(sdata, "stress_tasks", "task_pairs.jsonl")
+    ts = _run([PY, "-m", "yuejian_tools.task_stress", "check", tp], work, env)
+    rs = _run([PY, "-m", "yuejian_tools.redact", "--selftest"], work, env)
+    cmpd = os.path.join(work, "cmp"); os.makedirs(cmpd, exist_ok=True)
+    _gen = (
+        "import io,json,sys\n"
+        "D=sys.argv[1];O=sys.argv[2]\n"
+        "order=['supports','refutes','insufficient']\n"
+        "ex={json.loads(l)['id']:json.loads(l) for l in io.open(D+'/examples.jsonl',encoding='utf-8-sig') if l.strip()}\n"
+        "def dump(pf,op):\n"
+        " rows=[]\n"
+        " for l in io.open(pf,encoding='utf-8-sig'):\n"
+        "  if not l.strip():continue\n"
+        "  p=json.loads(l);e=ex.get(p['id'])\n"
+        "  if not e:continue\n"
+        "  rows.append({'id':p['id'],'order':order,'probs':[1.0 if x==p.get('relation') else 0.0 for x in order],'gold':e['reference']['relation']})\n"
+        " io.open(op,'w',encoding='utf-8',newline='\\n').write('\\n'.join(json.dumps(r) for r in rows)+'\\n')\n"
+        "dump(D+'/demo-a.jsonl',O+'/pa.jsonl');dump(D+'/demo-b.jsonl',O+'/pb.jsonl')\n"
+    )
+    mb = _run([PY, "-c", _gen, os.path.join(sdata, "demo"), cmpd], work, env)
+    cmp_html = os.path.join(cmpd, "compare.html")
+    mc = _run([PY, "-m", "yuejian_tools.model_compare_report", "--a", os.path.join(cmpd, "pa.jsonl"),
+               "--b", os.path.join(cmpd, "pb.jsonl"), "--data", os.path.join(sdata, "demo", "examples.jsonl"),
+               "--by", "lang", "--out", cmp_html], work, env)
+    cmp_ok = mc.returncode == 0 and os.path.exists(cmp_html)
+    studio_ok = ts.returncode == 0 and rs.returncode == 0 and mb.returncode == 0 and cmp_ok
+    result["steps"]["studio_e2e"] = {"task_stress_rc": ts.returncode, "redact_rc": rs.returncode,
+                                     "compare_rc": mc.returncode, "ok": studio_ok}
+    if not studio_ok:
+        result["error"] = "studio_e2e_failed"; result["stderr"] = (mc.stderr or ts.stderr)[-1500:]; print(json.dumps(result, ensure_ascii=False)); return 1
+
     # 5) packaged-fixture CLI: check_examples
     ce = _run([PY, "-m", "yuejian_tools.check_examples"], work, env)
     result["steps"]["check_examples"] = {"rc": ce.returncode, "ok": ce.returncode == 0}
