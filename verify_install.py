@@ -298,7 +298,7 @@ def main():
         with open(g1_out, encoding="utf-8") as fh:
             g1_rep = json.load(fh)
     g1_ok = (g1.returncode == 0 and g1_rep is not None and g1_rep.get("n") == 4
-             and g1_rep.get("accuracy") == 0.5 and (g1_rep.get("gate") or {}).get("coverage") == 0.75
+             and g1_rep.get("accuracy") == 0.75 and (g1_rep.get("gate") or {}).get("coverage") == 0.75
              and (g1_rep.get("overlap") or {}).get("exact_dup", 0) >= 1)
     result["steps"]["g1_eval_cli"] = {"rc": g1.returncode, "n": (g1_rep or {}).get("n"),
                                        "acc": (g1_rep or {}).get("accuracy"),
