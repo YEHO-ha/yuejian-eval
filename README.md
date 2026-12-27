@@ -23,6 +23,9 @@ python -m pip install yuejian_eval-<version>-py3-none-any.whl   # or: python -m 
 python -m yuejian_tools.demo
 # 3) your own data (external prediction JSONL; pass both to compare two runs)
 yuejian samples.jsonl --predictions preds.jsonl --baseline base.jsonl --html review.html --include-text
+# 4) discover the packaged tools and check the version (0.5.96+)
+yuejian --version      # -> "yuejian-eval 0.5.96"
+yuejian --list-tools   # -> JSON {"yuejian_eval": "...", "n_tools": 114, "tools": [...]}
 ```
 
 > This repository is **private and not published on PyPI yet**, so there is no `git clone` quick start:
