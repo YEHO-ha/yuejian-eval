@@ -38,12 +38,38 @@ def make_pred(rid, relation):
 
 
 def _read_rows(path):
+    """Read rows JSONL with friendly, non-traceback error reporting.
+
+    Raises ValueError (caught by main -> clean stderr + non-zero exit) for a missing file or a
+    malformed line, instead of surfacing a raw FileNotFoundError / JSONDecodeError traceback.
+    """
+    if not path:
+        raise ValueError("no --rows path given")
+    if not os.path.exists(path):
+        raise ValueError("rows file not found: %s" % path)
     rows = []
     with open(path, encoding="utf-8-sig") as fh:
-        for line in fh:
-            if line.strip():
+        for lineno, line in enumerate(fh, 1):
+            if not line.strip():
+                continue
+            try:
                 rows.append(json.loads(line))
+            except json.JSONDecodeError as e:
+                raise ValueError("invalid JSON on line %d of %s: %s" % (lineno, path, e))
     return rows
+
+
+def _validate_ckpt(ckpt):
+    """Return None if the path looks like a HuggingFace checkpoint dir, else a friendly message."""
+    if not ckpt:
+        return "no --ckpt path given"
+    if not os.path.exists(ckpt):
+        return "checkpoint path not found: %s" % ckpt
+    if not os.path.isdir(ckpt):
+        return "checkpoint path is not a directory: %s" % ckpt
+    if not os.path.exists(os.path.join(ckpt, "config.json")):
+        return "checkpoint dir has no config.json (not a HuggingFace checkpoint dir): %s" % ckpt
+    return None
 
 
 def run_demo(rows, out):
@@ -58,6 +84,10 @@ def run_demo(rows, out):
 
 
 def run_real(ckpt, rows, out, max_len=384, batch=32):
+    ckpt_err = _validate_ckpt(ckpt)
+    if ckpt_err:
+        sys.stderr.write("ERROR: %s\n" % ckpt_err)
+        return 2
     try:
         import torch
         from transformers import AutoTokenizer, AutoModelForSequenceClassification
@@ -65,8 +95,17 @@ def run_real(ckpt, rows, out, max_len=384, batch=32):
         sys.stderr.write("ERROR: real checkpoint mode needs torch+transformers (%s). "
                          "Use --demo for the offline contract check.\n" % e)
         return 3
-    tok = AutoTokenizer.from_pretrained(ckpt)
-    model = AutoModelForSequenceClassification.from_pretrained(ckpt, torch_dtype=torch.float16).cuda().eval()
+    try:
+        tok = AutoTokenizer.from_pretrained(ckpt)
+        model = AutoModelForSequenceClassification.from_pretrained(ckpt, torch_dtype=torch.float16).cuda().eval()
+    except Exception as e:  # noqa: BLE001
+        sys.stderr.write("ERROR: failed to load checkpoint %s: %s\n" % (ckpt, e))
+        return 3
+    if not rows:
+        sys.stderr.write("WARNING: 0 input rows; writing empty predictions to %s\n" % out)
+        with open(out, "w", encoding="utf-8", newline="\n") as fh:
+            pass
+        return 0
     prem = [str(r.get("evidence", "")) for r in rows]
     hyp = [str(r.get("claim") or r.get("question", "")) for r in rows]
     rels = []
@@ -125,14 +164,22 @@ def main(argv=None):
     if a.demo:
         if not (a.rows and a.out):
             ap.error("--demo needs --rows and --out")
-        rows = _read_rows(a.rows)
+        try:
+            rows = _read_rows(a.rows)
+        except ValueError as e:
+            sys.stderr.write("ERROR: %s\n" % e)
+            return 2
         preds = run_demo(rows, a.out)
         print(json.dumps({"mode": "demo", "n": len(preds), "out": a.out}, ensure_ascii=False))
         return 0
     if a.ckpt:
         if not (a.rows and a.out):
             ap.error("--ckpt needs --rows and --out")
-        rows = _read_rows(a.rows)
+        try:
+            rows = _read_rows(a.rows)
+        except ValueError as e:
+            sys.stderr.write("ERROR: %s\n" % e)
+            return 2
         rc = run_real(a.ckpt, rows, a.out, a.max_len, a.batch)
         if rc == 0:
             print(json.dumps({"mode": "real", "ckpt": a.ckpt, "n": len(rows), "out": a.out}, ensure_ascii=False))

@@ -52,8 +52,19 @@ class TestLocalCheckpointBackend(unittest.TestCase):
         out = os.path.join(tempfile.mkdtemp(), "preds.jsonl")
         r = run(["--ckpt", os.path.join(tempfile.mkdtemp(), "nope"), "--rows", ROWS, "--out", out])
         self.assertNotEqual(r.returncode, 0)
-        # either clean torch hint (rc=3) or transformers load error — never a silent success
-        self.assertTrue(r.returncode != 0)
+        # clean, non-traceback error: friendly message, no Python traceback
+        self.assertIn("ERROR:", r.stderr)
+        self.assertNotIn("Traceback", r.stderr)
+
+    def test_malformed_rows_fails_cleanly(self):
+        rows = os.path.join(tempfile.mkdtemp(), "bad.jsonl")
+        with open(rows, "w", encoding="utf-8") as fh:
+            fh.write('{"id":"x","claim":bad json}\n')
+        out = os.path.join(tempfile.mkdtemp(), "preds.jsonl")
+        r = run(["--demo", "--rows", rows, "--out", out])
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("invalid JSON on line 1", r.stderr)
+        self.assertNotIn("Traceback", r.stderr)
 
 
 if __name__ == "__main__":
