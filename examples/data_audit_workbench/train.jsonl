@@ -1,0 +1,13 @@
+{"id": "s1", "claim": "台北是台灣的首都。", "evidence": "台北是中華民國台灣的首都。", "label": "supports", "group_id": "G7"}
+{"id": "s2", "claim": "公司營收增長15%。", "evidence": "公司營收同比增長15%。", "label": "supports"}
+{"id": "s3", "claim": "利率維持不變。", "evidence": "央行宣布利率維持不變。", "label": "supports"}
+{"id": "s4", "claim": "會議在週一舉行。", "evidence": "會議定於週一上午舉行。", "label": "supports"}
+{"id": "s5", "claim": "該產品通過檢測。", "evidence": "該產品已通過質量檢測。", "label": "supports"}
+{"id": "s6", "claim": "球隊贏得比賽。", "evidence": "球隊以2比1贏得比賽。", "label": "supports"}
+{"id": "s7", "claim": "氣溫達到30度。", "evidence": "今日最高氣溫達到30度。", "label": "supports"}
+{"id": "DUP", "claim": "重複證據測試句。", "evidence": "這是一段重複的證據句子內容一致。", "label": "supports"}
+{"id": "DUP", "claim": "重複證據測試句二。", "evidence": "這是一段重複的證據句子內容一致。", "label": "supports"}
+{"id": "m1", "claim": "缺少證據的行。", "evidence": "", "label": "supports"}
+{"id": "cf1", "claim": "該政策不包含補貼條款。", "evidence": "該政策包含補貼條款。", "label": "refutes"}
+{"id": "r1", "claim": "股市上漲。", "evidence": "股市下跌。", "label": "refutes"}
+{"id": "i1", "claim": "是否提供更多信息？", "evidence": "證據不足。", "label": "insufficient"}

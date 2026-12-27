@@ -1,0 +1,2 @@
+{"id": "e1", "claim": "台北是台灣的首都。", "evidence": "台北是中華民國台灣的首都。", "label": "supports", "group_id": "G7"}
+{"id": "e2", "claim": "東京是日本的首都。", "evidence": "東京是日本的首都。", "label": "supports"}

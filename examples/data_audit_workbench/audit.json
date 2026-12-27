@@ -1,0 +1,123 @@
+{
+  "workbench_version": "0.5.90",
+  "note": "DEMO: synthetic dataset with PLANTED defects; purpose=tool efficacy, NOT real data conclusions",
+  "audit": {
+    "n": 13,
+    "parse_errors": 0,
+    "duplicate_ids": [
+      "DUP"
+    ],
+    "duplicate_id_count": 1,
+    "missing": {
+      "id": 0,
+      "claim": 0,
+      "evidence": 1
+    },
+    "label_counts": {
+      "supports": 10,
+      "refutes": 2,
+      "insufficient": 1
+    },
+    "imbalanced": true,
+    "text_len": {
+      "min": 0,
+      "max": 16,
+      "mean": 10.2,
+      "median": 11
+    },
+    "near_duplicate_groups": 1,
+    "verdict": "1 duplicate_ids; 1 missing_evidence; label_imbalanced"
+  },
+  "conflict": {
+    "n": 13,
+    "flagged": 6,
+    "by_reason": {
+      "low_lexical_overlap": 5,
+      "number_missing_from_evidence": 1,
+      "negation_polarity_opposite": 1
+    },
+    "items": [
+      {
+        "id": "DUP",
+        "label": "supports",
+        "reasons": [
+          "low_lexical_overlap"
+        ],
+        "neg_mismatch": 0,
+        "num_missing": 0,
+        "overlap": 0.0
+      },
+      {
+        "id": "DUP",
+        "label": "supports",
+        "reasons": [
+          "number_missing_from_evidence",
+          "low_lexical_overlap"
+        ],
+        "neg_mismatch": 0,
+        "num_missing": 1,
+        "overlap": 0.0
+      },
+      {
+        "id": "m1",
+        "label": "supports",
+        "reasons": [
+          "low_lexical_overlap"
+        ],
+        "neg_mismatch": 0,
+        "num_missing": 0,
+        "overlap": 0.0
+      },
+      {
+        "id": "cf1",
+        "label": "refutes",
+        "reasons": [
+          "negation_polarity_opposite"
+        ],
+        "neg_mismatch": 1,
+        "num_missing": 0,
+        "overlap": 0.667
+      },
+      {
+        "id": "r1",
+        "label": "refutes",
+        "reasons": [
+          "low_lexical_overlap"
+        ],
+        "neg_mismatch": 0,
+        "num_missing": 0,
+        "overlap": 0.0
+      },
+      {
+        "id": "i1",
+        "label": "insufficient",
+        "reasons": [
+          "low_lexical_overlap"
+        ],
+        "neg_mismatch": 0,
+        "num_missing": 0,
+        "overlap": 0.0
+      }
+    ]
+  },
+  "leakage": {
+    "splits": {
+      "train": 13,
+      "eval": 2
+    },
+    "group_across_splits": 1,
+    "group_examples": {
+      "G7": [
+        "eval",
+        "train"
+      ]
+    },
+    "id_across_splits": 0,
+    "id_examples": {},
+    "content_across_splits": 1,
+    "content_examples": [
+      "1e4930509b894e3a0687134fc5db5119"
+    ],
+    "verdict": "1 groups across splits; 1 identical claim+evidence across splits"
+  }
+}
