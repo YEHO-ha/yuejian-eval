@@ -19,15 +19,21 @@ import io
 import json
 import os
 import shutil
+import socket
 import sys
 import tempfile
 import threading
+import time
+import traceback
+import urllib.request
 import uuid
 import webbrowser
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
+# Set by POST /api/shutdown so a single-process launcher can stop gracefully (no OS kill needed).
+_SHUTDOWN = threading.Event()
 _ROOT = os.path.dirname(_HERE)
 if _ROOT not in sys.path:
     sys.path.insert(0, _ROOT)
@@ -456,7 +462,9 @@ class Handler(BaseHTTPRequestHandler):
             self._json(404, {"ok": False, "error": "not found"})
 
     def _demo(self):
-        d = os.path.join(_ROOT, "tools", "data", "span_w02")
+        # Data ships INSIDE the package (yuejian_tools/data/span_w02); in a source checkout
+        # that is tools/data/span_w02, so resolve relative to this module's own directory.
+        d = os.path.join(_HERE, "data", "span_w02")
         try:
             with open(os.path.join(d, "spans_w02_samples.jsonl"), encoding="utf-8-sig") as f:
                 s = f.read()
@@ -489,6 +497,9 @@ class Handler(BaseHTTPRequestHandler):
             if self.path == "/api/history_clear":
                 root = _data_root(); idx = _load_index(root); idx["runs"] = []; _save_index(root, idx)
                 return self._json(200, {"ok": True})
+            if self.path == "/api/shutdown":
+                _SHUTDOWN.set()
+                return self._json(200, {"ok": True, "stopping": True})
             return self._json(404, {"ok": False, "error": "not found"})
         except ValueError as exc:
             return self._json(200, {"ok": False, "error": str(exc)})
@@ -808,24 +819,114 @@ if(location.search.indexOf('selftest')>=0){(async()=>{try{
 </script></body></html>'''
 
 
-def main(argv=None):
-    ap = argparse.ArgumentParser(description="YueJian Studio localhost workbench")
-    ap.add_argument("--port", type=int, default=8765)
-    ap.add_argument("--no-open", action="store_true")
-    args = ap.parse_args(argv)
-    httpd = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
-    url = "http://127.0.0.1:%d/" % args.port
-    print("YueJian Studio v%s running at %s  (Ctrl+C to stop)" % (VERSION, url))
-    print("bind=127.0.0.1 only · offline · data stays local")
-    if not args.no_open:
-        threading.Timer(0.6, lambda: webbrowser.open(url)).start()
+STUDIO_HOST = "127.0.0.1"
+DEFAULT_PORT = 8765
+
+
+def _port_in_use(host, port, timeout=0.3):
+    """True if something is already accepting TCP connections on host:port."""
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sk:
+        sk.settimeout(timeout)
+        return sk.connect_ex((host, int(port))) == 0
+
+
+def _health_ok(port, timeout=0.8):
+    """True only if this port is a live YueJian Studio (not some other program)."""
     try:
-        httpd.serve_forever()
-    except KeyboardInterrupt:
-        print("\nstopping…")
-    finally:
-        httpd.server_close()
-    return 0
+        with urllib.request.urlopen("http://127.0.0.1:%d/api/health" % int(port), timeout=timeout) as r:
+            data = json.loads(r.read().decode("utf-8"))
+        return bool(data.get("ok")) and data.get("app") == "yuejian-studio"
+    except Exception:
+        return False
+
+
+def _wait_health(port, timeout=12.0):
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        if _health_ok(port):
+            return True
+        time.sleep(0.15)
+    return False
+
+
+def _pick_free_port(host, start, tries=20):
+    for port in range(int(start), int(start) + tries + 1):
+        if not _port_in_use(host, port):
+            return port
+    return None
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="YueJian Studio localhost workbench (127.0.0.1 only)")
+    ap.add_argument("--port", type=int, default=DEFAULT_PORT)
+    ap.add_argument("--no-open", action="store_true", help="do not open a browser")
+    ap.add_argument("--strict-port", action="store_true", help="fail if --port is busy instead of auto-picking")
+    args = ap.parse_args(argv)
+
+    host = STUDIO_HOST  # bind loopback only, never a public interface
+    port = int(args.port)
+
+    try:
+        # An existing Studio already on this port: just open it (idempotent restart).
+        if _port_in_use(host, port):
+            if _health_ok(port):
+                url = "http://127.0.0.1:%d/" % port
+                print("[i] YueJian Studio 已在 %s 运行，直接打开。" % url)
+                if not args.no_open:
+                    try:
+                        webbrowser.open(url)
+                    except Exception as exc:
+                        print("[!] 打开浏览器失败：%s（请手动访问 %s）" % (exc, url))
+                return 0
+            # Port busy with a NON-Studio program.
+            if args.strict_port:
+                print("[X] 端口 %d 已被其他程序占用。" % port)
+                print("    解决办法：关闭占用端口的程序，或换端口，例如  python -m yuejian_tools.studio_server --port 8766")
+                return 2
+            picked = _pick_free_port(host, port + 1)
+            if picked is None:
+                print("[X] %d~%d 端口均被占用，无法启动。请释放端口后重试。" % (port + 1, port + 20))
+                return 2
+            print("[!] 端口 %d 被其他程序占用，自动改用 %d。" % (port, picked))
+            port = picked
+
+        try:
+            httpd = ThreadingHTTPServer((host, port), Handler)
+        except OSError as exc:
+            print("[X] 无法绑定 %s:%d -> %s" % (host, port, exc))
+            print("    解决办法：换端口（如 --port 8766），或关闭占用该端口的程序。")
+            return 2
+
+        url = "http://127.0.0.1:%d/" % port
+        _SHUTDOWN.clear()
+        server_thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+        server_thread.start()
+
+        if not _wait_health(port, timeout=12.0):
+            print("[X] 服务进程已启动但健康检查失败（/api/health 无响应）。")
+            httpd.shutdown(); httpd.server_close()
+            return 3
+
+        print("YueJian Studio v%s 已就绪: %s" % (VERSION, url))
+        print("bind=127.0.0.1 only · offline · data stays local · 按 Ctrl+C 停止")
+        if not args.no_open:
+            try:
+                webbrowser.open(url)
+            except Exception as exc:
+                print("[!] 自动打开浏览器失败：%s（请手动访问 %s）" % (exc, url))
+        try:
+            while server_thread.is_alive() and not _SHUTDOWN.is_set():
+                server_thread.join(0.5)
+        except KeyboardInterrupt:
+            print("\n正在停止…")
+        finally:
+            httpd.shutdown(); httpd.server_close()
+            print("已停止。可重新运行本脚本再次启动。")
+        return 0
+    except Exception:
+        print("[X] 启动异常：")
+        traceback.print_exc()
+        return 1
 
 
 if __name__ == "__main__":
