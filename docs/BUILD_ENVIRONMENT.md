@@ -1,7 +1,8 @@
 # 构建环境说明（BUILD_ENVIRONMENT）
 
 - 产品：`yuejian-eval 0.6.0rc1`
-- R2 源码提交：`eeb9f9b644c6f803a7a7a7e54852f14cafbe60be`
+- 产品源码提交：`eeb9f9b644c6f803a7a7a7e54852f14cafbe60be`（R2/R2.1）
+- R2.1 审计：仅测试与文档补强，不重建 wheel
 - 构建日期：2026-12-28（Etc/GMT-8）
 
 ## Windows 构建机

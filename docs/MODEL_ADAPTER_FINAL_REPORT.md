@@ -1,6 +1,6 @@
 # Model Adapter 最终报告（MODEL_ADAPTER_FINAL_REPORT）
 
-- 版本：0.6.0rc1（质量审计构建 `28ef78d`）
+- 版本：0.6.0rc1（产品源码 `eeb9f9b`；R2.1 审计）
 - 契约：`rc7.adapter.v1`
 - 标签：`supports / refutes / insufficient`
 - 任务：`classification / span`

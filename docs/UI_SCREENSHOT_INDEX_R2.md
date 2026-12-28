@@ -1,7 +1,7 @@
-# UI 最终截图索引（R2/UI_SCREENSHOT_INDEX_R2）
+# UI 最终截图索引（R2.1/UI_SCREENSHOT_INDEX_R2）
 
 - 版本：0.6.0rc1
-- R2 代码提交：`eeb9f9b`
+- 产品源码提交：`eeb9f9b`（R2/R2.1）
 - 截图来源：真实 `tools/studio_server.py` + 真实 Edge；R2 交互截图由 Playwright 驱动真实 Edge 完成。
 - 目录：`docs/screenshots/`
 

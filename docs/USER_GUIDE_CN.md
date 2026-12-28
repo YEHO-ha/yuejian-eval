@@ -1,7 +1,7 @@
 # 粤鉴 AI 评测工作台 用户操作手册（USER_GUIDE_CN）
 
 - 产品：`yuejian-eval` / 粤鉴 AI Studio
-- 版本：0.6.0rc1（质量审计构建 `28ef78d`）
+- 版本：0.6.0rc1（产品源码 `eeb9f9b`；R2.1 审计）
 - 适用：Windows / Linux，本机离线使用
 - 状态：内部试用可用；公开发布仍为 CONDITIONAL PASS
 

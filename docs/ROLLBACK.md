@@ -1,6 +1,6 @@
 # 回滚方案（ROLLBACK）
 
-- 当前质量审计构建：`28ef78d`
+- 当前产品源码构建：`eeb9f9b`（R2.1 审计；最终 wheel `bf54350f...`）
 - 上一候选：`5cb5e07`（tag `rc7-candidate`）
 - RC6 稳定基线：`de4086e15d293110aa6e3c2801c0a1f23bb73194`（tag `rc6-canonical`）
 - RC6 工件目录：`_mvp_rc6/`（只读，不得覆盖）

@@ -1,6 +1,7 @@
 # SHA256 完整性报告（SHA256_INTEGRITY_REPORT）
 
 - 版本：`yuejian-eval 0.6.0rc1`
+- 产品源码提交：`eeb9f9b644c6f803a7a7a7e54852f14cafbe60be`
 - 交付目录：`rc7_release_final_r21`（R2.1 独立目录，不覆盖 R2）
 - 校验算法：SHA-256；逐文件计算，统一清单 `RELEASE_SHA256.txt`（按相对路径排序）。
 - 清单文件数：**44 个**（不含 `RELEASE_SHA256.txt` 自身；交付目录实际 45 个文件）
