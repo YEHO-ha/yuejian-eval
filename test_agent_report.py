@@ -39,6 +39,17 @@ class AgentReportTest(unittest.TestCase):
         self.assertIn("precision", md)
         self.assertIn("f1", md)
 
+    def test_missing_gold_class_is_not_zero_score(self):
+        run = {"run_id": "r4", "task": "relation_eval", "status": "completed", "exit_code": 0,
+               "model_id": "g330", "model_path": "/data/x", "dataset": "/tmp/d.jsonl",
+               "metrics": {"total": 1266, "macro_f1": None,
+                           "per_class": {"supports": {"precision": 0.93, "recall": 0.9, "f1": 0.91},
+                                         "refutes": {"precision": 0.86, "recall": 0.82, "f1": 0.84}}},
+               "raw": {}, "engine_sha_before": {}, "engine_sha_after": {}}
+        md = build_markdown(run)
+        self.assertIn("macro_f1", md)
+        self.assertIn("不要把它当成 0 分", md)
+
 
 if __name__ == "__main__":
     unittest.main()

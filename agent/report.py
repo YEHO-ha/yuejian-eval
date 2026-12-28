@@ -13,8 +13,17 @@ def _metric_lines(metrics):
     keys = ("total", "coverage", "scored", "macro_f1", "n_rows", "precision", "recall", "f1",
             "char_tp", "char_fp", "char_fn", "gold_unknown", "unknown", "failed", "partial")
     for key in keys:
-        if key in metrics:
+        if key in metrics and metrics[key] is not None:
             lines.append("- %s: `%s`" % (key, metrics[key]))
+    per_class = metrics.get("per_class")
+    if isinstance(per_class, dict):
+        for label, values in per_class.items():
+            if isinstance(values, dict):
+                lines.append("- `%s`: precision=`%s`, recall=`%s`, f1=`%s`" % (
+                    label, values.get("precision"), values.get("recall"), values.get("f1")))
+    if metrics.get("macro_f1") is None and per_class:
+        lines.append("- 注意：`macro_f1` 为空是因为存在 gold 样本为 0 的类别；不要把它当成 0 分，"
+                     "请按有样本类别分别看 P/R/F1。")
     return lines or ["- 指标：报告存在但没有可识别的指标字段"]
 
 
