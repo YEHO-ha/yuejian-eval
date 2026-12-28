@@ -13,6 +13,12 @@
 
 - 内容：173 成员，成员名/逐成员 SHA 完全一致（diff=[]），文件 SHA 仅 ZIP 时间戳差异。
 
+## 零点五、`verify_install.py`（R2 构建）
+
+- 对最终 R2 wheel 实跑 `python -X utf8 verify_install.py`：**`ok: true`，17 个步骤全部通过**。
+- 覆盖：build / install / import_from_site / demo / studio_e2e / check_examples / external_cli / backend_cli / preflight_cli / repro_audit_cli / shortcut_auto_cli / error_decomp_cli / ab_seeds_cli / per_class_diag_cli / g1_eval_cli / api_backend_dryrun。
+- 此次构建 wheel：949,020 bytes，SHA256 `fe4c28070a0dd90fbb0c79e2af05b31ae5de66f3c53c5c39754c1c7e046b1db9`（仅本次构建文件 SHA，不替代 b1 交付包）。
+
 ## 一、Windows 全新 venv
 
 - 目录：`_r2_win`（全新）
