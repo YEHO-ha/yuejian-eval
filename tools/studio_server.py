@@ -20,6 +20,7 @@ import json
 import os
 import shutil
 import socket
+import subprocess
 import sys
 import tempfile
 import threading
@@ -54,8 +55,10 @@ except ImportError:
 
 try:  # RC7 helpers (validation / quality / span csv / per-row stats)
     from tools import studio_rc7 as r7
+    from tools import model_adapter as mad
 except ImportError:
     from yuejian_tools import studio_rc7 as r7
+    from yuejian_tools import model_adapter as mad
 
 LABELS = ("supports", "refutes", "insufficient")
 VERSION = getattr(yj, "VERSION", getattr(yj, "__version__", "0.5.98"))
@@ -451,14 +454,170 @@ def _templates():
             "span": {"samples": span_s, "preds": span_p}}
 
 
-def _new_job(body):
+
+
+def _infer_root():
+    root = _data_root()
+    d = os.path.join(root, "inferences")
+    os.makedirs(d, exist_ok=True)
+    return d
+
+
+def _dataset_texts(did):
+    root = _data_root(); idx = _load_index(root)
+    meta = next((d for d in idx.get("datasets", []) if d["id"] == did), None)
+    if not meta:
+        raise ValueError("dataset not found: %s" % did)
+    ddir = os.path.join(root, "datasets", did)
+    def rd(name):
+        p = os.path.join(ddir, name)
+        return open(p, encoding="utf-8-sig").read() if os.path.exists(p) else ""
+    return meta, rd("samples.jsonl"), rd("preds.jsonl"), rd("baseline.jsonl")
+
+
+def _adapter_env_defaults(adapter_id, cfg):
+    cfg = dict(cfg or {})
+    if os.environ.get("YJ_LOCAL_MODEL_DIR") and not cfg.get("model_dir"):
+        cfg["model_dir"] = os.environ["YJ_LOCAL_MODEL_DIR"]
+    if os.environ.get("YJ_LOCAL_MODEL_CODE_DIR") and not cfg.get("code_dir"):
+        cfg["code_dir"] = os.environ["YJ_LOCAL_MODEL_CODE_DIR"]
+    return cfg
+
+
+def _infer_run(job, body):
+    job["status"] = "running"
+    proc = None
+    try:
+        adapter_id = body.get("adapter_id")
+        cfg = _adapter_env_defaults(adapter_id, body.get("config") or {})
+        task = body.get("task") or "classification"
+        if body.get("dataset_id"):
+            meta, s_text, p_text, b_text = _dataset_texts(body["dataset_id"])
+            dataset_meta = meta
+        else:
+            s_text = body.get("samples_text") or ""
+            p_text = body.get("preds_text") or ""
+            b_text = ""
+            dataset_meta = {"id": None, "name": "ad-hoc"}
+        samples = parse_rows(s_text)
+        if not samples:
+            raise ValueError("no samples to infer")
+        job["progress"] = {"stage": "预检适配器", "processed": 0, "total": len(samples), "errors": 0}
+        if job["_cancel"]:
+            raise JobCancelled()
+        adapter = mad.get_adapter(adapter_id, cfg)
+        model_python = body.get("model_python") or cfg.get("python_exe") or os.environ.get("YJ_MODEL_PYTHON")
+        use_sub = adapter_id.startswith("local-hf") and bool(model_python)
+        if use_sub:
+            v = adapter.validate_config()
+            hard = [e for e in v.get("errors", []) if e.get("code") != "missing_dependency"]
+            if hard:
+                raise ValueError("适配器不可用：%s" % "; ".join(e.get("message", "") for e in hard))
+            job["log"].append("模型文件校验通过；torch/transformers 依赖由独立 ML 解释器提供")
+        else:
+            st = adapter.status()
+            if st.get("status") != mad.STATUS_READY:
+                raise ValueError("适配器不可用：%s%s" % (st.get("status"), ("：" + st.get("detail", "")) if st.get("detail") else ""))
+        iid = "inf_" + uuid.uuid4().hex[:10]
+        idir = os.path.join(_infer_root(), iid); os.makedirs(idir, exist_ok=True)
+        started = _now(); t0 = __import__("time").time()
+        if use_sub:
+            cfgp = os.path.join(idir, "adapter_config.json")
+            with open(cfgp, "w", encoding="utf-8", newline="\n") as f:
+                json.dump(cfg, f, ensure_ascii=False)
+            sp = os.path.join(idir, "samples_in.jsonl")
+            with open(sp, "w", encoding="utf-8", newline="\n") as f:
+                for row in samples:
+                    f.write(json.dumps(row, ensure_ascii=False) + "\n")
+            outp = os.path.join(idir, "worker_result.json")
+            worker = os.path.join(_HERE, "infer_worker.py")
+            env = dict(os.environ)
+            env["PYTHONPATH"] = _ROOT + os.pathsep + env.get("PYTHONPATH", "")
+            env["PYTHONIOENCODING"] = "utf-8"
+            job["log"].append("使用独立 ML 解释器：%s" % model_python)
+            proc = subprocess.Popen([model_python, worker, "--adapter", adapter_id, "--config", cfgp,
+                                     "--samples", sp, "--task", task, "--out", outp],
+                                    stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                                    encoding="utf-8", errors="replace", env=env)
+            for line in proc.stdout:
+                line = line.rstrip("\n")
+                if line.startswith("PROGRESS\t"):
+                    _, stage, i, n = line.split("\t")
+                    _job_progress(job, stage, int(i), int(n))
+                    if job["_cancel"]:
+                        proc.terminate()
+                        raise JobCancelled()
+            rc = proc.wait()
+            err = proc.stderr.read() if proc.stderr else ""
+            if rc != 0 and not os.path.exists(outp):
+                raise ValueError("推理子进程失败 rc=%s %s" % (rc, err[-800:]))
+            with open(outp, encoding="utf-8") as f:
+                result = json.load(f)
+            if result.get("status") == "failed" and not result.get("predictions"):
+                raise ValueError(result.get("error") or "推理失败")
+        else:
+            result = adapter.predict_batch(samples, task=task,
+                                           progress=lambda stg, i, n: (progress_update(job, stg, i, n)),
+                                           cancel=lambda: job["_cancel"])
+        elapsed = round(__import__("time").time() - t0, 2)
+        preds = mad.to_engine_preds(result, task=task)
+        failed = result.get("failed") or []
+        pp = os.path.join(idir, "preds.jsonl")
+        with open(pp, "w", encoding="utf-8", newline="\n") as f:
+            for row in preds:
+                f.write(json.dumps(row, ensure_ascii=False) + "\n")
+        fp = os.path.join(idir, "failed.jsonl")
+        with open(fp, "w", encoding="utf-8", newline="\n") as f:
+            for row in failed:
+                f.write(json.dumps(row, ensure_ascii=False) + "\n")
+        meta = {"inference_id": iid, "job_id": job["id"], "created": started,
+                "finished": _now(), "elapsed_sec": elapsed,
+                "dataset_id": dataset_meta.get("id"), "dataset_name": dataset_meta.get("name"),
+                "dataset_version": dataset_meta.get("version"), "dataset_sha256": dataset_meta.get("sha256"),
+                "adapter": result.get("adapter") or adapter.metadata(),
+                "adapter_id": adapter_id, "task": task,
+                "config": {k: v for k, v in cfg.items() if k not in ("api_key", "key", "token")},
+                "input_samples": len(samples), "completed": result.get("counts", {}).get("completed", len(preds)),
+                "failed": len(failed), "cancelled": result.get("counts", {}).get("cancelled", 0),
+                "status": result.get("status"), "coverage": round(len(preds) / max(1, len(samples)), 4),
+                "schema_version": mad.SCHEMA_VERSION,
+                "preds_path": "preds.jsonl", "preds_sha256": r7.sha256_text(open(pp, encoding="utf-8").read()),
+                "failed_path": "failed.jsonl"}
+        mp = os.path.join(idir, "meta.json")
+        with open(mp, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(meta, f, ensure_ascii=False, indent=2)
+        root = _data_root(); idx = _load_index(root)
+        idx.setdefault("inferences", []).insert(0, meta)
+        _save_index(root, idx)
+        job["result"] = {"inference": meta, "preview": preds[:5], "task": task,
+                         "dataset_id": meta["dataset_id"]}
+        job["progress"] = {"stage": "完成", "processed": len(samples), "total": len(samples),
+                           "errors": len(failed)}
+        job["status"] = "done"
+    except JobCancelled:
+        job["status"] = "cancelled"; job["log"].append("已取消，已完成结果若存在会保留为 partial")
+        if proc and proc.poll() is None:
+            proc.terminate()
+    except Exception as exc:  # noqa: BLE001
+        job["status"] = "error"; job["error"] = "%s: %s" % (type(exc).__name__, exc)
+        job["log"].append(job["error"])
+
+
+def progress_update(job, stage, processed, total):
+    _job_progress(job, stage, processed, total)
+    if job["_cancel"]:
+        raise JobCancelled()
+
+
+def _new_job(body, kind="eval"):
     jid = "job_" + uuid.uuid4().hex[:10]
-    job = {"id": jid, "status": "queued", "created": _now(),
+    job = {"id": jid, "status": "queued", "created": _now(), "kind": kind,
            "progress": {"stage": "排队", "processed": 0, "total": 0, "errors": 0},
            "log": [], "result": None, "error": None, "_cancel": False}
     with _JOBS_LOCK:
         _JOBS[jid] = job
-    threading.Thread(target=_job_run, args=(job, body), daemon=True).start()
+    target = _infer_run if kind == "infer" else _job_run
+    threading.Thread(target=target, args=(job, body), daemon=True).start()
     return job
 
 
@@ -645,6 +804,30 @@ class Handler(BaseHTTPRequestHandler):
             self._json(200, _templates())
         elif path == "/api/job_status":
             self._json(200, self._job_status(q.get("id")))
+        elif path == "/api/adapters":
+            mp = os.environ.get("YJ_MODEL_PYTHON", "")
+            confs = {
+                "local-hf": {"model_dir": os.environ.get("YJ_LOCAL_MODEL_DIR", "")},
+                "local-hf-span": {"model_dir": os.environ.get("YJ_LOCAL_MODEL_DIR", ""),
+                                  "code_dir": os.environ.get("YJ_LOCAL_MODEL_CODE_DIR", "")},
+                "openai-compatible": {"base_url": os.environ.get("YJ_OPENAI_BASE_URL", ""),
+                                      "model": os.environ.get("YJ_OPENAI_MODEL", ""),
+                                      "api_key_env": os.environ.get("YJ_OPENAI_KEY_ENV", "")},
+            }
+            cats = mad.catalog(confs)
+            if mp:
+                for a in cats:
+                    if a.get("adapter_id", "").startswith("local-hf"):
+                        v = mad.get_adapter(a["adapter_id"], confs.get(a["adapter_id"], {})).validate_config()
+                        hard = [e for e in v.get("errors", []) if e.get("code") != "missing_dependency"]
+                        if not hard:
+                            a["status"] = "ready"
+                            a["status_detail"] = "依赖由独立 ML 解释器提供：%s" % mp
+                            a["fix"] = ""
+            self._json(200, {"ok": True, "adapters": cats, "model_python": mp})
+        elif path == "/api/inference_list":
+            root = _data_root(); idx = _load_index(root)
+            self._json(200, {"ok": True, "inferences": idx.get("inferences", [])})
         else:
             self._json(404, {"ok": False, "error": "not found"})
 
@@ -679,6 +862,14 @@ class Handler(BaseHTTPRequestHandler):
                 return self._api_run(body)
             if self.path == "/api/job_start":
                 return self._json(200, {"ok": True, "job_id": _new_job(body)["id"]})
+            if self.path == "/api/adapter_test":
+                return self._api_adapter_test(body)
+            if self.path == "/api/infer_start":
+                return self._json(200, {"ok": True, "job_id": _new_job(body, kind="infer")["id"]})
+            if self.path == "/api/inference_load":
+                return self._json(200, self._api_inference_load(body))
+            if self.path == "/api/inference_download":
+                return self._json(200, self._api_inference_download(body))
             if self.path == "/api/job_status":
                 return self._json(200, self._job_status(body.get("id")))
             if self.path == "/api/job_cancel":
@@ -718,6 +909,49 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(200, {"ok": False, "error": str(exc)})
         except Exception as exc:  # noqa: BLE001 - return readable error, never crash the server
             return self._json(200, {"ok": False, "error": "%s: %s" % (type(exc).__name__, exc)})
+
+    def _api_adapter_test(self, body):
+        aid = body.get("adapter_id")
+        cfg = _adapter_env_defaults(aid, body.get("config") or {})
+        try:
+            adapter = mad.get_adapter(aid, cfg)
+        except mad.AdapterError as exc:
+            return self._json(200, {"ok": False, "error": exc.message, "error_code": exc.code, "fix": exc.fix})
+        res = adapter.connect_test()
+        if aid == "openai-compatible" and res.get("ok"):
+            samples = parse_rows(body.get("samples_text") or "") if body.get("samples_text") else []
+            if samples:
+                res["preview"] = adapter.preview(samples[:1])
+        return self._json(200, res)
+
+    def _inference_find(self, iid):
+        root = _data_root(); idx = _load_index(root)
+        return next((x for x in idx.get("inferences", []) if x.get("inference_id") == iid), None)
+
+    def _api_inference_load(self, body):
+        meta = self._inference_find(body.get("id"))
+        if not meta:
+            return {"ok": False, "error": "inference not found"}
+        base = os.path.join(_infer_root(), meta["inference_id"])
+        preds = open(os.path.join(base, "preds.jsonl"), encoding="utf-8").read() if os.path.exists(os.path.join(base, "preds.jsonl")) else ""
+        if meta.get("dataset_id"):
+            _, s_text, _, _ = _dataset_texts(meta["dataset_id"])
+        else:
+            s_text = ""
+        return {"ok": True, "meta": meta, "samples_text": s_text, "preds_text": preds, "task": meta.get("task")}
+
+    def _api_inference_download(self, body):
+        meta = self._inference_find(body.get("id"))
+        if not meta:
+            return {"ok": False, "error": "inference not found"}
+        base = os.path.join(_infer_root(), meta["inference_id"])
+        which = body.get("which") or "preds"
+        name = "preds.jsonl" if which == "preds" else "failed.jsonl"
+        p = os.path.join(base, name)
+        if not os.path.exists(p):
+            return {"ok": False, "error": "%s not found" % name}
+        return {"ok": True, "filename": "%s_%s" % (meta["inference_id"], name),
+                "content": open(p, encoding="utf-8").read()}
 
     def _api_inspect(self, body):
         s_rows = parse_rows(body.get("samples_text", ""))

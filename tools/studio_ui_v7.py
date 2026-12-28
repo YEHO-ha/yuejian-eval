@@ -53,6 +53,7 @@ th{color:var(--mut);font-weight:600;position:sticky;top:0;background:var(--card)
  <button class="tab" data-v="work" onclick="show('work')">🧪 评测工作台</button>
  <button class="tab" data-v="data" onclick="show('data')">📚 数据集</button>
  <button class="tab" data-v="hist" onclick="show('hist')">🕘 运行历史</button>
+ <button class="tab" data-v="infer" onclick="show('infer')">🤖 模型推理</button>
 </nav><span class="tag" id="ver"></span></header>
 <main>
  <section id="view-home" class="view">
@@ -144,6 +145,33 @@ th{color:var(--mut);font-weight:600;position:sticky;top:0;background:var(--card)
    <div id="runTable"></div>
   </div>
  </section>
+ <section id="view-infer" class="view" style="display:none">
+  <div class="card">
+   <h3>模型适配器（真实状态，不使用 mock）</h3>
+   <div id="adapterCards" class="taskgrid"></div>
+   <p class="muted" style="margin:8px 0 0">真实 HF 模型需要本机安装 torch/transformers，并指定本地模型目录；缺少依赖或模型时状态会明确显示，绝不会伪造推理结果。OpenAI 兼容接口必须由你显式配置并授权联网。</p>
+  </div>
+  <div class="card">
+   <h3>批量推理</h3>
+   <div class="grid">
+    <div><label>数据集</label><br><select id="infDs" style="min-width:240px"></select></div>
+    <div><label>Adapter</label><br><select id="infAdapter" onchange="infFields()"></select></div>
+    <div><label>任务</label><br><select id="infTask"><option value="classification">classification</option><option value="span">span</option></select></div>
+    <div><label>本机 ML Python（可选）</label><br><input type="text" id="infPy" placeholder="C:\...\python.exe" style="min-width:260px"></div>
+   </div>
+   <div id="infCfg" class="map" style="margin-top:8px"></div>
+   <div class="flex" style="margin-top:8px">
+    <button class="ghost" id="btnAdapterTest">预检 / 连接测试</button>
+    <button id="btnInferRun">▶ 开始批量推理</button>
+    <button class="danger" id="btnInferCancel" style="display:none">取消</button>
+    <span id="infMsg" class="muted"></span>
+   </div>
+   <div style="margin-top:8px"><div class="bar"><i id="infBar"></i></div><div id="infProg" class="muted"></div></div>
+  </div>
+  <div class="card" id="infResultCard" style="display:none"><h3>推理结果</h3><div id="infResult"></div></div>
+  <div class="card"><h3>推理历史</h3><div id="infHistory" class="muted">（暂无）</div></div>
+ </section>
+
  <div id="modal" class="modal" onclick="if(event.target.id==='modal')closeModal()"><div id="modalBody"></div></div>
  <div id="selftest" style="display:none"></div>
 </main>
@@ -155,7 +183,7 @@ async function getj(url){const r=await fetch(url);return await r.json();}
 function esc(s){return (s==null?'':String(s)).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function fmt(v){return v==null?'N/A':(+v).toFixed(4);}
 function readFile(inp){return new Promise(res=>{const f=inp.files[0];if(!f)return res(null);const rd=new FileReader();rd.onload=async()=>res({name:f.name,size:f.size,text:rd.result});rd.readAsText(f,'utf-8');});}
-function show(v){['home','work','data','hist'].forEach(k=>{const el=document.getElementById('view-'+k);if(el)el.style.display=(k===v?'block':'none');});document.querySelectorAll('.tab').forEach(b=>{if(b.dataset.v===v)b.classList.add('active');else b.classList.remove('active');});if(v==='data'||v==='hist')loadStore();}
+function show(v){['home','work','data','hist','infer'].forEach(k=>{const el=document.getElementById('view-'+k);if(el)el.style.display=(k===v?'block':'none');});document.querySelectorAll('.tab').forEach(b=>{if(b.dataset.v===v)b.classList.add('active');else b.classList.remove('active');});if(v==='data'||v==='hist')loadStore();if(v==='infer')loadInfer();}
 function pickTask(t){ST.task=t;document.querySelector('#task').value=t;$('#runMsg').textContent='';}
 fetch('/api/health').then(r=>r.json()).then(h=>{document.querySelector('#ver').textContent='v'+h.version;});
 async function loadTpl(task){const t=await getj('/api/templates');if(!t.ok){alert(t.error);return;}const pack=t[task];ST.s=pack.samples;ST.p=pack.preds;ST.b='';ST.task=task;document.querySelector('#task').value=task;show('work');await inspectText();}
@@ -290,7 +318,54 @@ document.querySelector('#btnSaveDs2').onclick=saveDs2;
 document.querySelector('#btnTpl').onclick=dlTpl;
 document.querySelector('#btnSearchHist').onclick=searchHist;
 document.querySelector('#btnClearHist').onclick=clearHist;
+document.querySelector('#btnAdapterTest').onclick=adapterTest;
+document.querySelector('#btnInferRun').onclick=inferRun;
+document.querySelector('#btnInferCancel').onclick=inferCancel;
+
+let INF={adapters:[],job:null,last:null};
+async function loadInfer(){
+ const a=await getj('/api/adapters');INF.adapters=a.adapters||[];window._modelPython=a.model_python||'';
+ const ac=$('#adapterCards');ac.innerHTML=INF.adapters.map(x=>'<div class="task"><h4>'+esc(x.display_name)+' <span class="badge '+(x.status==='ready'?'b-ok':(x.status==='preview_only'?'b-warn':'b-bad'))+'">'+esc(x.status)+'</span></h4><div class="meta">'+esc(x.adapter_id)+' · '+(x.is_model?'真实模型':'非模型基线')+'<br>'+esc(x.status_detail||'')+'</div>'+(x.fix?'<div class="meta">修复：'+esc(x.fix)+'</div>':'')+'</div>').join('');
+ const sel=$('#infAdapter');const cur=sel.value;sel.innerHTML=INF.adapters.map(x=>'<option value="'+esc(x.adapter_id)+'">'+esc(x.display_name)+' ('+x.status+')</option>').join('');if(cur)sel.value=cur;infFields();
+ const st=await getj('/api/store');const ds=$('#infDs');const cd=ds.value;ds.innerHTML='<option value="">（选择已保存数据集）</option>'+(st.datasets||[]).map(d=>'<option value="'+esc(d.id)+'">'+esc(d.name)+' v'+(d.version||1)+' · '+(d.samples_count||'')+'行</option>').join('');if(cd)ds.value=cd;
+ const il=await getj('/api/inference_list');const h=$('#infHistory');const list=il.inferences||[];h.innerHTML=list.length?'<div class="scroll"><table><thead><tr><th>时间</th><th>数据集</th><th>Adapter</th><th>覆盖</th><th>状态</th><th>操作</th></tr></thead><tbody>'+list.map(x=>'<tr><td class="muted">'+esc(x.created)+'</td><td>'+esc(x.dataset_name||'')+'</td><td>'+esc(x.adapter_id)+'</td><td>'+x.coverage+'</td><td>'+esc(x.status)+'</td><td><button class="ghost" onclick="infLoad(\''+x.inference_id+'\')">进入评测</button></td></tr>').join('')+'</tbody></table></div>':'（暂无）';
+}
+function infFields(){const id=$('#infAdapter').value;const c=$('#infCfg');let h='';
+ if(id==='local-hf'){h='<div class="row"><label>本地模型目录</label><input type="text" id="cfgModelDir" placeholder="D:\\models\\my-model"></div><div class="row"><label>max_length</label><input type="text" id="cfgMaxLen" value="512"></div>';}
+ else if(id==='local-hf-span'){h='<div class="row"><label>本地模型目录</label><input type="text" id="cfgModelDir"></div><div class="row"><label>自定义代码目录(可选)</label><input type="text" id="cfgCodeDir"></div><div class="row"><label>阈值</label><input type="text" id="cfgThreshold" value="0.5"></div>';}
+ else if(id==='openai-compatible'){h='<div class="row"><label>base_url</label><input type="text" id="cfgBaseUrl" placeholder="https://host/v1"></div><div class="row"><label>model</label><input type="text" id="cfgModel"></div><div class="row"><label>密钥环境变量名</label><input type="text" id="cfgKeyEnv" placeholder="MY_API_KEY"></div>';}
+ else {h='<div class="muted">词面基线无需配置；它不是训练模型，仅用于验证流程。</div>';}
+ c.innerHTML=h;
+}
+function infConfig(){const id=$('#infAdapter').value;const g=x=>{const e=document.getElementById(x);return e?e.value:'';};
+ if(id==='local-hf')return{model_dir:g('cfgModelDir'),max_length:+g('cfgMaxLen')||512};
+ if(id==='local-hf-span')return{model_dir:g('cfgModelDir'),code_dir:g('cfgCodeDir'),threshold:+g('cfgThreshold')||0.5};
+ if(id==='openai-compatible')return{base_url:g('cfgBaseUrl'),model:g('cfgModel'),api_key_env:g('cfgKeyEnv')};
+ return{};}
+async function adapterTest(){const id=$('#infAdapter').value;const r=await post('/api/adapter_test',{adapter_id:id,config:infConfig()});$('#infMsg').innerHTML=r.ok?'<span class="ok">✓ '+esc(r.status||'ready')+'</span>':'<span class="err">✗ '+esc(r.status||'')+' '+esc(r.detail&&JSON.stringify(r.detail)||r.error||'')+'</span>';}
+async function inferRun(){
+ const did=$('#infDs').value;if(!did){$('#infMsg').innerHTML='<span class="err">请选择一个已保存数据集</span>';return;}
+ $('#infMsg').textContent='推理中…';$('#btnInferRun').disabled=true;$('#btnInferCancel').style.display='inline-block';
+ const body={dataset_id:did,adapter_id:$('#infAdapter').value,task:$('#infTask').value,config:infConfig(),model_python:$('#infPy').value||window._modelPython||''};
+ const r=await post('/api/infer_start',body);
+ if(!r.ok){$('#infMsg').innerHTML='<span class="err">'+esc(r.error)+'</span>';$('#btnInferRun').disabled=false;return;}
+ INF.job=r.job_id;await pollInfer(r.job_id);
+}
+async function pollInfer(id){
+ for(let i=0;i<20000;i++){const s=await post('/api/job_status',{id:id});const p=s.progress||{};const pct=p.total?Math.round(100*p.processed/p.total):0;$('#infBar').style.width=pct+'%';$('#infProg').textContent='阶段：'+(p.stage||'')+' · '+p.processed+'/'+(p.total||'?')+' · 失败 '+p.errors;
+  if(s.status==='done'){INF.last=s.result;renderInfer(s.result);$('#infMsg').textContent='完成';loadInfer();break;}
+  if(s.status==='error'){$('#infMsg').innerHTML='<span class="err">失败：'+esc(s.error||'')+'</span>';$('#infProg').textContent=(s.log||[]).join(' | ');break;}
+  if(s.status==='cancelled'){$('#infMsg').textContent='已取消';break;}
+  await sleep(200);}
+ $('#btnInferRun').disabled=false;$('#btnInferCancel').style.display='none';
+}
+function renderInfer(res){const m=res.inference;const c=$('#infResultCard');c.style.display='block';$('#infResult').innerHTML='<div class="grid">'+kpi(m.coverage,'ID 覆盖率')+kpi(m.completed,'成功')+kpi(m.failed,'失败')+kpi(m.elapsed_sec+'s','耗时')+'</div><div class="muted" style="margin-top:6px">adapter='+esc(m.adapter_id)+' · 权重 SHA='+esc((m.adapter.weights_sha256||'').slice(0,16)||'N/A')+' · 预测 SHA='+esc((m.preds_sha256||'').slice(0,16))+'</div><div class="flex" style="margin-top:8px"><button class="ghost" onclick="infDl(\''+m.inference_id+'\',\'preds\')">下载预测</button><button class="ghost" onclick="infDl(\''+m.inference_id+'\',\'failed\')">下载失败样本</button><button onclick="infLoad(\''+m.inference_id+'\')">进入评测 →</button></div>';}
+async function infDl(id,which){const r=await post('/api/inference_download',{id:id,which:which});if(!r.ok){alert(r.error);return;}download(r.filename,r.content);}
+async function infLoad(id){const r=await post('/api/inference_load',{id:id});if(!r.ok){alert(r.error);return;}ST.s=r.samples_text;ST.p=r.preds_text;ST.b='';ST.task=r.task;ST.ds=r.meta.dataset_id||null;document.querySelector('#task').value=r.task;await inspectText();show('work');}
+async function inferCancel(){if(INF.job)await post('/api/job_cancel',{id:INF.job});$('#infMsg').textContent='取消中…';}
+
 loadStore();
+(function(){const v=new URLSearchParams(location.search).get('view');if(v)show(v);})();
 if(location.search.indexOf('selftest')>=0){(async()=>{try{
  const d=await getj('/api/demo');ST.s=d.samples_text;ST.p=d.preds_text;ST.task=d.task;document.querySelector('#task').value=d.task;
  await run(false);
