@@ -29,6 +29,12 @@ python -m agent.cli run --spec spec.json --run-dir <runs_root>/g330_240
 # 确认后执行；run-dir 必须位于配置的 runs_root 下且不能覆盖已有目录
 python -m agent.cli run --spec spec.json --run-dir <runs_root>/g330_240 --confirm
 
+# 完整闭环：preflight -> eval -> diagnose -> report -> acceptance -> next
+python -m agent.cli pipeline --spec spec.json --run-dir <runs_root>/pipeline_g330 --confirm
+python -m agent.cli pipeline-status --state <runs_root>/pipeline_g330/pipeline_state.json
+python -m agent.cli pipeline-control --state <runs_root>/pipeline_g330/pipeline_state.json --action pause
+python -m agent.cli pipeline --spec spec.json --run-dir <runs_root>/pipeline_g330 --confirm --resume
+
 # 诊断关系报告
 python -m agent.cli diagnose --report <runs_root>/g330_240/report.json \
   --samples <dataset_path> --out <runs_root>/g330_240/diagnosis.json

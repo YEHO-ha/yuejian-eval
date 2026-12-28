@@ -95,9 +95,6 @@ def _validate_security(spec, cfg):
         spec["dataset"] = dataset["path"]
         return {"model": model, "dataset": dataset}
     if task == "compare":
-        # Comparison entries are probability dumps, not model directories; still
-        # require explicit, non-empty paths.  Model-directory validation happens
-        # for relation/span tasks above.
         models = spec.get("models") or []
         normalized = []
         for item in models:
@@ -107,6 +104,16 @@ def _validate_security(spec, cfg):
         spec["models"] = normalized
         return {}
     return {}
+
+
+def preflight(spec, config_path=None):
+    """Run all non-executing safety checks and return a normalized spec/security record."""
+    cfg = load_config(config_path)
+    spec = validate_task_spec(spec)
+    engine = assert_frozen_engine()
+    security = _validate_security(spec, cfg)
+    return {"ok": True, "spec": spec, "security": security, "engine_sha": engine}
+
 
 
 def _write_json(path, obj):

@@ -13,6 +13,7 @@ from .dashboard import write_dashboard
 from .diagnose import diagnose_relation_report, diagnose_span_predictions, compare_reports
 from .executor import execute, plan_run
 from .model_registry import list_models
+from .orchestrator import load_state, request_control, run_pipeline
 from .planner import plan_multi_models, plan_task, planner_status, replan
 from .report import write_report
 from .replanner import propose_next
@@ -90,6 +91,21 @@ def main(argv=None):
     p = sub.add_parser("acceptance", help="check run artifacts and provenance")
     p.add_argument("run_dirs", nargs="+")
     p.add_argument("--out", required=True)
+
+    p = sub.add_parser("pipeline", help="run the full eval -> diagnose -> report -> acceptance loop")
+    p.add_argument("--spec", required=True)
+    p.add_argument("--run-dir", required=True)
+    p.add_argument("--confirm", action="store_true")
+    p.add_argument("--max-attempts", type=int, default=2)
+    p.add_argument("--max-steps", type=int, default=20)
+    p.add_argument("--resume", action="store_true")
+
+    p = sub.add_parser("pipeline-status", help="read pipeline state")
+    p.add_argument("--state", required=True)
+
+    p = sub.add_parser("pipeline-control", help="request pause/cancel on a pipeline state")
+    p.add_argument("--state", required=True)
+    p.add_argument("--action", choices=("pause", "cancel"), required=True)
 
     p = sub.add_parser("trial", help="validate or score a real human-trial packet")
     trial_sub = p.add_subparsers(dest="trial_cmd", required=True)
@@ -175,6 +191,18 @@ def main(argv=None):
                               "passed": data["n_passed"], "failed": data["n_failed"]},
                              ensure_ascii=False, indent=2))
             return 0 if data["ok"] else 1
+        if a.cmd == "pipeline":
+            spec = _load(a.spec)
+            state = run_pipeline(spec, a.run_dir, confirm=a.confirm, max_attempts=a.max_attempts,
+                                 max_steps=a.max_steps, resume=a.resume)
+            _dump(state)
+            return 0 if state.get("status") == "completed" else 1
+        if a.cmd == "pipeline-status":
+            _dump(load_state(a.state))
+            return 0
+        if a.cmd == "pipeline-control":
+            _dump(request_control(a.state, a.action))
+            return 0
         if a.cmd == "trial":
             packet = load_packet(a.packet)
             if a.trial_cmd == "validate":
