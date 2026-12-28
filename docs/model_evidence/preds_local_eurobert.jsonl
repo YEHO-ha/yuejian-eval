@@ -1,0 +1,30 @@
+{"id": "w02-01", "status": "completed", "relation": null, "spans": [{"start": 0, "end": 20, "text": "2021年佛山市常住人口约为9600万人"}], "scores": null, "error_code": null, "message": null, "retryable": false}
+{"id": "w02-02", "status": "completed", "relation": null, "spans": [{"start": 1, "end": 3, "text": "河道"}], "scores": null, "error_code": null, "message": null, "retryable": false}
+{"id": "w02-03", "status": "completed", "relation": null, "spans": [], "scores": null, "error_code": null, "message": null, "retryable": false}
+{"id": "w02-04", "status": "completed", "relation": null, "spans": [], "scores": null, "error_code": null, "message": null, "retryable": false}
+{"id": "w02-05", "status": "completed", "relation": null, "spans": [{"start": 0, "end": 14, "text": "该货车核定载质量为200公斤"}], "scores": null, "error_code": null, "message": null, "retryable": false}
+{"id": "w02-06", "status": "completed", "relation": null, "spans": [{"start": 0, "end": 9, "text": "该桥全长约12公里"}], "scores": null, "error_code": null, "message": null, "retryable": false}
+{"id": "w02-07", "status": "completed", "relation": null, "spans": [{"start": 0, "end": 9, "text": "该公司总部设在广州"}, {"start": 10, "end": 11, "text": "河"}], "scores": null, "error_code": null, "message": null, "retryable": false}
+{"id": "w02-08", "status": "completed", "relation": null, "spans": [], "scores": null, "error_code": null, "message": null, "retryable": false}
+{"id": "w02-09", "status": "completed", "relation": null, "spans": [], "scores": null, "error_code": null, "message": null, "retryable": false}
+{"id": "w02-10", "status": "completed", "relation": null, "spans": [], "scores": null, "error_code": null, "message": null, "retryable": false}
+{"id": "w02-11", "status": "completed", "relation": null, "spans": [{"start": 0, "end": 11, "text": "该奖项授予物理学家李某"}], "scores": null, "error_code": null, "message": null, "retryable": false}
+{"id": "w02-12", "status": "completed", "relation": null, "spans": [], "scores": null, "error_code": null, "message": null, "retryable": false}
+{"id": "w02-13", "status": "completed", "relation": null, "spans": [], "scores": null, "error_code": null, "message": null, "retryable": false}
+{"id": "w02-14", "status": "completed", "relation": null, "spans": [], "scores": null, "error_code": null, "message": null, "retryable": false}
+{"id": "w02-15", "status": "completed", "relation": null, "spans": [], "scores": null, "error_code": null, "message": null, "retryable": false}
+{"id": "w02-16", "status": "completed", "relation": null, "spans": [], "scores": null, "error_code": null, "message": null, "retryable": false}
+{"id": "w02-17", "status": "completed", "relation": null, "spans": [{"start": 0, "end": 8, "text": "该方案未通过评审"}], "scores": null, "error_code": null, "message": null, "retryable": false}
+{"id": "w02-18", "status": "completed", "relation": null, "spans": [], "scores": null, "error_code": null, "message": null, "retryable": false}
+{"id": "w02-19", "status": "completed", "relation": null, "spans": [], "scores": null, "error_code": null, "message": null, "retryable": false}
+{"id": "w02-20", "status": "completed", "relation": null, "spans": [{"start": 0, "end": 20, "text": "该市2022年空气质量优良天数为300天"}], "scores": null, "error_code": null, "message": null, "retryable": false}
+{"id": "w02-21", "status": "completed", "relation": null, "spans": [{"start": 0, "end": 10, "text": "该产品的保修期为两年"}], "scores": null, "error_code": null, "message": null, "retryable": false}
+{"id": "w02-22", "status": "completed", "relation": null, "spans": [{"start": 0, "end": 15, "text": "该公司2023年营收增长12%"}], "scores": null, "error_code": null, "message": null, "retryable": false}
+{"id": "w02-23", "status": "completed", "relation": null, "spans": [{"start": 0, "end": 9, "text": "该遗址距今约三千年"}], "scores": null, "error_code": null, "message": null, "retryable": false}
+{"id": "w02-24", "status": "completed", "relation": null, "spans": [{"start": 0, "end": 10, "text": "该病患者以老年人为主"}], "scores": null, "error_code": null, "message": null, "retryable": false}
+{"id": "w02-25", "status": "completed", "relation": null, "spans": [], "scores": null, "error_code": null, "message": null, "retryable": false}
+{"id": "w02-26", "status": "completed", "relation": null, "spans": [], "scores": null, "error_code": null, "message": null, "retryable": false}
+{"id": "w02-27", "status": "completed", "relation": null, "spans": [], "scores": null, "error_code": null, "message": null, "retryable": false}
+{"id": "w02-28", "status": "completed", "relation": null, "spans": [{"start": 0, "end": 10, "text": "呢個產品保養期係兩年"}], "scores": null, "error_code": null, "message": null, "retryable": false}
+{"id": "w02-29", "status": "completed", "relation": null, "spans": [{"start": 0, "end": 12, "text": "呢條橋全長大約1200米"}], "scores": null, "error_code": null, "message": null, "retryable": false}
+{"id": "w02-30", "status": "completed", "relation": null, "spans": [], "scores": null, "error_code": null, "message": null, "retryable": false}

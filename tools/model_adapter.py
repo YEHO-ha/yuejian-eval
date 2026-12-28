@@ -23,6 +23,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import sys
 
 SCHEMA_VERSION = "rc7.adapter.v1"
 LABELS = ("supports", "refutes", "insufficient")
@@ -395,10 +396,163 @@ class OpenAICompatibleAdapter(BaseAdapter):
         return self._finish(task, rows)
 
 
+
+
+class LocalTokenSpanAdapter(BaseAdapter):
+    """Real local token-classification checkpoint -> character spans on the answer.
+
+    Designed for checkpoints such as EuroBertForTokenClassification (label 1 = positive/hallucinated
+    token). Supports custom code via `code_dir` containing configuration_*.py + modeling_*.py.
+    This is a REAL model path (is_model=True); it never fabricates spans when loading fails.
+    """
+    adapter_id = "local-hf-span"
+    display_name = "本地 Span 模型（真实 token 级推理）"
+    adapter_type = "local-hf-span"
+    is_model = True
+    task_types = ("span",)
+
+    def __init__(self, config=None):
+        super().__init__(config)
+        self.model_dir = self.config.get("model_dir") or ""
+        self.code_dir = self.config.get("code_dir") or ""
+        self.max_length = int(self.config.get("max_length", 256))
+        self.threshold = float(self.config.get("threshold", 0.5))
+        self.positive_index = int(self.config.get("positive_index", 1))
+        self._tok = self._model = self._torch = None
+
+    def metadata(self):
+        md = super().metadata()
+        md.update({"model_id": self.config.get("model_id") or self.model_dir,
+                   "weights_sha256": weights_sha256(self.model_dir) if self.model_dir else "",
+                   "threshold": self.threshold, "positive_index": self.positive_index})
+        return md
+
+    def validate_config(self):
+        errors = []
+        if not self.model_dir:
+            errors.append({"code": "missing_model_dir", "message": "model_dir is required",
+                           "fix": "choose a local token-classification checkpoint"})
+        elif not os.path.isdir(self.model_dir):
+            errors.append({"code": "model_dir_not_found", "message": self.model_dir,
+                           "fix": "point to an existing directory"})
+        else:
+            if not os.path.isfile(os.path.join(self.model_dir, "config.json")):
+                errors.append({"code": "missing_config", "message": "config.json missing", "fix": "use a complete checkpoint"})
+            if not any(n.lower().endswith(_WEIGHT_SUFFIXES) for n in os.listdir(self.model_dir)):
+                errors.append({"code": "missing_weights", "message": "no weight file", "fix": "copy weights; auto-download disabled"})
+            if not _tokens_present(self.model_dir):
+                errors.append({"code": "missing_tokenizer", "message": "tokenizer files missing", "fix": "include tokenizer.json"})
+        if not has_module("torch") or not has_module("transformers"):
+            errors.append({"code": "missing_dependency", "message": "torch/transformers not installed",
+                           "fix": "pip install 'yuejian-eval[ml]'"})
+        if self.code_dir and not os.path.isdir(self.code_dir):
+            errors.append({"code": "code_dir_not_found", "message": self.code_dir, "fix": "point to modeling code dir"})
+        return {"ok": not errors, "status": STATUS_READY if not errors else
+                (STATUS_MISSING_DEP if any(e["code"] == "missing_dependency" for e in errors) else STATUS_MISSING_MODEL),
+                "errors": errors, "warnings": []}
+
+    def status(self):
+        v = self.validate_config()
+        return {"status": v["status"], "detail": "; ".join(e["message"] for e in v["errors"]),
+                "fix": "; ".join(e["fix"] for e in v["errors"])}
+
+    def connect_test(self):
+        v = self.validate_config()
+        return {"ok": v["ok"], "status": v["status"], "detail": v["errors"] or "config/weights/tokenizer present",
+                "weights_sha256": weights_sha256(self.model_dir) if self.model_dir else ""}
+
+    def _load(self):
+        import torch
+        from transformers import AutoTokenizer, AutoModelForTokenClassification
+        self._tok = AutoTokenizer.from_pretrained(self.model_dir, trust_remote_code=True, local_files_only=True)
+        if self.code_dir:
+            import types, importlib.util
+            name = "eurobert_local"
+            pkg = types.ModuleType(name); pkg.__path__ = [self.code_dir]; sys.modules[name] = pkg
+            loaded = {}
+            for base in os.listdir(self.code_dir):
+                if base.endswith(".py") and (base.startswith("configuration_") or base.startswith("modeling_")):
+                    modname = base[:-3]
+                    spec = importlib.util.spec_from_file_location(name + "." + modname, os.path.join(self.code_dir, base))
+                    mod = importlib.util.module_from_spec(spec)
+                    sys.modules[name + "." + modname] = mod
+                    spec.loader.exec_module(mod)
+                    loaded[modname] = mod
+            conf_mod = next(m for k, m in loaded.items() if k.startswith("configuration_"))
+            model_mod = next(m for k, m in loaded.items() if k.startswith("modeling_"))
+            conf_cls = next(getattr(conf_mod, n) for n in dir(conf_mod) if n.endswith("Config") and n != "PretrainedConfig")
+            model_cls = getattr(model_mod, "EuroBertForTokenClassification")
+            cfg = conf_cls.from_pretrained(self.model_dir)
+            self._model = model_cls.from_pretrained(self.model_dir, config=cfg)
+        else:
+            self._model = AutoModelForTokenClassification.from_pretrained(self.model_dir, local_files_only=True)
+        self._model.eval()
+        self._torch = torch
+
+    def _spans_from_text(self, text, answer_start):
+        enc = self._tok(text, return_tensors="pt", return_offsets_mapping=True,
+                        truncation=True, max_length=self.max_length)
+        offsets = enc.pop("offset_mapping")[0].tolist()
+        with self._torch.no_grad():
+            logits = self._model(**enc).logits[0]
+        probs = self._torch.softmax(logits, dim=-1)
+        spans = []
+        cur = None
+        for (start, end), p in zip(offsets, probs.tolist()):
+            if start == end:
+                continue
+            positive = (max(range(len(p)), key=lambda i: p[i]) == self.positive_index
+                        and p[self.positive_index] >= self.threshold)
+            if positive and start >= answer_start:
+                s, e = start - answer_start, end - answer_start
+                if cur and s <= cur[1] + 1:
+                    cur[1] = max(cur[1], e)
+                else:
+                    if cur:
+                        spans.append(cur)
+                    cur = [s, e]
+            elif cur:
+                spans.append(cur); cur = None
+        if cur:
+            spans.append(cur)
+        answer_len = len(text) - answer_start
+        out = []
+        for s, e in spans:
+            s, e = max(0, s), min(answer_len, e)
+            if e > s:
+                out.append({"start": s, "end": e, "text": text[answer_start + s:answer_start + e]})
+        return out
+
+    def predict_batch(self, samples, task="classification", progress=None, cancel=None):
+        v = self.validate_config()
+        if not v["ok"]:
+            raise AdapterError(v["errors"][0]["code"], v["errors"][0]["message"], v["errors"][0]["fix"])
+        self._preflight(samples, task)
+        if self._model is None:
+            self._load()
+        rows, total = [], len(samples)
+        for i, s in enumerate(samples):
+            if cancel and cancel():
+                return self._finish(task, rows, cancelled=True)
+            try:
+                question = str(s.get("question") or s.get("claim") or "")
+                answer = str(s.get("answer") or "")
+                text = question + "\n" + answer
+                spans = self._spans_from_text(text, len(question) + 1)
+                rows.append(_row(s["id"], "completed", spans=spans))
+            except Exception as exc:
+                rows.append(_row(s["id"], "failed", error_code="inference_error",
+                                 message="%s: %s" % (type(exc).__name__, exc), retryable=True))
+            if progress:
+                progress("本地 Span 推理", i + 1, total)
+        return self._finish(task, rows)
+
+
 _ADAPTERS = {
     BaselineHeuristicAdapter.adapter_id: BaselineHeuristicAdapter,
     LocalHFAdapter.adapter_id: LocalHFAdapter,
     OpenAICompatibleAdapter.adapter_id: OpenAICompatibleAdapter,
+    LocalTokenSpanAdapter.adapter_id: LocalTokenSpanAdapter,
 }
 
 
@@ -444,5 +598,54 @@ def to_engine_preds(result, task="classification"):
     return out
 
 
+
 def dumps(obj):
     return json.dumps(obj, ensure_ascii=False, indent=2)
+
+def main(argv=None):
+    """Shared CLI: list / status / predict using the exact same contract as Studio and SDK."""
+    import argparse
+    ap = argparse.ArgumentParser(description="RC7 unified model adapter CLI")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("list", help="list adapters and live status")
+    sp = sub.add_parser("status", help="validate one adapter")
+    sp.add_argument("--adapter", required=True)
+    sp.add_argument("--config", help="adapter config JSON")
+    pp = sub.add_parser("predict", help="batch predict to JSONL (engine format)")
+    pp.add_argument("--adapter", required=True)
+    pp.add_argument("--config", help="adapter config JSON")
+    pp.add_argument("--samples", required=True, help="samples JSONL")
+    pp.add_argument("--task", default="classification", choices=list(TASKS))
+    pp.add_argument("--out", required=True)
+    pp.add_argument("--dry-run", action="store_true", help="render OpenAI requests only; never predictions")
+    a = ap.parse_args(argv)
+    cfg = {}
+    if getattr(a, "config", None):
+        cfg = json.load(open(a.config, encoding="utf-8-sig"))
+    if a.cmd == "list":
+        print(dumps(catalog({"local-hf": cfg, "local-hf-span": cfg, "openai-compatible": cfg})))
+        return 0
+    adapter = get_adapter(a.adapter, cfg)
+    if a.cmd == "status":
+        print(dumps({"metadata": adapter.metadata(), "validate": adapter.validate_config(),
+                     "status": adapter.status(), "connect": adapter.connect_test()}))
+        return 0
+    samples = [json.loads(l) for l in open(a.samples, encoding="utf-8-sig") if l.strip()]
+    if a.dry_run:
+        if a.adapter != "openai-compatible":
+            raise SystemExit("--dry-run is only for openai-compatible")
+        print(dumps(adapter.preview(samples)))
+        return 0
+    result = adapter.predict_batch(samples, task=a.task)
+    with open(a.out, "w", encoding="utf-8", newline="\n") as f:
+        for row in to_engine_preds(result, task=a.task):
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+    print(dumps({"status": result["status"], "counts": result["counts"], "out": a.out,
+                 "adapter": result["adapter"]}))
+    return 0 if result["status"] in ("success", "partial") else 1
+
+
+if __name__ == "__main__":
+    import sys
+    sys.exit(main())
+

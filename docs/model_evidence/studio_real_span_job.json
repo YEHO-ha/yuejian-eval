@@ -1,0 +1,131 @@
+{
+  "job": {
+    "ok": true,
+    "id": "job_015ca23023",
+    "status": "done",
+    "progress": {
+      "stage": "完成",
+      "processed": 30,
+      "total": 30,
+      "errors": 0
+    },
+    "log": [
+      "模型文件校验通过；torch/transformers 依赖由独立 ML 解释器提供",
+      "使用独立 ML 解释器：C:\\Users\\YEHO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+    ],
+    "result": {
+      "inference": {
+        "inference_id": "inf_0879a30865",
+        "job_id": "job_015ca23023",
+        "created": "2026-12-28 18:06:02",
+        "finished": "2026-12-28 18:06:08",
+        "elapsed_sec": 5.53,
+        "dataset_id": "ds_cb8871bc0d",
+        "dataset_name": "span_w02_real",
+        "dataset_version": 1,
+        "dataset_sha256": "d1c7944193ab05ed6478be99e797da20d5f23e5dea793ac2f8e5e8bd56e4b6a0",
+        "adapter": {
+          "adapter_id": "local-hf-span",
+          "display_name": "本地 Span 模型（真实 token 级推理）",
+          "adapter_type": "local-hf-span",
+          "is_model": true,
+          "task_types": [
+            "span"
+          ],
+          "schema_version": "rc7.adapter.v1",
+          "model_id": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\V6-P2实际推理_20261204\\cn_model_download",
+          "model_version": "",
+          "weights_sha256": "cdf71e61576b35fec035483173bf01a06106b9844e26136c7b38ea56de006d18",
+          "threshold": 0.5,
+          "positive_index": 1
+        },
+        "adapter_id": "local-hf-span",
+        "task": "span",
+        "config": {
+          "model_dir": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\V6-P2实际推理_20261204\\cn_model_download",
+          "code_dir": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\V6-P2实际推理_20261204\\cn_model_review",
+          "max_length": 256,
+          "threshold": 0.5
+        },
+        "input_samples": 30,
+        "completed": 30,
+        "failed": 0,
+        "cancelled": 0,
+        "status": "success",
+        "coverage": 1.0,
+        "schema_version": "rc7.adapter.v1",
+        "preds_path": "preds.jsonl",
+        "preds_sha256": "9eea19cbdb62187c430b60b4e54a408858331417186cc4de8237ae55f67eb4e4",
+        "failed_path": "failed.jsonl"
+      },
+      "preview": [
+        {
+          "id": "w02-01",
+          "status": "completed",
+          "spans": [
+            {
+              "start": 0,
+              "end": 20,
+              "text": "2021年佛山市常住人口约为9600万人"
+            }
+          ]
+        },
+        {
+          "id": "w02-02",
+          "status": "completed",
+          "spans": [
+            {
+              "start": 1,
+              "end": 3,
+              "text": "河道"
+            }
+          ]
+        },
+        {
+          "id": "w02-03",
+          "status": "completed",
+          "spans": []
+        },
+        {
+          "id": "w02-04",
+          "status": "completed",
+          "spans": []
+        },
+        {
+          "id": "w02-05",
+          "status": "completed",
+          "spans": [
+            {
+              "start": 0,
+              "end": 14,
+              "text": "该货车核定载质量为200公斤"
+            }
+          ]
+        }
+      ],
+      "task": "span",
+      "dataset_id": "ds_cb8871bc0d"
+    },
+    "error": null
+  },
+  "dataset": {
+    "ok": true,
+    "id": "ds_cb8871bc0d",
+    "dataset": {
+      "id": "ds_cb8871bc0d",
+      "name": "span_w02_real",
+      "task": "span",
+      "version": 1,
+      "parent_id": null,
+      "created": "2026-12-28 18:06:02",
+      "samples_count": 30,
+      "sha256": "d1c7944193ab05ed6478be99e797da20d5f23e5dea793ac2f8e5e8bd56e4b6a0",
+      "preds_sha256": null,
+      "baseline_sha256": null,
+      "has_preds": false,
+      "has_baseline": false,
+      "source": "w02 fixture",
+      "source_note": ""
+    }
+  }
+}

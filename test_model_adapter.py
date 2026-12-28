@@ -21,7 +21,7 @@ class ContractTest(unittest.TestCase):
     def test_catalog_and_schema(self):
         cat = ma.catalog()
         ids = {c["adapter_id"] for c in cat}
-        self.assertEqual(ids, {"baseline-heuristic", "local-hf", "openai-compatible"})
+        self.assertEqual(ids, {"baseline-heuristic", "local-hf", "openai-compatible", "local-hf-span"})
         for c in cat:
             self.assertEqual(c["schema_version"], ma.SCHEMA_VERSION)
             self.assertIn("status", c)

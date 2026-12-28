@@ -1,0 +1,109 @@
+{
+  "model_path": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\V6-P2实际推理_20261204\\cn_model_download",
+  "code_dir": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\V6-P2实际推理_20261204\\cn_model_review",
+  "weights_sha256": "cdf71e61576b35fec035483173bf01a06106b9844e26136c7b38ea56de006d18",
+  "n_samples": 30,
+  "counts": {
+    "total": 30,
+    "completed": 30,
+    "failed": 0,
+    "cancelled": 0
+  },
+  "status": "success",
+  "elapsed_sec": 4.9,
+  "sec_per_sample": 0.163,
+  "metrics": {
+    "n_rows": 30,
+    "gold_unknown": 0,
+    "unknown": 0,
+    "failed": 0,
+    "partial": 0,
+    "char_tp": 24,
+    "char_fp": 136,
+    "char_fn": 49,
+    "precision": 0.15,
+    "recall": 0.3288,
+    "f1": 0.206,
+    "clean_rows": 11,
+    "clean_scored": 11,
+    "clean_false_alarm_rows": 7,
+    "clean_false_alarm_rate": 0.6364,
+    "per_source": {
+      "number": {
+        "n": 6,
+        "gold_chars": 21,
+        "pred_chars": 45,
+        "precision": 0.3111,
+        "recall": 0.6667,
+        "f1": 0.4242,
+        "clean_rows": 0,
+        "clean_scored": 0,
+        "clean_false_alarm_rows": 0,
+        "gold_unknown": 0
+      },
+      "entity": {
+        "n": 5,
+        "gold_chars": 16,
+        "pred_chars": 21,
+        "precision": 0.2381,
+        "recall": 0.3125,
+        "f1": 0.2703,
+        "clean_rows": 0,
+        "clean_scored": 0,
+        "clean_false_alarm_rows": 0,
+        "gold_unknown": 0
+      },
+      "time": {
+        "n": 4,
+        "gold_chars": 16,
+        "pred_chars": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "clean_rows": 0,
+        "clean_scored": 0,
+        "clean_false_alarm_rows": 0,
+        "gold_unknown": 0
+      },
+      "negation": {
+        "n": 4,
+        "gold_chars": 20,
+        "pred_chars": 8,
+        "precision": 0.625,
+        "recall": 0.25,
+        "f1": 0.3571,
+        "clean_rows": 0,
+        "clean_scored": 0,
+        "clean_false_alarm_rows": 0,
+        "gold_unknown": 0
+      },
+      "clean": {
+        "n": 11,
+        "gold_chars": 0,
+        "pred_chars": 86,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "clean_rows": 11,
+        "clean_scored": 11,
+        "clean_false_alarm_rows": 7,
+        "gold_unknown": 0
+      }
+    }
+  },
+  "adapter": {
+    "adapter_id": "local-hf-span",
+    "display_name": "本地 Span 模型（真实 token 级推理）",
+    "adapter_type": "local-hf-span",
+    "is_model": true,
+    "task_types": [
+      "span"
+    ],
+    "schema_version": "rc7.adapter.v1",
+    "model_id": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\V6-P2实际推理_20261204\\cn_model_download",
+    "model_version": "",
+    "weights_sha256": "cdf71e61576b35fec035483173bf01a06106b9844e26136c7b38ea56de006d18",
+    "threshold": 0.5,
+    "positive_index": 1
+  }
+}
