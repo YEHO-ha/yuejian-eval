@@ -35,6 +35,9 @@ python -m agent.cli pipeline-status --state <runs_root>/pipeline_g330/pipeline_s
 python -m agent.cli pipeline-control --state <runs_root>/pipeline_g330/pipeline_state.json --action pause
 python -m agent.cli pipeline --spec spec.json --run-dir <runs_root>/pipeline_g330 --confirm --resume
 
+# Agent Studio：本地交互界面（自然语言 -> 计划审批 -> 真实执行 -> 指标/高亮/报告）
+python -m agent.studio_server --port 8877
+
 # 诊断关系报告
 python -m agent.cli diagnose --report <runs_root>/g330_240/report.json \
   --samples <dataset_path> --out <runs_root>/g330_240/diagnosis.json
