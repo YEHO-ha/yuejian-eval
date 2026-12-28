@@ -67,3 +67,15 @@
 - 可交付：RC7 R2 代码、UI、构建、跨平台安装、安装后真实本地 Span 推理链路、完整文档与截图。
 - 不可宣称：真实三分类模型达标、远端模型已验收、人工试用完成、粤语三态合格。
 - 建议：R2 版本可用于**内部试用**；Issue #4 保持 OPEN，正式 `PASS` 需解除上述 4 个 BLOCKED 项后再评。
+
+## 7. R2 发布溯源
+
+| 环节 | 标识 |
+|---|---|
+| 源码提交 | `eeb9f9b644c6f803a7a7a7e54852f14cafbe60be` |
+| 审计报告提交 | `950a2e544a9194096decf7419f3acb35788d4b94` |
+| 发布门禁提交 | 本文件所在提交（Gate commit） |
+| SHA 清单提交 | `RELEASE_SHA256.txt` 所在最终提交（tag `rc7-quality-audit-r2`） |
+| Release Tag | `rc7-quality-audit-r2` |
+
+> 完整交付文件与最终提交链见 `FINAL_DELIVERY_CHECKLIST.md` 与 `SHA256_INTEGRITY_REPORT.md`。本版本不是正式公开 Release。
