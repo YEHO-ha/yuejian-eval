@@ -8,7 +8,7 @@ from unittest import mock
 
 from agent.config import load_config
 from agent.contracts import AgentError
-from agent.executor import FROZEN_ENGINE_SHA, plan_run, prepare_run_dir
+from agent.executor import FROZEN_ENGINE_SHA, plan_run, preflight, prepare_run_dir
 from agent.model_registry import validate_model
 
 
@@ -77,6 +77,14 @@ class AgentSecurityTest(unittest.TestCase):
         cfg = load_config()
         with self.assertRaises(AgentError):
             prepare_run_dir(os.path.join(self.root, "elsewhere"), cfg)
+
+    def test_model_id_only_spec_is_resolved_by_preflight(self):
+        spec = {"task": "relation_eval", "model_id": "m1", "dataset": "dev",
+                "labels": ["supports", "refutes", "insufficient"]}
+        with mock.patch("agent.executor.engine_snapshot", return_value=dict(FROZEN_ENGINE_SHA)):
+            out = preflight(spec, self.config_path)
+        self.assertEqual(out["spec"]["model_path"], self.model)
+        self.assertEqual(out["spec"]["dataset"], self.data)
 
     def test_engine_mismatch_blocks_planning(self):
         spec = {"task": "relation_eval", "model_id": "m1", "model_path": self.model,

@@ -159,6 +159,8 @@ def validate_dataset(path, cfg=None):
     cfg = cfg or load_config()
     if not path:
         raise AgentError("dataset path is empty")
+    if str(path) in (cfg.get("datasets") or {}):
+        path = cfg["datasets"][str(path)]
     abs_path = os.path.abspath(os.path.expanduser(str(path)))
     real_path = os.path.realpath(abs_path)
     if not os.path.isfile(real_path):

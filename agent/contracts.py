@@ -33,8 +33,8 @@ def validate_task_spec(spec):
     if task not in TASK_TYPES:
         raise AgentError("unsupported task %r; expected one of %s" % (task, list(TASK_TYPES)))
     if task in ("relation_eval", "span_eval"):
-        if not spec.get("model_path"):
-            raise AgentError("%s needs model_path" % task)
+        if not (spec.get("model_path") or spec.get("model_id")):
+            raise AgentError("%s needs model_path or configured model_id" % task)
         if not spec.get("dataset"):
             raise AgentError("%s needs dataset" % task)
     if task == "compare":
