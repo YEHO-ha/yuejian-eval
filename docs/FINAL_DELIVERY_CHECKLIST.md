@@ -3,7 +3,7 @@
 - 版本：`yuejian-eval 0.6.0rc1`
 - 性质：RC7 质量审计 R2 内部试用候选；**不是正式公开 Release**
 - 本地私有目录：`C:\Users\YEHO\Documents\ChatGPT\粤鉴AI\_mvp_outside\rc7_release_final_r2`
-- 私有在线目录（计划）：`https://github.com/YEHO-ha/yuejian-rc7-r2-delivery`（private，需仓库成员权限）
+- 私有在线目录：`https://github.com/YEHO-ha/yuejian-rc7-r2-delivery`（已建立并验证为 private，需仓库成员权限）
 
 ## 一、发布溯源
 
