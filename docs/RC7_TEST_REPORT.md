@@ -35,3 +35,14 @@
 ## 4. 兼容性/回滚
 - CLI/SDK：全量 1129 测试含既有 CLI/SDK 用例，全绿；未改 `yuejian_eval.py` 指标逻辑（仅新增字段：`micro_f1/weighted_f1/confusion/per_sample`）。
 - 回滚点：见 `docs/RC7_KNOWN_ISSUES_ROLLBACK.md`（按 commit 回退，RC6 wheel 未动）。
+
+
+## 5. 本轮提交与远端（可追溯性）
+- 分支：`work/rc7-product-ux` → 远端 `refs/heads/work/rc7-product-ux` = `7c52b84`
+- canonical 基线：`de4086e15d293110aa6e3c2801c0a1f23bb73194` → 远端 `refs/tags/rc6-canonical`（已推送，原始不可达问题修复）
+- 功能提交：
+  - `0664443` feat(data): RC7 validation/quality/mapping + Span CSV 模块
+  - `d8f6849` feat(ui): RC7 Studio SPA
+  - `4c6d899` feat(studio): RC7 API 接线 + tests
+  - `a1fbb63` docs: RC7 audit/test/known-issues/next
+  - `7c52b84` docs(assets): RC7 screenshots

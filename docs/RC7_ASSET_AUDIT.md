@@ -46,4 +46,4 @@ git -c core.autocrlf=false -c core.eol=lf archive --format=zip -o src.zip de4086
 
 ## 5. 远端可达性结论
 
-- 推送 `work/rc7-product-ux` 与 tag `rc6-canonical-de4086e` 到 `origin`（私有）；推送前移除 `HTTPS_PROXY/HTTP_PROXY`。结果见 `docs/RC7_TEST_REPORT.md` 与 Issue 回执。
+- 已推送（2026-12-28）：`refs/heads/work/rc7-product-ux` = `7c52b84`；`refs/tags/rc6-canonical` = `de4086e`。canonical commit 现已在远端可达。
