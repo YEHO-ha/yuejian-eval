@@ -1,6 +1,6 @@
-# RC7 发布候选门禁（Issue #4）— 质量审计 R2
+# RC7 发布候选门禁（Issue #4）— 质量审计 R2.1
 
-日期：2026-12-28 · 版本：**0.6.0rc1** · R2 源码提交：`eeb9f9b` · 最终 tag：`rc7-quality-audit-r2`
+日期：2026-12-28 · 版本：**0.6.0rc1** · R2 产品源码提交：`eeb9f9b` · R2 源码 Tag：`rc7-quality-audit-r2`（不移动） · R2.1 审计 Tag：`rc7-quality-audit-r2.1`
 结论：**CONDITIONAL PASS（代码/构建/安装/产品质量审计通过；真实三分类、远端 OpenAI、人工试用、粤语三态仍 BLOCKED）**。不宣称“全部通过”，不改写为 PASS。
 
 ## 1. 版本统一
@@ -12,7 +12,7 @@
 | `README.md` / `MODEL_CARD.md` / `CHANGELOG.md` / `docs/INSTALL.md` | 0.6.0rc1 |
 | Studio `/api/health.version`（安装副本实测） | 0.6.0rc1 |
 
-## 2. R2 三次构建复核
+## 2. R2/R2.1 三次构建复核（wheel 不变）
 
 同一源码提交 `eeb9f9b`，三次独立构建：
 

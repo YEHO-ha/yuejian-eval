@@ -1,7 +1,7 @@
 # RC7 产品审计报告（PRODUCT_AUDIT）
 
 - 审计日期：2026-12-28（Etc/GMT-8）
-- 被审版本：`yuejian-eval 0.6.0rc1`，R2 产品构建提交 `eeb9f9b`（质量审计 R2）
+- 被审版本：`yuejian-eval 0.6.0rc1`，R2.1 审计基线：R2 产品源码提交 `eeb9f9b`（0.6.0rc1）；R2.1 仅补强测试与文档，不改变 wheel `bf54350f...`
 - 上一质量审计：`28ef78d` / tag `rc7-quality-audit`。上一候选：`5cb5e07` / tag `rc7-candidate`
 - 审计口径：以“真实运行 + 可复现证据”为准，不以代码存在代替功能验收。
 - 回归基线：`python -m unittest discover -p "test_*.py"` → **1165 tests OK**。
@@ -35,9 +35,9 @@
 | 10 | 实验 ZIP 导出 | **PASS** | `manifest.json/metrics.json/report.md/per_sample.csv/errors.csv/run.log/SHA256SUMS.txt`；样本数正确；SHA 逐文件校验；密钥样式脱敏；解压可独立读 | 依赖 `include_preds` 时才含预测；不含原始大文件，符合设计 |
 | 11 | CLI | **PASS** | `yuejian --version`、`--list-tools`（源码和安装均可）、`examples` 外部文件评测、baseline 对比、报告输出；安装后 CLI total=36 | 复杂中文参数建议用 UTF-8 文件/JSON |
 | 12 | Python SDK | **PASS** | `load/evaluate/export_report/render/calibration/selective_policy/compare/stress/infer` 均可调用；安装后 SDK `total=36 macro=.971014 html_chars=10776` | `compare()` 为原地补充 changes/outcome，返回 None；`calibration()` 需要 scores，缺 scores 返回 None（设计行为） |
-| 13 | Studio | **PASS** | 首页/工作台/数据集/历史/推理/设置六页；真实 Edge 截图 15 张；所有页面 1366/1920 均无横向溢出 | 仅绑定 127.0.0.1，不提供远程多用户 |
+| 13 | Studio | **PASS** | 首页/工作台/数据集/历史/推理/设置六页；真实 Edge 截图 21 张；所有页面 1366/1920 均无横向溢出 | 仅绑定 127.0.0.1，不提供远程多用户 |
 | 14 | 设置与帮助 | **PASS** | 新增 `⚙️ 设置与帮助` 页：版本、schema、数据目录、监听、离线状态、ML Python、模型目录、快捷键、使用帮助、诊断信息复制；`/api/settings` 实测 | “检查更新”未做联网（离线优先，避免误触） |
-| 15 | 离线运行和安装 | **PASS** | Windows 全新 venv 安装、Linux 全新 venv 安装；无网络安装 wheel；Studio/CLI/SDK 离线运行；wheel 内容 173 文件三次构建逐文件一致 | Linux 服务器无 DNS，venv 采用 `--system-site-packages` 提供 pip；这是环境限制，非产品联网需求 |
+| 15 | 离线运行和安装 | **PASS** | Windows 全新 venv 安装、Linux 严格隔离全新 venv 安装；无网络安装 wheel；Studio/CLI/SDK 离线运行；wheel 内容 173 文件三次构建逐文件一致 | Linux 服务器无 DNS，R2.1 使用 `--without-pip` 严格隔离 venv，并从宿主本地 pip 离线 bootstrap；这是环境限制，非产品联网需求 |
 
 ## 三、真实命令与证据索引
 
@@ -48,7 +48,7 @@
 | Windows：`_pq_win\Scripts\yuejian.exe --version` | `yuejian-eval 0.6.0rc1` |
 | Windows：安装后 SDK | total=36 / macro-F1=.9710144927536232 / html 10,776 chars |
 | Windows：安装后 Studio 流程 | 导入→校验→评测→历史→ZIP→Diff→推理：`dataset_ok=true, eval_ok=true, macro_f1=.555556, history=1, zip_files=8, diff_unchanged=3, infer_status=done, coverage=1.0` |
-| Linux：全新 venv | `yuejian-eval 0.6.0rc1`；`--list-tools` n_tools=120；SDK total=36 / macro=.971014 |
+| Linux：严格隔离全新 venv | `yuejian-eval 0.6.0rc1`；`--list-tools` n_tools=120；SDK total=36 / macro=.971014 |
 | Linux：安装后 Studio | health ok，version 0.6.0rc1，bind 127.0.0.1；CLI coverage=.9444 / macro=.971014 |
 | 真实本地 Span | 安装后 wheel，30/30 completed；弱字符质量 F1 .2060（如实记录） |
 
@@ -63,7 +63,7 @@
 ## 五、结论
 
 - **功能完成度：14/15 PASS（93.3%），1 项 PARTIAL（Model Adapter，受外部资产限制）。**
-- **实际测试通过率：1157/1157（100%），安装后独立验证 17/17。**
+- **实际测试通过率：1165/1165（100%），安装后独立验证 17/17。**
 - **可独立安装状态：Windows 与 Linux 均通过；可离线运行。**
 - **内部试用：适合。**
 - **公开发布：不适合，继续保持 CONDITIONAL PASS。**

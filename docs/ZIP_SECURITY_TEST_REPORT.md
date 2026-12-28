@@ -1,70 +1,66 @@
-# ZIP 安全测试报告（R2/ZIP_SECURITY_TEST_REPORT）
+# ZIP 安全测试报告（R2.1/ZIP_SECURITY_TEST_REPORT）
 
 - 版本：0.6.0rc1
-- R2 代码提交：`eeb9f9b`
-- 测试文件：`test_zip_security_r2.py`（3 项专用测试）
-- 核心验收：**所有敏感测试值均不出现在 ZIP 字节内容中**。
+- 产品源码提交：`eeb9f9b`
+- 测试文件：`test_zip_security_r2.py`（3 项专用测试，R2.1 重写）
+- 核心验收：**ZIP 使用 ZIP_DEFLATED；每个成员解压后均不含测试秘密；不依赖压缩后 raw bytes 的扫描。**
 
 ## 一、测试用敏感值
 
-| 类型 | 测试值（示意，已脱敏展示） |
+| 类型 | 测试值 |
 |---|---|
 | api_key | `sk-live-ABCDEFGH12345678` |
 | token | `ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZ123456` |
 | password | `hunter2-SuperSecret` |
-| authorization | `Bearer eyJhbGciOiJIUzI1NiJ9...signature123` |
+| authorization | `Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0In0.signature123` |
 | secret（普通字符串） | `plain-secret-value-999` |
-| credential（常见 AWS 样式） | `AKIAIOSFODNN7EXAMPLE` |
-| 数据集名内嵌值 | `sk-BADSHOULDNOTLEAK12345678` |
+| credential（AWS 样式） | `AKIAIOSFODNN7EXAMPLE` |
+| 数据集名/样本 id 内嵌值 | `sk-BADSHOULDNOTLEAK12345678` |
 
-## 二、逐工件检查
+## 二、实际进入导出文件的位置
 
-实际调用 `/api/run_zip`，对 base64 解码后的 ZIP 原始字节做全文扫描：
+测试不把秘密放进“不会被导出的 samples”充数，而是真实注入：
 
-| 工件 | 检查内容 | 结果 |
-|---|---|---|
-| `manifest.json` | run 元数据、params | 敏感值不出现 |
-| `metrics.json` | 指标 | 不出现 |
-| `report.md` | 实验报告 | 不出现 |
-| `per_sample.csv` | 逐样本（含 3 行） | 不出现 |
-| `errors.csv` | 错误行 | 不出现 |
-| `run.log` | created/status/params（结构化 params 递归脱敏） | 不出现 |
-| `preds.jsonl`（可选） | 预测文本 | 不出现 |
-| `SHA256SUMS.txt` | 文件摘要 | 不出现 |
+- `run.params` 的嵌套字段：`api_key`、`nested.access_token`、`nested.password`、`authorization`、`secret`、`credential`；
+- `run.metrics` 的结构化字段；
+- 数据集名称；
+- 预测文件 `preds.jsonl` 的附加字段：`note`、`api_key`、`authorization`、`nested.token`、`credential`；
+- `per_sample.csv` / `errors.csv` 可见的 sample id（含 token/password 形态）；
+- `report.md` 的 dataset 字段；
+- `run.log` 的 params。
 
-同时验证：
+## 三、测试方法
 
-- ZIP 可被 Python `zipfile` 独立读取；
-- `per_sample.csv` 行数 = 3（与输入一致）；
-- `SHA256SUMS.txt` 每行 SHA256 与解压文件实际 SHA256 全部一致。
-
-## 三、脱敏实现
-
-1. `_sanitize_obj` 递归处理 dict/list，命中敏感键替换为 `***REDACTED***`，并记录其 value。
-2. `_collect_secret_values` 从 run 的 params 和所有字符串的 `key=value` 形式收集敏感值。
-3. `_sanitize_text` 替换：
-   - 已收集敏感值；
-   - 常见 Token 形态：`sk-...`、`ghp_...`、`github_pat_...`、`AKIA...`、`xox...`、`Bearer ...`、JWT；
-   - 任意 `api_key/token/password/authorization/... = 或 : value`。
-4. `_sanitize_files` 在 ZIP 写入前再次对所有文本 artifact 统一处理；`SHA256SUMS.txt` 在脱敏后计算，保证校验一致。
+1. 调用真实 `/api/run_zip` 得到 base64 ZIP。
+2. 用 `zipfile.ZipFile` 打开并 `testzip()` 检查 CRC/完整性。
+3. 断言每个 `ZipInfo.compress_type == zipfile.ZIP_DEFLATED`。
+4. 对每个成员用 `zf.read(name).decode("utf-8")` 解压读取。
+5. 在 `manifest.json`、`metrics.json`、`report.md`、`per_sample.csv`、`errors.csv`、`run.log`、`preds.jsonl`、`SHA256SUMS.txt` 的**解压后文本**中逐一搜索全部敏感值。
+6. 解析 `SHA256SUMS.txt`，对除自身外的每个成员重新计算 SHA256，断言全部匹配且没有漏项。
+7. 反向测试：对 `tokenization and password reset policy` 这类正常文本，要求原样保留、不得出现大面积 `***REDACTED***`。
 
 ## 四、测试结果
 
 ```text
-test_plain_string_and_key_value_in_free_text ... ok
-test_sensitive_keys_values_and_formats_absent_from_zip ... ok
-test_unit_sanitizer_patterns ... ok
+test_plain_normal_text_is_not_over_redacted ... ok
+test_sensitive_values_absent_after_decompressing_every_member ... ok
+test_unit_sanitizer_patterns_and_nested_objects ... ok
 Ran 3 tests ... OK
 ```
 
-全量回归（含该文件）：`Ran 1165 tests ... OK`。
+同时验证：
+
+- ZIP 可被 Python `zipfile` 独立读取；
+- `per_sample.csv` 行数 = 3；
+- `SHA256SUMS.txt` 每个成员摘要与解压内容实际 SHA256 一致；
+- 全量回归（含该文件）：`Ran 1165 tests ... OK`。
 
 ## 五、限制
 
-- 若用户把任意“看起来像普通单词”的密码直接写入自由文本且没有任何 key、没有常见 token 形态，系统无法可靠识别；本报告保证的是敏感键值、常见 API token 形态、结构化 params 与 zip 全工件扫描。
-- ZIP 不打包模型权重/原始大文件；敏感数据不应进入样例。
-- 不宣称“任何秘密字符串都能自动识别”，但本轮列出的所有敏感测试值均不出现在 ZIP 字节中。
+- 测试保证本轮列出的敏感键值、普通字符串、常见 Token 格式、JSON/附加字段、结构化 params 和 ZIP 全成员解压扫描；不宣称可识别任意无 key、无格式的自由文本秘密。
+- 安全测试通过只证明 ZIP 脱敏工程的正确性，不证明模型精度或模型质量。
+- 本轮没有修改评测指标定义，也没有减少断言。
 
 ## 结论
 
-**PASS（ZIP 安全整改与专用回归测试通过）；不改变模型/发布门禁结论。**
+**PASS（ZIP 安全整改与真实解压逐成员回归通过）；发布门禁仍为 CONDITIONAL PASS，四项外部阻塞不变。**

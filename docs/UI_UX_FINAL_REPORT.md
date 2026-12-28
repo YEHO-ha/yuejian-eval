@@ -1,6 +1,6 @@
 # RC7 UI/UX 最终报告（UI_UX_FINAL_REPORT）
 
-- 版本：0.6.0rc1（质量审计构建 `28ef78d`）
+- 版本：0.6.0rc1（R2 源码 `eeb9f9b`；R2.1 审计）
 - 截图来源：真实启动 `python -m yuejian_tools.studio_server`，真实 Edge headless 截取，非手绘、非原型。
 - 截图目录：`docs/screenshots/final_*.png`
 

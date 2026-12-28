@@ -1,8 +1,8 @@
-# Windows/Linux 安装复核报告（R2/INSTALL_RECHECK_R2）
+# Windows/Linux 安装复核报告（R2.1/INSTALL_RECHECK_R2）
 
 - 版本：0.6.0rc1
-- R2 代码提交：`eeb9f9b`
-- wheel：949,020 bytes
+- 产品源码提交：`eeb9f9b`（R2/R2.1 共用 wheel）
+- wheel：949,020 bytes，SHA256 `bf54350f13a98451e906dbb2c4b9201afdf08ebf14659c6e27a07cfe96685dee`
 - 三次 R2 构建（同提交，独立目录）：
 
 | 构建 | wheel SHA256 |
@@ -13,20 +13,21 @@
 
 - 内容：173 成员，成员名/逐成员 SHA 完全一致（diff=[]），文件 SHA 仅 ZIP 时间戳差异。
 
-## 零点五、`verify_install.py`（R2 构建）
+## 零点五、`verify_install.py`（R2.1 使用既有交付 wheel）
 
-- 对最终 R2 wheel 实跑 `python -X utf8 verify_install.py`：**`ok: true`，17 个步骤全部通过**。
-- 覆盖：build / install / import_from_site / demo / studio_e2e / check_examples / external_cli / backend_cli / preflight_cli / repro_audit_cli / shortcut_auto_cli / error_decomp_cli / ab_seeds_cli / per_class_diag_cli / g1_eval_cli / api_backend_dryrun。
-- 此次构建 wheel：949,020 bytes，SHA256 `fe4c28070a0dd90fbb0c79e2af05b31ae5de66f3c53c5c39754c1c7e046b1db9`（仅本次构建文件 SHA，不替代 b1 交付包）。
+- 命令：`python -X utf8 verify_install.py --wheel _r2_build/b1/yuejian_eval-0.6.0rc1-py3-none-any.whl --require-sha256 bf54350f...`
+- 结果：**`ok: true`，17 个步骤全部通过**；`build.source="existing_wheel"`，**没有用临时重建替代最终交付包**。
+- 覆盖：install / import_from_site / demo / studio_e2e / check_examples / external_cli / backend_cli / preflight_cli / repro_audit_cli / shortcut_auto_cli / error_decomp_cli / ab_seeds_cli / per_class_diag_cli / g1_eval_cli / api_backend_dryrun。
+- 历史 R2 构建曾产出 `fe4c2807...` 临时文件 SHA；R2.1 不采用该临时构建，最终以 `bf54350f...` 交付 wheel 为准。
 
-## 一、Windows 全新 venv
+## 一、Windows 全新 venv（R2.1）
 
-- 目录：`_r2_win`（全新）
+- 目录：`_r21_win`（全新）
 - 安装：`pip install ... --no-deps --no-index` rc=0
-- CLI：`yuejian-eval 0.6.0rc1`，`--list-tools` 120 tools
-- SDK：total=36，macro-F1=.9710144927536232，HTML 10,776 字符
+- CLI：`yuejian-eval 0.6.0rc1`，`--list-tools` 120 tools；示例 CLI total=36 / coverage=.9444 / macro-F1=.971014
 - Studio：`/api/health` ok；完整流程导入→校验→评测→历史→ZIP→Diff→推理，`macro_f1=.5555555555555555`、`accuracy=.666667`、`zip_files=8`、`diff_unchanged=3`、`infer_status=done`、`infer_cov=1.0`
-- 导入路径：`yuejian_eval.__file__` 位于 `_r2_win\Lib\site-packages\yuejian_eval.py`，不依赖开发机源码
+- ZIP 独立读取：`zipfile.testzip()=None`；8 个成员；`SHA256SUMS` 全成员匹配；`per_sample.csv` 3 行
+- 导入路径：`yuejian_eval.__file__` 位于 `_r21_win\Lib\site-packages\yuejian_eval.py`，不依赖开发机源码
 
 ## 二、Linux 严格隔离 venv
 
@@ -43,7 +44,8 @@
 | pip | 24.0，来自 `venv4/lib/python3.10/site-packages/pip` |
 | CLI | `yuejian-eval 0.6.0rc1`；`--list-tools` 120 tools |
 | SDK | total=36，macro-F1=.971014，HTML 10,776 字符；`yuejian_eval.__file__` 在 `venv4/.../site-packages/yuejian_eval.py` |
-| Studio | `/api/health` ok，version 0.6.0rc1，bind 127.0.0.1 |
+| Studio | `/api/health` ok，version 0.6.0rc1，bind 127.0.0.1；完整流程 macro=.555556 / accuracy=.666667 |
+| ZIP 独立读取 | 8 成员，`testzip()=None`，SHA256SUMS 全成员匹配，per_sample 3 行 |
 | CLI 外部文件 | total=36，coverage=.9444，macro-F1=.971014 |
 
 > 限制说明：服务器没有联网，pip 不是从公网重新下载，而是从宿主已有本地 pip 包离线 bootstrap 到隔离 venv；安装包本身无第三方依赖，`--no-deps --no-index` 完整离线。这是环境限制，不是产品必须联网。

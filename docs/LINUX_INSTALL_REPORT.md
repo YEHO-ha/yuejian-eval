@@ -1,7 +1,20 @@
 # Linux 安装验收报告（LINUX_INSTALL_REPORT）
 
 
-> **R2 复核（最新）**：代码提交 `eeb9f9b`，wheel 949,020 B（b1 SHA `bf54350f13a98451e906dbb2c4b9201afdf08ebf14659c6e27a07cfe96685dee`），详见 `INSTALL_RECHECK_R2.md`。下方为上一质量审计轮的完整历史验收，保留不删除。
+> **R2.1 复核（最新）**：源码提交 `eeb9f9b`，最终交付 wheel 949,020 B，SHA256 `bf54350f13a98451e906dbb2c4b9201afdf08ebf14659c6e27a07cfe96685dee`；Linux 使用 `--without-pip` 严格隔离 venv（本地 bootstrap pip），详见 `INSTALL_RECHECK_R2.md`。下方为上一质量审计轮完整历史验收，保留不删除。
+> 历史轮次中的 `--system-site-packages` 仅为旧环境 workaround，不是 R2.1 结论。
+
+## R2.1 最新验收（2026-12-28，严格隔离全新 venv）
+
+- 安装包：`/tmp/yj_rc7/yuejian_eval-0.6.0rc1-py3-none-any.whl`，SHA256 `bf54350f13a98451e906dbb2c4b9201afdf08ebf14659c6e27a07cfe96685dee`、949,020 B。
+- venv：`/tmp/yj_rc7/venv4`，`pyvenv.cfg` 中 `include-system-site-packages = false`；创建命令 `python3 -m venv --without-pip`，pip 由宿主本地离线 bootstrap，不使用 `--system-site-packages`。
+- CLI：`python -m yuejian_eval --version` = 0.6.0rc1；`--list-tools` n_tools=120；示例 CLI total=36、coverage=.944444、macro_f1=.971014。
+- SDK：`yuejian_eval.__version__`=0.6.0rc1；`__file__` 在 venv4 `site-packages`。
+- Studio（安装副本）：health ok、version 0.6.0rc1、offline=true；完整流程 dataset/inspect/validate/run/history/diff/infer 均 ok；macro_f1=.555556、accuracy=.666667。
+- ZIP 导出与独立读取：8 个成员；`zipfile.testzip()=None`；`SHA256SUMS.txt` 全成员校验通过；`per_sample.csv` 3 行。
+- 原始日志：`/tmp/yj_rc7/r21_cli.log`、`/tmp/yj_rc7/r21_flow.json`、`/tmp/yj_rc7/r21_studio.log`、`/tmp/yj_rc7/r21_health.json`。
+
+### 历史记录（上一质量审计轮，保留）
 
 - 版本：0.6.0rc1（构建提交 `28ef78d`）
 - 安装包：`yuejian_eval-0.6.0rc1-py3-none-any.whl`

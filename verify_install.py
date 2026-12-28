@@ -12,6 +12,7 @@ This proves the "install and run" claim end-to-end for the shipped artifact:
 Run:  python verify_install.py            (exit 0 only if every step passes)
 Prints one JSON summary on the last line. No network; offline.
 """
+import argparse
 import json
 import os
 import shutil
@@ -43,7 +44,11 @@ def _self_contained(html):
     return (not bad), bad
 
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Verify an installed wheel end-to-end.")
+    parser.add_argument("--wheel", help="Use this existing wheel instead of rebuilding from the working tree.")
+    parser.add_argument("--require-sha256", help="Fail unless the selected wheel has this exact SHA256.")
+    args = parser.parse_args(argv)
     work = tempfile.mkdtemp(prefix="yj_install_")
     dist = os.path.join(work, "dist")
     site = os.path.join(work, "site")
@@ -52,20 +57,35 @@ def main():
         os.makedirs(d, exist_ok=True)
     result = {"steps": {}, "ok": False}
 
-    # 1) build wheel
-    b = _run([PY, "-m", "pip", "wheel", ".", "--no-deps", "--no-build-isolation", "-w", dist], REPO, dict(os.environ))
-    wheels = [f for f in os.listdir(dist) if f.endswith(".whl")] if os.path.isdir(dist) else []
-    result["steps"]["build"] = {"rc": b.returncode, "wheel": wheels[:1]}
-    if b.returncode != 0 or not wheels:
-        result["error"] = "build_failed"; result["stderr"] = b.stderr[-1500:]; print(json.dumps(result, ensure_ascii=False)); return 1
-    wheel = os.path.join(dist, wheels[0])
-    import hashlib
-    _h = hashlib.sha256()
-    with open(wheel, "rb") as _fh:
-        for _b in iter(lambda: _fh.read(1 << 20), b""):
-            _h.update(_b)
-    result["steps"]["build"]["sha256"] = _h.hexdigest()
-    result["steps"]["build"]["bytes"] = os.path.getsize(wheel)
+    # 1) use the exact delivered wheel when requested; otherwise build a fresh one.
+    if args.wheel:
+        wheel = os.path.abspath(args.wheel)
+        if not os.path.isfile(wheel):
+            result["error"] = "wheel_not_found"; result["wheel"] = wheel
+            print(json.dumps(result, ensure_ascii=False)); return 1
+        import hashlib
+        h = hashlib.sha256(open(wheel, "rb").read()).hexdigest()
+        if args.require_sha256 and h.lower() != args.require_sha256.lower():
+            result["error"] = "wheel_sha256_mismatch"; result["expected_sha256"] = args.require_sha256
+            result["actual_sha256"] = h
+            print(json.dumps(result, ensure_ascii=False)); return 1
+        result["steps"]["build"] = {"rc": 0, "wheel": [os.path.basename(wheel)],
+                                    "sha256": h, "bytes": os.path.getsize(wheel),
+                                    "source": "existing_wheel"}
+    else:
+        b = _run([PY, "-m", "pip", "wheel", ".", "--no-deps", "--no-build-isolation", "-w", dist], REPO, dict(os.environ))
+        wheels = [f for f in os.listdir(dist) if f.endswith(".whl")] if os.path.isdir(dist) else []
+        result["steps"]["build"] = {"rc": b.returncode, "wheel": wheels[:1]}
+        if b.returncode != 0 or not wheels:
+            result["error"] = "build_failed"; result["stderr"] = b.stderr[-1500:]; print(json.dumps(result, ensure_ascii=False)); return 1
+        wheel = os.path.join(dist, wheels[0])
+        import hashlib
+        _h = hashlib.sha256()
+        with open(wheel, "rb") as _fh:
+            for _b in iter(lambda: _fh.read(1 << 20), b""):
+                _h.update(_b)
+        result["steps"]["build"]["sha256"] = _h.hexdigest()
+        result["steps"]["build"]["bytes"] = os.path.getsize(wheel)
 
     # 2) install --target (no deps)
     i = _run([PY, "-m", "pip", "install", "--no-deps", "--target", site, wheel], work, dict(os.environ))

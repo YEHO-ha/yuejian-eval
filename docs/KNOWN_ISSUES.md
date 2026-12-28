@@ -1,6 +1,6 @@
 # 已知问题（KNOWN_ISSUES）
 
-- 版本：0.6.0rc1（构建 `28ef78d`）
+- 版本：0.6.0rc1（源码构建 `eeb9f9b`；R2.1 审计）
 - 更新：2026-12-28
 
 ## 一、外部阻塞（不是代码缺陷）
@@ -34,7 +34,7 @@
 | ID | 缺陷 | 修复 |
 |---|---|---|
 | FIX-01 | `spans: []` 与 `spans: null` 在 Diff 中被混同 | `studio_rc7.dataset_diff` 区分 None/[]，新增回归测试 |
-| FIX-02 | ZIP 的 manifest/report/run.log 可能带敏感样式文本 | 增加 `_sanitize_obj/_sanitize_text`，打包前脱敏 |
+| FIX-02 | ZIP 的 manifest/report/run.log/preds.jsonl 可能带敏感样式文本 | R2.1 使用 ZIP_DEFLATED；解压逐成员扫描；`run.params` 递归脱敏；自由文本/JSON/key=value/常见 Token 格式统一安全网；SHA256SUMS 对全部成员重算 |
 | FIX-03 | 无设置/帮助页 | 新增 `⚙️ 设置与帮助` 页与 `/api/settings` |
 | FIX-04 | 数据集/历史/推理表无前端分页 | 增加搜索、筛选、每页 15 条分页 |
 | FIX-05 | 源码树 `--list-tools` 因包名不同报错 | source fallback `import tools as yuejian_tools` |

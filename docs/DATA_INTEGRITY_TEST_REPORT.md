@@ -1,8 +1,10 @@
 # 数据完整性与 ZIP 安全测试报告（DATA_INTEGRITY_TEST_REPORT）
 
-- 版本：0.6.0rc1（质量审计构建 `28ef78d`）
-- 测试文件：`test_product_audit.py`、`test_studio_uiux.py`
-- 实际测试：13 项 UI/数据/产品审计测试 + 3 项 R2 ZIP 安全测试全部 OK；全量回归 1165 OK。
+- 版本：0.6.0rc1
+- 产品源码提交：`eeb9f9b644c6f803a7a7a7e54852f14cafbe60be`
+- R2.1 审计：ZIP 安全测试补强与文档统一
+- 测试文件：`test_product_audit.py`、`test_studio_uiux.py`、`test_zip_security_r2.py`、`test_release_consistency_r2.py`
+- 全量回归：**1165 tests OK**
 
 ## 一、Diff 测试矩阵
 
@@ -18,57 +20,43 @@
 | Span 坐标修改 | [0,2] → [0,3] | span_changed，坐标原样 | PASS |
 | 原始数据保护 | Diff 前后原文件 SHA256 | 完全不变 | PASS |
 
-关键修复：原实现把 `spans: []` 与 `spans: null` 都规范化为空列表，导致漏报。质量审计中已修正为“None（未知）≠ []（已知为空）”，并加入回归测试。
+关键修复：`spans: []` 与 `spans: null` 曾被混同；`studio_rc7.dataset_diff` 现已区分 None 与 []，并新增回归测试。
 
-## 二、ZIP 完整性 / 脱敏检查
+## 二、ZIP 文件完整性
 
-使用真实 `/api/run_zip` 生成 ZIP，逐项验证：
+- ZIP 使用 `ZIP_DEFLATED`。
+- 测试逐成员解压并读取 UTF-8 文本，不把压缩后的 raw bytes 当作证据。
+- 包含 `manifest.json`、`metrics.json`、`report.md`、`per_sample.csv`、`errors.csv`、`run.log`、`preds.jsonl`、`SHA256SUMS.txt`。
+- `SHA256SUMS.txt` 对除自身外的全部成员重新计算；解压内容 SHA256 逐项匹配。
+- ZIP 可被 `zipfile` 独立解压读取，`per_sample.csv` 行数与输入一致。
 
-| 检查项 | 判据 | 实测 |
-|---|---|---|
-| SHA256 完整性 | `SHA256SUMS.txt` 每行 SHA 与文件实际 SHA 一致 | PASS（逐文件重算） |
-| 样本数正确 | `per_sample.csv` 行数 = 输入样本数 3 | PASS |
-| 日志脱敏 | 敏感键名/值替换 | PASS |
-| 不含密钥 | 含 `sk-SECRET...` 的数据集名不出现在 ZIP 字节 | PASS |
-| 独立解压读取 | manifest/report 可独立 JSON/Markdown 解析 | PASS |
-| 必备文件 | manifest/metrics/report/per_sample/errors/run.log/SHA256SUMS | PASS，8 文件 |
-| 可选预测 | `include_preds=true` 时含 `preds.jsonl` | PASS |
+## 三、脱敏测试
 
-脱敏实现：`_sanitize_obj` 递归处理 dict/list，键命中 `api_key|token|secret|password|authorization|credential` 替换为 `***REDACTED***`；字符串命中 `sk-...` 或 `Bearer ...` 也替换。`manifest.json`、`metrics.json`、`report.md`、`run.log` 均在打包前处理。
+敏感测试值包括：
 
-## 三、原始数据保护
+- `api_key`、`token`、`password`、`authorization`、普通字符串 `plain-secret-value-999`、凭证 `AKIAIOSFODNN7EXAMPLE`；
+- 常见格式：`sk-...`、`ghp_...`、`github_pat_...`、`AKIA...`、`xox...`、`Bearer ...`、JWT；
+- 嵌套 `run.params`、普通字符串、`key=value`、JSON 字段、预测附加字段、数据集名、`per_sample` 的 sample id。
 
-- Diff 只读数据集文件，不写回。
-- 测试计算 Diff 前后 `samples.jsonl` 的 SHA256，两者一致。
-- ZIP 只读取运行记录，不修改数据集或运行历史。
-- 数据集删除/复制为独立操作，需显式调用。
+验证结果：
 
-## 四、边界与限制
+- 每个 ZIP 成员解压后均不含测试秘密；
+- 脱敏后 ZIP 仍完整可读、样本数正确、SHA256SUMS 全部匹配；
+- 正常文本 `tokenization and password reset policy` 不被大范围误删；
+- 预测的额外字段会真实进入 `preds.jsonl`，并在导出前脱敏。
 
-1. Diff 只按稳定 ID 对齐；没有稳定 ID 时不做模糊匹配，宁可报错。
-2. CSV 导入的嵌套字段（如 evidence）需要 JSON 字符串列，否则按字符串处理。
-3. ZIP 不打包原始大文件/模型权重；这是为避免误分发敏感数据。
-4. `run.log` 是结构化摘要，不是完整调试日志；不会写入 API key。
-5. 目前无数据库，历史 ZIP 索引为本地 JSON。
+## 四、R2/R2.1 加固
+
+R2 已修复 `run.log` 结构化参数未递归脱敏的问题；R2.1 将安全测试改为：
+
+1. 断言每个成员 `compress_type == ZIP_DEFLATED`；
+2. 逐成员解压后扫描全部敏感值，而不是扫描原始字节；
+3. 敏感值真实进入 run params、metrics、dataset name、预测附加字段和 sample id；
+4. 反向验证普通文本不被过度删除；
+5. 验证 `SHA256SUMS.txt` 对每个成员重新计算且全部匹配。
+
+详见 `ZIP_SECURITY_TEST_REPORT.md`。
 
 ## 五、结论
 
-数据导入/Diff/ZIP 的完整性、脱敏和原始保护测试全部通过。此次审计发现并修复了 `null` 与空数组被混同的真实缺陷，已纳入 `28ef78d` 提交与回归测试。
-
-
-## 六、R2 加固（run.log 结构化参数）
-
-R2 发现并修复：旧实现只对 
-un.log 做 sk-/Bearer 字符串过滤，
-un.params 中的 pi_key/token/password/authorization 值可能原样残留。现在：
-
-- 
-un.params 在写入日志前先递归 _sanitize_obj；
-- 所有 ZIP 文本 artifact 在写入前统一 _sanitize_files；
-- 覆盖 manifest.json、metrics.json、
-eport.md、errors.csv、
-un.log、per_sample.csv、preds.jsonl；
-- 专用测试 	est_zip_security_r2.py 验证 6 类敏感键、普通字符串、常见 token 格式、数据集名内嵌值均不出现在 ZIP 字节中；
-- 脱敏后 ZIP 仍可独立解压，per_sample.csv 样本数正确，SHA256SUMS.txt 全部匹配。
-
-详见 ZIP_SECURITY_TEST_REPORT.md。
+数据完整性与 ZIP 安全测试通过。该结论只证明文件完整性、脱敏和导出链路的工程质量，不证明模型精度或模型质量；真实 Span F1 仍为 0.2060，模型质量限制保留在 `KNOWN_ISSUES.md`。

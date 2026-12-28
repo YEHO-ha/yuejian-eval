@@ -1,7 +1,18 @@
 # Windows 安装验收报告（WINDOWS_INSTALL_REPORT）
 
 
-> **R2 复核（最新）**：代码提交 `eeb9f9b`，wheel 949,020 B（b1 SHA `bf54350f13a98451e906dbb2c4b9201afdf08ebf14659c6e27a07cfe96685dee`），详见 `INSTALL_RECHECK_R2.md`。下方为上一质量审计轮的完整历史验收，保留不删除。
+> **R2.1 复核（最新）**：源码提交 `eeb9f9b`，最终交付 wheel 949,020 B，SHA256 `bf54350f13a98451e906dbb2c4b9201afdf08ebf14659c6e27a07cfe96685dee`；R2.1 仅补强安全测试与文档，不重建 wheel。下方为上一质量审计轮完整历史验收，保留不删除。
+
+## R2.1 最新验收（2026-12-28，真实全新 venv）
+
+- 安装包：`_r2_build/b1/yuejian_eval-0.6.0rc1-py3-none-any.whl`，SHA256 `bf54350f13a98451e906dbb2c4b9201afdf08ebf14659c6e27a07cfe96685dee`、949,020 B。
+- Windows 全新 venv：`_r21_win`；`pip install --no-deps --no-index <wheel>` rc=0；导入路径 `_r21_win\Lib\site-packages\yuejian_eval.py`。
+- CLI：`yuejian --version` = 0.6.0rc1；`--list-tools` n_tools=120；示例 CLI total=36、coverage=.944444、macro_f1=.971014。
+- Studio（安装副本）：health ok、version 0.6.0rc1、offline=true；完整流程 dataset/inspect/validate/run/history/diff/infer 均 ok；macro_f1=.555556、accuracy=.666667（故意 1 条预测错误）。
+- ZIP 导出与独立读取：8 个成员；`zipfile.testzip()=None`；`SHA256SUMS.txt` 全成员校验通过；`per_sample.csv` 3 行；`preds.jsonl` 存在。
+- 原始日志：`_r21_win_install.log`、`_r21_win_cli.log`、`_r21_win_flow.json`、`_r21_win_studio.log`。
+
+### 历史记录（上一质量审计轮，保留）
 
 - 版本：0.6.0rc1（构建提交 `28ef78d`）
 - 安装包：`yuejian_eval-0.6.0rc1-py3-none-any.whl`
