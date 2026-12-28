@@ -4,8 +4,8 @@
 - 产品源码提交：`eeb9f9b644c6f803a7a7a7e54852f14cafbe60be`（R2/R2.1 共用 wheel）
 - R2 全量测试命令：`python -X utf8 -m unittest discover -p "test_*.py"`
 - 环境：Windows NT 10.0.26300.0；Python 3.12.14（DSH runtime `C:\Users\YEHO\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe`）；工作目录 `C:\Users\YEHO\Documents\ChatGPT\粤鉴AI\yuejian-eval`，`PYTHONPATH` 指向仓根
-- 原始日志：`_r21_evidence/full_regression_r21.log`（876,292 B，9,456 行；含逐项 `ok`、`Ran 1165 tests in 47.337s`、`OK`；本报告只摘录，不替代原始日志）
-- 结果：**Ran 1165 tests in 47.337s — OK**（0 failure、0 error、0 skip）
+- 原始日志：`_r21_evidence/full_regression_r21.log`（876,296 B，9,456 行；含逐项 `ok`、`Ran 1165 tests in 46.250s`、`OK`；本报告只摘录，不替代原始日志）
+- 结果：**Ran 1165 tests in 46.250s — OK**（0 failure、0 error、0 skip）
 
 ## 一、测试范围
 
