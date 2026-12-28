@@ -12,6 +12,12 @@ import os
 
 from .contracts import AgentError
 
+FROZEN_ENGINE_SHA = {
+    "yuejian_eval.py": "61d46b9d1979f371c9ea3ff12163a7b3480c98f9d2105d83c8697887d4c61671",
+    "backends.py": "ca270e3ec592efb579366bfc074027bf904efa054073ea1a3bbfb6c4d9d75796",
+    "span_backend.py": "24371897ff9634e634e782d6ed35950f19980b64a54f4930587ee780d7b024e5",
+}
+
 
 def _load(path):
     with open(path, encoding="utf-8-sig") as fh:
@@ -33,6 +39,8 @@ def _check_run(run_dir):
     after = run.get("engine_sha_after") or {}
     checks["engine_sha_present"] = bool(before) and bool(after)
     checks["engine_sha_unchanged"] = bool(before) and before == after
+    checks["engine_sha_matches_frozen"] = all(
+        before.get(name) == digest for name, digest in FROZEN_ENGINE_SHA.items())
     constraints = run.get("constraints") or (run.get("spec") or {}).get("constraints") or {}
     checks["constraints_true"] = all(constraints.get(k) is True for k in (
         "no_training", "no_data_deletion", "no_external_network",

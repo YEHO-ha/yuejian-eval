@@ -4,7 +4,7 @@ import os
 import tempfile
 import unittest
 
-from agent.acceptance import build_acceptance
+from agent.acceptance import FROZEN_ENGINE_SHA, build_acceptance
 from agent.dashboard import build_dashboard
 
 
@@ -19,8 +19,8 @@ def _make_run(root, name, task="relation_eval", status="completed", gold_unknown
     run = {
         "run_id": name, "task": task, "model_id": "g330", "dataset": "/tmp/d.jsonl",
         "status": status, "exit_code": 0 if status == "completed" else 2,
-        "engine_sha_before": {"yuejian_eval.py": "abc"},
-        "engine_sha_after": {"yuejian_eval.py": "abc"},
+        "engine_sha_before": dict(FROZEN_ENGINE_SHA),
+        "engine_sha_after": dict(FROZEN_ENGINE_SHA),
         "constraints": {"no_training": True, "no_data_deletion": True,
                         "no_external_network": True, "no_engine_modification": True,
                         "no_auto_publish": True},
