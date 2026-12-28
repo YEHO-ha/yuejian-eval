@@ -16,6 +16,7 @@ from .model_registry import list_models
 from .report import write_report
 from .replanner import propose_next
 from .task_parser import parse_task
+from .trial import load_packet, score_responses, write_score
 from .workbench import build_workbench, to_markdown
 
 
@@ -77,6 +78,15 @@ def main(argv=None):
     p = sub.add_parser("acceptance", help="check run artifacts and provenance")
     p.add_argument("run_dirs", nargs="+")
     p.add_argument("--out", required=True)
+
+    p = sub.add_parser("trial", help="validate or score a real human-trial packet")
+    trial_sub = p.add_subparsers(dest="trial_cmd", required=True)
+    tp = trial_sub.add_parser("validate", help="validate packet structure")
+    tp.add_argument("--packet", required=True)
+    tp = trial_sub.add_parser("score", help="score completed human responses")
+    tp.add_argument("--packet", required=True)
+    tp.add_argument("--responses", required=True)
+    tp.add_argument("--out", required=True)
 
     a = ap.parse_args(argv)
     try:
@@ -146,6 +156,16 @@ def main(argv=None):
                               "passed": data["n_passed"], "failed": data["n_failed"]},
                              ensure_ascii=False, indent=2))
             return 0 if data["ok"] else 1
+        if a.cmd == "trial":
+            packet = load_packet(a.packet)
+            if a.trial_cmd == "validate":
+                print(json.dumps({"packet": a.packet, "valid": True,
+                                  "cases": len(packet["cases"])}, ensure_ascii=False, indent=2))
+                return 0
+            responses = _load(a.responses)
+            result = write_score(packet, responses, a.out)
+            _dump(result, a.out)
+            return 0
     except AgentError as error:
         print("ERROR: %s" % error, file=sys.stderr)
         return 2

@@ -36,6 +36,11 @@ python -m agent.cli dashboard /tmp/agent_runs/g25_240 /tmp/agent_runs/g330_240 \
 # 验收 run 产物与来源（只检查产物，不判断模型质量）
 python -m agent.cli acceptance /tmp/agent_runs/g25_240 /tmp/agent_runs/g330_240 \
   --out /tmp/agent_runs/ACCEPTANCE.json
+
+# 真人试用包：校验 / 计分（计分只能使用真人填写的 responses）
+python -m agent.cli trial validate --packet HUMAN_TRIAL_PACKET.json
+python -m agent.cli trial score --packet HUMAN_TRIAL_PACKET.json \
+  --responses HUMAN_TRIAL_RESPONSES.json --out TRIAL_SCORE.json
 ```
 
 ## 安全边界
