@@ -1,0 +1,380 @@
+# -*- coding: utf-8 -*-
+"""Local-only interactive Agent Studio.
+
+This is a real localhost server: natural-language plan -> approval -> actual
+pipeline execution through agent.orchestrator -> live state -> metrics / span
+highlighting / report export.  It is not a static dashboard and it does not
+re-implement the evaluation engine in JavaScript.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import sys
+import threading
+import time
+import urllib.parse
+import webbrowser
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+from agent.config import dataset_aliases, load_config, model_aliases
+from agent.contracts import AgentError
+from agent.orchestrator import load_state, request_control, run_pipeline
+from agent.planner import plan_task, planner_status
+
+_JOBS = {}
+_LOCK = threading.Lock()
+_HTML = None
+
+
+def _json_default(o):
+    return str(o)
+
+
+def _safe_name(text):
+    text = re.sub(r"[^0-9A-Za-z_.\-\u4e00-\u9fff]+", "-", str(text or "")).strip("-")
+    return text[:60] or "agent-run"
+
+
+def _new_run_dir(cfg, requested=""):
+    root = os.path.abspath(cfg["runs_root"])
+    if requested:
+        name = _safe_name(requested)
+        candidate = os.path.join(root, name)
+        if os.path.abspath(candidate) == root:
+            raise AgentError("run name must not be the runs root")
+        if os.path.exists(candidate):
+            raise AgentError("run name already exists; choose another name")
+        return candidate
+    name = "agent-" + time.strftime("%Y%m%d-%H%M%S") + "-" + hashlib.sha256(
+        str(time.time_ns()).encode()).hexdigest()[:6]
+    return os.path.join(root, name)
+
+
+def _bootstrap():
+    cfg = load_config()
+    models = []
+    for alias, entry in sorted((cfg.get("models") or {}).items()):
+        models.append({"alias": alias, "task": entry.get("task"), "family": entry.get("family"),
+                       "authorized": bool((entry.get("authorization") or {}).get("approved"))})
+    datasets = [{"alias": k, "path": v} for k, v in sorted(dataset_aliases(cfg).items())]
+    return {"ok": True, "models": models, "datasets": datasets,
+            "planner": planner_status("auto", cfg), "runs_root": cfg.get("runs_root"),
+            "version": "0.2.0", "bind": "127.0.0.1"}
+
+
+def _resolve_dataset(alias_or_path):
+    cfg = load_config()
+    if alias_or_path in (cfg.get("datasets") or {}):
+        return cfg["datasets"][alias_or_path]
+    return alias_or_path
+
+
+def _plan(body):
+    text = (body.get("text") or "").strip()
+    if not text:
+        raise AgentError("请输入自然语言任务")
+    planner = body.get("planner") or "auto"
+    plan = plan_task(text, planner=planner)
+    if body.get("model_id"):
+        plan["model_id"] = body["model_id"]
+        plan.pop("model_path", None)
+    if body.get("dataset"):
+        plan["dataset"] = _resolve_dataset(body["dataset"])
+    if body.get("task") and body["task"] in ("relation_eval", "span_eval"):
+        plan["task"] = body["task"]
+    plan["ui_selection"] = {"model_id": body.get("model_id"), "dataset": body.get("dataset")}
+    return plan
+
+
+def _history():
+    cfg = load_config()
+    root = os.path.abspath(cfg["runs_root"])
+    out = []
+    if os.path.isdir(root):
+        for name in sorted(os.listdir(root)):
+            d = os.path.join(root, name)
+            st = os.path.join(d, "pipeline_state.json")
+            if not os.path.isfile(st):
+                continue
+            try:
+                state = load_state(st)
+            except (OSError, ValueError):
+                continue
+            metrics = {}
+            run_json = (state.get("artifacts") or {}).get("eval_run_json")
+            if run_json and os.path.isfile(run_json):
+                try:
+                    metrics = load_state(run_json).get("metrics") or {}
+                except (OSError, ValueError):
+                    pass
+            out.append({"id": name, "run_dir": d, "status": state.get("status"),
+                        "task": (state.get("spec") or {}).get("task"),
+                        "model": (state.get("spec") or {}).get("model_id"),
+                        "started_at": state.get("started_at"), "finished_at": state.get("finished_at"),
+                        "metrics": {k: metrics.get(k) for k in ("macro_f1", "f1", "precision", "recall",
+                                                                 "clean_false_alarm_rate", "n_rows") if k in metrics},
+                        "steps": len(state.get("steps") or [])})
+    return {"ok": True, "runs": out}
+
+
+def _job_view(job_id):
+    with _LOCK:
+        job = _JOBS.get(job_id)
+    if not job:
+        # Historical run opened from the history table: the id is the run-directory name.
+        cfg = load_config()
+        candidate = os.path.join(os.path.abspath(cfg["runs_root"]), _safe_name(job_id))
+        state_path = os.path.join(candidate, "pipeline_state.json")
+        if os.path.isfile(state_path):
+            job = {"id": job_id, "run_dir": candidate, "state_path": state_path,
+                   "status": "completed", "error": None, "created": ""}
+        else:
+            raise AgentError("job not found")
+    state = None
+    if job.get("state_path") and os.path.isfile(job["state_path"]):
+        try:
+            state = load_state(job["state_path"])
+        except (OSError, ValueError):
+            state = None
+    if state:
+        steps = state.get("steps") or []
+        done = sum(1 for s in steps if s.get("status") in ("completed", "failed", "cancelled"))
+        job["status"] = state.get("status") or job.get("status")
+        job["progress"] = {"done": done, "total": max(len(steps), 1),
+                           "percent": round(100 * done / max(len(steps), 1))}
+        return {"ok": True, "job": {k: job.get(k) for k in ("id", "run_dir", "status", "error", "created")},
+                "progress": job["progress"], "state": state}
+    return {"ok": True, "job": {k: job.get(k) for k in ("id", "run_dir", "status", "error", "created")},
+            "progress": {"done": 0, "total": 1, "percent": 0}, "state": None}
+
+
+def _run_thread(job, plan, resume=False):
+    try:
+        state = run_pipeline(plan, job["run_dir"], confirm=True, resume=resume,
+                             max_attempts=int(job.get("max_attempts", 2)))
+        job["status"] = state.get("status") or "failed"
+        job["error"] = state.get("error")
+    except Exception as exc:  # keep the job visible even on preflight/security errors
+        job["status"] = "failed"
+        job["error"] = "%s: %s" % (type(exc).__name__, exc)
+
+
+def _start_run(body):
+    cfg = load_config()
+    plan = body.get("plan") or body.get("spec")
+    if not isinstance(plan, dict):
+        raise AgentError("plan/spec missing")
+    run_dir = _new_run_dir(cfg, body.get("run_name") or "")
+    job_id = hashlib.sha256((run_dir + str(time.time_ns())).encode()).hexdigest()[:12]
+    state_path = os.path.join(run_dir, "pipeline_state.json")
+    job = {"id": job_id, "run_dir": run_dir, "state_path": state_path, "status": "queued",
+           "error": None, "created": time.strftime("%Y-%m-%dT%H:%M:%S"), "max_attempts": body.get("max_attempts", 2)}
+    with _LOCK:
+        _JOBS[job_id] = job
+    t = threading.Thread(target=_run_thread, args=(job, plan), daemon=True)
+    job["thread"] = t
+    t.start()
+    return {"ok": True, "job_id": job_id, "run_dir": run_dir}
+
+
+def _resume(body):
+    job_id = body.get("job_id")
+    with _LOCK:
+        job = _JOBS.get(job_id)
+    if not job:
+        raise AgentError("job not found")
+    plan = body.get("plan") or {}
+    if not job.get("state_path") or not os.path.isfile(job["state_path"]):
+        raise AgentError("no pipeline state to resume")
+    job["status"] = "queued"
+    job["error"] = None
+    t = threading.Thread(target=_run_thread, args=(job, plan, True), daemon=True)
+    job["thread"] = t
+    t.start()
+    return {"ok": True, "job_id": job_id}
+
+
+def _control(body):
+    job_id = body.get("job_id")
+    with _LOCK:
+        job = _JOBS.get(job_id)
+    if not job:
+        raise AgentError("job not found")
+    state = request_control(job["state_path"], body.get("action"))
+    return {"ok": True, "state": state}
+
+
+def _result(job_id):
+    view = _job_view(job_id)
+    state = view.get("state") or {}
+    run_json = (state.get("artifacts") or {}).get("eval_run_json")
+    run = {}
+    if run_json and os.path.isfile(run_json):
+        try:
+            run = load_state(run_json)
+        except (OSError, ValueError):
+            run = {}
+    report = ""
+    if (state.get("artifacts") or {}).get("report") and os.path.isfile(state["artifacts"]["report"]):
+        with open(state["artifacts"]["report"], encoding="utf-8-sig") as fh:
+            report = fh.read()
+    diagnosis = {}
+    if (state.get("artifacts") or {}).get("diagnosis") and os.path.isfile(state["artifacts"]["diagnosis"]):
+        try:
+            diagnosis = load_state(state["artifacts"]["diagnosis"])
+        except (OSError, ValueError):
+            diagnosis = {}
+    acceptance = {}
+    if (state.get("artifacts") or {}).get("acceptance") and os.path.isfile(state["artifacts"]["acceptance"]):
+        try:
+            acceptance = load_state(state["artifacts"]["acceptance"])
+        except (OSError, ValueError):
+            acceptance = {}
+    span = _span_rows(state)
+    return {"ok": True, "state": state, "run": run, "report": report,
+            "diagnosis": diagnosis, "acceptance": acceptance, "span": span}
+
+
+def _span_rows(state):
+    spec = state.get("spec") or {}
+    if spec.get("task") != "span_eval":
+        return None
+    evaldir = (state.get("artifacts") or {}).get("eval_dir")
+    if not evaldir:
+        return None
+    pred_path = os.path.join(evaldir, "span_predictions.jsonl")
+    # executor raw path may be in run.json
+    rj = os.path.join(evaldir, "run.json")
+    if os.path.isfile(rj):
+        try:
+            raw = load_state(rj).get("raw") or {}
+            pred_path = raw.get("predictions") or pred_path
+        except (OSError, ValueError):
+            pass
+    ds = spec.get("dataset")
+    if not ds or not os.path.isfile(ds) or not os.path.isfile(pred_path):
+        return None
+    gold = {}
+    with open(ds, encoding="utf-8-sig") as fh:
+        for line in fh:
+            if not line.strip():
+                continue
+            r = json.loads(line); gold[str(r.get("id"))] = r
+    preds = {}
+    with open(pred_path, encoding="utf-8-sig") as fh:
+        for line in fh:
+            if not line.strip():
+                continue
+            r = json.loads(line); preds[str(r.get("id"))] = r
+    rows = []
+    for rid, g in gold.items():
+        p = preds.get(rid) or {}
+        rows.append({"id": rid, "answer": str(g.get("answer") or ""), "gold_spans": g.get("gold_spans") or [],
+                     "pred_spans": p.get("spans") or [], "status": p.get("status")})
+        if len(rows) >= 500:
+            break
+    return {"rows": rows, "total": len(gold)}
+
+
+def _report(job_id):
+    return _result(job_id)
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def _send(self, code, body, ctype="application/json; charset=utf-8"):
+        data = body if isinstance(body, bytes) else str(body).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(data)
+
+    def _json(self, code, obj):
+        self._send(code, json.dumps(obj, ensure_ascii=False, default=_json_default))
+
+    def do_GET(self):
+        path = self.path.split("?", 1)[0]
+        q = dict(urllib.parse.parse_qsl(self.path.split("?", 1)[1])) if "?" in self.path else {}
+        if path in ("/", "/index.html"):
+            self._send(200, _HTML.encode("utf-8"), "text/html; charset=utf-8")
+        elif path == "/api/health":
+            self._json(200, {"ok": True, "app": "yuejian-agent-studio", "bind": "127.0.0.1"})
+        elif path == "/api/agent/bootstrap":
+            self._json(200, _bootstrap())
+        elif path == "/api/agent/history":
+            self._json(200, _history())
+        elif path == "/api/agent/job":
+            self._json(200, _job_view(q.get("id")))
+        elif path == "/api/agent/result":
+            self._json(200, _result(q.get("id")))
+        elif path == "/api/agent/export":
+            payload = _result(q.get("id"))
+            fmt = q.get("format", "md")
+            if fmt == "json":
+                self._send(200, json.dumps(payload, ensure_ascii=False, default=_json_default),
+                           "application/json; charset=utf-8")
+            else:
+                self._send(200, payload.get("report") or "# 无报告\n", "text/markdown; charset=utf-8")
+        else:
+            self._json(404, {"ok": False, "error": "not found"})
+
+    def do_POST(self):
+        length = int(self.headers.get("Content-Length", 0) or 0)
+        raw = self.rfile.read(length).decode("utf-8") if length else "{}"
+        try:
+            body = json.loads(raw or "{}")
+            if self.path == "/api/agent/plan":
+                return self._json(200, {"ok": True, "plan": _plan(body)})
+            if self.path == "/api/agent/run":
+                return self._json(200, _start_run(body))
+            if self.path == "/api/agent/control":
+                return self._json(200, _control(body))
+            if self.path == "/api/agent/resume":
+                return self._json(200, _resume(body))
+            return self._json(404, {"ok": False, "error": "not found"})
+        except AgentError as exc:
+            return self._json(200, {"ok": False, "error": str(exc)})
+        except ValueError as exc:
+            return self._json(400, {"ok": False, "error": "bad JSON: %s" % exc})
+        except Exception as exc:  # noqa: BLE001
+            return self._json(200, {"ok": False, "error": "%s: %s" % (type(exc).__name__, exc)})
+
+
+def main(argv=None):
+    global _HTML
+    from agent.studio_ui import STUDIO_HTML
+    _HTML = STUDIO_HTML
+    ap = argparse.ArgumentParser(description="YueJian Agent Studio (127.0.0.1 only)")
+    ap.add_argument("--port", type=int, default=8877)
+    ap.add_argument("--no-open", action="store_true")
+    args = ap.parse_args(argv)
+    try:
+        httpd = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
+    except OSError:
+        print("port %s busy; choose another --port" % args.port, file=sys.stderr)
+        return 2
+    print("Agent Studio: http://127.0.0.1:%d  (offline, 127.0.0.1 only)" % args.port)
+    if not args.no_open:
+        try:
+            webbrowser.open("http://127.0.0.1:%d" % args.port)
+        except Exception:
+            pass
+    try:
+        httpd.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        httpd.server_close()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
