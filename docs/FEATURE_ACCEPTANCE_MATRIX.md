@@ -17,7 +17,7 @@
 | F-07 | Span 评测 | `[start,end)` gold/pred | 字符指标、未知/空 span 统计正确 | PASS |
 | F-08 | 错误样本分析 | 运行结果 + `error_decomp` | 错误条数、最高桶、逐样本可查看 | PASS |
 | F-09 | 模型对比 | `--baseline` 与 `compare_models` | 生成对比指标/回归结果，rc=0 | PASS |
-| F-10 | 校准/选择性策略 | SDK `calibration`/`selective_policy` | 有 scores 时返回 ECE/阈值表；无 scores 明确返回 None | PASS（接口行为已文档化） |
+| F-10 | 校准/选择性策略 | SDK `calibration`/`selective_policy` | 有 scores 时返回 ECE/阈值表；无 scores 明确返回 None（接口行为已文档化） | PASS |
 
 ## B. 数据与实验管理
 
@@ -64,13 +64,21 @@
 | F-39 | 设置与帮助 | `/api/settings` + UI | 版本/目录/监听/离线/快捷键齐全 | PASS |
 | F-40 | 键盘与可访问性 | focus-visible、Alt+1..6、Ctrl/Cmd+K、Esc | 页面实际可聚焦/切换 | PASS |
 
-## 汇总
+## 汇总（40 项验收检查）
 
 - PASS：**38**
-- PARTIAL：**1**（F-03 CSV 嵌套字段仅支持 JSON 列；不影响 JSONL 主流程）—— 实际上矩阵中 F-03 标记 PASS 并注明限制；功能层 PARTIAL 仍只有 Model Adapter 的 local-hf/OpenAI 两项 BLOCKED。
-- BLOCKED：**2**（F-25、F-26）
+- PARTIAL：**0**
+- BLOCKED：**2**（F-25 本地三分类、F-26 OpenAI 真实端点）
 - FAIL：**0**
 - NOT IMPLEMENTED：**0**
+- 总计：**40 项**（F-01 至 F-40，逐行一致）
+
+### 40 项检查与 15 类产品功能的关系
+
+- **40 项**是细粒度验收检查，用于把每个功能拆成可观察的通过判据；**15 类**是 PRODUCT_AUDIT 的产品功能分类。
+- 多项检查归属同一产品功能。例如 Model Adapter 类对应 F-22～F-30；其中 F-25/F-26 外部条件未满足（BLOCKED），因此**产品功能层面 Model Adapter 记为 1 项 PARTIAL**。
+- 其余 14 类产品功能全部含 PASS 检查，故产品层面为 **14 PASS / 1 PARTIAL / 0 FAIL / 0 NOT IMPLEMENTED**。
+- F-03（CSV 嵌套字段）仍为 PASS，但在证据列注明“嵌套字段需 JSON 字符串列”，这是使用限制，不是功能失败。
 
 ## 未完成/不可宣称
 

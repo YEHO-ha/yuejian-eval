@@ -67,7 +67,7 @@
 
 结论：两种目标视口全部页面无横向滚动溢出。
 
-## 七、截图清单（15 张真实运行）
+## 七、截图清单（21 张真实运行）
 
 - `final_1366_light_home.png`
 - `final_1366_light_work.png`
@@ -75,8 +75,11 @@
 - `final_1366_light_hist.png`
 - `final_1366_light_infer.png`
 - `final_1366_light_settings.png`
+- `final_1366_dark_home.png`
+- `final_1366_dark_work.png`
 - `final_1366_dark_data.png`
 - `final_1366_dark_hist.png`
+- `final_1366_dark_infer.png`
 - `final_1366_dark_settings.png`
 - `final_1920_light_home.png`
 - `final_1920_light_work.png`
@@ -84,14 +87,25 @@
 - `final_1920_light_hist.png`
 - `final_1920_light_infer.png`
 - `final_1920_light_settings.png`
+- `final_empty_data_1366.png`
+- `final_empty_hist_1366.png`
+- `final_error_work_1366.png`
 
-## 八、已知 UI 限制
+## 八、R2 补充验收（真实交互）
+
+- **深色主题实际操作**：Playwright 启动真实 Edge，打开 `?theme=light&view=home`，读取 `body.className` 为 `light`；点击 `#themeBtn` 后 `body.light` 被移除，页面切为深色主题，深色截图主像素为 `#17222E/#0F1720`。随后在同一浏览器会话切换 work/data/hist/infer/settings 并逐页截图。
+- **深色截图**：`final_1366_dark_home.png`、`final_1366_dark_work.png`、`final_1366_dark_infer.png` 为本次 R2 补齐；另有 data/hist/settings 深色截图。
+- **空数据状态**：使用全新空数据目录启动 Studio；数据集页显示“（没有符合条件的数据集）”，历史页显示“（还没有运行记录）”，截图 `final_empty_data_1366.png`、`final_empty_hist_1366.png`。
+- **错误状态**：工作台未选择 samples 时点击“预览与字段识别”，真实显示“请选择 samples 文件”，截图 `final_error_work_1366.png`。
+- 以上截图均来自真实运行程序，不是手绘或静态原型。
+
+## 九、已知 UI 限制
 
 1. 历史/数据集分页是前端分页，后端仍为本地 JSON 索引；超大规模（>10 万条）需要数据库后端，当前不承诺。
 2. 设置页不提供“联网检查更新”，这是离线优先的刻意选择。
 3. 深色主题覆盖主要页面；打印样式未专门优化。
 4. 浏览器支持以 Edge/Chromium 为验收基线；Firefox/Safari 未做逐像素验收。
 
-## 九、结论
+## 十、结论
 
 UI/UX 达到**内部试用可交付**水平：页面齐全、主题一致、状态完整、表格可检索/筛选/分页、两种目标分辨率无横向溢出。公开发布仍需等待产品门禁的外部阻塞解除。

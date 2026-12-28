@@ -2,7 +2,7 @@
 
 - 版本：0.6.0rc1（质量审计构建 `28ef78d`）
 - 测试文件：`test_product_audit.py`、`test_studio_uiux.py`
-- 实际测试：13 项 UI/数据/产品审计测试全部 OK；全量回归 1157 OK。
+- 实际测试：13 项 UI/数据/产品审计测试 + 3 项 R2 ZIP 安全测试全部 OK；全量回归 1165 OK。
 
 ## 一、Diff 测试矩阵
 
@@ -54,3 +54,21 @@
 ## 五、结论
 
 数据导入/Diff/ZIP 的完整性、脱敏和原始保护测试全部通过。此次审计发现并修复了 `null` 与空数组被混同的真实缺陷，已纳入 `28ef78d` 提交与回归测试。
+
+
+## 六、R2 加固（run.log 结构化参数）
+
+R2 发现并修复：旧实现只对 
+un.log 做 sk-/Bearer 字符串过滤，
+un.params 中的 pi_key/token/password/authorization 值可能原样残留。现在：
+
+- 
+un.params 在写入日志前先递归 _sanitize_obj；
+- 所有 ZIP 文本 artifact 在写入前统一 _sanitize_files；
+- 覆盖 manifest.json、metrics.json、
+eport.md、errors.csv、
+un.log、per_sample.csv、preds.jsonl；
+- 专用测试 	est_zip_security_r2.py 验证 6 类敏感键、普通字符串、常见 token 格式、数据集名内嵌值均不出现在 ZIP 字节中；
+- 脱敏后 ZIP 仍可独立解压，per_sample.csv 样本数正确，SHA256SUMS.txt 全部匹配。
+
+详见 ZIP_SECURITY_TEST_REPORT.md。

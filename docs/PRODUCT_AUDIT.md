@@ -1,17 +1,17 @@
 # RC7 产品审计报告（PRODUCT_AUDIT）
 
 - 审计日期：2026-12-28（Etc/GMT-8）
-- 被审版本：`yuejian-eval 0.6.0rc1`，产品构建提交 `28ef78d`（质量审计版）
-- 上一候选：`5cb5e07` / tag `rc7-candidate`
+- 被审版本：`yuejian-eval 0.6.0rc1`，R2 产品构建提交 `eeb9f9b`（质量审计 R2）
+- 上一质量审计：`28ef78d` / tag `rc7-quality-audit`。上一候选：`5cb5e07` / tag `rc7-candidate`
 - 审计口径：以“真实运行 + 可复现证据”为准，不以代码存在代替功能验收。
-- 回归基线：`python -m unittest discover -p "test_*.py"` → **1157 tests OK**。
+- 回归基线：`python -m unittest discover -p "test_*.py"` → **1165 tests OK**。
 
 ## 一、总体结论
 
 | 指标 | 结果 |
 |---|---|
 | 15 类功能完成度 | 14 项 PASS，1 项 PARTIAL，0 项 FAIL，0 项 NOT IMPLEMENTED |
-| 自动化测试通过率 | 1157 / 1157 = **100%**（另有安装后独立验证 `verify_install` 全部通过） |
+| 自动化测试通过率 | 1165 / 1165 = **100%**（另有安装后独立验证 `verify_install` 全部通过） |
 | 可独立安装 | Windows 全新 venv、Linux 全新 venv 均 PASS |
 | 内部试用 | **适合**（离线、本机 127.0.0.1、无外部依赖） |
 | 公开发布 | **暂不适合**：发布门禁仍为 CONDITIONAL PASS，存在外部阻塞与模型质量限制 |
@@ -43,7 +43,7 @@
 
 | 证据 | 结果 |
 |---|---|
-| `python -m unittest discover -p "test_*.py"` | 1157 tests OK，51.49s |
+| `python -m unittest discover -p "test_*.py"` | 1165 tests OK，50.80s |
 | `python -X utf8 verify_install.py` | `"ok": true`，17 个安装验证步骤全通过 |
 | Windows：`_pq_win\Scripts\yuejian.exe --version` | `yuejian-eval 0.6.0rc1` |
 | Windows：安装后 SDK | total=36 / macro-F1=.9710144927536232 / html 10,776 chars |

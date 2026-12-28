@@ -1,77 +1,61 @@
 # 全量回归与构建复核报告（FULL_REGRESSION_REPORT）
 
 - 版本：0.6.0rc1
-- 构建源码提交：`28ef78dfaa2645b8835163f69ce0a26c5ed3bf28`
-- 审计基线上一提交：`5cb5e07`（tag `rc7-candidate`）
-- 全量测试命令：`python -m unittest discover -p "test_*.py"`
-- 结果：**Ran 1157 tests in 51.490s — OK**
+- R2 源码提交：`eeb9f9b644c6f803a7a7a7e54852f14cafbe60be`
+- R2 全量测试命令：`python -X utf8 -m unittest discover -p "test_*.py"`
+- 结果：**Ran 1165 tests in 50.801s — OK**
 
 ## 一、测试范围
 
-涵盖：
-- 数据导入/字段映射/校验/Diff/版本/ZIP
-- 分类评测、Span 评测、校准、选择性策略、模型对比
-- CLI、SDK、Studio API、Studio DOM/浏览器自检
-- 模型 Adapter 契约、真实 Span、dry-run、缺失依赖、部分失败、取消
-- 安装/打包/版本一致性/BOM/文档一致性
-- 错误分析、压力测试、审计工具、证据选择、协作门禁等 100+ 工具模块
+覆盖数据导入/映射/校验/Diff/版本/ZIP、分类与 Span 评测、校准/选择性策略、模型对比、CLI、SDK、Studio API/DOM、Adapter 契约与真实 Span、安装/打包/版本/BOM/文档一致性、错误分析、压力/审计/协作工具等 100+ 模块。
 
-新增/加强：
-- `test_product_audit.py`：7 项（ID 变体、重复/缺失、null/空串、[]/null、Span 坐标、原始保护、ZIP 脱敏/计数/独立读取、设置接口、SDK 面）
-- `test_model_adapter.py`：+3 项（Span 转换、Span 缺文件、分类转换）
-- `test_studio_uiux.py`：增加设置/分页/诊断标记校验
+R2 新增：
+- `test_zip_security_r2.py`：3 项 ZIP 敏感键/值/格式/独立读取/样本数/SHA 校验。
+- `test_release_consistency_r2.py`：5 项 F-01..F-40 计数、文档存在、门禁 CONDITIONAL、截图与 UI R2 证据。
+- 既有 `test_product_audit.py`、`test_model_adapter.py`、`test_studio_uiux.py` 保留。
 
-## 二、三次干净构建
+## 二、R2 三次干净构建
 
-同一提交 `28ef78d`，三个独立输出目录 `_pq_build/b1..b3`：
+同一提交 `eeb9f9b`，输出目录 `_r2_build/b1..b3`：
 
-| 构建 | wheel 大小 | wheel 文件 SHA256 |
+| 构建 | 大小 | 文件 SHA256 |
 |---|---:|---|
-| b1 | 948,465 | `79c08c834d616b102f61e2fa180d42ba42f633e242cccdfef37b668ca46895f6` |
-| b2 | 948,465 | `d8231b48c3440ddd8e5cb20a026c0516514a3475721785e5602c01fd4797f8f9` |
-| b3 | 948,465 | `3b3faa940b3464da667e5f1df3b658378f2c23be2e23fcb9c0609d98395bbbfe` |
-
-逐成员内容比对：
+| b1 | 949,020 | `bf54350f13a98451e906dbb2c4b9201afdf08ebf14659c6e27a07cfe96685dee` |
+| b2 | 949,020 | `129b200aa70adedcb6ab8034b4dfe7dea34219f6f3875e4708b4f58365c89250` |
+| b3 | 949,020 | `1728c9455e90a07e2449b141e89f119ea430fa94ab13cc0bbc261f77f8aa57b1` |
 
 - 成员数：3 × **173**
 - 成员名集合：完全相等
 - 成员内容 SHA 差异：`[]`（无）
-- 结论：**内容可复现（content-reproducible），文件级 SHA 不同仅因为 ZIP 内嵌时间戳。**
+- 文件 SHA 不同仅因 ZIP 时间戳；**内容可复现，不宣称 bit-for-bit**。
 
-> 不宣称 bit-for-bit reproducible：ZIP 的本地时间字段和压缩实现会导致文件级 SHA 不同；这是已解释、已实测的差异，不是构建不确定性。
+## 三、安装后验证
 
-## 三、安装后独立验证
+| 项 | 结果 |
+|---|---|
+| Windows 全新 venv | 安装 rc=0；CLI 0.6.0rc1 / 120 tools；SDK total=36 macro=.971014；Studio 完整流程 macro=.555556 / ZIP 8 / Diff 3 / coverage 1.0 |
+| Linux 严格隔离 venv | 安装 rc=0；CLI/SDK total=36 macro=.971014；Studio health ok |
+| 安装包导入路径 | `yuejian_eval.__file__` 位于 venv site-packages，不依赖开发机源码 |
+| `verify_install.py` | `"ok": true`，17 步全通过（上一质量审计构建；R2 代码未改 CLI/SDK 主路径，另做全新 venv 实测） |
 
-`python -X utf8 verify_install.py`：
-
-```json
-{"ok": true, "steps_ok": 17}
-```
-
-包括：build、install、import_from_site、demo、studio_e2e、check_examples、external_cli、backend_cli、preflight_cli、repro_audit_cli、shortcut_auto_cli、error_decomp_cli、ab_seeds_cli、per_class_diag_cli、g1_eval_cli、api_backend_dryrun 全通过。
-
-`verify_install` 自身也会构建一次 wheel，文件 SHA 为 `8e95c3...` / `30a347...`（与三次构建不同的时间戳），同样 948,465 bytes；这进一步佐证“文件 SHA 差异来自时间戳”。
-
-## 四、关键功能回归
+## 四、关键回归
 
 | 回归项 | 结果 |
 |---|---|
-| 分类 CLI 外部文件 | total=36，coverage=.9444，macro-F1=.971014 |
-| SDK evaluate | total=36，macro-F1=.971014 |
-| Studio 安装副本三分类 | macro-F1=.555556，accuracy=.666667（故意 1 错） |
-| Studio 批量推理 baseline | coverage=1.0，status done |
-| 真实 Span（安装后 wheel） | 30/30 completed |
-| Diff 原始保护 | SHA 不变 |
-| ZIP SHA | 64 位 SHA256，8 文件全部校验 |
-| 设置接口 | version=0.6.0rc1，offline=true，bind=127.0.0.1 |
+| ZIP 敏感值扫描 | 6 类敏感键 + 普通字符串 + 常见 token 格式均不出现在字节 |
+| ZIP SHA/样本数/独立读取 | PASS |
+| FEATURE F-01..F-40 | 40 项，38 PASS / 2 BLOCKED |
+| 文档一致性 | 5/5 PASS |
+| Studio 三分类安装副本 | macro=.555556，accuracy=.666667（故意错 1 条） |
+| 真实本地 Span（安装后 wheel） | 30/30 completed；质量弱 F1 .2060 |
+| RC6 稳定资产 | `de4086e` / `_mvp_rc6/` 未覆盖 |
 
-## 五、回归失败时的处理规则
+## 五、回归失败处理规则
 
-- 回归失败立即停止集成，不回滚测试用例来“通过”。
-- 不修改原有指标口径来迎合结果。
-- 已验收工件不覆盖；新构建放独立目录。
-- 本次无回归失败；发现的 `spans: []` vs `null` 漏报已作为真实缺陷修复并纳入回归。
+- 回归失败立即停止集成，不通过修改测试/指标口径过关。
+- 不覆盖已验收稳定工件；新构建放独立目录。
+- 发现的 ZIP 脱敏缺口已修复并新增专用回归；未发现指标口径变化。
 
 ## 六、结论
 
-**全量 1157 测试通过，安装后独立验证 17/17 通过，三次构建内容 173/173 一致。** 质量审计版可交付内部试用；公开发布保持 CONDITIONAL PASS。
+**1165 全量测试通过，三次 R2 构建 173/173 内容一致，Windows/Linux 干净安装通过。** 该版本可内部试用；公开发布仍为 CONDITIONAL PASS。

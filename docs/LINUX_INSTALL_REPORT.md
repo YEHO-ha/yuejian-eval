@@ -1,5 +1,8 @@
 # Linux 安装验收报告（LINUX_INSTALL_REPORT）
 
+
+> **R2 复核（最新）**：代码提交 `eeb9f9b`，wheel 949,020 B（b1 SHA `bf54350f13a98451e906dbb2c4b9201afdf08ebf14659c6e27a07cfe96685dee`），详见 `INSTALL_RECHECK_R2.md`。下方为上一质量审计轮的完整历史验收，保留不删除。
+
 - 版本：0.6.0rc1（构建提交 `28ef78d`）
 - 安装包：`yuejian_eval-0.6.0rc1-py3-none-any.whl`
 - 安装包大小：948,465 bytes
