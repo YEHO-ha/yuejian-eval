@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "models": {
+    "example_relation": {
+      "path": "/absolute/path/to/relation-model",
+      "task": "relation_eval",
+      "family": "example",
+      "weights": {
+        "model.safetensors": "REPLACE_WITH_WEIGHT_SHA256"
+      },
+      "authorization": {
+        "approved": true,
+        "scope": "local_evaluation",
+        "approved_by": "owner"
+      }
+    }
+  },
+  "datasets": {
+    "example_dev": "/absolute/path/to/dev.jsonl"
+  },
+  "allowed_roots": [
+    "/absolute/path/to/model-root"
+  ],
+  "data_roots": [
+    "/absolute/path/to/data-root"
+  ],
+  "runs_root": "/absolute/path/to/agent-runs"
+}

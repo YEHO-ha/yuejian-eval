@@ -1,27 +1,162 @@
 # -*- coding: utf-8 -*-
 """Deterministic acceptance checks for Evaluation Agent run artifacts.
 
-This is an artifact checker, not a model benchmark: it only verifies that a run
-really completed under the frozen-engine guard, produced the declared artifact,
-and did not silently turn a malformed/all-unknown span file into a perfect score.
+The checker reads the actual dataset and prediction files.  It verifies:
+* frozen-engine SHA equality before/after the run;
+* artifact SHA consistency when the executor recorded them;
+* sample-ID completeness, duplicates, coverage and the failure denominator;
+* recomputed relation metrics from the report item map and reported metrics;
+* span row coverage/failure counts and reported metrics.
+
+It is an artifact checker, not a model benchmark and not human acceptance.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
+from collections import Counter
 
 from .contracts import AgentError
-
-FROZEN_ENGINE_SHA = {
-    "yuejian_eval.py": "61d46b9d1979f371c9ea3ff12163a7b3480c98f9d2105d83c8697887d4c61671",
-    "backends.py": "ca270e3ec592efb579366bfc074027bf904efa054073ea1a3bbfb6c4d9d75796",
-    "span_backend.py": "24371897ff9634e634e782d6ed35950f19980b64a54f4930587ee780d7b024e5",
-}
+from .frozen import FROZEN_ENGINE_SHA
 
 
 def _load(path):
     with open(path, encoding="utf-8-sig") as fh:
         return json.load(fh)
+
+
+def _jsonl(path):
+    rows = []
+    with open(path, encoding="utf-8-sig") as fh:
+        for lineno, line in enumerate(fh, 1):
+            if line.strip():
+                rows.append(json.loads(line))
+    return rows
+
+
+def _sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _ids(rows):
+    return [str(r.get("id")) for r in rows if r.get("id") is not None]
+
+
+def _close(a, b, tol=1e-7):
+    if a is None or b is None:
+        return a is b
+    return abs(float(a) - float(b)) <= tol
+
+
+def _check_artifacts(run_dir, run, checks, reasons):
+    raw = run.get("raw") or {}
+    for key in ("report_sha256", "metrics_sha256", "predictions_sha256"):
+        expected = raw.get(key)
+        if not expected:
+            continue
+        relpath = raw.get("report" if key == "report_sha256" else
+                          "metrics" if key == "metrics_sha256" else "predictions")
+        path = relpath or os.path.join(run_dir, {"report_sha256": "report.json",
+                                                  "metrics_sha256": "span_metrics.json",
+                                                  "predictions_sha256": "predictions.jsonl"}[key])
+        if not os.path.isfile(path):
+            checks[key] = False
+            continue
+        checks[key] = _sha256(path) == expected
+    return raw
+
+
+def _check_relation(run_dir, run, spec, metrics, checks):
+    raw = run.get("raw") or {}
+    report_path = raw.get("report") or os.path.join(run_dir, "report.json")
+    pred_path = raw.get("predictions") or os.path.join(run_dir, "predictions.jsonl")
+    dataset_path = spec.get("dataset")
+    checks["report_readable"] = bool(report_path and os.path.isfile(report_path))
+    checks["predictions_readable"] = bool(pred_path and os.path.isfile(pred_path))
+    checks["dataset_readable"] = bool(dataset_path and os.path.isfile(dataset_path))
+    if not all(checks[k] for k in ("report_readable", "predictions_readable", "dataset_readable")):
+        return
+    report = _load(report_path)
+    preds = _jsonl(pred_path)
+    dataset = _jsonl(dataset_path)
+    data_ids = _ids(dataset)
+    pred_ids = _ids(preds)
+    items = report.get("items") or {}
+    report_ids = [str(k) for k in items]
+    checks["sample_ids_complete"] = (len(dataset) == len(preds) == len(items)
+                                     and len(set(data_ids)) == len(data_ids)
+                                     and set(data_ids) == set(pred_ids) == set(report_ids))
+    checks["prediction_ids_unique"] = len(pred_ids) == len(set(pred_ids))
+    statuses = Counter(str(p.get("status")) for p in preds)
+    completed = statuses.get("completed", 0)
+    failed = statuses.get("failed", 0) + statuses.get("unknown", 0)
+    coverage = completed / float(len(dataset)) if dataset else 0.0
+    checks["coverage_complete"] = _close(coverage, 1.0) and _close(report.get("coverage"), 1.0)
+    checks["failure_denominator_reported"] = (int(report.get("total", -1)) == len(dataset)
+                                              and int(report.get("scored", -1)) == completed
+                                              and int(report.get("total", 0) - report.get("scored", 0)) == failed)
+    counts = Counter(str(v.get("reference")) for v in items.values())
+    checks["class_counts_match"] = dict(counts) == dict(report.get("class_counts") or {})
+    labels = spec.get("labels") or ["supports", "refutes", "insufficient"]
+    per_class = {}
+    for label in labels:
+        tp = sum(1 for v in items.values() if v.get("reference") == label and v.get("prediction") == label)
+        fp = sum(1 for v in items.values() if v.get("reference") != label and v.get("prediction") == label)
+        fn = sum(1 for v in items.values() if v.get("reference") == label and v.get("prediction") != label)
+        precision = tp / float(tp + fp) if tp + fp else 0.0
+        recall = tp / float(tp + fn) if tp + fn else 0.0
+        f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
+        per_class[label] = {"precision": precision, "recall": recall, "f1": f1}
+    reported = report.get("per_class") or {}
+    present = [label for label in labels if counts.get(label, 0) > 0]
+    checks["metrics_recomputed"] = all(
+        _close(per_class[label]["precision"], (reported.get(label) or {}).get("precision"), 1e-6)
+        and _close(per_class[label]["recall"], (reported.get(label) or {}).get("recall"), 1e-6)
+        and _close(per_class[label]["f1"], (reported.get(label) or {}).get("f1"), 1e-6)
+        for label in present) if present else False
+    if present:
+        macro_present = sum(per_class[label]["f1"] for label in present) / len(present)
+        checks["present_class_macro_f1"] = _close(
+            macro_present, sum((reported.get(label) or {}).get("f1", 0) for label in present) / len(present), 1e-6)
+    else:
+        checks["present_class_macro_f1"] = False
+
+
+def _check_span(run_dir, run, spec, metrics, checks):
+    raw = run.get("raw") or {}
+    metrics_path = raw.get("metrics") or os.path.join(run_dir, "span_metrics.json")
+    pred_path = raw.get("predictions") or os.path.join(run_dir, "span_predictions.jsonl")
+    dataset_path = spec.get("dataset")
+    checks["metrics_readable"] = bool(metrics_path and os.path.isfile(metrics_path))
+    checks["predictions_readable"] = bool(pred_path and os.path.isfile(pred_path))
+    checks["dataset_readable"] = bool(dataset_path and os.path.isfile(dataset_path))
+    if not all(checks[k] for k in ("metrics_readable", "predictions_readable", "dataset_readable")):
+        return
+    data = _load(metrics_path)
+    actual = data.get("metrics") or {}
+    preds = _jsonl(pred_path)
+    dataset = _jsonl(dataset_path)
+    data_ids, pred_ids = _ids(dataset), _ids(preds)
+    checks["sample_ids_complete"] = (len(dataset) == len(preds)
+                                     and len(set(data_ids)) == len(data_ids)
+                                     and set(data_ids) == set(pred_ids))
+    checks["prediction_ids_unique"] = len(pred_ids) == len(set(pred_ids))
+    statuses = Counter(str(p.get("status")) for p in preds)
+    failed = statuses.get("failed", 0) + statuses.get("unknown", 0)
+    coverage = (len(dataset) - failed) / float(len(dataset)) if dataset else 0.0
+    checks["coverage_complete"] = _close(coverage, 1.0)
+    checks["failure_denominator_reported"] = (int(actual.get("n_rows", -1)) == len(dataset)
+                                              and int(actual.get("failed", 0)) == statuses.get("failed", 0)
+                                              and int(actual.get("unknown", 0)) == statuses.get("unknown", 0))
+    checks["metrics_present"] = bool(actual) and actual.get("n_rows", 0) > 0
+    checks["gold_known"] = actual.get("gold_unknown", 0) < actual.get("n_rows", 0)
+    checks["metrics_coherent"] = all(k in actual for k in ("precision", "recall", "f1",
+                                                            "clean_false_alarm_rate", "clean_rows"))
 
 
 def _check_run(run_dir):
@@ -45,13 +180,14 @@ def _check_run(run_dir):
     checks["constraints_true"] = all(constraints.get(k) is True for k in (
         "no_training", "no_data_deletion", "no_external_network",
         "no_engine_modification", "no_auto_publish"))
+    raw = _check_artifacts(run_dir, run, checks, reasons)
     metrics = run.get("metrics") or {}
     task = run.get("task")
+    spec = run.get("spec") or {}
     if task == "relation_eval":
-        checks["metrics_present"] = isinstance(metrics, dict) and metrics.get("total", 0) > 0
+        _check_relation(run_dir, run, spec, metrics, checks)
     elif task == "span_eval":
-        checks["metrics_present"] = isinstance(metrics, dict) and metrics.get("n_rows", 0) > 0
-        checks["gold_known"] = metrics.get("gold_unknown", 0) < metrics.get("n_rows", 0)
+        _check_span(run_dir, run, spec, metrics, checks)
     else:
         checks["metrics_present"] = bool(metrics)
     for k, v in checks.items():
@@ -73,7 +209,7 @@ def build_acceptance(run_dirs):
         "n_passed": sum(1 for c in checks if c["ok"]),
         "n_failed": sum(1 for c in checks if not c["ok"]),
         "runs": checks,
-        "note": "Artifact acceptance only. It does not prove model quality, service readiness, or human acceptance.",
+        "note": "Artifact acceptance only. It reads real predictions and checks provenance/coverage; it does not prove model quality, service readiness, or human acceptance.",
     }
 
 

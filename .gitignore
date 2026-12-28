@@ -12,6 +12,9 @@ __pycache__/
 models/
 private/
 runs/
+agent/local_config.json
+*.local.json
+_local/
 reports/
 dist/
 build/

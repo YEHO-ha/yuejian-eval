@@ -1,27 +1,19 @@
 # -*- coding: utf-8 -*-
-"""Deterministic natural-language task understanding for the Evaluation Agent.
+"""Deterministic natural-language task understanding (offline fallback).
 
-No LLM is required. The parser extracts only explicit facts (task, model, dataset,
-metric, limits); anything missing raises AgentError so the agent asks for clarification
-instead of guessing.
+This is deliberately a rule parser, not an LLM planner.  It extracts only
+explicit facts and asks for clarification when a required fact is missing.  Model
+and dataset aliases come from the local config; no internal server path is
+hard-coded here.
 """
 from __future__ import annotations
 
 import os
 import re
 
+from .config import dataset_aliases, load_config
 from .contracts import AgentError, validate_task_spec
 from .model_registry import resolve_model
-
-DATASET_ALIASES = {
-    "dev2": "/tmp/yj_soft/evalgen/nat_tristate_dev2_softfull.jsonl",
-    "dev2_raw": "/tmp/yj_soft/evalgen/nat_tristate_dev2.jsonl",
-    "dev2_strat240": "/tmp/yj_soft/evalgen/nat_tristate_dev2_strat240.jsonl",
-    "cfever_test": "/tmp/yj_soft/evalgen/cfever_nat_test_softfull.jsonl",
-    "n03v2": "/tmp/yj_soft/evalgen/devN03v2.jsonl",
-    "n03v1": "/tmp/yj_soft/evalgen/devN03v1.jsonl",
-    "n03v2b": "/tmp/yj_soft/evalgen/devN03v2b.jsonl",
-}
 
 _PATH_RE = re.compile(r"((?:[A-Za-z]:[\\/]|/)[^\s，,。；;]+?\.jsonl)")
 _DATASET_KV_RE = re.compile(r"(?:数据集|数据|dataset)\s*[=:：]\s*([^\s，,。；;]+)")
@@ -40,31 +32,29 @@ def _target_task(text):
     return "relation_eval"
 
 
-def _extract_model(text):
+def _extract_model(text, cfg=None):
+    names = {name.lower() for name in (cfg or load_config()).get("models", {})}
     for token in re.findall(r"[A-Za-z][A-Za-z0-9_-]*", text):
-        key = token.lower()
-        if key in ("g25", "g330", "h0", "l24"):
-            return key
+        if token.lower() in names:
+            return token.lower()
     m = _MODEL_KV_RE.search(text)
     if m:
         return m.group(1)
-    for token in re.findall(r"[A-Za-z][A-Za-z0-9_-]*", text):
-        if token.lower().startswith(("g25", "g330", "h0", "l24")):
-            return token.lower()
     return None
 
 
-def _extract_dataset(text):
+def _extract_dataset(text, cfg=None):
     m = _PATH_RE.search(text)
     if m:
         return m.group(1)
     m = _DATASET_KV_RE.search(text)
     if m:
         raw = m.group(1)
-        return DATASET_ALIASES.get(raw.lower(), raw)
-    for name in DATASET_ALIASES:
+        return (cfg or load_config()).get("datasets", {}).get(raw.lower(), raw)
+    aliases = dataset_aliases(cfg)
+    for name in aliases:
         if re.search(r"(?<![A-Za-z0-9_])" + re.escape(name) + r"(?![A-Za-z0-9_])", text, re.IGNORECASE):
-            return DATASET_ALIASES[name]
+            return aliases[name]
     return None
 
 
@@ -76,13 +66,16 @@ def _extract_output(text):
 def parse_task(text):
     if not isinstance(text, str) or not text.strip():
         raise AgentError("empty task description")
+    cfg = load_config()
     task = _target_task(text)
-    model_ref = _extract_model(text)
-    dataset = _extract_dataset(text)
+    model_ref = _extract_model(text, cfg)
+    dataset = _extract_dataset(text, cfg)
     if task in ("relation_eval", "span_eval"):
         if not model_ref:
-            raise AgentError("cannot determine model; say e.g. '用 g330 ...'")
-        model = resolve_model(model_ref)
+            raise AgentError("cannot determine configured model; say e.g. '用 g330 ...'")
+        model = resolve_model(model_ref, cfg)
+        if model.get("task") and model.get("task") != task:
+            raise AgentError("model %s is configured for %s, not %s" % (model_ref, model.get("task"), task))
         if not dataset:
             raise AgentError("cannot determine dataset; say e.g. '在 dev2 上' or dataset=/path.jsonl")
         labels = ["supports", "refutes", "insufficient"] if task == "relation_eval" else None
@@ -95,7 +88,7 @@ def parse_task(text):
             "max_length": 384 if task == "relation_eval" else 2048,
             "device": "cuda",
             "positive_label": 1 if task == "span_eval" else None,
-            "output_dir": _extract_output(text),
+            "requested_output": _extract_output(text),
             "source_text": text,
             "plan": ["relation_eval", "diagnose", "report"] if task == "relation_eval"
                     else ["span_infer", "span_eval", "report"],
@@ -103,7 +96,6 @@ def parse_task(text):
         }
         return validate_task_spec(spec)
     if task == "compare":
-        # A comparison needs explicit probability dumps; refuse to guess them.
         raise AgentError("compare needs explicit models and probability files; use a task spec file")
     if task == "diagnose":
         m = _PATH_RE.search(text)

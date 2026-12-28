@@ -1,5 +1,14 @@
 # -*- coding: utf-8 -*-
-"""Controlled execution wrapper for the Evaluation Agent."""
+"""Controlled execution wrapper for the Evaluation Agent.
+
+Safety properties enforced here (not merely in the natural-language parser):
+* frozen-engine SHA must already equal the formal baseline before planning/execution;
+* model aliases/paths must be configured, real paths must stay under allowed roots,
+  symlinks are resolved and reported, task type/weights/authorization are checked;
+* datasets are real files under configured data roots;
+* run directories live under a configured, non-overwriting runs root;
+* every command is a local argv process, never ``shell=True``.
+"""
 from __future__ import annotations
 
 import hashlib
@@ -9,7 +18,10 @@ import subprocess
 import time
 from pathlib import Path
 
+from .config import load_config
 from .contracts import AgentError, validate_task_spec, validate_run_record
+from .frozen import FROZEN_ENGINE_SHA
+from .model_registry import validate_dataset, validate_model
 from .tool_registry import REPO_ROOT, build_commands
 
 ENGINE_FILES = ("yuejian_eval.py", "backends.py", "span_backend.py")
@@ -31,6 +43,72 @@ def engine_snapshot():
     return out
 
 
+def assert_frozen_engine(snapshot=None):
+    """Refuse to proceed unless the engine already equals the frozen baseline."""
+    actual = snapshot if snapshot is not None else engine_snapshot()
+    if actual != FROZEN_ENGINE_SHA:
+        bad = [name for name in ENGINE_FILES if actual.get(name) != FROZEN_ENGINE_SHA.get(name)]
+        raise AgentError("frozen engine mismatch before execution: %s" % (", ".join(bad) or "snapshot"))
+    return actual
+
+
+def _under(path, root):
+    try:
+        return os.path.commonpath([os.path.normcase(os.path.realpath(path)),
+                                   os.path.normcase(os.path.realpath(root))]) == os.path.normcase(
+                                       os.path.realpath(root))
+    except ValueError:
+        return False
+
+
+def prepare_run_dir(run_dir, cfg=None):
+    """Resolve a run directory under the configured root; never overwrite a non-empty one."""
+    cfg = cfg or load_config()
+    root = os.path.abspath(cfg["runs_root"])
+    os.makedirs(root, exist_ok=True)
+    requested = str(run_dir or "").strip()
+    if not requested:
+        raise AgentError("run directory is required")
+    candidate = requested if os.path.isabs(requested) else os.path.join(root, requested)
+    candidate = os.path.abspath(candidate)
+    if not _under(candidate, root):
+        raise AgentError("run directory is outside configured runs_root: %s" % candidate)
+    if os.path.normcase(candidate) == os.path.normcase(root):
+        raise AgentError("run directory must be an independent child of runs_root: %s" % candidate)
+    if os.path.islink(candidate):
+        raise AgentError("run directory must not be a symlink: %s" % candidate)
+    if os.path.exists(candidate) and os.listdir(candidate):
+        raise AgentError("run directory is not empty; refusing to overwrite: %s" % candidate)
+    os.makedirs(candidate, exist_ok=True)
+    return candidate
+
+
+def _validate_security(spec, cfg):
+    """Validate and normalize model/dataset references for the executor."""
+    task = spec["task"]
+    if task in ("relation_eval", "span_eval"):
+        ref = spec.get("model_id") or spec.get("model_path")
+        model = validate_model(ref, expected_task=task, cfg=cfg)
+        dataset = validate_dataset(spec.get("dataset"), cfg=cfg)
+        spec["model_id"] = model["alias"] or spec.get("model_id")
+        spec["model_path"] = model["path"]
+        spec["dataset"] = dataset["path"]
+        return {"model": model, "dataset": dataset}
+    if task == "compare":
+        # Comparison entries are probability dumps, not model directories; still
+        # require explicit, non-empty paths.  Model-directory validation happens
+        # for relation/span tasks above.
+        models = spec.get("models") or []
+        normalized = []
+        for item in models:
+            if not isinstance(item, dict) or not item.get("name") or not item.get("path"):
+                raise AgentError("compare entries need name and path")
+            normalized.append({"name": str(item["name"]), "path": os.path.abspath(str(item["path"]))})
+        spec["models"] = normalized
+        return {}
+    return {}
+
+
 def _write_json(path, obj):
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(obj, fh, ensure_ascii=False, indent=2)
@@ -42,9 +120,12 @@ def _run_id(spec):
     return time.strftime("%Y%m%d-%H%M%S") + "-" + hashlib.sha256(blob).hexdigest()[:8]
 
 
-def plan_run(spec, run_dir):
+def plan_run(spec, run_dir, config_path=None):
+    cfg = load_config(config_path)
     spec = validate_task_spec(spec)
-    os.makedirs(run_dir, exist_ok=True)
+    assert_frozen_engine()
+    security = _validate_security(spec, cfg)
+    run_dir = prepare_run_dir(run_dir, cfg)
     commands = build_commands(spec, run_dir)
     record = {
         "run_id": _run_id(spec), "status": "planned", "task": spec["task"],
@@ -52,20 +133,22 @@ def plan_run(spec, run_dir):
         "dataset": spec.get("dataset"), "command": commands[0]["argv"] if commands else [],
         "commands": commands, "exit_code": None,
         "engine_sha_before": engine_snapshot(), "engine_sha_after": engine_snapshot(),
-        "metrics": None, "raw": {}, "spec": spec,
+        "security": security, "metrics": None, "raw": {}, "spec": spec,
     }
     _write_json(os.path.join(run_dir, "task.json"), spec)
     _write_json(os.path.join(run_dir, "run.json"), record)
     return record
 
 
-def execute(spec, run_dir, confirm=False, timeout=3600):
+def execute(spec, run_dir, confirm=False, timeout=3600, config_path=None):
     """Execute a validated task. Refuses to run without explicit confirm=True."""
     if not confirm:
         raise AgentError("execution requires confirm=True")
+    cfg = load_config(config_path)
     spec = validate_task_spec(spec)
-    os.makedirs(run_dir, exist_ok=True)
-    before = engine_snapshot()
+    before = assert_frozen_engine()
+    security = _validate_security(spec, cfg)
+    run_dir = prepare_run_dir(run_dir, cfg)
     commands = build_commands(spec, run_dir)
     _write_json(os.path.join(run_dir, "task.json"), spec)
     started = time.strftime("%Y-%m-%dT%H:%M:%S")
@@ -99,22 +182,31 @@ def execute(spec, run_dir, confirm=False, timeout=3600):
     if before != after:
         status = "failed"
         error = (error + "; " if error else "") + "frozen engine changed during run"
-    # Metrics are read from real command outputs only; never inferred from narration.
     metrics = None
     raw = {}
     if status == "completed":
         if spec["task"] == "relation_eval":
             report = os.path.join(run_dir, "report.json")
+            preds = os.path.join(run_dir, "predictions.jsonl")
             if os.path.isfile(report):
                 data = json.load(open(report, encoding="utf-8"))
                 raw["report"] = report
+                raw["predictions"] = preds
+                raw["report_sha256"] = file_sha256(report)
+                if os.path.isfile(preds):
+                    raw["predictions_sha256"] = file_sha256(preds)
                 metrics = {k: data.get(k) for k in ("total", "coverage", "scored", "macro_f1",
-                                                    "class_counts", "per_class", "status")}
+                                                     "class_counts", "per_class", "status")}
         elif spec["task"] == "span_eval":
             metrics_path = os.path.join(run_dir, "span_metrics.json")
+            preds = os.path.join(run_dir, "span_predictions.jsonl")
             if os.path.isfile(metrics_path):
                 data = json.load(open(metrics_path, encoding="utf-8"))
                 raw["metrics"] = metrics_path
+                raw["predictions"] = preds
+                raw["metrics_sha256"] = file_sha256(metrics_path)
+                if os.path.isfile(preds):
+                    raw["predictions_sha256"] = file_sha256(preds)
                 metrics = data.get("metrics")
     record = {
         "run_id": _run_id(spec), "status": status, "task": spec["task"],
@@ -123,7 +215,7 @@ def execute(spec, run_dir, confirm=False, timeout=3600):
         "commands": runs, "exit_code": (runs[-1]["exit_code"] if runs else None),
         "started_at": started, "finished_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
         "engine_sha_before": before, "engine_sha_after": after,
-        "metrics": metrics, "raw": raw, "error": error, "spec": spec,
+        "security": security, "metrics": metrics, "raw": raw, "error": error, "spec": spec,
     }
     validate_run_record(record)
     _write_json(os.path.join(run_dir, "run.json"), record)
