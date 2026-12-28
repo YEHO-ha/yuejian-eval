@@ -23,6 +23,7 @@
 ## 交付物
 
 - 独立候选包：`P5_GENERIC_CANDIDATE_0.2.0rc1.zip`，SHA256 `A41807132FC1F1C9C7FEF8974D1EAEC89A58C1B7D089CA86EC16FA09C2FB001D`。
+- 完整 Agent 候选包：`AGENT_CANDIDATE_0.2.0rc1.zip`，SHA256 `24CA1E8859B500CC61C0E92DD144573618C5FE529232714B0B8DCAEB1575DC68`；该包在真实 g25 12 行 smoke 中 completed / exit 0 / acceptance 1/1。
 - 真实运行轨迹：`run/trace.json`（在候选包内；同时保留研究产物目录）。
 - 截图：`p5_report.png`（由真实 `run/metrics.json` 渲染的离线报告页）。
 - 测试报告：`TEST_REPORT.md` 与 `P5_ACCEPTANCE.json`。
