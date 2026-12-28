@@ -100,9 +100,12 @@ def _validate_security(spec, cfg):
         for item in models:
             if not isinstance(item, dict) or not item.get("name") or not item.get("path"):
                 raise AgentError("compare entries need name and path")
-            normalized.append({"name": str(item["name"]), "path": os.path.abspath(str(item["path"]))})
+            # compare must not be an allow-list bypass: every path has to resolve
+            # to a configured model entry (alias or exact configured path).
+            model = validate_model(item["path"], cfg=cfg)
+            normalized.append({"name": str(item["name"]), "path": model["path"]})
         spec["models"] = normalized
-        return {}
+        return {"models": normalized}
     return {}
 
 

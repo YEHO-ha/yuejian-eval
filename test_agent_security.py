@@ -86,6 +86,12 @@ class AgentSecurityTest(unittest.TestCase):
         self.assertEqual(out["spec"]["model_path"], self.model)
         self.assertEqual(out["spec"]["dataset"], self.data)
 
+    def test_compare_arbitrary_path_is_rejected(self):
+        spec = {"task": "compare", "models": [{"name": "m", "path": os.path.join(self.root, "not-configured")}]}
+        with mock.patch("agent.executor.engine_snapshot", return_value=dict(FROZEN_ENGINE_SHA)):
+            with self.assertRaises(AgentError):
+                preflight(spec, self.config_path)
+
     def test_engine_mismatch_blocks_planning(self):
         spec = {"task": "relation_eval", "model_id": "m1", "model_path": self.model,
                 "dataset": self.data, "labels": ["supports", "refutes", "insufficient"]}
