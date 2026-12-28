@@ -8,6 +8,8 @@ import os
 import sys
 
 from .contracts import AgentError
+from .acceptance import write_acceptance
+from .dashboard import write_dashboard
 from .diagnose import diagnose_relation_report, diagnose_span_predictions, compare_reports
 from .executor import execute, plan_run
 from .model_registry import list_models
@@ -67,6 +69,15 @@ def main(argv=None):
     p.add_argument("run_dirs", nargs="+")
     p.add_argument("--out")
 
+    p = sub.add_parser("dashboard", help="render a self-contained HTML dashboard")
+    p.add_argument("run_dirs", nargs="+")
+    p.add_argument("--out", required=True)
+    p.add_argument("--title", default="YueJian Evaluation Agent Workbench")
+
+    p = sub.add_parser("acceptance", help="check run artifacts and provenance")
+    p.add_argument("run_dirs", nargs="+")
+    p.add_argument("--out", required=True)
+
     a = ap.parse_args(argv)
     try:
         if a.cmd == "models":
@@ -125,6 +136,16 @@ def main(argv=None):
                     fh.write(md)
             print(md)
             return 0
+        if a.cmd == "dashboard":
+            out = write_dashboard(a.run_dirs, a.out, title=a.title)
+            print(json.dumps({"dashboard": out, "runs": len(a.run_dirs)}, ensure_ascii=False, indent=2))
+            return 0
+        if a.cmd == "acceptance":
+            data = write_acceptance(a.run_dirs, a.out)
+            print(json.dumps({"acceptance": a.out, "ok": data["ok"],
+                              "passed": data["n_passed"], "failed": data["n_failed"]},
+                             ensure_ascii=False, indent=2))
+            return 0 if data["ok"] else 1
     except AgentError as error:
         print("ERROR: %s" % error, file=sys.stderr)
         return 2

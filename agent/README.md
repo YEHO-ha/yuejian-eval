@@ -28,6 +28,14 @@ python -m agent.cli report --run-dir /tmp/agent_runs/g330_240
 # 工作台汇总多个真实 run
 python -m agent.cli workbench /tmp/agent_runs/g25_240 /tmp/agent_runs/g330_240 \
   --out /tmp/agent_runs/WORKBENCH.md
+
+# 自包含 HTML 工作台（不联网、不引用 CDN）
+python -m agent.cli dashboard /tmp/agent_runs/g25_240 /tmp/agent_runs/g330_240 \
+  --out /tmp/agent_runs/WORKBENCH.html
+
+# 验收 run 产物与来源（只检查产物，不判断模型质量）
+python -m agent.cli acceptance /tmp/agent_runs/g25_240 /tmp/agent_runs/g330_240 \
+  --out /tmp/agent_runs/ACCEPTANCE.json
 ```
 
 ## 安全边界
