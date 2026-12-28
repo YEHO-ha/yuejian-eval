@@ -77,7 +77,7 @@ class CliLocalModelTests(unittest.TestCase):
         self.assertEqual(json.loads(lines[0])["status"], "completed")
 
     def test_version_attr(self):
-        self.assertRegex(y.__version__, r"^\d+\.\d+\.\d+$")
+        self.assertRegex(y.__version__, r"^\d+\.\d+\.\d+([.-]?(rc|a|b)\d+)?$")
 
     def test_mutually_exclusive(self):
         path = write_samples()

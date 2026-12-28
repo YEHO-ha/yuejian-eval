@@ -1,3 +1,10 @@
+## 0.6.0rc1 — 2026-12-28 (RC7)
+- 统一 Model Adapter（`rc7.adapter.v1`）：baseline-heuristic / local-hf / local-hf-span / openai-compatible；CLI/SDK/Studio 同一契约与输出。
+- Studio 批量推理 Job：独立 ML 解释器子进程、真实进度/取消、失败行隔离、ID 覆盖率、产物 JSONL/meta/SHA，可一键进入评测。
+- 真实本地 Span 模型 E2E（EuroBert 210M）通过，质量弱（F1 .206）如实记录；三分类本地与远端 OpenAI 因无检查点/凭据 BLOCKED，不用 mock 冒充。
+- UI/UX：五页面统一、深浅主题、数据集字段级 Diff、历史多选批量删除、实验 ZIP（SHA256SUMS）、focus-visible 与 1366/1920 无横向溢出。
+- 回归：1147 单测通过。
+
 ## 0.5.98
 - 5 unit tests for `yuejian_tools.redact` (per-kind text masking, plain passthrough, nested-object recursion, JSONL roundtrip, JSON + findings report); full suite 1086 -> 1091. No behavior change; wheel code unchanged.
 

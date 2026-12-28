@@ -23,7 +23,7 @@ class VersionExportTest(unittest.TestCase):
 
     def test_version_is_semver(self):
         import yuejian_eval
-        self.assertRegex(yuejian_eval.__version__, r"^\d+\.\d+\.\d+$")
+        self.assertRegex(yuejian_eval.__version__, r"^\d+\.\d+\.\d+([.-]?(rc|a|b)\d+)?$")
 
     def test_cli_reports_its_version(self):
         import subprocess

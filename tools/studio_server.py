@@ -64,7 +64,7 @@ except ImportError:
     from yuejian_tools import model_adapter as mad
 
 LABELS = ("supports", "refutes", "insufficient")
-VERSION = getattr(yj, "VERSION", getattr(yj, "__version__", "0.5.98"))
+VERSION = getattr(yj, "VERSION", getattr(yj, "__version__", "0.6.0rc1"))
 
 
 # ---------------------------------------------------------------- parsing helpers
