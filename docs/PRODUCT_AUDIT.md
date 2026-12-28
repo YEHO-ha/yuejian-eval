@@ -44,7 +44,7 @@
 | 证据 | 结果 |
 |---|---|
 | `python -m unittest discover -p "test_*.py"` | 1165 tests OK，50.80s |
-| `python -X utf8 verify_install.py` | `"ok": true`，17 个安装验证步骤全通过 |
+| `python -X utf8 verify_install.py` | `"ok": true`，16 个安装验证记录步骤全通过 |
 | Windows：`_pq_win\Scripts\yuejian.exe --version` | `yuejian-eval 0.6.0rc1` |
 | Windows：安装后 SDK | total=36 / macro-F1=.9710144927536232 / html 10,776 chars |
 | Windows：安装后 Studio 流程 | 导入→校验→评测→历史→ZIP→Diff→推理：`dataset_ok=true, eval_ok=true, macro_f1=.555556, history=1, zip_files=8, diff_unchanged=3, infer_status=done, coverage=1.0` |
@@ -63,7 +63,7 @@
 ## 五、结论
 
 - **功能完成度：14/15 PASS（93.3%），1 项 PARTIAL（Model Adapter，受外部资产限制）。**
-- **实际测试通过率：1165/1165（100%），安装后独立验证 17/17。**
+- **实际测试通过率：1165/1165（100%），安装后独立验证全部步骤通过。**
 - **可独立安装状态：Windows 与 Linux 均通过；可离线运行。**
 - **内部试用：适合。**
 - **公开发布：不适合，继续保持 CONDITIONAL PASS。**

@@ -32,7 +32,7 @@
 | SDK 导入/评测 | 从安装环境导入 `yuejian_eval` | total=36，macro-F1=.9710144927536232，HTML 10,776 字符 |
 | Studio 启动 | `python -m yuejian_tools.studio_server --port 8822 --no-open` | `/api/health` ok，version 0.6.0rc1 |
 | Studio 完整流程 | 导入→校验→评测→历史→ZIP→Diff→推理 | 全通过，详见下表 |
-| 安装后独立验证 | `python -X utf8 verify_install.py` | `"ok": true`，17 个步骤全通过 |
+| 安装后独立验证 | `python -X utf8 verify_install.py` | `"ok": true`，16 个记录步骤全通过 |
 
 ## Studio 完整流程实测
 

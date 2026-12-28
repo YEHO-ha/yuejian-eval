@@ -38,7 +38,7 @@ R2 新增：
 | Windows 全新 venv | 安装 rc=0；CLI 0.6.0rc1 / 120 tools；SDK total=36 macro=.971014；Studio 完整流程 macro=.555556 / ZIP 8 / Diff 3 / coverage 1.0 |
 | Linux 严格隔离 venv | 安装 rc=0；CLI/SDK total=36 macro=.971014；Studio health ok |
 | 安装包导入路径 | `yuejian_eval.__file__` 位于 venv site-packages，不依赖开发机源码 |
-| `verify_install.py --wheel ... --require-sha256 bf54350f...` | **`"ok": true`，17 步全通过；使用既有交付 wheel，不重新构建** |
+| `verify_install.py --wheel ... --require-sha256 bf54350f...` | **`"ok": true`，16 个记录步骤全通过；使用既有交付 wheel，不重新构建** |
 
 ## 四、关键回归
 

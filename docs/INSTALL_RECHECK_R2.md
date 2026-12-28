@@ -16,7 +16,7 @@
 ## 零点五、`verify_install.py`（R2.1 使用既有交付 wheel）
 
 - 命令：`python -X utf8 verify_install.py --wheel _r2_build/b1/yuejian_eval-0.6.0rc1-py3-none-any.whl --require-sha256 bf54350f...`
-- 结果：**`ok: true`，17 个步骤全部通过**；`build.source="existing_wheel"`，**没有用临时重建替代最终交付包**。
+- 结果：**`ok: true`，16 个记录步骤全部通过**；`build.source="existing_wheel"`，**没有用临时重建替代最终交付包**。
 - 覆盖：install / import_from_site / demo / studio_e2e / check_examples / external_cli / backend_cli / preflight_cli / repro_audit_cli / shortcut_auto_cli / error_decomp_cli / ab_seeds_cli / per_class_diag_cli / g1_eval_cli / api_backend_dryrun。
 - 历史 R2 构建曾产出 `fe4c2807...` 临时文件 SHA；R2.1 不采用该临时构建，最终以 `bf54350f...` 交付 wheel 为准。
 
