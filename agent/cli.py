@@ -13,6 +13,7 @@ from .dashboard import write_dashboard
 from .diagnose import diagnose_relation_report, diagnose_span_predictions, compare_reports
 from .executor import execute, plan_run
 from .model_registry import list_models
+from .planner import plan_multi_models, plan_task, planner_status, replan
 from .report import write_report
 from .replanner import propose_next
 from .task_parser import parse_task
@@ -42,6 +43,17 @@ def main(argv=None):
 
     p = sub.add_parser("plan", help="natural language -> TaskSpec")
     p.add_argument("text")
+    p.add_argument("--out")
+    p.add_argument("--planner", choices=("auto", "rule", "llm"), default="auto")
+
+    p = sub.add_parser("planner", help="show planner backend status (LLM is not claimed unless verified)")
+    p.add_argument("--planner", choices=("auto", "rule", "llm"), default="auto")
+
+    p = sub.add_parser("plan-multi", help="plan multiple configured models over one dataset")
+    p.add_argument("text")
+    p.add_argument("--models", required=True, help="comma-separated configured aliases")
+    p.add_argument("--dataset", required=True)
+    p.add_argument("--task", choices=("relation_eval", "span_eval"), default="relation_eval")
     p.add_argument("--out")
 
     p = sub.add_parser("run", help="execute a TaskSpec (requires --confirm)")
@@ -94,11 +106,18 @@ def main(argv=None):
             _dump(list_models())
             return 0
         if a.cmd == "plan":
-            spec = parse_task(a.text)
+            spec = plan_task(a.text, planner=a.planner)
             if a.out:
                 _dump(spec, a.out)
             else:
                 _dump(spec)
+            return 0
+        if a.cmd == "planner":
+            _dump(planner_status(a.planner))
+            return 0
+        if a.cmd == "plan-multi":
+            plan = plan_multi_models(a.text, a.models.split(","), a.dataset, a.task)
+            _dump(plan, a.out)
             return 0
         if a.cmd == "run":
             spec = _load(a.spec)
