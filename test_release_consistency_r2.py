@@ -13,7 +13,9 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.join(HERE, "docs")
-RELEASE_DIR = os.environ.get("R21_RELEASE_DIR") or os.path.join(
+RELEASE_ENV = os.environ.get("R21_RELEASE_DIR")
+STRICT_RELEASE = os.environ.get("R21_STRICT_RELEASE") == "1"
+RELEASE_DIR = RELEASE_ENV or os.path.join(
     os.path.dirname(HERE), "_mvp_outside", "rc7_release_final_r21")
 
 REQUIRED = [
@@ -107,12 +109,24 @@ class ReleaseConsistencyTest(unittest.TestCase):
             self.assertFalse(bad, "%s contains control chars: %s" % (name, bad[:5]))
 
     def test_sha_manifest_categories_and_counts(self):
+        if STRICT_RELEASE and not RELEASE_ENV:
+            self.fail("正式发布验收必须显式提供 R21_RELEASE_DIR，不能依赖默认路径")
         if not os.path.isdir(RELEASE_DIR):
+            if STRICT_RELEASE:
+                self.fail("正式发布验收的 R21_RELEASE_DIR 不存在: %s" % RELEASE_DIR)
             self.skipTest("R2.1 release directory not present; set R21_RELEASE_DIR to verify a delivery folder")
-        manifest = os.path.join(RELEASE_DIR, "RELEASE_SHA256.txt")
+        full_manifest = os.path.join(RELEASE_DIR, "RELEASE_SHA256_R21_1.txt")
+        if os.path.isfile(full_manifest):
+            manifest = full_manifest
+            expected_entries = 75
+            expected_actual = 76
+        else:
+            manifest = os.path.join(RELEASE_DIR, "RELEASE_SHA256.txt")
+            expected_entries = 44
+            expected_actual = 45
         self.assertTrue(os.path.isfile(manifest))
         entries = [l for l in io.open(manifest, encoding="utf-8").read().splitlines() if l.strip()]
-        self.assertEqual(len(entries), 44)
+        self.assertEqual(len(entries), expected_entries)
         names = [l.split("  ", 1)[1] for l in entries]
         self.assertIn(".gitattributes", names)
         self.assertEqual(sum(n.endswith(".whl") for n in names), 1)
@@ -121,7 +135,7 @@ class ReleaseConsistencyTest(unittest.TestCase):
         self.assertEqual(sum(n.startswith("screenshots/") and n.endswith(".png") for n in names), 21)
         actual = sum(1 for root, dirs, files in os.walk(RELEASE_DIR)
                      if ".git" not in root for f in files if os.path.isfile(os.path.join(root, f)))
-        self.assertEqual(actual, 45)
+        self.assertEqual(actual, expected_actual)
         for line in entries:
             digest, rel = line.split("  ", 1)
             path = os.path.join(RELEASE_DIR, rel)
