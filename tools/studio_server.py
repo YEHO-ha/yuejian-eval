@@ -14,8 +14,10 @@ CLI:
   python tools/studio_server.py --port 8765
 """
 import argparse
+import base64
 import csv
 import io
+import hashlib
 import json
 import os
 import shutil
@@ -28,6 +30,7 @@ import time
 import traceback
 import urllib.parse
 import urllib.request
+import zipfile
 import uuid
 import webbrowser
 from datetime import datetime
@@ -551,7 +554,7 @@ def _infer_run(job, body):
             err = proc.stderr.read() if proc.stderr else ""
             if rc != 0 and not os.path.exists(outp):
                 raise ValueError("推理子进程失败 rc=%s %s" % (rc, err[-800:]))
-            with open(outp, encoding="utf-8") as f:
+            with open(outp, encoding="utf-8-sig") as f:
                 result = json.load(f)
             if result.get("status") == "failed" and not result.get("predictions"):
                 raise ValueError(result.get("error") or "推理失败")
@@ -581,7 +584,7 @@ def _infer_run(job, body):
                 "failed": len(failed), "cancelled": result.get("counts", {}).get("cancelled", 0),
                 "status": result.get("status"), "coverage": round(len(preds) / max(1, len(samples)), 4),
                 "schema_version": mad.SCHEMA_VERSION,
-                "preds_path": "preds.jsonl", "preds_sha256": r7.sha256_text(open(pp, encoding="utf-8").read()),
+                "preds_path": "preds.jsonl", "preds_sha256": r7.sha256_text(open(pp, encoding="utf-8-sig").read()),
                 "failed_path": "failed.jsonl"}
         mp = os.path.join(idir, "meta.json")
         with open(mp, "w", encoding="utf-8", newline="\n") as f:
@@ -870,6 +873,10 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(200, self._api_inference_load(body))
             if self.path == "/api/inference_download":
                 return self._json(200, self._api_inference_download(body))
+            if self.path == "/api/dataset_diff":
+                return self._json(200, self._api_dataset_diff(body))
+            if self.path == "/api/run_zip":
+                return self._json(200, self._api_run_zip(body))
             if self.path == "/api/job_status":
                 return self._json(200, self._job_status(body.get("id")))
             if self.path == "/api/job_cancel":
@@ -933,7 +940,7 @@ class Handler(BaseHTTPRequestHandler):
         if not meta:
             return {"ok": False, "error": "inference not found"}
         base = os.path.join(_infer_root(), meta["inference_id"])
-        preds = open(os.path.join(base, "preds.jsonl"), encoding="utf-8").read() if os.path.exists(os.path.join(base, "preds.jsonl")) else ""
+        preds = open(os.path.join(base, "preds.jsonl"), encoding="utf-8-sig").read() if os.path.exists(os.path.join(base, "preds.jsonl")) else ""
         if meta.get("dataset_id"):
             _, s_text, _, _ = _dataset_texts(meta["dataset_id"])
         else:
@@ -951,7 +958,96 @@ class Handler(BaseHTTPRequestHandler):
         if not os.path.exists(p):
             return {"ok": False, "error": "%s not found" % name}
         return {"ok": True, "filename": "%s_%s" % (meta["inference_id"], name),
-                "content": open(p, encoding="utf-8").read()}
+                "content": open(p, encoding="utf-8-sig").read()}
+
+    def _api_dataset_diff(self, body):
+        a = self._dataset_load({"id": body.get("a")})
+        b = self._dataset_load({"id": body.get("b")})
+        if not a.get("ok"):
+            return {"ok": False, "error": "A: %s" % a.get("error")}
+        if not b.get("ok"):
+            return {"ok": False, "error": "B: %s" % b.get("error")}
+        try:
+            res = r7.dataset_diff(parse_rows(a["samples_text"]), parse_rows(b["samples_text"]))
+        except ValueError as exc:
+            return {"ok": False, "error": str(exc)}
+        res["a"] = {"id": a["meta"]["id"], "name": a["meta"]["name"], "sha256": a["meta"].get("sha256"),
+                    "version": a["meta"].get("version"), "count": (res.get("old_count"))}
+        res["b"] = {"id": b["meta"]["id"], "name": b["meta"]["name"], "sha256": b["meta"].get("sha256"),
+                    "version": b["meta"].get("version"), "count": (res.get("new_count"))}
+        res["compared_at"] = _now()
+        return res
+
+    def _api_run_zip(self, body):
+        root = _data_root(); idx = _load_index(root)
+        run = next((r for r in idx.get("runs", []) if r.get("id") == body.get("id")), None)
+        if not run:
+            return {"ok": False, "error": "run not found"}
+        did = run.get("dataset_id")
+        files = {}
+        manifest = {"run_id": run["id"], "software": "yuejian-eval", "version": VERSION,
+                    "created": _now(), "run": run}
+        files["manifest.json"] = json.dumps(manifest, ensure_ascii=False, indent=2)
+        files["metrics.json"] = json.dumps(run.get("metrics") or {}, ensure_ascii=False, indent=2)
+        rows_for_csv = []
+        if did:
+            load = self._dataset_load({"id": did})
+            if load.get("ok"):
+                s_rows = parse_rows(load["samples_text"])
+                p_rows = parse_rows(load.get("preds_text", ""))
+                task = load.get("task") or run.get("task")
+                mapping = (run.get("config") or {}).get("mapping")
+                try:
+                    if task == "span":
+                        res = run_span(s_rows, p_rows, mapping)
+                        gold = {g["id"]: g for g in res.get("gold", [])}
+                        for sid, st in (res.get("per_sample") or {}).items():
+                            g = gold.get(sid, {})
+                            rows_for_csv.append({"sample_id": sid, "status": "completed",
+                                                 "gold": json.dumps(g.get("gold_spans"), ensure_ascii=False),
+                                                 "pred": json.dumps((res.get("pred", {}).get(sid) or {}).get("spans"), ensure_ascii=False),
+                                                 "tp": st.get("tp"), "fp": st.get("fp"), "fn": st.get("fn"),
+                                                 "ok": not (st.get("fp") or st.get("fn"))})
+                        files["metrics.json"] = json.dumps(res.get("metrics") or {}, ensure_ascii=False, indent=2)
+                    else:
+                        res = run_classification(s_rows, p_rows, None, mapping or auto_map(s_rows, p_rows))
+                        for it in res.get("items", []):
+                            rows_for_csv.append({"sample_id": it.get("id"), "status": it.get("status"),
+                                                 "gold": it.get("reference"), "pred": it.get("prediction"),
+                                                 "ok": it.get("relation_ok")})
+                except Exception as exc:  # keep zip useful, record why details absent
+                    files["errors.txt"] = "detail regeneration failed: %s: %s" % (type(exc).__name__, exc)
+                if body.get("include_preds") and load.get("preds_text"):
+                    files["preds.jsonl"] = load["preds_text"]
+        import io as _io
+        buf = _io.StringIO()
+        writer = __import__("csv").DictWriter(buf, fieldnames=["sample_id", "status", "gold", "pred", "ok", "tp", "fp", "fn"], extrasaction="ignore")
+        writer.writeheader()
+        for row in rows_for_csv:
+            writer.writerow(row)
+        files["per_sample.csv"] = buf.getvalue()
+        err_rows = [r for r in rows_for_csv if r.get("ok") is False or r.get("status") not in (None, "completed")]
+        ebuf = _io.StringIO()
+        ew = __import__("csv").DictWriter(ebuf, fieldnames=["sample_id", "status", "gold", "pred", "ok", "tp", "fp", "fn"], extrasaction="ignore")
+        ew.writeheader()
+        for row in err_rows:
+            ew.writerow(row)
+        files["errors.csv"] = ebuf.getvalue()
+        files["report.md"] = "# Experiment %s\n\n- task: %s\n- dataset: %s\n- metrics: %s\n" % (
+            run["id"], run.get("task"), run.get("dataset_name"), json.dumps(run.get("metrics"), ensure_ascii=False))
+        files["run.log"] = "\n".join(["created=%s" % run.get("ts"), "status=%s" % run.get("status"),
+                                       "params=%s" % json.dumps(run.get("params"), ensure_ascii=False)])
+        zbuf = _io.BytesIO()
+        with zipfile.ZipFile(zbuf, "w", zipfile.ZIP_DEFLATED) as z:
+            for name, content in files.items():
+                z.writestr(name, content.encode("utf-8") if isinstance(content, str) else content)
+            sums = "".join("%s  %s\n" % (hashlib.sha256((content.encode("utf-8") if isinstance(content, str) else content)).hexdigest(), name)
+                           for name, content in files.items())
+            z.writestr("SHA256SUMS.txt", sums.encode("utf-8"))
+        data = zbuf.getvalue()
+        return {"ok": True, "filename": "%s_report.zip" % run["id"], "encoding": "base64",
+                "content": base64.b64encode(data).decode("ascii"), "files": sorted(list(files) + ["SHA256SUMS.txt"]),
+                "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
 
     def _api_inspect(self, body):
         s_rows = parse_rows(body.get("samples_text", ""))
@@ -982,7 +1078,7 @@ class Handler(BaseHTTPRequestHandler):
                 mapping = auto_map(s_rows, p_rows)
             res = run_classification(s_rows, p_rows, base_rows, mapping)
         if res.get("ok") and body.get("record"):
-            self._record_run(body, res)
+            res["run"] = self._record_run(body, res)
         return self._json(200, res)
 
     # ---- local project store (datasets + run history) ----

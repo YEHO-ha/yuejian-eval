@@ -9,6 +9,11 @@ STUDIO_HTML = r'''<!doctype html><html lang="zh"><head><meta charset="utf-8">
 <title>YueJian Studio</title>
 <style>
 :root{--bg:#0f1720;--card:#17222e;--fg:#e6edf3;--mut:#8ba0b3;--acc:#2ea8ff;--ok:#2ea86b;--warn:#d98a2b;--bad:#d94b4b;--line:#22303d}
+body.light{--bg:#f6f8fb;--card:#ffffff;--fg:#16212b;--mut:#5b6b7a;--line:#d8e0e8;--acc:#0b6bcb}
+body.light input,body.light select,body.light textarea{background:#fff;color:var(--fg);border-color:#b9c6d3}
+body.light button.ghost{background:#e8eef5;color:#16212b}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
 *{box-sizing:border-box}body{margin:0;font:14px/1.55 system-ui,"Segoe UI",Arial;background:var(--bg);color:var(--fg)}
 header{padding:10px 16px;background:#0b1219;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 header b{font-size:16px}header .tag{color:var(--mut);font-size:12px}
@@ -54,6 +59,7 @@ th{color:var(--mut);font-weight:600;position:sticky;top:0;background:var(--card)
  <button class="tab" data-v="data" onclick="show('data')">📚 数据集</button>
  <button class="tab" data-v="hist" onclick="show('hist')">🕘 运行历史</button>
  <button class="tab" data-v="infer" onclick="show('infer')">🤖 模型推理</button>
+ <button class="tab" id="themeBtn" onclick="toggleTheme()" aria-label="切换深浅色主题">🌓 主题</button>
 </nav><span class="tag" id="ver"></span></header>
 <main>
  <section id="view-home" class="view">
@@ -129,6 +135,10 @@ th{color:var(--mut);font-weight:600;position:sticky;top:0;background:var(--card)
 
  <section id="view-data" class="view" style="display:none">
   <div class="card"><h3>📚 数据集（本地保存 · 版本 / SHA256 / 来源）</h3><div id="dsTable"></div></div>
+  <div class="card"><h3>数据集 Diff（按 sample_id 对齐，字段级）</h3>
+   <div class="flex"><label for="diffA">旧版本</label><select id="diffA"></select><label for="diffB">新版本</label><select id="diffB"></select><button id="btnDiff">比较</button><span id="diffMsg" class="muted"></span></div>
+   <div id="diffOut" style="margin-top:8px"></div>
+  </div>
   <div class="card"><h3>数据集预览</h3><div id="dsPreview" class="muted">在上表点“预览”。</div></div>
  </section>
 
@@ -290,15 +300,31 @@ function detail(tr){const id=tr.getAttribute('data-id');const nx=tr.nextElementS
 function filt(){const q=($('#q').value||'').toLowerCase();const oe=$('#onlyErr').checked;const fp=$('#fpred')?$('#fpred').value:'';document.querySelectorAll('#tbl tbody tr').forEach(tr=>{const t=tr.textContent.toLowerCase();const show=(!q||t.includes(q))&&(!oe||tr.dataset.err==='1')&&(!fp||tr.dataset.pred===fp);tr.style.display=show?'':'none';});}
 function sfilt(){const f=$('#sfilter').value;document.querySelectorAll('#stbl tbody tr').forEach(tr=>{tr.style.display=(!f||(tr.dataset.flags||'').includes(f))?'':'none';});}
 async function exp(fmt2){const r=await post('/api/export',{payload:ST.last,fmt:fmt2,title:'YueJian Studio report',samples_text:ST.s,preds_text:ST.p,baseline_text:ST.b,task:ST.task,mapping:ST.map});if(!r.ok){alert(r.error);return;}download(r.filename,r.content);}
+
+function updateRunSel(){const n=document.querySelectorAll('.runck:checked').length;const e=$('#runSel');if(e)e.textContent='已选 '+n+' 条';}
+function toggleAllRuns(v){document.querySelectorAll('.runck').forEach(c=>c.checked=v);updateRunSel();}
+async function batchDelRuns(){const ids=Array.from(document.querySelectorAll('.runck:checked')).map(c=>c.value);if(!ids.length){alert('请先选择记录');return;}if(!confirm('删除选中的 '+ids.length+' 条实验记录？数据集不会被删除。'))return;const r=await post('/api/history_delete',{ids:ids});if(!r.ok){alert(r.error);return;}loadStore();alert('已删除 '+r.removed+' 条');}
+function downloadB64(name,b64){const bin=atob(b64);const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);const blob=new Blob([arr],{type:'application/zip'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();}
+async function histZip(id){const r=await post('/api/run_zip',{id:id,include_preds:true});if(!r.ok){alert(r.error);return;}downloadB64(r.filename,r.content);}
+async function runDiff(){const a=$('#diffA').value,b=$('#diffB').value;if(!a||!b){$('#diffMsg').innerHTML='<span class="err">请选择两个数据集</span>';return;}const r=await post('/api/dataset_diff',{a:a,b:b});if(!r.ok){$('#diffMsg').innerHTML='<span class="err">'+esc(r.error)+'</span>';return;}$('#diffMsg').innerHTML='<span class="ok">+'+r.summary.added+' / -'+r.summary.deleted+' / 改'+r.summary.modified+' / 不变'+r.summary.unchanged+'</span>';
+ let h='<div class="grid">'+kpi(r.summary.added,'新增样本')+kpi(r.summary.deleted,'删除样本')+kpi(r.summary.modified,'修改样本')+kpi(r.summary.unchanged,'未变化')+'</div><div class="muted" style="margin:6px 0">A SHA '+esc((r.a.sha256||'').slice(0,16))+' · B SHA '+esc((r.b.sha256||'').slice(0,16))+'</div>';
+ h+='<div class="scroll"><table><thead><tr><th>类型</th><th>sample_id</th><th>字段变化</th></tr></thead><tbody>';
+ r.added.forEach(x=>h+='<tr><td><span class="badge b-ok">新增</span></td><td>'+esc(x.id)+'</td><td class="muted">'+esc(JSON.stringify(x.row).slice(0,120))+'</td></tr>');
+ r.deleted.forEach(x=>h+='<tr><td><span class="badge b-bad">删除</span></td><td>'+esc(x.id)+'</td><td class="muted">'+esc(JSON.stringify(x.row).slice(0,120))+'</td></tr>');
+ r.modified.forEach(x=>h+='<tr><td><span class="badge b-warn">修改</span></td><td>'+esc(x.id)+'</td><td>'+x.fields.map(f=>esc(f.field)+': '+esc(JSON.stringify(f.old))+' → '+esc(JSON.stringify(f.new))).join('<br>')+'</td></tr>');
+ h+='</tbody></table></div>';$('#diffOut').innerHTML=h;}
+function toggleTheme(){const body=document.body;const light=!body.classList.contains('light');body.classList.toggle('light',light);try{localStorage.setItem('yj-theme',light?'light':'dark')}catch(e){}const b=$('#themeBtn');if(b)b.textContent=light?'☀️ 浅色':'🌙 深色';}
+(function(){let th=null;const mt=location.search.match(/[?&]theme=(light|dark)/);if(mt)th=mt[1];else{try{th=localStorage.getItem('yj-theme')}catch(e){}}if(th==='light'){document.body.classList.add('light');const b=$('#themeBtn');if(b)b.textContent='☀️ 浅色';}})();
 async function loadStore(){try{const s=await getj('/api/store');if(s.ok){window._store=s;renderHome(s);renderDs(s);renderHist(s);}}catch(e){}}
 function renderHome(s){const nd=s.datasets.length,nr=s.runs.length,lr=s.runs[0];const hs=$('#homeStats');if(hs)hs.innerHTML='<div class="kpi"><div class="v">'+nd+'</div><div class="l">数据集</div></div><div class="kpi"><div class="v">'+nr+'</div><div class="l">运行次数</div></div>'+(lr?'<div class="kpi"><div class="v">'+esc(lr.task)+'</div><div class="l">最近任务</div></div><div class="kpi"><div class="v">'+esc(lr.status||'')+'</div><div class="l">最近状态</div></div>':'');const hd=$('#homeDs');if(hd)hd.innerHTML=s.datasets.slice(0,5).map(d=>'<div class="clickable" onclick="show(\'data\')">'+esc(d.name)+' · v'+(d.version||1)+' · '+(d.samples_count||'?')+' 行</div>').join('')||'（暂无）';const hr=$('#homeRuns');if(hr)hr.innerHTML=s.runs.slice(0,5).map(r=>'<div class="clickable" onclick="show(\'hist\')">'+esc(r.ts||'')+' · '+esc(r.task||'')+' · '+esc(JSON.stringify(r.metrics||{}))+'</div>').join('')||'（暂无）';}
 function renderDs(s){const dt=$('#dsTable');const opt=$('#hds');if(opt){const cur=opt.value;opt.innerHTML='<option value="">全部数据集</option>'+s.datasets.map(d=>'<option value="'+esc(d.id)+'">'+esc(d.name)+'</option>').join('');opt.value=cur;}
+ const da=$('#diffA'),db=$('#diffB');if(da){const ca=da.value,cb=db.value;const opts=s.datasets.map(d=>'<option value="'+esc(d.id)+'">'+esc(d.name)+' v'+(d.version||1)+'</option>').join('');da.innerHTML=opts;db.innerHTML=opts;if(ca)da.value=ca;if(cb)db.value=cb;}
  if(!dt)return;dt.innerHTML=s.datasets.length?'<div class="scroll"><table><thead><tr><th>名称</th><th>任务</th><th>版本</th><th>样本</th><th>SHA256</th><th>来源</th><th>创建</th><th>操作</th></tr></thead><tbody>'+s.datasets.map(d=>'<tr><td>'+esc(d.name)+'</td><td>'+esc(d.task)+'</td><td>v'+(d.version||1)+'</td><td>'+(d.samples_count||'')+'</td><td class="muted">'+esc((d.sha256||'').slice(0,12))+'</td><td>'+esc(d.source||'')+'</td><td class="muted">'+esc(d.created||'')+'</td><td><button class="ghost" onclick="dsPreview(\''+d.id+'\')">预览</button> <button class="ghost" onclick="loadDs(\''+d.id+'\')">打开</button> <button class="ghost" onclick="copyDs(\''+d.id+'\')">复制版本</button> <button class="danger" onclick="delDs(\''+d.id+'\')">删除</button></td></tr>').join('')+'</tbody></table></div>':'<span class="muted">（还没有保存的数据集）</span>';}
 async function dsPreview(id){const r=await post('/api/dataset_preview',{id:id});if(!r.ok){alert(r.error);return;}const cols=r.columns.slice(0,8);$('#dsPreview').innerHTML='<div><b>'+esc(r.meta.name)+'</b> · v'+(r.meta.version||1)+' · '+r.count+' 行 · SHA '+esc((r.meta.sha256||'').slice(0,16))+'</div><div class="scroll"><table><thead><tr>'+cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+r.preview.map(row=>'<tr>'+cols.map(c=>'<td>'+esc(typeof row[c]==='object'?JSON.stringify(row[c]):row[c])+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';}
 async function loadDs(id){const r=await post('/api/dataset_load',{id:id});if(!r.ok){alert(r.error);return;}ST.s=r.samples_text;ST.p=r.preds_text||'';ST.b=r.baseline_text||'';ST.task=r.task;ST.ds=id;document.querySelector('#task').value=r.task;await inspectText();show('work');}
 async function copyDs(id){const r=await post('/api/dataset_copy',{id:id});if(!r.ok){alert(r.error);return;}loadStore();alert('已复制为 '+r.dataset.name+'（v'+r.dataset.version+'）');}
 async function delDs(id){let force=false;const r1=await post('/api/dataset_delete',{id:id});if(!r1.ok&&r1.need_force){if(!confirm(r1.error+'\n仍要删除数据集（历史实验保留，原始上传保留）？'))return;force=true;}else if(!r1.ok){alert(r1.error);return;}else if(!confirm('删除该数据集？（历史实验与原始上传不受影响）'))return;const r2=await post('/api/dataset_delete',{id:id,force:force});if(!r2.ok){alert(r2.error);return;}if(ST.ds===id)ST.ds=null;loadStore();}
-function renderHist(s){const rt=$('#runTable');if(!rt)return;const runs=s.runs||[];rt.innerHTML=runs.length?'<div class="scroll"><table><thead><tr><th>时间</th><th>任务</th><th>数据集</th><th>n</th><th>指标</th><th>状态</th><th>操作</th></tr></thead><tbody>'+runs.map(r=>'<tr><td class="muted">'+esc(r.ts||'')+'</td><td>'+esc(r.task||'')+'</td><td>'+esc(r.dataset_name||r.dataset_id||'')+'</td><td>'+(r.n_samples||'')+'</td><td class="muted">'+esc(JSON.stringify(r.metrics||{}))+'</td><td>'+esc(r.status||'')+'</td><td><button class="ghost" onclick="runDetail(\''+r.id+'\')">详情</button> <button class="ghost" onclick="histCopy(\''+r.id+'\')">复制配置</button> <button class="ghost" onclick="histRerun(\''+r.id+'\')">重跑</button> <button class="danger" onclick="histDel(\''+r.id+'\')">删除</button></td></tr>').join('')+'</tbody></table></div>':'<span class="muted">（还没有运行记录）</span>';}
+function renderHist(s){const rt=$('#runTable');if(!rt)return;const runs=s.runs||[];rt.innerHTML=runs.length?'<div class="flex" style="margin-bottom:6px"><label><input type="checkbox" id="runAll" onchange="toggleAllRuns(this.checked)"> 全选</label><button class="danger" id="btnBatchDel" onclick="batchDelRuns()">删除选中</button><span id="runSel" class="muted">已选 0</span></div><div class="scroll"><table><thead><tr><th></th><th>时间</th><th>任务</th><th>数据集</th><th>n</th><th>指标</th><th>状态</th><th>操作</th></tr></thead><tbody>'+runs.map(r=>'<tr><td><input type="checkbox" class="runck" value="'+esc(r.id)+'" onchange="updateRunSel()"></td><td class="muted">'+esc(r.ts||'')+'</td><td>'+esc(r.task||'')+'</td><td>'+esc(r.dataset_name||r.dataset_id||'')+'</td><td>'+(r.n_samples||'')+'</td><td class="muted">'+esc(JSON.stringify(r.metrics||{}))+'</td><td>'+esc(r.status||'')+'</td><td><button class="ghost" onclick="runDetail(\''+r.id+'\')">详情</button> <button class="ghost" onclick="histCopy(\''+r.id+'\')">复制配置</button> <button class="ghost" onclick="histRerun(\''+r.id+'\')">重跑</button> <button class="ghost" onclick="histZip(\''+r.id+'\')">导出 ZIP</button> <button class="danger" onclick="histDel(\''+r.id+'\')">删除</button></td></tr>').join('')+'</tbody></table></div>':'<span class="muted">（还没有运行记录）</span>';}
 async function searchHist(){const q=$('#hq').value||'';const r=await post('/api/history_search',{q:q,task:$('#htask').value,dataset_id:$('#hds').value,status:$('#hstatus').value,date_from:$('#hfrom').value,date_to:$('#hto').value});if(!r.ok){alert(r.error);return;}renderHist({runs:r.runs,datasets:(window._store||{}).datasets||[]});}
 async function histDel(id){if(!confirm('删除这条实验记录？'))return;const r=await post('/api/history_delete',{id:id});if(!r.ok){alert(r.error);return;}loadStore();}
 async function histCopy(id){const r=await post('/api/history_copy',{id:id});if(!r.ok){alert(r.error);return;}ST.task=r.task||ST.task;if(r.dataset_id){const d=await post('/api/dataset_load',{id:r.dataset_id});if(d.ok){ST.s=d.samples_text;ST.p=d.preds_text||'';ST.b=d.baseline_text||'';ST.task=d.task;ST.ds=r.dataset_id;document.querySelector('#task').value=d.task;await inspectText();}}show('work');alert('已载入该实验配置，可直接点运行。');}
@@ -321,6 +347,7 @@ document.querySelector('#btnClearHist').onclick=clearHist;
 document.querySelector('#btnAdapterTest').onclick=adapterTest;
 document.querySelector('#btnInferRun').onclick=inferRun;
 document.querySelector('#btnInferCancel').onclick=inferCancel;
+document.querySelector('#btnDiff').onclick=runDiff;
 
 let INF={adapters:[],job:null,last:null};
 async function loadInfer(){
@@ -365,7 +392,8 @@ async function infLoad(id){const r=await post('/api/inference_load',{id:id});if(
 async function inferCancel(){if(INF.job)await post('/api/job_cancel',{id:INF.job});$('#infMsg').textContent='取消中…';}
 
 loadStore();
-(function(){const v=new URLSearchParams(location.search).get('view');if(v)show(v);})();
+(function(){const m=location.search.match(/[?&]view=([^&]+)/);if(m)show(decodeURIComponent(m[1]));})();
+(function(){try{document.body.dataset.vw=window.innerWidth;document.body.dataset.sw=document.documentElement.scrollWidth;}catch(e){}})();
 if(location.search.indexOf('selftest')>=0){(async()=>{try{
  const d=await getj('/api/demo');ST.s=d.samples_text;ST.p=d.preds_text;ST.task=d.task;document.querySelector('#task').value=d.task;
  await run(false);

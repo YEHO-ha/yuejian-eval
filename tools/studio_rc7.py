@@ -311,3 +311,89 @@ def span_csv_details(gold_rows, pred_map, per_row=None):
                     tp, fp, fn, _fmt(prec), _fmt(rec), _fmt(f1),
                     gold_status, pred_status, etype, "codepoint [start,end)"])
     return buf.getvalue()
+
+
+def _span_list(v):
+    if v in (None, "", []):
+        return []
+    if isinstance(v, str):
+        try:
+            v = json.loads(v)
+        except Exception:
+            return [str(v)]
+    out = []
+    for x in v or []:
+        if isinstance(x, dict):
+            s = x.get("start", x.get("s"))
+            e = x.get("end", x.get("e"))
+        elif isinstance(x, (list, tuple)) and len(x) >= 2:
+            s, e = x[0], x[1]
+        else:
+            continue
+        try:
+            out.append([int(s), int(e)])
+        except Exception:
+            continue
+    return sorted(out)
+
+
+def _pick_id_field(rows):
+    if not rows:
+        raise ValueError("empty dataset")
+    best = None
+    for cand in ("id", "sample_id", "qid", "uid"):
+        if all(cand in r and str(r.get(cand) or "").strip() for r in rows):
+            best = cand
+            break
+    if not best:
+        raise ValueError("no stable sample id field found (need id/sample_id/qid)")
+    return best
+
+
+def dataset_diff(old_rows, new_rows):
+    """Field-level diff aligned by sample id. Missing field is distinct from empty string."""
+    if not old_rows or not new_rows:
+        raise ValueError("both datasets need at least one row")
+    f_old, f_new = _pick_id_field(old_rows), _pick_id_field(new_rows)
+    def index(rows, field, label):
+        out = {}
+        for i, r in enumerate(rows):
+            sid = str(r.get(field) or "").strip()
+            if not sid:
+                raise ValueError("%s row %d has empty id" % (label, i + 1))
+            if sid in out:
+                raise ValueError("%s has duplicate id %r" % (label, sid))
+            out[sid] = r
+        return out
+    A, B = index(old_rows, f_old, "old"), index(new_rows, f_new, "new")
+    added = [{"id": k, "row": B[k]} for k in B if k not in A]
+    deleted = [{"id": k, "row": A[k]} for k in A if k not in B]
+    modified, unchanged = [], []
+    span_fields = ("gold_spans", "spans", "pred_spans")
+    for sid in [k for k in B if k in A]:
+        a, b = A[sid], B[sid]
+        fields = []
+        for key in sorted(set(a) | set(b), key=str):
+            if key == f_old or key == f_new:
+                continue
+            in_a, in_b = key in a, key in b
+            if not in_a or not in_b:
+                fields.append({"field": key, "kind": "added" if in_b else "removed",
+                               "old": a.get(key), "new": b.get(key)})
+                continue
+            if key in span_fields:
+                if _span_list(a.get(key)) != _span_list(b.get(key)):
+                    fields.append({"field": key, "kind": "span_changed",
+                                   "old": _span_list(a.get(key)), "new": _span_list(b.get(key))})
+            else:
+                if a.get(key) != b.get(key):
+                    fields.append({"field": key, "kind": "changed", "old": a.get(key), "new": b.get(key)})
+        if fields:
+            modified.append({"id": sid, "fields": fields})
+        else:
+            unchanged.append(sid)
+    return {"ok": True, "id_field": f_old, "old_count": len(A), "new_count": len(B),
+            "added": added, "deleted": deleted, "modified": modified,
+            "unchanged": {"count": len(unchanged), "ids": unchanged[:200]},
+            "summary": {"added": len(added), "deleted": len(deleted),
+                        "modified": len(modified), "unchanged": len(unchanged)}}
