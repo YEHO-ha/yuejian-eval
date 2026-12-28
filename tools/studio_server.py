@@ -423,31 +423,81 @@ def _dataset_name(idx, did):
     return None
 
 
-_SENSITIVE_KEY = re.compile(r"(api[_-]?key|token|secret|password|authorization|credential)", re.I)
-_SECRET_VALUE = re.compile(r"(sk-[A-Za-z0-9]{8,}|Bearer\s+[A-Za-z0-9._-]{8,})")
+_SENSITIVE_KEY = re.compile(r"(api[_-]?key|access[_-]?token|auth[_-]?token|token|secret|password|passwd|authorization|credential)", re.I)
+_SECRET_VALUE = re.compile(
+    r"(sk-[A-Za-z0-9_-]{8,}"
+    r"|gh[pousr]_[A-Za-z0-9]{20,}"
+    r"|github_pat_[A-Za-z0-9_]{20,}"
+    r"|AKIA[0-9A-Z]{16}"
+    r"|xox[baprs]-[A-Za-z0-9-]{10,}"
+    r"|Bearer\s+[A-Za-z0-9._~+/-]{8,}={0,2}"
+    r"|eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,})", re.I)
+_KV_SECRET = re.compile(
+    r"(?i)(api[_-]?key|access[_-]?token|auth[_-]?token|token|secret|password|passwd|authorization|credential)"
+    r"\s*[:=]\s*[\"']?([^\s\"',;&}]+)")
 
 
-def _sanitize_obj(obj):
+def _sanitize_obj(obj, secrets=None):
     """Recursively mask secret-looking keys/values before packaging or logging."""
+    if secrets is None:
+        secrets = set()
     if isinstance(obj, dict):
         out = {}
         for k, v in obj.items():
             if _SENSITIVE_KEY.search(str(k)):
+                if v not in (None, "", [], {}):
+                    secrets.add(str(v))
                 out[k] = "***REDACTED***"
             else:
-                out[k] = _sanitize_obj(v)
+                out[k] = _sanitize_obj(v, secrets)
         return out
     if isinstance(obj, list):
-        return [_sanitize_obj(x) for x in obj]
+        return [_sanitize_obj(x, secrets) for x in obj]
     if isinstance(obj, str):
-        return _SECRET_VALUE.sub("***REDACTED***", obj)
+        for m in _KV_SECRET.finditer(obj):
+            secrets.add(m.group(2))
+        return _sanitize_text(obj, secrets)
     return obj
 
 
-def _sanitize_text(text):
+def _collect_secret_values(obj, secrets=None):
+    """Collect values under sensitive keys plus key=value forms anywhere in strings."""
+    if secrets is None:
+        secrets = set()
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if _SENSITIVE_KEY.search(str(k)) and v not in (None, "", [], {}):
+                secrets.add(str(v))
+            _collect_secret_values(v, secrets)
+    elif isinstance(obj, list):
+        for x in obj:
+            _collect_secret_values(x, secrets)
+    elif isinstance(obj, str):
+        for m in _KV_SECRET.finditer(obj):
+            secrets.add(m.group(2))
+    return secrets
+
+
+def _sanitize_text(text, secrets=None):
     if not isinstance(text, str):
         return text
-    return _SECRET_VALUE.sub("***REDACTED***", text)
+    for value in sorted((secrets or set()), key=len, reverse=True):
+        if len(value) >= 3:
+            text = text.replace(value, "***REDACTED***")
+    text = _SECRET_VALUE.sub("***REDACTED***", text)
+    text = _KV_SECRET.sub(lambda m: m.group(1) + "=***REDACTED***", text)
+    return text
+
+
+def _sanitize_files(files, run):
+    """Final safety net: sanitize every text artifact before ZIP packing/hashing."""
+    secrets = _collect_secret_values(run)
+    for name, content in list(files.items()):
+        if isinstance(content, str):
+            files[name] = _sanitize_text(content, secrets)
+        else:
+            files[name] = content
+    return files
 
 
 def _record_run_data(body, res):
@@ -1073,7 +1123,8 @@ class Handler(BaseHTTPRequestHandler):
         files["report.md"] = _sanitize_text("# Experiment %s\n\n- task: %s\n- dataset: %s\n- metrics: %s\n" % (
             run["id"], run.get("task"), run.get("dataset_name"), json.dumps(run.get("metrics"), ensure_ascii=False)))
         files["run.log"] = _sanitize_text("\n".join(["created=%s" % run.get("ts"), "status=%s" % run.get("status"),
-                                       "params=%s" % json.dumps(run.get("params"), ensure_ascii=False)]))
+                                       "params=%s" % json.dumps(_sanitize_obj(run.get("params") or {}), ensure_ascii=False)]))
+        files = _sanitize_files(files, run)
         zbuf = _io.BytesIO()
         with zipfile.ZipFile(zbuf, "w", zipfile.ZIP_DEFLATED) as z:
             for name, content in files.items():
