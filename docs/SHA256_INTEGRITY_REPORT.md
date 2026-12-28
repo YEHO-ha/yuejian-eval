@@ -3,7 +3,7 @@
 - 版本：`yuejian-eval 0.6.0rc1`
 - 交付目录：`rc7_release_final_r2`
 - 校验算法：SHA-256；逐文件计算，统一清单 `RELEASE_SHA256.txt`（按相对路径排序）。
-- 清单文件数：**43 个**（不含 `RELEASE_SHA256.txt` 自身）
+- 清单文件数：**44 个**（不含 `RELEASE_SHA256.txt` 自身）
 - 校验结果：**0 个缺失、0 个哈希不匹配**。
 
 ## 覆盖范围
