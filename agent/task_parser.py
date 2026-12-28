@@ -14,8 +14,10 @@ from .contracts import AgentError, validate_task_spec
 from .model_registry import resolve_model
 
 DATASET_ALIASES = {
-    "dev2": "/tmp/yj_soft/evalgen/nat_tristate_dev2.jsonl",
+    "dev2": "/tmp/yj_soft/evalgen/nat_tristate_dev2_softfull.jsonl",
+    "dev2_raw": "/tmp/yj_soft/evalgen/nat_tristate_dev2.jsonl",
     "dev2_strat240": "/tmp/yj_soft/evalgen/nat_tristate_dev2_strat240.jsonl",
+    "cfever_test": "/tmp/yj_soft/evalgen/cfever_nat_test_softfull.jsonl",
     "n03v2": "/tmp/yj_soft/evalgen/devN03v2.jsonl",
     "n03v1": "/tmp/yj_soft/evalgen/devN03v1.jsonl",
     "n03v2b": "/tmp/yj_soft/evalgen/devN03v2b.jsonl",

@@ -11,7 +11,7 @@ class AgentParserTest(unittest.TestCase):
         self.assertEqual(spec["task"], "relation_eval")
         self.assertEqual(spec["model_id"], "g330")
         self.assertTrue(spec["model_path"].endswith("g330_45_s17"))
-        self.assertTrue(spec["dataset"].endswith("nat_tristate_dev2.jsonl"))
+        self.assertTrue(spec["dataset"].endswith("nat_tristate_dev2_softfull.jsonl"))
         self.assertEqual(spec["labels"], ["supports", "refutes", "insufficient"])
         self.assertEqual(spec["plan"], ["relation_eval", "diagnose", "report"])
 
