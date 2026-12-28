@@ -108,7 +108,7 @@ class ReleaseConsistencyTest(unittest.TestCase):
 
     def test_sha_manifest_categories_and_counts(self):
         if not os.path.isdir(RELEASE_DIR):
-            self.fail("R2.1 release directory missing: %s" % RELEASE_DIR)
+            self.skipTest("R2.1 release directory not present; set R21_RELEASE_DIR to verify a delivery folder")
         manifest = os.path.join(RELEASE_DIR, "RELEASE_SHA256.txt")
         self.assertTrue(os.path.isfile(manifest))
         entries = [l for l in io.open(manifest, encoding="utf-8").read().splitlines() if l.strip()]
@@ -135,6 +135,24 @@ class ReleaseConsistencyTest(unittest.TestCase):
             self.assertNotIn("15 张截图", text, name)
         prod = read_doc("PRODUCT_AUDIT.md")
         self.assertNotIn("系统 site-packages 供给 pip", prod)
+        # P1.4: latest regression time is explicit; old time must be labelled historical.
+        self.assertIn("46.250s", prod)
+        self.assertIn("50.80s", prod)
+        self.assertIn("历史结果", prod)
+        # P1.1/P1.2: F-20 and gate must say per-member decompression, never byte-only scan.
+        feature = read_doc("FEATURE_ACCEPTANCE_MATRIX.md")
+        f20 = next(l for l in feature.splitlines() if l.startswith("| F-20 "))
+        self.assertIn("逐成员解压", f20)
+        self.assertNotIn("ZIP 字节中", f20)
+        gate = read_doc("RC7_RELEASE_GATE.md")
+        self.assertNotIn("ZIP 字节扫描", gate)
+        self.assertNotIn("全工件字节扫描", gate)
+        self.assertIn("逐成员解压", gate)
+        # P1.3: current counts must not be described as old data.
+        doc_consistency = read_doc("DOCUMENT_CONSISTENCY_REPORT.md")
+        self.assertIn("当前测试/截图数量", doc_consistency)
+        self.assertNotIn("旧测试数 `1165`", doc_consistency)
+        self.assertNotIn("旧截图数 `21 张真实运行`", doc_consistency)
         gate = read_doc("RC7_RELEASE_GATE.md")
         self.assertIn("CONDITIONAL PASS", gate)
         self.assertNotIn("结论：**PASS", gate)

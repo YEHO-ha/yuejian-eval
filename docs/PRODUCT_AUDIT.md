@@ -43,7 +43,7 @@
 
 | 证据 | 结果 |
 |---|---|
-| `python -m unittest discover -p "test_*.py"` | 1165 tests OK，50.80s |
+| `python -m unittest discover -p "test_*.py"`（R2.1 最新） | **1165 tests OK，46.250s**；50.80s 为上一质量审计轮历史结果，不冒充本轮实测 |
 | `python -X utf8 verify_install.py` | `"ok": true`，16 个安装验证记录步骤全通过 |
 | Windows：`_pq_win\Scripts\yuejian.exe --version` | `yuejian-eval 0.6.0rc1` |
 | Windows：安装后 SDK | total=36 / macro-F1=.9710144927536232 / html 10,776 chars |

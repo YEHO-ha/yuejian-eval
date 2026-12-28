@@ -37,7 +37,7 @@
 ## 4. 回归与 R2 安全审计
 
 - 全量：**`Ran 1165 tests ... OK`**。
-- 新增 `test_zip_security_r2.py`：敏感键/值/API token 格式/ZIP 字节扫描/独立读取/样本数/SHA 全部通过。
+- 新增 `test_zip_security_r2.py`：敏感键/值/API token 格式/**逐成员解压文本扫描**/独立读取/样本数/SHA 全部通过。
 - 新增 `test_release_consistency_r2.py`：F-01..F-40 40 项一致、文档/门禁/截图检查通过。
 - UI 最终截图 21 张：深色首页/工作台/推理页、空数据、错误状态；标题切换 `#themeBtn` 真实点击。
 - RC6 `de4086e` / `_mvp_rc6/` 只读未覆盖。
@@ -52,7 +52,7 @@
 | Linux 严格隔离 venv | **PASS** | `--without-pip` + 本地 bootstrap pip 实跑 |
 | 安装副本 Studio 完整流程 | **PASS** | 导入→评测→历史→ZIP→Diff→推理 |
 | 安装副本真实本地 Span 模型 | **PASS（限定）** | 30/30 真实推理；质量弱，不作精度宣传 |
-| 数据完整性 / ZIP 安全 | **PASS** | null/[] 区分、ZIP 全工件字节扫描、SHA 校验、run.log params 脱敏 |
+| 数据完整性 / ZIP 安全 | **PASS** | null/[] 区分、ZIP **逐成员解压文本扫描**、内部 SHA 校验、run.log params 脱敏 |
 | UI/UX 全页面 | **PASS** | 21 张真实截图、双主题实际切换、空/错状态、1366/1920 无横向溢出 |
 | 文档一致性 | **PASS** | F-01..F-40 = 38 PASS / 2 BLOCKED；汇总一致 |
 | 全量回归 | **PASS** | 1165 OK |

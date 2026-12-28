@@ -43,7 +43,7 @@
 
 - 20 份文档均无 BEL、TAB 或其他非换行控制字符。
 - 已修复 `DATA_INTEGRITY_TEST_REPORT.md` 的 `\x07` 损坏文本、`api_key` 与 `test_zip_security_r2.py` 断裂。
-- 不再出现旧测试数 `1165`、旧截图数 `21 张真实运行` 等新旧冲突表述。
+- 当前测试/截图数量以本报告第 18、19 行为准；历史报告中的旧数量/旧截图表述不再作为当前结论。
 - Release Gate 仍为 **CONDITIONAL PASS**，未出现 `结论：**PASS`。
 
 ## 六、结论

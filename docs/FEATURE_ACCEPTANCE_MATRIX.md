@@ -34,7 +34,7 @@
 | F-17 | 原始数据保护 | Diff 前后原文件 SHA256 | SHA 不变 | PASS |
 | F-18 | 历史记录 | 搜索/筛选/详情/重跑/复制/删除/批量删除 | 18 条真实历史可用；分页正常 | PASS |
 | F-19 | 实验 ZIP | `/api/run_zip` | 样本数=3；SHA256SUMS 全部匹配；可独立解压读取 | PASS |
-| F-20 | ZIP 脱敏 | 数据集名含 `sk-SECRET...` | ZIP 字节中不出现原值 | PASS |
+| F-20 | ZIP 脱敏 | 数据集名及 predictions 附加字段含 `sk-SECRET...` | **逐成员解压后**检查全部成员文本（不是扫描压缩字节）；原值不出现 | PASS |
 | F-21 | ZIP 不含密钥 | 检查 manifest/report/run.log | 敏感键/值替换为 `***REDACTED***` | PASS |
 
 ## C. 推理与 Adapter
