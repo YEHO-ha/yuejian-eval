@@ -382,9 +382,12 @@ def dataset_diff(old_rows, new_rows):
                                "old": a.get(key), "new": b.get(key)})
                 continue
             if key in span_fields:
-                if _span_list(a.get(key)) != _span_list(b.get(key)):
+                va, vb = a.get(key), b.get(key)
+                # None (unknown) is distinct from [] (known empty), even for span fields.
+                if (va is None) != (vb is None) or _span_list(va) != _span_list(vb):
                     fields.append({"field": key, "kind": "span_changed",
-                                   "old": _span_list(a.get(key)), "new": _span_list(b.get(key))})
+                                   "old": _span_list(va) if va is not None else None,
+                                   "new": _span_list(vb) if vb is not None else None})
             else:
                 if a.get(key) != b.get(key):
                     fields.append({"field": key, "kind": "changed", "old": a.get(key), "new": b.get(key)})

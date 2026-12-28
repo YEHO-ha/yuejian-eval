@@ -93,7 +93,9 @@ class UIUXTest(unittest.TestCase):
     def test_ui_markers(self):
         h = ss.STUDIO_HTML
         for marker in ("themeBtn", "toggleTheme", "btnDiff", "dataset_diff", "batchDelRuns",
-                       "histZip", "run_zip", "focus-visible", "sr-only"):
+                       "histZip", "run_zip", "focus-visible", "sr-only", "view-settings",
+                       "loadSettings", "dsSearch", "renderInfTable", "btnCopyDiag",
+                       "快捷键", "127.0.0.1"):
             self.assertIn(marker, h)
         self.assertIn("light", h)
 

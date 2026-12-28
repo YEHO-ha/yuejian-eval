@@ -705,8 +705,11 @@ def main():
     args = parser.parse_args()
     if getattr(args, "list_tools", False):
         import pkgutil
-        import yuejian_tools
-        names = sorted(m.name for m in pkgutil.iter_modules(yuejian_tools.__path__))
+        try:
+            import yuejian_tools as _tools_pkg
+        except ImportError:  # source checkout: tools/ is not named yuejian_tools
+            import tools as _tools_pkg
+        names = sorted(m.name for m in pkgutil.iter_modules(_tools_pkg.__path__))
         print(json.dumps({"yuejian_eval": __version__, "n_tools": len(names), "tools": names}, ensure_ascii=False, indent=2))
         return 0
     if args.profile:

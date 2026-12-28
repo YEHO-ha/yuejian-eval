@@ -138,5 +138,28 @@ class OpenAIContractTest(unittest.TestCase):
         self.assertEqual(cm.exception.code, "egress_not_authorized")
 
 
+class EngineConversionTest(unittest.TestCase):
+    def test_span_conversion_keeps_only_completed(self):
+        res = {"task": "span", "predictions": [
+            {"id": "s1", "status": "completed", "spans": [{"start": 0, "end": 2}]},
+            {"id": "s2", "status": "failed", "spans": [], "message": "boom"}]}
+        out = ma.to_engine_preds(res, task="span")
+        self.assertEqual(out, [{"id": "s1", "status": "completed",
+                                "spans": [{"start": 0, "end": 2}]}])
+
+    def test_span_adapter_missing_files_is_explicit(self):
+        a = ma.get_adapter("local-hf-span", {"model_dir": "", "code_dir": ""})
+        st = a.status()
+        self.assertIn(st["status"], ("missing_dependency", "missing_model", "invalid_config"))
+        self.assertTrue(st.get("detail") or st.get("fix"))
+
+    def test_engine_classification_conversion(self):
+        res = {"task": "classification", "predictions": [
+            {"id": "s1", "status": "completed", "relation": "supports"},
+            {"id": "s2", "status": "abstained"}]}
+        out = ma.to_engine_preds(res, task="classification")
+        self.assertEqual(out, [{"id": "s1", "status": "completed", "relation": "supports"}])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

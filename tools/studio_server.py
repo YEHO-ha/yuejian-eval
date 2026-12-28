@@ -20,6 +20,7 @@ import io
 import hashlib
 import json
 import os
+import re
 import shutil
 import socket
 import subprocess
@@ -420,6 +421,33 @@ def _dataset_name(idx, did):
         if d.get("id") == did:
             return d.get("name")
     return None
+
+
+_SENSITIVE_KEY = re.compile(r"(api[_-]?key|token|secret|password|authorization|credential)", re.I)
+_SECRET_VALUE = re.compile(r"(sk-[A-Za-z0-9]{8,}|Bearer\s+[A-Za-z0-9._-]{8,})")
+
+
+def _sanitize_obj(obj):
+    """Recursively mask secret-looking keys/values before packaging or logging."""
+    if isinstance(obj, dict):
+        out = {}
+        for k, v in obj.items():
+            if _SENSITIVE_KEY.search(str(k)):
+                out[k] = "***REDACTED***"
+            else:
+                out[k] = _sanitize_obj(v)
+        return out
+    if isinstance(obj, list):
+        return [_sanitize_obj(x) for x in obj]
+    if isinstance(obj, str):
+        return _SECRET_VALUE.sub("***REDACTED***", obj)
+    return obj
+
+
+def _sanitize_text(text):
+    if not isinstance(text, str):
+        return text
+    return _SECRET_VALUE.sub("***REDACTED***", text)
 
 
 def _record_run_data(body, res):
@@ -831,6 +859,15 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/api/inference_list":
             root = _data_root(); idx = _load_index(root)
             self._json(200, {"ok": True, "inferences": idx.get("inferences", [])})
+        elif path == "/api/settings":
+            self._json(200, {"ok": True, "version": VERSION, "schema_version": mad.SCHEMA_VERSION,
+                             "data_root": _data_root(), "bind": "127.0.0.1", "offline": True,
+                             "model_python": os.environ.get("YJ_MODEL_PYTHON", ""),
+                             "local_model_dir": os.environ.get("YJ_LOCAL_MODEL_DIR", ""),
+                             "openai_key_present": bool(os.environ.get(os.environ.get("YJ_OPENAI_KEY_ENV", "YJ_OPENAI_KEY"), "")),
+                             "tools": ["evaluate", "compare", "calibration", "selective_policy", "stress", "export_report"],
+                             "shortcuts": [["Ctrl/Cmd+K", "聚焦当前页搜索"], ["Ctrl/Cmd+Enter", "运行评测"],
+                                           ["Esc", "关闭弹窗"], ["Alt+1..6", "切换页面"]]})
         else:
             self._json(404, {"ok": False, "error": "not found"})
 
@@ -987,8 +1024,8 @@ class Handler(BaseHTTPRequestHandler):
         files = {}
         manifest = {"run_id": run["id"], "software": "yuejian-eval", "version": VERSION,
                     "created": _now(), "run": run}
-        files["manifest.json"] = json.dumps(manifest, ensure_ascii=False, indent=2)
-        files["metrics.json"] = json.dumps(run.get("metrics") or {}, ensure_ascii=False, indent=2)
+        files["manifest.json"] = json.dumps(_sanitize_obj(manifest), ensure_ascii=False, indent=2)
+        files["metrics.json"] = json.dumps(_sanitize_obj(run.get("metrics") or {}), ensure_ascii=False, indent=2)
         rows_for_csv = []
         if did:
             load = self._dataset_load({"id": did})
@@ -1033,10 +1070,10 @@ class Handler(BaseHTTPRequestHandler):
         for row in err_rows:
             ew.writerow(row)
         files["errors.csv"] = ebuf.getvalue()
-        files["report.md"] = "# Experiment %s\n\n- task: %s\n- dataset: %s\n- metrics: %s\n" % (
-            run["id"], run.get("task"), run.get("dataset_name"), json.dumps(run.get("metrics"), ensure_ascii=False))
-        files["run.log"] = "\n".join(["created=%s" % run.get("ts"), "status=%s" % run.get("status"),
-                                       "params=%s" % json.dumps(run.get("params"), ensure_ascii=False)])
+        files["report.md"] = _sanitize_text("# Experiment %s\n\n- task: %s\n- dataset: %s\n- metrics: %s\n" % (
+            run["id"], run.get("task"), run.get("dataset_name"), json.dumps(run.get("metrics"), ensure_ascii=False)))
+        files["run.log"] = _sanitize_text("\n".join(["created=%s" % run.get("ts"), "status=%s" % run.get("status"),
+                                       "params=%s" % json.dumps(run.get("params"), ensure_ascii=False)]))
         zbuf = _io.BytesIO()
         with zipfile.ZipFile(zbuf, "w", zipfile.ZIP_DEFLATED) as z:
             for name, content in files.items():
