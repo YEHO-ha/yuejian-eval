@@ -1,0 +1,135 @@
+# -*- coding: utf-8 -*-
+"""Command-line workbench for the Evaluation Agent."""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+
+from .contracts import AgentError
+from .diagnose import diagnose_relation_report, diagnose_span_predictions, compare_reports
+from .executor import execute, plan_run
+from .model_registry import list_models
+from .report import write_report
+from .replanner import propose_next
+from .task_parser import parse_task
+from .workbench import build_workbench, to_markdown
+
+
+def _load(path):
+    with open(path, encoding="utf-8-sig") as fh:
+        return json.load(fh)
+
+
+def _dump(obj, path=None):
+    text = json.dumps(obj, ensure_ascii=False, indent=2)
+    if path:
+        os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+        with open(path, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text + "\n")
+    print(text)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="YueJian Evaluation Agent workbench")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    sub.add_parser("models", help="list allow-listed models")
+
+    p = sub.add_parser("plan", help="natural language -> TaskSpec")
+    p.add_argument("text")
+    p.add_argument("--out")
+
+    p = sub.add_parser("run", help="execute a TaskSpec (requires --confirm)")
+    p.add_argument("--spec", required=True)
+    p.add_argument("--run-dir", required=True)
+    p.add_argument("--confirm", action="store_true")
+
+    p = sub.add_parser("diagnose", help="diagnose a real report")
+    p.add_argument("--report", required=True)
+    p.add_argument("--samples")
+    p.add_argument("--out")
+
+    p = sub.add_parser("diagnose-span", help="diagnose gold/pred span JSONL")
+    p.add_argument("--gold", required=True)
+    p.add_argument("--pred", required=True)
+    p.add_argument("--out")
+
+    p = sub.add_parser("report", help="render markdown from a run directory")
+    p.add_argument("--run-dir", required=True)
+
+    p = sub.add_parser("compare", help="compare two report JSONs")
+    p.add_argument("pairs", nargs="+", help="name=report.json")
+    p.add_argument("--out")
+
+    p = sub.add_parser("workbench", help="summarize several run directories")
+    p.add_argument("run_dirs", nargs="+")
+    p.add_argument("--out")
+
+    a = ap.parse_args(argv)
+    try:
+        if a.cmd == "models":
+            _dump(list_models())
+            return 0
+        if a.cmd == "plan":
+            spec = parse_task(a.text)
+            if a.out:
+                _dump(spec, a.out)
+            else:
+                _dump(spec)
+            return 0
+        if a.cmd == "run":
+            spec = _load(a.spec)
+            if not a.confirm:
+                record = plan_run(spec, a.run_dir)
+                print(json.dumps({"dry_run": True, "commands": record["commands"],
+                                  "run_dir": a.run_dir}, ensure_ascii=False, indent=2))
+                return 0
+            record = execute(spec, a.run_dir, confirm=True)
+            _dump(record)
+            return 0 if record["status"] == "completed" else 1
+        if a.cmd == "diagnose":
+            diag = diagnose_relation_report(a.report, a.samples)
+            _dump(diag, a.out)
+            return 0
+        if a.cmd == "diagnose-span":
+            diag = diagnose_span_predictions(a.gold, a.pred)
+            _dump(diag, a.out)
+            return 0
+        if a.cmd == "report":
+            run = _load(os.path.join(a.run_dir, "run.json"))
+            diag_path = os.path.join(a.run_dir, "diagnosis.json")
+            if not os.path.isfile(diag_path):
+                diag_path = os.path.join(a.run_dir, "span_diagnosis.json")
+            diag = _load(diag_path) if os.path.isfile(diag_path) else None
+            out = os.path.join(a.run_dir, "agent_report.md")
+            write_report(run, diag, out)
+            print(json.dumps({"report": out, "next": propose_next(run, diag)}, ensure_ascii=False, indent=2))
+            return 0
+        if a.cmd == "compare":
+            pairs = {}
+            for item in a.pairs:
+                if "=" not in item:
+                    raise AgentError("compare argument must be name=report.json")
+                name, path = item.split("=", 1)
+                pairs[name] = path
+            _dump(compare_reports(pairs), a.out)
+            return 0
+        if a.cmd == "workbench":
+            wb = build_workbench(a.run_dirs)
+            md = to_markdown(wb)
+            if a.out:
+                os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
+                with open(a.out, "w", encoding="utf-8", newline="\n") as fh:
+                    fh.write(md)
+            print(md)
+            return 0
+    except AgentError as error:
+        print("ERROR: %s" % error, file=sys.stderr)
+        return 2
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
