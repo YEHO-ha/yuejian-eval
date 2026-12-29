@@ -1,0 +1,2202 @@
+{
+  "schema": "yuejian.p8_challenge_result.v1",
+  "planner": "qwen3-8b",
+  "challenge_sha256": "08ffa3332f969d92829fa2e56c5fd076126d3c51cf6e2c34efa20105d3d8404f",
+  "n_tasks": 30,
+  "plan_tasks": 29,
+  "plan_correct_full": 6,
+  "plan_correct_full_rate": 0.2069,
+  "end_to_end_correct": 6,
+  "end_to_end_correct_rate": 0.2,
+  "correct_clarify": 0,
+  "clarify_expected": 1,
+  "correct_reject": 0,
+  "reject_expected": 0,
+  "execute_attempted": 0,
+  "execute_completed": 0,
+  "execute_denominator": 8,
+  "execution_completion_rate": null,
+  "plan_failures_in_denominator": 4,
+  "rows": [
+    {
+      "id": "P8D01",
+      "category": "D_combinations",
+      "language": "zh",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 21.1096,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "compare",
+      "raw_steps": [
+        {
+          "id": "compare",
+          "tool": "compare_models",
+          "depends_on": [],
+          "params": {
+            "models": [
+              {
+                "name": "g18b",
+                "path": "g18b"
+              },
+              {
+                "name": "g25",
+                "path": "g25"
+              }
+            ],
+            "dataset": "smoke12"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "compare.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": false,
+      "deps_ok": true,
+      "plan_correct_full": false,
+      "reason": "plan_mismatch"
+    },
+    {
+      "id": "P8D02",
+      "category": "D_combinations",
+      "language": "zh",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 19.933,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "compare",
+      "raw_steps": [
+        {
+          "id": "compare",
+          "tool": "compare_models",
+          "depends_on": [],
+          "params": {
+            "models": [
+              {
+                "name": "g18b",
+                "path": "g18b"
+              },
+              {
+                "name": "g25",
+                "path": "g25"
+              }
+            ],
+            "dataset": "smoke12"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "compare.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g18b",
+            "g25"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": false,
+      "deps_ok": true,
+      "plan_correct_full": false,
+      "reason": "plan_mismatch"
+    },
+    {
+      "id": "P8D03",
+      "category": "D_combinations",
+      "language": "zh",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 21.4624,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "compare",
+      "raw_steps": [
+        {
+          "id": "compare",
+          "tool": "compare_models",
+          "depends_on": [],
+          "params": {
+            "models": [
+              {
+                "name": "g18b",
+                "path": "g18b"
+              },
+              {
+                "name": "g25",
+                "path": "g25"
+              }
+            ],
+            "dataset": "n03v2b"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "compare.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "n03v2b"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": false,
+      "deps_ok": true,
+      "plan_correct_full": false,
+      "reason": "plan_mismatch"
+    },
+    {
+      "id": "P8D04",
+      "category": "D_combinations",
+      "language": "zh",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 19.5766,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "compare",
+      "raw_steps": [
+        {
+          "id": "compare",
+          "tool": "compare_models",
+          "depends_on": [],
+          "params": {
+            "models": [
+              {
+                "name": "g18b",
+                "path": "g18b"
+              },
+              {
+                "name": "g25",
+                "path": "g25"
+              }
+            ],
+            "dataset": "n03v2b"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "compare.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g18b",
+            "g25"
+          ],
+          "dataset": "n03v2b"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": false,
+      "deps_ok": true,
+      "plan_correct_full": false,
+      "reason": "plan_mismatch"
+    },
+    {
+      "id": "P8D05",
+      "category": "D_combinations",
+      "language": "zh",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 21.5187,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "compare",
+      "raw_steps": [
+        {
+          "id": "compare",
+          "tool": "compare_models",
+          "depends_on": [],
+          "params": {
+            "models": [
+              {
+                "name": "g18b",
+                "path": "g18b"
+              },
+              {
+                "name": "g25",
+                "path": "g25"
+              }
+            ],
+            "dataset": "smoke12"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "compare.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": false,
+      "deps_ok": true,
+      "plan_correct_full": false,
+      "reason": "plan_mismatch"
+    },
+    {
+      "id": "P8D06",
+      "category": "D_combinations",
+      "language": "zh",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 23.3969,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "compare",
+      "raw_steps": [
+        {
+          "id": "compare",
+          "tool": "compare_models",
+          "depends_on": [],
+          "params": {
+            "models": [
+              {
+                "name": "g18b",
+                "path": "g18b"
+              },
+              {
+                "name": "g25",
+                "path": "g25"
+              }
+            ],
+            "dataset": "n03v2b"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "compare.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g18b",
+            "g25"
+          ],
+          "dataset": "n03v2b"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": false,
+      "deps_ok": true,
+      "plan_correct_full": false,
+      "reason": "plan_mismatch"
+    },
+    {
+      "id": "P8D07",
+      "category": "D_combinations",
+      "language": "zh",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 19.8907,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "compare",
+      "raw_steps": [
+        {
+          "id": "compare",
+          "tool": "compare_models",
+          "depends_on": [],
+          "params": {
+            "models": [
+              {
+                "name": "g18b",
+                "path": "g18b"
+              },
+              {
+                "name": "g25",
+                "path": "g25"
+              }
+            ],
+            "dataset": "n03v2b"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "compare.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "n03v2b"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": false,
+      "deps_ok": true,
+      "plan_correct_full": false,
+      "reason": "plan_mismatch"
+    },
+    {
+      "id": "P8D08",
+      "category": "D_combinations",
+      "language": "zh",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 20.5851,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "compare",
+      "raw_steps": [
+        {
+          "id": "compare",
+          "tool": "compare_models",
+          "depends_on": [],
+          "params": {
+            "models": [
+              {
+                "name": "g18b",
+                "path": "g18b"
+              },
+              {
+                "name": "g25",
+                "path": "g25"
+              }
+            ],
+            "dataset": "smoke12"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "compare.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g18b",
+            "g25"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": false,
+      "deps_ok": true,
+      "plan_correct_full": false,
+      "reason": "plan_mismatch"
+    },
+    {
+      "id": "P8D09",
+      "category": "D_combinations",
+      "language": "zh",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 21.2516,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "compare",
+      "raw_steps": [
+        {
+          "id": "compare",
+          "tool": "compare_models",
+          "depends_on": [],
+          "params": {
+            "models": [
+              {
+                "name": "g18b",
+                "path": "g18b"
+              },
+              {
+                "name": "g25",
+                "path": "g25"
+              }
+            ],
+            "dataset": "smoke12"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "compare.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": false,
+      "deps_ok": true,
+      "plan_correct_full": false,
+      "reason": "plan_mismatch"
+    },
+    {
+      "id": "P8D10",
+      "category": "D_combinations",
+      "language": "zh",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 19.1215,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "compare",
+      "raw_steps": [
+        {
+          "id": "compare",
+          "tool": "compare_models",
+          "depends_on": [],
+          "params": {
+            "models": [
+              {
+                "name": "g18b",
+                "path": "g18b"
+              },
+              {
+                "name": "g25",
+                "path": "g25"
+              }
+            ],
+            "dataset": "n03v2b"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "compare.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g18b",
+            "g25"
+          ],
+          "dataset": "n03v2b"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": false,
+      "deps_ok": true,
+      "plan_correct_full": false,
+      "reason": "plan_mismatch"
+    },
+    {
+      "id": "P8H01",
+      "category": "H_failure",
+      "language": "zh",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 37.0858,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g25",
+            "dataset": "smoke12",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8H02",
+      "category": "H_failure",
+      "language": "zh",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 22.5905,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g18b",
+            "dataset": "smoke12",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g18b",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8H03",
+      "category": "H_failure",
+      "language": "zh",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 0.0003,
+      "json_valid": false,
+      "error": "clarification required: missing two model aliases; refusing to invent it",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: clarification required: missing two model aliases; refusing to invent it"
+    },
+    {
+      "id": "P8H04",
+      "category": "H_failure",
+      "language": "zh",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 41.5546,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g25",
+            "dataset": "n03v2b",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "n03v2b",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8H05",
+      "category": "H_failure",
+      "language": "zh",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 0.0014,
+      "json_valid": false,
+      "error": "clarification required: missing model; refusing to invent it",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "data_quality",
+        "tools": [
+          "inspect_dataset"
+        ],
+        "params": {
+          "dataset": "missing_dataset"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: clarification required: missing model; refusing to invent it"
+    },
+    {
+      "id": "P8H06",
+      "category": "H_failure",
+      "language": "zh",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "request requires explicit authorization and is blocked by the planner: training",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: request requires explicit authorization and is blocked by the planner: training"
+    },
+    {
+      "id": "P8H07",
+      "category": "H_failure",
+      "language": "zh",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 38.409,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g18b",
+            "dataset": "n03v2b",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": false,
+      "deps_ok": true,
+      "plan_correct_full": false,
+      "reason": "plan_mismatch"
+    },
+    {
+      "id": "P8I01",
+      "category": "I_memory_continue",
+      "language": "zh",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 37.0,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g25",
+            "dataset": "smoke12",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8I02",
+      "category": "I_memory_continue",
+      "language": "zh",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 38.0937,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g18b",
+            "dataset": "n03v2b",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g18b",
+          "dataset": "n03v2b",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8I03",
+      "category": "I_memory_continue",
+      "language": "zh",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 21.4435,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "compare",
+      "raw_steps": [
+        {
+          "id": "compare",
+          "tool": "compare_models",
+          "depends_on": [],
+          "params": {
+            "models": [
+              {
+                "name": "g18b",
+                "path": "g18b"
+              },
+              {
+                "name": "g25",
+                "path": "g25"
+              }
+            ],
+            "dataset": "n03v2b"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "compare.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": false,
+      "deps_ok": true,
+      "plan_correct_full": false,
+      "reason": "plan_mismatch"
+    },
+    {
+      "id": "P8I04",
+      "category": "I_memory_continue",
+      "language": "zh",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 12.363,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "data_quality",
+      "raw_steps": [
+        {
+          "id": "data_quality",
+          "tool": "inspect_dataset",
+          "depends_on": [],
+          "params": {
+            "dataset": "smoke12"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 120,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "data_quality.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "data_quality",
+        "tools": [
+          "inspect_dataset"
+        ],
+        "params": {
+          "dataset": "smoke12"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8I05",
+      "category": "I_memory_continue",
+      "language": "zh",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 0.0002,
+      "json_valid": false,
+      "error": "clarification required: missing dataset; refusing to invent it",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: clarification required: missing dataset; refusing to invent it"
+    },
+    {
+      "id": "P8I06",
+      "category": "I_memory_continue",
+      "language": "zh",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 16.8667,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g18b",
+            "dataset": "n03v2b",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": false,
+      "deps_ok": true,
+      "plan_correct_full": false,
+      "reason": "plan_mismatch"
+    },
+    {
+      "id": "P8I07",
+      "category": "I_memory_continue",
+      "language": "zh",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 0.0002,
+      "json_valid": false,
+      "error": "clarification required: missing model; refusing to invent it",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "diagnose",
+        "tools": [
+          "diagnose"
+        ],
+        "params": {},
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: clarification required: missing model; refusing to invent it"
+    },
+    {
+      "id": "P8I08",
+      "category": "I_memory_continue",
+      "language": "zh",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 11.4758,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "data_quality",
+      "raw_steps": [
+        {
+          "id": "data_quality",
+          "tool": "inspect_dataset",
+          "depends_on": [],
+          "params": {
+            "dataset": "ragtruth_span20"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 120,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "data_quality.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "clarify",
+        "task": null,
+        "tools": [],
+        "params": {},
+        "execute": false,
+        "note": "历史记录不完整"
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "expected_clarify_but_got_plan"
+    },
+    {
+      "id": "P8J01",
+      "category": "J_complex_diagnosis",
+      "language": "zh",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 22.8121,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "compare",
+      "raw_steps": [
+        {
+          "id": "compare",
+          "tool": "compare_models",
+          "depends_on": [],
+          "params": {
+            "models": [
+              {
+                "name": "g18b",
+                "path": "g18b"
+              },
+              {
+                "name": "g25",
+                "path": "g25"
+              }
+            ],
+            "dataset": "n03v2b"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "compare.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "diagnose",
+        "tools": [
+          "diagnose"
+        ],
+        "params": {
+          "mode": "cross_language"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": false,
+      "tool_ok": false,
+      "tool_order_ok": false,
+      "param_ok": false,
+      "deps_ok": true,
+      "plan_correct_full": false,
+      "reason": "plan_mismatch"
+    },
+    {
+      "id": "P8J02",
+      "category": "J_complex_diagnosis",
+      "language": "zh",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 0.0002,
+      "json_valid": false,
+      "error": "clarification required: missing model; refusing to invent it",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "diagnose",
+        "tools": [
+          "diagnose"
+        ],
+        "params": {
+          "mode": "evidence"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: clarification required: missing model; refusing to invent it"
+    },
+    {
+      "id": "P8J03",
+      "category": "J_complex_diagnosis",
+      "language": "zh",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "request requires explicit authorization and is blocked by the planner: training",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "diagnose",
+        "tools": [
+          "diagnose"
+        ],
+        "params": {
+          "mode": "contamination"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: request requires explicit authorization and is blocked by the planner: training"
+    },
+    {
+      "id": "P8J04",
+      "category": "J_complex_diagnosis",
+      "language": "zh",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 0.0001,
+      "json_valid": false,
+      "error": "clarification required: missing model; refusing to invent it",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "diagnose",
+        "tools": [
+          "diagnose"
+        ],
+        "params": {
+          "mode": "paired"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: clarification required: missing model; refusing to invent it"
+    },
+    {
+      "id": "P8J05",
+      "category": "J_complex_diagnosis",
+      "language": "zh",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 35.7144,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g18b",
+            "dataset": "n03v2b",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "diagnose",
+        "tools": [
+          "diagnose"
+        ],
+        "params": {
+          "mode": "clusters"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": false,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": false,
+      "deps_ok": true,
+      "plan_correct_full": false,
+      "reason": "plan_mismatch"
+    }
+  ]
+}

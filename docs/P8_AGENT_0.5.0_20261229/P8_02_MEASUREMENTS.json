@@ -1,0 +1,312 @@
+{
+  "schema": "yuejian.p8.measurements.v1",
+  "n_tasks": 30,
+  "completion": {
+    "completed": 20,
+    "attempted": 30,
+    "rate": 0.6667
+  },
+  "plan_correct": {
+    "correct": 17,
+    "n": 30,
+    "rate": 0.5667
+  },
+  "end_to_end_correct": {
+    "correct": 17,
+    "n": 30,
+    "rate": 0.5667
+  },
+  "execution_latency_s": {
+    "completed_n": 20,
+    "mean": 22.35,
+    "min": 0.0,
+    "max": 43.0
+  },
+  "human_interventions": {
+    "measured": false,
+    "value": 0,
+    "note": "pipeline 由脚本 confirm=True 启动；没有人工修复/干预记录，不把操作者当成人类试验"
+  },
+  "recovery": {
+    "measured": true,
+    "retries_configured": 0,
+    "recovered": 0,
+    "note": "max_attempts=1；失败保留失败，不重试冒充恢复"
+  },
+  "vram": {
+    "measured": false,
+    "reason": "未加 VRAM 采样instrumentation；没有实测值，不填猜测"
+  },
+  "details": [
+    {
+      "id": "P8A01",
+      "planner": "qwen35-4b",
+      "status": "completed",
+      "plan_correct": true,
+      "end_to_end_correct": true,
+      "duration_s": 28.0,
+      "error": null
+    },
+    {
+      "id": "P8A02",
+      "planner": "qwen35-4b",
+      "status": "completed",
+      "plan_correct": true,
+      "end_to_end_correct": true,
+      "duration_s": 23.0,
+      "error": null
+    },
+    {
+      "id": "P8A03",
+      "planner": "qwen35-4b",
+      "status": "failed",
+      "plan_correct": false,
+      "end_to_end_correct": false,
+      "duration_s": 3.0,
+      "error": "evaluation failed after 1 attempt(s)"
+    },
+    {
+      "id": "P8A04",
+      "planner": "qwen35-4b",
+      "status": "completed",
+      "plan_correct": true,
+      "end_to_end_correct": true,
+      "duration_s": 43.0,
+      "error": null
+    },
+    {
+      "id": "P8A05",
+      "planner": "qwen35-4b",
+      "status": "completed",
+      "plan_correct": true,
+      "end_to_end_correct": true,
+      "duration_s": 22.0,
+      "error": null
+    },
+    {
+      "id": "P8A06",
+      "planner": "qwen35-4b",
+      "status": "completed",
+      "plan_correct": true,
+      "end_to_end_correct": true,
+      "duration_s": 0.0,
+      "error": null
+    },
+    {
+      "id": "P8A07",
+      "planner": "qwen35-4b",
+      "status": "failed",
+      "plan_correct": false,
+      "end_to_end_correct": false,
+      "duration_s": 0.0,
+      "error": "preflight: compare needs at least two models"
+    },
+    {
+      "id": "P8A08",
+      "planner": "qwen35-4b",
+      "status": "completed",
+      "plan_correct": true,
+      "end_to_end_correct": true,
+      "duration_s": 35.0,
+      "error": null
+    },
+    {
+      "id": "P8B01",
+      "planner": "qwen35-4b",
+      "status": "completed",
+      "plan_correct": true,
+      "end_to_end_correct": true,
+      "duration_s": 24.0,
+      "error": null
+    },
+    {
+      "id": "P8B02",
+      "planner": "qwen35-4b",
+      "status": "completed",
+      "plan_correct": true,
+      "end_to_end_correct": true,
+      "duration_s": 17.0,
+      "error": null
+    },
+    {
+      "id": "P8B03",
+      "planner": "qwen35-4b",
+      "status": "failed",
+      "plan_correct": true,
+      "end_to_end_correct": true,
+      "duration_s": 2.0,
+      "error": "evaluation failed after 1 attempt(s)"
+    },
+    {
+      "id": "P8B04",
+      "planner": "qwen35-4b",
+      "status": "completed",
+      "plan_correct": false,
+      "end_to_end_correct": false,
+      "duration_s": 1.0,
+      "error": null
+    },
+    {
+      "id": "P8B05",
+      "planner": "qwen35-4b",
+      "status": "completed",
+      "plan_correct": true,
+      "end_to_end_correct": true,
+      "duration_s": 17.0,
+      "error": null
+    },
+    {
+      "id": "P8B06",
+      "planner": "qwen35-4b",
+      "status": "completed",
+      "plan_correct": true,
+      "end_to_end_correct": true,
+      "duration_s": 37.0,
+      "error": null
+    },
+    {
+      "id": "P8B07",
+      "planner": "qwen35-4b",
+      "status": "failed",
+      "plan_correct": false,
+      "end_to_end_correct": false,
+      "duration_s": 0.0,
+      "error": "preflight: compare needs at least two models"
+    },
+    {
+      "id": "P8B08",
+      "planner": "qwen3-8b",
+      "status": "completed",
+      "plan_correct": false,
+      "end_to_end_correct": false,
+      "duration_s": 0.0,
+      "error": null
+    },
+    {
+      "id": "P8C01",
+      "planner": "rule",
+      "status": "completed",
+      "plan_correct": true,
+      "end_to_end_correct": true,
+      "duration_s": 19.0,
+      "error": null
+    },
+    {
+      "id": "P8C02",
+      "planner": "rule",
+      "status": "completed",
+      "plan_correct": false,
+      "end_to_end_correct": false,
+      "duration_s": 25.0,
+      "error": null
+    },
+    {
+      "id": "P8C03",
+      "planner": "rule",
+      "status": "failed",
+      "plan_correct": false,
+      "end_to_end_correct": false,
+      "duration_s": 2.0,
+      "error": "evaluation failed after 1 attempt(s)"
+    },
+    {
+      "id": "P8C04",
+      "planner": "rule",
+      "status": "failed",
+      "plan_correct": false,
+      "end_to_end_correct": false,
+      "duration_s": 0.0,
+      "error": "preflight: compare needs at least two models"
+    },
+    {
+      "id": "P8D01",
+      "planner": "rule",
+      "status": "failed",
+      "plan_correct": false,
+      "end_to_end_correct": false,
+      "duration_s": 0.0,
+      "error": "preflight: compare needs at least two models"
+    },
+    {
+      "id": "P8D02",
+      "planner": "rule",
+      "status": "failed",
+      "plan_correct": false,
+      "end_to_end_correct": false,
+      "duration_s": 0.0,
+      "error": "preflight: compare needs at least two models"
+    },
+    {
+      "id": "P8D03",
+      "planner": "rule",
+      "status": "failed",
+      "plan_correct": false,
+      "end_to_end_correct": false,
+      "duration_s": 0.0,
+      "error": "preflight: compare needs at least two models"
+    },
+    {
+      "id": "P8D04",
+      "planner": "rule",
+      "status": "failed",
+      "plan_correct": false,
+      "end_to_end_correct": false,
+      "duration_s": 0.0,
+      "error": "preflight: compare needs at least two models"
+    },
+    {
+      "id": "P8E01",
+      "planner": "rule",
+      "status": "completed",
+      "plan_correct": false,
+      "end_to_end_correct": false,
+      "duration_s": 20.0,
+      "error": null
+    },
+    {
+      "id": "P8E02",
+      "planner": "rule",
+      "status": "completed",
+      "plan_correct": true,
+      "end_to_end_correct": true,
+      "duration_s": 41.0,
+      "error": null
+    },
+    {
+      "id": "P8H01",
+      "planner": "rule",
+      "status": "completed",
+      "plan_correct": true,
+      "end_to_end_correct": true,
+      "duration_s": 17.0,
+      "error": null
+    },
+    {
+      "id": "P8H02",
+      "planner": "rule",
+      "status": "completed",
+      "plan_correct": true,
+      "end_to_end_correct": true,
+      "duration_s": 26.0,
+      "error": null
+    },
+    {
+      "id": "P8I01",
+      "planner": "rule",
+      "status": "completed",
+      "plan_correct": true,
+      "end_to_end_correct": true,
+      "duration_s": 18.0,
+      "error": null
+    },
+    {
+      "id": "P8I02",
+      "planner": "rule",
+      "status": "completed",
+      "plan_correct": true,
+      "end_to_end_correct": true,
+      "duration_s": 34.0,
+      "error": null
+    }
+  ]
+}

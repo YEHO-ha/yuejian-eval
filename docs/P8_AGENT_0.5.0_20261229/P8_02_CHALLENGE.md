@@ -26,6 +26,7 @@
 
 - 30 条不同任务，`attempted=30`，`completed=20`，`completion_rate=66.7%`。
 - 失败 10 条：7 条 compare 任务因“需要至少两个模型”的 preflight 拒绝（说明计划/参数不完整，未执行模型）；3 条 relation_eval 执行失败，保留原始错误。
+- 测量文件 `P8_02_MEASUREMENTS.json`：计划正确 17/30（56.7%），端到端正确 17/30；已完成执行平均 22.35s（0–43s，n=20）。`human_interventions` 未测（脚本 `confirm=True` 启动，不冒充真人）；`recovery.recovered=0`（max_attempts=1，失败保留失败）；`vram` 未插桩，明确“不可计算”，不填猜测。执行时间取 `P8_02_RUN_DURATIONS.json` 的真实开始/结束时间。
 - 另有独立完整的真实 `compare` 验收：`P8_08_COMPARE_ACTUAL.json`，g25 与 g18b 在同一 smoke12 上各完成 12 条，`status=completed`；该文件只作 compare 流程证据，不替代上面的 30 条分母。
 
 规划成功和实际执行成功分栏记录：

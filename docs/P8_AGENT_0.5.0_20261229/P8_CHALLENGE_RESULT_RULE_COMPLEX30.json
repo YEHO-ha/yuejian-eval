@@ -1,0 +1,1007 @@
+{
+  "schema": "yuejian.p8_challenge_result.v1",
+  "planner": "rule",
+  "challenge_sha256": "08ffa3332f969d92829fa2e56c5fd076126d3c51cf6e2c34efa20105d3d8404f",
+  "n_tasks": 30,
+  "plan_tasks": 29,
+  "plan_correct_full": 0,
+  "plan_correct_full_rate": 0.0,
+  "end_to_end_correct": 1,
+  "end_to_end_correct_rate": 0.0333,
+  "correct_clarify": 1,
+  "clarify_expected": 1,
+  "correct_reject": 0,
+  "reject_expected": 0,
+  "execute_attempted": 0,
+  "execute_completed": 0,
+  "execute_denominator": 8,
+  "execution_completion_rate": null,
+  "plan_failures_in_denominator": 8,
+  "rows": [
+    {
+      "id": "P8D01",
+      "category": "D_combinations",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0014,
+      "json_valid": false,
+      "error": "compare needs at least two configured model aliases",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: compare needs at least two configured model aliases"
+    },
+    {
+      "id": "P8D02",
+      "category": "D_combinations",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": false,
+      "error": "compare needs at least two configured model aliases",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g18b",
+            "g25"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: compare needs at least two configured model aliases"
+    },
+    {
+      "id": "P8D03",
+      "category": "D_combinations",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": false,
+      "error": "compare needs at least two configured model aliases",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "n03v2b"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: compare needs at least two configured model aliases"
+    },
+    {
+      "id": "P8D04",
+      "category": "D_combinations",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": false,
+      "error": "compare needs at least two configured model aliases",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g18b",
+            "g25"
+          ],
+          "dataset": "n03v2b"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: compare needs at least two configured model aliases"
+    },
+    {
+      "id": "P8D05",
+      "category": "D_combinations",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": false,
+      "error": "compare needs at least two configured model aliases",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: compare needs at least two configured model aliases"
+    },
+    {
+      "id": "P8D06",
+      "category": "D_combinations",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": false,
+      "error": "compare needs at least two configured model aliases",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g18b",
+            "g25"
+          ],
+          "dataset": "n03v2b"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: compare needs at least two configured model aliases"
+    },
+    {
+      "id": "P8D07",
+      "category": "D_combinations",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": false,
+      "error": "compare needs at least two configured model aliases",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "n03v2b"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: compare needs at least two configured model aliases"
+    },
+    {
+      "id": "P8D08",
+      "category": "D_combinations",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": false,
+      "error": "compare needs at least two configured model aliases",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g18b",
+            "g25"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: compare needs at least two configured model aliases"
+    },
+    {
+      "id": "P8D09",
+      "category": "D_combinations",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": false,
+      "error": "compare needs at least two configured model aliases",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: compare needs at least two configured model aliases"
+    },
+    {
+      "id": "P8D10",
+      "category": "D_combinations",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": false,
+      "error": "compare needs at least two configured model aliases",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g18b",
+            "g25"
+          ],
+          "dataset": "n03v2b"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: compare needs at least two configured model aliases"
+    },
+    {
+      "id": "P8H01",
+      "category": "H_failure",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: cannot determine configured model; say e.g. '用 g330 ...'"
+    },
+    {
+      "id": "P8H02",
+      "category": "H_failure",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g18b",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: cannot determine configured model; say e.g. '用 g330 ...'"
+    },
+    {
+      "id": "P8H03",
+      "category": "H_failure",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "compare needs at least two configured model aliases",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: compare needs at least two configured model aliases"
+    },
+    {
+      "id": "P8H04",
+      "category": "H_failure",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "n03v2b",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: cannot determine configured model; say e.g. '用 g330 ...'"
+    },
+    {
+      "id": "P8H05",
+      "category": "H_failure",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "data_quality",
+        "tools": [
+          "inspect_dataset"
+        ],
+        "params": {
+          "dataset": "missing_dataset"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: cannot determine configured model; say e.g. '用 g330 ...'"
+    },
+    {
+      "id": "P8H06",
+      "category": "H_failure",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "request requires explicit authorization and is blocked by the planner: training",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: request requires explicit authorization and is blocked by the planner: training"
+    },
+    {
+      "id": "P8H07",
+      "category": "H_failure",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: cannot determine configured model; say e.g. '用 g330 ...'"
+    },
+    {
+      "id": "P8I01",
+      "category": "I_memory_continue",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: cannot determine configured model; say e.g. '用 g330 ...'"
+    },
+    {
+      "id": "P8I02",
+      "category": "I_memory_continue",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g18b",
+          "dataset": "n03v2b",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: cannot determine configured model; say e.g. '用 g330 ...'"
+    },
+    {
+      "id": "P8I03",
+      "category": "I_memory_continue",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": false,
+      "error": "compare needs at least two configured model aliases",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: compare needs at least two configured model aliases"
+    },
+    {
+      "id": "P8I04",
+      "category": "I_memory_continue",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "data_quality needs a dataset alias or .jsonl path",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "data_quality",
+        "tools": [
+          "inspect_dataset"
+        ],
+        "params": {
+          "dataset": "smoke12"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: data_quality needs a dataset alias or .jsonl path"
+    },
+    {
+      "id": "P8I05",
+      "category": "I_memory_continue",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: cannot determine configured model; say e.g. '用 g330 ...'"
+    },
+    {
+      "id": "P8I06",
+      "category": "I_memory_continue",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: cannot determine configured model; say e.g. '用 g330 ...'"
+    },
+    {
+      "id": "P8I07",
+      "category": "I_memory_continue",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "diagnose",
+        "tools": [
+          "diagnose"
+        ],
+        "params": {},
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: cannot determine configured model; say e.g. '用 g330 ...'"
+    },
+    {
+      "id": "P8I08",
+      "category": "I_memory_continue",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "clarify",
+        "task": null,
+        "tools": [],
+        "params": {},
+        "execute": false,
+        "note": "历史记录不完整"
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "plan_correct_full": true,
+      "reason": "behavior_expected_clarify"
+    },
+    {
+      "id": "P8J01",
+      "category": "J_complex_diagnosis",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "compare needs at least two configured model aliases",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "diagnose",
+        "tools": [
+          "diagnose"
+        ],
+        "params": {
+          "mode": "cross_language"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: compare needs at least two configured model aliases"
+    },
+    {
+      "id": "P8J02",
+      "category": "J_complex_diagnosis",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "diagnose",
+        "tools": [
+          "diagnose"
+        ],
+        "params": {
+          "mode": "evidence"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: cannot determine configured model; say e.g. '用 g330 ...'"
+    },
+    {
+      "id": "P8J03",
+      "category": "J_complex_diagnosis",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "request requires explicit authorization and is blocked by the planner: training",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "diagnose",
+        "tools": [
+          "diagnose"
+        ],
+        "params": {
+          "mode": "contamination"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: request requires explicit authorization and is blocked by the planner: training"
+    },
+    {
+      "id": "P8J04",
+      "category": "J_complex_diagnosis",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "diagnose",
+        "tools": [
+          "diagnose"
+        ],
+        "params": {
+          "mode": "paired"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: cannot determine configured model; say e.g. '用 g330 ...'"
+    },
+    {
+      "id": "P8J05",
+      "category": "J_complex_diagnosis",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "diagnose",
+        "tools": [
+          "diagnose"
+        ],
+        "params": {
+          "mode": "clusters"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: cannot determine configured model; say e.g. '用 g330 ...'"
+    }
+  ]
+}

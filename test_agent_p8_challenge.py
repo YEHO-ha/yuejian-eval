@@ -1,6 +1,9 @@
+import contextlib
 import hashlib
+import io
 import json
 import os
+import tempfile
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -44,6 +47,21 @@ class P8ChallengeIsolationTest(unittest.TestCase):
             with open(name, encoding="utf-8") as fh:
                 text = fh.read()
             self.assertNotIn("P8_CHALLENGE_100", text, name)
+
+    def test_category_filter_is_real_and_bounded(self):
+        from agent.benchmarks.run_p8_bench import main
+        with tempfile.TemporaryDirectory() as tmp:
+            out = os.path.join(tmp, "subset.json")
+            with contextlib.redirect_stdout(io.StringIO()):
+                rc = main(["--planner", "rule", "--categories",
+                           "D_combinations,J_complex_diagnosis", "--limit", "12",
+                           "--out", out])
+            self.assertEqual(rc, 0)
+            with open(out, encoding="utf-8") as fh:
+                data = json.load(fh)
+            self.assertEqual(data["n_tasks"], 12)
+            self.assertEqual({r["category"] for r in data["rows"]},
+                             {"D_combinations", "J_complex_diagnosis"})
 
 
 if __name__ == "__main__":

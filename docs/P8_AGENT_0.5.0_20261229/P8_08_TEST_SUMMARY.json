@@ -2,7 +2,7 @@
   "schema": "yuejian.p8.test_run.v1",
   "command": "python -m unittest discover -s . -p 'test_*.py'",
   "result": "OK (skipped=1)",
-  "tests": 1287,
-  "seconds": 52.412,
+  "tests": 1288,
+  "seconds": 52.409,
   "note": "单元/集成回归证据，不等于产品完成或人工验收；P8-08 真实安装和五项流程见 P8_ACCEPTANCE_MATRIX.json。"
 }

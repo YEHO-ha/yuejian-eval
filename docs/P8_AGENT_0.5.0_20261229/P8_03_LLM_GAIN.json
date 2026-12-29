@@ -1,0 +1,120 @@
+{
+  "schema": "yuejian.p8.llm_gain.v1",
+  "challenge_sha256": "08ffa3332f969d92829fa2e56c5fd076126d3c51cf6e2c34efa20105d3d8404f",
+  "simple_30": {
+    "rule": {
+      "n": 30,
+      "plan_tasks": 30,
+      "plan_correct": 21,
+      "plan_correct_rate": 0.7,
+      "end_to_end_correct": 21,
+      "end_to_end_rate": 0.7,
+      "mean_latency_s": 0.0003
+    },
+    "qwen35-4b": {
+      "n": 30,
+      "plan_tasks": 30,
+      "plan_correct": 20,
+      "plan_correct_rate": 0.6667,
+      "end_to_end_correct": 20,
+      "end_to_end_rate": 0.6667,
+      "mean_latency_s": 34.7295
+    },
+    "qwen3-8b": {
+      "n": 30,
+      "plan_tasks": 30,
+      "plan_correct": 17,
+      "plan_correct_rate": 0.5667,
+      "end_to_end_correct": 17,
+      "end_to_end_rate": 0.5667,
+      "mean_latency_s": 23.2146
+    },
+    "auto": {
+      "n": 30,
+      "plan_tasks": 30,
+      "plan_correct": 21,
+      "plan_correct_rate": 0.7,
+      "end_to_end_correct": 21,
+      "end_to_end_rate": 0.7,
+      "mean_latency_s": 0.0013
+    }
+  },
+  "complex_30": {
+    "rule": {
+      "n": 30,
+      "plan_tasks": 29,
+      "plan_correct": 0,
+      "plan_correct_rate": 0.0,
+      "end_to_end_correct": 1,
+      "end_to_end_rate": 0.0333,
+      "mean_latency_s": 0.0001
+    },
+    "qwen35-4b": {
+      "n": 30,
+      "plan_tasks": 29,
+      "plan_correct": 6,
+      "plan_correct_rate": 0.2069,
+      "end_to_end_correct": 6,
+      "end_to_end_rate": 0.2,
+      "mean_latency_s": 28.7335
+    },
+    "qwen3-8b": {
+      "n": 30,
+      "plan_tasks": 29,
+      "plan_correct": 6,
+      "plan_correct_rate": 0.2069,
+      "end_to_end_correct": 6,
+      "end_to_end_rate": 0.2,
+      "mean_latency_s": 18.1086
+    },
+    "auto": {
+      "n": 30,
+      "plan_tasks": 29,
+      "plan_correct": 6,
+      "plan_correct_rate": 0.2069,
+      "end_to_end_correct": 6,
+      "end_to_end_rate": 0.2,
+      "mean_latency_s": 23.3551
+    }
+  },
+  "combined_60": {
+    "rule": {
+      "n": 60,
+      "plan_tasks": 59,
+      "plan_correct": 21,
+      "plan_correct_rate": 0.3559,
+      "end_to_end_correct": 22,
+      "end_to_end_rate": 0.3667,
+      "mean_latency_s": 0.0002
+    },
+    "qwen35-4b": {
+      "n": 60,
+      "plan_tasks": 59,
+      "plan_correct": 26,
+      "plan_correct_rate": 0.4407,
+      "end_to_end_correct": 26,
+      "end_to_end_rate": 0.4333,
+      "mean_latency_s": 31.7315
+    },
+    "qwen3-8b": {
+      "n": 60,
+      "plan_tasks": 59,
+      "plan_correct": 23,
+      "plan_correct_rate": 0.3898,
+      "end_to_end_correct": 23,
+      "end_to_end_rate": 0.3833,
+      "mean_latency_s": 20.6616
+    },
+    "auto": {
+      "n": 60,
+      "plan_tasks": 59,
+      "plan_correct": 27,
+      "plan_correct_rate": 0.4576,
+      "end_to_end_correct": 27,
+      "end_to_end_rate": 0.45,
+      "mean_latency_s": 11.6782
+    }
+  },
+  "finding": "计划正确（plan tasks）：简单子集 rule 21/30(.700), 4B 20/30(.667), 8B 17/30(.567), auto 21/30(.700)；复杂子集 rule 0/29(.000), 4B 6/29(.207), 8B 6/29(.207), auto 6/29(.207)。LLM 只在复杂子集有真实计划增益(+20.7pp vs rule)，在简单子集反而低于 rule；auto 简单走 rule、复杂走 LLM，端到端合计 27/60(45.0%) 高于 rule 22/60(36.7%)、4B 26/60(43.3%)、8B 23/60(38.3%)，平均规划延迟 11.68s vs 纯4B 31.73s/纯8B 20.66s。",
+  "note": "全部为同一 30+30 挑战任务的实际规划调用；执行模型不在本表，不把 planning 当端到端质量；clarify 行为计入 end_to_end 而非 plan_correct。"
+}

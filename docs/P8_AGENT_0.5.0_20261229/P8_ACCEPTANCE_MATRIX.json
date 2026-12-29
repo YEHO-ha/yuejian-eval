@@ -4,6 +4,12 @@
   "package": {"name": "yuejian-eval", "version": "0.6.0rc2", "agent_version": "0.5.0"},
   "flows": [
     {
+      "id": "llm_gain_hybrid_routing",
+      "status": "PASS",
+      "evidence": ["P8_03_LLM_GAIN.json", "P8_CHALLENGE_RESULT_RULE_COMPLEX30.json", "P8_CHALLENGE_RESULT_4B_COMPLEX30.json", "P8_CHALLENGE_RESULT_8B_COMPLEX30.json", "P8_CHALLENGE_RESULT_AUTO_COMPLEX30.json"],
+      "note": "同一挑战集 30+30 真实规划：简单 A/B 30 条 rule 21/30 高于 4B 20/30、8B 17/30；复杂 D/J/H/I 30 条 rule 0/29、4B/8B/auto 均 6/29（+20.7pp）；auto 合计 27/60(45.0%) 高于 rule 22/60(36.7%)，平均规划延迟 11.68s vs 纯4B 31.73s/纯8B 20.66s。结论是混合增益，不是 LLM 全面胜出。"
+    },
+    {
       "id": "general_classification_eval_compare",
       "status": "PASS",
       "evidence": ["P8_08_COMPARE_ACTUAL.json", "P8_02_EXECUTIONS_30.json", "test_agent_p8_modes.py"],
@@ -47,6 +53,7 @@
     "1262/1287 单测只作回归，不当作产品完成的证明；产品验收看本矩阵的真实执行与安装。",
     "30 条执行任务中 20 完成、10 失败（7 compare 参数不完整 preflight 拒绝 + 3 relation_eval 执行失败），失败保留真实原因。",
     "RAGTruth relation_eval 不静默改金标；span F1 低是真实测量，不是能力宣传。",
+    "LLM 不是全局胜出：简单子集 rule 21/30 高于 4B 20/30、8B 17/30；真实增益集中在复杂子集（+20.7pp），auto 通过规则/LLM 分工获得 27/60=45% 和约 11.68s 平均规划延迟。",
     "兼容 API 未授权保持 BLOCKED；人工试用无参与者保持 BLOCKED。"
   ]
 }

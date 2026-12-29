@@ -148,10 +148,18 @@ def main(argv=None):
     ap.add_argument("--execute", action="store_true")
     ap.add_argument("--execute-limit", type=int, default=0, help="attempt at most N execute-marked tasks")
     ap.add_argument("--limit", type=int, default=0, help="plan at most N challenge tasks (0 = all)")
+    ap.add_argument("--categories", help="comma-separated category filter, e.g. D_combinations,J_complex_diagnosis")
+    ap.add_argument("--ids", help="comma-separated task ids, selected after category filtering")
     ap.add_argument("--run-root")
     ap.add_argument("--out")
     args = ap.parse_args(argv)
     tasks = _load_tasks()
+    if args.categories:
+        wanted = {x.strip() for x in args.categories.split(",") if x.strip()}
+        tasks = [t for t in tasks if t.get("category") in wanted]
+    if args.ids:
+        wanted_ids = {x.strip() for x in args.ids.split(",") if x.strip()}
+        tasks = [t for t in tasks if t.get("id") in wanted_ids]
     if args.limit:
         tasks = tasks[: int(args.limit)]
     planner_alias = {"qwen35-4b": "llm", "qwen3-8b": "llm"}.get(args.planner, args.planner)
