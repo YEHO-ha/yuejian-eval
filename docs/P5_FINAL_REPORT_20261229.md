@@ -12,7 +12,7 @@
 |---|---|
 | 代码仓 | `YEHO-ha/yuejian-eval`（私有） |
 | 分支 | `feature/evaluation-agent-0.3.0` |
-| HEAD | `2910357d92658c4a40be248dedfc435175f8e4f5` |
+| HEAD | 以远端分支最新提交为准；P5 证据提交 `2910357d92658c4a40be248dedfc435175f8e4f5`（本报告随最终文档提交更新） |
 | P1 | `f516836` LLM planner transport（真实后端 BLOCKED） |
 | P2 | `b5475f3` 通用 evaluation + RAGTruth 真实数据 |
 | P3 | `994cc81` 可追溯研究诊断 |
