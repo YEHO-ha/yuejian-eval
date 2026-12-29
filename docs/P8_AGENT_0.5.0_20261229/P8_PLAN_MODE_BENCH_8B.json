@@ -1,0 +1,45 @@
+{
+  "schema": "yuejian.p8.plan_mode_bench.v1",
+  "text": "用 g25 在 smoke12 上做三态评测并给出报告",
+  "repeats": 3,
+  "rows": [
+    {
+      "mode": "local_llm",
+      "status": {
+        "available": true,
+        "verified": false,
+        "kind": "llm",
+        "status": "configured",
+        "reason": "endpoint configured and authorized; a real call is required before claiming LLM results",
+        "transport": "openai_compatible",
+        "endpoint": "http://127.0.0.1:18081/v1/chat/completions",
+        "mode": "local_llm"
+      },
+      "cold_ms": 39921.7,
+      "warm_ms": [
+        52007.9,
+        40969.6
+      ],
+      "p50_ms": 40969.6,
+      "p95_ms": 52007.9,
+      "success": 3,
+      "calls": 3,
+      "errors": [],
+      "sample_plan": {
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "planner": {
+          "kind": "llm",
+          "status": "llm_verified",
+          "llm_verified": true,
+          "reason": "actual configured LLM call completed; output validated against the plan schema",
+          "transport": "openai_compatible"
+        }
+      }
+    }
+  ]
+}

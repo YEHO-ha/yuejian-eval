@@ -1,0 +1,93 @@
+{
+  "branch": "feature/evaluation-agent-0.5.0",
+  "base_commit": "184b351",
+  "p7_archive_remote_head": "d45b64658f67d03eea279b75014b5cbc736d3175",
+  "frozen_engine_sha256": {
+    "yuejian_eval.py": "175c88a9d9526aa8e7544735692742bba2d6e3c378c639fa357fd49825780f09",
+    "backends.py": "9608ff67a4e1f3c928e1a1779a40523e31382d4acdf56436e3d263b523988b6c",
+    "span_backend.py": "70ddf7877b8a679b79001f05b432520d6af9eec68bcd3841b3929aa41285b28c"
+  },
+  "previous_full_tests": "1262 tests OK (skipped=1)",
+  "p7_original_files": {
+    "snapshot": "P7_AGENT_0.4.0_20261229",
+    "purpose": "immutable baseline before P8 repair; do not edit",
+    "files": [
+      {
+        "name": "P6_VERIFICATION_20261229.json",
+        "bytes": 11856,
+        "sha256": "832396929728d50de7f9b5ade93aacbc1976fba4d78e75afc0210d1975ea0894"
+      },
+      {
+        "name": "P6_VERIFICATION_20261229.md",
+        "bytes": 7642,
+        "sha256": "6a65802500b469f6bb86b8b6fec7882631b967e3f1b3d93bcdae035bacbf8d98"
+      },
+      {
+        "name": "P7_BENCHMARK.json",
+        "bytes": 7368,
+        "sha256": "44f73eac5f36350c1db46421e9434e79e8f55759de9cbee9cd4c14c5c3b890f8"
+      },
+      {
+        "name": "P7_BENCHMARK.md",
+        "bytes": 1817,
+        "sha256": "169ed18375df1a6a083a5d8c63599518393f846ec1a6e4066405a3064a901987"
+      },
+      {
+        "name": "P7_DIAGNOSTICS.md",
+        "bytes": 1831,
+        "sha256": "e87ec69ad89cc77d8b6e83408ad0188d0bd6b15d7fafd63aaed2617e153361fd"
+      },
+      {
+        "name": "P7_EXECUTION_4B.json",
+        "bytes": 43119,
+        "sha256": "f30b7e4534c53c971eff9f06a4e6623f8f1844ba0cec2fa820abed4e4bab3490"
+      },
+      {
+        "name": "P7_GRAPH_FAILURE.md",
+        "bytes": 1630,
+        "sha256": "10e6a04bca357ee6c471c5518a5679bb10afea56466cae930c3cc37bf7c88885"
+      },
+      {
+        "name": "P7_MEMORY_REPLAN.md",
+        "bytes": 2686,
+        "sha256": "5a869959da329126f0a113f3604175433be27e5d1bde1c0bc213b62a664ffaa6"
+      },
+      {
+        "name": "P7_PUSH_RECEIPT.md",
+        "bytes": 1297,
+        "sha256": "09bb2f07de8e343d48c580a98503c2dbea5f4aab3ce00acea7ebc759337dfd6c"
+      },
+      {
+        "name": "P7_QWEN4B_RESULT.json",
+        "bytes": 218081,
+        "sha256": "a2f603d2042a89719fe692228efbc3068cf34713d5bdef106636a6faaecb538a"
+      },
+      {
+        "name": "P7_QWEN8B_RESULT.json",
+        "bytes": 219486,
+        "sha256": "318959b417b19a5b4aacd5779ad4454ebcc069a4186c03dc16da9d378a43b928"
+      },
+      {
+        "name": "P7_RULE_RESULT.json",
+        "bytes": 223848,
+        "sha256": "09ffaaefc21fa1e61dc3a008a784c9dd816c23848697e9aba91802572c5abb70"
+      },
+      {
+        "name": "P7_TASKS_120.md",
+        "bytes": 1735,
+        "sha256": "08a1b0bc2f370e4185c4fb1a4309f330ea994a23f1e1103c3b77f7906e05a246"
+      },
+      {
+        "name": "P7_TOOL_REGISTRY.md",
+        "bytes": 1666,
+        "sha256": "2742a6a3742a13ea7b0a7c7a12eed024b17467a181a4a86473df6f81a044417c"
+      },
+      {
+        "name": "REPORT.md",
+        "bytes": 6577,
+        "sha256": "5edaa39eb8432b9e06a52a1cedb1e4f971628e3161a9d1edf952829d23705180"
+      }
+    ],
+    "n_files": 15
+  }
+}

@@ -27,7 +27,7 @@ class AgentSecurityTest(unittest.TestCase):
         with open(os.path.join(self.model, "model.safetensors"), "wb") as fh:
             fh.write(b"weight")
         with open(self.data, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write('{"id":"1"}\n')
+            fh.write('{"id":"1","claim":"c","evidence":"e","gold":"supports"}\n')
         self.cfg = {
             "models": {"m1": {
                 "path": self.model, "task": "relation_eval", "family": "m1",

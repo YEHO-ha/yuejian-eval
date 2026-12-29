@@ -12,14 +12,20 @@ def _pyproject_version():
 
 
 class VersionExportTest(unittest.TestCase):
-    def test_module_versions_exported_and_match_pyproject(self):
+    def test_engine_modules_keep_frozen_version(self):
+        # P8: the frozen evaluation engine must keep byte-identical RC7-R2.1.1
+        # files; the package/Agent version may advance independently.
         import yuejian_eval
         import local_backend
         import span_backend
-        v = _pyproject_version()
-        self.assertEqual(yuejian_eval.__version__, v)
-        self.assertEqual(local_backend.__version__, v)
-        self.assertEqual(span_backend.__version__, v)
+        self.assertEqual(yuejian_eval.__version__, "0.6.0rc1")
+        self.assertEqual(local_backend.__version__, "0.6.0rc1")
+        self.assertEqual(span_backend.__version__, "0.6.0rc1")
+
+    def test_package_and_agent_versions_match_docs(self):
+        import agent
+        self.assertEqual(_pyproject_version(), "0.6.0rc2")
+        self.assertEqual(agent.__version__, "0.5.0")
 
     def test_version_is_semver(self):
         import yuejian_eval
@@ -32,7 +38,7 @@ class VersionExportTest(unittest.TestCase):
                              capture_output=True, text=True)
         self.assertEqual(out.returncode, 0, out.stderr)
         self.assertIn("yuejian-eval", out.stdout)
-        self.assertIn(_pyproject_version(), out.stdout)
+        self.assertIn("0.6.0rc1", out.stdout)
 
 
 if __name__ == "__main__":

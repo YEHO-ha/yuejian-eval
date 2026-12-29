@@ -1,0 +1,100 @@
+[
+  {
+    "planner": "rule",
+    "id": "P8C01",
+    "task": "relation_eval",
+    "status": "completed",
+    "error": null
+  },
+  {
+    "planner": "rule",
+    "id": "P8C02",
+    "task": "relation_eval",
+    "status": "completed",
+    "error": null
+  },
+  {
+    "planner": "rule",
+    "id": "P8C03",
+    "task": "relation_eval",
+    "status": "failed",
+    "error": "evaluation failed after 1 attempt(s)"
+  },
+  {
+    "planner": "rule",
+    "id": "P8C04",
+    "task": "compare",
+    "status": "failed",
+    "error": "preflight: compare needs at least two models"
+  },
+  {
+    "planner": "rule",
+    "id": "P8D01",
+    "task": "compare",
+    "status": "failed",
+    "error": "preflight: compare needs at least two models"
+  },
+  {
+    "planner": "rule",
+    "id": "P8D02",
+    "task": "compare",
+    "status": "failed",
+    "error": "preflight: compare needs at least two models"
+  },
+  {
+    "planner": "rule",
+    "id": "P8D03",
+    "task": "compare",
+    "status": "failed",
+    "error": "preflight: compare needs at least two models"
+  },
+  {
+    "planner": "rule",
+    "id": "P8D04",
+    "task": "compare",
+    "status": "failed",
+    "error": "preflight: compare needs at least two models"
+  },
+  {
+    "planner": "rule",
+    "id": "P8E01",
+    "task": "relation_eval",
+    "status": "completed",
+    "error": null
+  },
+  {
+    "planner": "rule",
+    "id": "P8E02",
+    "task": "relation_eval",
+    "status": "completed",
+    "error": null
+  },
+  {
+    "planner": "rule",
+    "id": "P8H01",
+    "task": "relation_eval",
+    "status": "completed",
+    "error": null
+  },
+  {
+    "planner": "rule",
+    "id": "P8H02",
+    "task": "relation_eval",
+    "status": "completed",
+    "error": null
+  },
+  {
+    "planner": "rule",
+    "id": "P8I01",
+    "task": "relation_eval",
+    "status": "completed",
+    "error": null
+  },
+  {
+    "planner": "rule",
+    "id": "P8I02",
+    "task": "relation_eval",
+    "status": "completed",
+    "error": null
+  }
+]

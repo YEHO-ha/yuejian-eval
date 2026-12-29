@@ -1,0 +1,60 @@
+{
+  "relation_eval:ragtruth50": {
+    "ok": false,
+    "message": "数据集与任务不兼容：ragtruth50。RAGTruth schema (text/context/gold/gold_spans) has no relation claim/evidence pair; use data_quality or span_eval; do not map gold silently。可选任务：span_eval, data_quality",
+    "details": {
+      "code": "dataset_task_incompatible",
+      "task": "relation_eval",
+      "dataset": "ragtruth50",
+      "fields": [
+        "id",
+        "source_id",
+        "text",
+        "context",
+        "gold",
+        "gold_spans",
+        "task_type",
+        "model"
+      ],
+      "mapping_confidence": "high",
+      "suggested_tasks": [
+        "span_eval",
+        "data_quality"
+      ],
+      "reason": "RAGTruth schema (text/context/gold/gold_spans) has no relation claim/evidence pair; use data_quality or span_eval; do not map gold silently"
+    }
+  },
+  "span_eval:ragtruth50": {
+    "ok": true,
+    "result": {
+      "ok": true,
+      "task": "span_eval",
+      "dataset": "/tmp/yj_soft/evalgen/ragtruth50.jsonl",
+      "mapping": {
+        "id": "id",
+        "evidence": "context",
+        "answer": "text",
+        "gold": "gold",
+        "gold_spans": "gold_spans"
+      },
+      "mapping_confidence": "high"
+    }
+  },
+  "relation_eval:smoke12": {
+    "ok": true,
+    "result": {
+      "ok": true,
+      "task": "relation_eval",
+      "dataset": "/tmp/yj_soft/evalgen/candidate_smoke12.jsonl",
+      "mapping": {
+        "id": "id",
+        "claim": "answer",
+        "evidence": "evidence",
+        "answer": "answer",
+        "lang": "lang",
+        "gold": "reference.relation"
+      },
+      "mapping_confidence": "high"
+    }
+  }
+}

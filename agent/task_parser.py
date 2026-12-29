@@ -69,10 +69,10 @@ def _extract_output(text):
     return m.group(1) if m else "agent_runs"
 
 
-def parse_task(text):
+def parse_task(text, cfg=None):
     if not isinstance(text, str) or not text.strip():
         raise AgentError("empty task description")
-    cfg = load_config()
+    cfg = cfg or load_config()
     task = _target_task(text)
     model_ref = _extract_model(text, cfg)
     dataset = _extract_dataset(text, cfg)

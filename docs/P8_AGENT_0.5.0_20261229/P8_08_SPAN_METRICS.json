@@ -1,0 +1,34 @@
+{
+  "title": "YUEJIAN Span Eval report",
+  "metrics": {
+    "n_rows": 20,
+    "gold_unknown": 0,
+    "unknown": 0,
+    "failed": 0,
+    "partial": 0,
+    "char_tp": 6,
+    "char_fp": 48,
+    "char_fn": 33,
+    "precision": 0.1111,
+    "recall": 0.1538,
+    "f1": 0.129,
+    "clean_rows": 5,
+    "clean_scored": 5,
+    "clean_false_alarm_rows": 2,
+    "clean_false_alarm_rate": 0.4,
+    "per_source": {
+      "na": {
+        "n": 20,
+        "gold_chars": 39,
+        "pred_chars": 54,
+        "precision": 0.1111,
+        "recall": 0.1538,
+        "f1": 0.129,
+        "clean_rows": 5,
+        "clean_scored": 5,
+        "clean_false_alarm_rows": 2,
+        "gold_unknown": 0
+      }
+    }
+  }
+}

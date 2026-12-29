@@ -1,0 +1,10 @@
+{
+  "schema": "yuejian.p8.linux_install.v1",
+  "wheel": "yuejian_eval-0.6.0rc2-py3-none-any.whl",
+  "pip_rc": 0,
+  "import_rc": 0,
+  "versions": "0.5.0 0.6.0rc1 0.6.0rc1",
+  "cli_version": "yuejian-agent 0.5.0",
+  "studio_help_rc": 0,
+  "note": "/usr/bin/python3 pip --target 无依赖安装；仅验证导入/CLI/Studio help，不代表真实模型执行。"
+}

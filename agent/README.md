@@ -1,6 +1,8 @@
-# Evaluation Agent
+# Evaluation Agent 0.5.0
 
 独立于冻结评测引擎的受控 Agent。它只调用现有 CLI/JSON 契约，不修改 `yuejian_eval.py`、`backends.py`、`span_backend.py`。
+
+0.5.0 新增：`auto` / `rule` / `local_llm` / `compatible_api` 四种规划模式；数据集能力描述与执行前兼容性闸门；项目隔离实验记忆；统一 Studio 12 页面；P8 独立挑战集和科研诊断。兼容 API 模式必须显式授权，否则保持 BLOCKED；所有指标只来自真实执行，缺少数据时显示 BLOCKED/不可计算。
 
 ## 本地配置（不进 Git）
 
@@ -28,6 +30,21 @@ python -m agent.cli run --spec spec.json --run-dir <runs_root>/g330_240
 
 # 确认后执行；run-dir 必须位于配置的 runs_root 下且不能覆盖已有目录
 python -m agent.cli run --spec spec.json --run-dir <runs_root>/g330_240 --confirm
+
+# 四规划模式（auto / rule / local_llm / compatible_api）
+python -m agent.cli planner --planner auto
+python -m agent.cli plan "用 g330 在 dev2 上做三态评测" --planner local_llm
+
+# 数据集能力描述 / 可用模型
+python -m agent.cli dataset-profile dev2
+python -m agent.cli models-config --task relation_eval
+
+# 项目隔离实验记忆
+python -m agent.cli memory v2-search --project my_proj --q g330
+python -m agent.cli memory v2-note --project my_proj --record-id <id> --text "复核过"
+
+# 统一 Studio（仅 127.0.0.1；普通用户无需手写 JSON）
+python -m agent.studio_server --port 8877
 
 # 完整闭环：preflight -> eval -> diagnose -> report -> acceptance -> next
 python -m agent.cli pipeline --spec spec.json --run-dir <runs_root>/pipeline_g330 --confirm

@@ -18,7 +18,9 @@ from .experiment_memory import (load_records, memory_path, query_records,
 from .generic_eval import run_task as run_generic_task
 from .research_diagnose import (compare_models, error_by_category, false_alarm_audit,
                                 false_alarm_miss_audit, fpr_operating_points, load_jsonl,
-                                protocol_audit, span_boundary_audit)
+                                protocol_audit, span_boundary_audit,
+                                cross_language_delta, evidence_sufficiency_audit,
+                                paired_net_repair, error_clusters, contamination_audit)
 from .safety import assert_metric_schema, safety_manifest
 from .model_registry import list_models
 from .orchestrator import load_state, request_control, run_pipeline
@@ -47,17 +49,26 @@ def _dump(obj, path=None):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="YueJian Evaluation Agent workbench")
-    sub = ap.add_subparsers(dest="cmd", required=True)
+    ap.add_argument("--version", action="version", version="yuejian-agent 0.5.0")
+    sub = ap.add_subparsers(dest="cmd", required=False)
 
     sub.add_parser("models", help="list allow-listed models")
+
+    dp = sub.add_parser("dataset-profile", help="describe dataset fields and task compatibility")
+    dp.add_argument("dataset", help="configured alias or local JSONL/JSON/CSV path")
+    dp.add_argument("--out")
+
+    md = sub.add_parser("models-config", help="show compatible models for a task")
+    md.add_argument("--task", default="relation_eval")
+    md.add_argument("--out")
 
     p = sub.add_parser("plan", help="natural language -> TaskSpec")
     p.add_argument("text")
     p.add_argument("--out")
-    p.add_argument("--planner", choices=("auto", "rule", "llm"), default="auto")
+    p.add_argument("--planner", choices=("auto", "rule", "llm", "local_llm", "compatible_api"), default="auto")
 
     p = sub.add_parser("planner", help="show planner backend status (LLM is not claimed unless verified)")
-    p.add_argument("--planner", choices=("auto", "rule", "llm"), default="auto")
+    p.add_argument("--planner", choices=("auto", "rule", "llm", "local_llm", "compatible_api"), default="auto")
 
     p = sub.add_parser("memory", help="append-only experiment memory over real run artifacts")
     ms = p.add_subparsers(dest="memory_cmd", required=True)
@@ -77,6 +88,26 @@ def main(argv=None):
     ma = ms.add_parser("advice", help="deterministic research suggestions from real records")
     ma.add_argument("--model")
     ma.add_argument("--out")
+    mv = ms.add_parser("v2-search", help="project-isolated v2 memory search")
+    mv.add_argument("--project", required=True)
+    mv.add_argument("--q")
+    mv.add_argument("--task")
+    mv.add_argument("--model")
+    mv.add_argument("--dataset")
+    mv.add_argument("--status")
+    mv.add_argument("--tag", action="append", default=[])
+    mv.add_argument("--limit", type=int, default=50)
+    mv.add_argument("--out")
+    mn = ms.add_parser("v2-note", help="append a note to a v2 memory record")
+    mn.add_argument("--project", required=True)
+    mn.add_argument("--record-id", required=True)
+    mn.add_argument("--text", required=True)
+    mr = ms.add_parser("v2-resume", help="show a safe resume draft from a v2 record")
+    mr.add_argument("--project", required=True)
+    mr.add_argument("--record-id", required=True)
+    me = ms.add_parser("v2-export", help="export project v2 memory")
+    me.add_argument("--project", required=True)
+    me.add_argument("--out", required=True)
 
     p = sub.add_parser("plan-multi", help="plan multiple configured models over one dataset")
     p.add_argument("text")
@@ -143,10 +174,14 @@ def main(argv=None):
 
     p = sub.add_parser("research-diagnose", help="traceable paired/protocol/false-alarm/FPR diagnostics")
     p.add_argument("--mode", choices=("paired", "protocol", "false-alarm", "fpr", "category",
-                                      "false-alarm-miss", "span-boundary"), required=True)
+                                      "false-alarm-miss", "span-boundary", "cross-language",
+                                      "evidence-sufficiency", "paired-net", "error-clusters",
+                                      "contamination"), required=True)
     p.add_argument("--models", action="append", default=[], help="name=path.jsonl for paired mode")
     p.add_argument("--config", help="JSON mapping of model->config for protocol mode")
     p.add_argument("--rows", help="JSONL rows for false-alarm, category, or boundary mode")
+    p.add_argument("--eval", action="append", default=[], help="eval JSONL for contamination mode")
+    p.add_argument("--train", help="train JSONL for contamination mode")
     p.add_argument("--category-key", help="row field used to group category mode")
     p.add_argument("--out", required=True)
 
@@ -165,9 +200,25 @@ def main(argv=None):
     tp.add_argument("--out", required=True)
 
     a = ap.parse_args(argv)
+    if not a.cmd:
+        ap.print_help()
+        return 0
     try:
         if a.cmd == "models":
             _dump(list_models())
+            return 0
+        if a.cmd == "models-config":
+            cfg = load_config()
+            out = [{"alias": k, "task": v.get("task"), "family": v.get("family"),
+                    "authorized": bool((v.get("authorization") or {}).get("approved"))}
+                   for k, v in sorted((cfg.get("models") or {}).items())
+                   if not a.task or v.get("task") in (None, a.task)]
+            _dump(out, a.out)
+            return 0
+        if a.cmd == "dataset-profile":
+            from .dataset_profile import profile_dataset
+            cfg = load_config()
+            _dump(profile_dataset(a.dataset, cfg), a.out)
             return 0
         if a.cmd == "plan":
             spec = plan_task(a.text, planner=a.planner)
@@ -181,6 +232,23 @@ def main(argv=None):
             return 0
         if a.cmd == "memory":
             cfg = load_config()
+            if a.memory_cmd.startswith("v2-"):
+                from .memory_store import MemoryStore
+                store = MemoryStore(cfg.get("runs_root"), a.project)
+                if a.memory_cmd == "v2-search":
+                    records = store.search(keyword=a.q, task=a.task, model=a.model,
+                                           dataset=a.dataset, status=a.status,
+                                           tags=a.tag, limit=a.limit)
+                    _dump({"project": store.project, "memory": store.path,
+                           "n": len(records), "records": records}, a.out)
+                elif a.memory_cmd == "v2-note":
+                    store.add_note(a.record_id, a.text)
+                    _dump({"ok": True, "record_id": a.record_id})
+                elif a.memory_cmd == "v2-resume":
+                    _dump(store.resume_plan(a.record_id))
+                else:
+                    _dump(store.export(a.out), a.out)
+                return 0
             records = load_records(memory_path(cfg.get("runs_root")))
             if a.memory_cmd == "list":
                 rows = query_records(records, task=a.task, model=a.model, dataset=a.dataset,
@@ -290,6 +358,24 @@ def main(argv=None):
                 result = false_alarm_miss_audit(load_jsonl(a.rows))
             elif a.mode == "span-boundary":
                 result = span_boundary_audit(load_jsonl(a.rows))
+            elif a.mode == "cross-language":
+                result = cross_language_delta(load_jsonl(a.rows))
+            elif a.mode == "evidence-sufficiency":
+                result = evidence_sufficiency_audit(load_jsonl(a.rows))
+            elif a.mode == "paired-net":
+                model_rows = {}
+                for item in a.models:
+                    if "=" not in item:
+                        raise AgentError("--models must be name=path.jsonl")
+                    name, path = item.split("=", 1)
+                    model_rows[name] = load_jsonl(path)
+                result = paired_net_repair(model_rows)
+            elif a.mode == "error-clusters":
+                result = error_clusters(load_jsonl(a.rows))
+            elif a.mode == "contamination":
+                if not a.train or not a.eval:
+                    raise AgentError("contamination requires --train and at least one --eval")
+                result = contamination_audit(a.train, a.eval)
             else:
                 result = fpr_operating_points(load_jsonl(a.rows))
             _dump(result, a.out)

@@ -1,0 +1,397 @@
+{
+  "project": "p8_challenge",
+  "memory": "/tmp/yj_soft/agent050_p8/runs/_memory/projects/p8_challenge/events.jsonl",
+  "n": 5,
+  "records": [
+    {
+      "acceptance_ok": true,
+      "artifacts": {
+        "acceptance": "/tmp/yj_soft/agent050_p8/runs/SAVED_q4b_4b_P8B05/acceptance.json",
+        "diagnosis": "/tmp/yj_soft/agent050_p8/runs/SAVED_q4b_4b_P8B05/diagnosis.json",
+        "eval_dir": "/tmp/yj_soft/agent050_p8/runs/SAVED_q4b_4b_P8B05/eval",
+        "eval_run_json": "/tmp/yj_soft/agent050_p8/runs/SAVED_q4b_4b_P8B05/eval/run.json",
+        "report": "/tmp/yj_soft/agent050_p8/runs/SAVED_q4b_4b_P8B05/agent_report.md"
+      },
+      "dataset": "/tmp/yj_soft/evalgen/candidate_smoke12.jsonl",
+      "diagnosis": {
+        "dominant_error": {
+          "count": 3,
+          "gold": "supports",
+          "predicted_as": "insufficient",
+          "share_of_errors": 0.6
+        },
+        "n_errors": 5,
+        "supports_errors": 5
+      },
+      "duration_s": 17.0,
+      "engine_sha": {
+        "backends.py": "9608ff67a4e1f3c928e1a1779a40523e31382d4acdf56436e3d263b523988b6c",
+        "span_backend.py": "70ddf7877b8a679b79001f05b432520d6af9eec68bcd3841b3929aa41285b28c",
+        "yuejian_eval.py": "175c88a9d9526aa8e7544735692742bba2d6e3c378c639fa357fd49825780f09"
+      },
+      "failed_steps": [],
+      "finished_at": "2026-12-30T00:50:33",
+      "labels": [
+        "supports",
+        "refutes",
+        "insufficient"
+      ],
+      "max_length": 384,
+      "metrics": {
+        "coverage": 1.0,
+        "per_class": {
+          "insufficient": {
+            "f1": 0.0,
+            "precision": 0.0
+          },
+          "refutes": {
+            "f1": 0.0,
+            "precision": 0.0
+          },
+          "supports": {
+            "f1": 0.7368421052631579,
+            "precision": 1.0,
+            "recall": 0.5833333333333334
+          }
+        }
+      },
+      "model_id": "g25",
+      "model_path": "/data/audio/yehaochuan/v84work/g25s4500_s17",
+      "next": {
+        "actions": [
+          "report",
+          "supports_error_slice"
+        ],
+        "decision": "continue_diagnosis",
+        "reason": "运行成功；先诊断错误切片，再决定是否投入数据/训练。"
+      },
+      "pipeline_id": "20261230-005016-5e7f9ff5",
+      "planner": null,
+      "project": "p8_challenge",
+      "record_id": "20261230-005016-5e7f9ff5-r1",
+      "recorded_at": "2026-12-30T00:50:33",
+      "revision": 1,
+      "run_dir": "/tmp/yj_soft/agent050_p8/runs/SAVED_q4b_4b_P8B05",
+      "run_id": "20261230-005033-6b2aa322",
+      "schema": "yuejian-agent-experiment/v2",
+      "started_at": "2026-12-30T00:50:16",
+      "status": "completed",
+      "supersedes": null,
+      "tags": [],
+      "task": "relation_eval",
+      "notes": []
+    },
+    {
+      "acceptance_ok": true,
+      "artifacts": {
+        "acceptance": "/tmp/yj_soft/agent050_p8/runs/SAVED_rule_P8C01/acceptance.json",
+        "diagnosis": "/tmp/yj_soft/agent050_p8/runs/SAVED_rule_P8C01/diagnosis.json",
+        "eval_dir": "/tmp/yj_soft/agent050_p8/runs/SAVED_rule_P8C01/eval",
+        "eval_run_json": "/tmp/yj_soft/agent050_p8/runs/SAVED_rule_P8C01/eval/run.json",
+        "report": "/tmp/yj_soft/agent050_p8/runs/SAVED_rule_P8C01/agent_report.md"
+      },
+      "dataset": "/tmp/yj_soft/evalgen/candidate_smoke12.jsonl",
+      "diagnosis": {
+        "dominant_error": {
+          "count": 3,
+          "gold": "supports",
+          "predicted_as": "insufficient",
+          "share_of_errors": 0.6
+        },
+        "n_errors": 5,
+        "supports_errors": 5
+      },
+      "duration_s": 19.0,
+      "engine_sha": {
+        "backends.py": "9608ff67a4e1f3c928e1a1779a40523e31382d4acdf56436e3d263b523988b6c",
+        "span_backend.py": "70ddf7877b8a679b79001f05b432520d6af9eec68bcd3841b3929aa41285b28c",
+        "yuejian_eval.py": "175c88a9d9526aa8e7544735692742bba2d6e3c378c639fa357fd49825780f09"
+      },
+      "failed_steps": [],
+      "finished_at": "2026-12-30T00:52:07",
+      "labels": [
+        "supports",
+        "refutes",
+        "insufficient"
+      ],
+      "max_length": 384,
+      "metrics": {
+        "coverage": 1.0,
+        "per_class": {
+          "insufficient": {
+            "f1": 0.0,
+            "precision": 0.0
+          },
+          "refutes": {
+            "f1": 0.0,
+            "precision": 0.0
+          },
+          "supports": {
+            "f1": 0.7368421052631579,
+            "precision": 1.0,
+            "recall": 0.5833333333333334
+          }
+        }
+      },
+      "model_id": "g25",
+      "model_path": "/data/audio/yehaochuan/v84work/g25s4500_s17",
+      "next": {
+        "actions": [
+          "report",
+          "supports_error_slice"
+        ],
+        "decision": "continue_diagnosis",
+        "reason": "运行成功；先诊断错误切片，再决定是否投入数据/训练。"
+      },
+      "pipeline_id": "20261230-005148-1f7141e0",
+      "planner": null,
+      "project": "p8_challenge",
+      "record_id": "20261230-005148-1f7141e0-r1",
+      "recorded_at": "2026-12-30T00:52:07",
+      "revision": 1,
+      "run_dir": "/tmp/yj_soft/agent050_p8/runs/SAVED_rule_P8C01",
+      "run_id": "20261230-005207-6b2aa322",
+      "schema": "yuejian-agent-experiment/v2",
+      "started_at": "2026-12-30T00:51:48",
+      "status": "completed",
+      "supersedes": null,
+      "tags": [],
+      "task": "relation_eval",
+      "notes": []
+    },
+    {
+      "acceptance_ok": true,
+      "artifacts": {
+        "acceptance": "/tmp/yj_soft/agent050_p8/runs/SAVED_rule_P8E01/acceptance.json",
+        "diagnosis": "/tmp/yj_soft/agent050_p8/runs/SAVED_rule_P8E01/diagnosis.json",
+        "eval_dir": "/tmp/yj_soft/agent050_p8/runs/SAVED_rule_P8E01/eval",
+        "eval_run_json": "/tmp/yj_soft/agent050_p8/runs/SAVED_rule_P8E01/eval/run.json",
+        "report": "/tmp/yj_soft/agent050_p8/runs/SAVED_rule_P8E01/agent_report.md"
+      },
+      "dataset": "/tmp/yj_soft/evalgen/candidate_smoke12.jsonl",
+      "diagnosis": {
+        "dominant_error": {
+          "count": 3,
+          "gold": "supports",
+          "predicted_as": "insufficient",
+          "share_of_errors": 0.6
+        },
+        "n_errors": 5,
+        "supports_errors": 5
+      },
+      "duration_s": 20.0,
+      "engine_sha": {
+        "backends.py": "9608ff67a4e1f3c928e1a1779a40523e31382d4acdf56436e3d263b523988b6c",
+        "span_backend.py": "70ddf7877b8a679b79001f05b432520d6af9eec68bcd3841b3929aa41285b28c",
+        "yuejian_eval.py": "175c88a9d9526aa8e7544735692742bba2d6e3c378c639fa357fd49825780f09"
+      },
+      "failed_steps": [],
+      "finished_at": "2026-12-30T00:52:54",
+      "labels": [
+        "supports",
+        "refutes",
+        "insufficient"
+      ],
+      "max_length": 384,
+      "metrics": {
+        "coverage": 1.0,
+        "per_class": {
+          "insufficient": {
+            "f1": 0.0,
+            "precision": 0.0
+          },
+          "refutes": {
+            "f1": 0.0,
+            "precision": 0.0
+          },
+          "supports": {
+            "f1": 0.7368421052631579,
+            "precision": 1.0,
+            "recall": 0.5833333333333334
+          }
+        }
+      },
+      "model_id": "g25",
+      "model_path": "/data/audio/yehaochuan/v84work/g25s4500_s17",
+      "next": {
+        "actions": [
+          "report",
+          "supports_error_slice"
+        ],
+        "decision": "continue_diagnosis",
+        "reason": "运行成功；先诊断错误切片，再决定是否投入数据/训练。"
+      },
+      "pipeline_id": "20261230-005234-2eaceec9",
+      "planner": null,
+      "project": "p8_challenge",
+      "record_id": "20261230-005234-2eaceec9-r1",
+      "recorded_at": "2026-12-30T00:52:54",
+      "revision": 1,
+      "run_dir": "/tmp/yj_soft/agent050_p8/runs/SAVED_rule_P8E01",
+      "run_id": "20261230-005254-6b2aa322",
+      "schema": "yuejian-agent-experiment/v2",
+      "started_at": "2026-12-30T00:52:34",
+      "status": "completed",
+      "supersedes": null,
+      "tags": [],
+      "task": "relation_eval",
+      "notes": []
+    },
+    {
+      "acceptance_ok": true,
+      "artifacts": {
+        "acceptance": "/tmp/yj_soft/agent050_p8/runs/SAVED_rule_P8H01/acceptance.json",
+        "diagnosis": "/tmp/yj_soft/agent050_p8/runs/SAVED_rule_P8H01/diagnosis.json",
+        "eval_dir": "/tmp/yj_soft/agent050_p8/runs/SAVED_rule_P8H01/eval",
+        "eval_run_json": "/tmp/yj_soft/agent050_p8/runs/SAVED_rule_P8H01/eval/run.json",
+        "report": "/tmp/yj_soft/agent050_p8/runs/SAVED_rule_P8H01/agent_report.md"
+      },
+      "dataset": "/tmp/yj_soft/evalgen/candidate_smoke12.jsonl",
+      "diagnosis": {
+        "dominant_error": {
+          "count": 3,
+          "gold": "supports",
+          "predicted_as": "insufficient",
+          "share_of_errors": 0.6
+        },
+        "n_errors": 5,
+        "supports_errors": 5
+      },
+      "duration_s": 17.0,
+      "engine_sha": {
+        "backends.py": "9608ff67a4e1f3c928e1a1779a40523e31382d4acdf56436e3d263b523988b6c",
+        "span_backend.py": "70ddf7877b8a679b79001f05b432520d6af9eec68bcd3841b3929aa41285b28c",
+        "yuejian_eval.py": "175c88a9d9526aa8e7544735692742bba2d6e3c378c639fa357fd49825780f09"
+      },
+      "failed_steps": [],
+      "finished_at": "2026-12-30T00:53:52",
+      "labels": [
+        "supports",
+        "refutes",
+        "insufficient"
+      ],
+      "max_length": 384,
+      "metrics": {
+        "coverage": 1.0,
+        "per_class": {
+          "insufficient": {
+            "f1": 0.0,
+            "precision": 0.0
+          },
+          "refutes": {
+            "f1": 0.0,
+            "precision": 0.0
+          },
+          "supports": {
+            "f1": 0.7368421052631579,
+            "precision": 1.0,
+            "recall": 0.5833333333333334
+          }
+        }
+      },
+      "model_id": "g25",
+      "model_path": "/data/audio/yehaochuan/v84work/g25s4500_s17",
+      "next": {
+        "actions": [
+          "report",
+          "supports_error_slice"
+        ],
+        "decision": "continue_diagnosis",
+        "reason": "运行成功；先诊断错误切片，再决定是否投入数据/训练。"
+      },
+      "pipeline_id": "20261230-005335-1f7141e0",
+      "planner": null,
+      "project": "p8_challenge",
+      "record_id": "20261230-005335-1f7141e0-r1",
+      "recorded_at": "2026-12-30T00:53:52",
+      "revision": 1,
+      "run_dir": "/tmp/yj_soft/agent050_p8/runs/SAVED_rule_P8H01",
+      "run_id": "20261230-005352-6b2aa322",
+      "schema": "yuejian-agent-experiment/v2",
+      "started_at": "2026-12-30T00:53:35",
+      "status": "completed",
+      "supersedes": null,
+      "tags": [],
+      "task": "relation_eval",
+      "notes": []
+    },
+    {
+      "acceptance_ok": true,
+      "artifacts": {
+        "acceptance": "/tmp/yj_soft/agent050_p8/runs/SAVED_rule_P8I01/acceptance.json",
+        "diagnosis": "/tmp/yj_soft/agent050_p8/runs/SAVED_rule_P8I01/diagnosis.json",
+        "eval_dir": "/tmp/yj_soft/agent050_p8/runs/SAVED_rule_P8I01/eval",
+        "eval_run_json": "/tmp/yj_soft/agent050_p8/runs/SAVED_rule_P8I01/eval/run.json",
+        "report": "/tmp/yj_soft/agent050_p8/runs/SAVED_rule_P8I01/agent_report.md"
+      },
+      "dataset": "/tmp/yj_soft/evalgen/candidate_smoke12.jsonl",
+      "diagnosis": {
+        "dominant_error": {
+          "count": 3,
+          "gold": "supports",
+          "predicted_as": "insufficient",
+          "share_of_errors": 0.6
+        },
+        "n_errors": 5,
+        "supports_errors": 5
+      },
+      "duration_s": 18.0,
+      "engine_sha": {
+        "backends.py": "9608ff67a4e1f3c928e1a1779a40523e31382d4acdf56436e3d263b523988b6c",
+        "span_backend.py": "70ddf7877b8a679b79001f05b432520d6af9eec68bcd3841b3929aa41285b28c",
+        "yuejian_eval.py": "175c88a9d9526aa8e7544735692742bba2d6e3c378c639fa357fd49825780f09"
+      },
+      "failed_steps": [],
+      "finished_at": "2026-12-30T00:54:36",
+      "labels": [
+        "supports",
+        "refutes",
+        "insufficient"
+      ],
+      "max_length": 384,
+      "metrics": {
+        "coverage": 1.0,
+        "per_class": {
+          "insufficient": {
+            "f1": 0.0,
+            "precision": 0.0
+          },
+          "refutes": {
+            "f1": 0.0,
+            "precision": 0.0
+          },
+          "supports": {
+            "f1": 0.7368421052631579,
+            "precision": 1.0,
+            "recall": 0.5833333333333334
+          }
+        }
+      },
+      "model_id": "g25",
+      "model_path": "/data/audio/yehaochuan/v84work/g25s4500_s17",
+      "next": {
+        "actions": [
+          "report",
+          "supports_error_slice"
+        ],
+        "decision": "continue_diagnosis",
+        "reason": "运行成功；先诊断错误切片，再决定是否投入数据/训练。"
+      },
+      "pipeline_id": "20261230-005418-1f7141e0",
+      "planner": null,
+      "project": "p8_challenge",
+      "record_id": "20261230-005418-1f7141e0-r1",
+      "recorded_at": "2026-12-30T00:54:36",
+      "revision": 1,
+      "run_dir": "/tmp/yj_soft/agent050_p8/runs/SAVED_rule_P8I01",
+      "run_id": "20261230-005436-6b2aa322",
+      "schema": "yuejian-agent-experiment/v2",
+      "started_at": "2026-12-30T00:54:18",
+      "status": "completed",
+      "supersedes": null,
+      "tags": [],
+      "task": "relation_eval",
+      "notes": []
+    }
+  ]
+}

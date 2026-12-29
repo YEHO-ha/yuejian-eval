@@ -144,7 +144,12 @@ def run_pipeline(spec, run_dir, confirm=False, config_path=None, max_attempts=2,
         except OSError:
             pass
     try:
-        record_experiment(state, run_dir=state.get("run_dir") or run_dir, config=cfg)
+        if cfg.get("project"):
+            from .memory_store import MemoryStore
+            MemoryStore(cfg.get("runs_root"), cfg.get("project")).record_state(
+                state, run_dir=state.get("run_dir") or run_dir)
+        else:
+            record_experiment(state, run_dir=state.get("run_dir") or run_dir, config=cfg)
     except Exception as exc:
         state["memory_error"] = "%s: %s" % (type(exc).__name__, exc)
     return state

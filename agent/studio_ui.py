@@ -29,17 +29,38 @@ table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;p
 .bar{height:10px;background:var(--panel2);border-radius:99px;overflow:hidden;margin:3px 0 8px}.bar i{display:block;height:100%;background:var(--acc)}
 mark.hl{padding:0 1px;border-radius:3px}.hl.gold{background:color-mix(in srgb,var(--gold) 55%,transparent);color:var(--fg)}.hl.pred{background:color-mix(in srgb,var(--pred) 55%,transparent);color:var(--fg)}.hl.both{background:linear-gradient(90deg,var(--gold) 50%,var(--pred) 50%);color:var(--fg)}
 .scroll{max-height:380px;overflow:auto}.notice{padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--mut)}
+.pagenav{display:flex;gap:4px;flex-wrap:wrap;padding:8px 20px;background:var(--panel);border-bottom:1px solid var(--line)}
+.pagenav button{border:none;background:transparent;color:var(--mut);padding:6px 9px}.pagenav button.active{color:var(--acc);border-bottom:2px solid var(--acc);border-radius:0}
+.page{display:none}.page.active{display:grid}
 @media(max-width:900px){main{grid-template-columns:1fr}}
 </style></head><body>
 <header>
  <div><div class="brand">🐟 YueJian Agent Studio</div><div class="sub">自然语言 → 计划审批 → 真实评测 → 诊断报告 · 全本地 127.0.0.1</div></div>
  <div class="grow"></div>
- <select id="plannerSel" title="规划器模式"><option value="auto">自动（LLM优先，失败回退）</option><option value="llm">LLM（失败不伪造）</option><option value="rule">规则（离线）</option></select>
+ <select id="plannerSel" title="规划器模式"><option value="auto">自动（简单规则，复杂 LLM）</option><option value="rule">规则（离线）</option><option value="local_llm">本地 LLM</option><option value="compatible_api">兼容 API（需授权）</option><option value="llm">LLM（兼容旧）</option></select>
  <button class="ghost" onclick="testPlanner()">测试规划器</button><span id="plannerTestMsg" class="badge warn">未测试</span>
  <span id="plannerBadge" class="badge">planner</span>
  <button class="ghost" onclick="toggleTheme()" aria-label="切换深浅色">🌓 主题</button>
 </header>
-<main>
+<nav class="pagenav" id="pagenav">
+ <button data-page="home" class="active" onclick="showPage('home')">首页</button>
+ <button data-page="agent" onclick="showPage('agent')">Agent 对话</button>
+ <button data-page="datasets" onclick="showPage('datasets')">数据集</button>
+ <button data-page="models" onclick="showPage('models')">模型</button>
+ <button data-page="plan" onclick="showPage('plan')">计划审批</button>
+ <button data-page="running" onclick="showPage('running')">运行状态</button>
+ <button data-page="results" onclick="showPage('results')">评测结果</button>
+ <button data-page="compare" onclick="showPage('compare')">模型对比</button>
+ <button data-page="errors" onclick="showPage('errors')">错误复核</button>
+ <button data-page="memory" onclick="showPage('memory')">实验记忆</button>
+ <button data-page="export" onclick="showPage('export')">报告导出</button>
+ <button data-page="settings" onclick="showPage('settings')">设置/帮助</button>
+</nav>
+<section id="page-home" class="page active" style="max-width:1380px;margin:0 auto;padding:20px">
+ <div class="card"><h3>🐟 欢迎使用 YueJian Studio</h3><p class="muted">统一入口：数据集管理 → 模型连接 → 自然语言计划 → 审批执行 → 结果/诊断 → 实验记忆。普通用户无需编辑 JSON。</p>
+ <div class="row"><button class="primary" onclick="showPage('agent')">开始一次评测</button><button class="ghost" onclick="showPage('datasets')">导入数据</button><button class="ghost" onclick="showPage('memory')">最近项目</button></div></div>
+</section>
+<main id="page-agent" class="page">
  <div class="col">
   <section class="card">
    <h3>① 描述任务</h3>
@@ -79,9 +100,20 @@ mark.hl{padding:0 1px;border-radius:3px}.hl.gold{background:color-mix(in srgb,va
   <section class="card"><h3>安全与边界</h3><div class="muted tiny">仅 127.0.0.1；模型/数据来自本地 Git 忽略配置；执行器校验真实路径、符号链接、任务类型、权重 SHA 与授权；不训练、不删除数据、不自动发布。</div></section>
  </div>
 </main>
+<section id="page-datasets" class="page" style="max-width:1380px;margin:0 auto;padding:20px"><div class="card"><h3>数据集管理与导入</h3><p class="muted tiny">字段映射、任务兼容性、证据/字符跨度/参考字段由真实样例检测；不静默改金标。</p><div id="datasetList" class="notice">加载中…</div><div class="row" style="margin-top:10px"><input id="dsAlias" placeholder="别名，如 my_data"><input id="dsPath" placeholder="本地 JSONL/CSV 路径"><button class="ghost" onclick="connectDataset()">登记数据集</button></div></div></section>
+<section id="page-models" class="page" style="max-width:1380px;margin:0 auto;padding:20px"><div class="card"><h3>模型管理与连接</h3><p class="muted tiny">只登记 allowed_roots 下的本地路径；不保存密钥。</p><div id="modelList" class="notice">加载中…</div><div class="row" style="margin-top:10px"><input id="mAlias" placeholder="别名"><input id="mPath" placeholder="本地模型目录"><select id="mTask"><option value="relation_eval">三态关系</option><option value="span_eval">Span</option></select><button class="ghost" onclick="connectModel()">登记模型</button></div></div></section>
+<section id="page-plan" class="page" style="max-width:1380px;margin:0 auto;padding:20px"><div class="card"><h3>计划与审批</h3><p class="muted">请在 Agent 对话页生成计划；这里展示原始/校验后/执行计划差异和审批状态。</p><pre id="planPageBox">尚无计划</pre></div></section>
+<section id="page-running" class="page" style="max-width:1380px;margin:0 auto;padding:20px"><div class="card"><h3>实时运行状态</h3><div id="runningBox" class="notice">在 Agent 对话页批准运行后，这里显示步骤和失败原因。</div></div></section>
+<section id="page-results" class="page" style="max-width:1380px;margin:0 auto;padding:20px"><div class="card"><h3>评测结果</h3><div id="resultsPageBox" class="notice">运行完成后显示真实指标；没有指标不补造。</div></div></section>
+<section id="page-compare" class="page" style="max-width:1380px;margin:0 auto;padding:20px"><div class="card"><h3>模型对比</h3><p class="muted">在 Agent 对话中输入“比较 A 和 B 在数据集上的表现”，审批后运行 compare_models。</p></div></section>
+<section id="page-errors" class="page" style="max-width:1380px;margin:0 auto;padding:20px"><div class="card"><h3>错误样本复核</h3><div id="errorsBox" class="notice">加载中…</div></div></section>
+<section id="page-memory" class="page" style="max-width:1380px;margin:0 auto;padding:20px"><div class="card"><h3>实验历史与记忆</h3><div id="memoryBox" class="notice">加载中…</div><div class="row" style="margin-top:8px"><input id="memSearch" placeholder="搜索任务/模型/备注"><button class="ghost" onclick="searchMemory()">搜索</button><button class="ghost" onclick="loadMemory()">刷新</button></div></div></section>
+<section id="page-export" class="page" style="max-width:1380px;margin:0 auto;padding:20px"><div class="card"><h3>报告导出</h3><p class="muted">只导出当前 job 的真实产物；无指标不生成假数字。</p><div class="row"><button class="ghost" onclick="exportReport('md')">Markdown</button><button class="ghost" onclick="exportReport('json')">JSON</button></div></div></section>
+<section id="page-settings" class="page" style="max-width:1380px;margin:0 auto;padding:20px"><div class="card"><h3>设置、资源与帮助</h3><div id="settingsBox" class="notice">加载中…</div><p class="muted tiny">仅 127.0.0.1；模型和数据来自本地配置；执行器校验真实路径、任务类型、权重 SHA 和授权；不训练、不删除数据、不自动发布。</p></div></section>
 <script>
 const $=s=>document.querySelector(s);let ST={plan:null,job:null,timer:null,result:null};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));document.querySelectorAll('#pagenav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));if(name==='datasets')loadDatasets();if(name==='models')loadModels();if(name==='errors')loadErrors();if(name==='memory')loadMemory();if(name==='settings')loadSettings();}
 function toggleTheme(){const l=!document.body.classList.contains('light');document.body.classList.toggle('light',l);try{localStorage.setItem('yj-agent-theme',l?'light':'dark')}catch(e){}}
 (function(){try{var m=location.search.match(/[?&]theme=(light|dark)/);if(m){if(m[1]==='light')document.body.classList.add('light')}else if(localStorage.getItem('yj-agent-theme')==='light')document.body.classList.add('light')}catch(e){}})();
 async function api(url,opt){const r=await fetch(url,opt||{});return await r.json();}
@@ -140,5 +172,13 @@ async function loadHistory(){const r=await api('/api/agent/history');if(!r.ok){$
 async function openHistory(id){ST.job=id;const r=await api('/api/agent/result?id='+encodeURIComponent(id));if(r.ok){renderResult(r);$('#jobMsg').textContent='历史记录：'+id;}else{$('#jobMsg').textContent=r.error||'无法读取历史';}}
 function download(name,text,type){const b=new Blob([text],{type:type||'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
 async function exportReport(fmt){if(!ST.job)return;const r=await fetch('/api/agent/export?id='+encodeURIComponent(ST.job)+'&format='+fmt);const t=await r.text();download('agent_report.'+(fmt==='json'?'json':'md'),t,fmt==='json'?'application/json':'text/markdown');}
+async function loadDatasets(){const r=await api('/api/agent/datasets');const d=(r.datasets||{});$('#datasetList').innerHTML=Object.keys(d).length?'<div class="scroll"><table><thead><tr><th>别名</th><th>字段</th><th>可运行任务</th><th>映射置信度</th></tr></thead><tbody>'+Object.entries(d).map(([k,v])=>`<tr><td><b>${esc(k)}</b><br><span class="muted tiny">${esc(v.path||v.error||'')}</span></td><td>${esc((v.fields||[]).join(', '))}</td><td>${esc((v.suggested_tasks||[]).join(', ')||v.status||'')}</td><td>${esc(v.mapping_confidence||'')}</td></tr>`).join('')+'</tbody></table></div>':'<div class="muted">暂无数据集配置</div>';}
+async function loadModels(){const r=await api('/api/agent/models');$('#modelList').innerHTML=(r.models||[]).length?'<div class="scroll"><table><thead><tr><th>别名</th><th>任务</th><th>授权</th></tr></thead><tbody>'+r.models.map(m=>`<tr><td>${esc(m.alias)}<br><span class="muted tiny">${esc(m.path||'')}</span></td><td>${esc(m.task||'')}</td><td>${m.authorized?'是':'否'}</td></tr>`).join('')+'</tbody></table></div>':'<div class="muted">暂无模型配置</div>';}
+async function loadErrors(){const r=await api('/api/agent/errors');const e=r.errors||[];$('#errorsBox').innerHTML=e.length?'<div class="scroll"><table><thead><tr><th>id</th><th>gold</th><th>pred</th><th>claim</th></tr></thead><tbody>'+e.slice(0,50).map(x=>`<tr><td>${esc(x.id)}</td><td>${esc(x.gold)}</td><td>${esc(x.prediction)}</td><td>${esc(x.claim||'')}</td></tr>`).join('')+'</tbody></table></div>':'<div class="muted">暂无错误样本；失败原因不会伪造为错误。</div>';}
+async function loadMemory(){const r=await api('/api/agent/memory');const rs=r.records||[];$('#memoryBox').innerHTML=rs.length?'<div class="scroll"><table><thead><tr><th>时间</th><th>run</th><th>任务/模型</th><th>状态</th><th>备注</th></tr></thead><tbody>'+rs.slice(-100).reverse().map(x=>`<tr><td>${esc(x.recorded_at||'')}</td><td>${esc(x.run_id||'')}</td><td>${esc(x.task||'')} / ${esc(x.model_id||'')}</td><td>${esc(x.status||'')}</td><td>${esc((x.notes||[]).map(n=>n.text).join('; '))}</td></tr>`).join('')+'</tbody></table></div>':'<div class="muted">暂无实验记忆</div>';}
+async function searchMemory(){const q=$('#memSearch').value.trim();const r=await api('/api/agent/memory?q='+encodeURIComponent(q));const rs=r.records||[];$('#memoryBox').innerHTML=rs.length?'<div class="scroll"><table><thead><tr><th>run</th><th>任务/模型</th><th>状态</th></tr></thead><tbody>'+rs.map(x=>`<tr><td>${esc(x.run_id||'')}</td><td>${esc(x.task||'')} / ${esc(x.model_id||'')}</td><td>${esc(x.status||'')}</td></tr>`).join('')+'</tbody></table></div>':'<div class="muted">无匹配记录</div>';}
+async function loadSettings(){const r=await api('/api/agent/bootstrap');$('#settingsBox').innerHTML=`版本 ${esc(r.version||'')} · 项目 ${esc(r.project||'')} · 运行根 <code>${esc(r.runs_root||'')}</code> · 绑定 ${esc(r.bind||'')}`;}
+async function connectDataset(){const r=await api('/api/agent/datasets/import',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({alias:$('#dsAlias').value,path:$('#dsPath').value})});alert(r.ok?'已登记数据集':(r.error||'失败'));if(r.ok)loadDatasets();}
+async function connectModel(){const r=await api('/api/agent/models/connect',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({alias:$('#mAlias').value,path:$('#mPath').value,task:$('#mTask').value})});alert(r.ok?'已登记模型':(r.error||'失败'));if(r.ok)loadModels();}
 boot();
 </script></body></html>'''

@@ -1,0 +1,127 @@
+{
+  "source": {
+    "dataset": "/tmp/yj_soft/evalgen/candidate_smoke12.jsonl",
+    "predictions": "/tmp/yj_soft/agent050_p8/runs/SAVED_q4b_4b_P8A01/eval/predictions.jsonl",
+    "n_rows": 12
+  },
+  "cross_language": {
+    "status": "BLOCKED",
+    "reason": "fewer than two languages with gold/prediction",
+    "languages": [
+      "zh"
+    ]
+  },
+  "evidence_sufficiency": {
+    "status": "OK",
+    "n_rows": 12,
+    "n_with_evidence": 12,
+    "buckets": {
+      "count_1": {
+        "n": 12,
+        "correct": 7,
+        "error_rate": 0.416667
+      }
+    },
+    "examples": [
+      {
+        "id": "dev2_sub_0000",
+        "evidence_count": 1,
+        "evidence_chars": 25
+      },
+      {
+        "id": "dev2_sub_0004",
+        "evidence_count": 1,
+        "evidence_chars": 62
+      },
+      {
+        "id": "dev2_sub_0005",
+        "evidence_count": 1,
+        "evidence_chars": 78
+      },
+      {
+        "id": "dev2_sub_0010",
+        "evidence_count": 1,
+        "evidence_chars": 108
+      },
+      {
+        "id": "dev2_sub_0011",
+        "evidence_count": 1,
+        "evidence_chars": 32
+      }
+    ]
+  },
+  "error_clusters": {
+    "status": "OK",
+    "n_errors": 5,
+    "clusters": [
+      {
+        "cluster_id": "C01",
+        "size": 1,
+        "gold": "supports",
+        "pred": "insufficient",
+        "sample_ids": [
+          "dev2_sub_0004"
+        ],
+        "representative": "爲政清廉的韓國政治家高建曾被推舉爲韓國“反腐敗國民聯合會”會長，歷任韓國內政部部長、交通部部長、農林水產部部長、首爾特別市市長、明知大學校長，被監察貪污腐敗的國際非政府組織透明國際授予“世界廉正獎章”。",
+        "attribution_hint": "相同混淆方向且文本相近；需人工确认是否同一根因",
+        "status": "hypothesis"
+      },
+      {
+        "cluster_id": "C02",
+        "size": 1,
+        "gold": "supports",
+        "pred": "insufficient",
+        "sample_ids": [
+          "dev2_sub_0005"
+        ],
+        "representative": "豫劇，又稱河南謳，其唱腔生動活潑且具高度藝術性。",
+        "attribution_hint": "相同混淆方向且文本相近；需人工确认是否同一根因",
+        "status": "hypothesis"
+      },
+      {
+        "cluster_id": "C03",
+        "size": 1,
+        "gold": "supports",
+        "pred": "insufficient",
+        "sample_ids": [
+          "dev2_sub_0011"
+        ],
+        "representative": "畢業於赫爾辛基大學天文學系的芬蘭物理宇宙學家發現了小行星5153。",
+        "attribution_hint": "相同混淆方向且文本相近；需人工确认是否同一根因",
+        "status": "hypothesis"
+      },
+      {
+        "cluster_id": "C04",
+        "size": 1,
+        "gold": "supports",
+        "pred": "refutes",
+        "sample_ids": [
+          "dev2_sub_0000"
+        ],
+        "representative": "天衛一的質量比天衛二的質量要小。",
+        "attribution_hint": "相同混淆方向且文本相近；需人工确认是否同一根因",
+        "status": "hypothesis"
+      },
+      {
+        "cluster_id": "C05",
+        "size": 1,
+        "gold": "supports",
+        "pred": "refutes",
+        "sample_ids": [
+          "dev2_sub_0010"
+        ],
+        "representative": "赤足可以增進血液循環，放鬆身體增加壓力，和唱歌時可以使音域擴展等。",
+        "attribution_hint": "相同混淆方向且文本相近；需人工确认是否同一根因",
+        "status": "hypothesis"
+      }
+    ]
+  },
+  "paired_net": {
+    "status": "BLOCKED",
+    "reason": "compare_models needs at least two models"
+  },
+  "contamination": {
+    "status": "BLOCKED",
+    "reason": "contamination tool unavailable or input unreadable: No module named 'yuejian_tools'"
+  }
+}

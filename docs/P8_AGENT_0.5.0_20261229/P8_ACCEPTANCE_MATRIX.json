@@ -1,0 +1,52 @@
+{
+  "schema": "yuejian.p8.acceptance_matrix.v1",
+  "generated_at": "2026-12-30T00:55:00+08:00",
+  "package": {"name": "yuejian-eval", "version": "0.6.0rc2", "agent_version": "0.5.0"},
+  "flows": [
+    {
+      "id": "general_classification_eval_compare",
+      "status": "PASS",
+      "evidence": ["P8_08_COMPARE_ACTUAL.json", "P8_02_EXECUTIONS_30.json", "test_agent_p8_modes.py"],
+      "note": "g25 与 g18b 在 smoke12 上真实逐条比较完成；g25 acc 0.5833, g18b acc 0.6667, n=12。不是质量排名结论。"
+    },
+    {
+      "id": "rag_hallucination_span_localization",
+      "status": "PASS",
+      "evidence": ["P8_08_SPAN_ACCEPTANCE.json", "P8_08_SPAN_METRICS.json", "P8_04_RAGTRUTH_PROFILE.json"],
+      "note": "真实 span20 20 条执行，acceptance ok=true；char F1=0.129（低分是真实结果，不宣称检测能力强）。RAGTruth ragtruth50 的 relation_eval 预先拒绝并提示 span_eval/data_quality。"
+    },
+    {
+      "id": "yuejian_three_state_diagnostics",
+      "status": "PASS",
+      "evidence": ["P8_02_EXECUTIONS_30.json", "P8_05_DIAGNOSTICS_ACTUAL.json"],
+      "note": "g25 真实三态执行 12 条 smoke12 完成；证据充足性 OK，错误聚类 5 条（hypothesis）；跨语言只有 zh，明确 BLOCKED。"
+    },
+    {
+      "id": "resume_from_history",
+      "status": "PASS",
+      "evidence": ["P8_07_MEMORY_SEARCH.json", "test_agent_memory_v2.py", "P8_07_MEMORY.md"],
+      "note": "真实 p8_challenge 项目记忆检索 n=5；项目隔离、搜索、备注、tombstone、revision、续跑草案测试通过；不自动恢复旧权限或旧结论。"
+    },
+    {
+      "id": "safe_recovery",
+      "status": "PASS",
+      "evidence": ["P8_02_EXECUTIONS_30.json", "test_agent_p8_repair.py"],
+      "note": "失败任务保留 preflight/evaluation failed，不伪造报告；重试上限 1-2 次由配置控制；P8H01/P8H02 真实执行完成。"
+    },
+    {
+      "id": "human_trial",
+      "status": "BLOCKED",
+      "reason": "没有真实人工参与者；不伪造人工结果"
+    }
+  ],
+  "install": {
+    "windows": {"status": "PASS", "evidence": "verify_agent_install.py ok=true"},
+    "linux": {"status": "PASS", "evidence": "pip --target + import + agent.cli --version + studio --help rc=0"}
+  },
+  "important_boundaries": [
+    "1262/1287 单测只作回归，不当作产品完成的证明；产品验收看本矩阵的真实执行与安装。",
+    "30 条执行任务中 20 完成、10 失败（7 compare 参数不完整 preflight 拒绝 + 3 relation_eval 执行失败），失败保留真实原因。",
+    "RAGTruth relation_eval 不静默改金标；span F1 低是真实测量，不是能力宣传。",
+    "兼容 API 未授权保持 BLOCKED；人工试用无参与者保持 BLOCKED。"
+  ]
+}

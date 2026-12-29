@@ -340,3 +340,143 @@ def span_boundary_audit(rows, gold_spans_key="gold_spans", pred_spans_key="spans
         "examples": examples,
     }
 
+
+# ---------------------------------------------------------------------------
+# P8-05 additions: cross-language, evidence sufficiency, contamination,
+# paired net repair and deterministic error clusters.
+# ---------------------------------------------------------------------------
+
+def cross_language_delta(rows, lang_key="lang", gold_key="gold", pred_key="prediction"):
+    """Compare metrics by language; paired deltas only when IDs align exactly."""
+    groups = defaultdict(list)
+    for row in rows:
+        lang = str(row.get(lang_key) or "unknown")
+        if row.get(gold_key) is None or row.get(pred_key) is None:
+            continue
+        groups[lang].append(row)
+    if len(groups) < 2:
+        return {"status": "BLOCKED", "reason": "fewer than two languages with gold/prediction",
+                "languages": sorted(groups)}
+    per = {lang: classification_metrics(rs, gold_key=gold_key, pred_key=pred_key)
+           for lang, rs in sorted(groups.items())}
+    pairs = {}
+    keys = sorted(per)
+    for i, a in enumerate(keys):
+        for b in keys[i + 1:]:
+            ida = {str(r.get("id")): r for r in groups[a] if r.get("id") is not None}
+            idb = {str(r.get("id")): r for r in groups[b] if r.get("id") is not None}
+            common = sorted(set(ida) & set(idb))
+            if not common:
+                pairs["%s->%s" % (a, b)] = {"status": "BLOCKED", "reason": "no common sample ids"}
+                continue
+            delta = sum(1 for sid in common
+                        if str(ida[sid].get(pred_key)) == str(ida[sid].get(gold_key))
+                        and str(idb[sid].get(pred_key)) != str(idb[sid].get(gold_key))) - sum(
+                1 for sid in common
+                if str(idb[sid].get(pred_key)) == str(idb[sid].get(gold_key))
+                and str(ida[sid].get(pred_key)) != str(ida[sid].get(gold_key)))
+            pairs["%s->%s" % (a, b)] = {"common_ids": len(common), "delta_correct": delta,
+                                        "accuracy": {a: per[a]["accuracy"], b: per[b]["accuracy"]}}
+    return {"status": "OK", "languages": keys, "per_language": per, "pairwise": pairs,
+            "n_rows": len(rows)}
+
+
+def evidence_sufficiency_audit(rows, evidence_key="evidence", gold_key="gold", pred_key="prediction"):
+    """Error rate by evidence count/length; BLOCKED when evidence is absent."""
+    present = [r for r in rows if r.get(evidence_key) is not None]
+    if not present:
+        return {"status": "BLOCKED", "reason": "no evidence field; cannot measure evidence sufficiency"}
+    buckets = defaultdict(lambda: {"n": 0, "correct": 0})
+    examples = []
+    for row in present:
+        ev = row.get(evidence_key)
+        if isinstance(ev, (list, tuple)):
+            count = len(ev)
+            chars = sum(len(str(x.get("text") if isinstance(x, dict) else x)) for x in ev)
+        else:
+            count = 1 if str(ev).strip() else 0
+            chars = len(str(ev))
+        key = "count_%d" % min(count, 4)
+        buckets[key]["n"] += 1
+        if row.get(gold_key) is not None and row.get(pred_key) is not None and str(row.get(gold_key)) == str(row.get(pred_key)):
+            buckets[key]["correct"] += 1
+        if len(examples) < 20 and row.get(gold_key) != row.get(pred_key):
+            examples.append({"id": row.get("id"), "evidence_count": count, "evidence_chars": chars})
+    out = {}
+    for key, b in sorted(buckets.items()):
+        out[key] = {"n": b["n"], "correct": b["correct"],
+                    "error_rate": round(1 - _safe_div(b["correct"], b["n"]), 6)}
+    return {"status": "OK", "n_rows": len(rows), "n_with_evidence": len(present),
+            "buckets": out, "examples": examples}
+
+
+def paired_net_repair(model_rows):
+    """Alias with explicit BLOCKED reason for non-pairable model outputs."""
+    try:
+        return compare_models(model_rows)
+    except AgentError as exc:
+        return {"status": "BLOCKED", "reason": str(exc)}
+
+
+def _norm_text(value):
+    if value is None:
+        return ""
+    if isinstance(value, (list, tuple)):
+        value = " ".join(str(v.get("text") if isinstance(v, dict) else v) for v in value)
+    return "".join(str(value).lower().split())
+
+
+def _grams(text, n=6):
+    return {text[i:i + n] for i in range(max(0, len(text) - n + 1))}
+
+
+def error_clusters(rows, max_clusters=8, min_size=2):
+    """Deterministic error clustering by confusion pair + lexical overlap."""
+    errors = []
+    for row in rows:
+        gold, pred = row.get("gold"), row.get("prediction")
+        if gold is None or pred is None or str(gold) == str(pred):
+            continue
+        text = _norm_text(row.get("claim") or row.get("answer") or row.get("text"))
+        errors.append({"id": row.get("id"), "gold": gold, "pred": pred,
+                       "text": text, "grams": _grams(text), "evidence": _norm_text(row.get("evidence"))})
+    if not errors:
+        return {"status": "BLOCKED", "reason": "no scored errors with text"}
+    clusters = []
+    for err in errors:
+        placed = False
+        for c in clusters:
+            if str(err["gold"]) != str(c["gold"]) or str(err["pred"]) != str(c["pred"]):
+                continue
+            union = err["grams"] | c["grams"]
+            sim = len(err["grams"] & c["grams"]) / len(union) if union else 0.0
+            if sim >= 0.25:
+                c["members"].append(err)
+                c["grams"] |= err["grams"]
+                placed = True
+                break
+        if not placed:
+            clusters.append({"gold": err["gold"], "pred": err["pred"], "grams": set(err["grams"]),
+                             "members": [err]})
+    clusters = [c for c in clusters if len(c["members"]) >= min_size] or clusters
+    clusters.sort(key=lambda c: (-len(c["members"]), str(c["gold"]), str(c["pred"])))
+    out = []
+    for i, c in enumerate(clusters[:max_clusters], 1):
+        out.append({"cluster_id": "C%02d" % i, "size": len(c["members"]),
+                    "gold": c["gold"], "pred": c["pred"],
+                    "sample_ids": [m["id"] for m in c["members"][:20]],
+                    "representative": c["members"][0]["text"][:160],
+                    "attribution_hint": "相同混淆方向且文本相近；需人工确认是否同一根因",
+                    "status": "hypothesis"})
+    return {"status": "OK", "n_errors": len(errors), "clusters": out}
+
+
+def contamination_audit(train_path, eval_paths, near_threshold=0.5):
+    """Thin wrapper over the existing packaged contamination tool; no duplicate logic."""
+    try:
+        from yuejian_tools import contamination_audit as tool
+        train_rows = tool.load(train_path)
+        sets = [(os.path.basename(p), tool.load(p)) for p in eval_paths]
+        return {"status": "OK", "result": tool.audit(train_rows, sets, near=near_threshold)}
+    except Exception as exc:
+        return {"status": "BLOCKED", "reason": "contamination tool unavailable or input unreadable: %s" % exc}

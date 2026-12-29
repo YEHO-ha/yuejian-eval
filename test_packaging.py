@@ -56,11 +56,14 @@ class PyprojectTest(unittest.TestCase):
             self.assertIn("[project.urls]", self.text)
 
     def test_version_is_consistent_everywhere(self):
-        version = self.data["project"]["version"] if self.data is not None else \
-            re.search(r'(?m)^version = "([^"]+)"', self.text).group(1)
+        # Engine modules are frozen at RC7-R2.1.1 (0.6.0rc1); the package
+        # metadata may advance for an Agent candidate without touching them.
         for name in ("yuejian_eval.py", "local_backend.py", "span_backend.py"):
             text = open(os.path.join(HERE, name), encoding="utf-8").read()
-            self.assertIn('__version__ = "%s"' % version, text, name)
+            self.assertIn('__version__ = "0.6.0rc1"', text, name)
+        self.assertEqual(self.data["project"]["version"] if self.data is not None else
+                         re.search(r'(?m)^version = "([^"]+)"', self.text).group(1),
+                         "0.6.0rc2")
 
     def test_ml_dependencies_are_optional(self):
         if self.data is not None:
@@ -82,7 +85,10 @@ class PyprojectTest(unittest.TestCase):
         self.assertTrue(scripts)
         for name, target in scripts.items():
             module = target.split(":")[0]
-            self.assertTrue(os.path.exists(os.path.join(HERE, module + ".py")), (name, module))
+            module_path = module.replace(".", os.sep)
+            self.assertTrue(os.path.exists(os.path.join(HERE, module_path + ".py")) or
+                            os.path.exists(os.path.join(HERE, module_path, "__init__.py")),
+                            (name, module))
 
 
 class PackageContentTest(unittest.TestCase):

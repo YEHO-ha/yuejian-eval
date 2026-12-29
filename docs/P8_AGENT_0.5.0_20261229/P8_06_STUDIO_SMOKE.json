@@ -1,0 +1,11 @@
+{
+  "schema": "yuejian.p8.studio_smoke.v1",
+  "server": "127.0.0.1:8877",
+  "bootstrap_http_status": 200,
+  "bootstrap_bytes": 1804,
+  "agent_version": "0.5.0",
+  "page_count": 12,
+  "pages": ["home", "agent", "datasets", "models", "plan", "running", "results", "compare", "errors", "memory", "export", "settings"],
+  "planners": ["auto", "rule", "local_llm", "compatible_api"],
+  "note": "实际启动本地 Studio 后请求 /api/agent/bootstrap 得到；不是静态 HTML 检查。"
+}

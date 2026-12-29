@@ -1,0 +1,18 @@
+{
+  "schema": "yuejian.p8.execution_summary.v1",
+  "attempted": 30,
+  "completed": 20,
+  "failed": 10,
+  "completion_rate": 0.6667,
+  "by_planner": {
+    "qwen35-4b": 15,
+    "qwen3-8b": 1,
+    "rule": 14
+  },
+  "error_counts": {
+    "none": 20,
+    "evaluation failed after 1 attempt(s)": 3,
+    "preflight: compare needs at least two models": 7
+  },
+  "note": "30 条不同 execute=true 任务；attempted 就是实际尝试；失败保留原错误。"
+}

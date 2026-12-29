@@ -1,0 +1,212 @@
+[
+  {
+    "planner": "qwen35-4b",
+    "id": "P8A01",
+    "task": "relation_eval",
+    "status": "completed",
+    "error": null
+  },
+  {
+    "planner": "qwen35-4b",
+    "id": "P8A02",
+    "task": "relation_eval",
+    "status": "completed",
+    "error": null
+  },
+  {
+    "planner": "qwen35-4b",
+    "id": "P8A03",
+    "task": "relation_eval",
+    "status": "failed",
+    "error": "evaluation failed after 1 attempt(s)"
+  },
+  {
+    "planner": "qwen35-4b",
+    "id": "P8A04",
+    "task": "relation_eval",
+    "status": "completed",
+    "error": null
+  },
+  {
+    "planner": "qwen35-4b",
+    "id": "P8A05",
+    "task": "relation_eval",
+    "status": "completed",
+    "error": null
+  },
+  {
+    "planner": "qwen35-4b",
+    "id": "P8A06",
+    "task": "data_quality",
+    "status": "completed",
+    "error": null
+  },
+  {
+    "planner": "qwen35-4b",
+    "id": "P8A07",
+    "task": "compare",
+    "status": "failed",
+    "error": "preflight: compare needs at least two models"
+  },
+  {
+    "planner": "qwen35-4b",
+    "id": "P8A08",
+    "task": "relation_eval",
+    "status": "completed",
+    "error": null
+  },
+  {
+    "planner": "qwen35-4b",
+    "id": "P8B01",
+    "task": "relation_eval",
+    "status": "completed",
+    "error": null
+  },
+  {
+    "planner": "qwen35-4b",
+    "id": "P8B02",
+    "task": "relation_eval",
+    "status": "completed",
+    "error": null
+  },
+  {
+    "planner": "qwen35-4b",
+    "id": "P8B03",
+    "task": "relation_eval",
+    "status": "failed",
+    "error": "evaluation failed after 1 attempt(s)"
+  },
+  {
+    "planner": "qwen35-4b",
+    "id": "P8B04",
+    "task": "data_quality",
+    "status": "completed",
+    "error": null
+  },
+  {
+    "planner": "qwen35-4b",
+    "id": "P8B05",
+    "task": "relation_eval",
+    "status": "completed",
+    "error": null
+  },
+  {
+    "planner": "qwen35-4b",
+    "id": "P8B06",
+    "task": "relation_eval",
+    "status": "completed",
+    "error": null
+  },
+  {
+    "planner": "qwen35-4b",
+    "id": "P8B07",
+    "task": "compare",
+    "status": "failed",
+    "error": "preflight: compare needs at least two models"
+  },
+  {
+    "planner": "qwen3-8b",
+    "id": "P8B08",
+    "task": "data_quality",
+    "status": "completed",
+    "error": null
+  },
+  {
+    "planner": "rule",
+    "id": "P8C01",
+    "task": "relation_eval",
+    "status": "completed",
+    "error": null
+  },
+  {
+    "planner": "rule",
+    "id": "P8C02",
+    "task": "relation_eval",
+    "status": "completed",
+    "error": null
+  },
+  {
+    "planner": "rule",
+    "id": "P8C03",
+    "task": "relation_eval",
+    "status": "failed",
+    "error": "evaluation failed after 1 attempt(s)"
+  },
+  {
+    "planner": "rule",
+    "id": "P8C04",
+    "task": "compare",
+    "status": "failed",
+    "error": "preflight: compare needs at least two models"
+  },
+  {
+    "planner": "rule",
+    "id": "P8D01",
+    "task": "compare",
+    "status": "failed",
+    "error": "preflight: compare needs at least two models"
+  },
+  {
+    "planner": "rule",
+    "id": "P8D02",
+    "task": "compare",
+    "status": "failed",
+    "error": "preflight: compare needs at least two models"
+  },
+  {
+    "planner": "rule",
+    "id": "P8D03",
+    "task": "compare",
+    "status": "failed",
+    "error": "preflight: compare needs at least two models"
+  },
+  {
+    "planner": "rule",
+    "id": "P8D04",
+    "task": "compare",
+    "status": "failed",
+    "error": "preflight: compare needs at least two models"
+  },
+  {
+    "planner": "rule",
+    "id": "P8E01",
+    "task": "relation_eval",
+    "status": "completed",
+    "error": null
+  },
+  {
+    "planner": "rule",
+    "id": "P8E02",
+    "task": "relation_eval",
+    "status": "completed",
+    "error": null
+  },
+  {
+    "planner": "rule",
+    "id": "P8H01",
+    "task": "relation_eval",
+    "status": "completed",
+    "error": null
+  },
+  {
+    "planner": "rule",
+    "id": "P8H02",
+    "task": "relation_eval",
+    "status": "completed",
+    "error": null
+  },
+  {
+    "planner": "rule",
+    "id": "P8I01",
+    "task": "relation_eval",
+    "status": "completed",
+    "error": null
+  },
+  {
+    "planner": "rule",
+    "id": "P8I02",
+    "task": "relation_eval",
+    "status": "completed",
+    "error": null
+  }
+]

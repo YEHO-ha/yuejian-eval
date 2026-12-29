@@ -1,0 +1,42 @@
+{
+  "schema": "yuejian.p8.plan_mode_bench.v1",
+  "text": "用 g25 在 smoke12 上做三态评测并给出报告",
+  "repeats": 3,
+  "rows": [
+    {
+      "mode": "rule",
+      "status": {
+        "mode": "rule",
+        "available": true,
+        "verified": false,
+        "kind": "rule",
+        "status": "offline_rule",
+        "reason": "deterministic parser; not an LLM"
+      },
+      "cold_ms": 1.5,
+      "warm_ms": [
+        0.2,
+        0.2
+      ],
+      "p50_ms": 0.2,
+      "p95_ms": 0.2,
+      "success": 3,
+      "calls": 3,
+      "errors": [],
+      "sample_plan": {
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "planner": {
+          "kind": "rule",
+          "status": "offline_rule",
+          "llm_verified": false,
+          "reason": "deterministic parser; not an LLM"
+        }
+      }
+    }
+  ]
+}

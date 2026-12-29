@@ -1,3 +1,9 @@
+## 0.6.0rc2 — 2026-12-29 (Evaluation Agent 0.5 候选)
+- Agent 0.5.0：P8-01 P7 指标修复（JSON 合法性纳入完整计划正确率，澄清/拒绝/异常失败分开；原始 P7 文件字节保留）；P8-04 数据集能力描述与执行前兼容性闸门（ragtruth50 不静默映射为关系数据）；P8-07 项目隔离实验记忆（搜索、备注、导出、tombstone、revision、历史续跑草案）。
+- 四规划模式 `auto` / `rule` / `local_llm` / `compatible_api`，兼容 API 未授权保持 BLOCKED；静态 prompt 缓存；P8-02 独立 100 条挑战集（30 条真实执行）与 P8-05 六类科研诊断函数。
+- 统一 Studio 12 页面与本地 API（数据集/模型/结果/错误/记忆/设置），普通用户无需编辑 JSON；`yuejian-studio` 与 `yuejian-agent` 入口。
+- 完整 0.6.0rc2 候选 wheel 将 agent 包纳入安装；测试数量不是产品完成证明，最终验收以真实安装与五项流程为准。
+
 ## 0.6.0rc1 — 2026-12-28 (RC7)
 - 统一 Model Adapter（`rc7.adapter.v1`）：baseline-heuristic / local-hf / local-hf-span / openai-compatible；CLI/SDK/Studio 同一契约与输出。
 - Studio 批量推理 Job：独立 ML 解释器子进程、真实进度/取消、失败行隔离、ID 覆盖率、产物 JSONL/meta/SHA，可一键进入评测。

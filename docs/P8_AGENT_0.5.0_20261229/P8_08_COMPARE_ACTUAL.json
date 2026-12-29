@@ -1,0 +1,48 @@
+{
+  "task": "compare",
+  "dataset": "/tmp/yj_soft/evalgen/candidate_smoke12.jsonl",
+  "labels": [
+    "supports",
+    "refutes",
+    "insufficient"
+  ],
+  "models": [
+    "g25",
+    "g18b"
+  ],
+  "results": [
+    {
+      "n": 12,
+      "acc": 0.5833,
+      "recall_supports": 0.5833,
+      "recall_refutes": 0.0,
+      "recall_insufficient": 0.0,
+      "macro_f1": 0.2456,
+      "auto_n": 7,
+      "coverage": 0.5833,
+      "auto_acc": 0.8571,
+      "name": "g25",
+      "status": "completed",
+      "report": "/tmp/yj_soft/compare_1_g25/report.json",
+      "predictions": "/tmp/yj_soft/compare_1_g25/predictions.jsonl",
+      "n_rows": 12
+    },
+    {
+      "n": 12,
+      "acc": 0.6667,
+      "recall_supports": 0.6667,
+      "recall_refutes": 0.0,
+      "recall_insufficient": 0.0,
+      "macro_f1": 0.2667,
+      "auto_n": 0,
+      "coverage": 0.0,
+      "auto_acc": null,
+      "name": "g18b",
+      "status": "completed",
+      "report": "/tmp/yj_soft/compare_2_g18b/report.json",
+      "predictions": "/tmp/yj_soft/compare_2_g18b/predictions.jsonl",
+      "n_rows": 12
+    }
+  ],
+  "status": "completed"
+}

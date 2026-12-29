@@ -22,7 +22,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from agent.config import dataset_aliases, load_config, model_aliases
 from agent.contracts import AgentError
+from agent.dataset_profile import profile_all
 from agent.experiment_memory import load_records, memory_path, summarize_records
+from agent.memory_store import MemoryStore
 from agent.orchestrator import load_state, request_control, run_pipeline
 from agent.planner import plan_task, planner_status, validate_plan
 
@@ -65,13 +67,18 @@ def _bootstrap():
                        "authorized": bool((entry.get("authorization") or {}).get("approved"))})
     datasets = [{"alias": k, "path": v} for k, v in sorted(dataset_aliases(cfg).items())]
     return {"ok": True, "models": models, "datasets": datasets,
+            "dataset_profiles": profile_all(cfg),
             "planner": planner_status("auto", cfg),
-            "planners": {mode: planner_status(mode, cfg) for mode in ("auto", "rule", "llm")},
+            "planners": {mode: planner_status(mode, cfg) for mode in ("auto", "rule", "local_llm", "compatible_api")},
             "runs_root": cfg.get("runs_root"),
-            "version": "0.4.0", "bind": "127.0.0.1",
+            "project": cfg.get("project") or "default",
+            "version": "0.5.0", "bind": "127.0.0.1",
+            "pages": ["home", "agent", "datasets", "models", "plan", "running", "results",
+                      "compare", "errors", "memory", "export", "settings"],
             "capabilities": {"real_backend": True, "plan_confirmation": True,
                              "live_progress": True, "resume": True,
                              "experiment_memory": True, "memory_api": "/api/agent/memory",
+                             "dataset_profiles": True, "model_connect": True,
                              "report_export": ["md", "json"]}}
 
 
@@ -139,12 +146,61 @@ def _history():
     return {"ok": True, "runs": out}
 
 
-def _memory():
+def _memory(query=None):
     cfg = load_config()
+    query = query or {}
+    project = query.get("project") or cfg.get("project")
+    if project:
+        store = MemoryStore(cfg.get("runs_root"), project)
+        records = store.search(keyword=query.get("q"), task=query.get("task"),
+                               model=query.get("model"), dataset=query.get("dataset"),
+                               status=query.get("status"), tags=query.get("tag"),
+                               limit=query.get("limit"))
+        return {"ok": True, "project": store.project, "memory": store.path,
+                "n": len(records), "records": records,
+                "summary": summarize_records(records, group_by="model_id")}
     records = load_records(memory_path(cfg.get("runs_root")))
-    return {"ok": True, "memory": memory_path(cfg.get("runs_root")),
+    return {"ok": True, "project": "default", "memory": memory_path(cfg.get("runs_root")),
             "n": len(records), "records": records[-100:],
             "summary": summarize_records(records, group_by="model_id")}
+
+
+def _datasets():
+    cfg = load_config()
+    return {"ok": True, "datasets": profile_all(cfg)}
+
+
+def _models():
+    cfg = load_config()
+    out = []
+    for alias, entry in sorted((cfg.get("models") or {}).items()):
+        out.append({"alias": alias, "task": entry.get("task"), "family": entry.get("family"),
+                    "path": entry.get("path"),
+                    "authorized": bool((entry.get("authorization") or {}).get("approved"))})
+    return {"ok": True, "models": out}
+
+
+def _errors(job_id=None):
+    if job_id:
+        data = _result(job_id)
+        return {"ok": True, "job_id": job_id, "errors": data.get("errors") or [],
+                "diagnosis": data.get("diagnosis") or {}}
+    cfg = load_config()
+    root = os.path.abspath(cfg["runs_root"])
+    best = []
+    if os.path.isdir(root):
+        for name in sorted(os.listdir(root), reverse=True):
+            d = os.path.join(root, name)
+            diag = os.path.join(d, "diagnosis.json")
+            if os.path.isfile(diag):
+                try:
+                    obj = load_state(diag)
+                except (OSError, ValueError):
+                    continue
+                best = obj.get("errors") or []
+                if best:
+                    return {"ok": True, "job_id": name, "errors": best[:50], "diagnosis": obj}
+    return {"ok": True, "job_id": None, "errors": best[:50], "diagnosis": {}}
 
 
 def _job_view(job_id):
@@ -345,13 +401,19 @@ class Handler(BaseHTTPRequestHandler):
             self._json(200, _bootstrap())
         elif path == "/api/agent/planner-status":
             mode = (q.get("planner") or "auto").strip()
-            if mode not in ("auto", "rule", "llm"):
-                return self._json(400, {"ok": False, "error": "planner must be auto/rule/llm"})
+            if mode not in ("auto", "rule", "local_llm", "compatible_api", "llm"):
+                return self._json(400, {"ok": False, "error": "bad planner mode"})
             return self._json(200, {"ok": True, "planner": planner_status(mode, load_config())})
+        elif path == "/api/agent/datasets":
+            self._json(200, _datasets())
+        elif path == "/api/agent/models":
+            self._json(200, _models())
+        elif path == "/api/agent/errors":
+            self._json(200, _errors(q.get("id")))
         elif path == "/api/agent/history":
             self._json(200, _history())
         elif path == "/api/agent/memory":
-            self._json(200, _memory())
+            self._json(200, _memory(q))
         elif path == "/api/agent/job":
             self._json(200, _job_view(q.get("id")))
         elif path == "/api/agent/result":
@@ -380,6 +442,31 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(200, _control(body))
             if self.path == "/api/agent/resume":
                 return self._json(200, _resume(body))
+            if self.path == "/api/agent/models/connect":
+                from agent.config_store import save_model
+                cfg = load_config()
+                return self._json(200, {"ok": True, "model": save_model(
+                    body.get("alias"), body.get("path"), body.get("task"), cfg=cfg)})
+            if self.path == "/api/agent/datasets/import":
+                from agent.config_store import save_dataset
+                cfg = load_config()
+                return self._json(200, {"ok": True, "dataset": save_dataset(
+                    body.get("alias"), body.get("path"), cfg=cfg)})
+            if self.path == "/api/agent/memory/note":
+                cfg = load_config()
+                project = body.get("project") or cfg.get("project")
+                if not project:
+                    raise AgentError("memory project is not configured")
+                store = MemoryStore(cfg.get("runs_root"), project)
+                store.add_note(body.get("record_id"), body.get("text"))
+                return self._json(200, {"ok": True})
+            if self.path == "/api/agent/memory/resume-plan":
+                cfg = load_config()
+                project = body.get("project") or cfg.get("project")
+                if not project:
+                    raise AgentError("memory project is not configured")
+                store = MemoryStore(cfg.get("runs_root"), project)
+                return self._json(200, {"ok": True, "draft": store.resume_plan(body.get("record_id"))})
             return self._json(404, {"ok": False, "error": "not found"})
         except AgentError as exc:
             return self._json(200, {"ok": False, "error": str(exc)})

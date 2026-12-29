@@ -93,7 +93,9 @@ def _validate_security(spec, cfg):
         spec["model_id"] = model["alias"] or spec.get("model_id")
         spec["model_path"] = model["path"]
         spec["dataset"] = dataset["path"]
-        return {"model": model, "dataset": dataset}
+        from .compatibility import check_task_compatibility
+        compatibility = check_task_compatibility(spec, cfg=cfg)
+        return {"model": model, "dataset": dataset, "compatibility": compatibility}
     if task == "compare":
         models = spec.get("models") or []
         if not isinstance(models, list) or len(models) < 2:
@@ -109,11 +111,15 @@ def _validate_security(spec, cfg):
         if spec.get("dataset"):
             security["dataset"] = validate_dataset(spec.get("dataset"), cfg=cfg)
             spec["dataset"] = security["dataset"]["path"]
+            from .compatibility import check_task_compatibility
+            security["compatibility"] = check_task_compatibility(spec, cfg=cfg)
         return security
     if task == "data_quality":
         dataset = validate_dataset(spec.get("dataset"), cfg=cfg)
         spec["dataset"] = dataset["path"]
-        return {"dataset": dataset}
+        from .compatibility import check_task_compatibility
+        compatibility = check_task_compatibility(spec, cfg=cfg)
+        return {"dataset": dataset, "compatibility": compatibility}
     return {}
 
 

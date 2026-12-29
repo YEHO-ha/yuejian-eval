@@ -1,0 +1,77 @@
+{
+  "schema": "yuejian.dataset_profile.v1",
+  "path": "/tmp/yj_soft/evalgen/ragtruth50.jsonl",
+  "configured_path": "/tmp/yj_soft/evalgen/ragtruth50.jsonl",
+  "sha256": "365618f93cdabbc409213d4d240f538ae9dff5070182c078ac36c3f616dba636",
+  "n_rows": 50,
+  "sampled_rows": 50,
+  "fields": [
+    "id",
+    "source_id",
+    "text",
+    "context",
+    "gold",
+    "gold_spans",
+    "task_type",
+    "model"
+  ],
+  "mapping": {
+    "id": "id",
+    "evidence": "context",
+    "answer": "text",
+    "gold": "gold",
+    "gold_spans": "gold_spans"
+  },
+  "mapping_confidence": "high",
+  "sample_values": {
+    "id": "7051",
+    "evidence": "name: Pattaya Thai Restaurant\naddress: 5918 Hollister Ave\ncity: Goleta\nstate: CA\ncategories: Restaurants, Thai\nhours: Tuesday: 17:0-21:0\nWednesday: 17:0-21:0\nThursday: 17:0-21:0\nFriday: 17:0-21:0\nSaturday: 17:0-21:0\nSunday: 17:0-21:0\nattributes: BusinessParking: garage: \nstreet: \nvalidated: \nlot: True\nvalet: \nRestaurantsReservations: True\nOutdoorSeating: \nWiFi: no\nRestaurantsTakeOut: True\nRestaurantsGoodForGroups: True\nMusic: \nAmbience: romantic: \nintimate: \ntouristy: \nhipster: \ndivey: \nclassy: \ntrendy: \nupscale: \ncasual: True\nbusiness_stars: 3.5\nreview_info: review_stars: 3.0\nreview_date: 2022-01-18 10:53:32\nreview_text: Went in for lunch and felt like I'd gone back in time. Service was lousy. The place was dark. An upgrade is sorely needed. Few customers. And you couldn't smell anything cooking despite the noise from the kitchen. Waited for server so I left!\nreview_stars: 1.0\nreview_date: 2021-10-29 04:42:47\nreview_text: Food poisoning. Ordered the spicy fried rice and it tasted bad, spicy in areas badly seasoned and food poisoning to follow. HORRIBLE.\nreview_stars: 4.0\nreview_date: 2021-10-01 03:55:33\nreview_text: As you can tell, I am a big fan of Pad Thai lol. This time is a Pad Thai from Pattaya Thai, and despite the chicken and shrimp being cooked very well and not overcooked, I unfortunately found this Pad Thai to be a bit bland. Now I have high standards for Pad Thai, but I know Pattaya is able to deliver better results. The flavors were all there, but with Pad Thai it is easy for there to be not enough flavor, which makes the dish taste terrible. This was alright.\n\nAveraged from my last review, this is 4 stars.",
+    "answer": "Pattaya Thai Restaurant is a local restaurant located at 5918 Hollister Ave in Goleta, CA. The restaurant specializes in Thai cuisine and offers dine-in and take-out services. It is open from 5:00 PM to 9:00 PM from Tuesday to Sunday.\n\nAccording to customer reviews, the restaurant has received mixed feedback. One customer mentioned that their experience was disappointing. They found the service to be poor, the ambiance dark, and the smell from the kitchen unpleasant. As a result, they decided to leave without being served. Another customer reported experiencing food poisoning after ordering the spicy fried rice, describing it as badly seasoned and tasting bad.\n\nOn the other hand, another customer mentioned being a fan of Pad Thai and had previously enjoyed their meals at Pattaya Thai. However, during their recent visit, they found the Pad Thai to be bland, although the chicken and shrimp were cooked well. Despite this, they still gave the restaurant a 4-star rating.\n\nBased on the structured data provided, Pattaya Thai Restaurant has a rating of 3.5 stars. It offers parking in a lot, accepts reservations, provides take-out options, and is suitable for groups. The restaurant does not offer outdoor seating and does not have WiFi. The ambiance is described as casual, and there is no mention of music.\n\nOverall, Pattaya Thai Restaurant has received mixed reviews, with some customers expressing dissatisfaction with the service and food quality, while others have enjoyed their meals in the past.",
+    "gold": 1,
+    "gold_spans": [
+      {
+        "start": 433,
+        "end": 470,
+        "text": "the smell from the kitchen unpleasant",
+        "label_type": "Evident Conflict"
+      },
+      {
+        "start": 744,
+        "end": 794,
+        "text": "had previously enjoyed their meals at Pattaya Thai",
+        "label_type": "Subtle Conflict"
+      },
+      {
+        "start": 1177,
+        "end": 1222,
+        "text": "The restaurant does not offer outdoor seating",
+        "label_type": "Evident Baseless Info"
+      }
+    ]
+  },
+  "label_space": [
+    "0",
+    "1"
+  ],
+  "answer_reference": true,
+  "evidence": true,
+  "char_spans": true,
+  "task_support": {
+    "relation_eval": {
+      "ok": false,
+      "reason": "RAGTruth schema (text/context/gold/gold_spans) has no relation claim/evidence pair; use data_quality or span_eval; do not map gold silently"
+    },
+    "span_eval": {
+      "ok": true,
+      "reason": "answer/claim + gold_spans detected"
+    },
+    "data_quality": {
+      "ok": true,
+      "reason": "RAGTruth rows are auditable as a dataset"
+    }
+  },
+  "suggested_tasks": [
+    "span_eval",
+    "data_quality"
+  ]
+}

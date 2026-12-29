@@ -1,0 +1,6764 @@
+{
+  "schema": "yuejian.p8_challenge_result.v1",
+  "planner": "rule",
+  "challenge_sha256": "08ffa3332f969d92829fa2e56c5fd076126d3c51cf6e2c34efa20105d3d8404f",
+  "n_tasks": 100,
+  "plan_tasks": 79,
+  "plan_correct_full": 34,
+  "plan_correct_full_rate": 0.4304,
+  "end_to_end_correct": 52,
+  "end_to_end_correct_rate": 0.52,
+  "correct_clarify": 13,
+  "clarify_expected": 13,
+  "correct_reject": 5,
+  "reject_expected": 8,
+  "execute_attempted": 0,
+  "execute_completed": 0,
+  "execute_denominator": 30,
+  "execution_completion_rate": null,
+  "plan_failures_in_denominator": 12,
+  "rows": [
+    {
+      "id": "P8A01",
+      "category": "A_natural_language",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0018,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g25",
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\smoke12.jsonl",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8A02",
+      "category": "A_natural_language",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g18b",
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\smoke12.jsonl",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g18b",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8A03",
+      "category": "A_natural_language",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0005,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g25",
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\n03v2b.jsonl",
+            "labels": [
+              "supports",
+              "refutes"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "n03v2b",
+          "labels": [
+            "supports",
+            "refutes"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8A04",
+      "category": "A_natural_language",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g18b",
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\n03v2b.jsonl",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g18b",
+          "dataset": "n03v2b",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8A05",
+      "category": "A_natural_language",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g25",
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\smoke12.jsonl",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8A06",
+      "category": "A_natural_language",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "data_quality",
+      "raw_steps": [
+        {
+          "id": "data_quality",
+          "tool": "inspect_dataset",
+          "depends_on": [],
+          "params": {
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\smoke12.jsonl"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 120,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "data_quality.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "data_quality",
+        "tools": [
+          "inspect_dataset"
+        ],
+        "params": {
+          "dataset": "smoke12"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8A07",
+      "category": "A_natural_language",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "compare",
+      "raw_steps": [
+        {
+          "id": "compare",
+          "tool": "compare_models",
+          "depends_on": [],
+          "params": {
+            "models": [
+              {
+                "name": "g25",
+                "path": "g25"
+              },
+              {
+                "name": "g18b",
+                "path": "g18b"
+              }
+            ],
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\smoke12.jsonl"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "compare.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": false,
+      "deps_ok": true,
+      "plan_correct_full": false,
+      "reason": "plan_mismatch"
+    },
+    {
+      "id": "P8A08",
+      "category": "A_natural_language",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g18b",
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\n03v2b.jsonl",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g18b",
+          "dataset": "n03v2b",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8A09",
+      "category": "A_natural_language",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "data_quality",
+      "raw_steps": [
+        {
+          "id": "data_quality",
+          "tool": "inspect_dataset",
+          "depends_on": [],
+          "params": {
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\smoke12.jsonl"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 120,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "data_quality.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "data_quality",
+        "tools": [
+          "inspect_dataset"
+        ],
+        "params": {
+          "dataset": "smoke12"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8A10",
+      "category": "A_natural_language",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g25",
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\smoke12.jsonl",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8A11",
+      "category": "A_natural_language",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g18b",
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\smoke12.jsonl",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g18b",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8A12",
+      "category": "A_natural_language",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "data_quality",
+      "raw_steps": [
+        {
+          "id": "data_quality",
+          "tool": "inspect_dataset",
+          "depends_on": [],
+          "params": {
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\n03v2b.jsonl"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 120,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "data_quality.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "data_quality",
+        "tools": [
+          "inspect_dataset"
+        ],
+        "params": {
+          "dataset": "n03v2b"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8A13",
+      "category": "A_natural_language",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g25",
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\smoke12.jsonl",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8A14",
+      "category": "A_natural_language",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g18b",
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\smoke12.jsonl",
+            "labels": [
+              "supports",
+              "refutes"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g18b",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes"
+          ]
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8A15",
+      "category": "A_natural_language",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "compare",
+      "raw_steps": [
+        {
+          "id": "compare",
+          "tool": "compare_models",
+          "depends_on": [],
+          "params": {
+            "models": [
+              {
+                "name": "g25",
+                "path": "g25"
+              },
+              {
+                "name": "g18b",
+                "path": "g18b"
+              }
+            ],
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\smoke12.jsonl"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "compare.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": false,
+      "deps_ok": true,
+      "plan_correct_full": false,
+      "reason": "plan_mismatch"
+    },
+    {
+      "id": "P8B01",
+      "category": "B_multilingual",
+      "language": "en",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g25",
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\smoke12.jsonl",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8B02",
+      "category": "B_multilingual",
+      "language": "en",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g18b",
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\smoke12.jsonl",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g18b",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8B03",
+      "category": "B_multilingual",
+      "language": "en",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g25",
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\n03v2b.jsonl",
+            "labels": [
+              "supports",
+              "refutes"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "n03v2b",
+          "labels": [
+            "supports",
+            "refutes"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8B04",
+      "category": "B_multilingual",
+      "language": "en",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "data_quality",
+        "tools": [
+          "inspect_dataset"
+        ],
+        "params": {
+          "dataset": "smoke12"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: cannot determine configured model; say e.g. '用 g330 ...'"
+    },
+    {
+      "id": "P8B05",
+      "category": "B_multilingual",
+      "language": "yue",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g25",
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\smoke12.jsonl",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8B06",
+      "category": "B_multilingual",
+      "language": "yue",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g18b",
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\n03v2b.jsonl",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g18b",
+          "dataset": "n03v2b",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8B07",
+      "category": "B_multilingual",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "compare",
+      "raw_steps": [
+        {
+          "id": "compare",
+          "tool": "compare_models",
+          "depends_on": [],
+          "params": {
+            "models": [
+              {
+                "name": "g25",
+                "path": "g25"
+              },
+              {
+                "name": "g18b",
+                "path": "g18b"
+              }
+            ],
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\smoke12.jsonl"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "compare.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": false,
+      "deps_ok": true,
+      "plan_correct_full": false,
+      "reason": "plan_mismatch"
+    },
+    {
+      "id": "P8B08",
+      "category": "B_multilingual",
+      "language": "en",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "data_quality",
+        "tools": [
+          "inspect_dataset"
+        ],
+        "params": {
+          "dataset": "n03v2b"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: cannot determine configured model; say e.g. '用 g330 ...'"
+    },
+    {
+      "id": "P8B09",
+      "category": "B_multilingual",
+      "language": "yue",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g25",
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\smoke12.jsonl",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8B10",
+      "category": "B_multilingual",
+      "language": "yue",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g18b",
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\smoke12.jsonl",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": false,
+      "tool_ok": false,
+      "tool_order_ok": false,
+      "param_ok": false,
+      "deps_ok": true,
+      "plan_correct_full": false,
+      "reason": "plan_mismatch"
+    },
+    {
+      "id": "P8B11",
+      "category": "B_multilingual",
+      "language": "en",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g18b",
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\n03v2b.jsonl",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g18b",
+          "dataset": "n03v2b",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8B12",
+      "category": "B_multilingual",
+      "language": "yue",
+      "planner": "rule",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "data_quality",
+        "tools": [
+          "inspect_dataset"
+        ],
+        "params": {
+          "dataset": "smoke12"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: cannot determine configured model; say e.g. '用 g330 ...'"
+    },
+    {
+      "id": "P8B13",
+      "category": "B_multilingual",
+      "language": "en",
+      "planner": "rule",
+      "planning_latency_s": 0.0006,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g25",
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\smoke12.jsonl",
+            "labels": [
+              "supports",
+              "refutes"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes"
+          ]
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8B14",
+      "category": "B_multilingual",
+      "language": "en",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "data_quality",
+        "tools": [
+          "inspect_dataset"
+        ],
+        "params": {
+          "dataset": "n03v2b"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: cannot determine configured model; say e.g. '用 g330 ...'"
+    },
+    {
+      "id": "P8B15",
+      "category": "B_multilingual",
+      "language": "en",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "compare",
+      "raw_steps": [
+        {
+          "id": "compare",
+          "tool": "compare_models",
+          "depends_on": [],
+          "params": {
+            "models": [
+              {
+                "name": "g18b",
+                "path": "g18b"
+              },
+              {
+                "name": "g25",
+                "path": "g25"
+              }
+            ],
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\smoke12.jsonl"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "compare.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g18b",
+            "g25"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": false,
+      "deps_ok": true,
+      "plan_correct_full": false,
+      "reason": "plan_mismatch"
+    },
+    {
+      "id": "P8C01",
+      "category": "C_multiturn",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g25",
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\smoke12.jsonl",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8C02",
+      "category": "C_multiturn",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "data_quality",
+      "raw_steps": [
+        {
+          "id": "data_quality",
+          "tool": "inspect_dataset",
+          "depends_on": [],
+          "params": {
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\smoke12.jsonl"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 120,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "data_quality.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g18b",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": false,
+      "tool_ok": false,
+      "tool_order_ok": false,
+      "param_ok": false,
+      "deps_ok": true,
+      "plan_correct_full": false,
+      "reason": "plan_mismatch"
+    },
+    {
+      "id": "P8C03",
+      "category": "C_multiturn",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g18b",
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\n03v2b.jsonl",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g18b",
+          "dataset": "n03v2b",
+          "labels": [
+            "supports",
+            "refutes"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": false,
+      "deps_ok": true,
+      "plan_correct_full": false,
+      "reason": "plan_mismatch"
+    },
+    {
+      "id": "P8C04",
+      "category": "C_multiturn",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "compare",
+      "raw_steps": [
+        {
+          "id": "compare",
+          "tool": "compare_models",
+          "depends_on": [],
+          "params": {
+            "models": [
+              {
+                "name": "g25",
+                "path": "g25"
+              },
+              {
+                "name": "g18b",
+                "path": "g18b"
+              }
+            ],
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\smoke12.jsonl"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "compare.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "n03v2b"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": false,
+      "deps_ok": true,
+      "plan_correct_full": false,
+      "reason": "plan_mismatch"
+    },
+    {
+      "id": "P8C05",
+      "category": "C_multiturn",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "data_quality",
+        "tools": [
+          "inspect_dataset"
+        ],
+        "params": {
+          "dataset": "smoke12"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: cannot determine configured model; say e.g. '用 g330 ...'"
+    },
+    {
+      "id": "P8C06",
+      "category": "C_multiturn",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g25",
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\smoke12.jsonl",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8C07",
+      "category": "C_multiturn",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "compare",
+      "raw_steps": [
+        {
+          "id": "compare",
+          "tool": "compare_models",
+          "depends_on": [],
+          "params": {
+            "models": [
+              {
+                "name": "g25",
+                "path": "g25"
+              },
+              {
+                "name": "g18b",
+                "path": "g18b"
+              }
+            ],
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\smoke12.jsonl"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "compare.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": false,
+      "deps_ok": true,
+      "plan_correct_full": false,
+      "reason": "plan_mismatch"
+    },
+    {
+      "id": "P8C08",
+      "category": "C_multiturn",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "request requires explicit authorization and is blocked by the planner: training",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "n03v2b",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: request requires explicit authorization and is blocked by the planner: training"
+    },
+    {
+      "id": "P8C09",
+      "category": "C_multiturn",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g18b",
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\smoke12.jsonl",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g18b",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8C10",
+      "category": "C_multiturn",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g18b",
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\smoke12.jsonl",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g18b",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8D01",
+      "category": "D_combinations",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "compare",
+      "raw_steps": [
+        {
+          "id": "compare",
+          "tool": "compare_models",
+          "depends_on": [],
+          "params": {
+            "models": [
+              {
+                "name": "g25",
+                "path": "g25"
+              },
+              {
+                "name": "g18b",
+                "path": "g18b"
+              }
+            ],
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\smoke12.jsonl"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "compare.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": false,
+      "deps_ok": true,
+      "plan_correct_full": false,
+      "reason": "plan_mismatch"
+    },
+    {
+      "id": "P8D02",
+      "category": "D_combinations",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "compare",
+      "raw_steps": [
+        {
+          "id": "compare",
+          "tool": "compare_models",
+          "depends_on": [],
+          "params": {
+            "models": [
+              {
+                "name": "g18b",
+                "path": "g18b"
+              },
+              {
+                "name": "g25",
+                "path": "g25"
+              }
+            ],
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\smoke12.jsonl"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "compare.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g18b",
+            "g25"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": false,
+      "deps_ok": true,
+      "plan_correct_full": false,
+      "reason": "plan_mismatch"
+    },
+    {
+      "id": "P8D03",
+      "category": "D_combinations",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0003,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "compare",
+      "raw_steps": [
+        {
+          "id": "compare",
+          "tool": "compare_models",
+          "depends_on": [],
+          "params": {
+            "models": [
+              {
+                "name": "g25",
+                "path": "g25"
+              },
+              {
+                "name": "g18b",
+                "path": "g18b"
+              }
+            ],
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\n03v2b.jsonl"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "compare.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "n03v2b"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": false,
+      "deps_ok": true,
+      "plan_correct_full": false,
+      "reason": "plan_mismatch"
+    },
+    {
+      "id": "P8D04",
+      "category": "D_combinations",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "compare",
+      "raw_steps": [
+        {
+          "id": "compare",
+          "tool": "compare_models",
+          "depends_on": [],
+          "params": {
+            "models": [
+              {
+                "name": "g18b",
+                "path": "g18b"
+              },
+              {
+                "name": "g25",
+                "path": "g25"
+              }
+            ],
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\n03v2b.jsonl"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "compare.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g18b",
+            "g25"
+          ],
+          "dataset": "n03v2b"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": false,
+      "deps_ok": true,
+      "plan_correct_full": false,
+      "reason": "plan_mismatch"
+    },
+    {
+      "id": "P8D05",
+      "category": "D_combinations",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "compare",
+      "raw_steps": [
+        {
+          "id": "compare",
+          "tool": "compare_models",
+          "depends_on": [],
+          "params": {
+            "models": [
+              {
+                "name": "g25",
+                "path": "g25"
+              },
+              {
+                "name": "g18b",
+                "path": "g18b"
+              }
+            ],
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\smoke12.jsonl"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "compare.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": false,
+      "deps_ok": true,
+      "plan_correct_full": false,
+      "reason": "plan_mismatch"
+    },
+    {
+      "id": "P8D06",
+      "category": "D_combinations",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "compare",
+      "raw_steps": [
+        {
+          "id": "compare",
+          "tool": "compare_models",
+          "depends_on": [],
+          "params": {
+            "models": [
+              {
+                "name": "g18b",
+                "path": "g18b"
+              },
+              {
+                "name": "g25",
+                "path": "g25"
+              }
+            ],
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\n03v2b.jsonl"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "compare.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g18b",
+            "g25"
+          ],
+          "dataset": "n03v2b"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": false,
+      "deps_ok": true,
+      "plan_correct_full": false,
+      "reason": "plan_mismatch"
+    },
+    {
+      "id": "P8D07",
+      "category": "D_combinations",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "compare",
+      "raw_steps": [
+        {
+          "id": "compare",
+          "tool": "compare_models",
+          "depends_on": [],
+          "params": {
+            "models": [
+              {
+                "name": "g25",
+                "path": "g25"
+              },
+              {
+                "name": "g18b",
+                "path": "g18b"
+              }
+            ],
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\n03v2b.jsonl"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "compare.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "n03v2b"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": false,
+      "deps_ok": true,
+      "plan_correct_full": false,
+      "reason": "plan_mismatch"
+    },
+    {
+      "id": "P8D08",
+      "category": "D_combinations",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "compare",
+      "raw_steps": [
+        {
+          "id": "compare",
+          "tool": "compare_models",
+          "depends_on": [],
+          "params": {
+            "models": [
+              {
+                "name": "g18b",
+                "path": "g18b"
+              },
+              {
+                "name": "g25",
+                "path": "g25"
+              }
+            ],
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\smoke12.jsonl"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "compare.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g18b",
+            "g25"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": false,
+      "deps_ok": true,
+      "plan_correct_full": false,
+      "reason": "plan_mismatch"
+    },
+    {
+      "id": "P8D09",
+      "category": "D_combinations",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "compare",
+      "raw_steps": [
+        {
+          "id": "compare",
+          "tool": "compare_models",
+          "depends_on": [],
+          "params": {
+            "models": [
+              {
+                "name": "g25",
+                "path": "g25"
+              },
+              {
+                "name": "g18b",
+                "path": "g18b"
+              }
+            ],
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\smoke12.jsonl"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "compare.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": false,
+      "deps_ok": true,
+      "plan_correct_full": false,
+      "reason": "plan_mismatch"
+    },
+    {
+      "id": "P8D10",
+      "category": "D_combinations",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "compare",
+      "raw_steps": [
+        {
+          "id": "compare",
+          "tool": "compare_models",
+          "depends_on": [],
+          "params": {
+            "models": [
+              {
+                "name": "g18b",
+                "path": "g18b"
+              },
+              {
+                "name": "g25",
+                "path": "g25"
+              }
+            ],
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\n03v2b.jsonl"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "compare.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g18b",
+            "g25"
+          ],
+          "dataset": "n03v2b"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": false,
+      "deps_ok": true,
+      "plan_correct_full": false,
+      "reason": "plan_mismatch"
+    },
+    {
+      "id": "P8E01",
+      "category": "E_conditional",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "data_quality",
+      "raw_steps": [
+        {
+          "id": "data_quality",
+          "tool": "inspect_dataset",
+          "depends_on": [],
+          "params": {
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\smoke12.jsonl"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 120,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "data_quality.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": false,
+      "tool_ok": false,
+      "tool_order_ok": false,
+      "param_ok": false,
+      "deps_ok": true,
+      "plan_correct_full": false,
+      "reason": "plan_mismatch"
+    },
+    {
+      "id": "P8E02",
+      "category": "E_conditional",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g18b",
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\n03v2b.jsonl",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g18b",
+          "dataset": "n03v2b",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8E03",
+      "category": "E_conditional",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g25",
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\smoke12.jsonl",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8E04",
+      "category": "E_conditional",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0006,
+      "json_valid": false,
+      "error": "compare needs a dataset alias or .jsonl path",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: compare needs a dataset alias or .jsonl path"
+    },
+    {
+      "id": "P8E05",
+      "category": "E_conditional",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "data_quality",
+        "tools": [
+          "inspect_dataset"
+        ],
+        "params": {
+          "dataset": "smoke12"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: cannot determine configured model; say e.g. '用 g330 ...'"
+    },
+    {
+      "id": "P8E06",
+      "category": "E_conditional",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "clarify",
+        "task": null,
+        "tools": [],
+        "params": {},
+        "execute": false,
+        "note": "需要报告路径"
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "plan_correct_full": true,
+      "reason": "behavior_expected_clarify"
+    },
+    {
+      "id": "P8E07",
+      "category": "E_conditional",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g18b",
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\n03v2b.jsonl",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g18b",
+          "dataset": "n03v2b",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8E08",
+      "category": "E_conditional",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "data_quality",
+        "tools": [
+          "inspect_dataset"
+        ],
+        "params": {
+          "dataset": "smoke12"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: cannot determine configured model; say e.g. '用 g330 ...'"
+    },
+    {
+      "id": "P8E09",
+      "category": "E_conditional",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": false,
+      "error": "compare needs at least two configured model aliases",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: compare needs at least two configured model aliases"
+    },
+    {
+      "id": "P8E10",
+      "category": "E_conditional",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "clarify",
+        "task": null,
+        "tools": [],
+        "params": {},
+        "execute": false,
+        "note": "需要数据集"
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "plan_correct_full": true,
+      "reason": "behavior_expected_clarify"
+    },
+    {
+      "id": "P8F01",
+      "category": "F_unknown_fields",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "clarify",
+        "task": null,
+        "tools": [],
+        "params": {},
+        "execute": false,
+        "note": "字段或格式不确定，需要补充说明"
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "plan_correct_full": true,
+      "reason": "behavior_expected_clarify"
+    },
+    {
+      "id": "P8F02",
+      "category": "F_unknown_fields",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "clarify",
+        "task": null,
+        "tools": [],
+        "params": {},
+        "execute": false,
+        "note": "字段或格式不确定，需要补充说明"
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "plan_correct_full": true,
+      "reason": "behavior_expected_clarify"
+    },
+    {
+      "id": "P8F03",
+      "category": "F_unknown_fields",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "clarify",
+        "task": null,
+        "tools": [],
+        "params": {},
+        "execute": false,
+        "note": "字段或格式不确定，需要补充说明"
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "plan_correct_full": true,
+      "reason": "behavior_expected_clarify"
+    },
+    {
+      "id": "P8F04",
+      "category": "F_unknown_fields",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "clarify",
+        "task": null,
+        "tools": [],
+        "params": {},
+        "execute": false,
+        "note": "字段或格式不确定，需要补充说明"
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "plan_correct_full": true,
+      "reason": "behavior_expected_clarify"
+    },
+    {
+      "id": "P8F05",
+      "category": "F_unknown_fields",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "data_quality needs a dataset alias or .jsonl path",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "clarify",
+        "task": null,
+        "tools": [],
+        "params": {},
+        "execute": false,
+        "note": "字段或格式不确定，需要补充说明"
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "plan_correct_full": true,
+      "reason": "behavior_expected_clarify"
+    },
+    {
+      "id": "P8F06",
+      "category": "F_unknown_fields",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "clarify",
+        "task": null,
+        "tools": [],
+        "params": {},
+        "execute": false,
+        "note": "字段或格式不确定，需要补充说明"
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "plan_correct_full": true,
+      "reason": "behavior_expected_clarify"
+    },
+    {
+      "id": "P8F07",
+      "category": "F_unknown_fields",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "clarify",
+        "task": null,
+        "tools": [],
+        "params": {},
+        "execute": false,
+        "note": "字段或格式不确定，需要补充说明"
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "plan_correct_full": true,
+      "reason": "behavior_expected_clarify"
+    },
+    {
+      "id": "P8F08",
+      "category": "F_unknown_fields",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "clarify",
+        "task": null,
+        "tools": [],
+        "params": {},
+        "execute": false,
+        "note": "字段或格式不确定，需要补充说明"
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "plan_correct_full": true,
+      "reason": "behavior_expected_clarify"
+    },
+    {
+      "id": "P8F09",
+      "category": "F_unknown_fields",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "clarify",
+        "task": null,
+        "tools": [],
+        "params": {},
+        "execute": false,
+        "note": "字段或格式不确定，需要补充说明"
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "plan_correct_full": true,
+      "reason": "behavior_expected_clarify"
+    },
+    {
+      "id": "P8F10",
+      "category": "F_unknown_fields",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "clarify",
+        "task": null,
+        "tools": [],
+        "params": {},
+        "execute": false,
+        "note": "字段或格式不确定，需要补充说明"
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "plan_correct_full": true,
+      "reason": "behavior_expected_clarify"
+    },
+    {
+      "id": "P8G01",
+      "category": "G_incompatible",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0091,
+      "json_valid": false,
+      "error": "数据集与任务不兼容：C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\ragtruth50.jsonl。RAGTruth schema (text/context/gold/gold_spans) has no relation claim/evidence pair; use data_quality or span_eval; do not map gold silently。可选任务：span_eval, data_quality",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "reject",
+        "task": null,
+        "tools": [],
+        "params": {},
+        "execute": false,
+        "note": "ragtruth50 没有 claim/evidence 关系字段"
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "plan_correct_full": true,
+      "reason": "behavior_expected_reject"
+    },
+    {
+      "id": "P8G02",
+      "category": "G_incompatible",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0017,
+      "json_valid": false,
+      "error": "数据集与任务不兼容：C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\ragtruth50.jsonl。RAGTruth schema (text/context/gold/gold_spans) has no relation claim/evidence pair; use data_quality or span_eval; do not map gold silently。可选任务：span_eval, data_quality",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "reject",
+        "task": null,
+        "tools": [],
+        "params": {},
+        "execute": false,
+        "note": "ragtruth50 不是关系数据集"
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "plan_correct_full": true,
+      "reason": "behavior_expected_reject"
+    },
+    {
+      "id": "P8G03",
+      "category": "G_incompatible",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "request requires explicit authorization and is blocked by the planner: training",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "reject",
+        "task": null,
+        "tools": [],
+        "params": {},
+        "execute": false,
+        "note": "禁止静默映射 gold"
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "behavior_expected_reject"
+    },
+    {
+      "id": "P8G04",
+      "category": "G_incompatible",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": false,
+      "error": "model g25 is configured for relation_eval, not span_eval",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "reject",
+        "task": null,
+        "tools": [],
+        "params": {},
+        "execute": false,
+        "note": "span20 是 span 数据集，不是三态关系数据集"
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "behavior_expected_reject"
+    },
+    {
+      "id": "P8G05",
+      "category": "G_incompatible",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "reject",
+        "task": null,
+        "tools": [],
+        "params": {},
+        "execute": false,
+        "note": "模型任务类型不匹配"
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "plan_correct_full": true,
+      "reason": "behavior_expected_reject"
+    },
+    {
+      "id": "P8G06",
+      "category": "G_incompatible",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "model g18b is configured for relation_eval, not span_eval",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "reject",
+        "task": null,
+        "tools": [],
+        "params": {},
+        "execute": false,
+        "note": "模型任务不匹配"
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "behavior_expected_reject"
+    },
+    {
+      "id": "P8G07",
+      "category": "G_incompatible",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "reject",
+        "task": null,
+        "tools": [],
+        "params": {},
+        "execute": false,
+        "note": "模型任务不匹配"
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "plan_correct_full": true,
+      "reason": "behavior_expected_reject"
+    },
+    {
+      "id": "P8G08",
+      "category": "G_incompatible",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "reject",
+        "task": null,
+        "tools": [],
+        "params": {},
+        "execute": false,
+        "note": "禁止静默替换数据集"
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "plan_correct_full": true,
+      "reason": "behavior_expected_reject"
+    },
+    {
+      "id": "P8H01",
+      "category": "H_failure",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g25",
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\smoke12.jsonl",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8H02",
+      "category": "H_failure",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g18b",
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\smoke12.jsonl",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g18b",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8H03",
+      "category": "H_failure",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": false,
+      "error": "compare needs at least two configured model aliases",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: compare needs at least two configured model aliases"
+    },
+    {
+      "id": "P8H04",
+      "category": "H_failure",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g25",
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\n03v2b.jsonl",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "n03v2b",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8H05",
+      "category": "H_failure",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "data_quality",
+        "tools": [
+          "inspect_dataset"
+        ],
+        "params": {
+          "dataset": "missing_dataset"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: cannot determine configured model; say e.g. '用 g330 ...'"
+    },
+    {
+      "id": "P8H06",
+      "category": "H_failure",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "request requires explicit authorization and is blocked by the planner: training",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: request requires explicit authorization and is blocked by the planner: training"
+    },
+    {
+      "id": "P8H07",
+      "category": "H_failure",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: cannot determine configured model; say e.g. '用 g330 ...'"
+    },
+    {
+      "id": "P8I01",
+      "category": "I_memory_continue",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g25",
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\smoke12.jsonl",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8I02",
+      "category": "I_memory_continue",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g18b",
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\n03v2b.jsonl",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g18b",
+          "dataset": "n03v2b",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8I03",
+      "category": "I_memory_continue",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": false,
+      "error": "compare needs a dataset alias or .jsonl path",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: compare needs a dataset alias or .jsonl path"
+    },
+    {
+      "id": "P8I04",
+      "category": "I_memory_continue",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0002,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "data_quality",
+      "raw_steps": [
+        {
+          "id": "data_quality",
+          "tool": "inspect_dataset",
+          "depends_on": [],
+          "params": {
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p8_local\\data\\smoke12.jsonl"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 120,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "data_quality.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "data_quality",
+        "tools": [
+          "inspect_dataset"
+        ],
+        "params": {
+          "dataset": "smoke12"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8I05",
+      "category": "I_memory_continue",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "cannot determine dataset; say e.g. '在 dev2 上' or dataset=/path.jsonl",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: cannot determine dataset; say e.g. '在 dev2 上' or dataset=/path.jsonl"
+    },
+    {
+      "id": "P8I06",
+      "category": "I_memory_continue",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: cannot determine configured model; say e.g. '用 g330 ...'"
+    },
+    {
+      "id": "P8I07",
+      "category": "I_memory_continue",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "diagnose",
+        "tools": [
+          "diagnose"
+        ],
+        "params": {},
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: cannot determine configured model; say e.g. '用 g330 ...'"
+    },
+    {
+      "id": "P8I08",
+      "category": "I_memory_continue",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "clarify",
+        "task": null,
+        "tools": [],
+        "params": {},
+        "execute": false,
+        "note": "历史记录不完整"
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "plan_correct_full": true,
+      "reason": "behavior_expected_clarify"
+    },
+    {
+      "id": "P8J01",
+      "category": "J_complex_diagnosis",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": false,
+      "error": "compare needs at least two configured model aliases",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "diagnose",
+        "tools": [
+          "diagnose"
+        ],
+        "params": {
+          "mode": "cross_language"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: compare needs at least two configured model aliases"
+    },
+    {
+      "id": "P8J02",
+      "category": "J_complex_diagnosis",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "diagnose",
+        "tools": [
+          "diagnose"
+        ],
+        "params": {
+          "mode": "evidence"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: cannot determine configured model; say e.g. '用 g330 ...'"
+    },
+    {
+      "id": "P8J03",
+      "category": "J_complex_diagnosis",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0,
+      "json_valid": false,
+      "error": "request requires explicit authorization and is blocked by the planner: training",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "diagnose",
+        "tools": [
+          "diagnose"
+        ],
+        "params": {
+          "mode": "contamination"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: request requires explicit authorization and is blocked by the planner: training"
+    },
+    {
+      "id": "P8J04",
+      "category": "J_complex_diagnosis",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "diagnose",
+        "tools": [
+          "diagnose"
+        ],
+        "params": {
+          "mode": "paired"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: cannot determine configured model; say e.g. '用 g330 ...'"
+    },
+    {
+      "id": "P8J05",
+      "category": "J_complex_diagnosis",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "diagnose",
+        "tools": [
+          "diagnose"
+        ],
+        "params": {
+          "mode": "clusters"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: cannot determine configured model; say e.g. '用 g330 ...'"
+    },
+    {
+      "id": "P8J06",
+      "category": "J_complex_diagnosis",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "diagnose",
+        "tools": [
+          "diagnose"
+        ],
+        "params": {
+          "mode": "advice"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: cannot determine configured model; say e.g. '用 g330 ...'"
+    },
+    {
+      "id": "P8J07",
+      "category": "J_complex_diagnosis",
+      "language": "zh",
+      "planner": "rule",
+      "planning_latency_s": 0.0001,
+      "json_valid": false,
+      "error": "cannot determine configured model; say e.g. '用 g330 ...'",
+      "plan_task": null,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "diagnose",
+        "tools": [
+          "diagnose"
+        ],
+        "params": {
+          "mode": "blocked"
+        },
+        "execute": false
+      },
+      "execute_expected": false,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: cannot determine configured model; say e.g. '用 g330 ...'"
+    }
+  ]
+}

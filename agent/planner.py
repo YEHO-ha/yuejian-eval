@@ -30,6 +30,7 @@ MAX_TOOL_CALLS = 20
 MAX_BUDGET_SECONDS = 86400
 ALLOWED_PERMISSIONS = {"read_only", "run_dir_write", "local_model_read"}
 PLAN_TASKS = ("relation_eval", "span_eval", "compare", "diagnose", "data_quality")
+PLANNER_MODES = ("auto", "rule", "local_llm", "compatible_api")
 
 
 def _step(sid, tool, depends_on=None, params=None, permissions=None, budget=None, acceptance=None):
@@ -188,7 +189,7 @@ class RulePlanner:
 
     def plan(self, text, cfg=None):
         guard_request(text)
-        return _enrich(parse_task(text), "rule", "offline_rule",
+        return _enrich(parse_task(text, cfg), "rule", "offline_rule",
                        "deterministic parser; not an LLM", cfg=cfg)
 
 
@@ -202,14 +203,33 @@ class LLMPlanner:
 
     name = "llm"
 
-    def __init__(self, cfg=None, backend=None):
+    def __init__(self, cfg=None, backend=None, mode="auto"):
         self.cfg = cfg or load_config()
         self.backend = backend if backend is not None else build_backend(self.cfg)
+        self.mode = mode
 
     def status(self):
         if self.backend is None:
             return {"available": False, "verified": False, "kind": "llm", "status": "blocked",
                     "reason": "no configured LLM backend (no endpoint/command)"}
+        section = (self.cfg or {}).get("llm") or {}
+        if self.mode == "local_llm":
+            transport = str(section.get("transport") or "").lower()
+            endpoint = str(section.get("endpoint") or "")
+            local = transport in ("command", "local_command", "exec") or any(
+                host in endpoint for host in ("127.0.0.1", "localhost", "::1"))
+            if not local:
+                return {"available": False, "verified": False, "kind": "llm",
+                        "status": "blocked", "mode": self.mode,
+                        "reason": "local_llm requires a local transport/loopback endpoint"}
+        if self.mode == "compatible_api":
+            allowed = (section.get("authorized") is True and
+                       section.get("remote_authorized") is True and
+                       os.environ.get("YJ_AGENT_ALLOW_LLM", "").lower() in ("1", "true", "yes", "on"))
+            if not allowed:
+                return {"available": False, "verified": False, "kind": "llm",
+                        "status": "blocked", "mode": self.mode,
+                        "reason": "compatible_api requires authorized + remote_authorized + YJ_AGENT_ALLOW_LLM=1"}
         return self.backend.status()
 
     def plan(self, text, cfg=None):
@@ -222,10 +242,18 @@ class LLMPlanner:
         if not status.get("available"):
             raise AgentError("LLM planner unavailable: %s" % status.get("reason"))
         prompt = build_llm_prompt(text, cfg or self.cfg)
+        # Static tool cards are cached; the request remains the variable part.
+        try:
+            from .prompt_builder import build_cached_prompt, prompt_metrics
+            prompt = build_cached_prompt(text, cfg or self.cfg)
+            prompt_info = prompt_metrics(text, cfg or self.cfg)
+        except Exception:
+            prompt_info = {"prompt_version": PLAN_VERSION, "prompt_chars": len(prompt)}
         raw = self.backend.complete(prompt)
         plan = parse_llm_plan(raw)
         plan = validate_plan(plan, cfg or self.cfg)
         plan["llm_raw"] = raw
+        plan["prompt_info"] = prompt_info
         # Preserve the model-authored steps before the executor canonicalizes them;
         # benchmark/audit can compare LLM tool choices with the executable plan.
         raw_steps = copy.deepcopy(plan.get("steps") or [])
@@ -448,34 +476,74 @@ def validate_plan(plan, cfg=None):
     return out
 
 
+def _is_simple_request(text):
+    """Conservative complexity gate: only clear single-step requests get rules first."""
+    text = str(text or "")
+    if len(text) > 120:
+        return False
+    markers = ("然后", "接着", "再", "如果", "否则", "同时", "比较", "对比", "继续",
+               "上次", "历史", "多个模型", "多个数据集", "缺失", "未知字段", "格式",
+               "then", "if", "otherwise", "compare", "continue", "previous", "multiple")
+    low = text.lower()
+    if any(m in low for m in markers):
+        return False
+    return bool(re.search(r"[a-zA-Z0-9_\u4e00-\u9fff]", text))
+
+
+def planner_mode_status(mode="auto", cfg=None):
+    """Return an explicit status for every documented planner mode."""
+    mode = str(mode or "auto")
+    cfg = cfg or load_config()
+    if mode == "rule":
+        return {"mode": "rule", "available": True, "verified": False, "kind": "rule",
+                "status": "offline_rule", "reason": "deterministic parser; not an LLM"}
+    if mode == "auto":
+        llm = LLMPlanner(cfg, mode="auto")
+        return {"mode": "auto", "available": True, "verified": False,
+                "kind": "auto", "status": "auto",
+                "rule_available": True, "llm": llm.status(),
+                "reason": "simple clear tasks prefer rule; complex or context tasks use a configured LLM"}
+    if mode == "local_llm":
+        return dict(LLMPlanner(cfg, mode="local_llm").status(), mode="local_llm")
+    if mode == "compatible_api":
+        return dict(LLMPlanner(cfg, mode="compatible_api").status(), mode="compatible_api")
+    raise AgentError("unknown planner mode %r; expected one of %s" % (mode, list(PLANNER_MODES)))
+
+
 def planner_status(planner_name="auto", cfg=None):
-    if planner_name == "rule":
-        return RulePlanner().status()
+    if planner_name in ("rule", "auto", "local_llm", "compatible_api"):
+        return planner_mode_status(planner_name, cfg)
     if planner_name == "llm":
         return LLMPlanner(cfg).status()
-    llm = LLMPlanner(cfg)
-    return llm.status() if isinstance((cfg or load_config()).get("llm"), dict) else RulePlanner().status()
+    return planner_mode_status("auto", cfg)
 
 
-def plan_task(text, planner="auto", cfg=None):
+def plan_task(text, planner="auto", cfg=None, context=None):
     """Return a structured TaskSpec plus planner/data-quality metadata."""
     guard_request(text)
     if planner == "rule":
         return RulePlanner().plan(text, cfg)
     if planner == "llm":
-        return LLMPlanner(cfg).plan(text, cfg)
+        return LLMPlanner(cfg, mode="auto").plan(text, cfg)
+    if planner in ("local_llm", "compatible_api"):
+        return LLMPlanner(cfg, mode=planner).plan(text, cfg)
     if planner != "auto":
         raise AgentError("unknown planner %r" % planner)
-    llm = LLMPlanner(cfg)
+    llm = LLMPlanner(cfg, mode="auto")
     status = llm.status()
     if status.get("available"):
+        if _is_simple_request(text) and not context:
+            planned = RulePlanner().plan(text, cfg)
+            planned["planner"]["status"] = "offline_rule_auto"
+            planned["planner"]["reason"] = "simple clear request resolved deterministically before an LLM call"
+            return planned
         try:
             return llm.plan(text, cfg)
         except AgentError as exc:
             reason = "LLM call/contract failed: %s" % exc
     else:
         reason = status.get("reason")
-    return _enrich(parse_task(text), "rule", "rule_fallback_unverified", reason, cfg=cfg)
+    return _enrich(parse_task(text, cfg), "rule", "rule_fallback_unverified", reason, cfg=cfg)
 
 
 def plan_multi_models(text, models, dataset=None, task="relation_eval", cfg=None):
