@@ -46,6 +46,10 @@ python -m agent.cli memory dashboard --out memory.html
 
 `run_pipeline` 在失败/预算耗尽时写入 `state["next"]`；重规划只给建议，执行仍需确认，不扩权限、不改原始数据/金标/评测口径、不无限循环。
 
+## 真实端到端记录
+
+本地用 `examples/rule_select_demo.jsonl` 跑 `data_quality`：pipeline `completed`，写入 1 条真实 memory 记录（metrics `n_rows=3`，diagnosis 为空），`memory list`、`memory advice`、`memory dashboard` 均读取成功；没有合成指标。
+
 ## 与运行闭环的接线
 
 `run_pipeline` 外层包装在每次真实运行结束后调用 `record_experiment()`；记忆写失败只记 `memory_error`，不会把已完成评测伪装成失败，也不会把失败伪装成成功。

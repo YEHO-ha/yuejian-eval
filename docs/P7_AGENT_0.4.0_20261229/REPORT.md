@@ -68,7 +68,8 @@ Agent 版本：`0.4.0`（研究包 `yuejian-eval` 版本保持 `0.6.0rc1`，冻�
 - `agent/experiment_memory.py`：从真实 `pipeline_state.json`/`run.json`/`diagnosis.json` 建立 append-only 记忆，写入 `<runs_root>/_memory/experiments.jsonl`；同 `pipeline_id + status + finished_at` 幂等，不合成指标。
 - `run_pipeline` 外层包装在每次真实运行结束后写记忆；记忆失败只记 `memory_error`，不影响评测状态。
 - `replanner.replan_after_failure()`：按失败类别给出有界建议，不扩权限、不改原始数据/金标/评测口径、不无限循环；执行仍需确认。
-- CLI：`python -m agent.cli memory list|summary|dashboard`。
+- CLI：`python -m agent.cli memory list|summary|advice|dashboard`。
+- 本地真实端到端：用 `examples/rule_select_demo.jsonl` 跑 `data_quality`，pipeline `completed`，生成 1 条 memory 记录；`memory list/advice/dashboard` 均读取该真实记录成功。
 - 详见 [P7_MEMORY_REPLAN.md](P7_MEMORY_REPLAN.md)。
 
 ## 6. 测试与回滚
