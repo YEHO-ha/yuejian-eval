@@ -1,0 +1,337 @@
+{
+  "date": "2026-12-29",
+  "repo": "yuejian-eval",
+  "purpose": "P0 historical-doc internal path and private-info audit (read-only; no Git history rewrite)",
+  "patterns": {
+    "server_ip": "120\\.77\\.235\\.23",
+    "server_path": "/data/audio/yehaochuan",
+    "windows_user_path": "C:\\\\\\\\Users\\\\\\\\YEHO",
+    "email": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}",
+    "private_key_marker": "BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY",
+    "token_like": "(ghp_|github_pat_|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9]{20,})"
+  },
+  "summary": {
+    "total_hits": 83,
+    "hit_files": 42,
+    "by_pattern": {
+      "server_ip": 2,
+      "server_path": 41,
+      "windows_user_path": 17,
+      "email": 9,
+      "private_key_marker": 1,
+      "token_like": 13
+    },
+    "by_category": {
+      "docs_historical": {
+        "files": 35,
+        "matches": 61
+      },
+      "source_or_config": {
+        "files": 5,
+        "matches": 11
+      },
+      "tests": {
+        "files": 2,
+        "matches": 11
+      }
+    }
+  },
+  "hit_files": [
+    {
+      "path": "docs/BUILD_ENVIRONMENT.md",
+      "counts": {
+        "server_ip": 1
+      },
+      "sha256": "65ad8d56cefb213cc68e52f78737daf5d382eea76a92f1a6514916448b918253"
+    },
+    {
+      "path": "docs/DATA_INTEGRITY_TEST_REPORT.md",
+      "counts": {
+        "token_like": 2
+      },
+      "sha256": "5e473d7a259e78678653ef1ae9580eca141f782f6b139c5926fd38e68365d0be"
+    },
+    {
+      "path": "docs/LINUX_INSTALL_REPORT.md",
+      "counts": {
+        "server_ip": 1
+      },
+      "sha256": "b2208b46f297b55e4e5e2eb9f9a49be52f2eec4056f83c8ab7c570fac9a4f3f7"
+    },
+    {
+      "path": "docs/P0_SECURITY_AUDIT_20261229.md",
+      "counts": {
+        "private_key_marker": 1,
+        "token_like": 1
+      },
+      "sha256": "98589c159a75c0daa27495846d789f27e960693aa4e5b8b531f8c3ebb7b6dcc3"
+    },
+    {
+      "path": "docs/R2_DEFECT_REMEDIATION_REPORT.md",
+      "counts": {
+        "token_like": 1
+      },
+      "sha256": "3c30b5a3f4ca7ed94ce43b8f2b57181e0424238c4d95a76246fbe3b2e54218a7"
+    },
+    {
+      "path": "docs/REAL_RUN.md",
+      "counts": {
+        "server_path": 2
+      },
+      "sha256": "10d0a8ffddca1a5bea04f6358d09b81e187b57ea9b385f219f71cd9f490fd8ca"
+    },
+    {
+      "path": "docs/REAL_RUN_0.5.38.md",
+      "counts": {
+        "server_path": 3
+      },
+      "sha256": "7744568e39317f24a0ceb19eac8f28eaacbf0e5d64696ba75fd5c21363953fa0"
+    },
+    {
+      "path": "docs/REAL_RUN_SPAN_0.5.38.md",
+      "counts": {
+        "server_path": 1
+      },
+      "sha256": "cd673f0179a0ca7c6ab6bf9ab114af892518a62ba03084ee4ea0e77b3d1ca06e"
+    },
+    {
+      "path": "docs/ZIP_SECURITY_TEST_REPORT.md",
+      "counts": {
+        "token_like": 3
+      },
+      "sha256": "be10b7d73b18a0fd0ecf708b6e4eca03742270837041a8856aedc7b8f08c04a6"
+    },
+    {
+      "path": "docs/e2e_char_highlight_20261227/README.md",
+      "counts": {
+        "server_path": 1
+      },
+      "sha256": "d8e843523c1a76b51263aeabf4037f9c2dfa80362863d3debb2e6fc0dde8f197"
+    },
+    {
+      "path": "docs/e2e_char_highlight_20261227/_sw_highlight.py",
+      "counts": {
+        "server_path": 1
+      },
+      "sha256": "f6dc6a616e666b5ae599ef84e4031153fe3f2284c72250a228ca175768fa833f"
+    },
+    {
+      "path": "docs/e2e_char_highlight_20261227/highlight_receipt.json",
+      "counts": {
+        "server_path": 1
+      },
+      "sha256": "a36bad35a17a0d623af01c2591a44a4a7e20f3e2d7123c51956410766b28ff20"
+    },
+    {
+      "path": "docs/e2e_char_highlight_20261227/run_sw_hl.sh",
+      "counts": {
+        "server_path": 1
+      },
+      "sha256": "8e7f8ff175480b27f9832e282dc293fab2313c7bba8cc93e80b164dccf0ad797"
+    },
+    {
+      "path": "docs/e2e_model_compare_20261227/_sw_model_compare.py",
+      "counts": {
+        "server_path": 3
+      },
+      "sha256": "8fe3d824b53f8bc1dc02cc09f5b526e85d90e116ebece4c099ebc3ed1e0894d8"
+    },
+    {
+      "path": "docs/e2e_model_compare_20261227/model_compare_receipt.json",
+      "counts": {
+        "server_path": 2
+      },
+      "sha256": "db06a8a203e00f70cc073aaffa57470ca128af816e2360a0e15d66addbf76d88"
+    },
+    {
+      "path": "docs/e2e_model_compare_20261227/run_sw_mm.sh",
+      "counts": {
+        "server_path": 1
+      },
+      "sha256": "8b5d21d7f20fa40853808d82d013fe3da035f60412b5f9e4c46ea6ea782669a4"
+    },
+    {
+      "path": "docs/e2e_pipeline_20261227/_sw_pipeline_e2e.py",
+      "counts": {
+        "server_path": 4
+      },
+      "sha256": "d7803bc14bd009febba9c0c512d17ccb66511568728b0b7c334db4c0515501f9"
+    },
+    {
+      "path": "docs/e2e_pipeline_20261227/pipeline_receipt.json",
+      "counts": {
+        "server_path": 3
+      },
+      "sha256": "585d32ccabe7baa8088ec6c39d8757bf6699dd4309b0860788f8c6a8c013b859"
+    },
+    {
+      "path": "docs/e2e_pipeline_20261227/run_sw_pipeline.sh",
+      "counts": {
+        "server_path": 1
+      },
+      "sha256": "645ee9ae13897d5bf3cf5910e965b045b8b24630bb3bd87a87bc683745bf2433"
+    },
+    {
+      "path": "docs/e2e_real_forward_20261227/README.md",
+      "counts": {
+        "server_path": 1
+      },
+      "sha256": "5267ca86df3388afa5a9f2e3376178a348805c0c52b54c1d4a87c814bd336fc5"
+    },
+    {
+      "path": "docs/e2e_real_forward_20261227/e2e.log",
+      "counts": {
+        "server_path": 1
+      },
+      "sha256": "a397869ff3a2d4132a7ee65ed1ce2350996f58724b8011cb42896bc107e37491"
+    },
+    {
+      "path": "docs/e2e_real_forward_20261227/e2e_real_forward.py",
+      "counts": {
+        "server_path": 2
+      },
+      "sha256": "fe158059fea235e077506bf677bc49bd6dd97001ce0a81aa68d22573e5a73c13"
+    },
+    {
+      "path": "docs/e2e_real_forward_20261227/e2e_receipt.json",
+      "counts": {
+        "server_path": 1
+      },
+      "sha256": "4359c3895537f0e213f3703beab3a5d27275487e479ad347634d9f863eaceaf6"
+    },
+    {
+      "path": "docs/e2e_real_forward_20261227/run_soft_e2e.sh",
+      "counts": {
+        "server_path": 1
+      },
+      "sha256": "99ce664aeecc165f60e969bdaa0f6ec5f1e917e06b027277b6eb55f607884921"
+    },
+    {
+      "path": "docs/e2e_retrieval_loop_20261227/_sw_retrieval_loop.py",
+      "counts": {
+        "server_path": 1
+      },
+      "sha256": "b8c9a4ac5606edbaa25945e394964c01d14899c08dda4f7f3d32597b13c2cdc0"
+    },
+    {
+      "path": "docs/e2e_retrieval_loop_20261227/retrieval_loop_receipt.json",
+      "counts": {
+        "server_path": 1
+      },
+      "sha256": "f2e1b6a95c2cf0a2f9bbaa165025ae7eb3e1d8b9d519d408b5bc3272b734050a"
+    },
+    {
+      "path": "docs/e2e_retrieval_loop_20261227/run_sw_retr.sh",
+      "counts": {
+        "server_path": 1
+      },
+      "sha256": "7946ea84aed0c28bc99eb1d64fc62a21b7b388ff5809615e06c3bb813e60d518"
+    },
+    {
+      "path": "docs/install_accept_20261227/verify_install_run.log",
+      "counts": {
+        "windows_user_path": 1
+      },
+      "sha256": "f479f6f9f54d6158d73fe1cb68a31c78713f486d9c4a2c6436157e19b172093b"
+    },
+    {
+      "path": "docs/install_accept_20261227/verify_install_summary.json",
+      "counts": {
+        "windows_user_path": 1
+      },
+      "sha256": "ef502051eb6cca012918f802006529a1763a800e9e6cc8472db2cd729f37314a"
+    },
+    {
+      "path": "docs/model_evidence/local_eurobert_e2e.json",
+      "counts": {
+        "windows_user_path": 3
+      },
+      "sha256": "69c1b1919731650a9b8b72f4bb4e7ad5b0d69937fa2a60a795147c29cc5566ac"
+    },
+    {
+      "path": "docs/model_evidence/studio_real_span_job.json",
+      "counts": {
+        "windows_user_path": 4
+      },
+      "sha256": "fc8d1b8001a298ff7b2a1ea0390b33606910191591009541bdda0a774edd7b08"
+    },
+    {
+      "path": "docs/model_upgrade_g25s4500_20261227/_sw_pipeline_s4500.py",
+      "counts": {
+        "server_path": 4
+      },
+      "sha256": "b752e4e0b553f6e436938130d4bf978d75bb7bc51916bfd943ec011c2054d8fc"
+    },
+    {
+      "path": "docs/model_upgrade_g25s4500_20261227/pipeline_receipt.json",
+      "counts": {
+        "server_path": 3
+      },
+      "sha256": "b06f23160f43f0bf0c794b62ccd725a88c8592953384b6d9ae7301580762191f"
+    },
+    {
+      "path": "docs/model_upgrade_g25s4500_20261227/run_sw_pipe4500.sh",
+      "counts": {
+        "server_path": 1
+      },
+      "sha256": "93c2a898050f08a44f3663b6d3ed9fb3375898fbf57600e31c62cadf778d9cf3"
+    },
+    {
+      "path": "docs/prior_adjust_cv_0.5.89_20261227/verify_install_0.5.89_summary.json",
+      "counts": {
+        "windows_user_path": 1
+      },
+      "sha256": "1ddf6199c211f25794b0813e99d58a8122ad5ae88b59f19442c68de2d37a4d5b"
+    },
+    {
+      "path": "examples/backend_swap/report.html",
+      "counts": {
+        "windows_user_path": 1
+      },
+      "sha256": "c4bfe14a3612525a4ac39fec5e7f9e088ec8ec536c0941b08391b83a259dc1cd"
+    },
+    {
+      "path": "examples/backend_swap/results.json",
+      "counts": {
+        "windows_user_path": 1
+      },
+      "sha256": "43fab1eea32d1e102bd65d81b456b961ec2351d6e3e9581b3e2ec856216dac90"
+    },
+    {
+      "path": "scripts/w04_receipt.json",
+      "counts": {
+        "windows_user_path": 5
+      },
+      "sha256": "619907c469fe72782bf0fcfb4001bf0204c86c0dcf7b2fa6f0cf183a39324304"
+    },
+    {
+      "path": "test_redact.py",
+      "counts": {
+        "email": 6
+      },
+      "sha256": "e1ce4102281a48f09bc575dbf5ada72add505a916728fa51762b6f544b56813a"
+    },
+    {
+      "path": "test_zip_security_r2.py",
+      "counts": {
+        "token_like": 5
+      },
+      "sha256": "f584f9ec0d5431cd2d85879eabdc46549a14ff39d262970b99716e9c2c6f1d1d"
+    },
+    {
+      "path": "tools/redact.py",
+      "counts": {
+        "email": 3
+      },
+      "sha256": "e5f0378f4725f139d0b2675637bad9ce823ee55b12df8e3a3c35f76477ac35f2"
+    },
+    {
+      "path": "tools/studio_server.py",
+      "counts": {
+        "token_like": 1
+      },
+      "sha256": "38688366ad68edf575a0f3998099df595e24ae55eb96d771f5dbb3c6f7eb8020"
+    }
+  ],
+  "recommendation": "Historical docs/e2e_*, docs/REAL_RUN*, docs/BUILD_ENVIRONMENT.md etc. are private evidence; migrate to private repo or replace placeholders before any public export. Do not rewrite Git history. Agent source/config are checked separately."
+}
