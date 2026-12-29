@@ -1,7 +1,7 @@
 {
   "date": "2026-12-29",
   "source_branch": "feature/evaluation-agent-0.3.0",
-  "source_head_before_final_commit": "1b8bc30de3c138c88d9ce8531ec7a46a91f3a2b3",
+  "source_head_before_final_commit": "4f4bc225b42ab58f11da9bb0ec7898042bf151d7",
   "frozen_engine": {
     "yuejian_eval.py": "175c88a9d9526aa8e7544735692742bba2d6e3c378c639fa357fd49825780f09",
     "backends.py": "9608ff67a4e1f3c928e1a1779a40523e31382d4acdf56436e3d263b523988b6c",
@@ -32,6 +32,20 @@
     "dataset": "/tmp/yj_soft/evalgen/candidate_smoke12.jsonl",
     "rows": 12,
     "metrics_note": "12 rows all gold supports; macro_f1 null expected; integration smoke only"
+  },
+  "candidate_real_pipeline": {
+    "zip": "AGENT_CANDIDATE_0.3.0rc1.zip",
+    "pipeline_id": "20261229-170259-1723e5fa",
+    "status": "completed",
+    "steps": [
+      "preflight",
+      "eval",
+      "diagnose",
+      "report",
+      "acceptance"
+    ],
+    "acceptance_ok": true,
+    "note": "candidate extracted on server; three engine SHA match official wheel"
   },
   "studio_http": {
     "job_id": "2cd72d0d5b55",

@@ -56,7 +56,8 @@ tag/commit 与 wheel SHA。0.1/0.2 回滚基线未移动、未重写历史。
   **不是**正式 RC7-R2.1.1 wheel；详见 `P5_ENGINE_RESTORE_AUDIT_20261229.md`。
 - 0.3 候选包 `AGENT_CANDIDATE_0.3.0rc1.zip` SHA256
   `6409479cf80e65c78bdf9ef2f9f6d05a936013abc651169777746c19459627ec`（636741 bytes）；
-  解压到独立目录后 73 tests OK（skipped=1）。
+  解压到独立目录后 73 tests OK（skipped=1）；独立解压到服务器真实运行
+  pipeline `20261229-170259-1723e5fa` completed，acceptance true。
 - 当前 0.3 真实 pipeline：`20261229-165441-1723e5fa`，12 行 g25 smoke12，状态 completed，
   steps `eval → diagnose → report → acceptance` 全部 completed，acceptance 1/1；产出
   `report.json`、`predictions.jsonl`、`diagnosis.json`、`agent_report.md`、`acceptance.json`。
