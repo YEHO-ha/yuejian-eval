@@ -1,0 +1,57 @@
+{
+  "run_id": "20261229-162113-365618f9",
+  "task": "ragtruth_span_model",
+  "kind": "character_span",
+  "status": "completed",
+  "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\examples\\ragtruth_generic\\ragtruth_generic_dev.jsonl",
+  "dataset_sha256": "365618f93cdabbc409213d4d240f538ae9dff5070182c078ac36c3f616dba636",
+  "config": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\examples\\ragtruth_generic\\generic_tasks.json",
+  "adapter": "lettuce-large-ragtruth",
+  "model": {
+    "name": "lettuce-large",
+    "source": "RAGTruth_Eval lettuce large",
+    "revision": "bbd77832f52f9bd87546a3924c032467921f5c34",
+    "execution": "authorized server precompute; no model weights in repo",
+    "path": null
+  },
+  "inference": {
+    "max_length": 2048
+  },
+  "fields": {
+    "id": "id",
+    "text": "text",
+    "label": "gold",
+    "context": "context",
+    "spans": "gold_spans"
+  },
+  "input_template": "CONTEXT:\n{context}\n\nRESPONSE:\n{text}",
+  "protocol": {
+    "metrics": [
+      "char_precision",
+      "char_recall",
+      "char_f1"
+    ],
+    "kind": "character_span"
+  },
+  "labels": {
+    "mapping": {},
+    "positive": "hallucination_span"
+  },
+  "started_at": "2026-12-29T16:21:13",
+  "finished_at": "2026-12-29T16:21:13",
+  "n_rows": 50,
+  "metrics": {
+    "kind": "character_span",
+    "total": 50,
+    "scored": 50,
+    "coverage": 1.0,
+    "char_precision": 0.585805,
+    "char_recall": 0.711712,
+    "char_f1": 0.64265,
+    "exact_match": 23
+  },
+  "metrics_sha256": "ea8e485149ef367eab5e20464ed84d5231950f5ce62775a8ba5a12412e0cfca5",
+  "predictions": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\examples\\ragtruth_generic\\runs\\ragtruth_span_model\\predictions.jsonl",
+  "no_training": true,
+  "network": false
+}

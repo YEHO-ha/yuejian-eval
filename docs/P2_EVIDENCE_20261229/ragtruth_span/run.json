@@ -1,0 +1,51 @@
+{
+  "run_id": "20261229-161759-365618f9",
+  "task": "ragtruth_span",
+  "kind": "character_span",
+  "status": "completed",
+  "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\examples\\ragtruth_generic\\ragtruth_generic_dev.jsonl",
+  "dataset_sha256": "365618f93cdabbc409213d4d240f538ae9dff5070182c078ac36c3f616dba636",
+  "config": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\examples\\ragtruth_generic\\generic_tasks.json",
+  "adapter": "unsupported_ngram_span",
+  "model": null,
+  "inference": {
+    "max_length": 2048
+  },
+  "fields": {
+    "id": "id",
+    "text": "text",
+    "label": "gold",
+    "context": "context",
+    "spans": "gold_spans"
+  },
+  "input_template": "CONTEXT:\n{context}\n\nRESPONSE:\n{text}",
+  "protocol": {
+    "metrics": [
+      "char_precision",
+      "char_recall",
+      "char_f1"
+    ],
+    "kind": "character_span"
+  },
+  "labels": {
+    "mapping": {},
+    "positive": "hallucination_span"
+  },
+  "started_at": "2026-12-29T16:17:59",
+  "finished_at": "2026-12-29T16:17:59",
+  "n_rows": 50,
+  "metrics": {
+    "kind": "character_span",
+    "total": 50,
+    "scored": 50,
+    "coverage": 1.0,
+    "char_precision": 0.040318,
+    "char_recall": 0.955598,
+    "char_f1": 0.077372,
+    "exact_match": 0
+  },
+  "metrics_sha256": "c8eef9a65edd5fdc7771920c1fae0f249b4f8fe12a5aec1de580fce844612d43",
+  "predictions": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\examples\\ragtruth_generic\\runs\\ragtruth_span\\predictions.jsonl",
+  "no_training": true,
+  "network": false
+}

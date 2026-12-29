@@ -1,0 +1,10 @@
+{
+  "kind": "character_span",
+  "total": 50,
+  "scored": 50,
+  "coverage": 1.0,
+  "char_precision": 0.585805,
+  "char_recall": 0.711712,
+  "char_f1": 0.64265,
+  "exact_match": 23
+}

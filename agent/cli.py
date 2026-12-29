@@ -12,6 +12,7 @@ from .acceptance import write_acceptance
 from .dashboard import write_dashboard
 from .diagnose import diagnose_relation_report, diagnose_span_predictions, compare_reports
 from .executor import execute, plan_run
+from .generic_eval import run_task as run_generic_task
 from .model_registry import list_models
 from .orchestrator import load_state, request_control, run_pipeline
 from .planner import plan_multi_models, plan_task, planner_status, replan
@@ -107,6 +108,12 @@ def main(argv=None):
     p.add_argument("--state", required=True)
     p.add_argument("--action", choices=("pause", "cancel"), required=True)
 
+    p = sub.add_parser("generic-eval", help="run a config-driven generic classification/character-span task")
+    p.add_argument("--config", required=True)
+    p.add_argument("--task", required=True)
+    p.add_argument("--out")
+    p.add_argument("--confirm", action="store_true")
+
     p = sub.add_parser("trial", help="validate or score a real human-trial packet")
     trial_sub = p.add_subparsers(dest="trial_cmd", required=True)
     tp = trial_sub.add_parser("validate", help="validate packet structure")
@@ -197,6 +204,10 @@ def main(argv=None):
                                  max_steps=a.max_steps, resume=a.resume)
             _dump(state)
             return 0 if state.get("status") == "completed" else 1
+        if a.cmd == "generic-eval":
+            record = run_generic_task(a.config, a.task, out_dir=a.out, confirm=a.confirm)
+            _dump(record)
+            return 0 if record.get("status") == "completed" else 1
         if a.cmd == "pipeline-status":
             _dump(load_state(a.state))
             return 0

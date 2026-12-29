@@ -1,0 +1,140 @@
+{
+  "tasks": {
+    "ragtruth_cls": {
+      "kind": "classification",
+      "dataset": "ragtruth_generic_dev.jsonl",
+      "fields": {
+        "id": "id",
+        "text": "text",
+        "context": "context",
+        "label": "gold"
+      },
+      "input_template": "CONTEXT:\n{context}\n\nRESPONSE:\n{text}",
+      "adapter": {
+        "type": "builtin",
+        "name": "lexical_overlap_classifier",
+        "params": {
+          "threshold": 0.6
+        }
+      },
+      "labels": {
+        "mapping": {
+          "0": "faithful",
+          "1": "hallucinated"
+        },
+        "positive": "hallucinated"
+      },
+      "inference": {
+        "batch_size": 16
+      },
+      "protocol": {
+        "metrics": ["accuracy", "macro_f1"],
+        "kind": "classification"
+      },
+      "output_dir": "runs/ragtruth_cls"
+    },
+    "ragtruth_span": {
+      "kind": "character_span",
+      "dataset": "ragtruth_generic_dev.jsonl",
+      "fields": {
+        "id": "id",
+        "text": "text",
+        "context": "context",
+        "spans": "gold_spans"
+      },
+      "input_template": "CONTEXT:\n{context}\n\nRESPONSE:\n{text}",
+      "adapter": {
+        "type": "builtin",
+        "name": "unsupported_ngram_span",
+        "params": {
+          "min_words": 2,
+          "max_words": 5
+        }
+      },
+      "labels": {
+        "mapping": {},
+        "positive": "hallucination_span"
+      },
+      "inference": {
+        "max_length": 2048
+      },
+      "protocol": {
+        "metrics": ["char_precision", "char_recall", "char_f1"],
+        "kind": "character_span"
+      },
+      "output_dir": "runs/ragtruth_span"
+    },
+    "ragtruth_cls_model": {
+      "kind": "classification",
+      "dataset": "ragtruth_generic_dev.jsonl",
+      "fields": {
+        "id": "id",
+        "text": "text",
+        "context": "context",
+        "label": "gold"
+      },
+      "input_template": "CONTEXT:\n{context}\n\nRESPONSE:\n{text}",
+      "adapter": {
+        "type": "precomputed",
+        "name": "lettuce-large-ragtruth",
+        "predictions": "lettuce_large_predictions.jsonl",
+        "prediction_from_spans": true
+      },
+      "model": {
+        "name": "lettuce-large",
+        "source": "RAGTruth_Eval lettuce large",
+        "revision": "bbd77832f52f9bd87546a3924c032467921f5c34",
+        "execution": "authorized server precompute; no model weights in repo"
+      },
+      "labels": {
+        "mapping": {
+          "0": "faithful",
+          "1": "hallucinated"
+        },
+        "positive": "hallucinated"
+      },
+      "inference": {
+        "batch_size": 16
+      },
+      "protocol": {
+        "metrics": ["accuracy", "macro_f1"],
+        "kind": "classification"
+      },
+      "output_dir": "runs/ragtruth_cls_model"
+    },
+    "ragtruth_span_model": {
+      "kind": "character_span",
+      "dataset": "ragtruth_generic_dev.jsonl",
+      "fields": {
+        "id": "id",
+        "text": "text",
+        "context": "context",
+        "spans": "gold_spans"
+      },
+      "input_template": "CONTEXT:\n{context}\n\nRESPONSE:\n{text}",
+      "adapter": {
+        "type": "precomputed",
+        "name": "lettuce-large-ragtruth",
+        "predictions": "lettuce_large_predictions.jsonl"
+      },
+      "model": {
+        "name": "lettuce-large",
+        "source": "RAGTruth_Eval lettuce large",
+        "revision": "bbd77832f52f9bd87546a3924c032467921f5c34",
+        "execution": "authorized server precompute; no model weights in repo"
+      },
+      "labels": {
+        "mapping": {},
+        "positive": "hallucination_span"
+      },
+      "inference": {
+        "max_length": 2048
+      },
+      "protocol": {
+        "metrics": ["char_precision", "char_recall", "char_f1"],
+        "kind": "character_span"
+      },
+      "output_dir": "runs/ragtruth_span_model"
+    }
+  }
+}
