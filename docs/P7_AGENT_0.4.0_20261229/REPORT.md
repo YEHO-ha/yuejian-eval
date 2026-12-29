@@ -81,7 +81,7 @@ Agent 版本：`0.4.0`（研究包 `yuejian-eval` 版本保持 `0.6.0rc1`，冻�
 ## 6.1 交付提交
 
 - 本地代码提交：`feature/evaluation-agent-0.3.0` 的 P7 交付提交（按约束不推送公开代码历史）。
-- P7 私有归档分支：`codex/agent-0.4.0-p7-20261229`，包 `deepseek_build_v81/AGENT_0.4.0_20261229/`；远端 HEAD 以 `git ls-remote` 复核。
+- P7 私有归档分支：`codex/agent-0.4.0-p7-20261229`，包 `deepseek_build_v81/AGENT_0.4.0_20261229/`；远端 HEAD 由 `git ls-remote` 复核。
 - P6 私有归档分支：`codex/agent-0.3.0-p6-sync-20261229`，远端 HEAD `213cb4dc867f1b31ebc65665751f7dbcf5d4ab7c`。
 
 ## 7. 明确边界
