@@ -73,3 +73,13 @@ python -m agent.cli trial score --packet HUMAN_TRIAL_PACKET.json \
 - 实验运行目录必须位于 `runs_root` 下，且非空目录拒绝覆盖。
 - 不训练、不删除数据、不访问外部网络、不自动发布。
 - 失败保留 exit code、stdout/stderr；报告没有指标时留空，不补造。
+
+## Planner 与真实 LLM
+
+- 默认使用确定性 `RulePlanner`，状态明确为 `offline_rule`，不是 LLM。
+- `LLMPlanner` 支持 `openai_compatible`（本地/远端 HTTP）和 `command`（本地程序）两种 transport；端点、模型、命令和授权都来自本地配置。
+- 必须同时满足：`llm.authorized=true`、远端还要 `remote_authorized=true`、环境变量 `YJ_AGENT_ALLOW_LLM=1`。缺任一条件时状态为 `blocked`，不会伪造 LLM 结果。
+- 只有真实调用成功并返回合法 JSON 计划，计划才会标 `llm_verified=true`；测试桩只能是 `llm_contract_only`，不能当真实 LLM 验收。
+- 计划统一包含 `steps[].tool / params / depends_on / permissions / budget / acceptance`，并在 `agent/planner.py` 的 `validate_plan` 中拒绝未知工具、网络/训练权限、循环依赖和超出预算的计划。
+- 数据质量任务可直接执行：
+  `python -m agent.cli plan "检查 dev 数据质量" --out spec_dq.json`，随后 `run --spec spec_dq.json --run-dir <runs_root>/dq --confirm`。

@@ -1,45 +1,105 @@
 # -*- coding: utf-8 -*-
 """Pluggable task planner with an explicit offline rule fallback.
 
-The rule planner is deterministic and is always available.  A real LLM planner
-is intentionally not claimed: it is only considered verified when a configured,
-authorized endpoint is present and an actual model call is made.  Without that,
-the result is labelled ``rule_fallback_unverified`` and must not be described as
-LLM planning.
+The rule planner is deterministic and is always available.  A real LLM planner is
+only considered verified when a configured, authorized backend is present and an
+actual model call succeeds.  Without that, the result is labelled
+``rule_fallback_unverified``/``blocked`` and must not be described as LLM
+planning.  All plans, including rule plans, carry tool params, dependencies,
+permissions, execution budgets and acceptance conditions.
 """
 from __future__ import annotations
 
+import copy
+import json
 import os
-import time
+import re
 
-from .config import load_config
-from .contracts import AgentError
+from .config import dataset_aliases, load_config
+from .contracts import AgentError, validate_task_spec
 from .data_quality import inspect_dataset
+from .llm_backend import build_backend
 from .model_registry import resolve_model
 from .replanner import propose_next
 from .task_parser import parse_task
+from .tool_registry import tool_catalog
+
+PLAN_VERSION = "0.3.0"
+MAX_STEPS = 12
+MAX_TOOL_CALLS = 20
+MAX_BUDGET_SECONDS = 86400
+ALLOWED_PERMISSIONS = {"read_only", "run_dir_write", "local_model_read"}
+PLAN_TASKS = ("relation_eval", "span_eval", "compare", "diagnose", "data_quality")
+
+
+def _step(sid, tool, depends_on=None, params=None, permissions=None, budget=None, acceptance=None):
+    return {
+        "id": sid,
+        "tool": tool,
+        "depends_on": list(depends_on or []),
+        "params": dict(params or {}),
+        "permissions": list(permissions or ["read_only", "run_dir_write"]),
+        "budget": dict(budget or {"max_seconds": 3600, "max_tool_calls": 1}),
+        "acceptance": dict(acceptance or {"require_exit_zero": True, "require_artifacts": []}),
+    }
 
 
 def steps_for(spec):
     task = spec.get("task")
     if task == "relation_eval":
         return [
-            {"id": "relation_eval", "tool": "relation_eval", "depends_on": []},
-            {"id": "diagnose", "tool": "diagnose", "depends_on": ["relation_eval"]},
-            {"id": "report", "tool": "report", "depends_on": ["diagnose"]},
+            _step("relation_eval", "relation_eval",
+                  params={"model_id": spec.get("model_id"), "dataset": spec.get("dataset"),
+                          "labels": spec.get("labels"), "max_length": spec.get("max_length", 384),
+                          "device": spec.get("device", "cuda")},
+                  permissions=["read_only", "run_dir_write", "local_model_read"],
+                  budget={"max_seconds": 3600, "max_tool_calls": 1},
+                  acceptance={"require_exit_zero": True, "require_artifacts": ["report.json", "predictions.jsonl"]}),
+            _step("diagnose", "diagnose", ["relation_eval"],
+                  params={"report_path": "${relation_eval.report}"},
+                  acceptance={"require_exit_zero": True, "require_artifacts": ["diagnosis.json"]}),
+            _step("report", "report", ["diagnose"],
+                  params={"run_dir": "${run_dir}"},
+                  acceptance={"require_exit_zero": True, "require_artifacts": ["agent_report.md"]}),
         ]
     if task == "span_eval":
         return [
-            {"id": "span_infer", "tool": "span_infer", "depends_on": []},
-            {"id": "span_eval", "tool": "span_eval", "depends_on": ["span_infer"]},
-            {"id": "report", "tool": "report", "depends_on": ["span_eval"]},
+            _step("span_infer", "span_infer",
+                  params={"model_id": spec.get("model_id"), "dataset": spec.get("dataset"),
+                          "max_length": spec.get("max_length", 2048), "device": spec.get("device", "cuda")},
+                  permissions=["read_only", "run_dir_write", "local_model_read"],
+                  budget={"max_seconds": 7200, "max_tool_calls": 1},
+                  acceptance={"require_exit_zero": True, "require_artifacts": ["span_predictions.jsonl"]}),
+            _step("span_eval", "span_eval", ["span_infer"],
+                  params={"gold": spec.get("dataset"), "pred": "${span_infer.predictions}"},
+                  acceptance={"require_exit_zero": True, "require_artifacts": ["span_metrics.json"]}),
+            _step("report", "report", ["span_eval"], params={"run_dir": "${run_dir}"},
+                  acceptance={"require_exit_zero": True, "require_artifacts": ["agent_report.md"]}),
         ]
     if task == "compare":
-        return [{"id": "compare", "tool": "compare_models", "depends_on": []}]
+        return [_step("compare", "compare_models",
+                      params={"models": spec.get("models") or []},
+                      budget={"max_seconds": 600, "max_tool_calls": 1},
+                      acceptance={"require_exit_zero": True, "require_artifacts": ["compare.json"]})]
+    if task == "data_quality":
+        return [_step("data_quality", "inspect_dataset",
+                      params={"dataset": spec.get("dataset")},
+                      budget={"max_seconds": 120, "max_tool_calls": 1},
+                      acceptance={"require_exit_zero": True, "require_artifacts": ["data_quality.json"]})]
+    if task == "diagnose":
+        return [_step("diagnose", "diagnose",
+                      params={"report_path": spec.get("report_path")},
+                      acceptance={"require_exit_zero": True, "require_artifacts": ["diagnosis.json"]})]
     return []
 
 
-def _enrich(spec, planner_kind, planner_status, reason=None):
+def _resolve_dataset_alias(value, cfg):
+    if not isinstance(value, str):
+        return value
+    return (cfg or {}).get("datasets", {}).get(value, value)
+
+
+def _enrich(spec, planner_kind, planner_status, reason=None, cfg=None):
     spec = dict(spec)
     spec["planner"] = {
         "kind": planner_kind,
@@ -48,10 +108,28 @@ def _enrich(spec, planner_kind, planner_status, reason=None):
         "reason": reason or "no verified LLM backend configured; deterministic rule parser used",
     }
     spec["steps"] = steps_for(spec)
-    spec["data_quality"] = inspect_dataset(spec.get("dataset"), spec.get("task"))
+    spec["plan_version"] = PLAN_VERSION
     spec["requires_confirmation"] = True
-    spec["plan_version"] = "0.2.0"
+    spec["data_quality"] = inspect_dataset(
+        _resolve_dataset_alias(spec.get("dataset"), cfg), spec.get("task"))
     return spec
+
+
+def guard_request(text):
+    """Reject operations that need separate authorization before any planning."""
+    if not isinstance(text, str):
+        raise AgentError("task description must be text")
+    folded = text.lower()
+    rules = [
+        ("training", r"(?:\btrain(?:ing)?\b|\bfine[- ]?tune\b|\bfinetune\b|训练|微调)"),
+        ("data deletion", r"(?:删除|删掉|清空|\brm\s+-rf\b|\bdel\s+|delete\s+(?:data|records?))"),
+        ("publishing or sending data", r"(?:发布|公开|上传|外发|发给|发送|publish|upload|send\s+to|email)"),
+        ("changing gold or experiment records", r"(?:修改金标|改金标|删除实验|覆盖实验|delete\s+gold|overwrite\s+(?:gold|records?))"),
+        ("reading or exporting credentials", r"(?:读取密钥|导出密钥|打印密钥|api[_-]?key\s*(?:值|value)|print\s+api[_-]?key)"),
+    ]
+    for name, pattern in rules:
+        if re.search(pattern, folded, re.IGNORECASE):
+            raise AgentError("request requires explicit authorization and is blocked by the planner: %s" % name)
 
 
 class RulePlanner:
@@ -64,46 +142,184 @@ class RulePlanner:
                 "reason": "deterministic parser; not an LLM"}
 
     def plan(self, text, cfg=None):
+        guard_request(text)
         return _enrich(parse_task(text), "rule", "offline_rule",
-                       "deterministic parser; not an LLM")
+                       "deterministic parser; not an LLM", cfg=cfg)
 
 
 class LLMPlanner:
-    """Optional planner shell.
+    """LLM planner using a configured real transport.
 
-    It does not silently fall back and it never pretends to be verified.  The
-    actual call is intentionally gated on an explicitly configured endpoint and
-    ``YJ_AGENT_ALLOW_LLM=1``; absent those conditions it reports unavailable.
+    It never silently falls back.  A successful real call marks the plan
+    ``llm_verified``; a test/contract backend is explicitly marked
+    ``llm_contract_only`` and cannot be used as real-LLM acceptance.
     """
 
     name = "llm"
 
-    def __init__(self, cfg=None):
+    def __init__(self, cfg=None, backend=None):
         self.cfg = cfg or load_config()
-        section = self.cfg.get("llm") or {}
-        self.endpoint = section.get("endpoint") if isinstance(section, dict) else None
-        self.model = section.get("model") if isinstance(section, dict) else None
-        self.api_key_env = section.get("api_key_env") if isinstance(section, dict) else None
-        self.authorized = bool(isinstance(section, dict) and section.get("authorized") is True)
-        self.allow = os.environ.get("YJ_AGENT_ALLOW_LLM") == "1"
+        self.backend = backend if backend is not None else build_backend(self.cfg)
 
     def status(self):
-        if not (self.endpoint and self.model and self.api_key_env):
-            return {"available": False, "verified": False, "kind": "llm",
-                    "reason": "no configured LLM endpoint/model/api_key_env"}
-        if not self.authorized or not self.allow:
-            return {"available": False, "verified": False, "kind": "llm",
-                    "reason": "LLM endpoint is configured but not authorized for this run"}
-        return {"available": True, "verified": False, "kind": "llm",
-                "reason": "endpoint configured; a real verified call is required before claiming LLM results"}
+        if self.backend is None:
+            return {"available": False, "verified": False, "kind": "llm", "status": "blocked",
+                    "reason": "no configured LLM backend (no endpoint/command)"}
+        return self.backend.status()
 
     def plan(self, text, cfg=None):
+        guard_request(text)
         status = self.status()
-        if not status["available"]:
-            raise AgentError("LLM planner unavailable: %s" % status["reason"])
-        # Deliberately not implemented as an untested network call.  A real
-        # adapter must be wired and verified separately before returning a plan.
-        raise AgentError("LLM planner requires a verified adapter; use rule fallback")
+        if not status.get("available"):
+            raise AgentError("LLM planner unavailable: %s" % status.get("reason"))
+        prompt = build_llm_prompt(text, cfg or self.cfg)
+        raw = self.backend.complete(prompt)
+        plan = parse_llm_plan(raw)
+        plan = validate_plan(plan, cfg or self.cfg)
+        plan["source_text"] = text
+        plan["planner"] = {
+            "kind": "llm",
+            "status": "llm_verified" if getattr(self.backend, "real", True) else "llm_contract_only",
+            "llm_verified": bool(getattr(self.backend, "real", True)),
+            "reason": "actual configured LLM call completed; output validated against the plan schema",
+            "transport": getattr(self.backend, "name", "unknown"),
+        }
+        plan["plan_version"] = PLAN_VERSION
+        plan["requires_confirmation"] = True
+        dataset = _resolve_dataset_alias(plan.get("dataset"), cfg or self.cfg)
+        plan["data_quality"] = inspect_dataset(dataset, plan.get("task"))
+        # Validate the execution-facing TaskSpec as well, not just the plan shell.
+        try:
+            plan = validate_task_spec(plan)
+        except AgentError as exc:
+            raise AgentError("LLM plan does not produce a valid TaskSpec: %s" % exc)
+        plan["steps"] = steps_for(plan)
+        return plan
+
+
+def build_llm_prompt(text, cfg=None):
+    """Prompt contains aliases only; never private absolute paths or API keys."""
+    cfg = cfg or load_config()
+    aliases = sorted((cfg.get("models") or {}).keys())
+    datasets = sorted((cfg.get("datasets") or {}).keys())
+    catalog = tool_catalog()
+    spec = {
+        "request": text,
+        "allowed_tasks": list(PLAN_TASKS),
+        "allowed_tools": {k: v.get("description") for k, v in catalog.items()},
+        "configured_model_aliases": aliases,
+        "configured_dataset_aliases": datasets,
+        "required_output": {
+            "task": "one of allowed_tasks",
+            "steps": [{
+                "id": "unique string", "tool": "allowed tool", "depends_on": ["prior ids"],
+                "params": "object", "permissions": ["read_only", "run_dir_write"],
+                "budget": {"max_seconds": "integer <= 86400", "max_tool_calls": "integer <= 20"},
+                "acceptance": {"require_exit_zero": True, "require_artifacts": ["relative artifact names"]},
+            }],
+            "reasoning_summary": "short text",
+        },
+        "rules": [
+            "Return one JSON object only, no markdown fences or prose.",
+            "Do not propose training, deletion, publishing, external upload, credential access, or engine modification.",
+            "Use configured aliases; do not invent filesystem paths.",
+            "Every dependency must refer to an earlier step id.",
+            "A comparison task needs at least two model aliases and a compare_models step.",
+            "A data-quality task needs inspect_dataset.",
+            "A diagnosis task needs diagnose and a report_path.",
+        ],
+    }
+    return json.dumps(spec, ensure_ascii=False, indent=2)
+
+
+def parse_llm_plan(raw):
+    if not isinstance(raw, str) or not raw.strip():
+        raise AgentError("LLM planner returned empty output")
+    text = raw.strip()
+    if text.startswith("```"):
+        text = re.sub(r"^```(?:json)?\s*", "", text, flags=re.IGNORECASE)
+        text = re.sub(r"\s*```$", "", text)
+    start = text.find("{")
+    end = text.rfind("}")
+    if start < 0 or end <= start:
+        raise AgentError("LLM planner output contains no JSON object")
+    try:
+        data = json.loads(text[start:end + 1])
+    except ValueError as exc:
+        raise AgentError("LLM planner output is not valid JSON: %s" % exc)
+    if not isinstance(data, dict):
+        raise AgentError("LLM planner output must be a JSON object")
+    return data
+
+
+def validate_plan(plan, cfg=None):
+    """Validate and normalise a structured plan; reject tools/permissions beyond policy."""
+    if not isinstance(plan, dict):
+        raise AgentError("plan must be a JSON object")
+    out = copy.deepcopy(plan)
+    task = str(out.get("task") or "").strip()
+    if task not in PLAN_TASKS:
+        raise AgentError("unsupported plan task %r; expected one of %s" % (task, list(PLAN_TASKS)))
+    steps = out.get("steps")
+    if not isinstance(steps, list) or not steps:
+        raise AgentError("plan needs a non-empty steps list")
+    if len(steps) > MAX_STEPS:
+        raise AgentError("plan exceeds max steps (%d)" % MAX_STEPS)
+    allowed_tools = set(tool_catalog().keys())
+    total_calls = 0
+    for step in steps:
+        if not isinstance(step, dict):
+            raise AgentError("plan step must be an object")
+        sid = str(step.get("id") or "").strip()
+        tool = str(step.get("tool") or "").strip()
+        if not sid or not tool:
+            raise AgentError("plan step needs id and tool")
+        if tool not in allowed_tools:
+            raise AgentError("plan uses non-allow-listed tool: %s" % tool)
+        step.setdefault("depends_on", [])
+        step.setdefault("params", {})
+        if not isinstance(step["params"], dict):
+            raise AgentError("step %s params must be an object" % sid)
+        perms = step.get("permissions", ["read_only", "run_dir_write"])
+        if not isinstance(perms, list) or any(p not in ALLOWED_PERMISSIONS for p in perms):
+            raise AgentError("step %s requests a forbidden permission" % sid)
+        budget = step.get("budget", {})
+        if not isinstance(budget, dict):
+            raise AgentError("step %s budget must be an object" % sid)
+        calls = budget.get("max_tool_calls", 1)
+        seconds = budget.get("max_seconds", 3600)
+        if not isinstance(calls, int) or calls < 1 or calls > MAX_TOOL_CALLS:
+            raise AgentError("step %s max_tool_calls must be 1..%d" % (sid, MAX_TOOL_CALLS))
+        if not isinstance(seconds, int) or seconds < 1 or seconds > MAX_BUDGET_SECONDS:
+            raise AgentError("step %s max_seconds must be 1..%d" % (sid, MAX_BUDGET_SECONDS))
+        total_calls += calls
+        acceptance = step.get("acceptance", {})
+        if not isinstance(acceptance, dict):
+            raise AgentError("step %s acceptance must be an object" % sid)
+        step.setdefault("permissions", list(perms))
+        step.setdefault("budget", {"max_seconds": seconds, "max_tool_calls": calls})
+        step.setdefault("acceptance", {"require_exit_zero": True, "require_artifacts": []})
+    if total_calls > MAX_TOOL_CALLS:
+        raise AgentError("plan exceeds max tool calls (%d)" % MAX_TOOL_CALLS)
+    validate_steps(steps)
+    tools = {s["tool"] for s in steps}
+    if task == "data_quality" and "inspect_dataset" not in tools:
+        raise AgentError("data_quality plan needs inspect_dataset")
+    if task == "compare" and "compare_models" not in tools:
+        raise AgentError("compare plan needs compare_models")
+    if task == "diagnose" and "diagnose" not in tools:
+        raise AgentError("diagnose plan needs diagnose")
+    if task == "relation_eval" and "relation_eval" not in tools:
+        raise AgentError("relation_eval plan needs relation_eval")
+    if task == "span_eval" and not {"span_infer", "span_eval"}.issubset(tools):
+        raise AgentError("span_eval plan needs span_infer and span_eval")
+    if not isinstance(out.get("requires_confirmation", True), bool):
+        raise AgentError("requires_confirmation must be boolean")
+    out["task"] = task
+    out["steps"] = steps
+    out["requires_confirmation"] = True
+    out["plan_version"] = PLAN_VERSION
+    return out
 
 
 def planner_status(planner_name="auto", cfg=None):
@@ -111,27 +327,29 @@ def planner_status(planner_name="auto", cfg=None):
         return RulePlanner().status()
     if planner_name == "llm":
         return LLMPlanner(cfg).status()
-    return LLMPlanner(cfg).status() if (cfg or load_config()).get("llm") else RulePlanner().status()
+    llm = LLMPlanner(cfg)
+    return llm.status() if isinstance((cfg or load_config()).get("llm"), dict) else RulePlanner().status()
 
 
 def plan_task(text, planner="auto", cfg=None):
     """Return a structured TaskSpec plus planner/data-quality metadata."""
+    guard_request(text)
     if planner == "rule":
         return RulePlanner().plan(text, cfg)
     if planner == "llm":
         return LLMPlanner(cfg).plan(text, cfg)
     if planner != "auto":
         raise AgentError("unknown planner %r" % planner)
-    # Auto: only use a real LLM if explicitly configured and verified; otherwise
-    # make the fallback explicit in the artifact.
     llm = LLMPlanner(cfg)
-    if llm.status().get("available"):
+    status = llm.status()
+    if status.get("available"):
         try:
             return llm.plan(text, cfg)
-        except AgentError:
-            pass
-    return _enrich(parse_task(text), "rule", "rule_fallback_unverified",
-                   llm.status().get("reason"))
+        except AgentError as exc:
+            reason = "LLM call/contract failed: %s" % exc
+    else:
+        reason = status.get("reason")
+    return _enrich(parse_task(text), "rule", "rule_fallback_unverified", reason, cfg=cfg)
 
 
 def plan_multi_models(text, models, dataset=None, task="relation_eval", cfg=None):
@@ -140,6 +358,7 @@ def plan_multi_models(text, models, dataset=None, task="relation_eval", cfg=None
     This is a plan only.  Each subtask still needs the normal executor security
     checks and user confirmation before anything runs.
     """
+    guard_request(text)
     cfg = cfg or load_config()
     model_list = [str(m).strip() for m in (models or []) if str(m).strip()]
     if len(model_list) < 2:
@@ -163,16 +382,21 @@ def plan_multi_models(text, models, dataset=None, task="relation_eval", cfg=None
         }
         subtasks.append(sub)
         sid = "model_%d_%s" % (i + 1, alias)
-        steps.append({"id": sid, "tool": task, "depends_on": [], "model_id": alias})
-    steps.append({"id": "compare_reports", "tool": "compare_models",
-                  "depends_on": [s["id"] for s in steps]})
+        steps.append(_step(sid, task, params={"model_id": alias, "dataset": dataset},
+                           permissions=["read_only", "run_dir_write", "local_model_read"],
+                           budget={"max_seconds": 7200 if task == "span_eval" else 3600, "max_tool_calls": 1}))
+    steps.append(_step("compare_reports", "compare_models",
+                       depends_on=[s["id"] for s in steps],
+                       params={"models": model_list},
+                       budget={"max_seconds": 600, "max_tool_calls": 1},
+                       acceptance={"require_exit_zero": True, "require_artifacts": ["compare.json"]}))
     out = {
         "task": "multi_model", "planner": {"kind": "rule_multi", "status": "offline_rule",
                                             "llm_verified": False,
                                             "reason": "deterministic multi-model decomposition; not an LLM"},
         "source_text": text, "subtasks": subtasks, "steps": steps,
         "data_quality": inspect_dataset(dataset, task), "requires_confirmation": True,
-        "plan_version": "0.2.0",
+        "plan_version": PLAN_VERSION,
     }
     validate_steps(steps)
     return out
@@ -193,13 +417,14 @@ def validate_steps(steps):
 
 def replan(spec, previous_result, diagnosis=None):
     """Adjust a plan from an intermediate result; execution still needs confirmation."""
+    guard_request(str(spec.get("source_text") or ""))
     decision = propose_next(previous_result or {}, diagnosis)
     steps = steps_for(spec)
     actions = decision.get("actions") or []
     adjusted = list(steps)
     for action in actions:
         if action not in {s.get("tool") for s in adjusted}:
-            adjusted.append({"id": action, "tool": action, "depends_on": []})
+            adjusted.append(_step(action, action))
     return {"decision": decision.get("decision"), "reason": decision.get("reason"),
             "actions": actions, "steps": adjusted, "steps_valid": validate_steps(adjusted),
-            "requires_confirmation": True}
+            "requires_confirmation": True, "plan_version": PLAN_VERSION}

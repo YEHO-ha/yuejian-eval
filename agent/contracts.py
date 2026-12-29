@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import copy
 
-TASK_TYPES = ("relation_eval", "span_eval", "compare", "diagnose")
+TASK_TYPES = ("relation_eval", "span_eval", "compare", "diagnose", "data_quality")
 RELATION_LABELS = ["supports", "refutes", "insufficient"]
 
 
@@ -44,6 +44,9 @@ def validate_task_spec(spec):
     if task == "diagnose":
         if not spec.get("report_path"):
             raise AgentError("diagnose needs report_path")
+    if task == "data_quality":
+        if not spec.get("dataset"):
+            raise AgentError("data_quality needs dataset")
     constraints = dict(default_constraints())
     constraints.update(spec.get("constraints") or {})
     for key in ("no_training", "no_data_deletion", "no_external_network",

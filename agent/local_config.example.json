@@ -24,5 +24,16 @@
   "data_roots": [
     "/absolute/path/to/data-root"
   ],
-  "runs_root": "/absolute/path/to/agent-runs"
+  "runs_root": "/absolute/path/to/agent-runs",
+  "llm": {
+    "transport": "openai_compatible",
+    "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+    "model": "local-model-name",
+    "api_key_env": "YJ_LLM_API_KEY",
+    "authorized": false,
+    "remote_authorized": false,
+    "timeout_seconds": 60,
+    "max_tokens": 2048,
+    "temperature": 0
+  }
 }

@@ -3,9 +3,30 @@ import json
 import os
 import tempfile
 import unittest
+from unittest import mock
 
 from agent.contracts import AgentError
-from agent.planner import LLMPlanner, plan_multi_models, plan_task, validate_steps
+from agent.executor import execute
+from agent.frozen import FROZEN_ENGINE_SHA
+from agent.planner import (LLMPlanner, guard_request, plan_multi_models, plan_task,
+                           validate_plan, validate_steps)
+
+
+class StaticBackend:
+    """Contract-only test transport: deliberately NOT a real LLM."""
+
+    name = "static_contract"
+    real = False
+
+    def __init__(self, payload):
+        self.payload = payload
+
+    def status(self):
+        return {"available": True, "verified": False, "kind": "llm",
+                "status": "test_contract", "reason": "contract test only; not a real LLM"}
+
+    def complete(self, prompt, timeout=None):
+        return json.dumps(self.payload, ensure_ascii=False)
 
 
 def _config(root):
@@ -75,6 +96,85 @@ class AgentPlannerTest(unittest.TestCase):
         self.assertEqual(len(plan["subtasks"]), 2)
         self.assertEqual(len(plan["steps"]), 3)
         self.assertTrue(validate_steps(plan["steps"]))
+        self.assertTrue(all("budget" in s and "acceptance" in s and "permissions" in s
+                            for s in plan["steps"]))
+
+    def test_plan_contract_rejects_unauthorized_and_invalid_requests(self):
+        for text in ("训练一个新模型", "删除这个数据集", "把结果发布到公开仓库"):
+            with self.assertRaises(AgentError):
+                guard_request(text)
+        with self.assertRaises(AgentError):
+            validate_plan({"task": "relation_eval", "steps": [
+                {"id": "x", "tool": "shell", "depends_on": [], "budget": {"max_seconds": 1, "max_tool_calls": 1}}
+            ]})
+        with self.assertRaises(AgentError):
+            validate_plan({"task": "relation_eval", "steps": [
+                {"id": "x", "tool": "relation_eval", "depends_on": [],
+                 "permissions": ["network"], "budget": {"max_seconds": 1, "max_tool_calls": 1}}
+            ]})
+
+    def test_llm_contract_multi_model_plan(self):
+        cfg = json.load(open(os.environ["YJ_AGENT_CONFIG"], encoding="utf-8"))
+        payload = {
+            "task": "compare",
+            "models": [{"name": "m1", "path": "m1"}, {"name": "m2", "path": "m2"}],
+            "steps": [{"id": "compare", "tool": "compare_models", "depends_on": [],
+                       "params": {"models": ["m1", "m2"]},
+                       "permissions": ["read_only", "run_dir_write"],
+                       "budget": {"max_seconds": 60, "max_tool_calls": 1},
+                       "acceptance": {"require_exit_zero": True, "require_artifacts": ["compare.json"]}}],
+            "reasoning_summary": "compare two configured models",
+        }
+        plan = LLMPlanner(cfg, backend=StaticBackend(payload)).plan("比较 m1 和 m2")
+        self.assertEqual(plan["task"], "compare")
+        self.assertFalse(plan["planner"]["llm_verified"])
+        self.assertEqual(plan["planner"]["status"], "llm_contract_only")
+        self.assertEqual(plan["steps"][0]["tool"], "compare_models")
+
+    def test_llm_contract_data_quality_and_diagnosis(self):
+        cfg = json.load(open(os.environ["YJ_AGENT_CONFIG"], encoding="utf-8"))
+        dq = {"task": "data_quality", "dataset": "dev", "steps": [
+            {"id": "dq", "tool": "inspect_dataset", "depends_on": [],
+             "params": {"dataset": "dev"}, "permissions": ["read_only", "run_dir_write"],
+             "budget": {"max_seconds": 30, "max_tool_calls": 1},
+             "acceptance": {"require_exit_zero": True, "require_artifacts": ["data_quality.json"]}}]}
+        plan = LLMPlanner(cfg, backend=StaticBackend(dq)).plan("检查 dev 数据质量")
+        self.assertEqual(plan["task"], "data_quality")
+        self.assertEqual(plan["data_quality"]["n_rows"], 2)
+        diag = {"task": "diagnose", "report_path": os.path.join(self.tmp.name, "r.json"), "steps": [
+            {"id": "diag", "tool": "diagnose", "depends_on": [],
+             "params": {"report_path": "r.json"}, "permissions": ["read_only"],
+             "budget": {"max_seconds": 30, "max_tool_calls": 1},
+             "acceptance": {"require_exit_zero": True, "require_artifacts": ["diagnosis.json"]}}]}
+        plan2 = LLMPlanner(cfg, backend=StaticBackend(diag)).plan("诊断结果")
+        self.assertEqual(plan2["task"], "diagnose")
+
+    def test_data_quality_is_really_executable(self):
+        cfg_path = os.environ["YJ_AGENT_CONFIG"]
+        cfg = json.load(open(cfg_path, encoding="utf-8"))
+        run_dir = os.path.join(self.tmp.name, "runs", "dq1")
+        with mock.patch("agent.executor.engine_snapshot", return_value=dict(FROZEN_ENGINE_SHA)), \
+                mock.patch("agent.executor.assert_frozen_engine", return_value=dict(FROZEN_ENGINE_SHA)):
+            record = execute({"task": "data_quality", "dataset": cfg["datasets"]["dev"]},
+                             run_dir, confirm=True, config_path=cfg_path)
+        self.assertEqual(record["status"], "completed")
+        self.assertEqual(record["metrics"]["n_rows"], 2)
+
+    def test_replan_after_failure_keeps_metadata(self):
+        from agent.planner import replan
+        spec = {"task": "relation_eval", "dataset": "dev", "model_id": "m1"}
+        out = replan(spec, {"status": "failed"})
+        self.assertIn("inspect_model", [s["tool"] for s in out["steps"]])
+        self.assertTrue(all("budget" in s for s in out["steps"]))
+
+    def test_replan_selects_diagnosis_after_successful_eval(self):
+        from agent.planner import replan
+        spec = {"task": "relation_eval", "dataset": "dev", "model_id": "m1"}
+        out = replan(spec, {"status": "completed", "metrics": {"macro_f1": 0.72}})
+        tools = [s["tool"] for s in out["steps"]]
+        self.assertIn("diagnose", tools)
+        self.assertIn("data_label_audit", tools)
+        self.assertTrue(all("acceptance" in s for s in out["steps"]))
 
 
 if __name__ == "__main__":

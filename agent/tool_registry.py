@@ -35,6 +35,8 @@ def tool_catalog():
                           "network": False, "writes": "run_dir"},
         "inspect_dataset": {"description": "read-only dataset shape/label check", "training": False,
                             "network": False, "writes": "run_dir"},
+        "data_quality": {"description": "deterministic dataset quality check", "training": False,
+                         "network": False, "writes": "run_dir"},
     }
 
 
@@ -99,4 +101,12 @@ def build_commands(spec, run_dir):
         out = os.path.join(run_dir, "compare.json")
         args += ["--out", out]
         return [{"name": "compare_models", "argv": args, "outputs": {"compare": out}}]
+    if task == "data_quality":
+        out = os.path.join(run_dir, "data_quality.json")
+        return [{
+            "name": "data_quality",
+            "argv": [_py(), "-m", "agent.data_quality_runner",
+                     "--dataset", spec["dataset"], "--out", out],
+            "outputs": {"quality": out},
+        }]
     raise AgentError("no external command for task %r" % task)

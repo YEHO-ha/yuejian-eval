@@ -106,6 +106,10 @@ def _validate_security(spec, cfg):
             normalized.append({"name": str(item["name"]), "path": model["path"]})
         spec["models"] = normalized
         return {"models": normalized}
+    if task == "data_quality":
+        dataset = validate_dataset(spec.get("dataset"), cfg=cfg)
+        spec["dataset"] = dataset["path"]
+        return {"dataset": dataset}
     return {}
 
 
@@ -218,6 +222,13 @@ def execute(spec, run_dir, confirm=False, timeout=3600, config_path=None):
                 if os.path.isfile(preds):
                     raw["predictions_sha256"] = file_sha256(preds)
                 metrics = data.get("metrics")
+        elif spec["task"] == "data_quality":
+            quality_path = os.path.join(run_dir, "data_quality.json")
+            if os.path.isfile(quality_path):
+                data = json.load(open(quality_path, encoding="utf-8"))
+                raw["data_quality"] = quality_path
+                raw["data_quality_sha256"] = file_sha256(quality_path)
+                metrics = data
     record = {
         "run_id": _run_id(spec), "status": status, "task": spec["task"],
         "model_id": spec.get("model_id"), "model_path": spec.get("model_path"),
