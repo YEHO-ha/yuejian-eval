@@ -24,7 +24,7 @@
 
 30 条 `execute=true` 任务全部真实尝试（不重复 id），但执行器只把 `attempted` 计入尝试，未完成不冒充完成。实际结果见 `P8_02_EXECUTIONS_30.json`：
 
-- 30 条不同任务，`attempted=30`，`completed=20`，`completion_rate=66.7%`。
+- 30 条不同任务，`attempted=30`，`completed=20`，`completion_rate=66.7%`。实际尝试来源：4B 15 条、8B 1 条、规则 14 条；不是把同一批机器结果重复计数。
 - 失败 10 条：7 条 compare 任务因“需要至少两个模型”的 preflight 拒绝（说明计划/参数不完整，未执行模型）；3 条 relation_eval 执行失败，保留原始错误。
 - 测量文件 `P8_02_MEASUREMENTS.json`：计划正确 17/30（56.7%），端到端正确 17/30；已完成执行平均 22.35s（0–43s，n=20）。`human_interventions` 未测（脚本 `confirm=True` 启动，不冒充真人）；`recovery.recovered=0`（max_attempts=1，失败保留失败）；VRAM 实测 `P8_02_VRAM.json`：g25 smoke12 在单张 A10 上峰值 1363 MiB（1s 采样，含加载/推理），不是估算。执行时间取 `P8_02_RUN_DURATIONS.json` 的真实开始/结束时间。
 - 另有独立完整的真实 `compare` 验收：`P8_08_COMPARE_ACTUAL.json`，g25 与 g18b 在同一 smoke12 上各完成 12 条，`status=completed`；该文件只作 compare 流程证据，不替代上面的 30 条分母。
