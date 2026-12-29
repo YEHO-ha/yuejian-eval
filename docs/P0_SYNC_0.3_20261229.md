@@ -19,7 +19,7 @@
 
 - 仓库：`YEHO-ha/yuejian-v7-archive`（私有）
 - 分支：`codex/agent-0.3.0-sync-20261229`
-- HEAD：`f5fce3f48d4cf65363746ecbc650896cb396feab`
+- HEAD：`eb77a4f3be1278d772dd836faf0d7d02f6eb07e3`（同步包提交；源码 HEAD 见上）
 - 包目录：`deepseek_build_v81/AGENT_0.3.0_20261229/`
 - 内容：
   - `SOURCE/agent`：P1–P5 源码（30 个文件，含 generic_eval/research_diagnose/safety/studio）
