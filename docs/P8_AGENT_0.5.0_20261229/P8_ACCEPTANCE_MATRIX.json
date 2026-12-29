@@ -30,8 +30,8 @@
     {
       "id": "resume_from_history",
       "status": "PASS",
-      "evidence": ["P8_07_MEMORY_SEARCH.json", "test_agent_memory_v2.py", "P8_07_MEMORY.md"],
-      "note": "真实 p8_challenge 项目记忆检索 n=5；项目隔离、搜索、备注、tombstone、revision、续跑草案测试通过；不自动恢复旧权限或旧结论。"
+      "evidence": ["P8_07_MEMORY_SEARCH.json", "P8_07_MEMORY_RESUME.txt", "test_agent_memory_v2.py", "P8_07_MEMORY.md"],
+      "note": "真实 p8_challenge 项目记忆检索 n=5，v2-resume 生成 status=draft/requires_confirmation=true/permissions_restored=false；项目隔离、搜索、备注、tombstone、revision、续跑草案测试通过；不自动恢复旧权限或旧结论。"
     },
     {
       "id": "safe_recovery",

@@ -23,3 +23,5 @@ python -m agent.cli memory v2-export --project my_proj --out memory.jsonl
 ## 真实项目记忆
 
 `P8_07_MEMORY_SEARCH.json` 是对 `p8_challenge` 项目真实运行记录的检索：`n=5`，记录含 `record_id`、`revision`、真实 `run_dir`、engine SHA、诊断摘要和 `next` 建议；数据来自 `/tmp/yj_soft/agent050_p8/runs/_memory/projects/p8_challenge/events.jsonl`，不是手写样例。
+
+`P8_07_MEMORY_RESUME.txt` 是对其中一条真实记录执行 `memory v2-resume` 的输出：`status=draft`、`requires_confirmation=true`、`permissions_restored=false`，并明确警告不恢复旧权限/训练/已撤回结论。可恢复能力是“生成草案，需用户确认”，不是自动重跑。

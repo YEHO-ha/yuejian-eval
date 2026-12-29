@@ -1,0 +1,23 @@
+{
+  "status": "draft",
+  "requires_confirmation": true,
+  "project": "p8_challenge",
+  "source_record_id": "20261230-005016-5e7f9ff5-r1",
+  "source_pipeline_id": "20261230-005016-5e7f9ff5",
+  "spec": {
+    "task": "relation_eval",
+    "model_id": "g25",
+    "dataset": "/tmp/yj_soft/evalgen/candidate_smoke12.jsonl",
+    "labels": [
+      "supports",
+      "refutes",
+      "insufficient"
+    ],
+    "max_length": 384
+  },
+  "permissions_restored": false,
+  "warnings": [
+    "resume is a draft; no old permission, training task or withdrawn conclusion is restored",
+    "the user must approve and run the plan explicitly"
+  ]
+}
