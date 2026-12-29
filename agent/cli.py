@@ -13,6 +13,8 @@ from .dashboard import write_dashboard
 from .diagnose import diagnose_relation_report, diagnose_span_predictions, compare_reports
 from .executor import execute, plan_run
 from .generic_eval import run_task as run_generic_task
+from .research_diagnose import (compare_models, false_alarm_audit, fpr_operating_points,
+                                load_jsonl, protocol_audit)
 from .model_registry import list_models
 from .orchestrator import load_state, request_control, run_pipeline
 from .planner import plan_multi_models, plan_task, planner_status, replan
@@ -114,6 +116,13 @@ def main(argv=None):
     p.add_argument("--out")
     p.add_argument("--confirm", action="store_true")
 
+    p = sub.add_parser("research-diagnose", help="traceable paired/protocol/false-alarm/FPR diagnostics")
+    p.add_argument("--mode", choices=("paired", "protocol", "false-alarm", "fpr"), required=True)
+    p.add_argument("--models", action="append", default=[], help="name=path.jsonl for paired mode")
+    p.add_argument("--config", help="JSON mapping of model->config for protocol mode")
+    p.add_argument("--rows", help="JSONL rows for false-alarm or fpr mode")
+    p.add_argument("--out", required=True)
+
     p = sub.add_parser("trial", help="validate or score a real human-trial packet")
     trial_sub = p.add_subparsers(dest="trial_cmd", required=True)
     tp = trial_sub.add_parser("validate", help="validate packet structure")
@@ -208,6 +217,23 @@ def main(argv=None):
             record = run_generic_task(a.config, a.task, out_dir=a.out, confirm=a.confirm)
             _dump(record)
             return 0 if record.get("status") == "completed" else 1
+        if a.cmd == "research-diagnose":
+            if a.mode == "paired":
+                model_rows = {}
+                for item in a.models:
+                    if "=" not in item:
+                        raise AgentError("--models must be name=path.jsonl")
+                    name, path = item.split("=", 1)
+                    model_rows[name] = load_jsonl(path)
+                result = compare_models(model_rows)
+            elif a.mode == "protocol":
+                result = protocol_audit(_load(a.config))
+            elif a.mode == "false-alarm":
+                result = false_alarm_audit(load_jsonl(a.rows))
+            else:
+                result = fpr_operating_points(load_jsonl(a.rows))
+            _dump(result, a.out)
+            return 0
         if a.cmd == "pipeline-status":
             _dump(load_state(a.state))
             return 0
