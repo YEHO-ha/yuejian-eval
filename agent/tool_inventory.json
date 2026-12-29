@@ -1,0 +1,3939 @@
+{
+  "schema_version": "1.0",
+  "existing_tool_count": 120,
+  "agent_tool_count": 9,
+  "tools": [
+    {
+      "tool_id": "ab_seeds",
+      "module": "tools/ab_seeds.py",
+      "purpose": "Arm x seed A/B comparison: is a change real, or is it seed noise?",
+      "input_schema": {
+        "argv_flags": [
+          "--arm",
+          "--json-out",
+          "--md-out"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "training",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/ab_seeds.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "abstain_audit",
+      "module": "tools/abstain_audit.py",
+      "purpose": "abstain_audit: is a three-class gain real, or just a model that learned to abstain?",
+      "input_schema": {
+        "argv_flags": [
+          "--baseline",
+          "--fail-on-two-way-drop",
+          "--out",
+          "--probs"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/abstain_audit.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "acceptance",
+      "module": "tools/acceptance.py",
+      "purpose": "Multi-seed acceptance report: per-scenario auto-archive coverage/accuracy averaged over seeds.",
+      "input_schema": {
+        "argv_flags": [
+          "--conf",
+          "--html",
+          "--margin",
+          "--md",
+          "--mode",
+          "--notes",
+          "--out",
+          "--scenario",
+          "--temp",
+          "--title"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "run_dir_write",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/acceptance.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "aggregate",
+      "module": "tools/aggregate.py",
+      "purpose": "Multi-evidence aggregation: combine per-evidence class probabilities into one decision per claim.",
+      "input_schema": {
+        "argv_flags": [
+          "--key",
+          "--out",
+          "--probs",
+          "--strategy"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/aggregate.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "aggregate_audit",
+      "module": "tools/aggregate_audit.py",
+      "purpose": "Aggregation audit: for a multi-evidence corpus, does judging each evidence sentence alone and",
+      "input_schema": {
+        "argv_flags": [
+          "--max-evidence",
+          "--model",
+          "--out"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/aggregate_audit.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "agreement",
+      "module": "tools/agreement.py",
+      "purpose": "Expert agreement and gold-set assembly for 3-class evidence relation labels (G5).",
+      "input_schema": {
+        "argv_flags": [
+          "--gold",
+          "--half-width",
+          "--kappa",
+          "--min-agree",
+          "--min-raters",
+          "--out",
+          "--preds",
+          "--sheet",
+          "--sims"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/agreement.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "annotate_kit",
+      "module": "tools/annotate_kit.py",
+      "purpose": "Human-annotation kit for 3-class evidence relation (supports / refutes / insufficient).",
+      "input_schema": {
+        "argv_flags": [
+          "--a",
+          "--b",
+          "--blind",
+          "--conf",
+          "--data",
+          "--file",
+          "--gold-from",
+          "--key",
+          "--key-out",
+          "--margin",
+          "--n",
+          "--out",
+          "--probs",
+          "--seed",
+          "--sheet",
+          "--sheet-dir",
+          "--suggest"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/annotate_kit.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "api_backend",
+      "module": "tools/api_backend.py",
+      "purpose": "api_backend: plug any OpenAI-compatible chat model into the workbench.",
+      "input_schema": {
+        "argv_flags": [
+          "--config",
+          "--dry-run",
+          "--json-out",
+          "--limit",
+          "--out",
+          "--rows"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "network",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/api_backend.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "archive_sweep",
+      "module": "tools/archive_sweep.py",
+      "purpose": "Auto-archive threshold sweep: coverage vs auto-archived accuracy frontier.",
+      "input_schema": {
+        "argv_flags": [
+          "--mode",
+          "--out",
+          "--probs",
+          "--targets"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "destructive",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/archive_sweep.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "audit_data",
+      "module": "tools/audit_data.py",
+      "purpose": "Dataset audit: duplicate ids, label balance, empty/missing fields, length stats, near-duplicates.",
+      "input_schema": {
+        "argv_flags": [
+          "--conflict-out",
+          "--conflict-report",
+          "--data",
+          "--group-field",
+          "--id-field",
+          "--leakage",
+          "--out",
+          "--shortcut-auto",
+          "--shortcut-cue",
+          "--shortcut-cues",
+          "--shortcut-label-field",
+          "--shortcut-out",
+          "--shortcut-positive",
+          "--split-field",
+          "--text-field"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/audit_data.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "audit_plan",
+      "module": "tools/audit_plan.py",
+      "purpose": "Audit plan for auto-archived items (torch-free; sampling math only).",
+      "input_schema": {
+        "argv_flags": [
+          "--audited",
+          "--auto-n",
+          "--err-rate",
+          "--out",
+          "--target"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/audit_plan.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "backend_preflight",
+      "module": "tools/backend_preflight.py",
+      "purpose": "Local ML backend preflight: fail loud instead of silently scoring nothing (I06 gap B).",
+      "input_schema": {
+        "argv_flags": []
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/backend_preflight.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "branch_align",
+      "module": "tools/branch_align.py",
+      "purpose": "Align multiple prediction branches on the SAME reference/task and give a paired McNemar net-fix /",
+      "input_schema": {
+        "argv_flags": [
+          "--branch",
+          "--gold",
+          "--out",
+          "--strict"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/branch_align.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "build_showcase",
+      "module": "tools/build_showcase.py",
+      "purpose": "Build a single-page real-evaluation scorecard (competition demo) from real report JSONs.",
+      "input_schema": {
+        "argv_flags": [
+          "--by",
+          "--calib",
+          "--data",
+          "--ensemble",
+          "--mode",
+          "--model",
+          "--out",
+          "--regression",
+          "--results",
+          "--stress-ensemble",
+          "--title"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/build_showcase.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "bundle",
+      "module": "tools/bundle.py",
+      "purpose": "Review bundle: one command that produces the whole offline evidence pack a reviewer asks for.",
+      "input_schema": {
+        "argv_flags": []
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/bundle.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "calib_audit_report",
+      "module": "tools/calib_audit_report.py",
+      "purpose": "calib_audit_report — one-shot offline \"calibration + data-audit\" workbench report.",
+      "input_schema": {
+        "argv_flags": [
+          "--auto-calib-trigger",
+          "--data",
+          "--down-insufficient",
+          "--html",
+          "--label",
+          "--out",
+          "--probs",
+          "--ratio",
+          "--target-class",
+          "--weight"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "run_dir_write",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/calib_audit_report.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "calib_auto",
+      "module": "tools/calib_auto.py",
+      "purpose": "calib_auto.py — label-free auto supports-recall calibration (scenario switch).",
+      "input_schema": {
+        "argv_flags": [
+          "--down-insufficient",
+          "--out",
+          "--out-preds",
+          "--probs",
+          "--ratio",
+          "--target-class",
+          "--trigger",
+          "--weight"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/calib_auto.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "calib_check",
+      "module": "tools/calib_check.py",
+      "purpose": "calib_check: one-command calibration + selective-prediction diagnostic with a ship/hold verdict.",
+      "input_schema": {
+        "argv_flags": [
+          "--bins",
+          "--folds",
+          "--min-acc",
+          "--min-coverage",
+          "--out",
+          "--probs",
+          "--taus"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/calib_check.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "calib_policy",
+      "module": "tools/calib_policy.py",
+      "purpose": "calib_policy: enforce the temperature-scaling rule that our experiments actually support (r319-r325).",
+      "input_schema": {
+        "argv_flags": [
+          "--bins",
+          "--domain",
+          "--ece-ok",
+          "--fitted-domain",
+          "--min-ece-gain",
+          "--out",
+          "--probs",
+          "--temp",
+          "--tol"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/calib_policy.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "calib_report",
+      "module": "tools/calib_report.py",
+      "purpose": "Reliability report for a task-stress run: calibration + selective prediction.",
+      "input_schema": {
+        "argv_flags": [
+          "--eval-on",
+          "--fit-on",
+          "--global-policy",
+          "--markdown",
+          "--target",
+          "--thresholds"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/calib_report.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "calib_service",
+      "module": "tools/calib_service.py",
+      "purpose": "calib_service.py — turn a probability dump into a *calibrated, gated* service recipe.",
+      "input_schema": {
+        "argv_flags": [
+          "--bins",
+          "--folds",
+          "--holdout-frac",
+          "--min-coverage",
+          "--mode",
+          "--out",
+          "--out-card",
+          "--out-config",
+          "--probs",
+          "--provenance",
+          "--seed",
+          "--slug",
+          "--target-acc",
+          "--title"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "run_dir_write",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/calib_service.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "capability_card",
+      "module": "tools/capability_card.py",
+      "purpose": "Capability card: a project's verified capabilities -> one self-contained offline HTML dashboard.",
+      "input_schema": {
+        "argv_flags": [
+          "--allow-unverified",
+          "--manifest",
+          "--out",
+          "--spec-out"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/capability_card.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "cfever_to_samples",
+      "module": "tools/cfever_to_samples.py",
+      "purpose": "CFEVER -> YueJian Eval samples 适配器（relation-only / 句级开源数据集接入）。",
+      "input_schema": {
+        "argv_flags": []
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/cfever_to_samples.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "check_examples",
+      "module": "tools/check_examples.py",
+      "purpose": "Validate the public fixture only. Python 3.8+, standard library.",
+      "input_schema": {
+        "argv_flags": []
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/check_examples.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "collab_gate",
+      "module": "tools/collab_gate.py",
+      "purpose": "Model-agnostic cross-model conditional collaboration gate (agreement -> auto-accept,",
+      "input_schema": {
+        "argv_flags": [
+          "--conf-accept",
+          "--html",
+          "--out",
+          "--probs-a",
+          "--probs-b"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/collab_gate.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "compare_models",
+      "module": "tools/compare_models.py",
+      "purpose": "Side-by-side model comparison on the same probability dumps.",
+      "input_schema": {
+        "argv_flags": [
+          "--conf",
+          "--margin",
+          "--mode",
+          "--model",
+          "--out",
+          "--priors",
+          "--tau",
+          "--temp"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/compare_models.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "compose",
+      "module": "tools/compose.py",
+      "purpose": "Per-language model composition for the YUEJIAN Eval workbench (V8 §g10-g13 finding).",
+      "input_schema": {
+        "argv_flags": [
+          "--default",
+          "--lang-key",
+          "--lang-map",
+          "--out",
+          "--pred",
+          "--samples"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/compose.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "config_matrix",
+      "module": "tools/config_matrix.py",
+      "purpose": "Config matrix: run every service configuration side by side, and stop people comparing rows that cannot be compared.",
+      "input_schema": {
+        "argv_flags": [
+          "--conf",
+          "--config",
+          "--margin",
+          "--out",
+          "--title"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/config_matrix.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "consensus",
+      "module": "tools/consensus.py",
+      "purpose": "consensus: turn multiple annotator sheets (+ optional adjudicator sheet) into a gold file.",
+      "input_schema": {
+        "argv_flags": [
+          "--adjudicator",
+          "--disputes",
+          "--min-agree",
+          "--out",
+          "--report",
+          "--sheet"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/consensus.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "contamination_audit",
+      "module": "tools/contamination_audit.py",
+      "purpose": "contamination_audit: did the model's training data already contain the evaluation items?",
+      "input_schema": {
+        "argv_flags": [
+          "--eval",
+          "--fail-on",
+          "--near-minlen",
+          "--near-threshold",
+          "--out",
+          "--train"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "training",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/contamination_audit.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "counterfactual_build",
+      "module": "tools/counterfactual_build.py",
+      "purpose": "Controlled counterfactual stress sets: local contradictions you can PROVE, and their audit.",
+      "input_schema": {
+        "argv_flags": [
+          "--corpus",
+          "--kinds",
+          "--max-claim-len",
+          "--out",
+          "--per-kind",
+          "--seed"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/counterfactual_build.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "cross_model_agree",
+      "module": "tools/cross_model_agree.py",
+      "purpose": "cross_model_agree — multi-model agreement + FP screen on constructed candidate sets.",
+      "input_schema": {
+        "argv_flags": [
+          "--cands",
+          "--consensus-min",
+          "--label-key",
+          "--noise-key",
+          "--out",
+          "--probs",
+          "--target",
+          "--thresholds"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/cross_model_agree.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "data_admission_audit",
+      "module": "tools/data_admission_audit.py",
+      "purpose": "Data admission audit: screen a JSONL dataset for training-admission blockers before any",
+      "input_schema": {
+        "argv_flags": [
+          "--data",
+          "--exclusions",
+          "--known-source",
+          "--min-total",
+          "--out",
+          "--require-answer",
+          "--require-answer-in-context",
+          "--require-verified-normal"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "training",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/data_admission_audit.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "decision_rule",
+      "module": "tools/decision_rule.py",
+      "purpose": "Post-hoc decision rules: sweep a rule on a fitting split, then demand real support on a held-out split.",
+      "input_schema": {
+        "argv_flags": [
+          "--fit",
+          "--holdout",
+          "--min-net",
+          "--target",
+          "--tau",
+          "--taus"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/decision_rule.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "demo",
+      "module": "tools/demo.py",
+      "purpose": "One-command offline demo, run straight from the installed package.",
+      "input_schema": {
+        "argv_flags": [
+          "--out",
+          "--paths"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/demo.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "difficulty",
+      "module": "tools/difficulty.py",
+      "purpose": "Grade task-stress items by difficulty signals we can measure without gold, then check the grade is honest.",
+      "input_schema": {
+        "argv_flags": [
+          "--out",
+          "--probs",
+          "--split",
+          "--tiers"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/difficulty.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "domain_breakdown",
+      "module": "tools/domain_breakdown.py",
+      "purpose": "domain_breakdown.py — per-domain accuracy / uncertainty for a probability dump, with optional cross-split",
+      "input_schema": {
+        "argv_flags": [
+          "--bottom-k",
+          "--map",
+          "--map2",
+          "--mode",
+          "--out",
+          "--probs",
+          "--probs2"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "run_dir_write",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/domain_breakdown.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "emc_select",
+      "module": "tools/emc_select.py",
+      "purpose": "Model-agnostic multi-evidence aggregation & selection: MAX baseline vs EMC (Entail-Max vs",
+      "input_schema": {
+        "argv_flags": [
+          "--html",
+          "--out",
+          "--probs",
+          "--thr"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/emc_select.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "ensemble_eval",
+      "module": "tools/ensemble_eval.py",
+      "purpose": "Multi-model probability-ensemble evaluation.",
+      "input_schema": {
+        "argv_flags": [
+          "--binary-positive",
+          "--member",
+          "--mode",
+          "--out"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/ensemble_eval.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "error_anatomy",
+      "module": "tools/error_anatomy.py",
+      "purpose": "error_anatomy: when a class is misread, is the fix a threshold or the model?",
+      "input_schema": {
+        "argv_flags": [
+          "--close-margin",
+          "--fail-on-confident-share",
+          "--out",
+          "--probs",
+          "--samples"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/error_anatomy.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "error_attrib",
+      "module": "tools/error_attrib.py",
+      "purpose": "error_attrib.py — attribute a target class's errors by surface evidence sufficiency.",
+      "input_schema": {
+        "argv_flags": [
+          "--claim-key",
+          "--data",
+          "--digitcov-min",
+          "--evidence-key",
+          "--gold-key",
+          "--label",
+          "--out",
+          "--overlap-min",
+          "--probs"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/error_attrib.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "error_decomp",
+      "module": "tools/error_decomp.py",
+      "purpose": "error_decomp: error-mass decomposition + fixable ceiling for a prediction dump.",
+      "input_schema": {
+        "argv_flags": [
+          "--bucket-by",
+          "--data",
+          "--id-field",
+          "--label-field",
+          "--out",
+          "--overlap-threshold",
+          "--pool",
+          "--pred-field"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/error_decomp.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "eval_report",
+      "module": "tools/eval_report.py",
+      "purpose": "End-to-end offline evaluation report: a model's probability dump -> one self-contained HTML file.",
+      "input_schema": {
+        "argv_flags": [
+          "--boot",
+          "--by",
+          "--conf",
+          "--data",
+          "--margin",
+          "--min_n",
+          "--mode",
+          "--out",
+          "--probs",
+          "--spec-out",
+          "--subtitle",
+          "--title"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/eval_report.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "evidence_stress",
+      "module": "tools/evidence_stress.py",
+      "purpose": "Evidence-count stress + evidence-select for the YueJian workbench (the I05/I09 capability, productised).",
+      "input_schema": {
+        "argv_flags": [
+          "--K",
+          "--out",
+          "--samples",
+          "--seed",
+          "--select",
+          "--stub",
+          "--topk"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/evidence_stress.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "g1_eval",
+      "module": "tools/g1_eval.py",
+      "purpose": "g1_eval: G1-style 3-class evidence-relation evaluation from a probability dump, with bootstrap CI,",
+      "input_schema": {
+        "argv_flags": [
+          "--data",
+          "--gate",
+          "--out",
+          "--overlap-ref",
+          "--samples",
+          "--selftest"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/g1_eval.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "gate_fit",
+      "module": "tools/gate_fit.py",
+      "purpose": "gate_fit: fit the auto-archive gate (conf>= / margin>=) to a *specific* model artifact, and prove why",
+      "input_schema": {
+        "argv_flags": [
+          "--a",
+          "--b",
+          "--conf",
+          "--margin",
+          "--min-coverage",
+          "--names",
+          "--out",
+          "--target-acc"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/gate_fit.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "gen_compose_demo",
+      "module": "tools/gen_compose_demo.py",
+      "purpose": "Dev-only generator for the compose demo fixtures. Import-safe (no work at import time).",
+      "input_schema": {
+        "argv_flags": []
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/gen_compose_demo.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "gen_judge_eval",
+      "module": "tools/gen_judge_eval.py",
+      "purpose": "gen_judge_eval: evaluate a GENERATIVE LLM (or any text predictor) as an evidence judge,",
+      "input_schema": {
+        "argv_flags": [
+          "--baseline",
+          "--data",
+          "--demo",
+          "--device",
+          "--html",
+          "--limit",
+          "--max-new",
+          "--model",
+          "--out",
+          "--self-test",
+          "--task"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/gen_judge_eval.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "gen_report_demo",
+      "module": "tools/gen_report_demo.py",
+      "purpose": "Dev-only generator for the offline report demo spec. Import-safe (no work at import time).",
+      "input_schema": {
+        "argv_flags": []
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "run_dir_write",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/gen_report_demo.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "gen_studio_demo",
+      "module": "tools/gen_studio_demo.py",
+      "purpose": "Generate a self-contained Studio HTML demo (offline, synthetic fixtures).",
+      "input_schema": {
+        "argv_flags": []
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/gen_studio_demo.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "holdout_gap_audit",
+      "module": "tools/holdout_gap_audit.py",
+      "purpose": "Holdout-gap audit: flag likely leakage / distribution-shift in reported metrics by comparing",
+      "input_schema": {
+        "argv_flags": [
+          "--abs-gap",
+          "--input",
+          "--metric",
+          "--out",
+          "--rel-gap"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "run_dir_write",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/holdout_gap_audit.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "human_loop",
+      "module": "tools/human_loop.py",
+      "purpose": "Human-in-the-loop workload curve (torch-free).",
+      "input_schema": {
+        "argv_flags": [
+          "--conf",
+          "--margin",
+          "--out",
+          "--probs",
+          "--steps",
+          "--targets"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/human_loop.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "infer_worker",
+      "module": "tools/infer_worker.py",
+      "purpose": "Subprocess inference worker: run a real adapter in an interpreter that has torch/transformers.",
+      "input_schema": {
+        "argv_flags": [
+          "--adapter",
+          "--config",
+          "--out",
+          "--samples",
+          "--task"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/infer_worker.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "knob_audit",
+      "module": "tools/knob_audit.py",
+      "purpose": "knob_audit — no-harm / capability-retention audit of a post-processing knob.",
+      "input_schema": {
+        "argv_flags": [
+          "--down-insufficient",
+          "--gate-conf",
+          "--gate-margin",
+          "--label",
+          "--out",
+          "--ratio",
+          "--set",
+          "--target",
+          "--tol",
+          "--trigger",
+          "--weight"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/knob_audit.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "lang_calib",
+      "module": "tools/lang_calib.py",
+      "purpose": "Per-language threshold calibration: fit on one language's dev slice, then judge it on the holdout.",
+      "input_schema": {
+        "argv_flags": [
+          "--dev",
+          "--margin",
+          "--min-acc",
+          "--min-n",
+          "--no-temp",
+          "--out",
+          "--taus",
+          "--test"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/lang_calib.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "lang_report",
+      "module": "tools/lang_report.py",
+      "purpose": "lang_report: one-command cross-language (or cross-condition) diagnostic with a self-contained offline HTML.",
+      "input_schema": {
+        "argv_flags": [
+          "--a",
+          "--b",
+          "--html",
+          "--min-acc",
+          "--min-coverage",
+          "--out",
+          "--title"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "run_dir_write",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/lang_report.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "local_checkpoint_backend",
+      "module": "tools/local_checkpoint_backend.py",
+      "purpose": "LocalCheckpointBackend — adapt a LOCAL HuggingFace sequence-classification checkpoint into the",
+      "input_schema": {
+        "argv_flags": [
+          "--batch",
+          "--ckpt",
+          "--demo",
+          "--max-len",
+          "--out",
+          "--rows",
+          "--selftest"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/local_checkpoint_backend.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "make_stress_pairs",
+      "module": "tools/make_stress_pairs.py",
+      "purpose": "Build >=30 multilingual evidence-stress pairs from the synthetic fixtures.",
+      "input_schema": {
+        "argv_flags": []
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/make_stress_pairs.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "model_adapter",
+      "module": "tools/model_adapter.py",
+      "purpose": "RC7 unified Model Adapter contract (Issue #2).",
+      "input_schema": {
+        "argv_flags": [
+          "--adapter",
+          "--config",
+          "--dry-run",
+          "--out",
+          "--samples",
+          "--task"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/model_adapter.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "model_compare_report",
+      "module": "tools/model_compare_report.py",
+      "purpose": "Two-model comparison -> one self-contained offline HTML (side-by-side metrics + paired significance).",
+      "input_schema": {
+        "argv_flags": [
+          "--a",
+          "--b",
+          "--by",
+          "--data",
+          "--name-a",
+          "--name-b",
+          "--out",
+          "--spec-out",
+          "--subtitle",
+          "--title"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/model_compare_report.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "multiseed_compare",
+      "module": "tools/multiseed_compare.py",
+      "purpose": "Multi-model / multi-seed comparison with paired significance + MDE.",
+      "input_schema": {
+        "argv_flags": [
+          "--boot",
+          "--conf",
+          "--margin",
+          "--mode",
+          "--model",
+          "--out",
+          "--seed"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/multiseed_compare.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "native_baseline",
+      "module": "tools/native_baseline.py",
+      "purpose": "Native-vs-trained baseline comparison: quantify how much task training exceeds a public",
+      "input_schema": {
+        "argv_flags": [
+          "--native",
+          "--native-map",
+          "--out",
+          "--trained"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "training",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/native_baseline.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "pair_audit",
+      "module": "tools/pair_audit.py",
+      "purpose": "Audit paired training data (same claim, true evidence vs contrast evidence).",
+      "input_schema": {
+        "argv_flags": [
+          "--allow-same-label",
+          "--data",
+          "--out"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "training",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/pair_audit.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "paired_test",
+      "module": "tools/paired_test.py",
+      "purpose": "Paired comparison of two prediction dumps on the same items - the significance part of unified evaluation.",
+      "input_schema": {
+        "argv_flags": [
+          "--a",
+          "--b",
+          "--boot",
+          "--equal-coverage",
+          "--name-a",
+          "--name-b",
+          "--out",
+          "--seed"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/paired_test.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "paper_tables",
+      "module": "tools/paper_tables.py",
+      "purpose": "paper_tables: turn research result JSONs into paper-ready tables **without retyping numbers**.",
+      "input_schema": {
+        "argv_flags": [
+          "--check",
+          "--out-md",
+          "--out-tex",
+          "--root",
+          "--spec"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/paper_tables.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "per_class_diag",
+      "module": "tools/per_class_diag.py",
+      "purpose": "per_class_diag: per-class P/R/F1 + confusion matrix + dominant error flows for a PROBS dump.",
+      "input_schema": {
+        "argv_flags": [
+          "--data",
+          "--mode",
+          "--out"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "run_dir_write",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/per_class_diag.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "pilot_pack",
+      "module": "tools/pilot_pack.py",
+      "purpose": "Build a blind annotation pilot packet from an evaluation set, and score it when it comes back.",
+      "input_schema": {
+        "argv_flags": [
+          "--data",
+          "--items",
+          "--key",
+          "--n",
+          "--out",
+          "--probs",
+          "--seed",
+          "--sheet",
+          "--split",
+          "--uncertain-frac"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/pilot_pack.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "power",
+      "module": "tools/power.py",
+      "purpose": "Power and sample size for paired (same-item) comparisons.",
+      "input_schema": {
+        "argv_flags": [
+          "--ci",
+          "--delta",
+          "--n",
+          "--pi-d",
+          "--table",
+          "--target"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/power.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "pr_metrics",
+      "module": "tools/pr_metrics.py",
+      "purpose": "pr_metrics: ranking / selective metrics that report AP **together with** equal-FPR F1.",
+      "input_schema": {
+        "argv_flags": [
+          "--fail-on-ap-below",
+          "--fail-on-eq-fpr-f1-below",
+          "--fpr",
+          "--macro",
+          "--out",
+          "--positive",
+          "--probs"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "run_dir_write",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/pr_metrics.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "preds_normalize",
+      "module": "tools/preds_normalize.py",
+      "purpose": "Model-output adapter: normalize heterogeneous prediction JSONL into {id, predicted, gold}.",
+      "input_schema": {
+        "argv_flags": [
+          "--conf",
+          "--in",
+          "--margin",
+          "--mode",
+          "--out"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/preds_normalize.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "prior_adjust",
+      "module": "tools/prior_adjust.py",
+      "purpose": "Binary/tristate prior & class-bias adjustment for probability dumps.",
+      "input_schema": {
+        "argv_flags": [
+          "--class-bias",
+          "--cv",
+          "--insuff-prior",
+          "--out",
+          "--priors",
+          "--probs",
+          "--tau"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "run_dir_write",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/prior_adjust.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "quality_route",
+      "module": "tools/quality_route.py",
+      "purpose": "Evidence-length quality routing between two models (V8 r91 finding, deployable heuristic).",
+      "input_schema": {
+        "argv_flags": [
+          "--out",
+          "--pred",
+          "--samples",
+          "--text-field",
+          "--threshold"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/quality_route.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "quickstart_check",
+      "module": "tools/quickstart_check.py",
+      "purpose": "Quickstart self-check for the v7 pairwise adapter core logic. No torch/transformers needed.",
+      "input_schema": {
+        "argv_flags": []
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/quickstart_check.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "real_backend_check",
+      "module": "tools/real_backend_check.py",
+      "purpose": "Real-backend end-to-end check for YueJian Eval.",
+      "input_schema": {
+        "argv_flags": [
+          "--device",
+          "--evidence-select",
+          "--include-text",
+          "--label-order",
+          "--limit",
+          "--max-length",
+          "--model-dir",
+          "--out-dir",
+          "--samples",
+          "--stub"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/real_backend_check.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "recipe_transfer",
+      "module": "tools/recipe_transfer.py",
+      "purpose": "recipe_transfer.py — audit whether a service recipe (temperature + gate) fitted on one split/domain can be",
+      "input_schema": {
+        "argv_flags": [
+          "--bins",
+          "--folds",
+          "--gate-conf",
+          "--gate-margin",
+          "--min-coverage",
+          "--mode",
+          "--out",
+          "--recipe",
+          "--target",
+          "--target-acc",
+          "--temp",
+          "--temp-gap",
+          "--tol"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/recipe_transfer.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "record_select",
+      "module": "tools/record_select.py",
+      "purpose": "Pick the applicable record out of a multi-version context, from the question's instruction.",
+      "input_schema": {
+        "argv_flags": [
+          "--data",
+          "--json-out",
+          "--out"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/record_select.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "redact",
+      "module": "tools/redact.py",
+      "purpose": "redact: mask sensitive values in prediction/report files before sharing.",
+      "input_schema": {
+        "argv_flags": [
+          "--demo",
+          "--in",
+          "--out",
+          "--report",
+          "--selftest"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/redact.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "regression_summary",
+      "module": "tools/regression_summary.py",
+      "purpose": "Torch-free version-regression summary: run the eval pipeline on the shipped v7 example and print a",
+      "input_schema": {
+        "argv_flags": []
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/regression_summary.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "rel_evid_stress",
+      "module": "tools/rel_evid_stress.py",
+      "purpose": "Relation-level evidence-count stress (K distractors) for the YueJian workbench — the relation twin of",
+      "input_schema": {
+        "argv_flags": [
+          "--K",
+          "--demo",
+          "--dump",
+          "--out"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/rel_evid_stress.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "report_html",
+      "module": "tools/report_html.py",
+      "purpose": "Offline, dependency-free HTML report + inline SVG charts for the YUEJIAN Eval workbench.",
+      "input_schema": {
+        "argv_flags": [
+          "--out"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/report_html.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "repro_audit",
+      "module": "tools/repro_audit.py",
+      "purpose": "repro_audit: prove a set of documented metrics is reproducible from raw prediction dumps.",
+      "input_schema": {
+        "argv_flags": [
+          "--allow-mismatch",
+          "--out",
+          "--spec",
+          "--tol"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/repro_audit.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "rerank_select",
+      "module": "tools/rerank_select.py",
+      "purpose": "rerank_select: plug AN EXTERNAL evidence-selection model (e.g. a trained cross-encoder reranker)",
+      "input_schema": {
+        "argv_flags": [
+          "--K",
+          "--backend",
+          "--cmd",
+          "--demo",
+          "--dump",
+          "--fn",
+          "--name",
+          "--out",
+          "--scores"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "training",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/rerank_select.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "results_dashboard",
+      "module": "tools/results_dashboard.py",
+      "purpose": "results_dashboard — render audit JSON (e.g. knob_audit) into ONE self-contained HTML.",
+      "input_schema": {
+        "argv_flags": [
+          "--in",
+          "--out",
+          "--title"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/results_dashboard.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "review_pack",
+      "module": "tools/review_pack.py",
+      "purpose": "Build a review pack: one offline document that says what is measured, how, and what is still unverified.",
+      "input_schema": {
+        "argv_flags": [
+          "--audit",
+          "--conf",
+          "--data",
+          "--margin",
+          "--out-dir",
+          "--pilot",
+          "--probs",
+          "--subject",
+          "--xling"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/review_pack.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "robust_screen",
+      "module": "tools/robust_screen.py",
+      "purpose": "Relation robustness screening for CONSTRUCTED (non-gold) candidate sets.",
+      "input_schema": {
+        "argv_flags": [
+          "--assume",
+          "--cands",
+          "--gate-conf",
+          "--gate-margin",
+          "--label-key",
+          "--max-len",
+          "--min-len",
+          "--noise-key",
+          "--out",
+          "--probs",
+          "--sentences",
+          "--thresholds"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/robust_screen.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "rule_select",
+      "module": "tools/rule_select.py",
+      "purpose": "Upstream rule-based evidence selector (torch-free research plugin).",
+      "input_schema": {
+        "argv_flags": [
+          "--filter",
+          "--out"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/rule_select.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "scenario_demo",
+      "module": "tools/scenario_demo.py",
+      "purpose": "End-to-end scenario routing demo: tristate vs binary vs truncated evidence.",
+      "input_schema": {
+        "argv_flags": []
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/scenario_demo.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "scenario_sheet",
+      "module": "tools/scenario_sheet.py",
+      "purpose": "Scenario sheet: one offline HTML that shows where a model actually stands, per scenario shape.",
+      "input_schema": {
+        "argv_flags": [
+          "--conf",
+          "--margin",
+          "--meta",
+          "--out",
+          "--probs",
+          "--title"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/scenario_sheet.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "seed_stability",
+      "module": "tools/seed_stability.py",
+      "purpose": "seed_stability — a ship-gate for multi-seed training claims.",
+      "input_schema": {
+        "argv_flags": [
+          "--boot",
+          "--in",
+          "--min-seeds",
+          "--out",
+          "--seed"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "training",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/seed_stability.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "select_riskcov",
+      "module": "tools/select_riskcov.py",
+      "purpose": "Selective-selection RISK-COVERAGE tool (AI-reliability workbench, ML-free).",
+      "input_schema": {
+        "argv_flags": [
+          "--coverage",
+          "--demo",
+          "--dump",
+          "--html",
+          "--out",
+          "--scores",
+          "--target"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/select_riskcov.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "service_config",
+      "module": "tools/service_config.py",
+      "purpose": "Scenario config for the service pipeline (stdlib JSON, no YAML dependency).",
+      "input_schema": {
+        "argv_flags": [
+          "--check-paths"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/service_config.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "service_pipeline",
+      "module": "tools/service_pipeline.py",
+      "purpose": "End-to-end service pipeline: auto-archive -> human review -> sampling QA -> rework estimate.",
+      "input_schema": {
+        "argv_flags": [
+          "--ac-down-insufficient",
+          "--ac-ratio",
+          "--ac-target",
+          "--ac-trigger",
+          "--ac-weight",
+          "--assumed-err",
+          "--audit",
+          "--auto-calib",
+          "--budget",
+          "--bundle",
+          "--conf",
+          "--config",
+          "--conflict-queue",
+          "--data",
+          "--html",
+          "--margin",
+          "--meta",
+          "--mode",
+          "--out",
+          "--out-dir",
+          "--pilot",
+          "--plan",
+          "--platt",
+          "--prior-tau",
+          "--priors",
+          "--probs",
+          "--slot-report",
+          "--sweep",
+          "--target",
+          "--temp",
+          "--xling"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/service_pipeline.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "service_preflight",
+      "module": "tools/service_preflight.py",
+      "purpose": "service_preflight: gate a service scenario config BEFORE it is shipped.",
+      "input_schema": {
+        "argv_flags": [
+          "--allow-fail",
+          "--conf",
+          "--config",
+          "--margin",
+          "--min-acc",
+          "--min-coverage",
+          "--min-n",
+          "--out",
+          "--probs"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/service_preflight.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "service_select_judge",
+      "module": "tools/service_select_judge.py",
+      "purpose": "Two-stage \"select-then-judge\" service evaluation + offline visual report.",
+      "input_schema": {
+        "argv_flags": [
+          "--K",
+          "--demo",
+          "--json_out",
+          "--out",
+          "--rel_dump",
+          "--rel_scores",
+          "--span_dump"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/service_select_judge.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "slot_features",
+      "module": "tools/slot_features.py",
+      "purpose": "Surface fact-slot consistency features (torch-free).",
+      "input_schema": {
+        "argv_flags": [
+          "--by-label",
+          "--data",
+          "--out"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/slot_features.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "slot_num",
+      "module": "tools/slot_num.py",
+      "purpose": "Numeric slot-consistency detector: find the number(s) in an answer that the evidence does not contain.",
+      "input_schema": {
+        "argv_flags": [
+          "--answer-field",
+          "--data",
+          "--evidence-field",
+          "--json-out",
+          "--mode",
+          "--out",
+          "--spans-field"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/slot_num.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "smoke_ci",
+      "module": "tools/smoke_ci.py",
+      "purpose": "Torch-free CI smoke test: validate the eval pipeline end-to-end on the shipped v7 example.",
+      "input_schema": {
+        "argv_flags": []
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/smoke_ci.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "source_screen",
+      "module": "tools/source_screen.py",
+      "purpose": "source_screen: turn heterogeneous RAW dataset files into a canonical, annotation-ready",
+      "input_schema": {
+        "argv_flags": [
+          "--dedup-claim",
+          "--drop-if-flags",
+          "--license-default",
+          "--map",
+          "--min-len",
+          "--out",
+          "--report",
+          "--require-license",
+          "--source-name",
+          "--src"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/source_screen.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "span_calib",
+      "module": "tools/span_calib.py",
+      "purpose": "Character-level calibration for span localisation: fit a temperature, then RE-PICK the threshold.",
+      "input_schema": {
+        "argv_flags": [
+          "--criterion",
+          "--fpr-max",
+          "--json-out",
+          "--no-temp",
+          "--out",
+          "--pred-out",
+          "--pred-set",
+          "--test",
+          "--val"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/span_calib.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "span_context_audit",
+      "module": "tools/span_context_audit.py",
+      "purpose": "span_context_audit — is a span localizer's score CONTEXT-DEPENDENT?",
+      "input_schema": {
+        "argv_flags": [
+          "--in",
+          "--load-bearing-gap",
+          "--out"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/span_context_audit.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "span_dump",
+      "module": "tools/span_dump.py",
+      "purpose": "Export a row-level probability dump from a trained span artefact (optional tool, needs torch/transformers).",
+      "input_schema": {
+        "argv_flags": [
+          "--batch",
+          "--ckpt",
+          "--data",
+          "--maxlen",
+          "--out"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "training",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/span_dump.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "span_eval",
+      "module": "tools/span_eval.py",
+      "purpose": "End-to-end character-span (localization) evaluation -> offline reports.",
+      "input_schema": {
+        "argv_flags": [
+          "--gold",
+          "--json-out",
+          "--md-out",
+          "--out",
+          "--pred",
+          "--spec-out",
+          "--subtitle",
+          "--title"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/span_eval.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "span_evid_stress",
+      "module": "tools/span_evid_stress.py",
+      "purpose": "Character-localization evidence-count stress (K distractors) for the YueJian workbench.",
+      "input_schema": {
+        "argv_flags": [
+          "--K",
+          "--demo",
+          "--dump",
+          "--out"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/span_evid_stress.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "span_pool_audit",
+      "module": "tools/span_pool_audit.py",
+      "purpose": "span_pool_audit — is a span-training pool actually trainable, or mostly empty labels?",
+      "input_schema": {
+        "argv_flags": [
+          "--bucket-key",
+          "--in",
+          "--min-ratio",
+          "--out",
+          "--text-key"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "training",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/span_pool_audit.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "span_probe",
+      "module": "tools/span_probe.py",
+      "purpose": "W02 span probe CLI: score character-level span predictions with a fixed denominator.",
+      "input_schema": {
+        "argv_flags": []
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/span_probe.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "span_route",
+      "module": "tools/span_route.py",
+      "purpose": "Route a span prediction between a deterministic rule and a model: rule-primary, model only when it is confident.",
+      "input_schema": {
+        "argv_flags": [
+          "--data",
+          "--gate",
+          "--json-out",
+          "--out",
+          "--pred-out",
+          "--thr"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/span_route.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "span_service",
+      "module": "tools/span_service.py",
+      "purpose": "Sub-task span service: one config file, one policy per sub-task, measurably separated.",
+      "input_schema": {
+        "argv_flags": [
+          "--allow-partial",
+          "--config",
+          "--curve",
+          "--decisions-out",
+          "--json-out",
+          "--out",
+          "--pred-out-dir",
+          "--rows"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/span_service.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "split_provenance_audit",
+      "module": "tools/split_provenance_audit.py",
+      "purpose": "split_provenance_audit: is an eval set FAIR for claiming capability, or does it come from the SAME",
+      "input_schema": {
+        "argv_flags": [
+          "--eval",
+          "--fail-on-source-match",
+          "--out",
+          "--train"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/split_provenance_audit.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "stratified_eval",
+      "module": "tools/stratified_eval.py",
+      "purpose": "Stratified reliability evaluation: accuracy and auto-archive behaviour per evidence stratum.",
+      "input_schema": {
+        "argv_flags": [
+          "--bins",
+          "--by",
+          "--conf",
+          "--data",
+          "--margin",
+          "--min_n",
+          "--mode",
+          "--out",
+          "--probs"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/stratified_eval.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "stress_build",
+      "module": "tools/stress_build.py",
+      "purpose": "Build a task-stress set from a labelled corpus, using the same rules the shipped sets used.",
+      "input_schema": {
+        "argv_flags": [
+          "--per-shape",
+          "--seed",
+          "--splits"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "training",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/stress_build.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "stress_kit",
+      "module": "tools/stress_kit.py",
+      "purpose": "W03: curated evidence-stress kit (type-balanced, fixed denominator, unknown-aware).",
+      "input_schema": {
+        "argv_flags": []
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/stress_kit.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "stress_report",
+      "module": "tools/stress_report.py",
+      "purpose": "Balanced stress reporting for the evidence-stress test (Issue#6 P2).",
+      "input_schema": {
+        "argv_flags": [
+          "--min-macro",
+          "--out"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "run_dir_write",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/stress_report.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "studio_rc7",
+      "module": "tools/studio_rc7.py",
+      "purpose": "RC7 Studio helpers: data validation, quality report, mapping confidence, Span CSV, per-row span stats.",
+      "input_schema": {
+        "argv_flags": []
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "run_dir_write",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/studio_rc7.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "studio_server",
+      "module": "tools/studio_server.py",
+      "purpose": "YueJian Studio — local-first interactive eval workbench (stdio-free localhost Web UI).",
+      "input_schema": {
+        "argv_flags": [
+          "--no-open",
+          "--port",
+          "--strict-port"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/studio_server.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "studio_ui_v7",
+      "module": "tools/studio_ui_v7.py",
+      "purpose": "RC7 Studio single-page UI (embedded into studio_server.STUDIO_HTML).",
+      "input_schema": {
+        "argv_flags": []
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/studio_ui_v7.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "studio_workbench",
+      "module": "tools/studio_workbench.py",
+      "purpose": "W04 Studio workbench - one self-contained, fully offline HTML file.",
+      "input_schema": {
+        "argv_flags": [
+          "--out",
+          "--preds",
+          "--samples",
+          "--span-preds",
+          "--span-samples"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/studio_workbench.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "task_stress",
+      "module": "tools/task_stress.py",
+      "purpose": "Multi-source task stress: the same reliability check across QA / summary / structured text.",
+      "input_schema": {
+        "argv_flags": []
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/task_stress.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "threshold_transfer",
+      "module": "tools/threshold_transfer.py",
+      "purpose": "threshold_transfer: is a confidence threshold stable enough to reuse, or must it be fitted per model?",
+      "input_schema": {
+        "argv_flags": [
+          "--dev-frac",
+          "--min-acc",
+          "--min-coverage",
+          "--out",
+          "--probs",
+          "--seed",
+          "--splits"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/threshold_transfer.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "version_regression",
+      "module": "tools/version_regression.py",
+      "purpose": "Generic torch-free version-regression comparison for two prediction runs.",
+      "input_schema": {
+        "argv_flags": [
+          "--allow-partial",
+          "--base",
+          "--new",
+          "--out",
+          "--samples",
+          "--tol"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/version_regression.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    },
+    {
+      "tool_id": "xling_probe",
+      "module": "tools/xling_probe.py",
+      "purpose": "Cross-condition consistency probe (A/B on the SAME items, e.g. same evidence + zh vs yue claim).",
+      "input_schema": {
+        "argv_flags": [
+          "--a",
+          "--b",
+          "--md",
+          "--meta",
+          "--out",
+          "--title"
+        ]
+      },
+      "output_schema": {
+        "kind": "stdout_or_file"
+      },
+      "preconditions": [
+        "local file access only",
+        "explicit CLI arguments"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true
+      },
+      "entrypoint": "python tools/xling_probe.py",
+      "callable_by_agent": false,
+      "notes": "inventory entry; not exposed to LLM unless separately audited"
+    }
+  ],
+  "agent_tools": [
+    {
+      "purpose": "compare configured relation models on one dataset",
+      "input_schema": {
+        "models": "two or more name/path pairs",
+        "dataset": "jsonl"
+      },
+      "output_schema": {
+        "compare": "compare.json"
+      },
+      "preconditions": [
+        "at least two authorized models",
+        "dataset readable"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [
+        "agent.compare_runner",
+        "tools/compare_models.py"
+      ],
+      "resource_need": {
+        "gpu": true,
+        "cpu": true,
+        "max_seconds": 7200
+      },
+      "entrypoint": "python -m agent.compare_runner",
+      "tool_id": "compare_models",
+      "module": "agent",
+      "callable_by_agent": true,
+      "notes": "audited Agent tool"
+    },
+    {
+      "purpose": "deterministic dataset quality check",
+      "input_schema": {
+        "dataset": "configured alias or path"
+      },
+      "output_schema": {
+        "quality": "data_quality.json"
+      },
+      "preconditions": [
+        "dataset under data_roots"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [
+        "agent.data_quality_runner"
+      ],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true,
+        "max_seconds": 60
+      },
+      "entrypoint": "python -m agent.data_quality_runner",
+      "tool_id": "data_quality",
+      "module": "agent",
+      "callable_by_agent": true,
+      "notes": "audited Agent tool"
+    },
+    {
+      "purpose": "read report items and compute error slices",
+      "input_schema": {
+        "report_path": "report.json"
+      },
+      "output_schema": {
+        "diagnosis": "diagnosis.json"
+      },
+      "preconditions": [
+        "report readable"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [
+        "agent.diagnose"
+      ],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true,
+        "max_seconds": 60
+      },
+      "entrypoint": "python -m agent.cli diagnose",
+      "tool_id": "diagnose",
+      "module": "agent",
+      "callable_by_agent": true,
+      "notes": "audited Agent tool"
+    },
+    {
+      "purpose": "read-only dataset shape and label check",
+      "input_schema": {
+        "dataset": "configured alias or path"
+      },
+      "output_schema": {
+        "inspection": "dataset metadata"
+      },
+      "preconditions": [
+        "dataset under data_roots"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [
+        "agent.data_quality"
+      ],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true,
+        "max_seconds": 30
+      },
+      "entrypoint": "agent.data_quality",
+      "tool_id": "inspect_dataset",
+      "module": "agent",
+      "callable_by_agent": true,
+      "notes": "audited Agent tool"
+    },
+    {
+      "purpose": "read-only model path and config check",
+      "input_schema": {
+        "model_id": "configured alias"
+      },
+      "output_schema": {
+        "inspection": "model metadata"
+      },
+      "preconditions": [
+        "model configured"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [
+        "agent.model_registry"
+      ],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true,
+        "max_seconds": 10
+      },
+      "entrypoint": "agent.model_registry",
+      "tool_id": "inspect_model",
+      "module": "agent",
+      "callable_by_agent": true,
+      "notes": "audited Agent tool"
+    },
+    {
+      "purpose": "run frozen yuejian_eval.py relation evaluation",
+      "input_schema": {
+        "model_id": "configured alias",
+        "dataset": "configured alias or path",
+        "labels": "2 or 3 labels",
+        "max_length": "int",
+        "device": "cuda|cpu"
+      },
+      "output_schema": {
+        "report": "report.json",
+        "predictions": "predictions.jsonl"
+      },
+      "preconditions": [
+        "model authorized",
+        "dataset under data_roots",
+        "frozen engine matches"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [
+        "yuejian_eval.py"
+      ],
+      "resource_need": {
+        "gpu": true,
+        "cpu": true,
+        "max_seconds": 3600
+      },
+      "entrypoint": "python yuejian_eval.py",
+      "tool_id": "relation_eval",
+      "module": "agent",
+      "callable_by_agent": true,
+      "notes": "audited Agent tool"
+    },
+    {
+      "purpose": "render markdown from raw run and diagnosis",
+      "input_schema": {
+        "run_dir": "directory"
+      },
+      "output_schema": {
+        "report": "agent_report.md"
+      },
+      "preconditions": [
+        "run.json readable"
+      ],
+      "risk_level": "run_dir_write",
+      "dependencies": [
+        "agent.report"
+      ],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true,
+        "max_seconds": 30
+      },
+      "entrypoint": "python -m agent.cli report",
+      "tool_id": "report",
+      "module": "agent",
+      "callable_by_agent": true,
+      "notes": "audited Agent tool"
+    },
+    {
+      "purpose": "character-span metrics from gold and predictions",
+      "input_schema": {
+        "gold": "jsonl",
+        "pred": "jsonl"
+      },
+      "output_schema": {
+        "metrics": "span_metrics.json",
+        "markdown": "span_report.md"
+      },
+      "preconditions": [
+        "gold readable",
+        "pred readable"
+      ],
+      "risk_level": "read_only",
+      "dependencies": [
+        "tools/span_eval.py"
+      ],
+      "resource_need": {
+        "gpu": false,
+        "cpu": true,
+        "max_seconds": 120
+      },
+      "entrypoint": "python tools/span_eval.py",
+      "tool_id": "span_eval",
+      "module": "agent",
+      "callable_by_agent": true,
+      "notes": "audited Agent tool"
+    },
+    {
+      "purpose": "run frozen character-span inference",
+      "input_schema": {
+        "model_id": "configured alias",
+        "dataset": "configured alias or path",
+        "max_length": "int",
+        "device": "cuda|cpu",
+        "positive_label": "int"
+      },
+      "output_schema": {
+        "predictions": "span_predictions.jsonl"
+      },
+      "preconditions": [
+        "model authorized",
+        "dataset under data_roots",
+        "frozen engine matches"
+      ],
+      "risk_level": "local_model_read",
+      "dependencies": [
+        "agent.span_runner",
+        "span_backend.py"
+      ],
+      "resource_need": {
+        "gpu": true,
+        "cpu": true,
+        "max_seconds": 7200
+      },
+      "entrypoint": "python -m agent.span_runner",
+      "tool_id": "span_infer",
+      "module": "agent",
+      "callable_by_agent": true,
+      "notes": "audited Agent tool"
+    }
+  ]
+}

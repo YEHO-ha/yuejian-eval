@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 from .contracts import AgentError
+from .tool_inventory import assert_agent_tool, render_tool_cards, select_tools, tool_catalog
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
@@ -17,32 +18,8 @@ def _py():
     return sys.executable or "python3"
 
 
-def tool_catalog():
-    return {
-        "relation_eval": {"description": "existing yuejian_eval.py --local-model", "training": False,
-                          "network": False, "writes": "run_dir"},
-        "span_infer": {"description": "agent.span_runner with frozen span_backend", "training": False,
-                       "network": False, "writes": "run_dir"},
-        "span_eval": {"description": "tools/span_eval.py character-span metrics", "training": False,
-                      "network": False, "writes": "run_dir"},
-        "diagnose": {"description": "read report items and compute error slices", "training": False,
-                     "network": False, "writes": "run_dir"},
-        "report": {"description": "render markdown from raw run + diagnosis", "training": False,
-                   "network": False, "writes": "run_dir"},
-        "compare_models": {"description": "tools/compare_models.py on probability dumps", "training": False,
-                           "network": False, "writes": "run_dir"},
-        "inspect_model": {"description": "read-only model path/config check", "training": False,
-                          "network": False, "writes": "run_dir"},
-        "inspect_dataset": {"description": "read-only dataset shape/label check", "training": False,
-                            "network": False, "writes": "run_dir"},
-        "data_quality": {"description": "deterministic dataset quality check", "training": False,
-                         "network": False, "writes": "run_dir"},
-    }
-
-
 def assert_tool_allowed(name):
-    if name not in tool_catalog():
-        raise AgentError("tool not allowed: %s" % name)
+    assert_agent_tool(name)
 
 
 def build_commands(spec, run_dir):

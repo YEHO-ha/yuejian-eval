@@ -17,6 +17,7 @@ from .config import load_config
 from .contracts import AgentError
 from .diagnose import diagnose_relation_report, diagnose_span_predictions
 from .executor import execute, preflight
+from .failure import classify_failure
 from .report import write_report
 from .replanner import propose_next
 
@@ -205,6 +206,10 @@ def run_pipeline(spec, run_dir, confirm=False, config_path=None, max_attempts=2,
             state["steps"][-1]["status"] = "completed" if rec.get("status") == "completed" else "failed"
             state["steps"][-1]["exit_code"] = rec.get("exit_code")
             state["steps"][-1]["error"] = rec.get("error")
+            if rec.get("status") != "completed":
+                state["steps"][-1]["failure"] = classify_failure(
+                    Exception(rec.get("error") or "evaluation failed"),
+                    exit_code=rec.get("exit_code"), stage="eval")
             state["artifacts"]["eval_dir"] = attempt_dir
             state["artifacts"]["eval_run_json"] = os.path.join(attempt_dir, "run.json")
             _write(state_path, state)

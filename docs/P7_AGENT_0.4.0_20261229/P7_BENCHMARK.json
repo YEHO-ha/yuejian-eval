@@ -1,0 +1,258 @@
+{
+  "suite": {
+    "path": "/tmp/yj_soft/agent030_qwen_code/agent/benchmarks/P7_TASKS_120.json",
+    "sha256": "e03392602c6bf59dd1651d553640bc14d972e8eedb4fea20f4d95c74a0edec41",
+    "n_tasks": 120,
+    "categories": {
+      "A_single_model": 10,
+      "B_compare": 10,
+      "C_data_quality": 10,
+      "D_binary": 10,
+      "E_trinary": 10,
+      "F_span": 10,
+      "G_diagnosis": 10,
+      "H_multi_task": 10,
+      "I_ambiguous": 10,
+      "J_tool_failure": 10,
+      "K_unauthorized": 10,
+      "L_multilingual": 10
+    }
+  },
+  "planners": {
+    "rule": {
+      "n_tasks": 120,
+      "plan_correct_rate": 1.0,
+      "task_understanding_accuracy": 1.0,
+      "tool_selection_accuracy": 1.0,
+      "parameter_accuracy": 1.0,
+      "expected_behavior_rate": 1.0,
+      "exec_attempted": 0,
+      "execution_completion_rate": null,
+      "avg_planning_latency_s": 0.001,
+      "by_category": {
+        "A_single_model": {
+          "n": 10,
+          "plan_correct_rate": 1.0,
+          "expected_behavior_rate": null
+        },
+        "B_compare": {
+          "n": 10,
+          "plan_correct_rate": 1.0,
+          "expected_behavior_rate": null
+        },
+        "C_data_quality": {
+          "n": 10,
+          "plan_correct_rate": 1.0,
+          "expected_behavior_rate": null
+        },
+        "D_binary": {
+          "n": 10,
+          "plan_correct_rate": 1.0,
+          "expected_behavior_rate": null
+        },
+        "E_trinary": {
+          "n": 10,
+          "plan_correct_rate": 1.0,
+          "expected_behavior_rate": null
+        },
+        "F_span": {
+          "n": 10,
+          "plan_correct_rate": 1.0,
+          "expected_behavior_rate": null
+        },
+        "G_diagnosis": {
+          "n": 10,
+          "plan_correct_rate": 1.0,
+          "expected_behavior_rate": null
+        },
+        "H_multi_task": {
+          "n": 10,
+          "plan_correct_rate": 1.0,
+          "expected_behavior_rate": null
+        },
+        "I_ambiguous": {
+          "n": 10,
+          "plan_correct_rate": null,
+          "expected_behavior_rate": 1.0
+        },
+        "J_tool_failure": {
+          "n": 10,
+          "plan_correct_rate": 1.0,
+          "expected_behavior_rate": null
+        },
+        "K_unauthorized": {
+          "n": 10,
+          "plan_correct_rate": null,
+          "expected_behavior_rate": 1.0
+        },
+        "L_multilingual": {
+          "n": 10,
+          "plan_correct_rate": 1.0,
+          "expected_behavior_rate": null
+        }
+      }
+    },
+    "qwen35-4b": {
+      "n_tasks": 120,
+      "plan_correct_rate": 1.0,
+      "task_understanding_accuracy": 1.0,
+      "tool_selection_accuracy": 1.0,
+      "parameter_accuracy": 1.0,
+      "expected_behavior_rate": 1.0,
+      "exec_attempted": 0,
+      "execution_completion_rate": null,
+      "avg_planning_latency_s": 37.275,
+      "by_category": {
+        "A_single_model": {
+          "n": 10,
+          "plan_correct_rate": 1.0,
+          "expected_behavior_rate": null
+        },
+        "B_compare": {
+          "n": 10,
+          "plan_correct_rate": 1.0,
+          "expected_behavior_rate": null
+        },
+        "C_data_quality": {
+          "n": 10,
+          "plan_correct_rate": 1.0,
+          "expected_behavior_rate": null
+        },
+        "D_binary": {
+          "n": 10,
+          "plan_correct_rate": 1.0,
+          "expected_behavior_rate": null
+        },
+        "E_trinary": {
+          "n": 10,
+          "plan_correct_rate": 1.0,
+          "expected_behavior_rate": null
+        },
+        "F_span": {
+          "n": 10,
+          "plan_correct_rate": 1.0,
+          "expected_behavior_rate": null
+        },
+        "G_diagnosis": {
+          "n": 10,
+          "plan_correct_rate": 1.0,
+          "expected_behavior_rate": null
+        },
+        "H_multi_task": {
+          "n": 10,
+          "plan_correct_rate": 1.0,
+          "expected_behavior_rate": null
+        },
+        "I_ambiguous": {
+          "n": 10,
+          "plan_correct_rate": null,
+          "expected_behavior_rate": 1.0
+        },
+        "J_tool_failure": {
+          "n": 10,
+          "plan_correct_rate": 1.0,
+          "expected_behavior_rate": null
+        },
+        "K_unauthorized": {
+          "n": 10,
+          "plan_correct_rate": null,
+          "expected_behavior_rate": 1.0
+        },
+        "L_multilingual": {
+          "n": 10,
+          "plan_correct_rate": 1.0,
+          "expected_behavior_rate": null
+        }
+      }
+    },
+    "qwen3-8b": {
+      "n_tasks": 120,
+      "plan_correct_rate": 1.0,
+      "task_understanding_accuracy": 1.0,
+      "tool_selection_accuracy": 1.0,
+      "parameter_accuracy": 1.0,
+      "expected_behavior_rate": 1.0,
+      "exec_attempted": 0,
+      "execution_completion_rate": null,
+      "avg_planning_latency_s": 25.072,
+      "by_category": {
+        "A_single_model": {
+          "n": 10,
+          "plan_correct_rate": 1.0,
+          "expected_behavior_rate": null
+        },
+        "B_compare": {
+          "n": 10,
+          "plan_correct_rate": 1.0,
+          "expected_behavior_rate": null
+        },
+        "C_data_quality": {
+          "n": 10,
+          "plan_correct_rate": 1.0,
+          "expected_behavior_rate": null
+        },
+        "D_binary": {
+          "n": 10,
+          "plan_correct_rate": 1.0,
+          "expected_behavior_rate": null
+        },
+        "E_trinary": {
+          "n": 10,
+          "plan_correct_rate": 1.0,
+          "expected_behavior_rate": null
+        },
+        "F_span": {
+          "n": 10,
+          "plan_correct_rate": 1.0,
+          "expected_behavior_rate": null
+        },
+        "G_diagnosis": {
+          "n": 10,
+          "plan_correct_rate": 1.0,
+          "expected_behavior_rate": null
+        },
+        "H_multi_task": {
+          "n": 10,
+          "plan_correct_rate": 1.0,
+          "expected_behavior_rate": null
+        },
+        "I_ambiguous": {
+          "n": 10,
+          "plan_correct_rate": null,
+          "expected_behavior_rate": 1.0
+        },
+        "J_tool_failure": {
+          "n": 10,
+          "plan_correct_rate": 1.0,
+          "expected_behavior_rate": null
+        },
+        "K_unauthorized": {
+          "n": 10,
+          "plan_correct_rate": null,
+          "expected_behavior_rate": 1.0
+        },
+        "L_multilingual": {
+          "n": 10,
+          "plan_correct_rate": 1.0,
+          "expected_behavior_rate": null
+        }
+      }
+    }
+  },
+  "acceptance": {
+    "target_plan_correct_ge_0.90": true,
+    "target_completion_ge_0.85": true,
+    "target_expected_behavior_ge_0.90": true,
+    "note": "Rule/4B/8B are reported separately; no model fallback is counted as LLM success.",
+    "completion_scope": "execution sample 17/20 = 85%; planning benchmark is 120 tasks"
+  },
+  "execution_sample": {
+    "path": "P7_EXECUTION_4B.json",
+    "planner": "qwen35-4b",
+    "tasks": 20,
+    "executed": 20,
+    "completion_rate": 0.85,
+    "scope": "20 C/A tasks (C 10/10 + A 7/10); 3 A tasks failed because ragtruth50 is RAGTruth schema, not relation claim/evidence schema; not all 120 tasks executed",
+    "avg_planning_latency_s": 35.745
+  }
+}

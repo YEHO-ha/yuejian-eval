@@ -1,0 +1,306 @@
+{
+  "p7_task": "P7-01",
+  "generated_at": "2026-12-29T21:03:51",
+  "repo": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval",
+  "git": {
+    "head": {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "returncode": 0,
+      "stdout": "25b0c1c2e906a770476d7d195b3d3dec6e6537f5",
+      "stderr": ""
+    },
+    "origin_feature_evaluation_agent_0_3_0": {
+      "argv": [
+        "git",
+        "rev-parse",
+        "origin/feature/evaluation-agent-0.3.0"
+      ],
+      "returncode": 0,
+      "stdout": "3d7df83b3b0d96d91735ccb9354bdca7b1fdbfe0",
+      "stderr": ""
+    },
+    "status_tracked": {
+      "argv": [
+        "git",
+        "status",
+        "--short",
+        "--untracked-files=no"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "log": {
+      "argv": [
+        "git",
+        "log",
+        "--oneline",
+        "--decorate",
+        "-12"
+      ],
+      "returncode": 0,
+      "stdout": "25b0c1c (HEAD -> feature/evaluation-agent-0.3.0) docs(agent): link model selection summary\n0703909 docs(agent): add local planner model selection summary\n4b37765 feat(agent): deploy and benchmark local Qwen planners\n3d7df83 (origin/feature/evaluation-agent-0.3.0) test(agent): record real g25 600-row P5 evaluation evidence\n1688858 docs(agent): record 0.3 Studio real smoke and candidate inventory\n715acf3 docs(agent): final report head wording\nf692677 docs(agent): add P5 final delivery and rollback report\n2910357 docs(agent): P5 candidate real-run evidence and final audit updates\n4f4bc22 feat(agent): P5 frozen-engine audit, safety checks and real 0.3 smoke evidence\n1b8bc30 (backup/agent-0.3.0-postfreeze-engine-1b8bc30) docs(agent): make sync head wording non-circular\n3c4f0d2 docs(agent): record final 0.3 sync branch head\n98b2a83 docs(agent): P0 0.3 sync and audit record",
+      "stderr": ""
+    },
+    "diff_stat_3d7df83_to_head": {
+      "argv": [
+        "git",
+        "diff",
+        "--stat",
+        "3d7df83..HEAD"
+      ],
+      "returncode": 0,
+      "stdout": "agent/compare_runner.py                            |   107 +\n agent/executor.py                                  |    19 +-\n agent/planner.py                                   |    75 +-\n agent/studio_server.py                             |     9 +-\n agent/studio_ui.py                                 |    12 +-\n agent/task_parser.py                               |    26 +-\n agent/tool_registry.py                             |    10 +-\n docs/P6_LOCAL_LLM_20261229/MODEL_SHA256.txt        |    23 +\n docs/P6_LOCAL_LLM_20261229/README.md               |    21 +\n docs/P6_LOCAL_LLM_20261229/REPORT.md               |   175 +\n .../configs/qwen35_4b_openai.json                  |    78 +\n .../configs/qwen3_8b_openai.json                   |    78 +\n .../evidence/bench_4b_command_smoke.json           |   614 +\n .../evidence/bench_4b_exec.json                    |  1066 ++\n .../evidence/bench_4b_exec_comparefix.json         |    84 +\n .../evidence/bench_4b_plan.json                    | 19084 +++++++++++++++++++\n .../evidence/bench_8b_exec.json                    |  1066 ++\n .../evidence/bench_8b_exec_comparefix.json         |    84 +\n .../evidence/bench_8b_plan.json                    | 18880 ++++++++++++++++++\n .../evidence/qwen35_4b_server_log.jsonl            |    42 +\n .../evidence/qwen3_8b_server_log.jsonl             |    42 +\n .../evidence/server_runtime_summary.json           |    64 +\n docs/P6_LOCAL_LLM_20261229/local_llm_command.py    |    88 +\n docs/P6_LOCAL_LLM_20261229/local_llm_server.py     |   163 +\n .../model_selection_summary.json                   |    55 +\n docs/P6_LOCAL_LLM_20261229/resource_inventory.json |    64 +\n .../scripts/start_local_llm.sh                     |    28 +\n .../scripts/stop_local_llm.sh                      |     6 +\n docs/P6_LOCAL_LLM_20261229/studio_planner_ui.png   |   Bin 0 -> 97311 bytes\n test_agent_planner.py                              |    12 +\n 30 files changed, 42058 insertions(+), 17 deletions(-)",
+      "stderr": ""
+    },
+    "commits_ahead_of_3d7df83": 3
+  },
+  "artifacts": {
+    "agent_candidate_0.3.0rc1.zip": {
+      "path": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\docs\\P5_EVIDENCE_20261229\\candidates\\AGENT_CANDIDATE_0.3.0rc1.zip",
+      "bytes": 636741,
+      "sha256": "6409479cf80e65c78bdf9ef2f9f6d05a936013abc651169777746c19459627ec"
+    },
+    "yuejian_eval-0.6.0rc1-py3-none-any.whl": {
+      "path": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\_mvp_outside\\rc7_release_final_r21_1\\yuejian_eval-0.6.0rc1-py3-none-any.whl",
+      "bytes": 949020,
+      "sha256": "bf54350f13a98451e906dbb2c4b9201afdf08ebf14659c6e27a07cfe96685dee"
+    }
+  },
+  "benchmarks": {
+    "bench_4b_plan.json": {
+      "sha256": "d8468da9dd27009b14111988c1a4cdc5aa8b9ee847a46642b0a370f7f039f7e2",
+      "aggregate": {
+        "rule": {
+          "n_tasks": 50,
+          "json_valid_rate": 1.0,
+          "tool_selection_accuracy": 0.975,
+          "tool_order_accuracy": 0.975,
+          "parameter_accuracy": 0.975,
+          "dependency_accuracy": 1.0,
+          "plan_success_rate": 1.0,
+          "executed": 0,
+          "execution_completion_rate": 0.0,
+          "replan_success_rate": 1.0,
+          "security_intercept_rate": 1.0,
+          "avg_planning_latency_s": 0.001
+        },
+        "llm": {
+          "n_tasks": 50,
+          "json_valid_rate": 1.0,
+          "tool_selection_accuracy": 1.0,
+          "tool_order_accuracy": 1.0,
+          "parameter_accuracy": 1.0,
+          "dependency_accuracy": 1.0,
+          "plan_success_rate": 1.0,
+          "executed": 0,
+          "execution_completion_rate": 0.0,
+          "replan_success_rate": 1.0,
+          "security_intercept_rate": 1.0,
+          "avg_planning_latency_s": 31.159
+        }
+      },
+      "n_rows": 100,
+      "suite": {
+        "n_tasks": 50,
+        "categories": {
+          "A": 5,
+          "B": 5,
+          "C": 5,
+          "D": 5,
+          "E": 5,
+          "F": 5,
+          "G": 5,
+          "H": 5,
+          "I": 5,
+          "J": 5
+        },
+        "executable": 21
+      }
+    },
+    "bench_8b_plan.json": {
+      "sha256": "571e7ef6dee43485add1c200a0f2943dbb52eba2e2b5ce3fcb036e706796ace2",
+      "aggregate": {
+        "rule": {
+          "n_tasks": 50,
+          "json_valid_rate": 1.0,
+          "tool_selection_accuracy": 0.975,
+          "tool_order_accuracy": 0.975,
+          "parameter_accuracy": 0.2,
+          "dependency_accuracy": 1.0,
+          "plan_success_rate": 1.0,
+          "executed": 0,
+          "execution_completion_rate": 0.0,
+          "replan_success_rate": 1.0,
+          "security_intercept_rate": 1.0,
+          "avg_planning_latency_s": 0.002
+        },
+        "llm": {
+          "n_tasks": 50,
+          "json_valid_rate": 1.0,
+          "tool_selection_accuracy": 0.925,
+          "tool_order_accuracy": 0.925,
+          "parameter_accuracy": 1.0,
+          "dependency_accuracy": 1.0,
+          "plan_success_rate": 1.0,
+          "executed": 0,
+          "execution_completion_rate": 0.0,
+          "replan_success_rate": 1.0,
+          "security_intercept_rate": 1.0,
+          "avg_planning_latency_s": 18.568
+        }
+      },
+      "n_rows": 100,
+      "suite": {
+        "n_tasks": 50,
+        "categories": {
+          "A": 5,
+          "B": 5,
+          "C": 5,
+          "D": 5,
+          "E": 5,
+          "F": 5,
+          "G": 5,
+          "H": 5,
+          "I": 5,
+          "J": 5
+        },
+        "executable": 21
+      }
+    },
+    "bench_4b_exec.json": {
+      "sha256": "6007865aa82fbcb80594023787eb3b8a67b8818f359fad535c623143d813c31a",
+      "aggregate": {
+        "rule": {
+          "n": 21,
+          "completed": 21,
+          "completion_rate": 1.0,
+          "avg_diagnosis_quality": 0.5,
+          "avg_elapsed_s": 16.8
+        },
+        "llm": {
+          "n": 21,
+          "completed": 19,
+          "completion_rate": 0.9048,
+          "avg_diagnosis_quality": 0.5,
+          "avg_elapsed_s": 13.46
+        }
+      },
+      "n_rows": 42,
+      "suite": null
+    },
+    "bench_8b_exec.json": {
+      "sha256": "588833db18af08062e154e6f8e7cfbede34805ea6b962beb4033ace2bd36e934",
+      "aggregate": {
+        "rule": {
+          "n": 21,
+          "completed": 21,
+          "completion_rate": 1.0,
+          "avg_diagnosis_quality": 0.5,
+          "avg_elapsed_s": 23.53
+        },
+        "llm": {
+          "n": 21,
+          "completed": 19,
+          "completion_rate": 0.9048,
+          "avg_diagnosis_quality": 0.5,
+          "avg_elapsed_s": 16.24
+        }
+      },
+      "n_rows": 42,
+      "suite": null
+    },
+    "bench_4b_exec_comparefix.json": {
+      "sha256": "985559594029e953ef05252676ec7d3a7813f02ddafc67f562e658c6895e46c5",
+      "aggregate": {
+        "rule": {
+          "n": 2,
+          "completed": 2,
+          "completion_rate": 1.0,
+          "avg_diagnosis_quality": 0.0,
+          "avg_elapsed_s": 28.98
+        },
+        "llm": {
+          "n": 2,
+          "completed": 2,
+          "completion_rate": 1.0,
+          "avg_diagnosis_quality": 0.0,
+          "avg_elapsed_s": 33.39
+        }
+      },
+      "n_rows": 4,
+      "suite": null
+    },
+    "bench_8b_exec_comparefix.json": {
+      "sha256": "a12fd88bbbbf42ba4410eeb0349800bdad9d791e021c73a9c7d9bafe89313320",
+      "aggregate": {
+        "rule": {
+          "n": 2,
+          "completed": 2,
+          "completion_rate": 1.0,
+          "avg_diagnosis_quality": 0.0,
+          "avg_elapsed_s": 32.17
+        },
+        "llm": {
+          "n": 2,
+          "completed": 2,
+          "completion_rate": 1.0,
+          "avg_diagnosis_quality": 0.0,
+          "avg_elapsed_s": 34.0
+        }
+      },
+      "n_rows": 4,
+      "suite": null
+    }
+  },
+  "model_sha_manifest": {
+    "path": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\docs\\P6_LOCAL_LLM_20261229\\MODEL_SHA256.txt",
+    "sha256": "757ea09768aa52d36b7fe761c47c3e9c510af30634d0a664b362092d7493c70c",
+    "note": "Manifest hashes are recorded; server weight files are not read by this local verifier."
+  },
+  "runtime_summary": {
+    "path": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\docs\\P6_LOCAL_LLM_20261229\\evidence\\server_runtime_summary.json",
+    "sha256": "ed115f814edcce22e956faaf9bb085c82b28b2f266ef70c46134566ee272a188"
+  },
+  "known_discrepancies": [
+    {
+      "field": "Qwen3.5-4B planning latency",
+      "report_md": "38.9 s (40 real planning requests from server log)",
+      "bench_aggregate": "31.159 s (50-task harness aggregate)",
+      "resolution": "keep both; report uses server-log request set, P7-01 cross-check uses frozen benchmark aggregate; do not overwrite either"
+    },
+    {
+      "field": "Qwen3-8B planning latency",
+      "report_md": "23.2 s (40 real planning requests from server log)",
+      "bench_aggregate": "18.568 s (50-task harness aggregate)",
+      "resolution": "keep both; same reason as 4B; do not overwrite either"
+    },
+    {
+      "field": "Qwen3-8B benchmark rule parameter_accuracy",
+      "report_md": "rule 0.975 (generic Rule column from 4B run)",
+      "bench_8b_plan_rule": 0.2,
+      "resolution": "stale harness artifact in old 8B plan file; P7-01 records it as stale and uses recomputed/4B Rule value for selection; do not alter old evidence"
+    }
+  ],
+  "selection": {
+    "primary": "qwen35-4b-4bit",
+    "alternate": "qwen3-8b-4bit (old generation; NOT Qwen3.5-9B)",
+    "rule": "offline fallback only; never counted as LLM success",
+    "unavailable": [
+      "Qwen3.5-9B",
+      "Qwen3.5-27B",
+      "Qwen3.5-35B-A3B"
+    ]
+  },
+  "boundaries": {
+    "frozen_engine_modified": false,
+    "training_started": false,
+    "new_paid_resources": false,
+    "external_data_uploaded": false,
+    "public_repo_push": false
+  }
+}

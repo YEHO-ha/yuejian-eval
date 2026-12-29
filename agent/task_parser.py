@@ -15,7 +15,7 @@ from .config import dataset_aliases, load_config
 from .contracts import AgentError, validate_task_spec
 from .model_registry import resolve_model
 
-_PATH_RE = re.compile(r"((?:[A-Za-z]:[\\/]|/)[^\s，,。；;]+?\.jsonl)")
+_PATH_RE = re.compile(r"((?:[A-Za-z]:[\\/]|/)[^\s，,。；;]+?\.(?:jsonl|json))")
 _DATASET_KV_RE = re.compile(r"(?:数据集|数据|dataset)\s*[=:：]\s*([^\s，,。；;]+)")
 _MODEL_KV_RE = re.compile(r"(?:模型|model)\s*[=:：]\s*([^\s，,。；;]+)")
 _OUTPUT_RE = re.compile(r"(?:输出到|输出目录|output(?:\s+dir)?)\s*[=:：]?\s*([^\s，,。；;]+)")
@@ -25,12 +25,14 @@ def _target_task(text):
     t = text.lower()
     if any(x in t for x in ("数据质量", "质量检查", "数据集质量", "质量审计", "标签分布",
                             "唯一性", "缺失字段", "完整性检查", "字段质量", "data quality", "dataset quality",
-                            "data audit")):
+                            "data audit", "數據質量", "數據品質", "資料品質", "质量", "質量")):
         return "data_quality"
     if any(x in t for x in ("span", "字符", "片段")):
         return "span_eval"
     if any(x in t for x in ("对比", "比较", "compare")):
         return "compare"
+    if any(x in t for x in ("关系", "三态", "三類", "三分类", "分類", "分类", "relation", "classif")):
+        return "relation_eval"
     if any(x in t for x in ("只诊断", "diagnose")):
         return "diagnose"
     return "relation_eval"
@@ -83,6 +85,10 @@ def parse_task(text):
         if not dataset:
             raise AgentError("cannot determine dataset; say e.g. '在 dev2 上' or dataset=/path.jsonl")
         labels = ["supports", "refutes", "insufficient"] if task == "relation_eval" else None
+        binary_hint = bool(re.search(r"二分类|binary|两类|兩類|supports\s*(?:/|和|与|、)\s*refutes", text, re.IGNORECASE))
+        trinary_hint = bool(re.search(r"三分类|三分類|三态|三態|three-way|trinary|insufficient", text, re.IGNORECASE))
+        if task == "relation_eval" and binary_hint and not trinary_hint:
+            labels = ["supports", "refutes"]
         spec = {
             "task": task,
             "model_id": model.get("alias") or model_ref,

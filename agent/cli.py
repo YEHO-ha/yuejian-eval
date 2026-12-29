@@ -13,8 +13,9 @@ from .dashboard import write_dashboard
 from .diagnose import diagnose_relation_report, diagnose_span_predictions, compare_reports
 from .executor import execute, plan_run
 from .generic_eval import run_task as run_generic_task
-from .research_diagnose import (compare_models, false_alarm_audit, fpr_operating_points,
-                                load_jsonl, protocol_audit)
+from .research_diagnose import (compare_models, error_by_category, false_alarm_audit,
+                                false_alarm_miss_audit, fpr_operating_points, load_jsonl,
+                                protocol_audit, span_boundary_audit)
 from .safety import assert_metric_schema, safety_manifest
 from .model_registry import list_models
 from .orchestrator import load_state, request_control, run_pipeline
@@ -118,10 +119,12 @@ def main(argv=None):
     p.add_argument("--confirm", action="store_true")
 
     p = sub.add_parser("research-diagnose", help="traceable paired/protocol/false-alarm/FPR diagnostics")
-    p.add_argument("--mode", choices=("paired", "protocol", "false-alarm", "fpr"), required=True)
+    p.add_argument("--mode", choices=("paired", "protocol", "false-alarm", "fpr", "category",
+                                      "false-alarm-miss", "span-boundary"), required=True)
     p.add_argument("--models", action="append", default=[], help="name=path.jsonl for paired mode")
     p.add_argument("--config", help="JSON mapping of model->config for protocol mode")
-    p.add_argument("--rows", help="JSONL rows for false-alarm or fpr mode")
+    p.add_argument("--rows", help="JSONL rows for false-alarm, category, or boundary mode")
+    p.add_argument("--category-key", help="row field used to group category mode")
     p.add_argument("--out", required=True)
 
     p = sub.add_parser("safety-check", help="print frozen metric and rollback safety manifest")
@@ -236,6 +239,12 @@ def main(argv=None):
                 result = protocol_audit(_load(a.config))
             elif a.mode == "false-alarm":
                 result = false_alarm_audit(load_jsonl(a.rows))
+            elif a.mode == "category":
+                result = error_by_category(load_jsonl(a.rows), category_key=a.category_key)
+            elif a.mode == "false-alarm-miss":
+                result = false_alarm_miss_audit(load_jsonl(a.rows))
+            elif a.mode == "span-boundary":
+                result = span_boundary_audit(load_jsonl(a.rows))
             else:
                 result = fpr_operating_points(load_jsonl(a.rows))
             _dump(result, a.out)

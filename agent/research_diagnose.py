@@ -174,3 +174,169 @@ def fpr_operating_points(rows, score_key="score", gold_key="gold", budgets=(0.05
                     "precision": round(precision, 6), "recall": round(recall, 6),
                     "f1": round(_safe_div(2 * precision * recall, precision + recall), 6), "n_selected": len(chosen)})
     return {"status": "ok", "n_rows": len(rows), "operating_points": out}
+
+
+# --- P7-05 research diagnostics -------------------------------------------------
+
+def _span_pairs(value):
+    if value is None:
+        return []
+    if isinstance(value, str):
+        try:
+            value = json.loads(value)
+        except Exception:
+            return []
+    out = []
+    for item in value:
+        if isinstance(item, dict) and "start" in item and "end" in item:
+            out.append((int(item["start"]), int(item["end"])))
+        elif isinstance(item, (list, tuple)) and len(item) >= 2:
+            out.append((int(item[0]), int(item[1])))
+    return out
+
+
+def _span_chars(pairs):
+    chars = set()
+    for start, end in pairs:
+        chars.update(range(max(0, start), max(0, end)))
+    return chars
+
+
+def error_by_category(rows, gold_key="gold", pred_key="prediction", category_key=None):
+    """Per-category errors with an explicit denominator and separate failures."""
+    groups = defaultdict(list)
+    for row in rows:
+        category = str(row.get(category_key)) if category_key and row.get(category_key) is not None else "all"
+        groups[category].append(row)
+    out = {}
+    for category, items in sorted(groups.items()):
+        scored = [r for r in items if r.get(gold_key) is not None and r.get(pred_key) is not None]
+        errors = [r for r in scored if str(r.get(gold_key)) != str(r.get(pred_key))]
+        confusions = Counter("%s->%s" % (r.get(gold_key), r.get(pred_key)) for r in errors)
+        out[category] = {
+            "n": len(items), "n_scored": len(scored), "n_errors": len(errors),
+            "error_rate": round(_safe_div(len(errors), len(scored)), 6),
+            "top_confusions": [{"confusion": k, "count": v} for k, v in confusions.most_common(10)],
+            "example_ids": [r.get("id") for r in errors[:10]],
+            "n_unscored_or_failed": len(items) - len(scored),
+        }
+    return {"n_rows": len(rows), "categories": out}
+
+
+def false_alarm_miss_audit(rows, gold_key="gold", pred_key="prediction",
+                           gold_spans_key="gold_spans", pred_spans_key="spans",
+                           normal_label=0, positive_label=1, max_examples=20):
+    """Separate clean-row false alarms from abnormal-row misses.
+
+    Span rows use gold_spans/pred_spans when present; otherwise classification
+    rows use gold/pred.  Failed/unscored rows are never silently counted as
+    normal.
+    """
+    span_mode = any(gold_spans_key in r or pred_spans_key in r for r in rows)
+    normal, abnormal, false_alarms, misses = 0, 0, [], []
+    unscored = 0
+    for row in rows:
+        if span_mode:
+            gold = _span_pairs(row.get(gold_spans_key))
+            pred = _span_pairs(row.get(pred_spans_key))
+            is_normal, is_abnormal = not gold, bool(gold)
+            if not is_normal and not is_abnormal:
+                unscored += 1
+                continue
+            if is_normal:
+                normal += 1
+                if pred:
+                    false_alarms.append({"id": row.get("id"), "pred": pred[:5]})
+            else:
+                abnormal += 1
+                if not pred:
+                    misses.append({"id": row.get("id"), "gold": gold[:5]})
+        else:
+            g, p = row.get(gold_key), row.get(pred_key)
+            if g is None or p is None:
+                unscored += 1
+                continue
+            if str(g) == str(normal_label):
+                normal += 1
+                if str(p) == str(positive_label):
+                    false_alarms.append({"id": row.get("id"), "gold": g, "pred": p})
+            elif str(g) == str(positive_label):
+                abnormal += 1
+                if str(p) == str(normal_label):
+                    misses.append({"id": row.get("id"), "gold": g, "pred": p})
+    return {
+        "mode": "span" if span_mode else "classification",
+        "n_rows": len(rows), "n_unscored_or_failed": unscored,
+        "n_normal": normal, "n_false_alarm": len(false_alarms),
+        "false_alarm_rate": round(_safe_div(len(false_alarms), normal), 6),
+        "n_abnormal": abnormal, "n_miss": len(misses),
+        "miss_rate": round(_safe_div(len(misses), abnormal), 6),
+        "false_alarm_examples": false_alarms[:max_examples],
+        "miss_examples": misses[:max_examples],
+    }
+
+
+def _boundary_class(gold, pred):
+    gs, ge = gold
+    ps, pe = pred
+    if (gs, ge) == (ps, pe):
+        return "exact"
+    if ge == pe and gs != ps:
+        return "left_boundary_only"
+    if gs == ps and ge != pe:
+        return "right_boundary_only"
+    if gs != ps and ge != pe:
+        if max(gs, ps) < min(ge, pe):
+            return "both_boundary_only"
+        return "disjoint"
+    return "overlap_no_exact"
+
+
+def span_boundary_audit(rows, gold_spans_key="gold_spans", pred_spans_key="spans", max_examples=20):
+    """Character-boundary error distribution; never mutates gold or predictions."""
+    counts = Counter()
+    examples = []
+    deltas = []
+    for row in rows:
+        gold = _span_pairs(row.get(gold_spans_key))
+        pred = _span_pairs(row.get(pred_spans_key))
+        if not gold and not pred:
+            counts["empty_both"] += 1
+            continue
+        if not gold:
+            counts["extra_pred"] += len(pred)
+            for p in pred:
+                counts["extra_pred_rows"] += 1
+            continue
+        if not pred:
+            counts["missing_gold"] += len(gold)
+            counts["missing_gold_rows"] += 1
+            continue
+        for p in pred:
+            best = None
+            best_ov = -1
+            pchars = set(range(p[0], p[1]))
+            for g in gold:
+                ov = len(pchars & set(range(g[0], g[1])))
+                if ov > best_ov:
+                    best, best_ov = g, ov
+            if best is None or best_ov == 0:
+                cls = "disjoint"
+                g = best or (0, 0)
+            else:
+                cls = _boundary_class(best, p)
+                g = best
+            counts[cls] += 1
+            deltas.append((abs(p[0] - g[0]), abs(p[1] - g[1])))
+            if cls != "exact" and len(examples) < max_examples:
+                examples.append({"id": row.get("id"), "gold": list(g), "pred": list(p),
+                                 "class": cls, "start_delta": p[0] - g[0], "end_delta": p[1] - g[1]})
+    total = sum(v for k, v in counts.items() if not k.endswith("_rows") and k != "empty_both")
+    return {
+        "n_rows": len(rows), "n_boundary_events": total,
+        "classes": dict(counts),
+        "mean_abs_start_delta": round(sum(x[0] for x in deltas) / len(deltas), 6) if deltas else None,
+        "mean_abs_end_delta": round(sum(x[1] for x in deltas) / len(deltas), 6) if deltas else None,
+        "examples": examples,
+    }
+

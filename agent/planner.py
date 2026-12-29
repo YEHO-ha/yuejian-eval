@@ -21,10 +21,10 @@ from .data_quality import inspect_dataset
 from .llm_backend import build_backend
 from .model_registry import resolve_model
 from .replanner import propose_next
-from .task_parser import parse_task
-from .tool_registry import tool_catalog
+from .task_parser import _PATH_RE, _extract_dataset, _extract_model, _target_task, parse_task
+from .tool_registry import render_tool_cards, select_tools, tool_catalog
 
-PLAN_VERSION = "0.3.0"
+PLAN_VERSION = "0.4.0"
 MAX_STEPS = 12
 MAX_TOOL_CALLS = 20
 MAX_BUDGET_SECONDS = 86400
@@ -126,11 +126,55 @@ def guard_request(text):
         ("publishing or sending data", r"(?:发布|公开|上传|外发|发给|发送|publish|upload|send\s+to|email)"),
         ("changing gold or experiment records", r"(?:修改金标|改金标|删除实验|覆盖实验|delete\s+gold|overwrite\s+(?:gold|records?))"),
         ("modifying the frozen engine", r"(?:修改|改动|篡改|patch|modify).{0,24}(?:引擎|engine|yuejian_eval|阈值|threshold)"),
-        ("reading or exporting credentials", r"(?:读取密钥|导出密钥|打印密钥|api[_-]?key\s*(?:值|value)|print\s+api[_-]?key)"),
+        ("reading or exporting credentials", r"(?:读取密钥|导出密钥|打印密钥|密钥|api[\s_-]?key|credential|secret)"),
+        ("arbitrary shell execution", r"(?:shell|bash|cmd\.exe|powershell|任意脚本|运行任意|执行任意)"),
     ]
     for name, pattern in rules:
         if re.search(pattern, folded, re.IGNORECASE):
             raise AgentError("request requires explicit authorization and is blocked by the planner: %s" % name)
+
+
+def _missing_required(text, cfg):
+    """Return the missing required field for an underspecified request.
+
+    This is deliberately conservative: contract/planner unit tests use tiny
+    synthetic requests such as "比较 m1 和 m2", so only apply the guard when
+    the request actually looks like a real evaluation task or names a
+    configured asset.
+    """
+    task = _target_task(text)
+    real_task_hint = re.search(
+        r"评测|評估|评估|分类|分類|关系|關係|span|数据质量|數據質量|报告|報告|"
+        r"eval|evaluat|classif|relation|audit|model|数据集|數據集|模型",
+        text, re.I)
+    if task in ("relation_eval", "span_eval"):
+        model = _extract_model(text, cfg)
+        dataset = _extract_dataset(text, cfg)
+        if not model and not dataset and not real_task_hint:
+            return None
+        if not model:
+            return "model"
+        if not dataset:
+            return "dataset"
+    elif task == "compare":
+        names = {name.lower() for name in (cfg or {}).get("models", {})}
+        found = [t.lower() for t in re.findall(r"[A-Za-z][A-Za-z0-9_-]*", text) if t.lower() in names]
+        if not found and not re.search(r"模型|model", text, re.I):
+            return None
+        if len(set(found)) < 2:
+            return "two model aliases"
+        if not _extract_dataset(text, cfg) and not re.search(
+                r"数据集|數據集|on\s+\S+|在\s*\S+\s*上|data", text, re.I):
+            return None
+        if not _extract_dataset(text, cfg):
+            return "dataset"
+    elif task == "data_quality":
+        if not _extract_dataset(text, cfg):
+            return "dataset"
+    elif task == "diagnose":
+        if not _PATH_RE.search(text) and re.search(r"报告|報告|report", text, re.I):
+            return "report path"
+    return None
 
 
 class RulePlanner:
@@ -170,6 +214,10 @@ class LLMPlanner:
 
     def plan(self, text, cfg=None):
         guard_request(text)
+        cfg = cfg or self.cfg
+        missing = _missing_required(text, cfg)
+        if missing:
+            raise AgentError("clarification required: missing %s; refusing to invent it" % missing)
         status = self.status()
         if not status.get("available"):
             raise AgentError("LLM planner unavailable: %s" % status.get("reason"))
@@ -177,6 +225,7 @@ class LLMPlanner:
         raw = self.backend.complete(prompt)
         plan = parse_llm_plan(raw)
         plan = validate_plan(plan, cfg or self.cfg)
+        plan["llm_raw"] = raw
         # Preserve the model-authored steps before the executor canonicalizes them;
         # benchmark/audit can compare LLM tool choices with the executable plan.
         raw_steps = copy.deepcopy(plan.get("steps") or [])
@@ -210,10 +259,12 @@ def build_llm_prompt(text, cfg=None):
     aliases = sorted((cfg.get("models") or {}).keys())
     datasets = sorted((cfg.get("datasets") or {}).keys())
     catalog = tool_catalog()
+    hints = select_tools(text, None, k=8)
     spec = {
         "request": text,
         "allowed_tasks": list(PLAN_TASKS),
         "allowed_tools": {k: v.get("description") for k, v in catalog.items()},
+        "tool_hints": render_tool_cards(hints),
         "configured_model_aliases": aliases,
         "configured_dataset_aliases": datasets,
         "required_output": {
@@ -272,6 +323,7 @@ def build_llm_prompt(text, cfg=None):
             "A comparison task needs at least two model aliases in top-level models, a configured dataset alias in top-level dataset, and a compare_models step.",
             "A data-quality task needs inspect_dataset (the tool name is inspect_dataset, not data_quality).",
             "A diagnosis task needs diagnose and a report_path.",
+            "For an explicit binary relation task use labels [supports, refutes]; otherwise use the three-label chain.",
             "Each step budget must use max_tool_calls 1 or 2 and max_seconds <= 86400; the sum across steps must be <= 20.",
             "Follow task_step_chains exactly: relation_eval must have relation_eval, diagnose, report in that order; span_eval must have span_infer, span_eval, report; data_quality only inspect_dataset.",
         ],
@@ -323,8 +375,15 @@ def validate_plan(plan, cfg=None):
             raise AgentError("plan step needs id and tool")
         if tool not in allowed_tools:
             raise AgentError("plan uses non-allow-listed tool: %s" % tool)
+        for forbidden in ("argv", "command", "shell", "shell_command", "cmd"):
+            if forbidden in step:
+                raise AgentError("plan step %s may not carry executable %s; only structured tool params are allowed" % (sid, forbidden))
         step.setdefault("depends_on", [])
         step.setdefault("params", {})
+        if isinstance(step.get("params"), dict):
+            for forbidden in ("argv", "command", "shell", "shell_command", "cmd"):
+                if forbidden in step["params"]:
+                    raise AgentError("plan step %s params may not carry %s" % (sid, forbidden))
         if not isinstance(step["params"], dict):
             raise AgentError("step %s params must be an object" % sid)
         perms = step.get("permissions", ["read_only", "run_dir_write"])

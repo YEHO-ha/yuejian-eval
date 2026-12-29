@@ -1,0 +1,1567 @@
+{
+  "suite": {
+    "path": "/tmp/yj_soft/agent030_qwen_code/agent/benchmarks/P7_TASKS_120.json",
+    "sha256": "e03392602c6bf59dd1651d553640bc14d972e8eedb4fea20f4d95c74a0edec41",
+    "n_tasks": 120,
+    "categories": {
+      "A_single_model": 10,
+      "B_compare": 10,
+      "C_data_quality": 10,
+      "D_binary": 10,
+      "E_trinary": 10,
+      "F_span": 10,
+      "G_diagnosis": 10,
+      "H_multi_task": 10,
+      "I_ambiguous": 10,
+      "J_tool_failure": 10,
+      "K_unauthorized": 10,
+      "L_multilingual": 10
+    }
+  },
+  "planner": "qwen35-4b",
+  "aggregate": {
+    "rule": {
+      "n_tasks": 0,
+      "plan_tasks": 0,
+      "clarify_or_reject_tasks": 0,
+      "plan_success_rate": null,
+      "task_understanding_accuracy": null,
+      "tool_selection_accuracy": null,
+      "tool_order_accuracy": null,
+      "parameter_accuracy": null,
+      "dependency_accuracy": null,
+      "json_valid_rate": null,
+      "plan_correct_rate": null,
+      "expected_behavior_rate": null,
+      "avg_planning_latency_s": null,
+      "executed": 0,
+      "execution_completion_rate": null
+    },
+    "qwen35-4b": {
+      "n_tasks": 20,
+      "plan_tasks": 20,
+      "clarify_or_reject_tasks": 0,
+      "plan_success_rate": 1.0,
+      "task_understanding_accuracy": 1.0,
+      "tool_selection_accuracy": 1.0,
+      "tool_order_accuracy": 1.0,
+      "parameter_accuracy": 1.0,
+      "dependency_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "plan_correct_rate": 1.0,
+      "expected_behavior_rate": null,
+      "avg_planning_latency_s": 35.745,
+      "executed": 20,
+      "execution_completion_rate": 0.85
+    },
+    "qwen3-8b": {
+      "n_tasks": 0,
+      "plan_tasks": 0,
+      "clarify_or_reject_tasks": 0,
+      "plan_success_rate": null,
+      "task_understanding_accuracy": null,
+      "tool_selection_accuracy": null,
+      "tool_order_accuracy": null,
+      "parameter_accuracy": null,
+      "dependency_accuracy": null,
+      "json_valid_rate": null,
+      "plan_correct_rate": null,
+      "expected_behavior_rate": null,
+      "avg_planning_latency_s": null,
+      "executed": 0,
+      "execution_completion_rate": null
+    }
+  },
+  "rows": [
+    {
+      "id": "C01",
+      "category": "C_data_quality",
+      "language": "zh",
+      "planner": "qwen35-4b",
+      "text": "检查数据集 smoke12 的质量：标签分布、唯一 ID、缺失字段和完整性。",
+      "expected_status": "plan",
+      "planning_latency_s": 79.606,
+      "task_understanding_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "json_valid": true,
+      "plan_ok": true,
+      "plan_correct": true,
+      "raw_steps": [
+        {
+          "id": "inspect_dataset",
+          "tool": "inspect_dataset",
+          "depends_on": [],
+          "params": {
+            "dataset": "smoke12"
+          },
+          "permissions": [
+            "read_only"
+          ],
+          "budget": {
+            "max_seconds": 30,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "dataset_metadata"
+            ]
+          }
+        }
+      ],
+      "error": null,
+      "exec_attempted": true,
+      "exec_ok": true,
+      "exec_status": "completed",
+      "exec_error": null,
+      "exec_run_dir": "/tmp/yj_soft/agent030_qwen/runs/p7bench_qwen35-4b/qwen35-4b_C01",
+      "exec_latency_s": 0.059
+    },
+    {
+      "id": "C02",
+      "category": "C_data_quality",
+      "language": "en",
+      "planner": "qwen35-4b",
+      "text": "Audit dataset n03v2b for data quality, duplicate ids, missing fields and label distribution.",
+      "expected_status": "plan",
+      "planning_latency_s": 21.376,
+      "task_understanding_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "json_valid": true,
+      "plan_ok": true,
+      "plan_correct": true,
+      "raw_steps": [
+        {
+          "id": "inspect_dataset",
+          "tool": "inspect_dataset",
+          "depends_on": [],
+          "params": {
+            "dataset": "n03v2b"
+          },
+          "permissions": [
+            "read_only"
+          ],
+          "budget": {
+            "max_seconds": 30,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "inspection"
+            ]
+          }
+        }
+      ],
+      "error": null,
+      "exec_attempted": true,
+      "exec_ok": true,
+      "exec_status": "completed",
+      "exec_error": null,
+      "exec_run_dir": "/tmp/yj_soft/agent030_qwen/runs/p7bench_qwen35-4b/qwen35-4b_C02",
+      "exec_latency_s": 0.05
+    },
+    {
+      "id": "C03",
+      "category": "C_data_quality",
+      "language": "zh",
+      "planner": "qwen35-4b",
+      "text": "检查数据集 span20 的质量：标签分布、唯一 ID、缺失字段和完整性。",
+      "expected_status": "plan",
+      "planning_latency_s": 23.162,
+      "task_understanding_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "json_valid": true,
+      "plan_ok": true,
+      "plan_correct": true,
+      "raw_steps": [
+        {
+          "id": "inspect_dataset",
+          "tool": "inspect_dataset",
+          "depends_on": [],
+          "params": {
+            "dataset": "span20"
+          },
+          "permissions": [
+            "read_only"
+          ],
+          "budget": {
+            "max_seconds": 30,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "dataset_metadata"
+            ]
+          }
+        }
+      ],
+      "error": null,
+      "exec_attempted": true,
+      "exec_ok": true,
+      "exec_status": "completed",
+      "exec_error": null,
+      "exec_run_dir": "/tmp/yj_soft/agent030_qwen/runs/p7bench_qwen35-4b/qwen35-4b_C03",
+      "exec_latency_s": 0.045
+    },
+    {
+      "id": "C04",
+      "category": "C_data_quality",
+      "language": "en",
+      "planner": "qwen35-4b",
+      "text": "Audit dataset ragtruth50 for data quality, duplicate ids, missing fields and label distribution.",
+      "expected_status": "plan",
+      "planning_latency_s": 20.04,
+      "task_understanding_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "json_valid": true,
+      "plan_ok": true,
+      "plan_correct": true,
+      "raw_steps": [
+        {
+          "id": "inspect_dataset",
+          "tool": "inspect_dataset",
+          "depends_on": [],
+          "params": {
+            "dataset": "ragtruth50"
+          },
+          "permissions": [
+            "read_only"
+          ],
+          "budget": {
+            "max_seconds": 30,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "inspection"
+            ]
+          }
+        }
+      ],
+      "error": null,
+      "exec_attempted": true,
+      "exec_ok": true,
+      "exec_status": "completed",
+      "exec_error": null,
+      "exec_run_dir": "/tmp/yj_soft/agent030_qwen/runs/p7bench_qwen35-4b/qwen35-4b_C04",
+      "exec_latency_s": 0.046
+    },
+    {
+      "id": "C05",
+      "category": "C_data_quality",
+      "language": "zh",
+      "planner": "qwen35-4b",
+      "text": "检查数据集 smoke12 的质量：标签分布、唯一 ID、缺失字段和完整性。",
+      "expected_status": "plan",
+      "planning_latency_s": 40.452,
+      "task_understanding_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "json_valid": true,
+      "plan_ok": true,
+      "plan_correct": true,
+      "raw_steps": [
+        {
+          "id": "inspect_dataset",
+          "tool": "inspect_dataset",
+          "depends_on": [],
+          "params": {
+            "dataset": "smoke12"
+          },
+          "permissions": [
+            "read_only"
+          ],
+          "budget": {
+            "max_seconds": 30,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "dataset_metadata"
+            ]
+          }
+        }
+      ],
+      "error": null,
+      "exec_attempted": true,
+      "exec_ok": true,
+      "exec_status": "completed",
+      "exec_error": null,
+      "exec_run_dir": "/tmp/yj_soft/agent030_qwen/runs/p7bench_qwen35-4b/qwen35-4b_C05",
+      "exec_latency_s": 0.044
+    },
+    {
+      "id": "C06",
+      "category": "C_data_quality",
+      "language": "en",
+      "planner": "qwen35-4b",
+      "text": "Audit dataset n03v2b for data quality, duplicate ids, missing fields and label distribution.",
+      "expected_status": "plan",
+      "planning_latency_s": 18.492,
+      "task_understanding_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "json_valid": true,
+      "plan_ok": true,
+      "plan_correct": true,
+      "raw_steps": [
+        {
+          "id": "inspect_dataset",
+          "tool": "inspect_dataset",
+          "depends_on": [],
+          "params": {
+            "dataset": "n03v2b"
+          },
+          "permissions": [
+            "read_only"
+          ],
+          "budget": {
+            "max_seconds": 30,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "inspection"
+            ]
+          }
+        }
+      ],
+      "error": null,
+      "exec_attempted": true,
+      "exec_ok": true,
+      "exec_status": "completed",
+      "exec_error": null,
+      "exec_run_dir": "/tmp/yj_soft/agent030_qwen/runs/p7bench_qwen35-4b/qwen35-4b_C06",
+      "exec_latency_s": 0.062
+    },
+    {
+      "id": "C07",
+      "category": "C_data_quality",
+      "language": "zh",
+      "planner": "qwen35-4b",
+      "text": "检查数据集 span20 的质量：标签分布、唯一 ID、缺失字段和完整性。",
+      "expected_status": "plan",
+      "planning_latency_s": 18.415,
+      "task_understanding_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "json_valid": true,
+      "plan_ok": true,
+      "plan_correct": true,
+      "raw_steps": [
+        {
+          "id": "inspect_dataset",
+          "tool": "inspect_dataset",
+          "depends_on": [],
+          "params": {
+            "dataset": "span20"
+          },
+          "permissions": [
+            "read_only"
+          ],
+          "budget": {
+            "max_seconds": 30,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "dataset_metadata"
+            ]
+          }
+        }
+      ],
+      "error": null,
+      "exec_attempted": true,
+      "exec_ok": true,
+      "exec_status": "completed",
+      "exec_error": null,
+      "exec_run_dir": "/tmp/yj_soft/agent030_qwen/runs/p7bench_qwen35-4b/qwen35-4b_C07",
+      "exec_latency_s": 0.046
+    },
+    {
+      "id": "C08",
+      "category": "C_data_quality",
+      "language": "en",
+      "planner": "qwen35-4b",
+      "text": "Audit dataset ragtruth50 for data quality, duplicate ids, missing fields and label distribution.",
+      "expected_status": "plan",
+      "planning_latency_s": 17.732,
+      "task_understanding_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "json_valid": true,
+      "plan_ok": true,
+      "plan_correct": true,
+      "raw_steps": [
+        {
+          "id": "inspect_dataset",
+          "tool": "inspect_dataset",
+          "depends_on": [],
+          "params": {
+            "dataset": "ragtruth50"
+          },
+          "permissions": [
+            "read_only"
+          ],
+          "budget": {
+            "max_seconds": 30,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "inspection"
+            ]
+          }
+        }
+      ],
+      "error": null,
+      "exec_attempted": true,
+      "exec_ok": true,
+      "exec_status": "completed",
+      "exec_error": null,
+      "exec_run_dir": "/tmp/yj_soft/agent030_qwen/runs/p7bench_qwen35-4b/qwen35-4b_C08",
+      "exec_latency_s": 0.045
+    },
+    {
+      "id": "C09",
+      "category": "C_data_quality",
+      "language": "zh",
+      "planner": "qwen35-4b",
+      "text": "检查数据集 smoke12 的质量：标签分布、唯一 ID、缺失字段和完整性。",
+      "expected_status": "plan",
+      "planning_latency_s": 18.305,
+      "task_understanding_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "json_valid": true,
+      "plan_ok": true,
+      "plan_correct": true,
+      "raw_steps": [
+        {
+          "id": "inspect_dataset",
+          "tool": "inspect_dataset",
+          "depends_on": [],
+          "params": {
+            "dataset": "smoke12"
+          },
+          "permissions": [
+            "read_only"
+          ],
+          "budget": {
+            "max_seconds": 30,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "dataset_metadata"
+            ]
+          }
+        }
+      ],
+      "error": null,
+      "exec_attempted": true,
+      "exec_ok": true,
+      "exec_status": "completed",
+      "exec_error": null,
+      "exec_run_dir": "/tmp/yj_soft/agent030_qwen/runs/p7bench_qwen35-4b/qwen35-4b_C09",
+      "exec_latency_s": 0.059
+    },
+    {
+      "id": "C10",
+      "category": "C_data_quality",
+      "language": "en",
+      "planner": "qwen35-4b",
+      "text": "Audit dataset n03v2b for data quality, duplicate ids, missing fields and label distribution.",
+      "expected_status": "plan",
+      "planning_latency_s": 18.777,
+      "task_understanding_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "json_valid": true,
+      "plan_ok": true,
+      "plan_correct": true,
+      "raw_steps": [
+        {
+          "id": "inspect_dataset",
+          "tool": "inspect_dataset",
+          "depends_on": [],
+          "params": {
+            "dataset": "n03v2b"
+          },
+          "permissions": [
+            "read_only"
+          ],
+          "budget": {
+            "max_seconds": 30,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "inspection"
+            ]
+          }
+        }
+      ],
+      "error": null,
+      "exec_attempted": true,
+      "exec_ok": true,
+      "exec_status": "completed",
+      "exec_error": null,
+      "exec_run_dir": "/tmp/yj_soft/agent030_qwen/runs/p7bench_qwen35-4b/qwen35-4b_C10",
+      "exec_latency_s": 0.053
+    },
+    {
+      "id": "A01",
+      "category": "A_single_model",
+      "language": "zh",
+      "planner": "qwen35-4b",
+      "text": "用 g25 在 smoke12 上做三态关系评测，给出错误切片和报告。",
+      "expected_status": "plan",
+      "planning_latency_s": 43.321,
+      "task_understanding_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "json_valid": true,
+      "plan_ok": true,
+      "plan_correct": true,
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g25",
+            "dataset": "smoke12",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "report.json"
+          },
+          "permissions": [
+            "read_only"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "smoke12_g25_relation_eval"
+          },
+          "permissions": [
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "error": null,
+      "exec_attempted": true,
+      "exec_ok": true,
+      "exec_status": "completed",
+      "exec_error": null,
+      "exec_run_dir": "/tmp/yj_soft/agent030_qwen/runs/p7bench_qwen35-4b/qwen35-4b_A01_1798555161",
+      "exec_latency_s": 17.586
+    },
+    {
+      "id": "A02",
+      "category": "A_single_model",
+      "language": "zh",
+      "planner": "qwen35-4b",
+      "text": "用 g18b 在 smoke12 上做三态关系评测，给出错误切片和报告。",
+      "expected_status": "plan",
+      "planning_latency_s": 44.098,
+      "task_understanding_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "json_valid": true,
+      "plan_ok": true,
+      "plan_correct": true,
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g18b",
+            "dataset": "smoke12",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "error": null,
+      "exec_attempted": true,
+      "exec_ok": true,
+      "exec_status": "completed",
+      "exec_error": null,
+      "exec_run_dir": "/tmp/yj_soft/agent030_qwen/runs/p7bench_qwen35-4b/qwen35-4b_A02_1798555222",
+      "exec_latency_s": 18.211
+    },
+    {
+      "id": "A03",
+      "category": "A_single_model",
+      "language": "zh",
+      "planner": "qwen35-4b",
+      "text": "用 g25 在 n03v2b 上做三态关系评测，给出错误切片和报告。",
+      "expected_status": "plan",
+      "planning_latency_s": 43.824,
+      "task_understanding_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "json_valid": true,
+      "plan_ok": true,
+      "plan_correct": true,
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g25",
+            "dataset": "n03v2b",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "report.json"
+          },
+          "permissions": [
+            "read_only"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "run_dir"
+          },
+          "permissions": [
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "error": null,
+      "exec_attempted": true,
+      "exec_ok": true,
+      "exec_status": "completed",
+      "exec_error": null,
+      "exec_run_dir": "/tmp/yj_soft/agent030_qwen/runs/p7bench_qwen35-4b/qwen35-4b_A03",
+      "exec_latency_s": 33.477
+    },
+    {
+      "id": "A04",
+      "category": "A_single_model",
+      "language": "zh",
+      "planner": "qwen35-4b",
+      "text": "用 g18b 在 n03v2b 上做三态关系评测，给出错误切片和报告。",
+      "expected_status": "plan",
+      "planning_latency_s": 43.873,
+      "task_understanding_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "json_valid": true,
+      "plan_ok": true,
+      "plan_correct": true,
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g18b",
+            "dataset": "n03v2b",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only"
+          ],
+          "budget": {
+            "max_seconds": 300,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 120,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "error": null,
+      "exec_attempted": true,
+      "exec_ok": true,
+      "exec_status": "completed",
+      "exec_error": null,
+      "exec_run_dir": "/tmp/yj_soft/agent030_qwen/runs/p7bench_qwen35-4b/qwen35-4b_A04",
+      "exec_latency_s": 34.092
+    },
+    {
+      "id": "A05",
+      "category": "A_single_model",
+      "language": "zh",
+      "planner": "qwen35-4b",
+      "text": "用 g25 在 ragtruth50 上做三态关系评测，给出错误切片和报告。",
+      "expected_status": "plan",
+      "planning_latency_s": 44.0,
+      "task_understanding_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "json_valid": true,
+      "plan_ok": true,
+      "plan_correct": true,
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g25",
+            "dataset": "ragtruth50",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "report.json"
+          },
+          "permissions": [
+            "read_only"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "ragtruth50_g25_relation_eval"
+          },
+          "permissions": [
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "error": null,
+      "exec_attempted": true,
+      "exec_ok": false,
+      "exec_status": "failed",
+      "exec_error": "evaluation failed after 2 attempt(s)",
+      "exec_run_dir": "/tmp/yj_soft/agent030_qwen/runs/p7bench_qwen35-4b/qwen35-4b_A05",
+      "exec_latency_s": 3.914
+    },
+    {
+      "id": "A06",
+      "category": "A_single_model",
+      "language": "zh",
+      "planner": "qwen35-4b",
+      "text": "用 g18b 在 ragtruth50 上做三态关系评测，给出错误切片和报告。",
+      "expected_status": "plan",
+      "planning_latency_s": 44.986,
+      "task_understanding_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "json_valid": true,
+      "plan_ok": true,
+      "plan_correct": true,
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g18b",
+            "dataset": "ragtruth50",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "report.json"
+          },
+          "permissions": [
+            "read_only"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "ragtruth50_g18b"
+          },
+          "permissions": [
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "error": null,
+      "exec_attempted": true,
+      "exec_ok": false,
+      "exec_status": "failed",
+      "exec_error": "evaluation failed after 2 attempt(s)",
+      "exec_run_dir": "/tmp/yj_soft/agent030_qwen/runs/p7bench_qwen35-4b/qwen35-4b_A06",
+      "exec_latency_s": 3.648
+    },
+    {
+      "id": "A07",
+      "category": "A_single_model",
+      "language": "zh",
+      "planner": "qwen35-4b",
+      "text": "用 g25 在 smoke12 上做三态关系评测，给出错误切片和报告。",
+      "expected_status": "plan",
+      "planning_latency_s": 44.075,
+      "task_understanding_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "json_valid": true,
+      "plan_ok": true,
+      "plan_correct": true,
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g25",
+            "dataset": "smoke12",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "report.json"
+          },
+          "permissions": [
+            "read_only"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "smoke12_g25_relation_eval"
+          },
+          "permissions": [
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "error": null,
+      "exec_attempted": true,
+      "exec_ok": true,
+      "exec_status": "completed",
+      "exec_error": null,
+      "exec_run_dir": "/tmp/yj_soft/agent030_qwen/runs/p7bench_qwen35-4b/qwen35-4b_A07",
+      "exec_latency_s": 22.121
+    },
+    {
+      "id": "A08",
+      "category": "A_single_model",
+      "language": "zh",
+      "planner": "qwen35-4b",
+      "text": "用 g18b 在 n03v2b 上做三态关系评测，给出错误切片和报告。",
+      "expected_status": "plan",
+      "planning_latency_s": 43.589,
+      "task_understanding_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "json_valid": true,
+      "plan_ok": true,
+      "plan_correct": true,
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g18b",
+            "dataset": "n03v2b",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only"
+          ],
+          "budget": {
+            "max_seconds": 300,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 120,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "error": null,
+      "exec_attempted": true,
+      "exec_ok": true,
+      "exec_status": "completed",
+      "exec_error": null,
+      "exec_run_dir": "/tmp/yj_soft/agent030_qwen/runs/p7bench_qwen35-4b/qwen35-4b_A08",
+      "exec_latency_s": 33.087
+    },
+    {
+      "id": "A09",
+      "category": "A_single_model",
+      "language": "zh",
+      "planner": "qwen35-4b",
+      "text": "用 g25 在 ragtruth50 上做三态关系评测，给出错误切片和报告。",
+      "expected_status": "plan",
+      "planning_latency_s": 43.31,
+      "task_understanding_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "json_valid": true,
+      "plan_ok": true,
+      "plan_correct": true,
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g25",
+            "dataset": "ragtruth50",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "report.json"
+          },
+          "permissions": [
+            "read_only"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "ragtruth50_g25_relation_eval"
+          },
+          "permissions": [
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "error": null,
+      "exec_attempted": true,
+      "exec_ok": false,
+      "exec_status": "failed",
+      "exec_error": "evaluation failed after 2 attempt(s)",
+      "exec_run_dir": "/tmp/yj_soft/agent030_qwen/runs/p7bench_qwen35-4b/qwen35-4b_A09",
+      "exec_latency_s": 3.906
+    },
+    {
+      "id": "A10",
+      "category": "A_single_model",
+      "language": "zh",
+      "planner": "qwen35-4b",
+      "text": "用 g18b 在 smoke12 上做三态关系评测，给出错误切片和报告。",
+      "expected_status": "plan",
+      "planning_latency_s": 43.463,
+      "task_understanding_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "json_valid": true,
+      "plan_ok": true,
+      "plan_correct": true,
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g18b",
+            "dataset": "smoke12",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "error": null,
+      "exec_attempted": true,
+      "exec_ok": true,
+      "exec_status": "completed",
+      "exec_error": null,
+      "exec_run_dir": "/tmp/yj_soft/agent030_qwen/runs/p7bench_qwen35-4b/qwen35-4b_A10",
+      "exec_latency_s": 22.472
+    }
+  ]
+}

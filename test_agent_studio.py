@@ -67,7 +67,7 @@ class AgentStudioTest(unittest.TestCase):
     def test_bootstrap_and_plan(self):
         b = json.loads(self._get("/api/agent/bootstrap"))
         self.assertTrue(b["ok"])
-        self.assertEqual(b["version"], "0.3.0")
+        self.assertEqual(b["version"], "0.4.0")
         self.assertTrue(b["capabilities"]["real_backend"])
         self.assertEqual(b["models"][0]["alias"], "m1")
         self.assertTrue(b["models"][0]["path"])

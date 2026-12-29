@@ -67,7 +67,7 @@ def _bootstrap():
             "planner": planner_status("auto", cfg),
             "planners": {mode: planner_status(mode, cfg) for mode in ("auto", "rule", "llm")},
             "runs_root": cfg.get("runs_root"),
-            "version": "0.3.0", "bind": "127.0.0.1",
+            "version": "0.4.0", "bind": "127.0.0.1",
             "capabilities": {"real_backend": True, "plan_confirmation": True,
                              "live_progress": True, "resume": True,
                              "report_export": ["md", "json"]}}
