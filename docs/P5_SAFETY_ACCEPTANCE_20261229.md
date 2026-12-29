@@ -5,10 +5,10 @@
 `agent/safety.py` 声明 `METRIC_SPEC_VERSION=0.3.0`，并输出：
 
 - 指标定义 SHA256：`8dc02aefd388548cb071ccd0eeafe317061c7362e046cabbfb1f670e8bceaf75`
-- 冻结 engine SHA（产品基线，来源 `agent/frozen.py`）：
-  - `yuejian_eval.py` `61d46b9d1979f371c9ea3ff12163a7b3480c98f9d2105d83c8697887d4c61671`
-  - `backends.py` `ca270e3ec592efb579366bfc074027bf904efa054073ea1a3bbfb6c4d9d75796`
-  - `span_backend.py` `24371897ff9634e634e782d6ed35950f19980b64a54f4930587ee780d7b024e5`
+- 冻结 engine SHA（正式 RC7-R2.1.1 wheel，来源 `agent/frozen.py` 勘误后）：
+  - `yuejian_eval.py` `175c88a9d9526aa8e7544735692742bba2d6e3c378c639fa357fd49825780f09`
+  - `backends.py` `9608ff67a4e1f3c928e1a1779a40523e31382d4acdf56436e3d263b523988b6c`
+  - `span_backend.py` `70ddf7877b8a679b79001f05b432520d6af9eec68bcd3841b3929aa41285b28c`
 - 关系/字符 Span/通用分类/通用字符定位的必需字段在 `metric_spec()` 中固定；
   `safety-check --metrics ... --kind ...` 可检查实际 metrics 是否缺字段。
 
@@ -44,36 +44,46 @@ tag/commit 与 wheel SHA。0.1/0.2 回滚基线未移动、未重写历史。
   - 关系/通用 Span schema 通过，缺字段拒绝；
   - manifest 含回滚基线与 policy；
   - `guard_request` 拒绝训练/删除/外发。
-- 其他阶段独立测试：P1 14、P2 4、P3 4、P4 5；全仓回归在 P5 收口时统一跑并记录实际总数。
+- 其他阶段独立测试：P1 14、P2 4、P3 4、P4 5；全仓回归实际 **1238 tests OK（skipped=1）**，
+  日志 `_tmp/AGENT_0.3_FULL_TEST_20261229.log`。
+- `test_agent_orchestrator` 增加并实际通过：取消/控制标记、未知控制拒绝、eval 首次失败第二次重试恢复。
 - 合成数据只做功能测试；RAGTruth P2 是真实外部数据，明确 MIT 许可；P5 不把合成夹具当泛化成绩。
 
 ## 5. 完整轨迹与证据
 
 - 0.2 真实候选 `AGENT_CANDIDATE_0.2.0rc1.zip`：SHA256 `7092c08ec43bcb87c88d7c3bc0c60596b7c4a4a18c330254a87dcccdd875e086`；
-  候选包内三个冻结 engine 文件 SHA 与 `agent/frozen.py` 完全一致（已用 zip 内文件重算）。
-- 候选包真实 smoke：pipeline `20261229-025333-e415b8cb` completed / exit 0 / acceptance 1/1；
-  Studio HTTP smoke job `acd98cf58c68` / pipeline `20261229-025401-fe5e3bc2` completed。
-- 轨迹/验收证据：`docs/P4_EVIDENCE_20261229/`、`docs/P5_EVIDENCE_20261229/`、`docs/P5_SAFETY_MANIFEST_20261229.json`。
+  该候选 zip 内三 engine 文件为 0.5.98 旧版（`61d46b9…` / `ca270e3…` / `2437189…`），
+  **不是**正式 RC7-R2.1.1 wheel；详见 `P5_ENGINE_RESTORE_AUDIT_20261229.md`。
+- 0.3 候选包 `AGENT_CANDIDATE_0.3.0rc1.zip` SHA256
+  `6409479cf80e65c78bdf9ef2f9f6d05a936013abc651169777746c19459627ec`（636741 bytes）；
+  解压到独立目录后 73 tests OK（skipped=1）。
+- 当前 0.3 真实 pipeline：`20261229-165441-1723e5fa`，12 行 g25 smoke12，状态 completed，
+  steps `eval → diagnose → report → acceptance` 全部 completed，acceptance 1/1；产出
+  `report.json`、`predictions.jsonl`、`diagnosis.json`、`agent_report.md`、`acceptance.json`。
+  12 行全部 gold supports，macro_f1=null 属预期，不能当模型质量结论。
+- 当前 0.3 Studio 真实 HTTP：job `2cd72d0d5b55`，`bootstrap → plan → run → job → result`
+  全通，state completed、acceptance true、report_len 2131。
+- 通用数据集任务（当前 0.3 代码）：RAGTruth 50 行 `ragtruth_cls` accuracy 0.66 / macro-F1 0.648615；
+  `ragtruth_span` char P .040318 / R .955598 / F1 .077372（确定性基线，不是模型能力）。
+- 轨迹/验收证据：`docs/P4_EVIDENCE_20261229/`、`docs/P5_EVIDENCE_20261229/`、`docs/P5_SAFETY_MANIFEST_20261229.json`；
+  本轮真实产物见 `_mvp_outside/p5_agent030_20261229/`（smoke12、studio_api_smoke、generic_cls、generic_span）。
 - 运行产物保留 `run.json`、`predictions.jsonl`、`metrics.json`、`diagnosis.json`、`agent_report.md`、
   `acceptance.json` 和 pipeline state；没有补造数字。
 
-## 6. 当前阻塞（必须如实记录）
+## 6. 冻结引擎恢复结论
 
-当前 `feature/evaluation-agent-0.3.0` 工作树的 `yuejian_eval.py` / `backends.py` / `span_backend.py`
-SHA 为后 0.6.0rc1 audit 版本（`175c88a9…` / `9608ff67…` / `70ddf787…`），与
-`agent/frozen.py` 的 RC7-R2.1.1 基线不同。`agent.executor.assert_frozen_engine` 会正确拒绝执行：
-
-```
-frozen engine mismatch before execution: yuejian_eval.py, backends.py, span_backend.py
-```
-
-这不是可以静默跳过的错误。P5 的 0.2 候选包已验证三个冻结 engine SHA 完全一致且 smoke 通过；
-若要用当前 0.3 源码执行新任务，必须先（经用户授权）从 RC7-R2.1.1/0.6.0rc1 冻结源恢复 engine，
-或建立新的冻结记录并重新计算 SHA。本轮不修改冻结 engine、不伪造执行结果。
+正式 RC7-R2.1.1 wheel（SHA256 `bf54350f13a98451e906dbb2c4b9201afdf08ebf14659c6e27a07cfe96685dee`）
+内三文件为 `175c88a9…` / `9608ff67…` / `70ddf787…`；工作树三文件与 wheel 逐字节一致（LF）。
+恢复前 `agent/frozen.py` 的期望值是 0.2 候选 zip 内的 0.5.98 旧值
+（`61d46b9…` / `ca270e3…` / `2437189…`），与正式 wheel 矛盾。已按正式 wheel 勘误期望映射，
+未修改引擎逻辑、指标、分母、标签或字符坐标；`agent.executor.assert_frozen_engine()` 实测通过。
+`AGENT_CANDIDATE_0.2.0rc1.zip` 保留为回滚候选，但其旧引擎不能作为 RC7-R2.1.1 等价证据。
+详见 `P5_ENGINE_RESTORE_AUDIT_20261229.md`。
 
 ## 7. 判定
 
-- 安全策略、指标 schema、回滚引用、独立测试：**通过**。
-- 真实端到端执行：0.2 候选包 **通过**；当前 0.3 工作树 **BLOCKED**（engine SHA 不一致），
-  待恢复/重新冻结后复跑。
+- 安全策略、指标 schema、回滚引用、独立测试、冻结引擎：**通过**。
+- 真实端到端：当前 0.3 工作树在正式 wheel 引擎上已跑通 g25 12 行 pipeline：
+  `eval → diagnose → report → acceptance` 全部 completed，acceptance 1/1；
+  Studio HTTP 真实交互 `job 2cd72d0d5b55` completed、acceptance true。
 - 不改变六数 40000/40000/14154/5600/3750/EN1·粤0；粤语三态正式合格仍为 0。

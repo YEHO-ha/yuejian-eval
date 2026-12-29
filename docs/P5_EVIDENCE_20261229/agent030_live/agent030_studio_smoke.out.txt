@@ -1,0 +1,12 @@
+health {'ok': True, 'app': 'yuejian-agent-studio', 'bind': '127.0.0.1'}
+bootstrap True [{'alias': 'g25', 'task': 'relation_eval', 'family': 'g25', 'path': '/data/audio/yehaochuan/v84work/g25s4500_s17', 'labels': None, 'max_length': None, 'authorized': True}] {'available': True, 'verified': False, 'kind': 'rule', 'reason': 'deterministic parser; not an LLM'}
+plan True relation_eval {'kind': 'rule', 'status': 'rule_fallback_unverified', 'llm_verified': False, 'reason': 'no configured LLM backend (no endpoint/command)'}
+run {'ok': True, 'job_id': '2cd72d0d5b55', 'run_dir': '/tmp/yj_soft/agent030/runs/studio_api_smoke'}
+job_status running
+job_status completed
+result_ok True
+state_status completed
+metrics {"total": 12, "coverage": 1.0, "scored": 12, "macro_f1": null, "class_counts": {"supports": 12}, "per_class": {"supports": {"precision": 1.0, "recall": 0.5833333333333334, "f1": 0.7368421052631579}, "refutes": {"precision": 0.0, "recall": null, "f1": 0.0}, "insufficient": {"precision": 0.0, "recall": null, "f1": 0.0}}, "status": {"completed": 12}}
+acceptance True
+report_len 2131
+{"job_id": "2cd72d0d5b55", "state_status": "completed", "metrics": {"total": 12, "coverage": 1.0, "scored": 12, "macro_f1": null, "class_counts": {"supports": 12}, "per_class": {"supports": {"precision": 1.0, "recall": 0.5833333333333334, "f1": 0.7368421052631579}, "refutes": {"precision": 0.0, "recall": null, "f1": 0.0}, "insufficient": {"precision": 0.0, "recall": null, "f1": 0.0}}, "status": {"completed": 12}}, "acceptance": true}

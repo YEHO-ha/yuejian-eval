@@ -1,0 +1,122 @@
+{
+  "pipeline_id": "20261229-165441-1723e5fa",
+  "run_dir": "/tmp/yj_soft/agent030/runs/agent030_smoke",
+  "spec": {
+    "task": "relation_eval",
+    "model_id": "g25",
+    "model_path": "/data/audio/yehaochuan/v84work/g25s4500_s17",
+    "dataset": "/tmp/yj_soft/evalgen/candidate_smoke12.jsonl",
+    "labels": [
+      "supports",
+      "refutes",
+      "insufficient"
+    ],
+    "max_length": 384,
+    "device": "cuda",
+    "positive_label": null,
+    "output_dir": "agent_runs",
+    "source_text": "g25 candidate smoke12 agent 0.3 P5",
+    "plan": [
+      "relation_eval",
+      "diagnose",
+      "report"
+    ],
+    "requires_confirmation": true,
+    "constraints": {
+      "no_training": true,
+      "no_data_deletion": true,
+      "no_external_network": true,
+      "no_engine_modification": true,
+      "no_auto_publish": true
+    }
+  },
+  "status": "completed",
+  "control": {
+    "pause_requested": false,
+    "cancel_requested": false
+  },
+  "budget": {
+    "max_attempts": 2,
+    "max_steps": 20,
+    "steps_started": 1
+  },
+  "steps": [
+    {
+      "name": "preflight",
+      "status": "completed"
+    },
+    {
+      "name": "eval",
+      "status": "completed",
+      "attempt": 1,
+      "run_dir": "/tmp/yj_soft/agent030/runs/agent030_smoke/eval",
+      "exit_code": 0,
+      "error": null
+    },
+    {
+      "name": "diagnose",
+      "status": "completed"
+    },
+    {
+      "name": "report",
+      "status": "completed"
+    },
+    {
+      "name": "acceptance",
+      "status": "completed"
+    }
+  ],
+  "artifacts": {
+    "eval_dir": "/tmp/yj_soft/agent030/runs/agent030_smoke/eval",
+    "eval_run_json": "/tmp/yj_soft/agent030/runs/agent030_smoke/eval/run.json",
+    "diagnosis": "/tmp/yj_soft/agent030/runs/agent030_smoke/diagnosis.json",
+    "report": "/tmp/yj_soft/agent030/runs/agent030_smoke/agent_report.md",
+    "acceptance": "/tmp/yj_soft/agent030/runs/agent030_smoke/acceptance.json",
+    "acceptance_ok": true
+  },
+  "next": {
+    "decision": "continue_diagnosis",
+    "actions": [
+      "report",
+      "supports_error_slice"
+    ],
+    "reason": "运行成功；先诊断错误切片，再决定是否投入数据/训练。"
+  },
+  "error": null,
+  "started_at": "2026-12-29T16:54:41",
+  "finished_at": "2026-12-29T16:54:52",
+  "preflight": {
+    "ok": true,
+    "security": {
+      "model": {
+        "alias": "g25",
+        "configured_path": "/data/audio/yehaochuan/v84work/g25s4500_s17",
+        "path": "/data/audio/yehaochuan/v84work/g25s4500_s17",
+        "is_symlink": false,
+        "task": "relation_eval",
+        "family": "g25",
+        "authorization": {
+          "approved": true,
+          "scope": "agent030_p5_smoke"
+        },
+        "weights": [
+          {
+            "file": "model.safetensors",
+            "sha256": "8128f0827416b46f82785817c590524b85904d2c7324fe500b0b4f5e81fcae55",
+            "expected": "8128f0827416b46f82785817c590524b85904d2c7324fe500b0b4f5e81fcae55"
+          }
+        ]
+      },
+      "dataset": {
+        "configured_path": "/tmp/yj_soft/evalgen/candidate_smoke12.jsonl",
+        "path": "/tmp/yj_soft/evalgen/candidate_smoke12.jsonl",
+        "is_symlink": false
+      }
+    },
+    "engine_sha": {
+      "yuejian_eval.py": "175c88a9d9526aa8e7544735692742bba2d6e3c378c639fa357fd49825780f09",
+      "backends.py": "9608ff67a4e1f3c928e1a1779a40523e31382d4acdf56436e3d263b523988b6c",
+      "span_backend.py": "70ddf7877b8a679b79001f05b432520d6af9eec68bcd3841b3929aa41285b28c"
+    }
+  }
+}

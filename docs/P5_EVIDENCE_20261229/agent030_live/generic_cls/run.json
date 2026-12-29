@@ -1,0 +1,75 @@
+{
+  "run_id": "20261229-165431-365618f9",
+  "task": "ragtruth_cls",
+  "kind": "classification",
+  "status": "completed",
+  "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\examples\\ragtruth_generic\\ragtruth_generic_dev.jsonl",
+  "dataset_sha256": "365618f93cdabbc409213d4d240f538ae9dff5070182c078ac36c3f616dba636",
+  "config": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\examples\\ragtruth_generic\\generic_tasks.json",
+  "adapter": "lexical_overlap_classifier",
+  "model": null,
+  "inference": {
+    "batch_size": 16
+  },
+  "fields": {
+    "id": "id",
+    "text": "text",
+    "label": "gold",
+    "context": "context",
+    "spans": "gold_spans"
+  },
+  "input_template": "CONTEXT:\n{context}\n\nRESPONSE:\n{text}",
+  "protocol": {
+    "metrics": [
+      "accuracy",
+      "macro_f1"
+    ],
+    "kind": "classification"
+  },
+  "labels": {
+    "mapping": {
+      "0": "faithful",
+      "1": "hallucinated"
+    },
+    "positive": "hallucinated"
+  },
+  "started_at": "2026-12-29T16:54:31",
+  "finished_at": "2026-12-29T16:54:31",
+  "n_rows": 50,
+  "metrics": {
+    "kind": "classification",
+    "total": 50,
+    "scored": 50,
+    "coverage": 1.0,
+    "accuracy": 0.66,
+    "macro_f1": 0.648615,
+    "per_class": {
+      "faithful": {
+        "precision": 0.617647,
+        "recall": 0.84,
+        "f1": 0.711864,
+        "support": 25
+      },
+      "hallucinated": {
+        "precision": 0.75,
+        "recall": 0.48,
+        "f1": 0.585366,
+        "support": 25
+      }
+    },
+    "confusion": {
+      "faithful": {
+        "faithful": 21,
+        "hallucinated": 4
+      },
+      "hallucinated": {
+        "faithful": 13,
+        "hallucinated": 12
+      }
+    }
+  },
+  "metrics_sha256": "7a78add9d9963a072881aca16d90bb2c649ab1b87a5ed1a7dd35e407a657cb04",
+  "predictions": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\_mvp_outside\\p5_agent030_20261229\\generic_cls\\predictions.jsonl",
+  "no_training": true,
+  "network": false
+}

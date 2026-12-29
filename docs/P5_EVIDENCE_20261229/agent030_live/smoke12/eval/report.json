@@ -1,0 +1,258 @@
+{
+  "total": 12,
+  "status": {
+    "completed": 12
+  },
+  "coverage": 1.0,
+  "scored": 12,
+  "class_counts": {
+    "supports": 12
+  },
+  "char_precision": null,
+  "char_recall": null,
+  "macro_f1": null,
+  "char_f1": null,
+  "char_scored": 0,
+  "span_scored": 12,
+  "span_unknown": 12,
+  "per_class": {
+    "supports": {
+      "precision": 1.0,
+      "recall": 0.5833333333333334,
+      "f1": 0.7368421052631579
+    },
+    "refutes": {
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0
+    },
+    "insufficient": {
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0
+    }
+  },
+  "normal_fpr": null,
+  "worst_case_normal_fpr": null,
+  "unfinished_normal": 0,
+  "by_language": {
+    "zh": {
+      "total": 12,
+      "status": {
+        "completed": 12
+      },
+      "coverage": 1.0,
+      "scored": 12,
+      "class_counts": {
+        "supports": 12
+      },
+      "char_precision": null,
+      "char_recall": null,
+      "macro_f1": null,
+      "char_f1": null,
+      "char_scored": 0,
+      "span_scored": 12,
+      "span_unknown": 12,
+      "per_class": {
+        "supports": {
+          "precision": 1.0,
+          "recall": 0.5833333333333334,
+          "f1": 0.7368421052631579
+        },
+        "refutes": {
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0
+        },
+        "insufficient": {
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0
+        }
+      },
+      "normal_fpr": null,
+      "worst_case_normal_fpr": null,
+      "unfinished_normal": 0
+    }
+  },
+  "calibration": {
+    "n": 12,
+    "accuracy": 0.5833,
+    "ece": 0.3176,
+    "selective_by_confidence": {
+      "1.0": 0.5833,
+      "0.9": 0.6364,
+      "0.8": 0.7,
+      "0.7": 0.75,
+      "0.5": 0.8333
+    }
+  },
+  "selective_policy": {
+    "n": 12,
+    "total_errors": 5,
+    "refins_errors": 0,
+    "by_threshold": {
+      "0.5": {
+        "coverage": 1.0,
+        "auto_accuracy": 0.5833,
+        "deferred": 0,
+        "error_deferral": 0.0,
+        "refins_error_deferral": null
+      },
+      "0.6": {
+        "coverage": 1.0,
+        "auto_accuracy": 0.5833,
+        "deferred": 0,
+        "error_deferral": 0.0,
+        "refins_error_deferral": null
+      },
+      "0.7": {
+        "coverage": 0.9167,
+        "auto_accuracy": 0.6364,
+        "deferred": 1,
+        "error_deferral": 0.2,
+        "refins_error_deferral": null
+      },
+      "0.8": {
+        "coverage": 0.8333,
+        "auto_accuracy": 0.7,
+        "deferred": 2,
+        "error_deferral": 0.4,
+        "refins_error_deferral": null
+      },
+      "0.9": {
+        "coverage": 0.5833,
+        "auto_accuracy": 0.8571,
+        "deferred": 5,
+        "error_deferral": 0.8,
+        "refins_error_deferral": null
+      }
+    }
+  },
+  "schema_version": "0.1",
+  "audit": {
+    "languages": {
+      "zh": 12
+    },
+    "relations": {
+      "supports": 12
+    },
+    "duplicate_inputs": [],
+    "label_conflicts": [],
+    "cross_split_groups": []
+  },
+  "demo": false,
+  "sha256": {
+    "samples": "ec129a2f156dffba5db83e0ce5318152206089d37c24aa333fcc264d5eba0166"
+  },
+  "items": {
+    "dev2_sub_0000": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "dev2_sub_0001": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "dev2_sub_0002": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "dev2_sub_0003": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "dev2_sub_0004": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "dev2_sub_0005": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "dev2_sub_0006": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "dev2_sub_0007": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "dev2_sub_0008": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "dev2_sub_0009": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "dev2_sub_0010": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "dev2_sub_0011": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    }
+  }
+}

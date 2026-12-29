@@ -6,7 +6,7 @@ working tree.  Execution refuses to start unless the local engine matches these
 digests before any command is run.
 """
 FROZEN_ENGINE_SHA = {
-    "yuejian_eval.py": "61d46b9d1979f371c9ea3ff12163a7b3480c98f9d2105d83c8697887d4c61671",
-    "backends.py": "ca270e3ec592efb579366bfc074027bf904efa054073ea1a3bbfb6c4d9d75796",
-    "span_backend.py": "24371897ff9634e634e782d6ed35950f19980b64a54f4930587ee780d7b024e5",
+    "yuejian_eval.py": "175c88a9d9526aa8e7544735692742bba2d6e3c378c639fa357fd49825780f09",
+    "backends.py": "9608ff67a4e1f3c928e1a1779a40523e31382d4acdf56436e3d263b523988b6c",
+    "span_backend.py": "70ddf7877b8a679b79001f05b432520d6af9eec68bcd3841b3929aa41285b28c",
 }

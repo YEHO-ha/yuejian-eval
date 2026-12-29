@@ -1,0 +1,68 @@
+{
+  "source": "/tmp/yj_soft/agent030/runs/studio_api_smoke/eval/report.json",
+  "n_items": 12,
+  "n_errors": 5,
+  "accuracy_from_items": 0.583333,
+  "confusion": {
+    "supports->insufficient": 3,
+    "supports->refutes": 2,
+    "supports->supports": 7
+  },
+  "gold_counts": {
+    "supports": 12
+  },
+  "pred_counts": {
+    "refutes": 2,
+    "supports": 7,
+    "insufficient": 3
+  },
+  "dominant_error": {
+    "gold": "supports",
+    "predicted_as": "insufficient",
+    "count": 3,
+    "share_of_errors": 0.6
+  },
+  "supports_errors": 5,
+  "errors": [
+    {
+      "id": "dev2_sub_0000",
+      "gold": "supports",
+      "prediction": "refutes",
+      "claim": "天衛一的質量比天衛二的質量要小。",
+      "evidence": "天衛二的直徑比天衛一大10公里 ， 但密度相同 。"
+    },
+    {
+      "id": "dev2_sub_0004",
+      "gold": "supports",
+      "prediction": "insufficient",
+      "claim": "爲政清廉的韓國政治家高建曾被推舉爲韓國 “ 反腐敗國民聯合會 ” 會長，歷任韓國內政部部長、交通部部長、農林水產部部長、首爾特別市市長、明知大學校長，被監察貪污腐敗的國際非政府組織透明國際授予 “ 世界廉正獎章 ”。",
+      "evidence": "2001年 ， 透明國際馬來西亞分會授予了他 “ 世界廉正獎章 ” （ Global Integrity Medal ） 。"
+    },
+    {
+      "id": "dev2_sub_0005",
+      "gold": "supports",
+      "prediction": "insufficient",
+      "claim": "豫劇，又稱河南謳，其唱腔生動活潑且具高度藝術性。",
+      "evidence": "豫劇以唱腔鏗鏘大氣 、 抑揚有度 、 行腔酣暢 、 吐字清晰 、 韻味醇美 、 生動活潑 、 善於表達人物內心情感著稱 ， 憑藉其高度的藝術性而廣受歡迎 。"
+    },
+    {
+      "id": "dev2_sub_0010",
+      "gold": "supports",
+      "prediction": "refutes",
+      "claim": "赤足可以增進血液循環，放鬆身體增加壓力，和唱歌時可以使音域擴展等。",
+      "evidence": "據研究顯示 ， 赤腳可以增進血液循環 、 減少足癬的發生率 、 放鬆身體舒解壓力 、 增進食慾 、 降低扁平的發生率 、 促進足弓的成形 、 增加平衡感 、 使頭腦清醒 、 唱歌時可以使音域擴展 、 符合人體工學 。"
+    },
+    {
+      "id": "dev2_sub_0011",
+      "gold": "supports",
+      "prediction": "insufficient",
+      "claim": "畢業於赫爾辛基大學天文學系的芬蘭物理宇宙學家發現了小行星5153。",
+      "evidence": "1940年4月9日 ， 爾約 · 維薩拉在圖爾庫發現了此天體 。"
+    }
+  ],
+  "recommendations": [
+    "优先检查 supports 召回：统计 supports→insufficient / supports→refutes 的错误切片",
+    "对高置信错误单独抽样人工复核，不要用总体 accuracy 掩盖类别召回",
+    "若继续提升，先做数据/标签审计，再考虑训练；不得在未被授权时启动训练"
+  ]
+}

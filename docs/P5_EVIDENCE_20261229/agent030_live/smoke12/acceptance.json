@@ -1,0 +1,40 @@
+{
+  "ok": true,
+  "n_runs": 1,
+  "n_passed": 1,
+  "n_failed": 0,
+  "runs": [
+    {
+      "run_dir": "/tmp/yj_soft/agent030/runs/agent030_smoke/eval",
+      "ok": true,
+      "checks": {
+        "run_json": true,
+        "status_completed": true,
+        "exit_zero": true,
+        "engine_sha_present": true,
+        "engine_sha_unchanged": true,
+        "engine_sha_matches_frozen": true,
+        "constraints_true": true,
+        "report_sha256": true,
+        "predictions_sha256": true,
+        "report_readable": true,
+        "predictions_readable": true,
+        "dataset_readable": true,
+        "sample_ids_complete": true,
+        "prediction_ids_unique": true,
+        "coverage_complete": true,
+        "failure_denominator_reported": true,
+        "class_counts_match": true,
+        "metrics_recomputed": true,
+        "present_class_macro_f1": true
+      },
+      "reasons": [],
+      "run_id": "20261229-165452-6b2aa322",
+      "task": "relation_eval",
+      "model": "g25",
+      "status": "completed",
+      "exit_code": 0
+    }
+  ],
+  "note": "Artifact acceptance only. It reads real predictions and checks provenance/coverage; it does not prove model quality, service readiness, or human acceptance."
+}

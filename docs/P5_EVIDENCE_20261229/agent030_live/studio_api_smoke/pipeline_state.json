@@ -1,0 +1,235 @@
+{
+  "pipeline_id": "20261229-165615-f7e51359",
+  "run_dir": "/tmp/yj_soft/agent030/runs/studio_api_smoke",
+  "spec": {
+    "task": "relation_eval",
+    "model_id": "g25",
+    "dataset": "/tmp/yj_soft/evalgen/candidate_smoke12.jsonl",
+    "labels": [
+      "supports",
+      "refutes",
+      "insufficient"
+    ],
+    "max_length": 384,
+    "device": "cuda",
+    "positive_label": null,
+    "requested_output": "agent_runs",
+    "source_text": "用 g25 在 smoke12 上做三态评测",
+    "plan": [
+      "relation_eval",
+      "diagnose",
+      "report"
+    ],
+    "requires_confirmation": true,
+    "constraints": {
+      "no_training": true,
+      "no_data_deletion": true,
+      "no_external_network": true,
+      "no_engine_modification": true,
+      "no_auto_publish": true
+    },
+    "planner": {
+      "kind": "rule",
+      "status": "rule_fallback_unverified",
+      "llm_verified": false,
+      "reason": "no configured LLM backend (no endpoint/command)"
+    },
+    "steps": [
+      {
+        "id": "relation_eval",
+        "tool": "relation_eval",
+        "depends_on": [],
+        "params": {
+          "model_id": "g25",
+          "dataset": "/tmp/yj_soft/evalgen/candidate_smoke12.jsonl",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ],
+          "max_length": 384,
+          "device": "cuda"
+        },
+        "permissions": [
+          "read_only",
+          "run_dir_write",
+          "local_model_read"
+        ],
+        "budget": {
+          "max_seconds": 3600,
+          "max_tool_calls": 1
+        },
+        "acceptance": {
+          "require_exit_zero": true,
+          "require_artifacts": [
+            "report.json",
+            "predictions.jsonl"
+          ]
+        }
+      },
+      {
+        "id": "diagnose",
+        "tool": "diagnose",
+        "depends_on": [
+          "relation_eval"
+        ],
+        "params": {
+          "report_path": "${relation_eval.report}"
+        },
+        "permissions": [
+          "read_only",
+          "run_dir_write"
+        ],
+        "budget": {
+          "max_seconds": 3600,
+          "max_tool_calls": 1
+        },
+        "acceptance": {
+          "require_exit_zero": true,
+          "require_artifacts": [
+            "diagnosis.json"
+          ]
+        }
+      },
+      {
+        "id": "report",
+        "tool": "report",
+        "depends_on": [
+          "diagnose"
+        ],
+        "params": {
+          "run_dir": "${run_dir}"
+        },
+        "permissions": [
+          "read_only",
+          "run_dir_write"
+        ],
+        "budget": {
+          "max_seconds": 3600,
+          "max_tool_calls": 1
+        },
+        "acceptance": {
+          "require_exit_zero": true,
+          "require_artifacts": [
+            "agent_report.md"
+          ]
+        }
+      }
+    ],
+    "plan_version": "0.3.0",
+    "data_quality": {
+      "path": "/tmp/yj_soft/evalgen/candidate_smoke12.jsonl",
+      "task": "relation_eval",
+      "readable": true,
+      "n_rows": 12,
+      "n_invalid": 0,
+      "ids": 12,
+      "duplicate_ids": 0,
+      "missing_id": 0,
+      "missing_claim": 0,
+      "missing_evidence": 0,
+      "missing_gold": 12,
+      "labels": {
+        "<missing>": 12
+      },
+      "fatal": [],
+      "warnings": [
+        "some_rows_missing_gold"
+      ]
+    },
+    "ui_selection": {
+      "model_id": "g25",
+      "dataset": "smoke12"
+    },
+    "model_path": "/data/audio/yehaochuan/v84work/g25s4500_s17"
+  },
+  "status": "completed",
+  "control": {
+    "pause_requested": false,
+    "cancel_requested": false
+  },
+  "budget": {
+    "max_attempts": 2,
+    "max_steps": 20,
+    "steps_started": 1
+  },
+  "steps": [
+    {
+      "name": "preflight",
+      "status": "completed"
+    },
+    {
+      "name": "eval",
+      "status": "completed",
+      "attempt": 1,
+      "run_dir": "/tmp/yj_soft/agent030/runs/studio_api_smoke/eval",
+      "exit_code": 0,
+      "error": null
+    },
+    {
+      "name": "diagnose",
+      "status": "completed"
+    },
+    {
+      "name": "report",
+      "status": "completed"
+    },
+    {
+      "name": "acceptance",
+      "status": "completed"
+    }
+  ],
+  "artifacts": {
+    "eval_dir": "/tmp/yj_soft/agent030/runs/studio_api_smoke/eval",
+    "eval_run_json": "/tmp/yj_soft/agent030/runs/studio_api_smoke/eval/run.json",
+    "diagnosis": "/tmp/yj_soft/agent030/runs/studio_api_smoke/diagnosis.json",
+    "report": "/tmp/yj_soft/agent030/runs/studio_api_smoke/agent_report.md",
+    "acceptance": "/tmp/yj_soft/agent030/runs/studio_api_smoke/acceptance.json",
+    "acceptance_ok": true
+  },
+  "next": {
+    "decision": "continue_diagnosis",
+    "actions": [
+      "report",
+      "supports_error_slice"
+    ],
+    "reason": "运行成功；先诊断错误切片，再决定是否投入数据/训练。"
+  },
+  "error": null,
+  "started_at": "2026-12-29T16:56:15",
+  "finished_at": "2026-12-29T16:56:27",
+  "preflight": {
+    "ok": true,
+    "security": {
+      "model": {
+        "alias": "g25",
+        "configured_path": "/data/audio/yehaochuan/v84work/g25s4500_s17",
+        "path": "/data/audio/yehaochuan/v84work/g25s4500_s17",
+        "is_symlink": false,
+        "task": "relation_eval",
+        "family": "g25",
+        "authorization": {
+          "approved": true,
+          "scope": "agent030_p5_smoke"
+        },
+        "weights": [
+          {
+            "file": "model.safetensors",
+            "sha256": "8128f0827416b46f82785817c590524b85904d2c7324fe500b0b4f5e81fcae55",
+            "expected": "8128f0827416b46f82785817c590524b85904d2c7324fe500b0b4f5e81fcae55"
+          }
+        ]
+      },
+      "dataset": {
+        "configured_path": "/tmp/yj_soft/evalgen/candidate_smoke12.jsonl",
+        "path": "/tmp/yj_soft/evalgen/candidate_smoke12.jsonl",
+        "is_symlink": false
+      }
+    },
+    "engine_sha": {
+      "yuejian_eval.py": "175c88a9d9526aa8e7544735692742bba2d6e3c378c639fa357fd49825780f09",
+      "backends.py": "9608ff67a4e1f3c928e1a1779a40523e31382d4acdf56436e3d263b523988b6c",
+      "span_backend.py": "70ddf7877b8a679b79001f05b432520d6af9eec68bcd3841b3929aa41285b28c"
+    }
+  }
+}

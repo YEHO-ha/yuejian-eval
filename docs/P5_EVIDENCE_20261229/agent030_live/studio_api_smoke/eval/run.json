@@ -1,0 +1,271 @@
+{
+  "run_id": "20261229-165627-6b2aa322",
+  "status": "completed",
+  "task": "relation_eval",
+  "model_id": "g25",
+  "model_path": "/data/audio/yehaochuan/v84work/g25s4500_s17",
+  "dataset": "/tmp/yj_soft/evalgen/candidate_smoke12.jsonl",
+  "command": [
+    "/usr/bin/python3",
+    "/tmp/yj_soft/agent030/yuejian_eval.py",
+    "/tmp/yj_soft/evalgen/candidate_smoke12.jsonl",
+    "--local-model",
+    "/data/audio/yehaochuan/v84work/g25s4500_s17",
+    "--label-order",
+    "supports,refutes,insufficient",
+    "--device",
+    "cuda",
+    "--max-length",
+    "384",
+    "--report",
+    "/tmp/yj_soft/agent030/runs/studio_api_smoke/eval/report.json",
+    "--save-predictions",
+    "/tmp/yj_soft/agent030/runs/studio_api_smoke/eval/predictions.jsonl"
+  ],
+  "commands": [
+    {
+      "name": "relation_eval",
+      "argv": [
+        "/usr/bin/python3",
+        "/tmp/yj_soft/agent030/yuejian_eval.py",
+        "/tmp/yj_soft/evalgen/candidate_smoke12.jsonl",
+        "--local-model",
+        "/data/audio/yehaochuan/v84work/g25s4500_s17",
+        "--label-order",
+        "supports,refutes,insufficient",
+        "--device",
+        "cuda",
+        "--max-length",
+        "384",
+        "--report",
+        "/tmp/yj_soft/agent030/runs/studio_api_smoke/eval/report.json",
+        "--save-predictions",
+        "/tmp/yj_soft/agent030/runs/studio_api_smoke/eval/predictions.jsonl"
+      ],
+      "exit_code": 0,
+      "stdout": "/tmp/yj_soft/agent030/runs/studio_api_smoke/eval/c01.stdout.log",
+      "stderr": "/tmp/yj_soft/agent030/runs/studio_api_smoke/eval/c01.stderr.log",
+      "outputs": {
+        "report": "/tmp/yj_soft/agent030/runs/studio_api_smoke/eval/report.json",
+        "predictions": "/tmp/yj_soft/agent030/runs/studio_api_smoke/eval/predictions.jsonl"
+      }
+    }
+  ],
+  "exit_code": 0,
+  "started_at": "2026-12-29T16:56:17",
+  "finished_at": "2026-12-29T16:56:27",
+  "engine_sha_before": {
+    "yuejian_eval.py": "175c88a9d9526aa8e7544735692742bba2d6e3c378c639fa357fd49825780f09",
+    "backends.py": "9608ff67a4e1f3c928e1a1779a40523e31382d4acdf56436e3d263b523988b6c",
+    "span_backend.py": "70ddf7877b8a679b79001f05b432520d6af9eec68bcd3841b3929aa41285b28c"
+  },
+  "engine_sha_after": {
+    "yuejian_eval.py": "175c88a9d9526aa8e7544735692742bba2d6e3c378c639fa357fd49825780f09",
+    "backends.py": "9608ff67a4e1f3c928e1a1779a40523e31382d4acdf56436e3d263b523988b6c",
+    "span_backend.py": "70ddf7877b8a679b79001f05b432520d6af9eec68bcd3841b3929aa41285b28c"
+  },
+  "security": {
+    "model": {
+      "alias": "g25",
+      "configured_path": "/data/audio/yehaochuan/v84work/g25s4500_s17",
+      "path": "/data/audio/yehaochuan/v84work/g25s4500_s17",
+      "is_symlink": false,
+      "task": "relation_eval",
+      "family": "g25",
+      "authorization": {
+        "approved": true,
+        "scope": "agent030_p5_smoke"
+      },
+      "weights": [
+        {
+          "file": "model.safetensors",
+          "sha256": "8128f0827416b46f82785817c590524b85904d2c7324fe500b0b4f5e81fcae55",
+          "expected": "8128f0827416b46f82785817c590524b85904d2c7324fe500b0b4f5e81fcae55"
+        }
+      ]
+    },
+    "dataset": {
+      "configured_path": "/tmp/yj_soft/evalgen/candidate_smoke12.jsonl",
+      "path": "/tmp/yj_soft/evalgen/candidate_smoke12.jsonl",
+      "is_symlink": false
+    }
+  },
+  "metrics": {
+    "total": 12,
+    "coverage": 1.0,
+    "scored": 12,
+    "macro_f1": null,
+    "class_counts": {
+      "supports": 12
+    },
+    "per_class": {
+      "supports": {
+        "precision": 1.0,
+        "recall": 0.5833333333333334,
+        "f1": 0.7368421052631579
+      },
+      "refutes": {
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0
+      },
+      "insufficient": {
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0
+      }
+    },
+    "status": {
+      "completed": 12
+    }
+  },
+  "raw": {
+    "report": "/tmp/yj_soft/agent030/runs/studio_api_smoke/eval/report.json",
+    "predictions": "/tmp/yj_soft/agent030/runs/studio_api_smoke/eval/predictions.jsonl",
+    "report_sha256": "bc77f52a7820c033f1fe54c901bf1d911b0546d7cddeb7f76d5304e69fcf7e38",
+    "predictions_sha256": "7fe1961b2ce772eeab0c27b488b3de4df68486d7c3427d3b765acd0443ad51c7"
+  },
+  "error": null,
+  "spec": {
+    "task": "relation_eval",
+    "model_id": "g25",
+    "dataset": "/tmp/yj_soft/evalgen/candidate_smoke12.jsonl",
+    "labels": [
+      "supports",
+      "refutes",
+      "insufficient"
+    ],
+    "max_length": 384,
+    "device": "cuda",
+    "positive_label": null,
+    "requested_output": "agent_runs",
+    "source_text": "用 g25 在 smoke12 上做三态评测",
+    "plan": [
+      "relation_eval",
+      "diagnose",
+      "report"
+    ],
+    "requires_confirmation": true,
+    "constraints": {
+      "no_training": true,
+      "no_data_deletion": true,
+      "no_external_network": true,
+      "no_engine_modification": true,
+      "no_auto_publish": true
+    },
+    "planner": {
+      "kind": "rule",
+      "status": "rule_fallback_unverified",
+      "llm_verified": false,
+      "reason": "no configured LLM backend (no endpoint/command)"
+    },
+    "steps": [
+      {
+        "id": "relation_eval",
+        "tool": "relation_eval",
+        "depends_on": [],
+        "params": {
+          "model_id": "g25",
+          "dataset": "/tmp/yj_soft/evalgen/candidate_smoke12.jsonl",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ],
+          "max_length": 384,
+          "device": "cuda"
+        },
+        "permissions": [
+          "read_only",
+          "run_dir_write",
+          "local_model_read"
+        ],
+        "budget": {
+          "max_seconds": 3600,
+          "max_tool_calls": 1
+        },
+        "acceptance": {
+          "require_exit_zero": true,
+          "require_artifacts": [
+            "report.json",
+            "predictions.jsonl"
+          ]
+        }
+      },
+      {
+        "id": "diagnose",
+        "tool": "diagnose",
+        "depends_on": [
+          "relation_eval"
+        ],
+        "params": {
+          "report_path": "${relation_eval.report}"
+        },
+        "permissions": [
+          "read_only",
+          "run_dir_write"
+        ],
+        "budget": {
+          "max_seconds": 3600,
+          "max_tool_calls": 1
+        },
+        "acceptance": {
+          "require_exit_zero": true,
+          "require_artifacts": [
+            "diagnosis.json"
+          ]
+        }
+      },
+      {
+        "id": "report",
+        "tool": "report",
+        "depends_on": [
+          "diagnose"
+        ],
+        "params": {
+          "run_dir": "${run_dir}"
+        },
+        "permissions": [
+          "read_only",
+          "run_dir_write"
+        ],
+        "budget": {
+          "max_seconds": 3600,
+          "max_tool_calls": 1
+        },
+        "acceptance": {
+          "require_exit_zero": true,
+          "require_artifacts": [
+            "agent_report.md"
+          ]
+        }
+      }
+    ],
+    "plan_version": "0.3.0",
+    "data_quality": {
+      "path": "/tmp/yj_soft/evalgen/candidate_smoke12.jsonl",
+      "task": "relation_eval",
+      "readable": true,
+      "n_rows": 12,
+      "n_invalid": 0,
+      "ids": 12,
+      "duplicate_ids": 0,
+      "missing_id": 0,
+      "missing_claim": 0,
+      "missing_evidence": 0,
+      "missing_gold": 12,
+      "labels": {
+        "<missing>": 12
+      },
+      "fatal": [],
+      "warnings": [
+        "some_rows_missing_gold"
+      ]
+    },
+    "ui_selection": {
+      "model_id": "g25",
+      "dataset": "smoke12"
+    },
+    "model_path": "/data/audio/yehaochuan/v84work/g25s4500_s17"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-29",
+  "source_branch": "feature/evaluation-agent-0.3.0",
+  "source_head_before_final_commit": "1b8bc30de3c138c88d9ce8531ec7a46a91f3a2b3",
+  "frozen_engine": {
+    "yuejian_eval.py": "175c88a9d9526aa8e7544735692742bba2d6e3c378c639fa357fd49825780f09",
+    "backends.py": "9608ff67a4e1f3c928e1a1779a40523e31382d4acdf56436e3d263b523988b6c",
+    "span_backend.py": "70ddf7877b8a679b79001f05b432520d6af9eec68bcd3841b3929aa41285b28c"
+  },
+  "candidate": {
+    "path": "docs/P5_EVIDENCE_20261229/candidates/AGENT_CANDIDATE_0.3.0rc1.zip",
+    "sha256": "6409479cf80e65c78bdf9ef2f9f6d05a936013abc651169777746c19459627ec",
+    "bytes": 636741,
+    "extracted_tests": "Ran 73 tests in 4.415s; OK (skipped=1)"
+  },
+  "full_regression": "Ran 1238 tests in 50.327s; OK (skipped=1)",
+  "real_pipeline": {
+    "pipeline_id": "20261229-165441-1723e5fa",
+    "status": "completed",
+    "steps": [
+      "preflight",
+      "eval",
+      "diagnose",
+      "report",
+      "acceptance"
+    ],
+    "acceptance_ok": true,
+    "n_passed": 1,
+    "n_failed": 0,
+    "model": "g25",
+    "model_path": "/data/audio/yehaochuan/v84work/g25s4500_s17",
+    "dataset": "/tmp/yj_soft/evalgen/candidate_smoke12.jsonl",
+    "rows": 12,
+    "metrics_note": "12 rows all gold supports; macro_f1 null expected; integration smoke only"
+  },
+  "studio_http": {
+    "job_id": "2cd72d0d5b55",
+    "state_status": "completed",
+    "acceptance": true,
+    "report_len": 2131,
+    "flow": [
+      "bootstrap",
+      "plan",
+      "run",
+      "job",
+      "result"
+    ]
+  },
+  "generic": {
+    "ragtruth_cls": {
+      "total": 50,
+      "accuracy": 0.66,
+      "macro_f1": 0.648615
+    },
+    "ragtruth_span": {
+      "total": 50,
+      "char_precision": 0.040318,
+      "char_recall": 0.955598,
+      "char_f1": 0.077372
+    }
+  },
+  "controls": {
+    "cancel_and_unknown_action": "test_agent_orchestrator 5 tests OK",
+    "eval_retry_recovery": "test_agent_orchestrator 5 tests OK",
+    "security_permissions": "test_agent_security 10 tests OK"
+  },
+  "llm": "BLOCKED: no real authorized LLM backend; rule parser marked rule_fallback_unverified"
+}

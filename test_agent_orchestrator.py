@@ -6,7 +6,7 @@ import unittest
 from unittest import mock
 
 from agent.contracts import AgentError
-from agent.orchestrator import run_pipeline
+from agent.orchestrator import request_control, run_pipeline
 
 
 def _config(root):
@@ -68,6 +68,30 @@ class AgentOrchestratorTest(unittest.TestCase):
     def test_pipeline_requires_confirmation(self):
         with self.assertRaises(AgentError):
             run_pipeline(self.spec, os.path.join(self.tmp.name, "runs", "p3"), confirm=False)
+
+    def test_cancel_control_sets_flag_and_unknown_action_rejected(self):
+        state_path = os.path.join(self.tmp.name, "pipeline_state.json")
+        state = {"status": "running", "control": {}}
+        with open(state_path, "w", encoding="utf-8", newline="\n") as fh:
+            json.dump(state, fh)
+        out = request_control(state_path, "cancel")
+        self.assertTrue(out["control"]["cancel_requested"])
+        with self.assertRaises(AgentError):
+            request_control(state_path, "explode")
+
+    def test_eval_retry_recovers_on_second_attempt(self):
+        run_dir = os.path.join(self.tmp.name, "runs", "retry")
+        failed = {"status": "failed", "exit_code": 1, "error": "transient"}
+        ok = {"status": "completed", "exit_code": 0, "run_id": "r", "run_dir": os.path.join(run_dir, "eval_retry2"),
+              "raw": {"report": os.path.join(run_dir, "eval_retry2", "report.json")}, "metrics": {"total": 1}}
+        with mock.patch("agent.orchestrator.preflight", return_value={"spec": self.spec, "security": {}, "engine_sha": {}}), \
+             mock.patch("agent.orchestrator.execute", side_effect=[failed, ok]), \
+             mock.patch("agent.orchestrator._diagnose", return_value={"n_errors": 0}), \
+             mock.patch("agent.orchestrator.write_report"), \
+             mock.patch("agent.orchestrator.build_acceptance", return_value={"ok": True}):
+            state = run_pipeline(self.spec, run_dir, confirm=True, max_attempts=2)
+        self.assertEqual(state["status"], "completed")
+        self.assertEqual(sum(1 for s in state["steps"] if s["name"] == "eval"), 2)
 
 
 if __name__ == "__main__":

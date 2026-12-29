@@ -1,0 +1,12 @@
+{"id": "dev2_sub_0000", "status": "completed", "relation": "refutes", "evidence_ids": [], "spans": [], "scores": [0.06091954433715817, 0.8289363506626564, 0.11014410500018544]}
+{"id": "dev2_sub_0001", "status": "completed", "relation": "supports", "evidence_ids": [], "spans": [], "scores": [0.9664042736165329, 0.02434891245974265, 0.009246813923724565]}
+{"id": "dev2_sub_0002", "status": "completed", "relation": "supports", "evidence_ids": [], "spans": [], "scores": [0.9412872045141406, 0.04287475482531817, 0.015838040660541182]}
+{"id": "dev2_sub_0003", "status": "completed", "relation": "supports", "evidence_ids": [], "spans": [], "scores": [0.9877254892055353, 0.005783939987506737, 0.006490570806958083]}
+{"id": "dev2_sub_0004", "status": "completed", "relation": "insufficient", "evidence_ids": [], "spans": [], "scores": [0.039559799830212065, 0.014064203433306516, 0.9463759967364813]}
+{"id": "dev2_sub_0005", "status": "completed", "relation": "insufficient", "evidence_ids": [], "spans": [], "scores": [0.19440532142715033, 0.01017445340100796, 0.7954202251718416]}
+{"id": "dev2_sub_0006", "status": "completed", "relation": "supports", "evidence_ids": [], "spans": [], "scores": [0.93791335427571, 0.016877632177217775, 0.04520901354707214]}
+{"id": "dev2_sub_0007", "status": "completed", "relation": "supports", "evidence_ids": [], "spans": [], "scores": [0.8500046103895649, 0.12274468892582802, 0.02725070068460693]}
+{"id": "dev2_sub_0008", "status": "completed", "relation": "supports", "evidence_ids": [], "spans": [], "scores": [0.992704466781663, 0.003100289995015445, 0.004195243223321429]}
+{"id": "dev2_sub_0009", "status": "completed", "relation": "supports", "evidence_ids": [], "spans": [], "scores": [0.9828382368804902, 0.008078498363179271, 0.00908326475633055]}
+{"id": "dev2_sub_0010", "status": "completed", "relation": "refutes", "evidence_ids": [], "spans": [], "scores": [0.2542147226943752, 0.6977512995034237, 0.048033977802201096]}
+{"id": "dev2_sub_0011", "status": "completed", "relation": "insufficient", "evidence_ids": [], "spans": [], "scores": [0.10271137096661907, 0.013588561716514637, 0.8837000673168662]}
