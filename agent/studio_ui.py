@@ -45,8 +45,9 @@ mark.hl{padding:0 1px;border-radius:3px}.hl.gold{background:color-mix(in srgb,va
    <div class="row" style="margin-top:10px">
     <div><label>模型（可选，覆盖文本解析）</label><select id="modelSel"><option value="">自动/按文本</option></select></div>
     <div><label>数据集（可选）</label><select id="datasetSel"><option value="">自动/按文本</option></select></div>
-    <div><label>任务类型</label><select id="taskSel"><option value="">自动</option><option value="relation_eval">关系三态</option><option value="span_eval">字符级 Span</option></select></div>
+    <div><label>任务类型</label><select id="taskSel"><option value="">自动</option><option value="relation_eval">关系三态</option><option value="span_eval">字符级 Span</option><option value="data_quality">数据质量</option></select></div>
    </div>
+   <div id="modelInfo" class="notice tiny" style="margin-top:8px">选择模型后显示本地配置（路径只在本机展示）。</div>
    <div class="row" style="margin-top:10px"><button class="primary" id="btnPlan" onclick="makePlan()">生成计划（不执行）</button><span id="msg" class="muted tiny"></span></div>
   </section>
   <section class="card">
@@ -82,19 +83,23 @@ function toggleTheme(){const l=!document.body.classList.contains('light');docume
 (function(){try{var m=location.search.match(/[?&]theme=(light|dark)/);if(m){if(m[1]==='light')document.body.classList.add('light')}else if(localStorage.getItem('yj-agent-theme')==='light')document.body.classList.add('light')}catch(e){}})();
 async function api(url,opt){const r=await fetch(url,opt||{});return await r.json();}
 async function boot(){const b=await api('/api/agent/bootstrap');if(!b.ok){$('#msg').textContent=b.error||'配置未就绪';return;}
+ ST.models=b.models||[];ST.datasets=b.datasets||[];
  $('#plannerBadge').textContent=(b.planner&&b.planner.kind==='llm'?'LLM':'规则回退')+' · '+((b.planner&&b.planner.status)||'unverified');
  $('#plannerBadge').className='badge '+(b.planner&&b.planner.kind==='llm'?'ok':'warn');
- $('#modelSel').innerHTML='<option value="">自动/按文本</option>'+b.models.map(m=>`<option value="${esc(m.alias)}">${esc(m.alias)} · ${esc(m.task)}</option>`).join('');
- $('#datasetSel').innerHTML='<option value="">自动/按文本</option>'+b.datasets.map(d=>`<option value="${esc(d.alias)}">${esc(d.alias)}</option>`).join('');
- loadHistory();}
+ $('#modelSel').innerHTML='<option value="">自动/按文本</option>'+ST.models.map(m=>`<option value="${esc(m.alias)}">${esc(m.alias)} · ${esc(m.task||'')}</option>`).join('');
+ $('#datasetSel').innerHTML='<option value="">自动/按文本</option>'+ST.datasets.map(d=>`<option value="${esc(d.alias)}" title="${esc(d.path||'')}">${esc(d.alias)}</option>`).join('');
+ $('#modelSel').addEventListener('change',showModelInfo);showModelInfo();loadHistory();}
+function showModelInfo(){const m=(ST.models||[]).find(x=>x.alias===$('#modelSel').value);if(!m){$('#modelInfo').textContent='使用文本自动解析模型；不会读取未配置路径。';return;}
+ $('#modelInfo').innerHTML=`模型 <b>${esc(m.alias)}</b> · ${esc(m.task||'')} · ${esc(m.family||'')} · ${m.authorized?'<span style="color:var(--ok)">已授权</span>':'<span style="color:var(--warn)">未授权</span>'}<br><span class="muted">${esc(m.path||'')}</span>`;}
 async function makePlan(){const text=$('#nl').value.trim();if(!text)return $('#msg').textContent='请先输入自然语言任务';
  $('#msg').textContent='规划中…';const r=await api('/api/agent/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,model_id:$('#modelSel').value,dataset:$('#datasetSel').value,task:$('#taskSel').value})});
  if(!r.ok){$('#msg').innerHTML='<span style="color:var(--bad)">'+esc(r.error)+'</span>';return;}ST.plan=r.plan;$('#msg').textContent='计划已生成，请审阅';renderPlan(r.plan);}
-function renderPlan(p){const pl=p.planner||{};const steps=(p.steps||[]).map(s=>`<span class="step">${esc(s.id)} <span class="muted">← ${esc((s.depends_on||[]).join(',')||'start')}</span></span>`).join(' ');
+function renderPlan(p){const pl=p.planner||{};const steps=(p.steps||[]).map(s=>`<tr><td>${esc(s.id)}<br><span class="muted">← ${esc((s.depends_on||[]).join(',')||'start')}</span></td><td>${esc(s.tool)}</td><td><code>${esc(JSON.stringify(s.params||{}))}</code></td><td>${esc((s.permissions||[]).join(', '))}</td><td>${esc(JSON.stringify(s.budget||{}))}</td><td>${esc(JSON.stringify(s.acceptance||{}))}</td></tr>`).join('');
  const q=p.data_quality||{};const qmsg=q.fatal&&q.fatal.length?`<span style="color:var(--bad)">阻断：${esc(q.fatal.join(', '))}</span>`:`数据质量：${q.n_rows||0} 行 · 重复ID ${q.duplicate_ids||0} · 缺gold ${q.missing_gold||0}`;
  $('#planBox').innerHTML=`<div><span class="badge ${pl.llm_verified?'ok':'warn'}">${esc(pl.kind||'rule')} / ${esc(pl.status||'unverified')}</span> <span class="tiny muted">${esc(pl.reason||'')}</span></div>
   <div style="margin-top:8px"><b>TaskSpec</b><pre>${esc(JSON.stringify({task:p.task,model_id:p.model_id,dataset:p.dataset,labels:p.labels,max_length:p.max_length},null,2))}</pre></div>
-  <div><b>步骤依赖</b><div class="steps">${steps}</div></div><div class="tiny" style="margin-top:8px">${qmsg}</div>
+  <div><b>步骤（工具 / 参数 / 权限 / 预算 / 验收）</b><div class="scroll"><table><thead><tr><th>id/依赖</th><th>tool</th><th>参数</th><th>权限</th><th>预算</th><th>验收</th></tr></thead><tbody>${steps}</tbody></table></div></div>
+  <div class="tiny" style="margin-top:8px">${qmsg}</div>
   <div class="notice tiny" style="margin-top:8px">高风险动作：真实评测执行需要下方勾选确认；计划本身不会产生模型调用。</div>`;
  $('#planActions').style.display='block';$('#approve').checked=false;$('#btnRun').disabled=true;}
 async function startRun(){if(!ST.plan)return;const r=await api('/api/agent/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plan:ST.plan,run_name:$('#runName').value.trim()})});
@@ -118,11 +123,13 @@ function renderResult(d){ST.result=d;const m=(d.run&&d.run.metrics)||{};const ta
  if(m.per_class){h+='<div style="margin-top:12px">'+Object.entries(m.per_class).map(([k,v])=>`<div style="margin-bottom:8px">${bar(k+' F1',v.f1)}<span class="tiny muted">P ${pct(v.precision)} · R ${pct(v.recall)}</span></div>`).join('')+'</div>';}
  if(d.diagnosis&&d.diagnosis.dominant_error){h+=`<div class="notice" style="margin-top:10px">主导错误：${esc(d.diagnosis.dominant_error.gold)}→${esc(d.diagnosis.dominant_error.predicted_as)}（${esc(d.diagnosis.dominant_error.count)} 条）</div>`;}
  if(d.acceptance){h+=`<div class="notice tiny" style="margin-top:10px">验收：${d.acceptance.ok?'通过':'未通过'} · 检查项 ${esc((d.acceptance.checks&&Object.keys(d.acceptance.checks).length)||0)}</div>`;}
+ if(d.failure&&d.failure.status&&d.failure.status!=='completed'){h+=`<div class="notice" style="margin-top:10px;border-color:var(--bad)">运行状态：${esc(d.failure.status)}${d.failure.error?' · '+esc(d.failure.error):''}。可查看日志后使用“恢复”或重新运行；不补造指标。</div>`;}
+ if(d.errors&&d.errors.length){h+=`<div style="margin-top:12px"><h4>错误分析（前 ${Math.min(d.errors.length,20)} 条真实样本）</h4><div class="scroll"><table><thead><tr><th>id</th><th>gold</th><th>pred</th><th>claim</th></tr></thead><tbody>`+d.errors.slice(0,20).map(e=>`<tr><td>${esc(e.id)}</td><td>${esc(e.gold)}</td><td>${esc(e.prediction)}</td><td>${esc(e.claim||'')}</td></tr>`).join('')+`</tbody></table></div></div>`;}
  if(d.span&&d.span.rows){h+=`<div style="margin-top:12px"><h4>Span 逐样本高亮（绿=gold，橙=pred，叠色=重叠）</h4><div class="scroll"><table><thead><tr><th>id</th><th>status</th><th>answer</th></tr></thead><tbody>`+d.span.rows.slice(0,200).map(r=>`<tr><td>${esc(r.id)}</td><td>${esc(r.status||'')}</td><td>${highlight(r.answer,r.gold_spans,r.pred_spans)}</td></tr>`).join('')+`</tbody></table></div></div>`;}
  if(!d.run||!d.run.metrics){h+=`<div class="notice tiny" style="margin-top:10px">没有指标可展示；失败原因见状态/日志，不补造数字。</div>`;}
  $('#resultBox').innerHTML=h;$('#btnMd').disabled=false;$('#btnJson').disabled=false;}
 function highlight(text,gold,pred){const cps=Array.from(String(text||''));const marks=[];const add=(arr,cls)=>(arr||[]).forEach(s=>{const a=s.start!=null?s.start:s[0],b=s.end!=null?s.end:s[1];marks.push([a,b,cls])});add(gold,'g');add(pred,'p');marks.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);let out='',pos=0;for(const[a,b,cls]of marks){if(a<pos)continue;out+=esc(cps.slice(pos,a).join(''));const overlap=marks.some(m=>m!==cls&&m[0]<b&&m[1]>a&&m[2]!==cls);out+=`<mark class="hl ${cls==='g'?(overlap?'both':'gold'):(overlap?'both':'pred')}">${esc(cps.slice(a,b).join(''))}</mark>`;pos=b}out+=esc(cps.slice(pos).join(''));return out;}
-async function loadResult(){if(!ST.job)return;const r=await api('/api/agent/result?id='+encodeURIComponent(ST.job));if(!r.ok)return;renderResult(r);}
+async function loadResult(){if(!ST.job)return;$('#resultBox').textContent='加载结果中…';const r=await api('/api/agent/result?id='+encodeURIComponent(ST.job));if(!r.ok){$('#resultBox').textContent=r.error||'读取结果失败';return;}renderResult(r);}
 async function loadHistory(){const r=await api('/api/agent/history');if(!r.ok){$('#histBox').textContent=r.error;return;}const runs=r.runs||[];$('#histBox').innerHTML=runs.length?'<div class="scroll"><table><thead><tr><th>时间</th><th>任务/模型</th><th>状态</th><th>F1</th><th></th></tr></thead><tbody>'+runs.map(x=>`<tr><td class="muted">${esc(x.started_at||'')}</td><td>${esc(x.task||'')}<br><span class="muted">${esc(x.model||'')}</span></td><td>${esc(x.status||'')}</td><td>${x.metrics&&x.metrics.macro_f1!=null?pct(x.metrics.macro_f1):(x.metrics&&x.metrics.f1!=null?pct(x.metrics.f1):'—')}</td><td><button class="ghost" onclick="openHistory('${esc(x.id)}')">查看</button></td></tr>`).join('')+'</tbody></table></div>':'<span class="muted">还没有 Agent 运行记录。</span>';}
 async function openHistory(id){ST.job=id;const r=await api('/api/agent/result?id='+encodeURIComponent(id));if(r.ok){renderResult(r);$('#jobMsg').textContent='历史记录：'+id;}else{$('#jobMsg').textContent=r.error||'无法读取历史';}}
 function download(name,text,type){const b=new Blob([text],{type:type||'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}

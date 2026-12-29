@@ -1,0 +1,174 @@
+{
+  "pipeline_id": "20261229-025401-fe5e3bc2",
+  "run_dir": "/tmp/yj_soft/cand020/runs/studio_api_smoke",
+  "spec": {
+    "task": "relation_eval",
+    "model_id": "g25",
+    "dataset": "/tmp/yj_soft/evalgen/candidate_smoke12.jsonl",
+    "labels": [
+      "supports",
+      "refutes",
+      "insufficient"
+    ],
+    "max_length": 384,
+    "device": "cuda",
+    "positive_label": null,
+    "requested_output": "agent_runs",
+    "source_text": "用 g25 在 smoke12 上做三态评测",
+    "plan": [
+      "relation_eval",
+      "diagnose",
+      "report"
+    ],
+    "requires_confirmation": true,
+    "constraints": {
+      "no_training": true,
+      "no_data_deletion": true,
+      "no_external_network": true,
+      "no_engine_modification": true,
+      "no_auto_publish": true
+    },
+    "planner": {
+      "kind": "rule",
+      "status": "rule_fallback_unverified",
+      "llm_verified": false,
+      "reason": "no configured LLM endpoint/model/api_key_env"
+    },
+    "steps": [
+      {
+        "id": "relation_eval",
+        "tool": "relation_eval",
+        "depends_on": []
+      },
+      {
+        "id": "diagnose",
+        "tool": "diagnose",
+        "depends_on": [
+          "relation_eval"
+        ]
+      },
+      {
+        "id": "report",
+        "tool": "report",
+        "depends_on": [
+          "diagnose"
+        ]
+      }
+    ],
+    "data_quality": {
+      "path": "/tmp/yj_soft/evalgen/candidate_smoke12.jsonl",
+      "task": "relation_eval",
+      "readable": true,
+      "n_rows": 12,
+      "n_invalid": 0,
+      "ids": 12,
+      "duplicate_ids": 0,
+      "missing_id": 0,
+      "missing_claim": 0,
+      "missing_evidence": 0,
+      "missing_gold": 12,
+      "labels": {
+        "<missing>": 12
+      },
+      "fatal": [],
+      "warnings": [
+        "some_rows_missing_gold"
+      ]
+    },
+    "plan_version": "0.2.0",
+    "ui_selection": {
+      "model_id": "g25",
+      "dataset": "smoke12"
+    },
+    "model_path": "/data/audio/yehaochuan/v84work/g25s4500_s17"
+  },
+  "status": "completed",
+  "control": {
+    "pause_requested": false,
+    "cancel_requested": false
+  },
+  "budget": {
+    "max_attempts": 2,
+    "max_steps": 20,
+    "steps_started": 1
+  },
+  "steps": [
+    {
+      "name": "preflight",
+      "status": "completed"
+    },
+    {
+      "name": "eval",
+      "status": "completed",
+      "attempt": 1,
+      "run_dir": "/tmp/yj_soft/cand020/runs/studio_api_smoke/eval",
+      "exit_code": 0,
+      "error": null
+    },
+    {
+      "name": "diagnose",
+      "status": "completed"
+    },
+    {
+      "name": "report",
+      "status": "completed"
+    },
+    {
+      "name": "acceptance",
+      "status": "completed"
+    }
+  ],
+  "artifacts": {
+    "eval_dir": "/tmp/yj_soft/cand020/runs/studio_api_smoke/eval",
+    "eval_run_json": "/tmp/yj_soft/cand020/runs/studio_api_smoke/eval/run.json",
+    "diagnosis": "/tmp/yj_soft/cand020/runs/studio_api_smoke/diagnosis.json",
+    "report": "/tmp/yj_soft/cand020/runs/studio_api_smoke/agent_report.md",
+    "acceptance": "/tmp/yj_soft/cand020/runs/studio_api_smoke/acceptance.json",
+    "acceptance_ok": true
+  },
+  "next": {
+    "decision": "continue_diagnosis",
+    "actions": [
+      "report",
+      "supports_error_slice"
+    ],
+    "reason": "运行成功；先诊断错误切片，再决定是否投入数据/训练。"
+  },
+  "error": null,
+  "started_at": "2026-12-29T02:54:01",
+  "finished_at": "2026-12-29T02:54:14",
+  "preflight": {
+    "ok": true,
+    "security": {
+      "model": {
+        "alias": "g25",
+        "configured_path": "/data/audio/yehaochuan/v84work/g25s4500_s17",
+        "path": "/data/audio/yehaochuan/v84work/g25s4500_s17",
+        "is_symlink": false,
+        "task": "relation_eval",
+        "family": "g25",
+        "authorization": {
+          "approved": true,
+          "scope": "candidate_smoke"
+        },
+        "weights": [
+          {
+            "file": "model.safetensors",
+            "sha256": "8128f0827416b46f82785817c590524b85904d2c7324fe500b0b4f5e81fcae55",
+            "expected": "8128f0827416b46f82785817c590524b85904d2c7324fe500b0b4f5e81fcae55"
+          }
+        ]
+      },
+      "dataset": {
+        "configured_path": "/tmp/yj_soft/evalgen/candidate_smoke12.jsonl",
+        "path": "/tmp/yj_soft/evalgen/candidate_smoke12.jsonl",
+        "is_symlink": false
+      }
+    },
+    "engine_sha": {
+      "yuejian_eval.py": "61d46b9d1979f371c9ea3ff12163a7b3480c98f9d2105d83c8697887d4c61671",
+      "backends.py": "ca270e3ec592efb579366bfc074027bf904efa054073ea1a3bbfb6c4d9d75796",
+      "span_backend.py": "24371897ff9634e634e782d6ed35950f19980b64a54f4930587ee780d7b024e5"
+    }
+  }
+}

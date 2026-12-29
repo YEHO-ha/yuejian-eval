@@ -58,7 +58,8 @@ class AgentStudioTest(unittest.TestCase):
 
     def test_ui_is_real_interactive_surface(self):
         html = self._get("/")
-        for needle in ("Agent Studio", "生成计划", "批准并运行", "运行历史", "report", "span"):
+        for needle in ("Agent Studio", "生成计划", "批准并运行", "运行历史", "report", "span",
+                       "步骤（工具 / 参数 / 权限 / 预算 / 验收）", "modelInfo", "错误分析"):
             self.assertIn(needle, html)
         self.assertIn("fetch(", html)
         self.assertNotIn("cdn.", html)
@@ -66,13 +67,29 @@ class AgentStudioTest(unittest.TestCase):
     def test_bootstrap_and_plan(self):
         b = json.loads(self._get("/api/agent/bootstrap"))
         self.assertTrue(b["ok"])
+        self.assertEqual(b["version"], "0.3.0")
+        self.assertTrue(b["capabilities"]["real_backend"])
         self.assertEqual(b["models"][0]["alias"], "m1")
+        self.assertTrue(b["models"][0]["path"])
         p = self._post("/api/agent/plan", {"text": "用 m1 在 dev 上做三态评测", "planner": "rule",
                                            "model_id": "m1", "dataset": "dev"})
         self.assertTrue(p["ok"])
         self.assertEqual(p["plan"]["task"], "relation_eval")
         self.assertTrue(p["plan"]["steps"])
         self.assertEqual(p["plan"]["planner"]["kind"], "rule")
+
+    def test_plan_approval_requires_structured_steps(self):
+        r = self._post("/api/agent/run", {"plan": {"task": "relation_eval", "steps": []}})
+        self.assertFalse(r["ok"])
+        self.assertIn("steps", r["error"])
+
+    def test_plan_data_quality_uses_selected_dataset(self):
+        p = self._post("/api/agent/plan", {"text": "检查数据质量", "planner": "rule",
+                                           "dataset": "dev", "task": "data_quality"})
+        self.assertTrue(p["ok"], p)
+        self.assertEqual(p["plan"]["task"], "data_quality")
+        self.assertEqual(p["plan"]["steps"][0]["tool"], "inspect_dataset")
+        self.assertTrue(p["plan"]["dataset"].endswith("d.jsonl"))
 
     def test_history_endpoint(self):
         h = json.loads(self._get("/api/agent/history"))

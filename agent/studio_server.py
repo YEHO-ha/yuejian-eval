@@ -23,7 +23,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from agent.config import dataset_aliases, load_config, model_aliases
 from agent.contracts import AgentError
 from agent.orchestrator import load_state, request_control, run_pipeline
-from agent.planner import plan_task, planner_status
+from agent.planner import plan_task, planner_status, validate_plan
 
 _JOBS = {}
 _LOCK = threading.Lock()
@@ -59,11 +59,16 @@ def _bootstrap():
     models = []
     for alias, entry in sorted((cfg.get("models") or {}).items()):
         models.append({"alias": alias, "task": entry.get("task"), "family": entry.get("family"),
+                       "path": entry.get("path"), "labels": entry.get("labels"),
+                       "max_length": entry.get("max_length"),
                        "authorized": bool((entry.get("authorization") or {}).get("approved"))})
     datasets = [{"alias": k, "path": v} for k, v in sorted(dataset_aliases(cfg).items())]
     return {"ok": True, "models": models, "datasets": datasets,
             "planner": planner_status("auto", cfg), "runs_root": cfg.get("runs_root"),
-            "version": "0.2.0", "bind": "127.0.0.1"}
+            "version": "0.3.0", "bind": "127.0.0.1",
+            "capabilities": {"real_backend": True, "plan_confirmation": True,
+                             "live_progress": True, "resume": True,
+                             "report_export": ["md", "json"]}}
 
 
 def _resolve_dataset(alias_or_path):
@@ -78,14 +83,23 @@ def _plan(body):
     if not text:
         raise AgentError("请输入自然语言任务")
     planner = body.get("planner") or "auto"
-    plan = plan_task(text, planner=planner)
+    plan_text = text
+    if body.get("dataset") and (body.get("task") == "data_quality"
+                                or "数据质量" in text or "质量检查" in text
+                                or "data quality" in text.lower()):
+        # The rule parser requires a dataset in the request itself for data-quality tasks.
+        plan_text = text + " 数据集=" + str(body["dataset"])
+    plan = plan_task(plan_text, planner=planner)
     if body.get("model_id"):
         plan["model_id"] = body["model_id"]
         plan.pop("model_path", None)
     if body.get("dataset"):
         plan["dataset"] = _resolve_dataset(body["dataset"])
-    if body.get("task") and body["task"] in ("relation_eval", "span_eval"):
+    if body.get("task") and body["task"] in ("relation_eval", "span_eval", "data_quality"):
         plan["task"] = body["task"]
+    for field in ("max_length", "device", "labels"):
+        if body.get(field) is not None:
+            plan[field] = body[field]
     plan["ui_selection"] = {"model_id": body.get("model_id"), "dataset": body.get("dataset")}
     return plan
 
@@ -130,8 +144,12 @@ def _job_view(job_id):
         candidate = os.path.join(os.path.abspath(cfg["runs_root"]), _safe_name(job_id))
         state_path = os.path.join(candidate, "pipeline_state.json")
         if os.path.isfile(state_path):
+            try:
+                historical_status = load_state(state_path).get("status") or "unknown"
+            except (OSError, ValueError):
+                historical_status = "unknown"
             job = {"id": job_id, "run_dir": candidate, "state_path": state_path,
-                   "status": "completed", "error": None, "created": ""}
+                   "status": historical_status, "error": None, "created": ""}
         else:
             raise AgentError("job not found")
     state = None
@@ -168,6 +186,7 @@ def _start_run(body):
     plan = body.get("plan") or body.get("spec")
     if not isinstance(plan, dict):
         raise AgentError("plan/spec missing")
+    plan = validate_plan(plan, cfg)
     run_dir = _new_run_dir(cfg, body.get("run_name") or "")
     job_id = hashlib.sha256((run_dir + str(time.time_ns())).encode()).hexdigest()[:12]
     state_path = os.path.join(run_dir, "pipeline_state.json")
@@ -236,7 +255,10 @@ def _result(job_id):
             acceptance = {}
     span = _span_rows(state)
     return {"ok": True, "state": state, "run": run, "report": report,
-            "diagnosis": diagnosis, "acceptance": acceptance, "span": span}
+            "diagnosis": diagnosis, "acceptance": acceptance, "span": span,
+            "errors": (diagnosis.get("errors") or [])[:50],
+            "failure": {"status": state.get("status"), "error": state.get("error")}
+            if state.get("status") in ("failed", "cancelled", "budget_exhausted", "paused") else None}
 
 
 def _span_rows(state):
