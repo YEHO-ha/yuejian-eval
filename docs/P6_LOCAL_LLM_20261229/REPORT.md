@@ -150,6 +150,7 @@ bash scripts/start_local_llm.sh \
 - 真实推理日志：[evidence/qwen35_4b_server_log.jsonl](evidence/qwen35_4b_server_log.jsonl)、[evidence/qwen3_8b_server_log.jsonl](evidence/qwen3_8b_server_log.jsonl)
 - 运行统计：[evidence/server_runtime_summary.json](evidence/server_runtime_summary.json)
 - Agent 规划/执行结果：[evidence/bench_4b_plan.json](evidence/bench_4b_plan.json)、[evidence/bench_8b_plan.json](evidence/bench_8b_plan.json)、[evidence/bench_4b_exec.json](evidence/bench_4b_exec.json)、[evidence/bench_8b_exec.json](evidence/bench_8b_exec.json)、[evidence/bench_4b_exec_comparefix.json](evidence/bench_4b_exec_comparefix.json)、[evidence/bench_8b_exec_comparefix.json](evidence/bench_8b_exec_comparefix.json)
+- 模型选择摘要：[model_selection_summary.json](model_selection_summary.json)
 - UI 截图：[studio_planner_ui.png](studio_planner_ui.png)
 
 ### 6.2 回滚计划
