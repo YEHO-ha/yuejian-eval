@@ -1,0 +1,12 @@
+{
+  "rc": 0,
+  "n_samples": 12,
+  "gpu": "3",
+  "memory_used_mib": {
+    "min": 0,
+    "max": 1363,
+    "samples": 14
+  },
+  "note": "sampled once per second during one real g25 smoke12 evaluation; includes model load and inference; A10 total 23028 MiB",
+  "success": true
+}

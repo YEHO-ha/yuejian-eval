@@ -34,8 +34,11 @@
     "note": "max_attempts=1；失败保留失败，不重试冒充恢复"
   },
   "vram": {
-    "measured": false,
-    "reason": "未加 VRAM 采样instrumentation；没有实测值，不填猜测"
+    "measured": true,
+    "source": "P8_02_VRAM.json",
+    "gpu": "A10 23028 MiB",
+    "max_memory_used_mib": 1363,
+    "note": "real g25 smoke12 eval on cuda:3, sampled 1/s during model load+inference"
   },
   "details": [
     {
