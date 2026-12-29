@@ -7,7 +7,7 @@
 | 任务 | 交付 | 证据 |
 |---|---|---|
 | P8-01 P7 指标修复 | 原 P7 文件只读复制并 SHA256 固化；完整计划正确率纳入 JSON 合法性；澄清/拒绝/异常失败分开 | `P8_01_P7_REPAIR.json/md`、`P8_CANONICAL_METRICS.json`、`test_agent_p8_repair.py` |
-| P8-02 LLM 价值检验 | 独立 100 条挑战集（10 类、30 条执行任务）；规划结果与真实执行结果分开记录 | `P8_CHALLENGE_100.json`、`P8_CHALLENGE_RESULT_*.json`、`test_agent_p8_challenge.py` |
+| P8-02 LLM 价值检验 | 独立 100 条挑战集（10 类、30 条执行任务）；规划结果与真实执行结果分开记录；30 条真实尝试 20 完成 | `P8_CHALLENGE_100.json`、`P8_CHALLENGE_RESULT_*.json`、`P8_02_EXECUTIONS_30.json`、`P8_02_EXECUTION_SUMMARY.json`、`test_agent_p8_challenge.py` |
 | P8-03 混合智能规划 | `auto/rule/local_llm/compatible_api` 四模式；简单任务规则、复杂任务 LLM；prompt 缓存；冷/热延迟基准 | `agent/planner.py`、`agent/prompt_builder.py`、`P8_PLAN_MODE_BENCH_*.json` |
 | P8-04 数据与工具兼容性 | 字段映射、任务类型、标签空间、证据/跨度能力描述；执行前不兼容闸门；不静默改金标 | `agent/dataset_profile.py`、`agent/compatibility.py`、`test_agent_dataset_profile.py` |
 | P8-05 科研诊断 | 跨语言差异、证据充分性、配对净修复/退化、错误聚类、污染审计；缺数据 BLOCKED | `agent/research_diagnose.py`、`test_agent_p8_diagnostics.py` |

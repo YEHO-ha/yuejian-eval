@@ -24,7 +24,7 @@ yuejian-studio --port 8877
 
 ## 五项验收流程
 
-详见 `P8_ACCEPTANCE_MATRIX.json`。真实执行证据保存在 `P8_CHALLENGE_RESULT_*_EXEC.json` 和 `agent050_p8/runs`；未完成/无参与者项目显式标 `BLOCKED`，不伪造。
+详见 `P8_ACCEPTANCE_MATRIX.json`。真实执行证据保存在 `P8_02_EXECUTIONS_30.json`、`P8_02_EXECUTION_SUMMARY.json`、`P8_08_SPAN_ACCEPTANCE.json`、`P8_08_COMPARE_ACTUAL.json`、`P8_07_MEMORY_SEARCH.json` 和 `agent050_p8/runs`；未完成/无参与者项目显式标 `BLOCKED`，不伪造。
 
 ## 回滚
 
