@@ -1,0 +1,55 @@
+{
+  "selected_primary": "Qwen3.5-4B-4bit",
+  "selection_basis": "real 50-task planning + real 21-task execution; not parameter count",
+  "comparison": {
+    "Rule": {
+      "role": "offline fallback only; not an LLM",
+      "json_valid_rate": 1.0,
+      "tool_selection_accuracy": 0.975,
+      "plan_success_rate": 1.0,
+      "real_execution_after_compare_fix": "21/21"
+    },
+    "Qwen3.5-4B-4bit": {
+      "role": "primary",
+      "json_valid_rate": 1.0,
+      "tool_selection_accuracy": 1.0,
+      "tool_order_accuracy": 1.0,
+      "parameter_accuracy": 1.0,
+      "dependency_accuracy": 1.0,
+      "plan_success_rate": 1.0,
+      "replan_success_rate": 1.0,
+      "security_intercept_rate": 1.0,
+      "load_seconds": 6.641,
+      "load_peak_gpu_gib": 3.163,
+      "planning_latency_avg_s": 38.942,
+      "real_execution_after_compare_fix": "21/21",
+      "avg_execution_latency_s": 16.8
+    },
+    "Qwen3-8B-4bit-old-generation": {
+      "role": "alternate (NOT Qwen3.5-9B)",
+      "json_valid_rate": 1.0,
+      "tool_selection_accuracy": 0.925,
+      "tool_order_accuracy": 0.925,
+      "parameter_accuracy": 1.0,
+      "dependency_accuracy": 1.0,
+      "plan_success_rate": 1.0,
+      "replan_success_rate": 1.0,
+      "security_intercept_rate": 1.0,
+      "load_seconds": 10.248,
+      "load_peak_gpu_gib": 6.174,
+      "planning_latency_avg_s": 23.205,
+      "real_execution_after_compare_fix": "21/21",
+      "avg_execution_latency_s": 23.53
+    }
+  },
+  "unavailable": {
+    "Qwen3.5-9B": "not present locally; ~18G bf16 download needed",
+    "Qwen3.5-27B": "not present locally; ~54G bf16; 4-bit ~15-17G exceeds 8GB soft quota",
+    "Qwen3.5-35B-A3B": "not present locally; ~70G bf16; multi-GPU/VRAM authorization needed"
+  },
+  "execution_note": "Initial real execution was 19/21 for both LLM planners; both failures were compare tasks missing top-level dataset. Fixed planner normalization/prompt and reran B01/B03: 2/2 -> final 21/21. No failed sample removed.",
+  "frozen_engine_unchanged": true,
+  "training_started": false,
+  "external_data_upload": false,
+  "new_paid_resources": false
+}
