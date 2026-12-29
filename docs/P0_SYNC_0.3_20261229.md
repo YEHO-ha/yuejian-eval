@@ -4,7 +4,7 @@
 
 - 仓库：`YEHO-ha/yuejian-eval`（私有）
 - 分支：`feature/evaluation-agent-0.3.0`
-- HEAD：`b1f7e10d3c8218e3ecd783f08ac5b0a022fd1896`
+- HEAD：以远端分支最新提交为准（本记录写入时 `3c4f0d2`）
 - 基础 P5：`4c440f5`
 - 提交：
   - P1 `f516836` LLM planner transport（真实后端 BLOCKED 时明确标注，不拿 mock 冒充）
@@ -19,7 +19,7 @@
 
 - 仓库：`YEHO-ha/yuejian-v7-archive`（私有）
 - 分支：`codex/agent-0.3.0-sync-20261229`
-- HEAD：`eb77a4f3be1278d772dd836faf0d7d02f6eb07e3`（同步包提交；源码 HEAD 见上）
+- HEAD：以远端分支最新提交为准（本记录写入时 `eb77a4f`）
 - 包目录：`deepseek_build_v81/AGENT_0.3.0_20261229/`
 - 内容：
   - `SOURCE/agent`：P1–P5 源码（30 个文件，含 generic_eval/research_diagnose/safety/studio）
