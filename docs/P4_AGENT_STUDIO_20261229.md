@@ -40,7 +40,10 @@
   `20261229-025401-fe5e3bc2`，`/bootstrap → /plan → /run → /job → /result` 全链路 completed，
   acceptance true；证据 `P4_STUDIO_API_SMOKE_20261229.json`、`P4_STUDIO_API_SMOKE_PIPELINE.json`、
   `P4_STUDIO_API_SMOKE_ACCEPTANCE.json`、`P4_STUDIO_API_SMOKE_REPORT.md`。
-- 0.3 仅改 Studio 服务/UI/测试，未改冻结 engine SHA；0.2 真实 smoke 仍作为执行链证据，0.3 行为由新增单测验证。
+- **0.3 真实 HTTP smoke**：在正式 RC7-R2.1.1 引擎上运行 job `2cd72d0d5b55`，真实
+  `bootstrap → plan → run → job → result` 全通，state completed、acceptance true、report_len 2131；
+  证据在 `P5_EVIDENCE_20261229/agent030_live/studio_api_smoke/`。这补上了 P4 早期只有 0.2
+  HTTP smoke、0.3 仅单测的缺口；0.3 UI 交互仍不改变冻结 engine。
 
 ## 5. 边界
 

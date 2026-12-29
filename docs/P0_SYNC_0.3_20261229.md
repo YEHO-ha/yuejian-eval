@@ -26,7 +26,7 @@
   - `TESTS`：18 个 `test_agent_*.py`
   - `DOCS`：P0–P5 记录与证据副本
   - `EVIDENCE`：P3 原始诊断 JSON、P4 smoke、FREEZE、ROLLBACK 记录
-  - `CANDIDATES`：0.1/0.2 回滚候选、P5 generic 候选（无权重）
+  - `CANDIDATES`：0.1/0.2 回滚候选、0.3 候选、P5 generic 候选（无权重）
   - `LOGS/AGENT_0.3_FULL_TEST_20261229.log`
   - `SHA256SUMS.txt`
 - 校验：`git ls-remote --heads origin codex/agent-0.3.0-sync-20261229` 返回上述 HEAD；
