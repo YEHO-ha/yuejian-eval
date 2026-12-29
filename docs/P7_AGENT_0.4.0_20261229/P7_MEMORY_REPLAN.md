@@ -1,0 +1,39 @@
+# P7+ 实验记忆与有界重规划
+
+本次补齐目标中“实验记忆、自动重新规划、结果可视化、科研改进建议”的闭环。
+
+## 实验记忆
+
+`agent/experiment_memory.py`：
+
+- 从真实 `pipeline_state.json`、`run.json`、`diagnosis.json` 生成只读索引；
+- 追加写入 `<runs_root>/_memory/experiments.jsonl`，同一 `pipeline_id + status + finished_at` 幂等；
+- 不合成指标；`summarize_records()` 只对真实存在的数值求均值并记录 `n_with_metric`；
+- 记录 run_id/task/model/dataset/status/metrics/diagnosis/failed_steps/next/artifacts/engine_sha；
+- `to_markdown()` 与独立 HTML `write_dashboard()` 用于结果可视化。
+
+CLI：
+
+```bash
+python -m agent.cli memory list --model g25 --limit 20
+python -m agent.cli memory summary --group-by model_id
+python -m agent.cli memory dashboard --out memory.html
+```
+
+## 有界重规划
+
+`agent/replanner.py: replan_after_failure()`：
+
+| failure class | 决策 | 允许动作 |
+|---|---|---|
+| security_violation / permission_denied / contract_invalid | stop | 不重规划、不扩权 |
+| missing_parameter / invalid_path / dataset_invalid / model_missing | repair_inputs | inspect_model / inspect_dataset / ask_user |
+| timeout / resource_exhausted / transient | retry_same_plan_once | 同计划有界重试一次 |
+| process_failed | inspect_and_retry_once | 先读 artifacts，再同计划有界重试 |
+| unknown | stop_and_inspect | 保留现场 |
+
+`run_pipeline` 在失败/预算耗尽时写入 `state["next"]`；重规划只给建议，执行仍需确认，不扩权限、不改原始数据/金标/评测口径、不无限循环。
+
+## 与运行闭环的接线
+
+`run_pipeline` 外层包装在每次真实运行结束后调用 `record_experiment()`；记忆写失败只记 `memory_error`，不会把已完成评测伪装成失败，也不会把失败伪装成成功。

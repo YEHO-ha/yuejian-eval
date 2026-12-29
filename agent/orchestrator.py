@@ -17,9 +17,10 @@ from .config import load_config
 from .contracts import AgentError
 from .diagnose import diagnose_relation_report, diagnose_span_predictions
 from .executor import execute, preflight
+from .experiment_memory import record_experiment
 from .failure import classify_failure
 from .report import write_report
-from .replanner import propose_next
+from .replanner import propose_next, replan_after_failure
 
 STATE_FILE = "pipeline_state.json"
 
@@ -125,6 +126,32 @@ def _diagnose(run_record, spec):
 
 def run_pipeline(spec, run_dir, confirm=False, config_path=None, max_attempts=2, max_steps=20,
                  resume=False):
+    """Run the pipeline and record one append-only experiment memory entry.
+
+    Memory is a side index over real artifacts.  A memory write failure must not
+    turn a completed evaluation into a failed one; it is surfaced as
+    ``memory_error`` on the state instead.
+    """
+    cfg = load_config(config_path)
+    state = _run_pipeline_impl(spec, run_dir, confirm=confirm, config_path=config_path,
+                               max_attempts=max_attempts, max_steps=max_steps, resume=resume)
+    if state.get("status") in ("failed", "budget_exhausted") and not state.get("next"):
+        failed = next((s for s in (state.get("steps") or [])
+                       if s.get("status") == "failed"), {})
+        state["next"] = replan_after_failure(state, failed.get("failure"))
+        try:
+            _write(os.path.join(state["run_dir"], STATE_FILE), state)
+        except OSError:
+            pass
+    try:
+        record_experiment(state, run_dir=state.get("run_dir") or run_dir, config=cfg)
+    except Exception as exc:
+        state["memory_error"] = "%s: %s" % (type(exc).__name__, exc)
+    return state
+
+
+def _run_pipeline_impl(spec, run_dir, confirm=False, config_path=None, max_attempts=2, max_steps=20,
+                       resume=False):
     """Run the relation/span closed loop and persist state after every step.
 
     A non-empty existing run directory is refused unless ``resume=True`` and it

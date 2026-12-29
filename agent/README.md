@@ -53,6 +53,11 @@ python -m agent.cli workbench <runs_root>/g25_240 <runs_root>/g330_240 \
 python -m agent.cli dashboard <runs_root>/g25_240 <runs_root>/g330_240 \
   --out <runs_root>/WORKBENCH.html
 
+# 实验记忆：每次真实 pipeline 结束自动追加到 <runs_root>/_memory/experiments.jsonl
+python -m agent.cli memory list --model g25 --limit 20
+python -m agent.cli memory summary --group-by model_id
+python -m agent.cli memory dashboard --out <runs_root>/MEMORY.html
+
 # 验收 run 产物与来源：读取真实预测文件，检查 SHA、样本 ID、覆盖率、失败分母和指标
 python -m agent.cli acceptance <runs_root>/g25_240 <runs_root>/g330_240 \
   --out <runs_root>/ACCEPTANCE.json

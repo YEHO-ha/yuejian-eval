@@ -8,10 +8,13 @@ import os
 import sys
 
 from .contracts import AgentError
+from .config import load_config
 from .acceptance import write_acceptance
 from .dashboard import write_dashboard
 from .diagnose import diagnose_relation_report, diagnose_span_predictions, compare_reports
 from .executor import execute, plan_run
+from .experiment_memory import (load_records, memory_path, query_records,
+                                summarize_records, write_dashboard as write_memory_dashboard)
 from .generic_eval import run_task as run_generic_task
 from .research_diagnose import (compare_models, error_by_category, false_alarm_audit,
                                 false_alarm_miss_audit, fpr_operating_points, load_jsonl,
@@ -54,6 +57,22 @@ def main(argv=None):
 
     p = sub.add_parser("planner", help="show planner backend status (LLM is not claimed unless verified)")
     p.add_argument("--planner", choices=("auto", "rule", "llm"), default="auto")
+
+    p = sub.add_parser("memory", help="append-only experiment memory over real run artifacts")
+    ms = p.add_subparsers(dest="memory_cmd", required=True)
+    ml = ms.add_parser("list", help="list records")
+    ml.add_argument("--task")
+    ml.add_argument("--model")
+    ml.add_argument("--dataset")
+    ml.add_argument("--status")
+    ml.add_argument("--limit", type=int, default=50)
+    ml.add_argument("--out")
+    msum = ms.add_parser("summary", help="aggregate real metrics by a field")
+    msum.add_argument("--group-by", default="model_id")
+    msum.add_argument("--out")
+    md = ms.add_parser("dashboard", help="write a standalone HTML memory dashboard")
+    md.add_argument("--out", required=True)
+    md.add_argument("--title", default="Evaluation Agent Experiment Memory")
 
     p = sub.add_parser("plan-multi", help="plan multiple configured models over one dataset")
     p.add_argument("text")
@@ -155,6 +174,20 @@ def main(argv=None):
             return 0
         if a.cmd == "planner":
             _dump(planner_status(a.planner))
+            return 0
+        if a.cmd == "memory":
+            cfg = load_config()
+            records = load_records(memory_path(cfg.get("runs_root")))
+            if a.memory_cmd == "list":
+                rows = query_records(records, task=a.task, model=a.model, dataset=a.dataset,
+                                     status=a.status, limit=a.limit)
+                _dump({"memory": memory_path(cfg.get("runs_root")), "n": len(rows), "records": rows}, a.out)
+            elif a.memory_cmd == "summary":
+                _dump({"n": len(records), "group_by": a.group_by,
+                       "groups": summarize_records(records, group_by=a.group_by)}, a.out)
+            else:
+                out = write_memory_dashboard(records, a.out, title=a.title)
+                print(json.dumps({"dashboard": out, "n": len(records)}, ensure_ascii=False, indent=2))
             return 0
         if a.cmd == "plan-multi":
             plan = plan_multi_models(a.text, a.models.split(","), a.dataset, a.task)

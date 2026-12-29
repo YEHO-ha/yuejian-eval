@@ -22,6 +22,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from agent.config import dataset_aliases, load_config, model_aliases
 from agent.contracts import AgentError
+from agent.experiment_memory import load_records, memory_path, summarize_records
 from agent.orchestrator import load_state, request_control, run_pipeline
 from agent.planner import plan_task, planner_status, validate_plan
 
@@ -70,6 +71,7 @@ def _bootstrap():
             "version": "0.4.0", "bind": "127.0.0.1",
             "capabilities": {"real_backend": True, "plan_confirmation": True,
                              "live_progress": True, "resume": True,
+                             "experiment_memory": True, "memory_api": "/api/agent/memory",
                              "report_export": ["md", "json"]}}
 
 
@@ -135,6 +137,14 @@ def _history():
                                                                  "clean_false_alarm_rate", "n_rows") if k in metrics},
                         "steps": len(state.get("steps") or [])})
     return {"ok": True, "runs": out}
+
+
+def _memory():
+    cfg = load_config()
+    records = load_records(memory_path(cfg.get("runs_root")))
+    return {"ok": True, "memory": memory_path(cfg.get("runs_root")),
+            "n": len(records), "records": records[-100:],
+            "summary": summarize_records(records, group_by="model_id")}
 
 
 def _job_view(job_id):
@@ -340,6 +350,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(200, {"ok": True, "planner": planner_status(mode, load_config())})
         elif path == "/api/agent/history":
             self._json(200, _history())
+        elif path == "/api/agent/memory":
+            self._json(200, _memory())
         elif path == "/api/agent/job":
             self._json(200, _job_view(q.get("id")))
         elif path == "/api/agent/result":
