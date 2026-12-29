@@ -24,6 +24,7 @@ from .model_registry import list_models
 from .orchestrator import load_state, request_control, run_pipeline
 from .planner import plan_multi_models, plan_task, planner_status, replan
 from .report import write_report
+from .research_advice import suggestions_for_records, to_markdown as advice_markdown
 from .replanner import propose_next
 from .task_parser import parse_task
 from .trial import load_packet, score_responses, write_score
@@ -73,6 +74,9 @@ def main(argv=None):
     md = ms.add_parser("dashboard", help="write a standalone HTML memory dashboard")
     md.add_argument("--out", required=True)
     md.add_argument("--title", default="Evaluation Agent Experiment Memory")
+    ma = ms.add_parser("advice", help="deterministic research suggestions from real records")
+    ma.add_argument("--model")
+    ma.add_argument("--out")
 
     p = sub.add_parser("plan-multi", help="plan multiple configured models over one dataset")
     p.add_argument("text")
@@ -185,6 +189,14 @@ def main(argv=None):
             elif a.memory_cmd == "summary":
                 _dump({"n": len(records), "group_by": a.group_by,
                        "groups": summarize_records(records, group_by=a.group_by)}, a.out)
+            elif a.memory_cmd == "advice":
+                report = suggestions_for_records(records, model_id=a.model)
+                if a.out:
+                    with open(a.out, "w", encoding="utf-8", newline="\n") as fh:
+                        fh.write(advice_markdown(report))
+                    print(json.dumps({"advice": a.out, "model": a.model}, ensure_ascii=False, indent=2))
+                else:
+                    _dump(report)
             else:
                 out = write_memory_dashboard(records, a.out, title=a.title)
                 print(json.dumps({"dashboard": out, "n": len(records)}, ensure_ascii=False, indent=2))

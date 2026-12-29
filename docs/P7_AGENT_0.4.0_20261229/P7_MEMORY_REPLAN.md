@@ -17,8 +17,20 @@ CLI：
 ```bash
 python -m agent.cli memory list --model g25 --limit 20
 python -m agent.cli memory summary --group-by model_id
+python -m agent.cli memory advice --model g25
 python -m agent.cli memory dashboard --out memory.html
 ```
+
+## 科研改进建议
+
+`agent/research_advice.py`：只从真实记录中给出下一步建议，不是因果结论。
+
+- 失败记录先 `inspect_failure`，不建议训练；
+- macro_f1 <0.8 先 `error_slice_review`，不把低分直接当数据有害；
+- supports 错误高先 `supports_error_slice`；
+- 干净样本误报高先查阈值/边界；
+- 没有真实指标先重跑验收，不据此写结论；
+- 单条记录只建议复现，不输出普适规律。
 
 ## 有界重规划
 

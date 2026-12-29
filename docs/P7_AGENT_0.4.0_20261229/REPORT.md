@@ -73,7 +73,7 @@ Agent 版本：`0.4.0`（研究包 `yuejian-eval` 版本保持 `0.6.0rc1`，冻�
 
 ## 6. 测试与回滚
 
-- 本地完整单测：**1258 tests OK（skipped=1）**（P7 前 1239；P7 新增 13 条 + 实验记忆新增 6 条）。
+- 本地完整单测：**1262 tests OK（skipped=1）**（P7 前 1239；P7 新增 13 条 + 实验记忆 6 条 + 科研建议 4 条）。
 - 冻结引擎 SHA 未变化：`yuejian_eval.py 175c88a9...`、`backends.py 9608ff67...`、`span_backend.py 70ddf787...`。
 - 回滚基线保留：Agent 0.3.0rc1、RC7-R2.1.1 wheel、RC6。
 - 六数保持 `40000/40000/14154/5600/3750/EN1·粤0`；粤语三态正式合格=0；R09=BLOCKED。
