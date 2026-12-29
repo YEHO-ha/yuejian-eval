@@ -1,0 +1,64 @@
+{
+  "snapshot_time": "2026-12-29T18:29:27+08:00",
+  "server": "yehaochuan@120.77.235.23:6000",
+  "gpu": {
+    "count": 6,
+    "model": "NVIDIA A10",
+    "memory_total_mib_each": 23028,
+    "memory_free_mib_each_at_snapshot": 22503,
+    "gpu_utilization_at_snapshot_percent": 0,
+    "compute_processes_at_snapshot": [],
+    "driver": "550.163.01",
+    "cuda_version": "12.4"
+  },
+  "cpu_memory": {"nproc": 192, "mem_total_gib": 160, "mem_available_gib": 86},
+  "disk": {"/": {"size": "50G", "avail": "4.9G", "use": "91%"}, "/data": {"size": "408T", "avail": "359T", "use": "13%"}},
+  "cuda_runtime": {
+    "system_python": "3.10.12",
+    "system_torch": "2.4.0a0+07cecf4168.nv24.05",
+    "compatible_runtime": "/data/audio/yehaochuan/TTS-TraceBench/envs/torch260",
+    "compatible_torch": "2.6.0+cu124",
+    "compatible_transformers": "/data/audio/yehaochuan/benchlibs_tf55 (5.5.0)",
+    "quantization": "bitsandbytes 0.51.0 and accelerate 1.15.0 installed to /tmp/yj_soft/qwen_quant/site (workspace-local target, not global)"
+  },
+  "model_assets": {
+    "Qwen3.5-4B": {
+      "path": "/data/audio/yehaochuan/TTS-TraceBench/pretrained/Qwen3.5-4B",
+      "bytes": "8.8G",
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "available": true,
+      "tested_modes": ["bf16", "4bit"],
+      "4bit_load_seconds": 6.641,
+      "4bit_peak_gpu_gib": 3.163
+    },
+    "Qwen3-8B (not Qwen3.5-9B)": {
+      "path": "/data/audio/yehaochuan/TTS-TraceBench/pretrained/fact_synthetic/Qwen3-8B",
+      "bytes": "16G",
+      "architecture": "Qwen3ForCausalLM",
+      "available": true,
+      "note": "older generation; not the requested Qwen3.5-9B",
+      "tested_modes": ["4bit"],
+      "4bit_load_seconds": 10.248,
+      "4bit_peak_gpu_gib": 6.174
+    },
+    "Qwen3.5-9B": {"available": false, "reason": "not present in local model assets"},
+    "Qwen3.5-27B": {"available": false, "reason": "not present in local model assets"},
+    "Qwen3.5-35B-A3B": {"available": false, "reason": "not present in local model assets"}
+  },
+  "additional_available_models": [
+    "Qwen3Guard-Gen-4B", "Qwen3Guard-Gen-8B", "Qwen3-Embedding-0.6B", "Qwen3-Reranker-0.6B",
+    "lettucedect-v2-mmbert-base", "lettucedect-v2-qwen-2b", "CantoneseLLM specialists"
+  ],
+  "resource_requirements_for_missing_candidates": {
+    "Qwen3.5-9B": {"download_bf16_gib": "~18", "4bit_weights_gib": "~5-6", "single_a10": "4bit likely fits; need download authorization"},
+    "Qwen3.5-27B": {"download_bf16_gib": "~54", "4bit_weights_gib": "~15-17", "single_a10": "bf16 does not fit; 4bit may fit 23GB but exceeds an 8GB soft quota; prefer 2 GPUs or explicit memory authorization"},
+    "Qwen3.5-35B-A3B": {"download_bf16_gib": "~70", "4bit_weights_gib": "~20-25", "single_a10": "4bit tight/does not fit with runtime; 2xA10 sharded or higher-memory GPU required; download + multi-GPU authorization needed"}
+  },
+  "permissions": {
+    "no_new_paid_resources": true,
+    "no_training": true,
+    "no_external_data_transfer": true,
+    "no_global_env_change": true,
+    "frozen_engine_unchanged_required": true
+  }
+}

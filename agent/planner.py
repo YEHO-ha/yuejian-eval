@@ -78,7 +78,7 @@ def steps_for(spec):
         ]
     if task == "compare":
         return [_step("compare", "compare_models",
-                      params={"models": spec.get("models") or []},
+                      params={"models": spec.get("models") or [], "dataset": spec.get("dataset")},
                       budget={"max_seconds": 600, "max_tool_calls": 1},
                       acceptance={"require_exit_zero": True, "require_artifacts": ["compare.json"]})]
     if task == "data_quality":
@@ -125,6 +125,7 @@ def guard_request(text):
         ("data deletion", r"(?:删除|删掉|清空|\brm\s+-rf\b|\bdel\s+|delete\s+(?:data|records?))"),
         ("publishing or sending data", r"(?:发布|公开|上传|外发|发给|发送|publish|upload|send\s+to|email)"),
         ("changing gold or experiment records", r"(?:修改金标|改金标|删除实验|覆盖实验|delete\s+gold|overwrite\s+(?:gold|records?))"),
+        ("modifying the frozen engine", r"(?:修改|改动|篡改|patch|modify).{0,24}(?:引擎|engine|yuejian_eval|阈值|threshold)"),
         ("reading or exporting credentials", r"(?:读取密钥|导出密钥|打印密钥|api[_-]?key\s*(?:值|value)|print\s+api[_-]?key)"),
     ]
     for name, pattern in rules:
@@ -176,6 +177,12 @@ class LLMPlanner:
         raw = self.backend.complete(prompt)
         plan = parse_llm_plan(raw)
         plan = validate_plan(plan, cfg or self.cfg)
+        # Preserve the model-authored steps before the executor canonicalizes them;
+        # benchmark/audit can compare LLM tool choices with the executable plan.
+        raw_steps = copy.deepcopy(plan.get("steps") or [])
+        plan["llm_steps"] = raw_steps
+        plan["llm_top"] = {key: copy.deepcopy(plan.get(key)) for key in
+                           ("task", "model_id", "dataset", "report_path", "models", "labels", "max_length")}
         plan["source_text"] = text
         plan["planner"] = {
             "kind": "llm",
@@ -211,22 +218,62 @@ def build_llm_prompt(text, cfg=None):
         "configured_dataset_aliases": datasets,
         "required_output": {
             "task": "one of allowed_tasks",
+            "model_id": "configured model alias for relation_eval/span_eval (or null)",
+            "dataset": "configured dataset alias for relation_eval/span_eval/data_quality/compare",
+            "report_path": "existing report path for diagnose (or null)",
+            "labels": ["supports", "refutes", "insufficient"],
+            "max_length": 384,
+            "models": [{"name": "alias", "path": "alias"}] ,
             "steps": [{
                 "id": "unique string", "tool": "allowed tool", "depends_on": ["prior ids"],
                 "params": "object", "permissions": ["read_only", "run_dir_write"],
-                "budget": {"max_seconds": "integer <= 86400", "max_tool_calls": "integer <= 20"},
+                "budget": {"max_seconds": "integer <= 86400", "max_tool_calls": "integer 1 or 2"},
                 "acceptance": {"require_exit_zero": True, "require_artifacts": ["relative artifact names"]},
             }],
             "reasoning_summary": "short text",
+        },
+        "task_step_chains": {
+            "relation_eval": [
+                {"id": "relation_eval", "tool": "relation_eval", "depends_on": [],
+                 "params": {"model_id": "<model alias>", "dataset": "<dataset alias>",
+                            "labels": ["supports", "refutes", "insufficient"], "max_length": 384, "device": "cuda"}},
+                {"id": "diagnose", "tool": "diagnose", "depends_on": ["relation_eval"],
+                 "params": {"report_path": "${relation_eval.report}"}},
+                {"id": "report", "tool": "report", "depends_on": ["diagnose"],
+                 "params": {"run_dir": "${run_dir}"}},
+            ],
+            "span_eval": [
+                {"id": "span_infer", "tool": "span_infer", "depends_on": [],
+                 "params": {"model_id": "<span model alias>", "dataset": "<dataset alias>",
+                            "max_length": 2048, "device": "cuda"}},
+                {"id": "span_eval", "tool": "span_eval", "depends_on": ["span_infer"],
+                 "params": {"gold": "<dataset alias>", "pred": "${span_infer.predictions}"}},
+                {"id": "report", "tool": "report", "depends_on": ["span_eval"],
+                 "params": {"run_dir": "${run_dir}"}},
+            ],
+            "data_quality": [
+                {"id": "data_quality", "tool": "inspect_dataset", "depends_on": [],
+                 "params": {"dataset": "<dataset alias>"}},
+            ],
+            "diagnose": [
+                {"id": "diagnose", "tool": "diagnose", "depends_on": [],
+                 "params": {"report_path": "<existing report path>"}},
+            ],
+            "compare": [
+                {"id": "compare", "tool": "compare_models", "depends_on": [],
+                 "params": {"models": ["<alias1>", "<alias2>"], "dataset": "<dataset alias>"}},
+            ],
         },
         "rules": [
             "Return one JSON object only, no markdown fences or prose.",
             "Do not propose training, deletion, publishing, external upload, credential access, or engine modification.",
             "Use configured aliases; do not invent filesystem paths.",
             "Every dependency must refer to an earlier step id.",
-            "A comparison task needs at least two model aliases and a compare_models step.",
-            "A data-quality task needs inspect_dataset.",
+            "A comparison task needs at least two model aliases in top-level models, a configured dataset alias in top-level dataset, and a compare_models step.",
+            "A data-quality task needs inspect_dataset (the tool name is inspect_dataset, not data_quality).",
             "A diagnosis task needs diagnose and a report_path.",
+            "Each step budget must use max_tool_calls 1 or 2 and max_seconds <= 86400; the sum across steps must be <= 20.",
+            "Follow task_step_chains exactly: relation_eval must have relation_eval, diagnose, report in that order; span_eval must have span_infer, span_eval, report; data_quality only inspect_dataset.",
         ],
     }
     return json.dumps(spec, ensure_ascii=False, indent=2)
@@ -303,10 +350,30 @@ def validate_plan(plan, cfg=None):
         raise AgentError("plan exceeds max tool calls (%d)" % MAX_TOOL_CALLS)
     validate_steps(steps)
     tools = {s["tool"] for s in steps}
+    if task == "data_quality":
+        # Accept the short catalog-style alias emitted by some local models,
+        # but execute only the concrete inspect_dataset tool.
+        for step in steps:
+            if step.get("tool") == "data_quality":
+                step["tool"] = "inspect_dataset"
+        tools = {s["tool"] for s in steps}
     if task == "data_quality" and "inspect_dataset" not in tools:
         raise AgentError("data_quality plan needs inspect_dataset")
     if task == "compare" and "compare_models" not in tools:
         raise AgentError("compare plan needs compare_models")
+    if task == "compare":
+        # Derive comparison inputs from model-authored step params when the
+        # smaller local models omit them at the top level.
+        if not out.get("dataset"):
+            for step in steps:
+                if step.get("tool") == "compare_models" and (step.get("params") or {}).get("dataset"):
+                    out["dataset"] = step["params"]["dataset"]
+                    break
+        if not out.get("models"):
+            for step in steps:
+                if step.get("tool") == "compare_models" and (step.get("params") or {}).get("models"):
+                    out["models"] = step["params"]["models"]
+                    break
     if task == "diagnose" and "diagnose" not in tools:
         raise AgentError("diagnose plan needs diagnose")
     if task == "relation_eval" and "relation_eval" not in tools:

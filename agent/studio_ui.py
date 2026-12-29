@@ -33,7 +33,10 @@ mark.hl{padding:0 1px;border-radius:3px}.hl.gold{background:color-mix(in srgb,va
 </style></head><body>
 <header>
  <div><div class="brand">🐟 YueJian Agent Studio</div><div class="sub">自然语言 → 计划审批 → 真实评测 → 诊断报告 · 全本地 127.0.0.1</div></div>
- <div class="grow"></div><span id="plannerBadge" class="badge">planner</span>
+ <div class="grow"></div>
+ <select id="plannerSel" title="规划器模式"><option value="auto">自动（LLM优先，失败回退）</option><option value="llm">LLM（失败不伪造）</option><option value="rule">规则（离线）</option></select>
+ <button class="ghost" onclick="testPlanner()">测试规划器</button><span id="plannerTestMsg" class="badge warn">未测试</span>
+ <span id="plannerBadge" class="badge">planner</span>
  <button class="ghost" onclick="toggleTheme()" aria-label="切换深浅色">🌓 主题</button>
 </header>
 <main>
@@ -83,20 +86,23 @@ function toggleTheme(){const l=!document.body.classList.contains('light');docume
 (function(){try{var m=location.search.match(/[?&]theme=(light|dark)/);if(m){if(m[1]==='light')document.body.classList.add('light')}else if(localStorage.getItem('yj-agent-theme')==='light')document.body.classList.add('light')}catch(e){}})();
 async function api(url,opt){const r=await fetch(url,opt||{});return await r.json();}
 async function boot(){const b=await api('/api/agent/bootstrap');if(!b.ok){$('#msg').textContent=b.error||'配置未就绪';return;}
- ST.models=b.models||[];ST.datasets=b.datasets||[];
+ ST.models=b.models||[];ST.datasets=b.datasets||[];ST.planners=b.planners||{};
  $('#plannerBadge').textContent=(b.planner&&b.planner.kind==='llm'?'LLM':'规则回退')+' · '+((b.planner&&b.planner.status)||'unverified');
  $('#plannerBadge').className='badge '+(b.planner&&b.planner.kind==='llm'?'ok':'warn');
+ $('#plannerSel').addEventListener('change',()=>{const p=ST.planners[$('#plannerSel').value];if(p){$('#plannerBadge').textContent=(p.kind==='llm'?'LLM':'规则')+' · '+(p.status||'unverified');$('#plannerBadge').className='badge '+(p.kind==='llm'?'ok':'warn');}});
  $('#modelSel').innerHTML='<option value="">自动/按文本</option>'+ST.models.map(m=>`<option value="${esc(m.alias)}">${esc(m.alias)} · ${esc(m.task||'')}</option>`).join('');
  $('#datasetSel').innerHTML='<option value="">自动/按文本</option>'+ST.datasets.map(d=>`<option value="${esc(d.alias)}" title="${esc(d.path||'')}">${esc(d.alias)}</option>`).join('');
  $('#modelSel').addEventListener('change',showModelInfo);showModelInfo();loadHistory();}
 function showModelInfo(){const m=(ST.models||[]).find(x=>x.alias===$('#modelSel').value);if(!m){$('#modelInfo').textContent='使用文本自动解析模型；不会读取未配置路径。';return;}
  $('#modelInfo').innerHTML=`模型 <b>${esc(m.alias)}</b> · ${esc(m.task||'')} · ${esc(m.family||'')} · ${m.authorized?'<span style="color:var(--ok)">已授权</span>':'<span style="color:var(--warn)">未授权</span>'}<br><span class="muted">${esc(m.path||'')}</span>`;}
+async function testPlanner(){const mode=$('#plannerSel').value;const r=await api('/api/agent/planner-status?planner='+encodeURIComponent(mode));if(!r.ok){$('#plannerTestMsg').textContent=r.error||'失败';$('#plannerTestMsg').className='badge bad';return;}const p=r.planner||{};$('#plannerTestMsg').textContent=(p.kind||'?')+' · '+(p.status||'?')+' · '+(p.transport||'');$('#plannerTestMsg').className='badge '+(p.available?'ok':'warn');$('#plannerTestMsg').title=p.reason||'';}
 async function makePlan(){const text=$('#nl').value.trim();if(!text)return $('#msg').textContent='请先输入自然语言任务';
- $('#msg').textContent='规划中…';const r=await api('/api/agent/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,model_id:$('#modelSel').value,dataset:$('#datasetSel').value,task:$('#taskSel').value})});
+ $('#msg').textContent='规划中…';const r=await api('/api/agent/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,model_id:$('#modelSel').value,dataset:$('#datasetSel').value,task:$('#taskSel').value,planner:$('#plannerSel').value})});
  if(!r.ok){$('#msg').innerHTML='<span style="color:var(--bad)">'+esc(r.error)+'</span>';return;}ST.plan=r.plan;$('#msg').textContent='计划已生成，请审阅';renderPlan(r.plan);}
 function renderPlan(p){const pl=p.planner||{};const steps=(p.steps||[]).map(s=>`<tr><td>${esc(s.id)}<br><span class="muted">← ${esc((s.depends_on||[]).join(',')||'start')}</span></td><td>${esc(s.tool)}</td><td><code>${esc(JSON.stringify(s.params||{}))}</code></td><td>${esc((s.permissions||[]).join(', '))}</td><td>${esc(JSON.stringify(s.budget||{}))}</td><td>${esc(JSON.stringify(s.acceptance||{}))}</td></tr>`).join('');
  const q=p.data_quality||{};const qmsg=q.fatal&&q.fatal.length?`<span style="color:var(--bad)">阻断：${esc(q.fatal.join(', '))}</span>`:`数据质量：${q.n_rows||0} 行 · 重复ID ${q.duplicate_ids||0} · 缺gold ${q.missing_gold||0}`;
  $('#planBox').innerHTML=`<div><span class="badge ${pl.llm_verified?'ok':'warn'}">${esc(pl.kind||'rule')} / ${esc(pl.status||'unverified')}</span> <span class="tiny muted">${esc(pl.reason||'')}</span></div>
+ ${pl.status==='rule_fallback_unverified'?'<div class="notice tiny" style="margin-top:8px;color:var(--warn)">已发生规则回退：这不是真实 LLM 规划成功，请查看上方 planner 状态。</div>':''}
   <div style="margin-top:8px"><b>TaskSpec</b><pre>${esc(JSON.stringify({task:p.task,model_id:p.model_id,dataset:p.dataset,labels:p.labels,max_length:p.max_length},null,2))}</pre></div>
   <div><b>步骤（工具 / 参数 / 权限 / 预算 / 验收）</b><div class="scroll"><table><thead><tr><th>id/依赖</th><th>tool</th><th>参数</th><th>权限</th><th>预算</th><th>验收</th></tr></thead><tbody>${steps}</tbody></table></div></div>
   <div class="tiny" style="margin-top:8px">${qmsg}</div>

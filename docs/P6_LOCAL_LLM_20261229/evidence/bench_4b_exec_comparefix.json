@@ -1,0 +1,84 @@
+{
+  "aggregate": {
+    "rule": {
+      "n": 2,
+      "completed": 2,
+      "completion_rate": 1.0,
+      "avg_diagnosis_quality": 0.0,
+      "avg_elapsed_s": 28.98
+    },
+    "llm": {
+      "n": 2,
+      "completed": 2,
+      "completion_rate": 1.0,
+      "avg_diagnosis_quality": 0.0,
+      "avg_elapsed_s": 33.39
+    }
+  },
+  "rows": [
+    {
+      "id": "B01",
+      "category": "B",
+      "task": "compare",
+      "planner": "rule",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 19.701,
+      "diagnosis_quality": 0.0,
+      "quality_detail": {
+        "diagnosis": false,
+        "report": false
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_rule/B01"
+    },
+    {
+      "id": "B01",
+      "category": "B",
+      "task": "compare",
+      "planner": "llm",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 29.038,
+      "diagnosis_quality": 0.0,
+      "quality_detail": {
+        "diagnosis": false,
+        "report": false
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_llm/B01"
+    },
+    {
+      "id": "B03",
+      "category": "B",
+      "task": "compare",
+      "planner": "rule",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 38.255,
+      "diagnosis_quality": 0.0,
+      "quality_detail": {
+        "diagnosis": false,
+        "report": false
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_rule/B03"
+    },
+    {
+      "id": "B03",
+      "category": "B",
+      "task": "compare",
+      "planner": "llm",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 37.748,
+      "diagnosis_quality": 0.0,
+      "quality_detail": {
+        "diagnosis": false,
+        "report": false
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_llm/B03"
+    }
+  ]
+}

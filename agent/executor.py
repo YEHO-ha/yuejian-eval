@@ -96,16 +96,20 @@ def _validate_security(spec, cfg):
         return {"model": model, "dataset": dataset}
     if task == "compare":
         models = spec.get("models") or []
+        if not isinstance(models, list) or len(models) < 2:
+            raise AgentError("compare needs at least two models")
         normalized = []
         for item in models:
             if not isinstance(item, dict) or not item.get("name") or not item.get("path"):
                 raise AgentError("compare entries need name and path")
-            # compare must not be an allow-list bypass: every path has to resolve
-            # to a configured model entry (alias or exact configured path).
             model = validate_model(item["path"], cfg=cfg)
             normalized.append({"name": str(item["name"]), "path": model["path"]})
         spec["models"] = normalized
-        return {"models": normalized}
+        security = {"models": normalized}
+        if spec.get("dataset"):
+            security["dataset"] = validate_dataset(spec.get("dataset"), cfg=cfg)
+            spec["dataset"] = security["dataset"]["path"]
+        return security
     if task == "data_quality":
         dataset = validate_dataset(spec.get("dataset"), cfg=cfg)
         spec["dataset"] = dataset["path"]
@@ -229,6 +233,15 @@ def execute(spec, run_dir, confirm=False, timeout=3600, config_path=None):
                 raw["data_quality"] = quality_path
                 raw["data_quality_sha256"] = file_sha256(quality_path)
                 metrics = data
+        elif spec["task"] == "compare":
+            compare_path = os.path.join(run_dir, "compare.json")
+            if os.path.isfile(compare_path):
+                data = json.load(open(compare_path, encoding="utf-8"))
+                raw["compare"] = compare_path
+                raw["compare_sha256"] = file_sha256(compare_path)
+                metrics = {"status": data.get("status"),
+                           "models": data.get("models"),
+                           "results": data.get("results")}
     record = {
         "run_id": _run_id(spec), "status": status, "task": spec["task"],
         "model_id": spec.get("model_id"), "model_path": spec.get("model_path"),

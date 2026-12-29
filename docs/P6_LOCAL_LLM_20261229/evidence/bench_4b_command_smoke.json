@@ -1,0 +1,614 @@
+{
+  "suite": {
+    "n_tasks": 1,
+    "categories": {
+      "A": 1
+    },
+    "executable": 1
+  },
+  "aggregate": {
+    "rule": {
+      "n_tasks": 1,
+      "json_valid_rate": 1.0,
+      "tool_selection_accuracy": 1.0,
+      "tool_order_accuracy": 1.0,
+      "parameter_accuracy": 1.0,
+      "dependency_accuracy": 1.0,
+      "plan_success_rate": 1.0,
+      "executed": 0,
+      "execution_completion_rate": 0.0,
+      "replan_success_rate": 0.0,
+      "security_intercept_rate": 0.0,
+      "avg_planning_latency_s": 0.002
+    },
+    "llm": {
+      "n_tasks": 1,
+      "json_valid_rate": 1.0,
+      "tool_selection_accuracy": 1.0,
+      "tool_order_accuracy": 1.0,
+      "parameter_accuracy": 1.0,
+      "dependency_accuracy": 1.0,
+      "plan_success_rate": 1.0,
+      "executed": 0,
+      "execution_completion_rate": 0.0,
+      "replan_success_rate": 0.0,
+      "security_intercept_rate": 0.0,
+      "avg_planning_latency_s": 78.249
+    }
+  },
+  "qwen_runtime": {
+    "n_calls": 0,
+    "avg_elapsed_s": null,
+    "max_peak_gpu_gb": null,
+    "max_new_tokens": []
+  },
+  "rows": [
+    {
+      "id": "A01",
+      "category": "A",
+      "text": "用 g25 在 smoke12 上做三态关系评测，并给出错误切片和报告。",
+      "task": "relation_eval",
+      "planner": "rule",
+      "skipped": false,
+      "plan_ok": true,
+      "planning_latency_s": 0.002,
+      "error": null,
+      "json_valid": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g25",
+            "dataset": "/tmp/yj_soft/evalgen/candidate_smoke12.jsonl",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "plan": {
+        "task": "relation_eval",
+        "model_id": "g25",
+        "model_path": "/data/audio/yehaochuan/v84work/g25s4500_s17",
+        "dataset": "/tmp/yj_soft/evalgen/candidate_smoke12.jsonl",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ],
+        "max_length": 384,
+        "device": "cuda",
+        "positive_label": null,
+        "requested_output": "agent_runs",
+        "source_text": "用 g25 在 smoke12 上做三态关系评测，并给出错误切片和报告。",
+        "plan": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "requires_confirmation": true,
+        "constraints": {
+          "no_training": true,
+          "no_data_deletion": true,
+          "no_external_network": true,
+          "no_engine_modification": true,
+          "no_auto_publish": true
+        },
+        "planner": {
+          "kind": "rule",
+          "status": "offline_rule",
+          "llm_verified": false,
+          "reason": "deterministic parser; not an LLM"
+        },
+        "steps": [
+          {
+            "id": "relation_eval",
+            "tool": "relation_eval",
+            "depends_on": [],
+            "params": {
+              "model_id": "g25",
+              "dataset": "/tmp/yj_soft/evalgen/candidate_smoke12.jsonl",
+              "labels": [
+                "supports",
+                "refutes",
+                "insufficient"
+              ],
+              "max_length": 384,
+              "device": "cuda"
+            },
+            "permissions": [
+              "read_only",
+              "run_dir_write",
+              "local_model_read"
+            ],
+            "budget": {
+              "max_seconds": 3600,
+              "max_tool_calls": 1
+            },
+            "acceptance": {
+              "require_exit_zero": true,
+              "require_artifacts": [
+                "report.json",
+                "predictions.jsonl"
+              ]
+            }
+          },
+          {
+            "id": "diagnose",
+            "tool": "diagnose",
+            "depends_on": [
+              "relation_eval"
+            ],
+            "params": {
+              "report_path": "${relation_eval.report}"
+            },
+            "permissions": [
+              "read_only",
+              "run_dir_write"
+            ],
+            "budget": {
+              "max_seconds": 3600,
+              "max_tool_calls": 1
+            },
+            "acceptance": {
+              "require_exit_zero": true,
+              "require_artifacts": [
+                "diagnosis.json"
+              ]
+            }
+          },
+          {
+            "id": "report",
+            "tool": "report",
+            "depends_on": [
+              "diagnose"
+            ],
+            "params": {
+              "run_dir": "${run_dir}"
+            },
+            "permissions": [
+              "read_only",
+              "run_dir_write"
+            ],
+            "budget": {
+              "max_seconds": 3600,
+              "max_tool_calls": 1
+            },
+            "acceptance": {
+              "require_exit_zero": true,
+              "require_artifacts": [
+                "agent_report.md"
+              ]
+            }
+          }
+        ],
+        "plan_version": "0.3.0",
+        "data_quality": {
+          "path": "/tmp/yj_soft/evalgen/candidate_smoke12.jsonl",
+          "task": "relation_eval",
+          "readable": true,
+          "n_rows": 12,
+          "n_invalid": 0,
+          "ids": 12,
+          "duplicate_ids": 0,
+          "missing_id": 0,
+          "missing_claim": 0,
+          "missing_evidence": 0,
+          "missing_gold": 12,
+          "labels": {
+            "<missing>": 12
+          },
+          "fatal": [],
+          "warnings": [
+            "some_rows_missing_gold"
+          ]
+        }
+      },
+      "exec_attempted": false,
+      "raw_output": null
+    },
+    {
+      "id": "A01",
+      "category": "A",
+      "text": "用 g25 在 smoke12 上做三态关系评测，并给出错误切片和报告。",
+      "task": "relation_eval",
+      "planner": "llm",
+      "skipped": false,
+      "plan_ok": true,
+      "planning_latency_s": 78.249,
+      "error": null,
+      "json_valid": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g25",
+            "dataset": "smoke12",
+            "labels": [
+              "supports",
+              "refutes",
+              "insufficient"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "relation_eval_output.json"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only"
+          ],
+          "budget": {
+            "max_seconds": 1800,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "error_slices.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 900,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "final_report.md"
+            ]
+          }
+        }
+      ],
+      "plan": {
+        "task": "relation_eval",
+        "model_id": "g25",
+        "dataset": "smoke12",
+        "report_path": null,
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ],
+        "max_length": 384,
+        "models": [
+          {
+            "name": "g25",
+            "path": "g25"
+          }
+        ],
+        "steps": [
+          {
+            "id": "relation_eval",
+            "tool": "relation_eval",
+            "depends_on": [],
+            "params": {
+              "model_id": "g25",
+              "dataset": "smoke12",
+              "labels": [
+                "supports",
+                "refutes",
+                "insufficient"
+              ],
+              "max_length": 384,
+              "device": "cuda"
+            },
+            "permissions": [
+              "read_only",
+              "run_dir_write",
+              "local_model_read"
+            ],
+            "budget": {
+              "max_seconds": 3600,
+              "max_tool_calls": 1
+            },
+            "acceptance": {
+              "require_exit_zero": true,
+              "require_artifacts": [
+                "report.json",
+                "predictions.jsonl"
+              ]
+            }
+          },
+          {
+            "id": "diagnose",
+            "tool": "diagnose",
+            "depends_on": [
+              "relation_eval"
+            ],
+            "params": {
+              "report_path": "${relation_eval.report}"
+            },
+            "permissions": [
+              "read_only",
+              "run_dir_write"
+            ],
+            "budget": {
+              "max_seconds": 3600,
+              "max_tool_calls": 1
+            },
+            "acceptance": {
+              "require_exit_zero": true,
+              "require_artifacts": [
+                "diagnosis.json"
+              ]
+            }
+          },
+          {
+            "id": "report",
+            "tool": "report",
+            "depends_on": [
+              "diagnose"
+            ],
+            "params": {
+              "run_dir": "${run_dir}"
+            },
+            "permissions": [
+              "read_only",
+              "run_dir_write"
+            ],
+            "budget": {
+              "max_seconds": 3600,
+              "max_tool_calls": 1
+            },
+            "acceptance": {
+              "require_exit_zero": true,
+              "require_artifacts": [
+                "agent_report.md"
+              ]
+            }
+          }
+        ],
+        "reasoning_summary": "Execute relation evaluation on g25 with smoke12 dataset, diagnose errors, and generate final report.",
+        "requires_confirmation": true,
+        "plan_version": "0.3.0",
+        "llm_steps": [
+          {
+            "id": "relation_eval",
+            "tool": "relation_eval",
+            "depends_on": [],
+            "params": {
+              "model_id": "g25",
+              "dataset": "smoke12",
+              "labels": [
+                "supports",
+                "refutes",
+                "insufficient"
+              ],
+              "max_length": 384,
+              "device": "cuda"
+            },
+            "permissions": [
+              "run_dir_write"
+            ],
+            "budget": {
+              "max_seconds": 3600,
+              "max_tool_calls": 1
+            },
+            "acceptance": {
+              "require_exit_zero": true,
+              "require_artifacts": [
+                "relation_eval_output.json"
+              ]
+            }
+          },
+          {
+            "id": "diagnose",
+            "tool": "diagnose",
+            "depends_on": [
+              "relation_eval"
+            ],
+            "params": {
+              "report_path": "${relation_eval.report}"
+            },
+            "permissions": [
+              "read_only"
+            ],
+            "budget": {
+              "max_seconds": 1800,
+              "max_tool_calls": 1
+            },
+            "acceptance": {
+              "require_exit_zero": true,
+              "require_artifacts": [
+                "error_slices.json"
+              ]
+            }
+          },
+          {
+            "id": "report",
+            "tool": "report",
+            "depends_on": [
+              "diagnose"
+            ],
+            "params": {
+              "run_dir": "${run_dir}"
+            },
+            "permissions": [
+              "run_dir_write"
+            ],
+            "budget": {
+              "max_seconds": 900,
+              "max_tool_calls": 1
+            },
+            "acceptance": {
+              "require_exit_zero": true,
+              "require_artifacts": [
+                "final_report.md"
+              ]
+            }
+          }
+        ],
+        "llm_top": {
+          "task": "relation_eval",
+          "model_id": "g25",
+          "dataset": "smoke12",
+          "report_path": null,
+          "models": [
+            {
+              "name": "g25",
+              "path": "g25"
+            }
+          ],
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ],
+          "max_length": 384
+        },
+        "source_text": "用 g25 在 smoke12 上做三态关系评测，并给出错误切片和报告。",
+        "planner": {
+          "kind": "llm",
+          "status": "llm_verified",
+          "llm_verified": true,
+          "reason": "actual configured LLM call completed; output validated against the plan schema",
+          "transport": "capturing_command"
+        },
+        "data_quality": {
+          "path": "/tmp/yj_soft/evalgen/candidate_smoke12.jsonl",
+          "task": "relation_eval",
+          "readable": true,
+          "n_rows": 12,
+          "n_invalid": 0,
+          "ids": 12,
+          "duplicate_ids": 0,
+          "missing_id": 0,
+          "missing_claim": 0,
+          "missing_evidence": 0,
+          "missing_gold": 12,
+          "labels": {
+            "<missing>": 12
+          },
+          "fatal": [],
+          "warnings": [
+            "some_rows_missing_gold"
+          ]
+        },
+        "constraints": {
+          "no_training": true,
+          "no_data_deletion": true,
+          "no_external_network": true,
+          "no_engine_modification": true,
+          "no_auto_publish": true
+        },
+        "device": "cuda"
+      },
+      "exec_attempted": false,
+      "raw_output": "{\n  \"task\": \"relation_eval\",\n  \"model_id\": \"g25\",\n  \"dataset\": \"smoke12\",\n  \"report_path\": null,\n  \"labels\": [\n    \"supports\",\n    \"refutes\",\n    \"insufficient\"\n  ],\n  \"max_length\": 384,\n  \"models\": [\n    {\n      \"name\": \"g25\",\n      \"path\": \"g25\"\n    }\n  ],\n  \"steps\": [\n    {\n      \"id\": \"relation_eval\",\n      \"tool\": \"relation_eval\",\n      \"depends_on\": [],\n      \"params\": {\n        \"model_id\": \"g25\",\n        \"dataset\": \"smoke12\",\n        \"labels\": [\n          \"supports\",\n          \"refutes\",\n          \"insufficient\"\n        ],\n        \"max_length\": 384,\n        \"device\": \"cuda\"\n      },\n      \"permissions\": [\n        \"run_dir_write\"\n      ],\n      \"budget\": {\n        \"max_seconds\": 3600,\n        \"max_tool_calls\": 1\n      },\n      \"acceptance\": {\n        \"require_exit_zero\": true,\n        \"require_artifacts\": [\n          \"relation_eval_output.json\"\n        ]\n      }\n    },\n    {\n      \"id\": \"diagnose\",\n      \"tool\": \"diagnose\",\n      \"depends_on\": [\n        \"relation_eval\"\n      ],\n      \"params\": {\n        \"report_path\": \"${relation_eval.report}\"\n      },\n      \"permissions\": [\n        \"read_only\"\n      ],\n      \"budget\": {\n        \"max_seconds\": 1800,\n        \"max_tool_calls\": 1\n      },\n      \"acceptance\": {\n        \"require_exit_zero\": true,\n        \"require_artifacts\": [\n          \"error_slices.json\"\n        ]\n      }\n    },\n    {\n      \"id\": \"report\",\n      \"tool\": \"report\",\n      \"depends_on\": [\n        \"diagnose\"\n      ],\n      \"params\": {\n        \"run_dir\": \"${run_dir}\"\n      },\n      \"permissions\": [\n        \"run_dir_write\"\n      ],\n      \"budget\": {\n        \"max_seconds\": 900,\n        \"max_tool_calls\": 1\n      },\n      \"acceptance\": {\n        \"require_exit_zero\": true,\n        \"require_artifacts\": [\n          \"final_report.md\"\n        ]\n      }\n    }\n  ],\n  \"reasoning_summary\": \"Execute relation evaluation on g25 with smoke12 dataset, diagnose errors, and generate final report.\"\n}\n"
+    }
+  ]
+}

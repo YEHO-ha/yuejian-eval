@@ -64,7 +64,9 @@ def _bootstrap():
                        "authorized": bool((entry.get("authorization") or {}).get("approved"))})
     datasets = [{"alias": k, "path": v} for k, v in sorted(dataset_aliases(cfg).items())]
     return {"ok": True, "models": models, "datasets": datasets,
-            "planner": planner_status("auto", cfg), "runs_root": cfg.get("runs_root"),
+            "planner": planner_status("auto", cfg),
+            "planners": {mode: planner_status(mode, cfg) for mode in ("auto", "rule", "llm")},
+            "runs_root": cfg.get("runs_root"),
             "version": "0.3.0", "bind": "127.0.0.1",
             "capabilities": {"real_backend": True, "plan_confirmation": True,
                              "live_progress": True, "resume": True,
@@ -331,6 +333,11 @@ class Handler(BaseHTTPRequestHandler):
             self._json(200, {"ok": True, "app": "yuejian-agent-studio", "bind": "127.0.0.1"})
         elif path == "/api/agent/bootstrap":
             self._json(200, _bootstrap())
+        elif path == "/api/agent/planner-status":
+            mode = (q.get("planner") or "auto").strip()
+            if mode not in ("auto", "rule", "llm"):
+                return self._json(400, {"ok": False, "error": "planner must be auto/rule/llm"})
+            return self._json(200, {"ok": True, "planner": planner_status(mode, load_config())})
         elif path == "/api/agent/history":
             self._json(200, _history())
         elif path == "/api/agent/job":

@@ -1,0 +1,78 @@
+{
+  "models": {
+    "g25": {
+      "path": "/data/audio/yehaochuan/v84work/g25s4500_s17",
+      "task": "relation_eval",
+      "family": "g25",
+      "labels": [
+        "supports",
+        "refutes",
+        "insufficient"
+      ],
+      "weights": {
+        "model.safetensors": "8128f0827416b46f82785817c590524b85904d2c7324fe500b0b4f5e81fcae55"
+      },
+      "authorization": {
+        "approved": true,
+        "scope": "qwen_planner_acceptance",
+        "approved_by": "owner"
+      }
+    },
+    "g18b": {
+      "path": "/data/audio/yehaochuan/v84work/g18b_joint_s17",
+      "task": "relation_eval",
+      "family": "g18b",
+      "labels": [
+        "supports",
+        "refutes",
+        "insufficient"
+      ],
+      "weights": {
+        "model.safetensors": "28a543e8d9679d60fb841def232e4dfffb2361aa523c29717994bcac312453ac"
+      },
+      "authorization": {
+        "approved": true,
+        "scope": "qwen_planner_acceptance",
+        "approved_by": "owner"
+      }
+    },
+    "span_lettuce": {
+      "path": "/data/audio/yehaochuan/TTS-TraceBench/pretrained/lettucedect-v2-mmbert-base",
+      "task": "span_eval",
+      "family": "lettucedect-mmbert",
+      "weights": {
+        "model.safetensors": "63db14018d08db0fb42924cad5f9b0f5afdb79e130fc246158419e0c492b697d"
+      },
+      "authorization": {
+        "approved": true,
+        "scope": "qwen_planner_acceptance",
+        "approved_by": "owner"
+      }
+    }
+  },
+  "datasets": {
+    "smoke12": "/tmp/yj_soft/evalgen/candidate_smoke12.jsonl",
+    "n03v2b": "/tmp/yj_soft/evalgen/devN03v2b_agent.jsonl",
+    "span20": "/tmp/yj_soft/evalgen/span20.jsonl",
+    "ragtruth50": "/tmp/yj_soft/evalgen/ragtruth50.jsonl",
+    "ragtruth_span20": "/tmp/yj_soft/evalgen/ragtruth_span20.jsonl"
+  },
+  "allowed_roots": [
+    "/data/audio/yehaochuan/v84work",
+    "/data/audio/yehaochuan/TTS-TraceBench/pretrained"
+  ],
+  "data_roots": [
+    "/tmp/yj_soft"
+  ],
+  "runs_root": "/tmp/yj_soft/agent030_qwen/runs",
+  "llm": {
+    "transport": "openai_compatible",
+    "endpoint": "http://127.0.0.1:18081/v1",
+    "model": "qwen3-8b",
+    "authorized": true,
+    "remote_authorized": false,
+    "timeout_seconds": 180,
+    "max_tokens": 700,
+    "temperature": 0
+  }
+}

@@ -95,11 +95,17 @@ def build_commands(spec, run_dir):
         ]
     if task == "compare":
         models = spec.get("models") or []
-        args = [_py(), str(REPO_ROOT / "tools" / "compare_models.py")]
+        dataset = spec.get("dataset")
+        if not dataset:
+            raise AgentError("compare needs dataset for real model comparison")
+        args = [_py(), "-m", "agent.compare_runner", "--dataset", dataset]
         for item in models:
             args += ["--model", "%s=%s" % (item["name"], item["path"])]
         out = os.path.join(run_dir, "compare.json")
-        args += ["--out", out]
+        args += ["--out", out,
+                 "--labels", ",".join(spec.get("labels") or ["supports", "refutes", "insufficient"]),
+                 "--max-length", str(int(spec.get("max_length", 384))),
+                 "--device", spec.get("device", "cuda")]
         return [{"name": "compare_models", "argv": args, "outputs": {"compare": out}}]
     if task == "data_quality":
         out = os.path.join(run_dir, "data_quality.json")

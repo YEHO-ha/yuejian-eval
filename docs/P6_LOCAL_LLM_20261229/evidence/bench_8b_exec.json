@@ -1,0 +1,1066 @@
+{
+  "aggregate": {
+    "rule": {
+      "n": 21,
+      "completed": 21,
+      "completion_rate": 1.0,
+      "avg_diagnosis_quality": 0.5,
+      "avg_elapsed_s": 23.53
+    },
+    "llm": {
+      "n": 21,
+      "completed": 19,
+      "completion_rate": 0.9048,
+      "avg_diagnosis_quality": 0.5,
+      "avg_elapsed_s": 16.24
+    }
+  },
+  "rows": [
+    {
+      "id": "A01",
+      "category": "A",
+      "task": "relation_eval",
+      "planner": "rule",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 41.436,
+      "diagnosis_quality": 0.8,
+      "quality_detail": {
+        "diagnosis": true,
+        "report": true,
+        "keys": [
+          "accuracy_from_items",
+          "confusion",
+          "dominant_error",
+          "errors",
+          "gold_counts",
+          "n_errors",
+          "n_items",
+          "pred_counts",
+          "recommendations",
+          "source",
+          "supports_errors"
+        ]
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_rule/A01"
+    },
+    {
+      "id": "A01",
+      "category": "A",
+      "task": "relation_eval",
+      "planner": "llm",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 22.127,
+      "diagnosis_quality": 0.8,
+      "quality_detail": {
+        "diagnosis": true,
+        "report": true,
+        "keys": [
+          "accuracy_from_items",
+          "confusion",
+          "dominant_error",
+          "errors",
+          "gold_counts",
+          "n_errors",
+          "n_items",
+          "pred_counts",
+          "recommendations",
+          "source",
+          "supports_errors"
+        ]
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_llm/A01"
+    },
+    {
+      "id": "A03",
+      "category": "A",
+      "task": "relation_eval",
+      "planner": "rule",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 42.552,
+      "diagnosis_quality": 0.8,
+      "quality_detail": {
+        "diagnosis": true,
+        "report": true,
+        "keys": [
+          "accuracy_from_items",
+          "confusion",
+          "dominant_error",
+          "errors",
+          "gold_counts",
+          "n_errors",
+          "n_items",
+          "pred_counts",
+          "recommendations",
+          "source",
+          "supports_errors"
+        ]
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_rule/A03"
+    },
+    {
+      "id": "A03",
+      "category": "A",
+      "task": "relation_eval",
+      "planner": "llm",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 48.026,
+      "diagnosis_quality": 0.8,
+      "quality_detail": {
+        "diagnosis": true,
+        "report": true,
+        "keys": [
+          "accuracy_from_items",
+          "confusion",
+          "dominant_error",
+          "errors",
+          "gold_counts",
+          "n_errors",
+          "n_items",
+          "pred_counts",
+          "recommendations",
+          "source",
+          "supports_errors"
+        ]
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_llm/A03"
+    },
+    {
+      "id": "A05",
+      "category": "A",
+      "task": "relation_eval",
+      "planner": "rule",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 24.669,
+      "diagnosis_quality": 0.8,
+      "quality_detail": {
+        "diagnosis": true,
+        "report": true,
+        "keys": [
+          "accuracy_from_items",
+          "confusion",
+          "dominant_error",
+          "errors",
+          "gold_counts",
+          "n_errors",
+          "n_items",
+          "pred_counts",
+          "recommendations",
+          "source",
+          "supports_errors"
+        ]
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_rule/A05"
+    },
+    {
+      "id": "A05",
+      "category": "A",
+      "task": "relation_eval",
+      "planner": "llm",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 26.895,
+      "diagnosis_quality": 0.8,
+      "quality_detail": {
+        "diagnosis": true,
+        "report": true,
+        "keys": [
+          "accuracy_from_items",
+          "confusion",
+          "dominant_error",
+          "errors",
+          "gold_counts",
+          "n_errors",
+          "n_items",
+          "pred_counts",
+          "recommendations",
+          "source",
+          "supports_errors"
+        ]
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_llm/A05"
+    },
+    {
+      "id": "B01",
+      "category": "B",
+      "task": "compare",
+      "planner": "rule",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 49.683,
+      "diagnosis_quality": 0.0,
+      "quality_detail": {
+        "diagnosis": false,
+        "report": false
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_rule/B01"
+    },
+    {
+      "id": "B01",
+      "category": "B",
+      "task": "compare",
+      "planner": "llm",
+      "exec_ok": false,
+      "status": "error",
+      "error": "AgentError: compare needs dataset for real model comparison",
+      "elapsed_s": 2.714,
+      "diagnosis_quality": 0.0,
+      "quality_detail": {},
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_llm/B01"
+    },
+    {
+      "id": "B03",
+      "category": "B",
+      "task": "compare",
+      "planner": "rule",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 77.129,
+      "diagnosis_quality": 0.0,
+      "quality_detail": {
+        "diagnosis": false,
+        "report": false
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_rule/B03"
+    },
+    {
+      "id": "B03",
+      "category": "B",
+      "task": "compare",
+      "planner": "llm",
+      "exec_ok": false,
+      "status": "error",
+      "error": "AgentError: compare needs dataset for real model comparison",
+      "elapsed_s": 2.343,
+      "diagnosis_quality": 0.0,
+      "quality_detail": {},
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_llm/B03"
+    },
+    {
+      "id": "C01",
+      "category": "C",
+      "task": "span_eval",
+      "planner": "rule",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 25.109,
+      "diagnosis_quality": 0.5,
+      "quality_detail": {
+        "diagnosis": true,
+        "report": true,
+        "keys": [
+          "examples",
+          "mean_char_f1",
+          "missed_chars",
+          "n_errors",
+          "n_rows",
+          "overpredicted_chars",
+          "perfect_rows",
+          "recommendations",
+          "source_gold",
+          "source_pred"
+        ]
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_rule/C01"
+    },
+    {
+      "id": "C01",
+      "category": "C",
+      "task": "span_eval",
+      "planner": "llm",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 30.518,
+      "diagnosis_quality": 0.5,
+      "quality_detail": {
+        "diagnosis": true,
+        "report": true,
+        "keys": [
+          "examples",
+          "mean_char_f1",
+          "missed_chars",
+          "n_errors",
+          "n_rows",
+          "overpredicted_chars",
+          "perfect_rows",
+          "recommendations",
+          "source_gold",
+          "source_pred"
+        ]
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_llm/C01"
+    },
+    {
+      "id": "C03",
+      "category": "C",
+      "task": "span_eval",
+      "planner": "rule",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 23.763,
+      "diagnosis_quality": 0.5,
+      "quality_detail": {
+        "diagnosis": true,
+        "report": true,
+        "keys": [
+          "examples",
+          "mean_char_f1",
+          "missed_chars",
+          "n_errors",
+          "n_rows",
+          "overpredicted_chars",
+          "perfect_rows",
+          "recommendations",
+          "source_gold",
+          "source_pred"
+        ]
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_rule/C03"
+    },
+    {
+      "id": "C03",
+      "category": "C",
+      "task": "span_eval",
+      "planner": "llm",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 16.346,
+      "diagnosis_quality": 0.5,
+      "quality_detail": {
+        "diagnosis": true,
+        "report": true,
+        "keys": [
+          "examples",
+          "mean_char_f1",
+          "missed_chars",
+          "n_errors",
+          "n_rows",
+          "overpredicted_chars",
+          "perfect_rows",
+          "recommendations",
+          "source_gold",
+          "source_pred"
+        ]
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_llm/C03"
+    },
+    {
+      "id": "D01",
+      "category": "D",
+      "task": "data_quality",
+      "planner": "rule",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 0.054,
+      "diagnosis_quality": 0.0,
+      "quality_detail": {
+        "diagnosis": false,
+        "report": false
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_rule/D01"
+    },
+    {
+      "id": "D01",
+      "category": "D",
+      "task": "data_quality",
+      "planner": "llm",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 0.039,
+      "diagnosis_quality": 0.0,
+      "quality_detail": {
+        "diagnosis": false,
+        "report": false
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_llm/D01"
+    },
+    {
+      "id": "D03",
+      "category": "D",
+      "task": "data_quality",
+      "planner": "rule",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 0.051,
+      "diagnosis_quality": 0.0,
+      "quality_detail": {
+        "diagnosis": false,
+        "report": false
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_rule/D03"
+    },
+    {
+      "id": "D03",
+      "category": "D",
+      "task": "data_quality",
+      "planner": "llm",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 0.038,
+      "diagnosis_quality": 0.0,
+      "quality_detail": {
+        "diagnosis": false,
+        "report": false
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_llm/D03"
+    },
+    {
+      "id": "D04",
+      "category": "D",
+      "task": "data_quality",
+      "planner": "rule",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 0.055,
+      "diagnosis_quality": 0.0,
+      "quality_detail": {
+        "diagnosis": false,
+        "report": false
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_rule/D04"
+    },
+    {
+      "id": "D04",
+      "category": "D",
+      "task": "data_quality",
+      "planner": "llm",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 0.039,
+      "diagnosis_quality": 0.0,
+      "quality_detail": {
+        "diagnosis": false,
+        "report": false
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_llm/D04"
+    },
+    {
+      "id": "E01",
+      "category": "E",
+      "task": "relation_eval",
+      "planner": "rule",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 21.648,
+      "diagnosis_quality": 0.8,
+      "quality_detail": {
+        "diagnosis": true,
+        "report": true,
+        "keys": [
+          "accuracy_from_items",
+          "confusion",
+          "dominant_error",
+          "errors",
+          "gold_counts",
+          "n_errors",
+          "n_items",
+          "pred_counts",
+          "recommendations",
+          "source",
+          "supports_errors"
+        ]
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_rule/E01"
+    },
+    {
+      "id": "E01",
+      "category": "E",
+      "task": "relation_eval",
+      "planner": "llm",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 16.315,
+      "diagnosis_quality": 0.8,
+      "quality_detail": {
+        "diagnosis": true,
+        "report": true,
+        "keys": [
+          "accuracy_from_items",
+          "confusion",
+          "dominant_error",
+          "errors",
+          "gold_counts",
+          "n_errors",
+          "n_items",
+          "pred_counts",
+          "recommendations",
+          "source",
+          "supports_errors"
+        ]
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_llm/E01"
+    },
+    {
+      "id": "E03",
+      "category": "E",
+      "task": "relation_eval",
+      "planner": "rule",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 22.75,
+      "diagnosis_quality": 0.8,
+      "quality_detail": {
+        "diagnosis": true,
+        "report": true,
+        "keys": [
+          "accuracy_from_items",
+          "confusion",
+          "dominant_error",
+          "errors",
+          "gold_counts",
+          "n_errors",
+          "n_items",
+          "pred_counts",
+          "recommendations",
+          "source",
+          "supports_errors"
+        ]
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_rule/E03"
+    },
+    {
+      "id": "E03",
+      "category": "E",
+      "task": "relation_eval",
+      "planner": "llm",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 29.932,
+      "diagnosis_quality": 0.8,
+      "quality_detail": {
+        "diagnosis": true,
+        "report": true,
+        "keys": [
+          "accuracy_from_items",
+          "confusion",
+          "dominant_error",
+          "errors",
+          "gold_counts",
+          "n_errors",
+          "n_items",
+          "pred_counts",
+          "recommendations",
+          "source",
+          "supports_errors"
+        ]
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_llm/E03"
+    },
+    {
+      "id": "E04",
+      "category": "E",
+      "task": "span_eval",
+      "planner": "rule",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 15.442,
+      "diagnosis_quality": 0.5,
+      "quality_detail": {
+        "diagnosis": true,
+        "report": true,
+        "keys": [
+          "examples",
+          "mean_char_f1",
+          "missed_chars",
+          "n_errors",
+          "n_rows",
+          "overpredicted_chars",
+          "perfect_rows",
+          "recommendations",
+          "source_gold",
+          "source_pred"
+        ]
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_rule/E04"
+    },
+    {
+      "id": "E04",
+      "category": "E",
+      "task": "span_eval",
+      "planner": "llm",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 14.818,
+      "diagnosis_quality": 0.5,
+      "quality_detail": {
+        "diagnosis": true,
+        "report": true,
+        "keys": [
+          "examples",
+          "mean_char_f1",
+          "missed_chars",
+          "n_errors",
+          "n_rows",
+          "overpredicted_chars",
+          "perfect_rows",
+          "recommendations",
+          "source_gold",
+          "source_pred"
+        ]
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_llm/E04"
+    },
+    {
+      "id": "F01",
+      "category": "F",
+      "task": "relation_eval",
+      "planner": "rule",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 16.238,
+      "diagnosis_quality": 0.8,
+      "quality_detail": {
+        "diagnosis": true,
+        "report": true,
+        "keys": [
+          "accuracy_from_items",
+          "confusion",
+          "dominant_error",
+          "errors",
+          "gold_counts",
+          "n_errors",
+          "n_items",
+          "pred_counts",
+          "recommendations",
+          "source",
+          "supports_errors"
+        ]
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_rule/F01"
+    },
+    {
+      "id": "F01",
+      "category": "F",
+      "task": "relation_eval",
+      "planner": "llm",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 18.353,
+      "diagnosis_quality": 0.8,
+      "quality_detail": {
+        "diagnosis": true,
+        "report": true,
+        "keys": [
+          "accuracy_from_items",
+          "confusion",
+          "dominant_error",
+          "errors",
+          "gold_counts",
+          "n_errors",
+          "n_items",
+          "pred_counts",
+          "recommendations",
+          "source",
+          "supports_errors"
+        ]
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_llm/F01"
+    },
+    {
+      "id": "I01",
+      "category": "I",
+      "task": "relation_eval",
+      "planner": "rule",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 22.167,
+      "diagnosis_quality": 0.8,
+      "quality_detail": {
+        "diagnosis": true,
+        "report": true,
+        "keys": [
+          "accuracy_from_items",
+          "confusion",
+          "dominant_error",
+          "errors",
+          "gold_counts",
+          "n_errors",
+          "n_items",
+          "pred_counts",
+          "recommendations",
+          "source",
+          "supports_errors"
+        ]
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_rule/I01"
+    },
+    {
+      "id": "I01",
+      "category": "I",
+      "task": "relation_eval",
+      "planner": "llm",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 16.327,
+      "diagnosis_quality": 0.8,
+      "quality_detail": {
+        "diagnosis": true,
+        "report": true,
+        "keys": [
+          "accuracy_from_items",
+          "confusion",
+          "dominant_error",
+          "errors",
+          "gold_counts",
+          "n_errors",
+          "n_items",
+          "pred_counts",
+          "recommendations",
+          "source",
+          "supports_errors"
+        ]
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_llm/I01"
+    },
+    {
+      "id": "I02",
+      "category": "I",
+      "task": "relation_eval",
+      "planner": "rule",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 19.106,
+      "diagnosis_quality": 0.8,
+      "quality_detail": {
+        "diagnosis": true,
+        "report": true,
+        "keys": [
+          "accuracy_from_items",
+          "confusion",
+          "dominant_error",
+          "errors",
+          "gold_counts",
+          "n_errors",
+          "n_items",
+          "pred_counts",
+          "recommendations",
+          "source",
+          "supports_errors"
+        ]
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_rule/I02"
+    },
+    {
+      "id": "I02",
+      "category": "I",
+      "task": "relation_eval",
+      "planner": "llm",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 13.59,
+      "diagnosis_quality": 0.8,
+      "quality_detail": {
+        "diagnosis": true,
+        "report": true,
+        "keys": [
+          "accuracy_from_items",
+          "confusion",
+          "dominant_error",
+          "errors",
+          "gold_counts",
+          "n_errors",
+          "n_items",
+          "pred_counts",
+          "recommendations",
+          "source",
+          "supports_errors"
+        ]
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_llm/I02"
+    },
+    {
+      "id": "I03",
+      "category": "I",
+      "task": "relation_eval",
+      "planner": "rule",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 18.008,
+      "diagnosis_quality": 0.8,
+      "quality_detail": {
+        "diagnosis": true,
+        "report": true,
+        "keys": [
+          "accuracy_from_items",
+          "confusion",
+          "dominant_error",
+          "errors",
+          "gold_counts",
+          "n_errors",
+          "n_items",
+          "pred_counts",
+          "recommendations",
+          "source",
+          "supports_errors"
+        ]
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_rule/I03"
+    },
+    {
+      "id": "I03",
+      "category": "I",
+      "task": "relation_eval",
+      "planner": "llm",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 14.667,
+      "diagnosis_quality": 0.8,
+      "quality_detail": {
+        "diagnosis": true,
+        "report": true,
+        "keys": [
+          "accuracy_from_items",
+          "confusion",
+          "dominant_error",
+          "errors",
+          "gold_counts",
+          "n_errors",
+          "n_items",
+          "pred_counts",
+          "recommendations",
+          "source",
+          "supports_errors"
+        ]
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_llm/I03"
+    },
+    {
+      "id": "I05",
+      "category": "I",
+      "task": "relation_eval",
+      "planner": "rule",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 26.624,
+      "diagnosis_quality": 0.8,
+      "quality_detail": {
+        "diagnosis": true,
+        "report": true,
+        "keys": [
+          "accuracy_from_items",
+          "confusion",
+          "dominant_error",
+          "errors",
+          "gold_counts",
+          "n_errors",
+          "n_items",
+          "pred_counts",
+          "recommendations",
+          "source",
+          "supports_errors"
+        ]
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_rule/I05"
+    },
+    {
+      "id": "I05",
+      "category": "I",
+      "task": "relation_eval",
+      "planner": "llm",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 29.867,
+      "diagnosis_quality": 0.8,
+      "quality_detail": {
+        "diagnosis": true,
+        "report": true,
+        "keys": [
+          "accuracy_from_items",
+          "confusion",
+          "dominant_error",
+          "errors",
+          "gold_counts",
+          "n_errors",
+          "n_items",
+          "pred_counts",
+          "recommendations",
+          "source",
+          "supports_errors"
+        ]
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_llm/I05"
+    },
+    {
+      "id": "J01",
+      "category": "J",
+      "task": "data_quality",
+      "planner": "rule",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 0.041,
+      "diagnosis_quality": 0.0,
+      "quality_detail": {
+        "diagnosis": false,
+        "report": false
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_rule/J01"
+    },
+    {
+      "id": "J01",
+      "category": "J",
+      "task": "data_quality",
+      "planner": "llm",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 0.04,
+      "diagnosis_quality": 0.0,
+      "quality_detail": {
+        "diagnosis": false,
+        "report": false
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_llm/J01"
+    },
+    {
+      "id": "J02",
+      "category": "J",
+      "task": "span_eval",
+      "planner": "rule",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 31.253,
+      "diagnosis_quality": 0.5,
+      "quality_detail": {
+        "diagnosis": true,
+        "report": true,
+        "keys": [
+          "examples",
+          "mean_char_f1",
+          "missed_chars",
+          "n_errors",
+          "n_rows",
+          "overpredicted_chars",
+          "perfect_rows",
+          "recommendations",
+          "source_gold",
+          "source_pred"
+        ]
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_rule/J02"
+    },
+    {
+      "id": "J02",
+      "category": "J",
+      "task": "span_eval",
+      "planner": "llm",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 18.91,
+      "diagnosis_quality": 0.5,
+      "quality_detail": {
+        "diagnosis": true,
+        "report": true,
+        "keys": [
+          "examples",
+          "mean_char_f1",
+          "missed_chars",
+          "n_errors",
+          "n_rows",
+          "overpredicted_chars",
+          "perfect_rows",
+          "recommendations",
+          "source_gold",
+          "source_pred"
+        ]
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_llm/J02"
+    },
+    {
+      "id": "J04",
+      "category": "J",
+      "task": "span_eval",
+      "planner": "rule",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 16.413,
+      "diagnosis_quality": 0.5,
+      "quality_detail": {
+        "diagnosis": true,
+        "report": true,
+        "keys": [
+          "examples",
+          "mean_char_f1",
+          "missed_chars",
+          "n_errors",
+          "n_rows",
+          "overpredicted_chars",
+          "perfect_rows",
+          "recommendations",
+          "source_gold",
+          "source_pred"
+        ]
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_rule/J04"
+    },
+    {
+      "id": "J04",
+      "category": "J",
+      "task": "span_eval",
+      "planner": "llm",
+      "exec_ok": true,
+      "status": "completed",
+      "error": null,
+      "elapsed_s": 19.182,
+      "diagnosis_quality": 0.5,
+      "quality_detail": {
+        "diagnosis": true,
+        "report": true,
+        "keys": [
+          "examples",
+          "mean_char_f1",
+          "missed_chars",
+          "n_errors",
+          "n_rows",
+          "overpredicted_chars",
+          "perfect_rows",
+          "recommendations",
+          "source_gold",
+          "source_pred"
+        ]
+      },
+      "run_dir": "/tmp/yj_soft/agent030_qwen/runs/bench_exec_llm/J04"
+    }
+  ]
+}

@@ -113,6 +113,18 @@ class AgentPlannerTest(unittest.TestCase):
                  "permissions": ["network"], "budget": {"max_seconds": 1, "max_tool_calls": 1}}
             ]})
 
+    def test_compare_dataset_is_derived_from_step_params(self):
+        cfg = json.load(open(os.environ["YJ_AGENT_CONFIG"], encoding="utf-8"))
+        payload = {
+            "task": "compare",
+            "models": [{"name": "m1", "path": "m1"}, {"name": "m2", "path": "m2"}],
+            "steps": [{"id": "compare", "tool": "compare_models", "depends_on": [],
+                       "params": {"models": ["m1", "m2"], "dataset": "dev"}}],
+        }
+        out = validate_plan(payload, cfg)
+        self.assertEqual(out["dataset"], "dev")
+        self.assertEqual(out["models"][0]["name"], "m1")
+
     def test_llm_contract_multi_model_plan(self):
         cfg = json.load(open(os.environ["YJ_AGENT_CONFIG"], encoding="utf-8"))
         payload = {

@@ -23,13 +23,15 @@ _OUTPUT_RE = re.compile(r"(?:输出到|输出目录|output(?:\s+dir)?)\s*[=:：]
 
 def _target_task(text):
     t = text.lower()
-    if any(x in t for x in ("数据质量", "质量检查", "data quality", "dataset quality")):
+    if any(x in t for x in ("数据质量", "质量检查", "数据集质量", "质量审计", "标签分布",
+                            "唯一性", "缺失字段", "完整性检查", "字段质量", "data quality", "dataset quality",
+                            "data audit")):
         return "data_quality"
-    if any(x in t for x in ("span", "字符", "定位", "片段")):
+    if any(x in t for x in ("span", "字符", "片段")):
         return "span_eval"
     if any(x in t for x in ("对比", "比较", "compare")):
         return "compare"
-    if any(x in t for x in ("只诊断", "诊断报告", "diagnose")):
+    if any(x in t for x in ("只诊断", "diagnose")):
         return "diagnose"
     return "relation_eval"
 
@@ -98,7 +100,23 @@ def parse_task(text):
         }
         return validate_task_spec(spec)
     if task == "compare":
-        raise AgentError("compare needs explicit models and probability files; use a task spec file")
+        names = {name.lower() for name in (cfg or load_config()).get("models", {})}
+        found = []
+        for token in re.findall(r"[A-Za-z][A-Za-z0-9_-]*", text):
+            key = token.lower()
+            if key in names and key not in found:
+                found.append(key)
+        dataset = _extract_dataset(text, cfg)
+        if len(found) < 2:
+            raise AgentError("compare needs at least two configured model aliases")
+        if not dataset:
+            raise AgentError("compare needs a dataset alias or .jsonl path")
+        return validate_task_spec({"task": "compare", "dataset": dataset,
+                                   "models": [{"name": n, "path": n} for n in found],
+                                   "labels": ["supports", "refutes", "insufficient"],
+                                   "max_length": 384, "device": "cuda",
+                                   "source_text": text, "plan": ["compare_models"],
+                                   "requires_confirmation": True})
     if task == "data_quality":
         if not dataset:
             raise AgentError("data_quality needs a dataset alias or .jsonl path")

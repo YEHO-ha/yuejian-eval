@@ -1,0 +1,64 @@
+{
+  "qwen35-4b": {
+    "loaded": {
+      "event": "loaded",
+      "model": "/data/audio/yehaochuan/TTS-TraceBench/pretrained/Qwen3.5-4B",
+      "model_id": "qwen35-4b",
+      "mode": "4bit",
+      "load_seconds": 6.641,
+      "peak_gpu_gb": 3.163
+    },
+    "n_planning_requests": 40,
+    "elapsed_s": {
+      "avg": 38.942,
+      "max": 66.251,
+      "min": 16.709
+    },
+    "peak_gpu_gb": {
+      "avg": 3.541,
+      "max": 3.541,
+      "min": 3.541
+    },
+    "prompt_tokens": {
+      "avg": 1514.175,
+      "max": 1526,
+      "min": 1504
+    },
+    "completion_tokens": {
+      "avg": 502.675,
+      "max": 645,
+      "min": 249
+    }
+  },
+  "qwen3-8b": {
+    "loaded": {
+      "event": "loaded",
+      "model": "/data/audio/yehaochuan/TTS-TraceBench/pretrained/fact_synthetic/Qwen3-8B",
+      "model_id": "qwen3-8b",
+      "mode": "4bit",
+      "load_seconds": 10.248,
+      "peak_gpu_gb": 6.174
+    },
+    "n_planning_requests": 40,
+    "elapsed_s": {
+      "avg": 23.205,
+      "max": 32.947,
+      "min": 9.446
+    },
+    "peak_gpu_gb": {
+      "avg": 6.511,
+      "max": 6.512,
+      "min": 6.509
+    },
+    "prompt_tokens": {
+      "avg": 1319.8,
+      "max": 1330,
+      "min": 1311
+    },
+    "completion_tokens": {
+      "avg": 426.625,
+      "max": 609,
+      "min": 165
+    }
+  }
+}
