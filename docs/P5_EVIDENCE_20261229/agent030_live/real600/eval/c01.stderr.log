@@ -1,0 +1,5 @@
+[HAMI-core Msg(4127399:139895446103040:libvgpu.c:837)]: Initializing.....
+[HAMI-core ERROR (pid:4127399 thread=139895446103040 utils.c:160)]: host pid is error!
+[HAMI-core Msg(4127399:139895446103040:libvgpu.c:853)]: Initialized
+[HAMI-core Warn(4127399:139895446103040:libvgpu.c:855)]: SET_TASK_PID FAILED.
+[HAMI-core Msg(4127399:139895446103040:multiprocess_memory_limit.c:459)]: Calling exit handler 4127399

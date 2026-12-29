@@ -47,6 +47,38 @@
     "acceptance_ok": true,
     "note": "candidate extracted on server; three engine SHA match official wheel"
   },
+  "real600": {
+    "pipeline_id": "20261229-172345-c8570cb7",
+    "status": "completed",
+    "dataset": "/tmp/yj_soft/evalgen/devN03v2b_agent.jsonl",
+    "dataset_rows": 600,
+    "class_counts": {
+      "supports": 200,
+      "refutes": 200,
+      "insufficient": 200
+    },
+    "coverage": 1.0,
+    "macro_f1": 0.8046092478874719,
+    "per_class": {
+      "supports": {
+        "precision": 0.8424242424242424,
+        "recall": 0.695,
+        "f1": 0.7616438356164383
+      },
+      "refutes": {
+        "precision": 0.82,
+        "recall": 0.82,
+        "f1": 0.82
+      },
+      "insufficient": {
+        "precision": 0.7702127659574468,
+        "recall": 0.905,
+        "f1": 0.832183908045977
+      }
+    },
+    "acceptance_ok": true,
+    "note": "actual g25 evaluation on balanced 600-row devN03v2b; record conversion only, no gold change/training"
+  },
   "studio_http": {
     "job_id": "2cd72d0d5b55",
     "state_status": "completed",

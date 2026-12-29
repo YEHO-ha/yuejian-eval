@@ -62,6 +62,11 @@ tag/commit 与 wheel SHA。0.1/0.2 回滚基线未移动、未重写历史。
   steps `eval → diagnose → report → acceptance` 全部 completed，acceptance 1/1；产出
   `report.json`、`predictions.jsonl`、`diagnosis.json`、`agent_report.md`、`acceptance.json`。
   12 行全部 gold supports，macro_f1=null 属预期，不能当模型质量结论。
+- **真实 600 行 pipeline**：`20261229-172345-c8570cb7`，g25 在均衡 `devN03v2b` 600 行
+  （supports/refutes/insufficient 各 200）completed，coverage 1.0，macro-F1 **0.8046092479**；
+  per-class F1：supports .761644 / refutes .82 / insufficient .832184；acceptance true。
+  该 600 行由 `devN03v2b.jsonl` 仅做字段映射得到（原文/证据/金标不变，脚本
+  `docs/P5_EVIDENCE_20261229/agent030_live/real600/convert_devN03v2b.py`），不训练、不改金标。
 - 当前 0.3 Studio 真实 HTTP：job `2cd72d0d5b55`，`bootstrap → plan → run → job → result`
   全通，state completed、acceptance true、report_len 2131。
 - 通用数据集任务（当前 0.3 代码）：RAGTruth 50 行 `ragtruth_cls` accuracy 0.66 / macro-F1 0.648615；

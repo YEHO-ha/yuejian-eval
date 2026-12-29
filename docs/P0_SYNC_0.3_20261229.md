@@ -54,6 +54,7 @@
   `175c88a9…`/`9608ff67…`/`70ddf787…` 与 wheel 一致；`agent/frozen.py` 旧映射曾误用
   0.2 候选的 0.5.98 旧值，已按 wheel 勘误，未修改引擎逻辑/指标/分母/标签/坐标。
   0.3 真实 pipeline `20261229-165441-1723e5fa` completed，acceptance 1/1；
+  另有真实 g25 600 行 `20261229-172345-c8570cb7` completed、macro-F1 .804609、acceptance true；
   Studio 真实 HTTP job `2cd72d0d5b55` completed/acceptance true。
 - 0.3 真实 LLM planner 仍 BLOCKED（无授权 LLM 后端），规则规划始终标记
   `rule_fallback_unverified`，未拿 mock 冒充。

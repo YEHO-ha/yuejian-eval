@@ -52,6 +52,7 @@ SHA256 `bf54350f13a98451e906dbb2c4b9201afdf08ebf14659c6e27a07cfe96685dee`。
 | 全仓回归 | `Ran 1238 tests in 50.327s — OK (skipped=1)` |
 | 0.3 候选独立解压测试 | `Ran 73 tests in 4.415s — OK (skipped=1)` |
 | 真实 g25 smoke12 pipeline | `20261229-165441-1723e5fa` completed；preflight→eval→diagnose→report→acceptance 全 completed；acceptance **1/1**；12 行全部 gold supports，macro_f1=null 属预期 |
+| 真实 g25 600 行 pipeline | `20261229-172345-c8570cb7` completed；均衡 devN03v2b 600 行（各 200），coverage 1.0；macro-F1 **0.8046092479**；per-class F1 supports .761644 / refutes .82 / insufficient .832184；acceptance true |
 | Studio 真实 HTTP | job `2cd72d0d5b55`；bootstrap→plan→run→job→result 全通；state completed、acceptance true、report_len 2131 |
 | 0.3 候选独立解压真实运行 | pipeline `20261229-170259-1723e5fa` completed；三引擎 SHA 与正式 wheel 一致 |
 | 通用分类 RAGTruth 50 行 | accuracy 0.66 / macro-F1 0.648615（确定性基线） |

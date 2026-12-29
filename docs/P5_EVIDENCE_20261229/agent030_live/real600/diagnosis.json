@@ -1,0 +1,181 @@
+{
+  "source": "/tmp/yj_soft/agent030_cand/runs/real600/eval/report.json",
+  "n_items": 600,
+  "n_errors": 116,
+  "accuracy_from_items": 0.806667,
+  "confusion": {
+    "insufficient->insufficient": 181,
+    "insufficient->refutes": 11,
+    "insufficient->supports": 8,
+    "refutes->insufficient": 18,
+    "refutes->refutes": 164,
+    "refutes->supports": 18,
+    "supports->insufficient": 36,
+    "supports->refutes": 25,
+    "supports->supports": 139
+  },
+  "gold_counts": {
+    "refutes": 200,
+    "supports": 200,
+    "insufficient": 200
+  },
+  "pred_counts": {
+    "refutes": 200,
+    "insufficient": 235,
+    "supports": 165
+  },
+  "dominant_error": {
+    "gold": "supports",
+    "predicted_as": "insufficient",
+    "count": 36,
+    "share_of_errors": 0.3103
+  },
+  "supports_errors": 61,
+  "errors": [
+    {
+      "id": "DV2::19769::sup",
+      "gold": "supports",
+      "prediction": "insufficient",
+      "claim": "位於美國南部的布盧姆菲爾德，當地人口數未知。",
+      "evidence": "布盧姆菲爾德  是位於美國阿肯色州本頓縣的一個非建制地區 。"
+    },
+    {
+      "id": "DV2::4914::sup",
+      "gold": "supports",
+      "prediction": "refutes",
+      "claim": "行政院爲了保護達悟族的鮪魚節文化，規定每年3到6月蘭嶼外海6海里內的海域禁止10噸以上漁船捕魚。",
+      "evidence": "2005年6月 ， 行政院原住民委員會爲了保護達悟族的飛魚節文化 ， 規定每年3 － 6月蘭嶼外海6海里內的海域禁止10噸以上漁船捕魚 ， 也不準使用流刺網 、 追逐網 、 毒魚 、 炸魚等破壞性捕魚手段 。"
+    },
+    {
+      "id": "DV2::5976::ref",
+      "gold": "refutes",
+      "prediction": "supports",
+      "claim": "子房所發育而成的果實，目的爲傳播胚乳。",
+      "evidence": "果實 ， 是被子植物 （ 也稱開花植物 ） 花的部份組織衍生成的生殖器官 ， 通常在開花授粉之後 ， 以子房爲主體而形成 ， 其中包含有種子 。"
+    },
+    {
+      "id": "DV2::15573::sup",
+      "gold": "supports",
+      "prediction": "insufficient",
+      "claim": "《異寶》的作者是倪匡，是與來自秦始皇陵合金的祕密有關的科幻故事。",
+      "evidence": "故事敍述一塊來自秦始皇陵的合金的祕密 。"
+    },
+    {
+      "id": "DV2::7348::sup",
+      "gold": "supports",
+      "prediction": "refutes",
+      "claim": "元朝作品《西廂記》的作者是王實甫。",
+      "evidence": "是中國著名劇作 《 西廂記 》 的作者 。"
+    },
+    {
+      "id": "DV2::14167::sup",
+      "gold": "supports",
+      "prediction": "refutes",
+      "claim": "位於奈及利亞的天主教奧基奎教區創設於1981年，屬奧韋裏總教區。",
+      "evidence": "天主教奧基奎教區 （ 、 ） 是尼日利亞一個羅馬天主教教區 ， 屬奧韋裏總教區 。"
+    },
+    {
+      "id": "DV2::25331::sup",
+      "gold": "supports",
+      "prediction": "refutes",
+      "claim": "浙菜來自中國浙江 ，算是中國知名的天菜其中一種。",
+      "evidence": "浙菜起源於中國浙江 ， 是中國著名的八大菜系之一 ， 由杭幫菜 、 寧波菜 、 紹興菜 、 甌菜 （ 即溫州菜 ） 組成 。"
+    },
+    {
+      "id": "DV2::10629::insuf",
+      "gold": "insufficient",
+      "prediction": "supports",
+      "claim": "一家美國網絡公司稱作美國在線，是美國電信公司旗下的子公司。",
+      "evidence": "Infobox company | company_name = 美國在線 | company_name_en = AOL Inc.. | company_logo = File: AOL logo.svg | logo_size = 200px | company_type = 子公司 | company_slogan = | predecessor = Control Video Corporation （ 1983年 － 1985年 ） Quantum Computer Services （ 1985年 － 1991年 ） America Online （ 1991年 － 2009年 ）"
+    },
+    {
+      "id": "DV2::2778::ref",
+      "gold": "refutes",
+      "prediction": "insufficient",
+      "claim": "在實驗證據使愛因斯坦光量子假說得到充分證實後，發展出光子的現代概念的愛因斯坦獲得諾貝爾物理學獎。",
+      "evidence": "1926年 ， 美國物理化學家吉爾伯特 · 路易斯正式提出 “ 光子 （ photon ） ” 的命名 。"
+    },
+    {
+      "id": "DV2::3076::sup",
+      "gold": "supports",
+      "prediction": "refutes",
+      "claim": "埃利亞的芝諾是西方哲學家，但不是斯多噶學派創立者季蒂昂的芝諾。",
+      "evidence": "芝諾 （ 希臘語 ： -LSB- Ζήνων , Zénon -RSB- ， 約 ） ， 古希臘的前蘇格拉底哲學家 ， 出生於埃利亞 。"
+    },
+    {
+      "id": "DV2::21282::insuf",
+      "gold": "insufficient",
+      "prediction": "refutes",
+      "claim": "瓜達拉哈拉位在墨西哥，文化經濟重創。",
+      "evidence": "因其傳統 、 文化休閒的魅力和烹飪而聞名於世 ， 有西方之珠 （ Pearl of the Occident ） 的稱號 。"
+    },
+    {
+      "id": "DV2::3017::ref",
+      "gold": "refutes",
+      "prediction": "supports",
+      "claim": "製作視聽作品時負責藝術和技術方面事項的導演是以表演藝術爲基礎，進行有效的表演體驗的專業人員 。",
+      "evidence": "即以表演藝術爲基礎 ， 綜合團隊的表演 、 佈景 、 服裝 ， 化妝 、 燈光及音樂等多種因素 ， 進行有效的舞臺表演指導的專業人員 。"
+    },
+    {
+      "id": "DV2::18905::ref",
+      "gold": "refutes",
+      "prediction": "supports",
+      "claim": "君王爲了表彰魏絳的功績賜山西省，所以山西省成爲魏氏發展的中心。",
+      "evidence": "晉悼公表彰魏絳的功績 ， 賜安邑 （ 今山西省夏縣 ） ， 安邑成爲魏氏發展的中心 。"
+    },
+    {
+      "id": "DV2::2336::sup",
+      "gold": "supports",
+      "prediction": "insufficient",
+      "claim": "家庭結構中，核心家庭存在於所有的人類社會當中，要不就是一個社會中唯一主要的家庭形式，要不就是更大型的家庭當中的基礎單位。",
+      "evidence": "因共同的生活 ， 常常會把一家與一戶混淆 ， 一家組成一戶 ， 則會把住所內的房客和寄宿者統計在內 。"
+    },
+    {
+      "id": "DV2::3488::insuf",
+      "gold": "insufficient",
+      "prediction": "refutes",
+      "claim": "九江市地處贛鄂皖湘四省交界，和江西省完全沒有關係。",
+      "evidence": "市境東南接上饒市 ， 南抵南昌市 、 宜春市 ， 西南界湖南省岳陽市 ， 西北鄰湖北省咸寧市 、 黃石市 ， 北隔長江與湖北省黃岡市 、 安徽省安慶市相望 ， 東北達安徽省池州市 。"
+    },
+    {
+      "id": "DV2::3304::ref",
+      "gold": "refutes",
+      "prediction": "insufficient",
+      "claim": "野果是指供應人類生食用途的植物果實。",
+      "evidence": "“ 野果 ” 則是相對於水果 ， 生長於非果園或野地植物所結的果實 ， 有些可食但水分不多 ， 有些則具毒性 。"
+    },
+    {
+      "id": "DV2::20384::sup",
+      "gold": "supports",
+      "prediction": "insufficient",
+      "claim": "謝苗·傑日尼奧夫於1648年成爲首位穿過白令海峽的歐洲人。",
+      "evidence": "1648年 ， 他從科雷馬河出發 ， 經過北冰洋 ， 穿過白令海峽 ， 從太平洋到達阿納德爾河 。"
+    },
+    {
+      "id": "DV2::26570::ref",
+      "gold": "refutes",
+      "prediction": "insufficient",
+      "claim": "最早源於中東肥沃月灣的大麥是鍾祥市主要農產品。",
+      "evidence": "主要的農產品有稻穀 、 小麥 、 棉花 、 芝麻等 。"
+    },
+    {
+      "id": "DV2::10569::insuf",
+      "gold": "insufficient",
+      "prediction": "refutes",
+      "claim": "臺北市政府主辦的2017年臺北燈節爲了配合臺北市政府的西區門戶計劃，在超市西區登場。",
+      "evidence": "2017臺北燈節展覽時間爲2017年2月4日至2017年2月12日 ， 在臺北市西門町及臺北西站特區 、 臺北府城北門登場 。"
+    },
+    {
+      "id": "DV2::10017::ref",
+      "gold": "refutes",
+      "prediction": "supports",
+      "claim": "由於分子生物在基原研究上的進步，域取代界稱爲生物最高類別。",
+      "evidence": "近年 ， 生物分子的基因研究發現上述分類法並不十分正確 ， 因此基於RNA結構和運作機制的不同 ， 引入了域作爲生物最高的類別 。"
+    }
+  ],
+  "recommendations": [
+    "优先检查 supports 召回：统计 supports→insufficient / supports→refutes 的错误切片",
+    "对高置信错误单独抽样人工复核，不要用总体 accuracy 掩盖类别召回",
+    "若继续提升，先做数据/标签审计，再考虑训练；不得在未被授权时启动训练"
+  ]
+}

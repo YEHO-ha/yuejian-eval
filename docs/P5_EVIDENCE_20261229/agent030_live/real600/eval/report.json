@@ -1,0 +1,5556 @@
+{
+  "total": 600,
+  "status": {
+    "completed": 600
+  },
+  "coverage": 1.0,
+  "scored": 600,
+  "class_counts": {
+    "refutes": 200,
+    "supports": 200,
+    "insufficient": 200
+  },
+  "char_precision": null,
+  "char_recall": null,
+  "macro_f1": 0.8046092478874719,
+  "char_f1": null,
+  "char_scored": 0,
+  "span_scored": 600,
+  "span_unknown": 600,
+  "per_class": {
+    "supports": {
+      "precision": 0.8424242424242424,
+      "recall": 0.695,
+      "f1": 0.7616438356164383
+    },
+    "refutes": {
+      "precision": 0.82,
+      "recall": 0.82,
+      "f1": 0.82
+    },
+    "insufficient": {
+      "precision": 0.7702127659574468,
+      "recall": 0.905,
+      "f1": 0.832183908045977
+    }
+  },
+  "normal_fpr": null,
+  "worst_case_normal_fpr": null,
+  "unfinished_normal": 0,
+  "by_language": {
+    "zh": {
+      "total": 600,
+      "status": {
+        "completed": 600
+      },
+      "coverage": 1.0,
+      "scored": 600,
+      "class_counts": {
+        "refutes": 200,
+        "supports": 200,
+        "insufficient": 200
+      },
+      "char_precision": null,
+      "char_recall": null,
+      "macro_f1": 0.8046092478874719,
+      "char_f1": null,
+      "char_scored": 0,
+      "span_scored": 600,
+      "span_unknown": 600,
+      "per_class": {
+        "supports": {
+          "precision": 0.8424242424242424,
+          "recall": 0.695,
+          "f1": 0.7616438356164383
+        },
+        "refutes": {
+          "precision": 0.82,
+          "recall": 0.82,
+          "f1": 0.82
+        },
+        "insufficient": {
+          "precision": 0.7702127659574468,
+          "recall": 0.905,
+          "f1": 0.832183908045977
+        }
+      },
+      "normal_fpr": null,
+      "worst_case_normal_fpr": null,
+      "unfinished_normal": 0
+    }
+  },
+  "calibration": {
+    "n": 600,
+    "accuracy": 0.8067,
+    "ece": 0.0971,
+    "selective_by_confidence": {
+      "1.0": 0.8067,
+      "0.9": 0.8352,
+      "0.8": 0.8625,
+      "0.7": 0.8905,
+      "0.5": 0.9433
+    }
+  },
+  "selective_policy": {
+    "n": 600,
+    "total_errors": 116,
+    "refins_errors": 29,
+    "by_threshold": {
+      "0.5": {
+        "coverage": 0.98,
+        "auto_accuracy": 0.8112,
+        "deferred": 12,
+        "error_deferral": 0.0431,
+        "refins_error_deferral": 0.069
+      },
+      "0.6": {
+        "coverage": 0.9433,
+        "auto_accuracy": 0.8286,
+        "deferred": 34,
+        "error_deferral": 0.1638,
+        "refins_error_deferral": 0.2759
+      },
+      "0.7": {
+        "coverage": 0.8783,
+        "auto_accuracy": 0.8349,
+        "deferred": 73,
+        "error_deferral": 0.25,
+        "refins_error_deferral": 0.3448
+      },
+      "0.8": {
+        "coverage": 0.7833,
+        "auto_accuracy": 0.866,
+        "deferred": 130,
+        "error_deferral": 0.4569,
+        "refins_error_deferral": 0.5862
+      },
+      "0.9": {
+        "coverage": 0.6717,
+        "auto_accuracy": 0.9007,
+        "deferred": 197,
+        "error_deferral": 0.6552,
+        "refins_error_deferral": 0.7241
+      }
+    }
+  },
+  "schema_version": "0.1",
+  "audit": {
+    "languages": {
+      "zh": 600
+    },
+    "relations": {
+      "refutes": 200,
+      "supports": 200,
+      "insufficient": 200
+    },
+    "duplicate_inputs": [],
+    "label_conflicts": [],
+    "cross_split_groups": []
+  },
+  "demo": false,
+  "sha256": {
+    "samples": "790e530fa746c1e7f4910bd643ab4705d0c0747c9ce7a483cd9863db5a6c9d5b"
+  },
+  "items": {
+    "DV2::21327::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::19769::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::30560::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::3039::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::22137::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::16168::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::2333::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::10332::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::22754::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::20248::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::8993::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::4914::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::28137::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::25539::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::9408::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::30716::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::8236::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::27203::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::26649::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::30789::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::14169::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::17340::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::31855::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::8062::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::5976::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::2549::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::31062::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::7832::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::11251::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::24845::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::12600::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::18847::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::26495::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::15573::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::3861::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::10004::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::27380::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::7348::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::14167::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::30577::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::20020::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::25331::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::11386::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::30638::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::30537::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::1179::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::810::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::10629::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "insufficient",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::17106::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::2778::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::18920::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::2545::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::3076::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::21282::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "insufficient",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::17105::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::19185::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::18610::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::29191::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::10020::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::19731::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::8815::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::1091::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::19126::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::3017::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::18905::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::13092::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::2719::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::12188::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::11217::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::2336::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::182::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::24564::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::5599::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::5174::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::5940::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::30970::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::3488::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "insufficient",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::18841::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::3000::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::1328::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::12707::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::12704::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::30538::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::18609::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::17380::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::15470::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::25577::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::3304::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::25823::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::22608::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::18385::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::27330::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::21308::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::1330::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::20384::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::18015::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::29551::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::26570::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::1114::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::10569::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "insufficient",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::10017::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::5491::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::11904::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::30710::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::25958::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::8816::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::3302::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::16224::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::12065::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::3018::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "insufficient",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::21425::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::28511::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::21329::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::15536::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::3645::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::23276::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::26565::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::18131::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::28515::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::26921::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::21868::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::31244::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::1795::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::7829::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::10784::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::2847::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::2134::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::12932::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::915::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::16692::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::1176::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::26600::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::7883::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::20824::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::1115::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::1875::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::8064::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::6874::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::27881::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::19777::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::25580::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::1490::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::22801::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::7239::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::7933::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::23277::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::19145::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::15469::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::30168::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::27103::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::21700::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::12542::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::7969::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::6136::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::25163::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::5972::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::1803::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::31979::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::31078::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::29360::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::6684::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::4842::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::30578::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::11269::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::6675::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::812::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::9198::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::4911::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::10546::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::5929::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::8438::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::1489::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::18388::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::20822::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::17393::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::1163::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "insufficient",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::13795::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::6103::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::11169::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::17787::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::22057::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::18658::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::7314::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::18919::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::26787::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::6422::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::3797::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::502::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::26009::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::21885::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::11642::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::10907::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::5016::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::6135::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::30788::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::26917::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::1494::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::26400::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::28049::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::13410::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::11420::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::27200::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::13091::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::1555::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::15111::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::4555::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::5185::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::5488::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::10623::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "insufficient",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::4919::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::16006::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::5715::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::21247::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::28501::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::27381::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::28461::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::25250::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::7414::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::27865::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::513::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::4247::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::30699::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::11293::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::15826::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::13711::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::2879::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::7833::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::11290::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::27879::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::18842::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::23701::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::7420::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::26605::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::26315::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::3649::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::1325::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::31120::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::19147::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::2629::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::21864::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::7499::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::1498::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::28084::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::7554::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::4917::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::6384::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::5079::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "insufficient",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::18130::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::24713::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::7819::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::5183::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::195::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::18958::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::13588::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::7932::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::520::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::29026::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::14313::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::8729::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::24846::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::6635::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::7254::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::7500::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::19184::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::11103::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::4729::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::26655::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::5091::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::23963::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::11425::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::4363::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::25779::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::23461::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::22805::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::23812::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::16403::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::31508::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::10438::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::10174::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::4673::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::31487::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::22055::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::5490::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::4785::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::9410::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::14060::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::21241::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::12185::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::27969::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::11252::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::31056::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::22753::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::20314::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::31505::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::20034::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::12708::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::5938::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::4847::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::18017::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::23808::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::17109::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::3863::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::26654::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::10883::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::20378::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::12305::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::31862::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::2603::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::4743::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::6679::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::7831::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::11808::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::11741::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "insufficient",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::26467::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::12538::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::8949::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::30166::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::28622::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::5686::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::24096::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::10885::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::8995::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::9409::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::31183::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::3043::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::23776::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::17051::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::5914::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::7889::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::24095::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::1557::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::7286::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::19146::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::17213::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::17377::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::2877::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::9752::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::1496::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::15247::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::23674::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::26571::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::1079::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::12604::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::3343::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::16514::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::23703::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::510::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::18138::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::10095::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::26920::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::961::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::1001::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::29273::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "insufficient",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::6872::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::1002::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::849::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::15198::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::29130::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::11250::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::3452::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::12283::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::12706::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::6088::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::6456::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::5913::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::6458::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::26371::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::17376::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::6925::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::23673::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::31860::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::10334::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::11806::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::4791::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::6196::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::3340::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::23280::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "insufficient",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::30167::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::20381::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::20308::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::3080::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::1487::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::512::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::21692::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::999::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::11882::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::11636::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::5709::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::3810::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::21698::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::14356::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::3455::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::13709::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::14358::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::19728::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::25157::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::24926::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::4214::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::22928::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::16695::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::11865::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::1800::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::10624::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::27335::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "insufficient",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::18924::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::12351::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::2098::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::20015::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::30556::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::11908::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::2097::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::14173::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::26369::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::28786::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::21306::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::4923::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::17103::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::16517::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::31827::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::3074::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::21305::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::11384::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::20241::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::14361::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::24244::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::26313::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::14645::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::23062::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::31507::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::23843::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "insufficient",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::5941::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::8387::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::1651::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::5848::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::25890::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::4140::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::16518::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::11256::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::21819::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::29127::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::18390::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::16408::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::29024::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::4217::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::25678::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::5412::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::1797::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::20239::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::17786::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::4633::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::28087::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::14894::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::23057::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::31000::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::6380::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::1588::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::496::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::5687::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::18384::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::13793::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::28283::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::3341::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::998::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::5602::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::6423::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::11389::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "insufficient",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::2130::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::15504::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::1609::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::12137::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::26471::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::21326::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::17208::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::28919::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::12064::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::14899::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::5175::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::31488::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::26783::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::3004::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::30330::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::19161::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::22710::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::11638::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::22140::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::4557::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::6525::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::10002::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::7417::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::14893::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::10913::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::24098::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::26665::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::28782::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::12352::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::18657::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::189::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::1161::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::20655::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::27924::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::28312::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::30521::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::14587::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::11423::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::5401::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::21470::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::21888::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::14647::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::25480::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::17050::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::27871::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::19190::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::7504::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::11914::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::22704::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::6424::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::15178::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::28499::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "insufficient",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::20250::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::27968::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "insufficient",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::3492::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::29022::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::12602::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::13406::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::22709::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::14360::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::11640::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::7887::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::30151::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::1610::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::3303::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::21242::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::6546::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::18437::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::20246::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::18608::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::28907::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::27884::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::2546::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "insufficient",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::1497::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::5683::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::5184::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::27101::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::30327::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::26651::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::6873::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::26720::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::15610::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::28463::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::11745::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::26006::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::23773::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::5538::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::7347::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "insufficient",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::18904::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::19286::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::22756::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::15109::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::24931::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::23520::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::10169::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::2076::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::12599::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::27697::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::14168::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::16407::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::5685::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::846::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::25162::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::16189::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::15212::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::31121::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::16506::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "insufficient",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::1771::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::21689::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::6871::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::10409::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::28047::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::1646::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::12136::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::31976::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::5186::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::10779::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::31858::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::15251::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::24245::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::6864::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::6586::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::4912::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::27383::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "refutes",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::30536::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::7344::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "refutes",
+      "reference": "supports",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::11268::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::1175::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::27503::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::4761::ref": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "refutes",
+      "relation_ok": false,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::25066::sup": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "supports",
+      "reference": "supports",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::23559::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::4250::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    },
+    "DV2::29486::insuf": {
+      "status": "completed",
+      "lang": "zh",
+      "prediction": "insufficient",
+      "reference": "insufficient",
+      "relation_ok": true,
+      "span_ok": null,
+      "citation_ok": null
+    }
+  }
+}
