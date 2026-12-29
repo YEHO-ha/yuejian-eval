@@ -1,0 +1,39 @@
+{
+  "freeze_id": "rc7-r2.1.1-0.6.0rc1-freeze-20261229",
+  "product_version": "0.6.0rc1",
+  "status": "FROZEN",
+  "source": {
+    "repo": "YEHO-ha/yuejian-eval",
+    "branch": "work/rc7-product-ux",
+    "remote_commit": "2e0bc08827903f5be99518102d1e760217a7127a",
+    "local_checkout_commit": "a8f8e9807587066c75478e624fb6e772796576e3",
+    "note": "local and remote commits have identical tree for the frozen source; remote commit is canonical",
+    "tag": "rc7-quality-audit-r2.1.1",
+    "tag_object": "652a1d7ca2505ac43818155729ec3817905dee54",
+    "tag_target": "2e0bc08827903f5be99518102d1e760217a7127a"
+  },
+  "delivery": {
+    "repo": "YEHO-ha/yuejian-rc7-r21-1-delivery",
+    "remote_commit": "41a9dbb316301de40ec3f66afff567163ee5974c",
+    "actual_files": 79,
+    "base_manifest_entries": 44,
+    "full_manifest_entries": 78,
+    "evidence_manifest_entries": 31,
+    "manifest_bad": 0,
+    "path": "C:/Users/YEHO/Documents/ChatGPT/粤鉴AI/_mvp_outside/rc7_release_final_r21_1"
+  },
+  "artifacts": {
+    "wheel_sha256": "bf54350f13a98451e906dbb2c4b9201afdf08ebf14659c6e27a07cfe96685dee",
+    "wheel_bytes": 949020,
+    "source_zip_sha256": "41b7c307f758849f77e2191668d8bfef5022041edb3fc0e1941b12aa101f174c",
+    "source_zip_bytes": 12974393
+  },
+  "rollback_baselines": [
+    {"name": "RC6 canonical", "tag": "rc6-canonical", "commit": "de4086e15d293110aa6e3c2801c0a1f23bb73194"},
+    {"name": "RC7 R2.1.1", "tag": "rc7-quality-audit-r2.1.1", "commit": "2e0bc08827903f5be99518102d1e760217a7127a"},
+    {"name": "RC7 R2.1 (unchanged)", "tag": "rc7-quality-audit-r2.1", "commit": "deea3e7abe9fc2fee92703c31552b0d6017ca2b5"},
+    {"name": "RC7 R2 (unchanged)", "tag": "rc7-quality-audit-r2", "commit": "44ee6a0bbe56766e55d8cef10d722db41a219aa2"}
+  ],
+  "frozen_engine_rule": "No changes to yuejian_eval.py, backends.py, span_backend.py, runner.py or frozen docs during the next phase.",
+  "verified_by": "R21_1_AUDIT_REPORT.md and evidence/EVIDENCE_SHA256.txt"
+}

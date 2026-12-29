@@ -15,6 +15,7 @@ from .executor import execute, plan_run
 from .generic_eval import run_task as run_generic_task
 from .research_diagnose import (compare_models, false_alarm_audit, fpr_operating_points,
                                 load_jsonl, protocol_audit)
+from .safety import assert_metric_schema, safety_manifest
 from .model_registry import list_models
 from .orchestrator import load_state, request_control, run_pipeline
 from .planner import plan_multi_models, plan_task, planner_status, replan
@@ -122,6 +123,11 @@ def main(argv=None):
     p.add_argument("--config", help="JSON mapping of model->config for protocol mode")
     p.add_argument("--rows", help="JSONL rows for false-alarm or fpr mode")
     p.add_argument("--out", required=True)
+
+    p = sub.add_parser("safety-check", help="print frozen metric and rollback safety manifest")
+    p.add_argument("--out", required=True)
+    p.add_argument("--metrics", help="optional metrics.json to check")
+    p.add_argument("--kind", choices=("relation", "span", "generic_classification", "generic_character_span"))
 
     p = sub.add_parser("trial", help="validate or score a real human-trial packet")
     trial_sub = p.add_subparsers(dest="trial_cmd", required=True)
@@ -232,6 +238,15 @@ def main(argv=None):
                 result = false_alarm_audit(load_jsonl(a.rows))
             else:
                 result = fpr_operating_points(load_jsonl(a.rows))
+            _dump(result, a.out)
+            return 0
+        if a.cmd == "safety-check":
+            result = safety_manifest()
+            if a.metrics:
+                if not a.kind:
+                    raise AgentError("safety-check --metrics requires --kind")
+                assert_metric_schema(_load(a.metrics), a.kind)
+                result["metrics_checked"] = {"path": a.metrics, "kind": a.kind, "ok": True}
             _dump(result, a.out)
             return 0
         if a.cmd == "pipeline-status":

@@ -1,0 +1,73 @@
+{
+  "metric_spec_version": "0.3.0",
+  "metric_spec_sha256": "8dc02aefd388548cb071ccd0eeafe317061c7362e046cabbfb1f670e8bceaf75",
+  "metric_spec": {
+    "version": "0.3.0",
+    "relation": [
+      "total",
+      "coverage",
+      "scored",
+      "macro_f1",
+      "per_class"
+    ],
+    "span": [
+      "n_rows",
+      "precision",
+      "recall",
+      "f1",
+      "char_tp",
+      "char_fp",
+      "char_fn",
+      "clean_false_alarm_rate",
+      "clean_rows",
+      "gold_unknown"
+    ],
+    "generic_classification": [
+      "total",
+      "scored",
+      "coverage",
+      "accuracy",
+      "macro_f1",
+      "per_class"
+    ],
+    "generic_character_span": [
+      "total",
+      "scored",
+      "coverage",
+      "char_precision",
+      "char_recall",
+      "char_f1"
+    ],
+    "rules": {
+      "macro_f1": "present-class macro; absent classes do not silently count as 0",
+      "coverage": "scored / total; failed/unknown must stay in denominator",
+      "span": "character TP/FP/FN from gold and predicted character offsets"
+    }
+  },
+  "frozen_engine_sha256": {
+    "yuejian_eval.py": "61d46b9d1979f371c9ea3ff12163a7b3480c98f9d2105d83c8697887d4c61671",
+    "backends.py": "ca270e3ec592efb579366bfc074027bf904efa054073ea1a3bbfb6c4d9d75796",
+    "span_backend.py": "24371897ff9634e634e782d6ed35950f19980b64a54f4930587ee780d7b024e5"
+  },
+  "rollback_baselines": {
+    "rc6_canonical": "de4086e15d293110aa6e3c2801c0a1f23bb73194",
+    "rc7_r2_1_1": "2e0bc08827903f5be99518102d1e760217a7127a",
+    "agent_v0_1_0rc1": "595ffd5af99b9addea80754c7890f3d03efe4fbe",
+    "agent_v0_2_0rc1": "c51334e"
+  },
+  "forbidden_actions": [
+    "training",
+    "delete_gold",
+    "external_data_export",
+    "paid_api_without_authorization",
+    "publish_without_authorization"
+  ],
+  "policy": {
+    "no_training_without_authorization": true,
+    "no_external_data_export": true,
+    "no_paid_api_without_authorization": true,
+    "no_auto_gold_change": true,
+    "no_auto_record_delete": true,
+    "no_fabricated_human_trial": true
+  }
+}

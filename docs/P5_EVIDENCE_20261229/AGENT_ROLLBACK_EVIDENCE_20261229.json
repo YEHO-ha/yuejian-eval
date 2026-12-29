@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-29",
+  "branch": "feature/evaluation-agent",
+  "base_commit": "2e0bc08827903f5be99518102d1e760217a7127a",
+  "agent_tip": "595ffd5af99b9addea80754c7890f3d03efe4fbe",
+  "changed_files": 26,
+  "insertions": 1850,
+  "frozen_engine_diff": [],
+  "frozen_engine_files_checked": [
+    "yuejian_eval.py",
+    "backends.py",
+    "span_backend.py",
+    "runner.py"
+  ],
+  "rollback": {
+    "to_enumerated_base": "git checkout 2e0bc08827903f5be99518102d1e760217a7127a",
+    "or_revert_branch": "git revert --no-commit 2e0bc08827903f5be99518102d1e760217a7127a..595ffd5af99b9addea80754c7890f3d03efe4fbe",
+    "note": "The frozen RC7-R2.1.1 and RC6 tags were not moved; Agent changes are confined to the agent/ package and test_agent_*.py."
+  },
+  "verification": {
+    "full_tests": "Ran 1190 tests in 46.456s — OK",
+    "acceptance": "10/10 real run artifacts passed, including exact frozen-engine SHA equality",
+    "engine_sha_unchanged_in_runs": true
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-29",
+  "app": "agent.studio_server",
+  "flow": [
+    "/api/agent/bootstrap",
+    "/api/agent/plan",
+    "/api/agent/run",
+    "/api/agent/job",
+    "/api/agent/result"
+  ],
+  "job_id": "acd98cf58c68",
+  "pipeline_id": "20261229-025401-fe5e3bc2",
+  "status": "completed",
+  "steps": [
+    {
+      "name": "preflight",
+      "status": "completed"
+    },
+    {
+      "name": "eval",
+      "status": "completed",
+      "attempt": 1,
+      "run_dir": "/tmp/yj_soft/cand020/runs/studio_api_smoke/eval",
+      "exit_code": 0,
+      "error": null
+    },
+    {
+      "name": "diagnose",
+      "status": "completed"
+    },
+    {
+      "name": "report",
+      "status": "completed"
+    },
+    {
+      "name": "acceptance",
+      "status": "completed"
+    }
+  ],
+  "acceptance_ok": true,
+  "n_passed": 1,
+  "n_failed": 0,
+  "note": "真实 HTTP 交互式执行，非静态页；12 行 supports smoke，macro_f1 null 属预期"
+}
