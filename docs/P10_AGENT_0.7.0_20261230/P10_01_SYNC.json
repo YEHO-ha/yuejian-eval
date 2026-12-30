@@ -179,10 +179,10 @@
     "No credentials, model weights, or restricted data are included in this manifest."
   ],
   "p10_source_branch": "feature/evaluation-agent-0.7.0",
-  "p10_code_commit": "cd97d08",
-  "p10_remote_branch": "agent/evaluation-agent-0.7.0",
-  "p10_remote_head": "cd97d08ba602b316ffc93b4d96c40e28b5df0a60",
-  "p10_remote_readback_ls_remote": "cd97d08ba602b316ffc93b4d96c40e28b5df0a60\trefs/heads/agent/evaluation-agent-0.7.0",
+  "p10_code_commit": "d45ad9b1b1b0b69e40f81e7d61f4e5ac1147cab3",
+  "p10_remote_branch": "feature/evaluation-agent-0.7.0",
+  "p10_remote_head": "d45ad9b1b1b0b69e40f81e7d61f4e5ac1147cab3",
+  "p10_remote_readback_ls_remote": "d45ad9b1b1b0b69e40f81e7d61f4e5ac1147cab3\trefs/heads/feature/evaluation-agent-0.7.0",
   "p10_wheel": {
     "path": "dist_p10/yuejian_eval-0.7.0rc1-py3-none-any.whl",
     "sha256": "5f04e89b5a6073bac74016e00d545df81d95acde72aa288a52f3c909dfa99a0e",
