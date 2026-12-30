@@ -121,7 +121,7 @@ def main():
         "p10_02": {"status": p02["status"], "evidence": "P10_02_PLANNER.json"},
         "p10_03": {"status": case_status("P10_03_NLP.json"), "evidence": "P10_03_NLP.json"},
         "p10_04": {"status": case_status("P10_04_IMAGE_ANOMALY.json"), "evidence": "P10_04_IMAGE_ANOMALY.json"},
-        "p10_05": {"status": "BLOCKED", "reason": "real 3DMatch point-cloud files unavailable; metric contract tested only", "evidence": "P10_05_POINTCLOUD.json"},
+        "p10_05": {"status": "BLOCKED", "reason": "real 3DMatch point-cloud files unavailable; metric contract tested only; data audit P10_05_DATA_AUDIT.md", "evidence": "P10_05_POINTCLOUD.json"},
         "p10_06": {"status": case_status("P10_06_UX.json"), "evidence": "P10_06_UX.json"},
         "p10_07": {"status": p07["status"], "human_trial": "BLOCKED", "evidence": "P10_07_INSTALL.json"},
         "blocked": ["P10-05 real 3DMatch data", "P10-07 human trial (no real participants)"],

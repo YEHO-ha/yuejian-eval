@@ -87,7 +87,7 @@ def evaluate_rows(rows, inlier_threshold=0.05, rr_rot_deg=5.0, rr_trans=0.3):
 def main(data_path=None, out_path=None):
     if not data_path or not os.path.isfile(data_path):
         result = {"schema": "yuejian.p10_05_pointcloud.v1", "status": "BLOCKED",
-                  "reason": "real 3DMatch point-cloud files are not present; only metadata .pkl exists",
+                  "reason": "real 3DMatch point-cloud files are not present in the environment; no real registration dataset found",
                   "expected_data": ["3DMatch .pth point clouds", "3DLoMatch .pth point clouds"],
                   "plugin_contract": "PASS",
                   "note": "no synthetic point cloud is reported as real generalization"}

@@ -22,7 +22,7 @@
   },
   "p10_05": {
     "status": "BLOCKED",
-    "reason": "real 3DMatch point-cloud files unavailable; metric contract tested only",
+    "reason": "real 3DMatch point-cloud files unavailable; metric contract tested only; data audit P10_05_DATA_AUDIT.md",
     "evidence": "P10_05_POINTCLOUD.json"
   },
   "p10_06": {

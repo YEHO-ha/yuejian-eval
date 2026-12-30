@@ -1,11 +1,23 @@
 {
   "schema": "yuejian.p10_05_pointcloud.v1",
   "status": "BLOCKED",
-  "reason": "real 3DMatch point-cloud files are not present; only metadata .pkl exists",
+  "reason": "real 3DMatch point-cloud files are not present in the environment; no real registration dataset found",
   "expected_data": [
     "3DMatch .pth point clouds",
     "3DLoMatch .pth point clouds"
   ],
   "plugin_contract": "PASS",
-  "note": "no synthetic point cloud is reported as real generalization"
+  "note": "no synthetic point cloud is reported as real generalization",
+  "data_audit": {
+    "doc": "P10_05_DATA_AUDIT.md",
+    "checked_at": "2026-12-30T19:42:00+08:00",
+    "searched_roots": [
+      "/data/audio/yehaochuan/TTS-TraceBench",
+      "/data/audio/yehaochuan/v84work",
+      "/tmp/yj_soft",
+      "/data/audio/yehaochuan",
+      "/tmp"
+    ],
+    "result": "no real 3DMatch/3DLoMatch point-cloud directories or files found"
+  }
 }
