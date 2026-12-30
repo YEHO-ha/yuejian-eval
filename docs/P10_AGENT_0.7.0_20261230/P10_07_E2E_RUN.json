@@ -1,5 +1,5 @@
 {
-  "run_id": "20261230-190040-f4099186",
+  "run_id": "20261230-195049-f4099186",
   "task": "hatexplain_precomputed",
   "kind": "classification",
   "status": "completed",
@@ -32,8 +32,8 @@
     "mapping": {},
     "positive": "hatespeech"
   },
-  "started_at": "2026-12-30T19:00:40",
-  "finished_at": "2026-12-30T19:00:40",
+  "started_at": "2026-12-30T19:50:49",
+  "finished_at": "2026-12-30T19:50:49",
   "n_rows": 600,
   "metrics": {
     "kind": "classification",
@@ -81,7 +81,7 @@
     }
   },
   "metrics_sha256": "22990bd566c56fc72228a172440d66095f11641263051699b0e59d9e6e11eef4",
-  "predictions": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_p10_e2e_cls3\\predictions.jsonl",
+  "predictions": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_p10_e2e_cls4\\predictions.jsonl",
   "no_training": true,
   "network": false
 }

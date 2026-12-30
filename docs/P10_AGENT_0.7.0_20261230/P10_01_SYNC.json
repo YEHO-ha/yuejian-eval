@@ -181,12 +181,12 @@
   "p10_source_branch": "feature/evaluation-agent-0.7.0",
   "p10_code_commit": "a144e54b5457ec7cd9391262d1647d29c500418b",
   "p10_remote_branch": "agent/evaluation-agent-0.7.0",
-  "p10_remote_head": "5906959751d2f04a41fd23de9147899a8a3e14aa",
-  "p10_remote_readback_ls_remote": "5906959751d2f04a41fd23de9147899a8a3e14aa\trefs/heads/agent/evaluation-agent-0.7.0",
+  "p10_remote_head": "8f4c8df9d6fe64563bdec66cc052bebac21d0310",
+  "p10_remote_readback_ls_remote": "8f4c8df9d6fe64563bdec66cc052bebac21d0310\trefs/heads/agent/evaluation-agent-0.7.0",
   "p10_wheel": {
     "path": "dist_p10/yuejian_eval-0.7.0rc1-py3-none-any.whl",
-    "sha256": "51a428fc477669f0bc6a750b747db5d3617d0a97ef508b0adcfde03cb84d3e80",
-    "bytes": 1169231
+    "sha256": "cf15f0ed48c7f91edede7a7aa5e0126d3c6ea3a14b52909f3a73b67ddefc9631",
+    "bytes": 1169232
   },
   "p10_files": [
     {
@@ -241,22 +241,22 @@
     },
     {
       "path": "docs/P10_AGENT_0.7.0_20261230/P10_07_E2E_RUN.json",
-      "sha256": "2d0eb416dfccb488789af2482634c20a38e52114720f53b1beaa1ae980efbf8c",
-      "bytes": 2360
+      "sha256": "52ce435167080f43dbdc8a87c2553205175ac8e4a232e5f1945f8ebd30c2b5e0",
+      "bytes": 2361
     },
     {
       "path": "docs/P10_AGENT_0.7.0_20261230/P10_07_INSTALL.json",
-      "sha256": "4c0b903da17d9411fa5241f97024d50f475c1d0baad3f8883bc4c98b15362d9a",
+      "sha256": "3e16702465b8a85832d22c3de414655380652f4dfcbc020ff3d749eb220d94f0",
       "bytes": 3771
     },
     {
       "path": "docs/P10_AGENT_0.7.0_20261230/P10_07_TEST_SUITE.log",
-      "sha256": "6a5b5d5f6e59096ccd5e9c61cde0ab5a76082add548f7f8b5e920753c7fcc180",
+      "sha256": "185383b47c55c5a10b0bf7c78da398d28cc3b4c99f34d919a16e11b92e4b0502",
       "bytes": 42
     },
     {
       "path": "docs/P10_AGENT_0.7.0_20261230/P10_07_VERIFY_INSTALL.log",
-      "sha256": "a7115fd91fee47e37c02c4dfbe515a6ee560c2fdf14c7dc6bf07346cc300979e",
+      "sha256": "7748c5d51c999cb974f4ce263ff79f1e051fc8dc753186c59b123791cf816590",
       "bytes": 2488
     },
     {

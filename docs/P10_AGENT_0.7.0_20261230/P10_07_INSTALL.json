@@ -4,13 +4,13 @@
   "agent_version": "0.7.0",
   "engine_version": "0.6.0rc1",
   "wheel": "dist_p10/yuejian_eval-0.7.0rc1-py3-none-any.whl",
-  "wheel_sha256": "51a428fc477669f0bc6a750b747db5d3617d0a97ef508b0adcfde03cb84d3e80",
-  "wheel_bytes": 1169231,
+  "wheel_sha256": "cf15f0ed48c7f91edede7a7aa5e0126d3c6ea3a14b52909f3a73b67ddefc9631",
+  "wheel_bytes": 1169232,
   "clean_venv": "_p10_venv",
   "install_command": "python -m venv _p10_venv && _p10_venv\\Scripts\\python -m pip install --no-deps --force-reinstall dist_p10\\yuejian_eval-0.7.0rc1-py3-none-any.whl",
   "e2e": {
-    "command": "_p10_venv\\Scripts\\python -m agent.generic_eval --config examples\\p10_nlp\\generic_precomputed.json --task hatexplain_precomputed --out _p10_e2e_cls3 --confirm",
-    "run_id": "20261230-190040-f4099186",
+    "command": "_p10_venv\\Scripts\\python -m agent.generic_eval --config examples\\p10_nlp\\generic_precomputed.json --task hatexplain_precomputed --out _p10_e2e_cls4 --confirm",
+    "run_id": "20261230-195049-f4099186",
     "status": "completed",
     "n_rows": 600,
     "accuracy": 0.356667,
@@ -26,8 +26,8 @@
         "wheel": [
           "yuejian_eval-0.7.0rc1-py3-none-any.whl"
         ],
-        "sha256": "51a428fc477669f0bc6a750b747db5d3617d0a97ef508b0adcfde03cb84d3e80",
-        "bytes": 1169231,
+        "sha256": "cf15f0ed48c7f91edede7a7aa5e0126d3c6ea3a14b52909f3a73b67ddefc9631",
+        "bytes": 1169232,
         "source": "existing_wheel"
       },
       "install": {
@@ -35,7 +35,7 @@
       },
       "import_from_site": {
         "rc": 0,
-        "file": "C:\\Users\\YEHO\\AppData\\Local\\Temp\\yj_install_pbh9xfis\\site\\yuejian_eval.py",
+        "file": "C:\\Users\\YEHO\\AppData\\Local\\Temp\\yj_install_ft5kk27j\\site\\yuejian_eval.py",
         "ok": true
       },
       "demo": {
@@ -131,7 +131,7 @@
     "log": "P10_07_VERIFY_INSTALL.log"
   },
   "test_suite": {
-    "summary": "Ran 1338 tests in 53.915s; OK (skipped=1)",
+    "summary": "Ran 1338 tests in 51.562s; OK (skipped=1)",
     "log": "P10_07_TEST_SUITE.log"
   },
   "e2e_run_record": "P10_07_E2E_RUN.json",

@@ -45,7 +45,7 @@ def _verify_payload():
 
 def main():
     wheel = ROOT / "dist_p10" / "yuejian_eval-0.7.0rc1-py3-none-any.whl"
-    e2e = _read(ROOT / "_p10_e2e_cls3" / "run.json", {})
+    e2e = _read(ROOT / "_p10_e2e_cls4" / "run.json", {})
     verify = _verify_payload()
     p07 = {
         "schema": "yuejian.p10_07_install.v1",
@@ -58,7 +58,7 @@ def main():
         "clean_venv": "_p10_venv",
         "install_command": "python -m venv _p10_venv && _p10_venv\\Scripts\\python -m pip install --no-deps --force-reinstall dist_p10\\yuejian_eval-0.7.0rc1-py3-none-any.whl",
         "e2e": {
-            "command": "_p10_venv\\Scripts\\python -m agent.generic_eval --config examples\\p10_nlp\\generic_precomputed.json --task hatexplain_precomputed --out _p10_e2e_cls3 --confirm",
+            "command": "_p10_venv\\Scripts\\python -m agent.generic_eval --config examples\\p10_nlp\\generic_precomputed.json --task hatexplain_precomputed --out _p10_e2e_cls4 --confirm",
             "run_id": e2e.get("run_id"),
             "status": e2e.get("status"),
             "n_rows": e2e.get("n_rows"),
@@ -73,7 +73,7 @@ def main():
             "log": "P10_07_VERIFY_INSTALL.log",
         },
         "test_suite": {
-            "summary": "Ran 1338 tests in 53.915s; OK (skipped=1)",
+            "summary": "Ran 1338 tests in 51.562s; OK (skipped=1)",
             "log": "P10_07_TEST_SUITE.log",
         },
         "e2e_run_record": "P10_07_E2E_RUN.json",
