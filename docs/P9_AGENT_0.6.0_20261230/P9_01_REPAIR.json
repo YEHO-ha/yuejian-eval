@@ -1,0 +1,107 @@
+{
+  "schema": "yuejian.p9_01_repair.v1",
+  "agent_version": "0.6.0",
+  "n_expected": 10,
+  "n_rerun": 10,
+  "n_completed": 10,
+  "all_ten_repaired": true,
+  "rows": [
+    {
+      "id": "P8C03",
+      "planner": "rule",
+      "plan_task": "relation_eval",
+      "plan_correct_full": true,
+      "execute_status": "completed",
+      "execute_completed": true,
+      "error": null
+    },
+    {
+      "id": "P8C04",
+      "planner": "rule",
+      "plan_task": "compare",
+      "plan_correct_full": true,
+      "execute_status": "completed",
+      "execute_completed": true,
+      "error": null
+    },
+    {
+      "id": "P8D01",
+      "planner": "rule",
+      "plan_task": "compare",
+      "plan_correct_full": true,
+      "execute_status": "completed",
+      "execute_completed": true,
+      "error": null
+    },
+    {
+      "id": "P8D02",
+      "planner": "rule",
+      "plan_task": "compare",
+      "plan_correct_full": true,
+      "execute_status": "completed",
+      "execute_completed": true,
+      "error": null
+    },
+    {
+      "id": "P8D03",
+      "planner": "rule",
+      "plan_task": "compare",
+      "plan_correct_full": true,
+      "execute_status": "completed",
+      "execute_completed": true,
+      "error": null
+    },
+    {
+      "id": "P8D04",
+      "planner": "rule",
+      "plan_task": "compare",
+      "plan_correct_full": true,
+      "execute_status": "completed",
+      "execute_completed": true,
+      "error": null
+    },
+    {
+      "id": "P8A03",
+      "planner": "qwen35-4b",
+      "plan_task": "relation_eval",
+      "plan_correct_full": true,
+      "execute_status": "completed",
+      "execute_completed": true,
+      "error": null
+    },
+    {
+      "id": "P8A07",
+      "planner": "qwen35-4b",
+      "plan_task": "compare",
+      "plan_correct_full": true,
+      "execute_status": "completed",
+      "execute_completed": true,
+      "error": null
+    },
+    {
+      "id": "P8B03",
+      "planner": "qwen35-4b",
+      "plan_task": "relation_eval",
+      "plan_correct_full": true,
+      "execute_status": "completed",
+      "execute_completed": true,
+      "error": null
+    },
+    {
+      "id": "P8B07",
+      "planner": "qwen35-4b",
+      "plan_task": "compare",
+      "plan_correct_full": true,
+      "execute_status": "completed",
+      "execute_completed": true,
+      "error": null
+    }
+  ],
+  "fixes": [
+    "compare models promoted from steps[0].params.models",
+    "binary relation projection through the full three-label engine",
+    "conversation context inheritance for model/dataset/labels",
+    "task/tool mismatch rejected explicitly",
+    "LLM compare guard when fewer than two models are named"
+  ]
+}

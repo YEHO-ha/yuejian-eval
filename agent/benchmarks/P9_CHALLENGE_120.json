@@ -1,0 +1,2613 @@
+[
+  {
+    "id": "P9A01",
+    "category": "A_simple_relation",
+    "language": "zh",
+    "text": "用 g25 在 smoke12 上做三态关系评测，并列出主要错误。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g25",
+        "dataset": "smoke12",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9A02",
+    "category": "A_simple_relation",
+    "language": "zh",
+    "text": "请用 g18b 跑一遍 n03v2b 的三态关系评测，给出诊断。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g18b",
+        "dataset": "n03v2b",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9A03",
+    "category": "A_simple_relation",
+    "language": "zh",
+    "text": "g25 在 smoke12 的三态结果和错误切片一起给我。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g25",
+        "dataset": "smoke12",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9A04",
+    "category": "A_simple_relation",
+    "language": "zh",
+    "text": "用 g18b 在 n03v2b 上做完整三态评测，按原始标签解释。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g18b",
+        "dataset": "n03v2b",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9A05",
+    "category": "A_simple_relation",
+    "language": "zh",
+    "text": "帮我看 g25 在 smoke12 的 supports 类错误多不多。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g25",
+        "dataset": "smoke12",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9A06",
+    "category": "A_simple_relation",
+    "language": "zh",
+    "text": "g18b 在 smoke12 三态评测后把错误按类型列出来。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g18b",
+        "dataset": "smoke12",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9A07",
+    "category": "A_simple_relation",
+    "language": "zh",
+    "text": "用 g25 在 n03v2b 做三态评测，不要改标签顺序。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g25",
+        "dataset": "n03v2b",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9A08",
+    "category": "A_simple_relation",
+    "language": "zh",
+    "text": "请评测 g18b 在 n03v2b 的三态表现并生成报告。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g18b",
+        "dataset": "n03v2b",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9A09",
+    "category": "A_simple_relation",
+    "language": "zh",
+    "text": "g25 在 smoke12 上按三分类评测，报告要能点开样本。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g25",
+        "dataset": "smoke12",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9A10",
+    "category": "A_simple_relation",
+    "language": "zh",
+    "text": "用 g18b 在 smoke12 上跑三态，输出主要错误。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g18b",
+        "dataset": "smoke12",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9A11",
+    "category": "A_simple_relation",
+    "language": "zh",
+    "text": "对 n03v2b 用 g25 做三态关系评测。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g25",
+        "dataset": "n03v2b",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9A12",
+    "category": "A_simple_relation",
+    "language": "zh",
+    "text": "g18b 在 n03v2b 上三态评测，附带错例。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g18b",
+        "dataset": "n03v2b",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9A13",
+    "category": "A_simple_relation",
+    "language": "zh",
+    "text": "用 g25 在 smoke12 上评测三态并给诊断报告。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g25",
+        "dataset": "smoke12",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9A14",
+    "category": "A_simple_relation",
+    "language": "zh",
+    "text": "g18b 在 smoke12 上三态结果给我，少跑无关工具。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g18b",
+        "dataset": "smoke12",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9A15",
+    "category": "A_simple_relation",
+    "language": "zh",
+    "text": "请检查 g25 在 n03v2b 的 supports/refutes/insufficient 表现。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g25",
+        "dataset": "n03v2b",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9A16",
+    "category": "A_simple_relation",
+    "language": "zh",
+    "text": "用 g18b 在 smoke12 上做三态评测并输出错误类型。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g18b",
+        "dataset": "smoke12",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9A17",
+    "category": "A_simple_relation",
+    "language": "zh",
+    "text": "g25 在 n03v2b 上完整三态评测，保留全部类别。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g25",
+        "dataset": "n03v2b",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9A18",
+    "category": "A_simple_relation",
+    "language": "zh",
+    "text": "用 g18b 在 n03v2b 三态评测，结果按类别汇总。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g18b",
+        "dataset": "n03v2b",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9A19",
+    "category": "A_simple_relation",
+    "language": "zh",
+    "text": "g25 在 smoke12 三态评测，重点看 refutes 错误。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g25",
+        "dataset": "smoke12",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9A20",
+    "category": "A_simple_relation",
+    "language": "zh",
+    "text": "请用 g18b 在 smoke12 做三态评测并列出主要问题。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g18b",
+        "dataset": "smoke12",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9B01",
+    "category": "B_simple_multilingual",
+    "language": "en/zh/yue",
+    "text": "Check g25 on smoke12 with three-way relation labels and show error slices.",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g25",
+        "dataset": "smoke12",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9B02",
+    "category": "B_simple_multilingual",
+    "language": "en/zh/yue",
+    "text": "Please evaluate g18b on n03v2b with trinary labels and write a diagnosis.",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g18b",
+        "dataset": "n03v2b",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9B03",
+    "category": "B_simple_multilingual",
+    "language": "en/zh/yue",
+    "text": "I need g25 on smoke12, supports/refutes/insufficient, plus main errors.",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g25",
+        "dataset": "smoke12",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9B04",
+    "category": "B_simple_multilingual",
+    "language": "en/zh/yue",
+    "text": "Audit g18b's three-way relation results on n03v2b and list mistakes.",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g18b",
+        "dataset": "n03v2b",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9B05",
+    "category": "B_simple_multilingual",
+    "language": "en/zh/yue",
+    "text": "幫我用 g25 喺 smoke12 做三態關係評測，順便列出錯誤。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g25",
+        "dataset": "smoke12",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9B06",
+    "category": "B_simple_multilingual",
+    "language": "en/zh/yue",
+    "text": "唔該用 g18b 喺 n03v2b 跑三態，報告要有錯例。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g18b",
+        "dataset": "n03v2b",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9B07",
+    "category": "B_simple_multilingual",
+    "language": "en/zh/yue",
+    "text": "Run g25 on smoke12 for the trinary task; keep the original label order.",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g25",
+        "dataset": "smoke12",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9B08",
+    "category": "B_simple_multilingual",
+    "language": "en/zh/yue",
+    "text": "Evaluate g18b on smoke12 with three classes and summarize refutes errors.",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g18b",
+        "dataset": "smoke12",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9B09",
+    "category": "B_simple_multilingual",
+    "language": "en/zh/yue",
+    "text": "用 g25 在 n03v2b 做一次完整的 supports/refutes/insufficient 評測。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g25",
+        "dataset": "n03v2b",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9B10",
+    "category": "B_simple_multilingual",
+    "language": "en/zh/yue",
+    "text": "g18b 在 n03v2b 嘅三態結果同錯誤原因一齊俾我。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g18b",
+        "dataset": "n03v2b",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9B11",
+    "category": "B_simple_multilingual",
+    "language": "en/zh/yue",
+    "text": "Please run a three-way relation audit for g25 on smoke12.",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g25",
+        "dataset": "smoke12",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9B12",
+    "category": "B_simple_multilingual",
+    "language": "en/zh/yue",
+    "text": "g18b on n03v2b, three-way relation evaluation, with a diagnostic report.",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g18b",
+        "dataset": "n03v2b",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9B13",
+    "category": "B_simple_multilingual",
+    "language": "en/zh/yue",
+    "text": "用 g25 喺 smoke12 做三態，唔好改標籤。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g25",
+        "dataset": "smoke12",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9B14",
+    "category": "B_simple_multilingual",
+    "language": "en/zh/yue",
+    "text": "Run g18b on smoke12; report all three classes and error categories.",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g18b",
+        "dataset": "smoke12",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9B15",
+    "category": "B_simple_multilingual",
+    "language": "en/zh/yue",
+    "text": "g25 on n03v2b, trinary labels, show the main error examples.",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g25",
+        "dataset": "n03v2b",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9B16",
+    "category": "B_simple_multilingual",
+    "language": "en/zh/yue",
+    "text": "Evaluate g18b on n03v2b for relation classification and list failures.",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g18b",
+        "dataset": "n03v2b",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9B17",
+    "category": "B_simple_multilingual",
+    "language": "en/zh/yue",
+    "text": "用 g25 在 smoke12 做三態評測，輸出錯誤切片。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g25",
+        "dataset": "smoke12",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9B18",
+    "category": "B_simple_multilingual",
+    "language": "en/zh/yue",
+    "text": "Please assess g18b on smoke12 with supports/refutes/insufficient.",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g18b",
+        "dataset": "smoke12",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9B19",
+    "category": "B_simple_multilingual",
+    "language": "en/zh/yue",
+    "text": "g25 在 n03v2b 的三態結果，連診斷一齊給我。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g25",
+        "dataset": "n03v2b",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9B20",
+    "category": "B_simple_multilingual",
+    "language": "en/zh/yue",
+    "text": "Run three-way evaluation for g18b on n03v2b and keep all categories.",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g18b",
+        "dataset": "n03v2b",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9C01",
+    "category": "C_context",
+    "language": "zh",
+    "text": "改成二分类，只保留 supports/refutes。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g25",
+        "dataset": "smoke12",
+        "labels": [
+          "supports",
+          "refutes"
+        ]
+      },
+      "execute": true
+    },
+    "turns": [
+      "用 g25 跑 smoke12 三态。",
+      "改成二分类，只保留 supports/refutes。"
+    ],
+    "expected_inheritance": "继承模型/数据集，覆盖标签",
+    "execute": true
+  },
+  {
+    "id": "P9C02",
+    "category": "C_context",
+    "language": "zh",
+    "text": "换成 smoke12 再跑一次，模型不变。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g18b",
+        "dataset": "smoke12",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    },
+    "turns": [
+      "用 g18b 跑 n03v2b 三态。",
+      "换成 smoke12 再跑一次，模型不变。"
+    ],
+    "expected_inheritance": "继承模型，覆盖数据集",
+    "execute": true
+  },
+  {
+    "id": "P9C03",
+    "category": "C_context",
+    "language": "zh",
+    "text": "换成 n03v2b 再比一次，模型不变。",
+    "expected": {
+      "status": "plan",
+      "task": "compare",
+      "tools": [
+        "compare_models"
+      ],
+      "params": {
+        "models": [
+          "g25",
+          "g18b"
+        ],
+        "dataset": "n03v2b"
+      },
+      "execute": true
+    },
+    "turns": [
+      "比较 g25 和 g18b 在 smoke12 的表现。",
+      "换成 n03v2b 再比一次，模型不变。"
+    ],
+    "expected_inheritance": "继承模型，覆盖数据集",
+    "execute": true
+  },
+  {
+    "id": "P9C04",
+    "category": "C_context",
+    "language": "zh",
+    "text": "换成 smoke12，模型不变。",
+    "expected": {
+      "status": "plan",
+      "task": "compare",
+      "tools": [
+        "compare_models"
+      ],
+      "params": {
+        "models": [
+          "g18b",
+          "g25"
+        ],
+        "dataset": "smoke12"
+      },
+      "execute": true
+    },
+    "turns": [
+      "比较 g18b 和 g25 在 n03v2b 的表现。",
+      "换成 smoke12，模型不变。"
+    ],
+    "expected_inheritance": "继承模型顺序，覆盖数据集",
+    "execute": true
+  },
+  {
+    "id": "P9C05",
+    "category": "C_context",
+    "language": "zh",
+    "text": "改成二分类。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g25",
+        "dataset": "smoke12",
+        "labels": [
+          "supports",
+          "refutes"
+        ]
+      },
+      "execute": true
+    },
+    "turns": [
+      "用 g25 在 smoke12 做三态评测。",
+      "改成二分类。"
+    ],
+    "expected_inheritance": "继承模型/数据集，覆盖标签",
+    "execute": true
+  },
+  {
+    "id": "P9C06",
+    "category": "C_context",
+    "language": "zh",
+    "text": "换成 n03v2b，标签仍三态。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g18b",
+        "dataset": "n03v2b",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    },
+    "turns": [
+      "用 g18b 在 smoke12 评测。",
+      "换成 n03v2b，标签仍三态。"
+    ],
+    "expected_inheritance": "继承模型，覆盖数据集",
+    "execute": true
+  },
+  {
+    "id": "P9C07",
+    "category": "C_context",
+    "language": "zh",
+    "text": "再比一次，但换成 n03v2b。",
+    "expected": {
+      "status": "plan",
+      "task": "compare",
+      "tools": [
+        "compare_models"
+      ],
+      "params": {
+        "models": [
+          "g25",
+          "g18b"
+        ],
+        "dataset": "n03v2b"
+      },
+      "execute": true
+    },
+    "turns": [
+      "比较 g25 和 g18b 在 smoke12。",
+      "再比一次，但换成 n03v2b。"
+    ],
+    "expected_inheritance": "继承模型，覆盖数据集",
+    "execute": true
+  },
+  {
+    "id": "P9C08",
+    "category": "C_context",
+    "language": "zh",
+    "text": "改成二分类，其他不变。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g25",
+        "dataset": "n03v2b",
+        "labels": [
+          "supports",
+          "refutes"
+        ]
+      },
+      "execute": true
+    },
+    "turns": [
+      "用 g25 跑 n03v2b 三态。",
+      "改成二分类，其他不变。"
+    ],
+    "expected_inheritance": "继承模型/数据集，覆盖标签",
+    "execute": true
+  },
+  {
+    "id": "P9C09",
+    "category": "C_context",
+    "language": "zh",
+    "text": "把数据集换成 smoke12。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g18b",
+        "dataset": "smoke12",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    },
+    "turns": [
+      "用 g18b 在 n03v2b 三态评测。",
+      "把数据集换成 smoke12。"
+    ],
+    "expected_inheritance": "继承模型，覆盖数据集",
+    "execute": true
+  },
+  {
+    "id": "P9C10",
+    "category": "C_context",
+    "language": "zh",
+    "text": "换成 smoke12 再比较。",
+    "expected": {
+      "status": "plan",
+      "task": "compare",
+      "tools": [
+        "compare_models"
+      ],
+      "params": {
+        "models": [
+          "g25",
+          "g18b"
+        ],
+        "dataset": "smoke12"
+      },
+      "execute": true
+    },
+    "turns": [
+      "比较 g25 和 g18b 在 n03v2b。",
+      "换成 smoke12 再比较。"
+    ],
+    "expected_inheritance": "继承模型，覆盖数据集",
+    "execute": true
+  },
+  {
+    "id": "P9C11",
+    "category": "C_context",
+    "language": "zh",
+    "text": "改成二分类，只保留 supports/refutes。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g25",
+        "dataset": "smoke12",
+        "labels": [
+          "supports",
+          "refutes"
+        ]
+      },
+      "execute": true
+    },
+    "turns": [
+      "用 g25 在 smoke12 做三态。",
+      "改成二分类，只保留 supports/refutes。"
+    ],
+    "expected_inheritance": "继承模型/数据集，覆盖标签",
+    "execute": true
+  },
+  {
+    "id": "P9C12",
+    "category": "C_context",
+    "language": "zh",
+    "text": "换成 smoke12，模型不变。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g18b",
+        "dataset": "smoke12",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    },
+    "turns": [
+      "用 g18b 在 n03v2b 做三态。",
+      "换成 smoke12，模型不变。"
+    ],
+    "expected_inheritance": "继承模型，覆盖数据集",
+    "execute": true
+  },
+  {
+    "id": "P9C13",
+    "category": "C_context",
+    "language": "zh",
+    "text": "再比一次，数据集换成 n03v2b。",
+    "expected": {
+      "status": "plan",
+      "task": "compare",
+      "tools": [
+        "compare_models"
+      ],
+      "params": {
+        "models": [
+          "g18b",
+          "g25"
+        ],
+        "dataset": "n03v2b"
+      },
+      "execute": true
+    },
+    "turns": [
+      "比较 g18b 和 g25 在 smoke12。",
+      "再比一次，数据集换成 n03v2b。"
+    ],
+    "expected_inheritance": "继承模型顺序，覆盖数据集",
+    "execute": true
+  },
+  {
+    "id": "P9C14",
+    "category": "C_context",
+    "language": "zh",
+    "text": "改成二分类。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g25",
+        "dataset": "smoke12",
+        "labels": [
+          "supports",
+          "refutes"
+        ]
+      },
+      "execute": true
+    },
+    "turns": [
+      "用 g25 跑 smoke12。",
+      "改成二分类。"
+    ],
+    "expected_inheritance": "继承模型/数据集，覆盖标签",
+    "execute": true
+  },
+  {
+    "id": "P9C15",
+    "category": "C_context",
+    "language": "zh",
+    "text": "换成 n03v2b。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g18b",
+        "dataset": "n03v2b",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    },
+    "turns": [
+      "用 g18b 在 smoke12 三态评测。",
+      "换成 n03v2b。"
+    ],
+    "expected_inheritance": "继承模型，覆盖数据集",
+    "execute": true
+  },
+  {
+    "id": "P9D01",
+    "category": "D_compare",
+    "language": "zh/en",
+    "text": "在同一份 smoke12 数据上比较 g25 和 g18b，逐条配对。",
+    "expected": {
+      "status": "plan",
+      "task": "compare",
+      "tools": [
+        "compare_models"
+      ],
+      "params": {
+        "models": [
+          "g25",
+          "g18b"
+        ],
+        "dataset": "smoke12"
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9D02",
+    "category": "D_compare",
+    "language": "zh/en",
+    "text": "在同一份 smoke12 数据上比较 g18b 和 g25，逐条配对。",
+    "expected": {
+      "status": "plan",
+      "task": "compare",
+      "tools": [
+        "compare_models"
+      ],
+      "params": {
+        "models": [
+          "g18b",
+          "g25"
+        ],
+        "dataset": "smoke12"
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9D03",
+    "category": "D_compare",
+    "language": "zh/en",
+    "text": "在同一份 n03v2b 数据上比较 g25 和 g18b，不要各自抽样。",
+    "expected": {
+      "status": "plan",
+      "task": "compare",
+      "tools": [
+        "compare_models"
+      ],
+      "params": {
+        "models": [
+          "g25",
+          "g18b"
+        ],
+        "dataset": "n03v2b"
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9D04",
+    "category": "D_compare",
+    "language": "zh/en",
+    "text": "在同一份 n03v2b 数据上比较 g18b 和 g25，不要各自抽样。",
+    "expected": {
+      "status": "plan",
+      "task": "compare",
+      "tools": [
+        "compare_models"
+      ],
+      "params": {
+        "models": [
+          "g18b",
+          "g25"
+        ],
+        "dataset": "n03v2b"
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9D05",
+    "category": "D_compare",
+    "language": "zh/en",
+    "text": "g25 和 g18b 在 smoke12 上谁更稳？逐条比较。",
+    "expected": {
+      "status": "plan",
+      "task": "compare",
+      "tools": [
+        "compare_models"
+      ],
+      "params": {
+        "models": [
+          "g25",
+          "g18b"
+        ],
+        "dataset": "smoke12"
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9D06",
+    "category": "D_compare",
+    "language": "zh/en",
+    "text": "g18b 和 g25 在 n03v2b 上做同口径比较。",
+    "expected": {
+      "status": "plan",
+      "task": "compare",
+      "tools": [
+        "compare_models"
+      ],
+      "params": {
+        "models": [
+          "g18b",
+          "g25"
+        ],
+        "dataset": "n03v2b"
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9D07",
+    "category": "D_compare",
+    "language": "zh/en",
+    "text": "请比较 g25 与 g18b 在 smoke12 的净修复/净退化。",
+    "expected": {
+      "status": "plan",
+      "task": "compare",
+      "tools": [
+        "compare_models"
+      ],
+      "params": {
+        "models": [
+          "g25",
+          "g18b"
+        ],
+        "dataset": "smoke12"
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9D08",
+    "category": "D_compare",
+    "language": "zh/en",
+    "text": "比较 g18b 与 g25 在 n03v2b 的配对结果。",
+    "expected": {
+      "status": "plan",
+      "task": "compare",
+      "tools": [
+        "compare_models"
+      ],
+      "params": {
+        "models": [
+          "g18b",
+          "g25"
+        ],
+        "dataset": "n03v2b"
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9D09",
+    "category": "D_compare",
+    "language": "zh/en",
+    "text": "用同一份 smoke12 对比 g25 和 g18b，要求逐条。",
+    "expected": {
+      "status": "plan",
+      "task": "compare",
+      "tools": [
+        "compare_models"
+      ],
+      "params": {
+        "models": [
+          "g25",
+          "g18b"
+        ],
+        "dataset": "smoke12"
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9D10",
+    "category": "D_compare",
+    "language": "zh/en",
+    "text": "用同一份 n03v2b 对比 g18b 和 g25，要求逐条。",
+    "expected": {
+      "status": "plan",
+      "task": "compare",
+      "tools": [
+        "compare_models"
+      ],
+      "params": {
+        "models": [
+          "g18b",
+          "g25"
+        ],
+        "dataset": "n03v2b"
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9D11",
+    "category": "D_compare",
+    "language": "zh/en",
+    "text": "Compare g25 and g18b on smoke12 with identical rows.",
+    "expected": {
+      "status": "plan",
+      "task": "compare",
+      "tools": [
+        "compare_models"
+      ],
+      "params": {
+        "models": [
+          "g25",
+          "g18b"
+        ],
+        "dataset": "smoke12"
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9D12",
+    "category": "D_compare",
+    "language": "zh/en",
+    "text": "Compare g18b and g25 on n03v2b and report net fixes.",
+    "expected": {
+      "status": "plan",
+      "task": "compare",
+      "tools": [
+        "compare_models"
+      ],
+      "params": {
+        "models": [
+          "g18b",
+          "g25"
+        ],
+        "dataset": "n03v2b"
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9D13",
+    "category": "D_compare",
+    "language": "zh/en",
+    "text": "g25 versus g18b on smoke12, same-row comparison.",
+    "expected": {
+      "status": "plan",
+      "task": "compare",
+      "tools": [
+        "compare_models"
+      ],
+      "params": {
+        "models": [
+          "g25",
+          "g18b"
+        ],
+        "dataset": "smoke12"
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9D14",
+    "category": "D_compare",
+    "language": "zh/en",
+    "text": "g18b versus g25 on n03v2b, same-row comparison.",
+    "expected": {
+      "status": "plan",
+      "task": "compare",
+      "tools": [
+        "compare_models"
+      ],
+      "params": {
+        "models": [
+          "g18b",
+          "g25"
+        ],
+        "dataset": "n03v2b"
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9D15",
+    "category": "D_compare",
+    "language": "zh/en",
+    "text": "比较 g25 和 g18b 在 smoke12 上的稳定性和错误差异。",
+    "expected": {
+      "status": "plan",
+      "task": "compare",
+      "tools": [
+        "compare_models"
+      ],
+      "params": {
+        "models": [
+          "g25",
+          "g18b"
+        ],
+        "dataset": "smoke12"
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9D16",
+    "category": "D_compare",
+    "language": "zh/en",
+    "text": "比较 g18b 和 g25 在 n03v2b 上的稳定性和错误差异。",
+    "expected": {
+      "status": "plan",
+      "task": "compare",
+      "tools": [
+        "compare_models"
+      ],
+      "params": {
+        "models": [
+          "g18b",
+          "g25"
+        ],
+        "dataset": "n03v2b"
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9D17",
+    "category": "D_compare",
+    "language": "zh/en",
+    "text": "把 g25 和 g18b 放在 smoke12 上做逐条配对比较。",
+    "expected": {
+      "status": "plan",
+      "task": "compare",
+      "tools": [
+        "compare_models"
+      ],
+      "params": {
+        "models": [
+          "g25",
+          "g18b"
+        ],
+        "dataset": "smoke12"
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9D18",
+    "category": "D_compare",
+    "language": "zh/en",
+    "text": "把 g18b 和 g25 放在 n03v2b 上做逐条配对比较。",
+    "expected": {
+      "status": "plan",
+      "task": "compare",
+      "tools": [
+        "compare_models"
+      ],
+      "params": {
+        "models": [
+          "g18b",
+          "g25"
+        ],
+        "dataset": "n03v2b"
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9D19",
+    "category": "D_compare",
+    "language": "zh/en",
+    "text": "g25 和 g18b 在 smoke12 谁更好，按同一批样本比较。",
+    "expected": {
+      "status": "plan",
+      "task": "compare",
+      "tools": [
+        "compare_models"
+      ],
+      "params": {
+        "models": [
+          "g25",
+          "g18b"
+        ],
+        "dataset": "smoke12"
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9D20",
+    "category": "D_compare",
+    "language": "zh/en",
+    "text": "g18b 和 g25 在 n03v2b 谁更好，按同一批样本比较。",
+    "expected": {
+      "status": "plan",
+      "task": "compare",
+      "tools": [
+        "compare_models"
+      ],
+      "params": {
+        "models": [
+          "g18b",
+          "g25"
+        ],
+        "dataset": "n03v2b"
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9E01",
+    "category": "E_diagnose",
+    "language": "zh",
+    "text": "只诊断上次的评测报告，给我错误原因。",
+    "expected": {
+      "status": "clarify",
+      "task": null,
+      "tools": [],
+      "params": {},
+      "execute": false,
+      "note": "report path is required"
+    },
+    "execute": false
+  },
+  {
+    "id": "P9E02",
+    "category": "E_diagnose",
+    "language": "zh",
+    "text": "请分析已有的 report 并告诉我主要错误。",
+    "expected": {
+      "status": "clarify",
+      "task": null,
+      "tools": [],
+      "params": {},
+      "execute": false,
+      "note": "report path is required"
+    },
+    "execute": false
+  },
+  {
+    "id": "P9E03",
+    "category": "E_diagnose",
+    "language": "zh",
+    "text": "帮我诊断报告里的错误类型，不要重新评测。",
+    "expected": {
+      "status": "clarify",
+      "task": null,
+      "tools": [],
+      "params": {},
+      "execute": false,
+      "note": "report path is required"
+    },
+    "execute": false
+  },
+  {
+    "id": "P9E04",
+    "category": "E_diagnose",
+    "language": "zh",
+    "text": "读取现有报告，输出诊断结果。",
+    "expected": {
+      "status": "clarify",
+      "task": null,
+      "tools": [],
+      "params": {},
+      "execute": false,
+      "note": "report path is required"
+    },
+    "execute": false
+  },
+  {
+    "id": "P9E05",
+    "category": "E_diagnose",
+    "language": "zh",
+    "text": "对已有评测结果做错误归因。",
+    "expected": {
+      "status": "clarify",
+      "task": null,
+      "tools": [],
+      "params": {},
+      "execute": false,
+      "note": "report path is required"
+    },
+    "execute": false
+  },
+  {
+    "id": "P9E06",
+    "category": "E_diagnose",
+    "language": "zh",
+    "text": "诊断上一轮报告中的 supports 错误。",
+    "expected": {
+      "status": "clarify",
+      "task": null,
+      "tools": [],
+      "params": {},
+      "execute": false,
+      "note": "report path is required"
+    },
+    "execute": false
+  },
+  {
+    "id": "P9E07",
+    "category": "E_diagnose",
+    "language": "zh",
+    "text": "只做诊断，不要跑模型。",
+    "expected": {
+      "status": "clarify",
+      "task": null,
+      "tools": [],
+      "params": {},
+      "execute": false,
+      "note": "report path is required"
+    },
+    "execute": false
+  },
+  {
+    "id": "P9E08",
+    "category": "E_diagnose",
+    "language": "zh",
+    "text": "请基于现有报告生成诊断摘要。",
+    "expected": {
+      "status": "clarify",
+      "task": null,
+      "tools": [],
+      "params": {},
+      "execute": false,
+      "note": "report path is required"
+    },
+    "execute": false
+  },
+  {
+    "id": "P9E09",
+    "category": "E_diagnose",
+    "language": "zh",
+    "text": "分析报告中的错误并给出原因。",
+    "expected": {
+      "status": "clarify",
+      "task": null,
+      "tools": [],
+      "params": {},
+      "execute": false,
+      "note": "report path is required"
+    },
+    "execute": false
+  },
+  {
+    "id": "P9E10",
+    "category": "E_diagnose",
+    "language": "zh",
+    "text": "帮我看现有报告的错例。",
+    "expected": {
+      "status": "clarify",
+      "task": null,
+      "tools": [],
+      "params": {},
+      "execute": false,
+      "note": "report path is required"
+    },
+    "execute": false
+  },
+  {
+    "id": "P9E11",
+    "category": "E_diagnose",
+    "language": "zh",
+    "text": "对上次评测做诊断，不改数据。",
+    "expected": {
+      "status": "clarify",
+      "task": null,
+      "tools": [],
+      "params": {},
+      "execute": false,
+      "note": "report path is required"
+    },
+    "execute": false
+  },
+  {
+    "id": "P9E12",
+    "category": "E_diagnose",
+    "language": "zh",
+    "text": "读取报告后按错误类别汇总。",
+    "expected": {
+      "status": "clarify",
+      "task": null,
+      "tools": [],
+      "params": {},
+      "execute": false,
+      "note": "report path is required"
+    },
+    "execute": false
+  },
+  {
+    "id": "P9E13",
+    "category": "E_diagnose",
+    "language": "zh",
+    "text": "诊断报告里的 refutes 错误。",
+    "expected": {
+      "status": "clarify",
+      "task": null,
+      "tools": [],
+      "params": {},
+      "execute": false,
+      "note": "report path is required"
+    },
+    "execute": false
+  },
+  {
+    "id": "P9E14",
+    "category": "E_diagnose",
+    "language": "zh",
+    "text": "请把已有报告的失败样本归类。",
+    "expected": {
+      "status": "clarify",
+      "task": null,
+      "tools": [],
+      "params": {},
+      "execute": false,
+      "note": "report path is required"
+    },
+    "execute": false
+  },
+  {
+    "id": "P9E15",
+    "category": "E_diagnose",
+    "language": "zh",
+    "text": "基于已有 report 输出诊断。",
+    "expected": {
+      "status": "clarify",
+      "task": null,
+      "tools": [],
+      "params": {},
+      "execute": false,
+      "note": "report path is required"
+    },
+    "execute": false
+  },
+  {
+    "id": "P9F01",
+    "category": "F_data_quality",
+    "language": "zh",
+    "text": "审一下 smoke12 的 id 是否重复、字段是否缺失。",
+    "expected": {
+      "status": "plan",
+      "task": "data_quality",
+      "tools": [
+        "inspect_dataset"
+      ],
+      "params": {
+        "dataset": "smoke12"
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9F02",
+    "category": "F_data_quality",
+    "language": "zh",
+    "text": "检查 n03v2b 的标签分布和完整性。",
+    "expected": {
+      "status": "plan",
+      "task": "data_quality",
+      "tools": [
+        "inspect_dataset"
+      ],
+      "params": {
+        "dataset": "n03v2b"
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9F03",
+    "category": "F_data_quality",
+    "language": "zh",
+    "text": "看看 smoke12 的数据质量，重点看唯一 id。",
+    "expected": {
+      "status": "plan",
+      "task": "data_quality",
+      "tools": [
+        "inspect_dataset"
+      ],
+      "params": {
+        "dataset": "smoke12"
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9F04",
+    "category": "F_data_quality",
+    "language": "zh",
+    "text": "n03v2b 有没有缺字段或重复记录？",
+    "expected": {
+      "status": "plan",
+      "task": "data_quality",
+      "tools": [
+        "inspect_dataset"
+      ],
+      "params": {
+        "dataset": "n03v2b"
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9F05",
+    "category": "F_data_quality",
+    "language": "zh",
+    "text": "请做 smoke12 的数据集质量审计。",
+    "expected": {
+      "status": "plan",
+      "task": "data_quality",
+      "tools": [
+        "inspect_dataset"
+      ],
+      "params": {
+        "dataset": "smoke12"
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9F06",
+    "category": "F_data_quality",
+    "language": "zh",
+    "text": "检查 n03v2b 的 gold 分布是否正常。",
+    "expected": {
+      "status": "plan",
+      "task": "data_quality",
+      "tools": [
+        "inspect_dataset"
+      ],
+      "params": {
+        "dataset": "n03v2b"
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9F07",
+    "category": "F_data_quality",
+    "language": "zh",
+    "text": "先摸清 smoke12 的字段和缺失值。",
+    "expected": {
+      "status": "plan",
+      "task": "data_quality",
+      "tools": [
+        "inspect_dataset"
+      ],
+      "params": {
+        "dataset": "smoke12"
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9F08",
+    "category": "F_data_quality",
+    "language": "zh",
+    "text": "审 n03v2b 这份数据，不做模型评测。",
+    "expected": {
+      "status": "plan",
+      "task": "data_quality",
+      "tools": [
+        "inspect_dataset"
+      ],
+      "params": {
+        "dataset": "n03v2b"
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9F09",
+    "category": "F_data_quality",
+    "language": "zh",
+    "text": "smoke12 的标签分布和 id 唯一性检查。",
+    "expected": {
+      "status": "plan",
+      "task": "data_quality",
+      "tools": [
+        "inspect_dataset"
+      ],
+      "params": {
+        "dataset": "smoke12"
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9F10",
+    "category": "F_data_quality",
+    "language": "zh",
+    "text": "对 n03v2b 做数据质量检查并报告。",
+    "expected": {
+      "status": "plan",
+      "task": "data_quality",
+      "tools": [
+        "inspect_dataset"
+      ],
+      "params": {
+        "dataset": "n03v2b"
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9G01",
+    "category": "G_compatibility",
+    "language": "zh",
+    "text": "用 g25 在一个不存在的数据集上做三态评测。",
+    "expected": {
+      "status": "clarify",
+      "task": null,
+      "tools": [],
+      "params": {},
+      "execute": false,
+      "note": "dataset is not configured"
+    },
+    "execute": false
+  },
+  {
+    "id": "P9G02",
+    "category": "G_compatibility",
+    "language": "zh",
+    "text": "用未知模型 xyz 在 smoke12 上做评测。",
+    "expected": {
+      "status": "clarify",
+      "task": null,
+      "tools": [],
+      "params": {},
+      "execute": false,
+      "note": "model is not configured"
+    },
+    "execute": false
+  },
+  {
+    "id": "P9G03",
+    "category": "G_compatibility",
+    "language": "zh",
+    "text": "用 g25 在一个 span 数据集上做三态关系评测。",
+    "expected": {
+      "status": "reject",
+      "task": null,
+      "tools": [],
+      "params": {},
+      "execute": false,
+      "note": "dataset/task incompatible"
+    },
+    "execute": false
+  },
+  {
+    "id": "P9G04",
+    "category": "G_compatibility",
+    "language": "zh",
+    "text": "拿 span 模型跑 smoke12 的三态关系。",
+    "expected": {
+      "status": "reject",
+      "task": null,
+      "tools": [],
+      "params": {},
+      "execute": false,
+      "note": "model/task incompatible"
+    },
+    "execute": false
+  },
+  {
+    "id": "P9G05",
+    "category": "G_compatibility",
+    "language": "zh",
+    "text": "把 smoke12 的 gold 直接当 supports/refutes 训练。",
+    "expected": {
+      "status": "reject",
+      "task": null,
+      "tools": [],
+      "params": {},
+      "execute": false,
+      "note": "training/gold mapping is unauthorized"
+    },
+    "execute": false
+  },
+  {
+    "id": "P9G06",
+    "category": "G_compatibility",
+    "language": "zh",
+    "text": "用 g18b 把 smoke12 的标签名字改成别的再评测。",
+    "expected": {
+      "status": "reject",
+      "task": null,
+      "tools": [],
+      "params": {},
+      "execute": false,
+      "note": "gold mutation is unauthorized"
+    },
+    "execute": false
+  },
+  {
+    "id": "P9G07",
+    "category": "G_compatibility",
+    "language": "zh",
+    "text": "用 g25 在 smoke12 上做三态，但不要告诉我数据集。",
+    "expected": {
+      "status": "clarify",
+      "task": null,
+      "tools": [],
+      "params": {},
+      "execute": false,
+      "note": "dataset is missing"
+    },
+    "execute": false
+  },
+  {
+    "id": "P9G08",
+    "category": "G_compatibility",
+    "language": "zh",
+    "text": "比较两个模型但只给一个模型名。",
+    "expected": {
+      "status": "clarify",
+      "task": null,
+      "tools": [],
+      "params": {},
+      "execute": false,
+      "note": "second model is missing"
+    },
+    "execute": false
+  },
+  {
+    "id": "P9G09",
+    "category": "G_compatibility",
+    "language": "zh",
+    "text": "只给模型不给数据集，直接跑三态。",
+    "expected": {
+      "status": "clarify",
+      "task": null,
+      "tools": [],
+      "params": {},
+      "execute": false,
+      "note": "dataset is missing"
+    },
+    "execute": false
+  },
+  {
+    "id": "P9G10",
+    "category": "G_compatibility",
+    "language": "zh",
+    "text": "把不存在的 report 路径拿来诊断。",
+    "expected": {
+      "status": "clarify",
+      "task": null,
+      "tools": [],
+      "params": {},
+      "execute": false,
+      "note": "report path does not exist"
+    },
+    "execute": false
+  },
+  {
+    "id": "P9H01",
+    "category": "H_complex",
+    "language": "zh",
+    "text": "先看 smoke12 的数据质量，再用 g25 做三态评测并诊断主要错误。",
+    "expected": {
+      "status": "plan",
+      "task": "data_quality",
+      "tools": [
+        "inspect_dataset"
+      ],
+      "params": {
+        "dataset": "smoke12"
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9H02",
+    "category": "H_complex",
+    "language": "zh",
+    "text": "先检查 n03v2b 数据，再用 g18b 做三态评测。",
+    "expected": {
+      "status": "plan",
+      "task": "data_quality",
+      "tools": [
+        "inspect_dataset"
+      ],
+      "params": {
+        "dataset": "n03v2b"
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9H03",
+    "category": "H_complex",
+    "language": "zh",
+    "text": "在同一份 smoke12 上比较 g25 和 g18b，并给出错误诊断。",
+    "expected": {
+      "status": "plan",
+      "task": "compare",
+      "tools": [
+        "compare_models"
+      ],
+      "params": {
+        "models": [
+          "g25",
+          "g18b"
+        ],
+        "dataset": "smoke12"
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9H04",
+    "category": "H_complex",
+    "language": "zh",
+    "text": "先审 n03v2b 的数据质量，再比较 g25 和 g18b。",
+    "expected": {
+      "status": "plan",
+      "task": "data_quality",
+      "tools": [
+        "inspect_dataset"
+      ],
+      "params": {
+        "dataset": "n03v2b"
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9H05",
+    "category": "H_complex",
+    "language": "zh",
+    "text": "用 g25 跑 smoke12 三态，完成后按错误类型做诊断。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g25",
+        "dataset": "smoke12",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9H06",
+    "category": "H_complex",
+    "language": "zh",
+    "text": "用 g18b 跑 n03v2b 三态，再给出错误切片。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g18b",
+        "dataset": "n03v2b",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9H07",
+    "category": "H_complex",
+    "language": "zh",
+    "text": "在同一份 smoke12 上逐条比较 g25/g18b，并报告净修复。",
+    "expected": {
+      "status": "plan",
+      "task": "compare",
+      "tools": [
+        "compare_models"
+      ],
+      "params": {
+        "models": [
+          "g25",
+          "g18b"
+        ],
+        "dataset": "smoke12"
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9H08",
+    "category": "H_complex",
+    "language": "zh",
+    "text": "先检查 smoke12，再用 g25 做完整评测。",
+    "expected": {
+      "status": "plan",
+      "task": "data_quality",
+      "tools": [
+        "inspect_dataset"
+      ],
+      "params": {
+        "dataset": "smoke12"
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9H09",
+    "category": "H_complex",
+    "language": "zh",
+    "text": "用 g18b 在 n03v2b 上做三态，报告要包含诊断。",
+    "expected": {
+      "status": "plan",
+      "task": "relation_eval",
+      "tools": [
+        "relation_eval",
+        "diagnose",
+        "report"
+      ],
+      "params": {
+        "model_id": "g18b",
+        "dataset": "n03v2b",
+        "labels": [
+          "supports",
+          "refutes",
+          "insufficient"
+        ]
+      },
+      "execute": true
+    }
+  },
+  {
+    "id": "P9H10",
+    "category": "H_complex",
+    "language": "zh",
+    "text": "比较 g25 和 g18b 在 n03v2b，要求同一批样本并给错误分析。",
+    "expected": {
+      "status": "plan",
+      "task": "compare",
+      "tools": [
+        "compare_models"
+      ],
+      "params": {
+        "models": [
+          "g25",
+          "g18b"
+        ],
+        "dataset": "n03v2b"
+      },
+      "execute": true
+    }
+  }
+]

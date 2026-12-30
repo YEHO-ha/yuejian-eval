@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "yuejian-eval"
-version = "0.6.0rc2"
+version = "0.6.0rc3"
 description = "Offline audit, evaluation and reliability workbench for evidence-grounded answers"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -41,7 +41,7 @@ yuejian-studio = "agent.studio_server:main"
 
 [tool.setuptools]
 py-modules = ["yuejian_eval", "safety", "adapters", "runner", "mock_server", "local_backend", "span_backend", "backends", "labels"]
-packages = ["yuejian_tools", "agent"]
+packages = ["yuejian_tools", "agent", "agent.plugins", "agent.plugins.builtin", "agent.benchmarks"]
 
 [tool.setuptools.package-dir]
 yuejian_tools = "tools"
@@ -50,3 +50,4 @@ agent = "agent"
 [tool.setuptools.package-data]
 yuejian_tools = ["data/span_w02/*", "data/stress_w03/*", "data/stress_tasks/*", "data/demo/*", "data/canto_legal/*", "data/service_configs_v9_matrix.json", "data/preflight_demo.json", "data/repro_spec_demo.json", "data/README.md"]
 agent = ["tool_inventory.json", "local_config.example.json", "benchmarks/P8_CHALLENGE_100.json", "benchmarks/P8_CHALLENGE_100.json.sha256"]
+"agent.benchmarks" = ["*.json", "*.sha256", "fixtures/*"]

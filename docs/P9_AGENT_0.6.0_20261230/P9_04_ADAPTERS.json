@@ -1,0 +1,88 @@
+{
+  "schema": "yuejian.p9_04_adapters.v1",
+  "agent_version": "0.6.0",
+  "dataset_formats": [
+    {
+      "format": "jsonl",
+      "status": "supported",
+      "dependency": "stdlib"
+    },
+    {
+      "format": "json",
+      "status": "supported",
+      "dependency": "stdlib"
+    },
+    {
+      "format": "csv",
+      "status": "supported",
+      "dependency": "stdlib"
+    },
+    {
+      "format": "parquet",
+      "status": "optional",
+      "dependency": "pyarrow"
+    },
+    {
+      "format": "huggingface_dataset",
+      "status": "optional",
+      "dependency": "datasets"
+    }
+  ],
+  "model_adapters": [
+    {
+      "adapter": "external_predictions",
+      "status": "available",
+      "reason": "reads local predictions only",
+      "needs_gpu": false,
+      "network": false,
+      "arbitrary_code": false,
+      "details": null
+    },
+    {
+      "adapter": "hf_classification",
+      "status": "blocked_dependency",
+      "reason": "transformers/torch unavailable: No module named 'transformers'",
+      "needs_gpu": true,
+      "network": false,
+      "arbitrary_code": false,
+      "details": null
+    },
+    {
+      "adapter": "local_torch",
+      "status": "blocked_dependency",
+      "reason": "torch unavailable: No module named 'torch'",
+      "needs_gpu": true,
+      "network": false,
+      "arbitrary_code": false,
+      "details": null
+    },
+    {
+      "adapter": "local_generative",
+      "status": "blocked_dependency",
+      "reason": "transformers/torch unavailable: No module named 'transformers'",
+      "needs_gpu": true,
+      "network": false,
+      "arbitrary_code": false,
+      "details": null
+    },
+    {
+      "adapter": "openai_compatible",
+      "status": "blocked_policy",
+      "reason": "network model access is disabled; set YJ_ALLOW_NETWORK=1 only for an authorized endpoint",
+      "needs_gpu": false,
+      "network": true,
+      "arbitrary_code": false,
+      "details": null
+    },
+    {
+      "adapter": "custom_python",
+      "status": "blocked_policy",
+      "reason": "custom Python execution is disabled by default",
+      "needs_gpu": false,
+      "network": false,
+      "arbitrary_code": true,
+      "details": null
+    }
+  ],
+  "policy": "external predictions need no GPU; custom Python code is blocked by default"
+}

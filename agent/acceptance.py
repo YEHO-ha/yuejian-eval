@@ -103,8 +103,12 @@ def _check_relation(run_dir, run, spec, metrics, checks):
     counts = Counter(str(v.get("reference")) for v in items.values())
     checks["class_counts_match"] = dict(counts) == dict(report.get("class_counts") or {})
     labels = spec.get("labels") or ["supports", "refutes", "insufficient"]
+    # The engine always emits three classes; a binary request is an external
+    # projection over this full report.  Validate the full report here, then
+    # validate the projection separately below.
+    report_labels = list((report.get("per_class") or {}).keys()) or labels
     per_class = {}
-    for label in labels:
+    for label in report_labels:
         tp = sum(1 for v in items.values() if v.get("reference") == label and v.get("prediction") == label)
         fp = sum(1 for v in items.values() if v.get("reference") != label and v.get("prediction") == label)
         fn = sum(1 for v in items.values() if v.get("reference") == label and v.get("prediction") != label)
@@ -113,7 +117,7 @@ def _check_relation(run_dir, run, spec, metrics, checks):
         f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
         per_class[label] = {"precision": precision, "recall": recall, "f1": f1}
     reported = report.get("per_class") or {}
-    present = [label for label in labels if counts.get(label, 0) > 0]
+    present = [label for label in report_labels if counts.get(label, 0) > 0]
     checks["metrics_recomputed"] = all(
         _close(per_class[label]["precision"], (reported.get(label) or {}).get("precision"), 1e-6)
         and _close(per_class[label]["recall"], (reported.get(label) or {}).get("recall"), 1e-6)
@@ -125,6 +129,19 @@ def _check_relation(run_dir, run, spec, metrics, checks):
             macro_present, sum((reported.get(label) or {}).get("f1", 0) for label in present) / len(present), 1e-6)
     else:
         checks["present_class_macro_f1"] = False
+    if len(labels) == 2:
+        projection_path = raw.get("binary_projection") or os.path.join(run_dir, "binary_projection.json")
+        checks["binary_projection_present"] = bool(projection_path and os.path.isfile(projection_path))
+        if checks["binary_projection_present"]:
+            projection = _load(projection_path)
+            expected_binary = counts.get("supports", 0) + counts.get("refutes", 0)
+            checks["binary_projection_valid"] = (
+                projection.get("status") == "ok"
+                and int(projection.get("total_binary", -1)) == expected_binary
+                and int(projection.get("excluded_insufficient", -1)) == counts.get("insufficient", 0)
+                and all(k in (projection.get("per_class") or {}) for k in ("supports", "refutes")))
+        else:
+            checks["binary_projection_valid"] = False
 
 
 def _check_span(run_dir, run, spec, metrics, checks):

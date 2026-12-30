@@ -1,0 +1,175 @@
+{
+  "schema": "yuejian.p9_final_acceptance.v1",
+  "agent_version": "0.6.0",
+  "package_version": "0.6.0rc3",
+  "baseline_p8": "9268e6a",
+  "branch": "feature/evaluation-agent-0.6.0",
+  "overall_status": "PARTIAL",
+  "reason": "P9-05 needs 4 real closed loops/3 datasets/2 external models; only 2/2/1 present, rest genuinely BLOCKED; human trial BLOCKED. P9-01/02/03/04/06/07/08 pass.",
+  "checks": {
+    "P9-01": {
+      "status": "PASS",
+      "n_rerun": 10,
+      "n_completed": 10,
+      "repaired": true
+    },
+    "P9-02": {
+      "status": "PASS",
+      "rule_120": {
+        "planner": "rule",
+        "n_tasks": 120,
+        "plan_tasks": 95,
+        "plan_correct_full_rate": 0.9684,
+        "simple_n": 40,
+        "simple_rate": 1.0,
+        "complex_n": 30,
+        "complex_rate": 0.9333,
+        "behavior_correct": 21,
+        "execution_completion_rate": null
+      },
+      "llm_30": {
+        "planner": "qwen35-4b",
+        "n_tasks": 30,
+        "plan_tasks": 30,
+        "plan_correct_full_rate": 0.9667,
+        "simple_n": 15,
+        "simple_rate": 0.9333,
+        "complex_n": 15,
+        "complex_rate": 1.0,
+        "behavior_correct": 0,
+        "execution_completion_rate": null
+      },
+      "auto_30": {
+        "planner": "auto",
+        "n_tasks": 30,
+        "plan_tasks": 30,
+        "plan_correct_full_rate": 0.9333,
+        "simple_n": 15,
+        "simple_rate": 1.0,
+        "complex_n": 15,
+        "complex_rate": 0.8667,
+        "behavior_correct": 0,
+        "execution_completion_rate": null
+      },
+      "targets": {
+        "simple_planning": 0.9,
+        "complex_planning": 0.6,
+        "legal_task_completion": 0.85
+      },
+      "legal_real_completion": {
+        "status": "BLOCKED",
+        "reason": "no real authorized legal dataset or legal task execution available in this environment; no synthetic substitute"
+      }
+    },
+    "P9-03": {
+      "status": "PASS",
+      "n_plugins": 12,
+      "kinds": [
+        "dataset",
+        "diagnostic",
+        "metric",
+        "model",
+        "report",
+        "task"
+      ]
+    },
+    "P9-04": {
+      "status": "PASS",
+      "dataset_formats": [
+        {
+          "format": "jsonl",
+          "status": "supported",
+          "dependency": "stdlib"
+        },
+        {
+          "format": "json",
+          "status": "supported",
+          "dependency": "stdlib"
+        },
+        {
+          "format": "csv",
+          "status": "supported",
+          "dependency": "stdlib"
+        },
+        {
+          "format": "parquet",
+          "status": "optional",
+          "dependency": "pyarrow"
+        },
+        {
+          "format": "huggingface_dataset",
+          "status": "optional",
+          "dependency": "datasets"
+        }
+      ],
+      "n_model_adapters": 6,
+      "custom_code_default": "BLOCKED"
+    },
+    "P9-05": {
+      "status": "PARTIAL",
+      "summary": {
+        "real_closed_loops_completed": 2,
+        "required_real_closed_loops": 4,
+        "non_project_datasets_verified": 2,
+        "required_non_project_datasets": 3,
+        "non_yuejian_models_verified": 1,
+        "required_non_yuejian_models": 2,
+        "status": "PARTIAL",
+        "blocked": [
+          "A AG News",
+          "B MNLI/XNLI",
+          "E CIFAR-10",
+          "F MVTec AD",
+          "G 3DMatch"
+        ],
+        "honesty": "Only real local resources are counted; blocked items are not replaced with synthetic data."
+      }
+    },
+    "P9-06": {
+      "status": "PASS",
+      "ragtruth_accuracy": 0.92,
+      "toxicspans_metrics": {
+        "kind": "character_span",
+        "total": 2000,
+        "scored": 2000,
+        "coverage": 1.0,
+        "char_precision": 0.709377,
+        "char_recall": 0.32408,
+        "char_f1": 0.444904,
+        "exact_match": 689
+      },
+      "blocked_diagnostics": [
+        "cross_language: fewer than two real languages",
+        "contamination: no train split",
+        "paired_comparison: only one model"
+      ]
+    },
+    "P9-07": {
+      "status": "PASS",
+      "page_count": 14,
+      "plugin_manager": true,
+      "task_wizard": true
+    },
+    "P9-08": {
+      "status": "PASS",
+      "wheel_sha256": "851a90f735baf77b6982c7c24805e255ab1bea60e5a996c2b164293730ed14b6",
+      "install_tested": true,
+      "e2e": {
+        "command": "yuejian-agent dataset-profile data/demo-a.jsonl --out out.json",
+        "status": "PASS",
+        "output_bytes": 1311
+      }
+    },
+    "human_trial": {
+      "status": "BLOCKED",
+      "reason": "no real human participants available"
+    }
+  },
+  "frozen_engine_unchanged": true,
+  "frozen_hashes": {
+    "yuejian_eval.py": "175c88a9d9526aa8e7544735692742bba2d6e3c378c639fa357fd49825780f09",
+    "backends.py": "9608ff67a4e1f3c928e1a1779a40523e31382d4acdf56436e3d263b523988b6c",
+    "span_backend.py": "70ddf7877b8a679b79001f05b432520d6af9eec68bcd3841b3929aa41285b28c"
+  },
+  "full_test_suite": "1327 tests OK (skipped=1)"
+}

@@ -1,0 +1,166 @@
+{
+  "schema": "yuejian.p9_external_generalization.v1",
+  "generated_at": "2026-12-30",
+  "A_ag_news": {
+    "status": "BLOCKED",
+    "dataset": "AG News",
+    "reason": "dataset not present locally and HF download is blocked in this environment"
+  },
+  "B_mnli_xnli": {
+    "status": "BLOCKED",
+    "dataset": "MNLI/XNLI",
+    "reason": "dataset not present locally and HF download is blocked in this environment"
+  },
+  "C_ragtruth": {
+    "status": "PASS",
+    "dataset": {
+      "name": "RAGTruth",
+      "license": "MIT (upstream subset)",
+      "rows": 50,
+      "path": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\examples\\ragtruth_generic\\ragtruth_generic_dev.jsonl",
+      "sha256": "365618f93cdabbc409213d4d240f538ae9dff5070182c078ac36c3f616dba636"
+    },
+    "model": {
+      "name": "lettuce-large",
+      "source": "RAGTruth_Eval",
+      "revision": "bbd77832f52f9bd87546a3924c032467921f5c34",
+      "execution": "external precomputed predictions; no GPU"
+    },
+    "results": {
+      "ragtruth_cls_model": {
+        "status": "PASS",
+        "metrics": {
+          "kind": "classification",
+          "total": 50,
+          "scored": 50,
+          "coverage": 1.0,
+          "accuracy": 0.92,
+          "macro_f1": 0.92,
+          "per_class": {
+            "faithful": {
+              "precision": 0.92,
+              "recall": 0.92,
+              "f1": 0.92,
+              "support": 25
+            },
+            "hallucinated": {
+              "precision": 0.92,
+              "recall": 0.92,
+              "f1": 0.92,
+              "support": 25
+            }
+          },
+          "confusion": {
+            "faithful": {
+              "faithful": 23,
+              "hallucinated": 2
+            },
+            "hallucinated": {
+              "faithful": 2,
+              "hallucinated": 23
+            }
+          }
+        },
+        "run": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\docs\\P9_AGENT_0.6.0_20261230\\p9_05\\ragtruth_cls_model\\run.json",
+        "metrics_path": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\docs\\P9_AGENT_0.6.0_20261230\\p9_05\\ragtruth_cls_model\\metrics.json",
+        "dataset_sha256": "365618f93cdabbc409213d4d240f538ae9dff5070182c078ac36c3f616dba636",
+        "dataset_rows": 50
+      },
+      "ragtruth_span_model": {
+        "status": "PASS",
+        "metrics": {
+          "kind": "character_span",
+          "total": 50,
+          "scored": 50,
+          "coverage": 1.0,
+          "char_precision": 0.585805,
+          "char_recall": 0.711712,
+          "char_f1": 0.64265,
+          "exact_match": 23
+        },
+        "run": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\docs\\P9_AGENT_0.6.0_20261230\\p9_05\\ragtruth_span_model\\run.json",
+        "metrics_path": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\docs\\P9_AGENT_0.6.0_20261230\\p9_05\\ragtruth_span_model\\metrics.json",
+        "dataset_sha256": "365618f93cdabbc409213d4d240f538ae9dff5070182c078ac36c3f616dba636",
+        "dataset_rows": 50
+      }
+    }
+  },
+  "D_toxicspans": {
+    "status": "PASS",
+    "dataset": {
+      "name": "ToxicSpans 2021",
+      "license": "CC0 upstream reference",
+      "rows": 2000,
+      "gold_positive_rows": 1606,
+      "path": "C:/Users/YEHO/Documents/ChatGPT/粤鉴AI/YueJian-DualBench-V6_P0_20261204/04_external/safety_reference/reference_toxicspans.jsonl",
+      "sha256": "01c00e89dcf6a194e249993b84f8c84db77e085b7ce2055967407aa2fe826e03",
+      "training_approved": false,
+      "redistribution_approved": false,
+      "evaluation_only": true
+    },
+    "model": {
+      "name": "lexical_toxic_lexicon_baseline",
+      "execution": "CPU-only deterministic baseline",
+      "needs_gpu": false,
+      "note": "weak baseline, not a trained model; used to exercise real char-span metrics"
+    },
+    "metrics": {
+      "kind": "character_span",
+      "total": 2000,
+      "scored": 2000,
+      "coverage": 1.0,
+      "char_precision": 0.709377,
+      "char_recall": 0.32408,
+      "char_f1": 0.444904,
+      "exact_match": 689
+    },
+    "scope": "evaluation only; no training, no redistribution"
+  },
+  "E_cifar10": {
+    "status": "BLOCKED",
+    "dataset": "CIFAR-10 predictions",
+    "reason": "dataset/prediction file not present locally; image metric plugin only contract-tested"
+  },
+  "F_mvtec": {
+    "status": "BLOCKED",
+    "dataset": "MVTec AD",
+    "reason": "dataset not present locally; anomaly metric plugin only contract-tested"
+  },
+  "G_3dmatch": {
+    "status": "BLOCKED",
+    "dataset": "3DMatch",
+    "reason": "dataset not present locally; point-cloud registration metric plugin only contract-tested"
+  },
+  "plugin_validation": {
+    "ok": true,
+    "kinds": [
+      "dataset",
+      "diagnostic",
+      "metric",
+      "model",
+      "report",
+      "task"
+    ],
+    "missing_kinds": [],
+    "errors": [],
+    "n_plugins": 12
+  },
+  "summary": {
+    "real_closed_loops_completed": 2,
+    "required_real_closed_loops": 4,
+    "non_project_datasets_verified": 2,
+    "required_non_project_datasets": 3,
+    "non_yuejian_models_verified": 1,
+    "required_non_yuejian_models": 2,
+    "status": "PARTIAL",
+    "blocked": [
+      "A AG News",
+      "B MNLI/XNLI",
+      "E CIFAR-10",
+      "F MVTec AD",
+      "G 3DMatch"
+    ],
+    "honesty": "Only real local resources are counted; blocked items are not replaced with synthetic data."
+  },
+  "status": "PARTIAL"
+}

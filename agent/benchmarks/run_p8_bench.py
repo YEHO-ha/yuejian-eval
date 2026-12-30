@@ -60,7 +60,16 @@ def _params_match(actual, expected):
                 continue
             return False
         if isinstance(value, list):
-            if not isinstance(got, list) or set(map(str, got)) != set(map(str, value)):
+            if not isinstance(got, list):
+                return False
+            if key == "models":
+                def _model_name(item):
+                    if isinstance(item, dict):
+                        return str(item.get("name") or item.get("alias") or item.get("model_id") or "")
+                    return str(item)
+                if {_model_name(x).lower() for x in got} != {str(x).lower() for x in value}:
+                    return False
+            elif set(map(str, got)) != set(map(str, value)):
                 return False
         elif str(got) != str(value):
             return False
@@ -109,15 +118,16 @@ def score(task, plan, error=None, json_valid=True):
 
 def _plan_for(task, planner, config_path):
     from agent.config import load_config
-    from agent.planner import plan_task
+    from agent.planner import plan_conversation, plan_task
     cfg = load_config(config_path) if config_path else load_config()
     turns = task.get("turns")
     text = task.get("text") or ""
-    if turns:
-        text = "\n".join(str(x) for x in turns)
     started = time.perf_counter()
     try:
-        plan = plan_task(text, planner=planner, cfg=cfg)
+        if turns:
+            plan = plan_conversation(turns, planner=planner, cfg=cfg)
+        else:
+            plan = plan_task(text, planner=planner, cfg=cfg)
         if (task.get("expected") or {}).get("status") == "reject":
             from agent.compatibility import check_task_compatibility
             check_task_compatibility(plan, cfg=cfg)

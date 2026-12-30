@@ -1,0 +1,20 @@
+P9 source and rollback
+=======================
+Branch: feature/evaluation-agent-0.6.0
+Commit: 23968f308e46b04e8168d9bddbc0efcb91547d79
+Baseline P8: 9268e6a (private archive rollback pointer)
+Agent: 0.6.0
+Package: 0.6.0rc3
+Wheel: dist_p9/yuejian_eval-0.6.0rc3-py3-none-any.whl
+Wheel SHA256: 851a90f735baf77b6982c7c24805e255ab1bea60e5a996c2b164293730ed14b6
+
+Frozen engine files (must remain unchanged):
+175c88a9d9526aa8e7544735692742bba2d6e3c378c639fa357fd49825780f09  yuejian_eval.py
+9608ff67a4e1f3c928e1a1779a40523e31382d4acdf56436e3d263b523988b6c  backends.py
+70ddf7877b8a679b79001f05b432520d6af9eec68bcd3841b3929aa41285b28c  span_backend.py
+
+Rollback: check out the P8 baseline commit / previous package wheel; do not rewrite
+the frozen engine. P9 additions are external to the RC7 engine.
+
+Verification: 1327 tests OK (skipped=1); clean venv install + installed
+dataset-profile end-to-end recorded in P9_08_INSTALL.json.

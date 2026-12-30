@@ -1,0 +1,300 @@
+{
+  "schema": "yuejian.p9_diagnostics.v1",
+  "ragtruth": {
+    "status": "PASS",
+    "findings": {
+      "classification": {
+        "n": 50,
+        "accuracy": 0.92,
+        "macro_f1": 0.92,
+        "per_class": {
+          "faithful": {
+            "support": 25,
+            "precision": 0.92,
+            "recall": 0.92,
+            "f1": 0.92
+          },
+          "hallucinated": {
+            "support": 25,
+            "precision": 0.92,
+            "recall": 0.92,
+            "f1": 0.92
+          }
+        },
+        "confusion": {
+          "faithful->faithful": 23,
+          "faithful->hallucinated": 2,
+          "hallucinated->faithful": 2,
+          "hallucinated->hallucinated": 23
+        }
+      },
+      "false_alarm_miss": {
+        "mode": "classification",
+        "n_rows": 50,
+        "n_unscored_or_failed": 0,
+        "n_normal": 25,
+        "n_false_alarm": 2,
+        "false_alarm_rate": 0.08,
+        "n_abnormal": 25,
+        "n_miss": 2,
+        "miss_rate": 0.08,
+        "false_alarm_examples": [
+          {
+            "id": "15130",
+            "gold": "faithful",
+            "pred": "hallucinated"
+          },
+          {
+            "id": "2652",
+            "gold": "faithful",
+            "pred": "hallucinated"
+          }
+        ],
+        "miss_examples": [
+          {
+            "id": "7092",
+            "gold": "hallucinated",
+            "pred": "faithful"
+          },
+          {
+            "id": "10805",
+            "gold": "hallucinated",
+            "pred": "faithful"
+          }
+        ]
+      },
+      "error_category": {
+        "n_rows": 50,
+        "categories": {
+          "en": {
+            "n": 50,
+            "n_scored": 50,
+            "n_errors": 4,
+            "error_rate": 0.08,
+            "top_confusions": [
+              {
+                "confusion": "hallucinated->faithful",
+                "count": 2
+              },
+              {
+                "confusion": "faithful->hallucinated",
+                "count": 2
+              }
+            ],
+            "example_ids": [
+              "7092",
+              "10805",
+              "15130",
+              "2652"
+            ],
+            "n_unscored_or_failed": 0
+          }
+        }
+      },
+      "error_clusters": {
+        "status": "OK",
+        "n_errors": 4,
+        "clusters": [
+          {
+            "cluster_id": "C01",
+            "size": 1,
+            "gold": "faithful",
+            "pred": "hallucinated",
+            "sample_ids": [
+              "15130"
+            ],
+            "representative": "basedontheprovidedpassages,herearethestepstofindsomeoneinfrance:1.checkthefrenchwhitepages(inenglish):youcanusethewebsitepagesjaunes.frtosearchforpeopleinfrance",
+            "attribution_hint": "相同混淆方向且文本相近；需人工确认是否同一根因",
+            "status": "hypothesis"
+          },
+          {
+            "cluster_id": "C02",
+            "size": 1,
+            "gold": "faithful",
+            "pred": "hallucinated",
+            "sample_ids": [
+              "2652"
+            ],
+            "representative": "ben&jerry'sandcolorado'snewbelgiumbreweryhaveteameduptocreateabeerinspiredbysaltedcaramelbrownieicecream.theprojectisbeingusedtoraiseawarenessforissuesbothcompa",
+            "attribution_hint": "相同混淆方向且文本相近；需人工确认是否同一根因",
+            "status": "hypothesis"
+          },
+          {
+            "cluster_id": "C03",
+            "size": 1,
+            "gold": "hallucinated",
+            "pred": "faithful",
+            "sample_ids": [
+              "7092"
+            ],
+            "representative": "southcoastdeli-goleta,locatedat185spattersonave,stea,goleta,ca,isapopularrestaurantknownforitssandwiches,deliofferings,andoutdoorseating.itoperatesfrom9amto4pmf",
+            "attribution_hint": "相同混淆方向且文本相近；需人工确认是否同一根因",
+            "status": "hypothesis"
+          },
+          {
+            "cluster_id": "C04",
+            "size": 1,
+            "gold": "hallucinated",
+            "pred": "faithful",
+            "sample_ids": [
+              "10805"
+            ],
+            "representative": "subway,locatedonhollisteravenueingoleta,california,isafastfoodrestaurantthatservessandwichesandothermenuitems.accordingtocustomerreviews,therestauranthasamedioc",
+            "attribution_hint": "相同混淆方向且文本相近；需人工确认是否同一根因",
+            "status": "hypothesis"
+          }
+        ]
+      },
+      "cross_language": {
+        "status": "BLOCKED",
+        "reason": "fewer than two languages with gold/prediction",
+        "languages": [
+          "en"
+        ]
+      },
+      "contamination": {
+        "status": "NOT_APPLICABLE",
+        "reason": "RAGTruth local fixture is evaluation-only; no train split is present to audit"
+      },
+      "paired_comparison": {
+        "status": "BLOCKED",
+        "reason": "only one external model prediction set is present; a paired comparison needs a second model's predictions on the same ids"
+      },
+      "evidence_sufficiency": {
+        "status": "OK",
+        "n_rows": 50,
+        "n_with_evidence": 50,
+        "buckets": {
+          "count_1": {
+            "n": 50,
+            "correct": 46,
+            "error_rate": 0.08
+          }
+        },
+        "examples": [
+          {
+            "id": "7092",
+            "evidence_count": 1,
+            "evidence_chars": 2265
+          },
+          {
+            "id": "10805",
+            "evidence_count": 1,
+            "evidence_chars": 2069
+          },
+          {
+            "id": "15130",
+            "evidence_count": 1,
+            "evidence_chars": 1965
+          },
+          {
+            "id": "2652",
+            "evidence_count": 1,
+            "evidence_chars": 1853
+          }
+        ]
+      },
+      "trace": {
+        "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\examples\\ragtruth_generic\\ragtruth_generic_dev.jsonl",
+        "n_rows": 50,
+        "prediction_file": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\examples\\ragtruth_generic\\runs\\ragtruth_cls_model\\predictions.jsonl",
+        "example_ids": [
+          "7092",
+          "10805",
+          "15130",
+          "2652"
+        ]
+      },
+      "span_boundary": {
+        "n_rows": 50,
+        "n_boundary_events": 32,
+        "classes": {
+          "missing_gold": 32,
+          "missing_gold_rows": 25,
+          "empty_both": 25
+        },
+        "mean_abs_start_delta": null,
+        "mean_abs_end_delta": null,
+        "examples": []
+      },
+      "span_trace_ids": [
+        "7051",
+        "15555",
+        "7092",
+        "9727",
+        "10113",
+        "11193",
+        "729",
+        "16797",
+        "13919",
+        "7581",
+        "881",
+        "10805",
+        "7292",
+        "5738",
+        "7096",
+        "8769",
+        "6766",
+        "11195",
+        "12260",
+        "7779"
+      ],
+      "image_plugin": {
+        "status": "contract_tested",
+        "reason": "no real CIFAR-10/MVTec file present; metric/diagnostic plugins are available but dataset is BLOCKED"
+      },
+      "pointcloud_plugin": {
+        "status": "contract_tested",
+        "reason": "no real 3DMatch file present; registration metric plugin is available but dataset is BLOCKED"
+      },
+      "conclusion_type": "association_over_observed_rows_not_causal"
+    }
+  },
+  "toxicspans": {
+    "status": "PASS",
+    "dataset": {
+      "name": "ToxicSpans 2021",
+      "license": "CC0 upstream reference",
+      "rows": 2000,
+      "gold_positive_rows": 1606,
+      "path": "C:/Users/YEHO/Documents/ChatGPT/粤鉴AI/YueJian-DualBench-V6_P0_20261204/04_external/safety_reference/reference_toxicspans.jsonl",
+      "sha256": "01c00e89dcf6a194e249993b84f8c84db77e085b7ce2055967407aa2fe826e03",
+      "training_approved": false,
+      "redistribution_approved": false,
+      "evaluation_only": true
+    },
+    "metrics": {
+      "kind": "character_span",
+      "total": 2000,
+      "scored": 2000,
+      "coverage": 1.0,
+      "char_precision": 0.709377,
+      "char_recall": 0.32408,
+      "char_f1": 0.444904,
+      "exact_match": 689
+    },
+    "conclusion_type": "association_over_observed_rows_not_causal",
+    "note": "No causal claim: the baseline is a fixed lexicon and cannot establish cause."
+  },
+  "plugin_manifest": {
+    "ok": true,
+    "kinds": [
+      "dataset",
+      "diagnostic",
+      "metric",
+      "model",
+      "report",
+      "task"
+    ],
+    "missing_kinds": [],
+    "errors": [],
+    "n_plugins": 12
+  },
+  "policy": "Findings are associations over real samples; causal explanations require an intervention, not this audit.",
+  "status": "PASS",
+  "blocked_diagnostics": [
+    "cross_language: fewer than two real languages",
+    "contamination: no train split",
+    "paired_comparison: only one model"
+  ]
+}

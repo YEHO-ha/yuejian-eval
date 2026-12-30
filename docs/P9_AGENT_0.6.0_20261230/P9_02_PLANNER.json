@@ -1,0 +1,53 @@
+{
+  "schema": "yuejian.p9_02_planner.v1",
+  "agent_version": "0.6.0",
+  "challenge": "agent/benchmarks/P9_CHALLENGE_120.json",
+  "fair_compare_set": "agent/benchmarks/P9_COMPARE_30.json",
+  "targets": {
+    "simple_planning": 0.9,
+    "complex_planning": 0.6,
+    "legal_task_completion": 0.85
+  },
+  "legal_real_completion": {
+    "status": "BLOCKED",
+    "reason": "no real authorized legal dataset or legal task execution available in this environment; no synthetic substitute"
+  },
+  "results": {
+    "P9_02_RULE.json": {
+      "planner": "rule",
+      "n_tasks": 120,
+      "plan_tasks": 95,
+      "plan_correct_full_rate": 0.9684,
+      "simple_n": 40,
+      "simple_rate": 1.0,
+      "complex_n": 30,
+      "complex_rate": 0.9333,
+      "behavior_correct": 21,
+      "execution_completion_rate": null
+    },
+    "P9_02_4B_30.json": {
+      "planner": "qwen35-4b",
+      "n_tasks": 30,
+      "plan_tasks": 30,
+      "plan_correct_full_rate": 0.9667,
+      "simple_n": 15,
+      "simple_rate": 0.9333,
+      "complex_n": 15,
+      "complex_rate": 1.0,
+      "behavior_correct": 0,
+      "execution_completion_rate": null
+    },
+    "P9_02_AUTO_30.json": {
+      "planner": "auto",
+      "n_tasks": 30,
+      "plan_tasks": 30,
+      "plan_correct_full_rate": 0.9333,
+      "simple_n": 15,
+      "simple_rate": 1.0,
+      "complex_n": 15,
+      "complex_rate": 0.8667,
+      "behavior_correct": 0,
+      "execution_completion_rate": null
+    }
+  }
+}

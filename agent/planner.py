@@ -101,7 +101,8 @@ def _resolve_dataset_alias(value, cfg):
 
 
 def _enrich(spec, planner_kind, planner_status, reason=None, cfg=None):
-    spec = dict(spec)
+    from .plan_normalizer import normalize_task_spec
+    spec = normalize_task_spec(dict(spec), cfg=cfg)
     spec["planner"] = {
         "kind": planner_kind,
         "status": planner_status,
@@ -111,6 +112,14 @@ def _enrich(spec, planner_kind, planner_status, reason=None, cfg=None):
     spec["steps"] = steps_for(spec)
     spec["plan_version"] = PLAN_VERSION
     spec["requires_confirmation"] = True
+    try:
+        from .plan_schema import attach_structured_plan
+        from .task_graph import validate_graph
+        spec = attach_structured_plan(spec, planner_kind)
+        spec["plan_validation"]["graph_valid"] = validate_graph(spec["task_graph"])["ok"]
+    except Exception as exc:
+        spec.setdefault("plan_validation", {})["graph_valid"] = False
+        spec["plan_validation"]["graph_error"] = str(exc)
     spec["data_quality"] = inspect_dataset(
         _resolve_dataset_alias(spec.get("dataset"), cfg), spec.get("task"))
     return spec
@@ -187,9 +196,9 @@ class RulePlanner:
         return {"available": True, "verified": False, "kind": "rule",
                 "reason": "deterministic parser; not an LLM"}
 
-    def plan(self, text, cfg=None):
+    def plan(self, text, cfg=None, context=None):
         guard_request(text)
-        return _enrich(parse_task(text, cfg), "rule", "offline_rule",
+        return _enrich(parse_task(text, cfg, context=context), "rule", "offline_rule",
                        "deterministic parser; not an LLM", cfg=cfg)
 
 
@@ -232,26 +241,46 @@ class LLMPlanner:
                         "reason": "compatible_api requires authorized + remote_authorized + YJ_AGENT_ALLOW_LLM=1"}
         return self.backend.status()
 
-    def plan(self, text, cfg=None):
+    def plan(self, text, cfg=None, context=None):
         guard_request(text)
         cfg = cfg or self.cfg
-        missing = _missing_required(text, cfg)
+        missing = _missing_required(text, cfg) if not context else None
         if missing:
             raise AgentError("clarification required: missing %s; refusing to invent it" % missing)
         status = self.status()
         if not status.get("available"):
             raise AgentError("LLM planner unavailable: %s" % status.get("reason"))
-        prompt = build_llm_prompt(text, cfg or self.cfg)
+        prompt = build_llm_prompt(text, cfg or self.cfg, context=context)
         # Static tool cards are cached; the request remains the variable part.
-        try:
-            from .prompt_builder import build_cached_prompt, prompt_metrics
-            prompt = build_cached_prompt(text, cfg or self.cfg)
-            prompt_info = prompt_metrics(text, cfg or self.cfg)
-        except Exception:
-            prompt_info = {"prompt_version": PLAN_VERSION, "prompt_chars": len(prompt)}
+        # A multi-turn context is dynamic, so bypass the cache for those turns.
+        if context:
+            prompt_info = {"prompt_version": PLAN_VERSION, "prompt_chars": len(prompt),
+                           "cache": "bypassed_for_context"}
+        else:
+            try:
+                from .prompt_builder import build_cached_prompt, prompt_metrics
+                prompt = build_cached_prompt(text, cfg or self.cfg)
+                prompt_info = prompt_metrics(text, cfg or self.cfg)
+            except Exception:
+                prompt_info = {"prompt_version": PLAN_VERSION, "prompt_chars": len(prompt)}
         raw = self.backend.complete(prompt)
         plan = parse_llm_plan(raw)
         plan = validate_plan(plan, cfg or self.cfg)
+        # Deterministic guard: a compare plan needs two explicitly named model
+        # aliases (or two models inherited from confirmed context).  The small
+        # local LLM otherwise sometimes turns a one-model binary relation request
+        # into a bogus comparison.  Fall back to the rule parser instead of
+        # inventing a second model.
+        if plan.get("task") == "compare":
+            cfg_models = list(((cfg or self.cfg).get("models") or {}).keys())
+            mentioned = [alias for alias in cfg_models
+                         if re.search(r"(?<![A-Za-z0-9_])" + re.escape(alias) + r"(?![A-Za-z0-9_])", text)]
+            inherited = (context or {}).get("models") or []
+            if len(mentioned) < 2 and len(inherited) < 2:
+                rule_plan = RulePlanner().plan(text, cfg or self.cfg, context=context)
+                rule_plan["planner"]["reason"] = ("deterministic compare guard: fewer than two explicit "
+                                                  "models; rule plan used instead of inventing one")
+                return rule_plan
         plan["llm_raw"] = raw
         plan["prompt_info"] = prompt_info
         # Preserve the model-authored steps before the executor canonicalizes them;
@@ -272,16 +301,25 @@ class LLMPlanner:
         plan["requires_confirmation"] = True
         dataset = _resolve_dataset_alias(plan.get("dataset"), cfg or self.cfg)
         plan["data_quality"] = inspect_dataset(dataset, plan.get("task"))
-        # Validate the execution-facing TaskSpec as well, not just the plan shell.
+        # Normalize compare models/context before the public TaskSpec contract.
+        from .plan_normalizer import normalize_task_spec
         try:
-            plan = validate_task_spec(plan)
+            plan = normalize_task_spec(plan, cfg or self.cfg, context=context)
         except AgentError as exc:
             raise AgentError("LLM plan does not produce a valid TaskSpec: %s" % exc)
         plan["steps"] = steps_for(plan)
+        try:
+            from .plan_schema import attach_structured_plan
+            from .task_graph import validate_graph
+            plan = attach_structured_plan(plan, "llm")
+            plan["plan_validation"]["graph_valid"] = validate_graph(plan["task_graph"])["ok"]
+        except Exception as exc:
+            plan.setdefault("plan_validation", {})["graph_valid"] = False
+            plan["plan_validation"]["graph_error"] = str(exc)
         return plan
 
 
-def build_llm_prompt(text, cfg=None):
+def build_llm_prompt(text, cfg=None, context=None):
     """Prompt contains aliases only; never private absolute paths or API keys."""
     cfg = cfg or load_config()
     aliases = sorted((cfg.get("models") or {}).keys())
@@ -290,6 +328,9 @@ def build_llm_prompt(text, cfg=None):
     hints = select_tools(text, None, k=8)
     spec = {
         "request": text,
+        "previous_confirmed_context": {k: context.get(k) for k in
+                                       ("task", "model_id", "dataset", "labels", "models")
+                                       if context and context.get(k) is not None},
         "allowed_tasks": list(PLAN_TASKS),
         "allowed_tools": {k: v.get("description") for k, v in catalog.items()},
         "tool_hints": render_tool_cards(hints),
@@ -522,11 +563,11 @@ def plan_task(text, planner="auto", cfg=None, context=None):
     """Return a structured TaskSpec plus planner/data-quality metadata."""
     guard_request(text)
     if planner == "rule":
-        return RulePlanner().plan(text, cfg)
+        return RulePlanner().plan(text, cfg, context=context)
     if planner == "llm":
-        return LLMPlanner(cfg, mode="auto").plan(text, cfg)
+        return LLMPlanner(cfg, mode="auto").plan(text, cfg, context=context)
     if planner in ("local_llm", "compatible_api"):
-        return LLMPlanner(cfg, mode=planner).plan(text, cfg)
+        return LLMPlanner(cfg, mode=planner).plan(text, cfg, context=context)
     if planner != "auto":
         raise AgentError("unknown planner %r" % planner)
     llm = LLMPlanner(cfg, mode="auto")
@@ -538,12 +579,63 @@ def plan_task(text, planner="auto", cfg=None, context=None):
             planned["planner"]["reason"] = "simple clear request resolved deterministically before an LLM call"
             return planned
         try:
-            return llm.plan(text, cfg)
+            return llm.plan(text, cfg, context=context)
         except AgentError as exc:
             reason = "LLM call/contract failed: %s" % exc
     else:
         reason = status.get("reason")
-    return _enrich(parse_task(text, cfg), "rule", "rule_fallback_unverified", reason, cfg=cfg)
+    return _enrich(parse_task(text, cfg, context=context), "rule", "rule_fallback_unverified", reason, cfg=cfg)
+
+
+def plan_conversation(turns, planner="auto", cfg=None):
+    """Plan a multi-turn request while preserving explicitly confirmed context.
+
+    Each turn is planned in order.  The context passed to the next turn contains
+    only fields that actually existed in the previous validated plan, so an
+    elliptical follow-up can inherit a model/dataset but cannot inherit invented
+    values.  A turn that still lacks a critical parameter surfaces a
+    clarification error instead of guessing.
+    """
+    if isinstance(turns, str):
+        turns = [turns]
+    if not isinstance(turns, (list, tuple)) or not turns:
+        raise AgentError("conversation needs at least one turn")
+    cfg = cfg or load_config()
+    context = {}
+    last = None
+    for index, turn in enumerate(turns):
+        text = str(turn or "").strip()
+        if not text:
+            raise AgentError("conversation turn %d is empty" % (index + 1))
+        try:
+            planned = plan_task(text, planner=planner, cfg=cfg, context=context or None)
+        except AgentError:
+            # Very short follow-ups such as "换成 n03v2b 再比一次，模型不变"
+            # may be unparseable in isolation.  Reuse the previous confirmed
+            # spec, but still require the current turn to name any new value.
+            if not context:
+                raise
+            spec = build_context_plan(context, text, cfg=cfg)
+            planned = _enrich(spec, "rule", "context_inherited",
+                              "elliptical follow-up inherited explicit prior values", cfg=cfg)
+        last = planned
+        context = {key: copy.deepcopy(planned.get(key)) for key in
+                   ("task", "model_id", "model_path", "dataset", "labels", "max_length",
+                    "device", "positive_label", "models")
+                   if planned.get(key) not in (None, "", [])}
+        context["source_text"] = text
+    return last
+
+
+def build_context_plan(context, text=None, cfg=None):
+    from .plan_normalizer import plan_from_context
+    from .task_parser import _extract_dataset
+    spec = plan_from_context(context, text=text, cfg=cfg)
+    if text:
+        dataset = _extract_dataset(text, cfg=cfg or load_config())
+        if dataset:
+            spec["dataset"] = dataset
+    return spec
 
 
 def plan_multi_models(text, models, dataset=None, task="relation_eval", cfg=None):

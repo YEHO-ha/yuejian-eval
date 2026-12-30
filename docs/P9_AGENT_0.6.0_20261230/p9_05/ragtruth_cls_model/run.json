@@ -1,0 +1,81 @@
+{
+  "run_id": "20261230-143654-365618f9",
+  "task": "ragtruth_cls_model",
+  "kind": "classification",
+  "status": "completed",
+  "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\examples\\ragtruth_generic\\ragtruth_generic_dev.jsonl",
+  "dataset_sha256": "365618f93cdabbc409213d4d240f538ae9dff5070182c078ac36c3f616dba636",
+  "config": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\examples\\ragtruth_generic\\generic_tasks.json",
+  "adapter": "lettuce-large-ragtruth",
+  "model": {
+    "name": "lettuce-large",
+    "source": "RAGTruth_Eval lettuce large",
+    "revision": "bbd77832f52f9bd87546a3924c032467921f5c34",
+    "execution": "authorized server precompute; no model weights in repo",
+    "path": null
+  },
+  "inference": {
+    "batch_size": 16
+  },
+  "fields": {
+    "id": "id",
+    "text": "text",
+    "label": "gold",
+    "context": "context",
+    "spans": "gold_spans"
+  },
+  "input_template": "CONTEXT:\n{context}\n\nRESPONSE:\n{text}",
+  "protocol": {
+    "metrics": [
+      "accuracy",
+      "macro_f1"
+    ],
+    "kind": "classification"
+  },
+  "labels": {
+    "mapping": {
+      "0": "faithful",
+      "1": "hallucinated"
+    },
+    "positive": "hallucinated"
+  },
+  "started_at": "2026-12-30T14:36:54",
+  "finished_at": "2026-12-30T14:36:54",
+  "n_rows": 50,
+  "metrics": {
+    "kind": "classification",
+    "total": 50,
+    "scored": 50,
+    "coverage": 1.0,
+    "accuracy": 0.92,
+    "macro_f1": 0.92,
+    "per_class": {
+      "faithful": {
+        "precision": 0.92,
+        "recall": 0.92,
+        "f1": 0.92,
+        "support": 25
+      },
+      "hallucinated": {
+        "precision": 0.92,
+        "recall": 0.92,
+        "f1": 0.92,
+        "support": 25
+      }
+    },
+    "confusion": {
+      "faithful": {
+        "faithful": 23,
+        "hallucinated": 2
+      },
+      "hallucinated": {
+        "faithful": 2,
+        "hallucinated": 23
+      }
+    }
+  },
+  "metrics_sha256": "44fd804e1e1679e7fb778a03fd3df1600755cb424241d8b4e80d116f90968fa0",
+  "predictions": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\docs\\P9_AGENT_0.6.0_20261230\\p9_05\\ragtruth_cls_model\\predictions.jsonl",
+  "no_training": true,
+  "network": false
+}

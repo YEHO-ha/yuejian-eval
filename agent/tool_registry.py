@@ -29,12 +29,17 @@ def build_commands(spec, run_dir):
     if task == "relation_eval":
         report = os.path.join(run_dir, "report.json")
         preds = os.path.join(run_dir, "predictions.jsonl")
+        label_order = list(spec.get("labels") or ["supports", "refutes", "insufficient"])
+        if len(label_order) == 2:
+            # The frozen CLI accepts only the full three-label order.  The
+            # binary view is produced afterwards by binary_projection.py.
+            label_order = ["supports", "refutes", "insufficient"]
         return [{
             "name": "relation_eval",
             "argv": [
                 _py(), str(REPO_ROOT / "yuejian_eval.py"), spec["dataset"],
                 "--local-model", spec["model_path"],
-                "--label-order", ",".join(spec["labels"]),
+                "--label-order", ",".join(label_order),
                 "--device", spec.get("device", "cuda"),
                 "--max-length", str(int(spec.get("max_length", 384))),
                 "--report", report,

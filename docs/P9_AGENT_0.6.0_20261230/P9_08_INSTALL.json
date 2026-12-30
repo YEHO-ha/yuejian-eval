@@ -1,0 +1,27 @@
+{
+  "schema": "yuejian.p9_08_install.v1",
+  "agent_version": "0.6.0",
+  "package_version": "0.6.0rc3",
+  "wheel": "dist_p9\\yuejian_eval-0.6.0rc3-py3-none-any.whl",
+  "wheel_sha256": "851a90f735baf77b6982c7c24805e255ab1bea60e5a996c2b164293730ed14b6",
+  "wheel_bytes": 1144636,
+  "engine_version": "0.6.0rc1",
+  "install_tested": true,
+  "venv": "_venv_p9",
+  "commands": [
+    "python -m venv _venv_p9",
+    "pip install --no-index --find-links dist_p9 yuejian-eval==0.6.0rc3",
+    "yuejian-agent dataset-profile ... --out out.json"
+  ],
+  "e2e": {
+    "command": "yuejian-agent dataset-profile data/demo-a.jsonl --out out.json",
+    "status": "PASS",
+    "output_bytes": 1311
+  },
+  "plugins": 12,
+  "benchmarks_packaged": true,
+  "human_trial": "BLOCKED",
+  "human_trial_reason": "no real participants available in this session",
+  "source_branch": "feature/evaluation-agent-0.6.0",
+  "source_commit": "23968f308e46b04e8168d9bddbc0efcb91547d79"
+}

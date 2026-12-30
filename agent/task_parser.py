@@ -25,11 +25,16 @@ def _target_task(text):
     t = text.lower()
     if any(x in t for x in ("数据质量", "质量检查", "数据集质量", "质量审计", "标签分布",
                             "唯一性", "缺失字段", "完整性检查", "字段质量", "data quality", "dataset quality",
-                            "data audit", "數據質量", "數據品質", "資料品質", "质量", "質量")):
+                            "data audit", "數據質量", "數據品質", "資料品質", "质量", "質量",
+                            "缺字段", "缺失值", "重复记录", "重複記錄", "id 重", "id重",
+                            "字段是否", "字段和", "数据检查", "數據檢查",
+                            "gold 分布", "gold分布", "分布是否", "标注分布",
+                            "先检查", "检查数据", "检查数据集")):
         return "data_quality"
     if any(x in t for x in ("span", "字符", "片段")):
         return "span_eval"
-    if any(x in t for x in ("对比", "比较", "compare")):
+    if any(x in t for x in ("对比", "比较", "比一次", "再比", "换成", "谁更稳", "更稳",
+                            "谁更好", "谁好", "相比", "compare")):
         return "compare"
     if any(x in t for x in ("关系", "三态", "三類", "三分类", "分類", "分类", "relation", "classif")):
         return "relation_eval"
@@ -69,13 +74,23 @@ def _extract_output(text):
     return m.group(1) if m else "agent_runs"
 
 
-def parse_task(text, cfg=None):
+def parse_task(text, cfg=None, context=None):
     if not isinstance(text, str) or not text.strip():
         raise AgentError("empty task description")
     cfg = cfg or load_config()
+    context = context or {}
     task = _target_task(text)
+    # Elliptical follow-up turns often contain no model/dataset token at all.
+    # They inherit an explicitly selected value from the previous turn, never a
+    # global default and never an invented alias.
+    if context.get("task") and task == "relation_eval" and not _extract_model(text, cfg):
+        task = str(context["task"])
     model_ref = _extract_model(text, cfg)
     dataset = _extract_dataset(text, cfg)
+    if not model_ref and context.get("model_id"):
+        model_ref = context["model_id"]
+    if not dataset and context.get("dataset"):
+        dataset = context["dataset"]
     if task in ("relation_eval", "span_eval"):
         if not model_ref:
             raise AgentError("cannot determine configured model; say e.g. '用 g330 ...'")
@@ -88,6 +103,8 @@ def parse_task(text, cfg=None):
         binary_hint = bool(re.search(r"二分类|binary|两类|兩類|supports\s*(?:/|和|与|、)\s*refutes", text, re.IGNORECASE))
         trinary_hint = bool(re.search(r"三分类|三分類|三态|三態|three-way|trinary|insufficient", text, re.IGNORECASE))
         if task == "relation_eval" and binary_hint and not trinary_hint:
+            labels = ["supports", "refutes"]
+        if task == "relation_eval" and labels == ["supports", "refutes"]:
             labels = ["supports", "refutes"]
         spec = {
             "task": task,
@@ -112,7 +129,16 @@ def parse_task(text, cfg=None):
             key = token.lower()
             if key in names and key not in found:
                 found.append(key)
-        dataset = _extract_dataset(text, cfg)
+        # "模型不变"/"再比一次" inherits both models unless the current turn
+        # names a different model.
+        if len(found) < 2 and context.get("models"):
+            inherited = []
+            for item in context["models"]:
+                name = item.get("name") if isinstance(item, dict) else item
+                if name:
+                    inherited.append(str(name).lower())
+            found = inherited
+        dataset = dataset or context.get("dataset")
         if len(found) < 2:
             raise AgentError("compare needs at least two configured model aliases")
         if not dataset:

@@ -1,0 +1,172 @@
+{
+  "schema": "yuejian.p9_07_studio.v1",
+  "agent_version": "0.6.0",
+  "pages": [
+    "home",
+    "agent",
+    "datasets",
+    "models",
+    "plan",
+    "running",
+    "results",
+    "compare",
+    "errors",
+    "memory",
+    "export",
+    "settings",
+    "plugins",
+    "wizard"
+  ],
+  "page_count": 14,
+  "html_sha256": "6a0347399e5e9105d0d8d975a7112883fa106a9ee5cbb3ab21ae6c08d9c4f26a",
+  "plugin_manager": true,
+  "task_wizard": true,
+  "wizard_sample": {
+    "ok": true,
+    "status": "ready",
+    "task": "data_quality",
+    "dataset": "demo",
+    "dataset_path": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\data\\demo-a.jsonl",
+    "field_names": [
+      "id",
+      "status",
+      "relation",
+      "evidence_ids",
+      "spans"
+    ],
+    "field_mapping": {},
+    "missing_fields": [],
+    "metrics": [
+      "n_rows",
+      "fields",
+      "duplicate_ids",
+      "missing"
+    ],
+    "metric_plugins": [
+      "anomaly_detection_metrics",
+      "character_span_metrics",
+      "classification_metrics",
+      "image_classification_metrics",
+      "pointcloud_registration_metrics"
+    ],
+    "gpu_required": false,
+    "model_compatibility": {
+      "compatible": true,
+      "reason": null
+    },
+    "plan_preview": {
+      "task": "data_quality",
+      "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\data\\demo-a.jsonl",
+      "source_text": "用 模型 在 demo 上做数据质量检查",
+      "plan": [
+        "inspect_dataset"
+      ],
+      "requires_confirmation": true,
+      "constraints": {
+        "no_training": true,
+        "no_data_deletion": true,
+        "no_external_network": true,
+        "no_engine_modification": true,
+        "no_auto_publish": true
+      },
+      "planner": {
+        "kind": "rule",
+        "status": "offline_rule",
+        "llm_verified": false,
+        "reason": "deterministic parser; not an LLM"
+      },
+      "steps": [
+        {
+          "id": "data_quality",
+          "tool": "inspect_dataset",
+          "depends_on": [],
+          "params": {
+            "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\data\\demo-a.jsonl"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 120,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "data_quality.json"
+            ]
+          }
+        }
+      ],
+      "plan_version": "0.4.0",
+      "plan_schema_version": "0.6.0",
+      "structured_intent": {
+        "task": "data_quality",
+        "model_id": null,
+        "models": [],
+        "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\data\\demo-a.jsonl",
+        "labels": [],
+        "report_path": null,
+        "requested_outputs": [],
+        "constraints": {
+          "no_training": true,
+          "no_data_deletion": true,
+          "no_external_network": true,
+          "no_engine_modification": true,
+          "no_auto_publish": true
+        },
+        "missing_fields": [],
+        "confidence": null
+      },
+      "task_graph": {
+        "version": "0.6.0",
+        "nodes": [
+          {
+            "id": "data_quality",
+            "tool": "inspect_dataset",
+            "depends_on": [],
+            "params": {
+              "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\data\\demo-a.jsonl"
+            },
+            "permissions": [
+              "read_only",
+              "run_dir_write"
+            ],
+            "budget": {
+              "max_seconds": 120,
+              "max_tool_calls": 1
+            }
+          }
+        ]
+      },
+      "plan_validation": {
+        "intent_complete": true,
+        "planner_kind": "rule",
+        "graph_valid": true
+      },
+      "data_quality": {
+        "path": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\data\\demo-a.jsonl",
+        "task": "data_quality",
+        "readable": true,
+        "n_rows": 36,
+        "n_invalid": 0,
+        "ids": 36,
+        "duplicate_ids": 0,
+        "missing_id": 0,
+        "missing_claim": 36,
+        "missing_evidence": 36,
+        "missing_gold": 36,
+        "labels": {
+          "<missing>": 36
+        },
+        "fatal": [],
+        "warnings": [
+          "some_rows_missing_claim",
+          "some_rows_missing_gold"
+        ]
+      }
+    },
+    "plugin_count": 12
+  }
+}

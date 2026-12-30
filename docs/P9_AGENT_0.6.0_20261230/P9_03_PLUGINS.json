@@ -1,0 +1,425 @@
+{
+  "schema": "yuejian.p9_03_plugins.v1",
+  "agent_version": "0.6.0",
+  "validation": {
+    "ok": true,
+    "kinds": [
+      "dataset",
+      "diagnostic",
+      "metric",
+      "model",
+      "report",
+      "task"
+    ],
+    "missing_kinds": [],
+    "errors": [],
+    "n_plugins": 12
+  },
+  "plugins": [
+    {
+      "id": "anomaly_detection_metrics",
+      "version": "1.0.0",
+      "kind": "metric",
+      "contract": {
+        "input": {
+          "pairs": "[{score,label}]"
+        },
+        "output": {
+          "image_auroc": "number",
+          "pixel_auroc": "number?"
+        }
+      },
+      "capabilities": {
+        "metrics": [
+          "image_auroc",
+          "pixel_auroc"
+        ],
+        "modalities": [
+          "image"
+        ]
+      },
+      "dependencies": [],
+      "permissions": [
+        "read_dataset"
+      ],
+      "tests": [
+        "test_p9_plugins.py::P9PluginTest.test_image_and_pointcloud_metrics"
+      ],
+      "license": "project-internal",
+      "provenance": "deterministic AUROC implementation; no text diagnostics",
+      "schema": "yuejian.plugin.v1"
+    },
+    {
+      "id": "character_span_metrics",
+      "version": "1.0.0",
+      "kind": "metric",
+      "contract": {
+        "input": {
+          "pairs": "array"
+        },
+        "output": {
+          "char_precision": "number",
+          "char_f1": "number"
+        }
+      },
+      "capabilities": {
+        "metrics": [
+          "char_precision",
+          "char_recall",
+          "char_f1"
+        ],
+        "modalities": [
+          "text"
+        ]
+      },
+      "dependencies": [],
+      "permissions": [
+        "read_dataset"
+      ],
+      "tests": [
+        "test_p9_plugins.py::P9PluginTest.test_metric_contracts"
+      ],
+      "license": "project-internal",
+      "provenance": "wraps agent.generic_eval character-span metrics",
+      "schema": "yuejian.plugin.v1"
+    },
+    {
+      "id": "classification_metrics",
+      "version": "1.0.0",
+      "kind": "metric",
+      "contract": {
+        "input": {
+          "pairs": "array",
+          "task": "object?"
+        },
+        "output": {
+          "accuracy": "number",
+          "macro_f1": "number",
+          "per_class": "object"
+        }
+      },
+      "capabilities": {
+        "metrics": [
+          "accuracy",
+          "macro_f1"
+        ],
+        "modalities": [
+          "text",
+          "image"
+        ]
+      },
+      "dependencies": [],
+      "permissions": [
+        "read_dataset"
+      ],
+      "tests": [
+        "test_p9_plugins.py::P9PluginTest.test_metric_contracts"
+      ],
+      "license": "project-internal",
+      "provenance": "wraps agent.generic_eval classification metrics",
+      "schema": "yuejian.plugin.v1"
+    },
+    {
+      "id": "compare",
+      "version": "1.0.0",
+      "kind": "task",
+      "contract": {
+        "input": {
+          "task": "compare",
+          "models": "array",
+          "dataset": "string"
+        },
+        "output": {
+          "steps": "array",
+          "task": "compare"
+        }
+      },
+      "capabilities": {
+        "tasks": [
+          "compare"
+        ],
+        "min_models": 2
+      },
+      "dependencies": [],
+      "permissions": [
+        "read_dataset",
+        "write_run_dir",
+        "load_model"
+      ],
+      "tests": [
+        "test_p9_plugins.py::P9PluginTest.test_task_adapter_contracts"
+      ],
+      "license": "project-internal",
+      "provenance": "wraps agent.compare_runner",
+      "schema": "yuejian.plugin.v1"
+    },
+    {
+      "id": "image_classification_diagnostics",
+      "version": "1.0.0",
+      "kind": "diagnostic",
+      "contract": {
+        "input": {
+          "rows": "array",
+          "metrics": "object"
+        },
+        "output": {
+          "findings": "array"
+        }
+      },
+      "capabilities": {
+        "diagnostics": [
+          "confusion",
+          "confidence",
+          "per_class_errors"
+        ],
+        "modalities": [
+          "image"
+        ]
+      },
+      "dependencies": [],
+      "permissions": [
+        "read_dataset"
+      ],
+      "tests": [
+        "test_p9_plugins.py::P9PluginTest.test_image_diagnostic_contract"
+      ],
+      "license": "project-internal",
+      "provenance": "image-specific diagnostics; does not use text rules",
+      "schema": "yuejian.plugin.v1"
+    },
+    {
+      "id": "image_classification_metrics",
+      "version": "1.0.0",
+      "kind": "metric",
+      "contract": {
+        "input": {
+          "pairs": "[gold_label,pred_label]"
+        },
+        "output": {
+          "accuracy": "number",
+          "macro_f1": "number"
+        }
+      },
+      "capabilities": {
+        "metrics": [
+          "accuracy",
+          "macro_f1"
+        ],
+        "modalities": [
+          "image"
+        ]
+      },
+      "dependencies": [],
+      "permissions": [
+        "read_dataset"
+      ],
+      "tests": [
+        "test_p9_plugins.py::P9PluginTest.test_image_and_pointcloud_metrics"
+      ],
+      "license": "project-internal",
+      "provenance": "deterministic image classification metric; no text logic",
+      "schema": "yuejian.plugin.v1"
+    },
+    {
+      "id": "jsonl_dataset",
+      "version": "1.0.0",
+      "kind": "dataset",
+      "contract": {
+        "input": {
+          "path": "string",
+          "limit": "integer?"
+        },
+        "output": {
+          "rows": "array",
+          "format": "jsonl",
+          "n_rows": "integer"
+        }
+      },
+      "capabilities": {
+        "formats": [
+          "jsonl"
+        ],
+        "id_field": "id"
+      },
+      "dependencies": [],
+      "permissions": [
+        "read_dataset"
+      ],
+      "tests": [
+        "test_p9_adapters.py::DatasetAdapterTest.test_jsonl_adapter"
+      ],
+      "license": "project-internal",
+      "provenance": "wraps agent.dataset_adapters.JsonlDatasetAdapter",
+      "schema": "yuejian.plugin.v1"
+    },
+    {
+      "id": "markdown_report",
+      "version": "1.0.0",
+      "kind": "report",
+      "contract": {
+        "input": {
+          "records": "object"
+        },
+        "output": {
+          "markdown": "string"
+        }
+      },
+      "capabilities": {
+        "formats": [
+          "md"
+        ],
+        "deterministic": true
+      },
+      "dependencies": [],
+      "permissions": [
+        "write_run_dir"
+      ],
+      "tests": [
+        "test_p9_plugins.py::P9PluginTest.test_report_contract"
+      ],
+      "license": "project-internal",
+      "provenance": "wraps agent.report.write_report",
+      "schema": "yuejian.plugin.v1"
+    },
+    {
+      "id": "pointcloud_registration_metrics",
+      "version": "1.0.0",
+      "kind": "metric",
+      "contract": {
+        "input": {
+          "pairs": "[{rmse,inlier_ratio,registered}]"
+        },
+        "output": {
+          "rmse": "number",
+          "registration_recall": "number"
+        }
+      },
+      "capabilities": {
+        "metrics": [
+          "rmse",
+          "inlier_ratio",
+          "registration_recall"
+        ],
+        "modalities": [
+          "pointcloud"
+        ]
+      },
+      "dependencies": [],
+      "permissions": [
+        "read_dataset"
+      ],
+      "tests": [
+        "test_p9_plugins.py::P9PluginTest.test_image_and_pointcloud_metrics"
+      ],
+      "license": "project-internal",
+      "provenance": "deterministic registration metric; no text logic",
+      "schema": "yuejian.plugin.v1"
+    },
+    {
+      "id": "precomputed_predictions",
+      "version": "1.0.0",
+      "kind": "model",
+      "contract": {
+        "input": {
+          "rows": "array",
+          "predictions_path": "string"
+        },
+        "output": {
+          "predictions": "array"
+        }
+      },
+      "capabilities": {
+        "execution": "precomputed",
+        "needs_gpu": false,
+        "network": false
+      },
+      "dependencies": [],
+      "permissions": [
+        "read_dataset",
+        "load_model"
+      ],
+      "tests": [
+        "test_p9_adapters.py::ModelAdapterTest.test_precomputed_no_gpu"
+      ],
+      "license": "project-internal",
+      "provenance": "external prediction join; no model weights or GPU",
+      "schema": "yuejian.plugin.v1"
+    },
+    {
+      "id": "relation_eval",
+      "version": "1.0.0",
+      "kind": "task",
+      "contract": {
+        "input": {
+          "task": "string",
+          "model_id": "string",
+          "dataset": "string",
+          "labels": "array"
+        },
+        "output": {
+          "steps": "array",
+          "task": "string"
+        }
+      },
+      "capabilities": {
+        "tasks": [
+          "relation_eval"
+        ],
+        "binary_projection": true
+      },
+      "dependencies": [],
+      "permissions": [
+        "read_dataset",
+        "write_run_dir",
+        "load_model"
+      ],
+      "tests": [
+        "test_p9_plugins.py::P9PluginTest.test_task_adapter_contracts"
+      ],
+      "license": "project-internal",
+      "provenance": "wraps agent.planner.steps_for and frozen CLI contract",
+      "schema": "yuejian.plugin.v1"
+    },
+    {
+      "id": "text_relation_diagnostics",
+      "version": "1.0.0",
+      "kind": "diagnostic",
+      "contract": {
+        "input": {
+          "rows": "array",
+          "metrics": "object"
+        },
+        "output": {
+          "findings": "array",
+          "blocked": "array"
+        }
+      },
+      "capabilities": {
+        "diagnostics": [
+          "cross_language",
+          "evidence_sufficiency",
+          "contamination",
+          "paired_compare",
+          "error_clusters"
+        ],
+        "modalities": [
+          "text"
+        ]
+      },
+      "dependencies": [],
+      "permissions": [
+        "read_dataset"
+      ],
+      "tests": [
+        "test_p9_plugins.py::P9PluginTest.test_diagnostic_contract"
+      ],
+      "license": "project-internal",
+      "provenance": "wraps agent.research_diagnose functions",
+      "schema": "yuejian.plugin.v1"
+    }
+  ],
+  "independent_test_files": [
+    "test_p9_plugins.py",
+    "test_p9_adapters.py"
+  ]
+}

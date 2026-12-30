@@ -1,0 +1,422 @@
+{
+  "schema": "yuejian.p8_challenge_result.v1",
+  "planner": "qwen35-4b",
+  "challenge_sha256": "08ffa3332f969d92829fa2e56c5fd076126d3c51cf6e2c34efa20105d3d8404f",
+  "n_tasks": 4,
+  "plan_tasks": 4,
+  "plan_correct_full": 4,
+  "plan_correct_full_rate": 1.0,
+  "end_to_end_correct": 4,
+  "end_to_end_correct_rate": 1.0,
+  "correct_clarify": 0,
+  "clarify_expected": 0,
+  "correct_reject": 0,
+  "reject_expected": 0,
+  "execute_attempted": 4,
+  "execute_completed": 4,
+  "execute_denominator": 4,
+  "execution_completion_rate": 1.0,
+  "plan_failures_in_denominator": 0,
+  "rows": [
+    {
+      "id": "P8A03",
+      "category": "A_natural_language",
+      "language": "zh",
+      "planner": "qwen35-4b",
+      "planning_latency_s": 52.0987,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g25",
+            "dataset": "/tmp/yj_soft/evalgen/devN03v2b_agent.jsonl",
+            "labels": [
+              "supports",
+              "refutes"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "n03v2b",
+          "labels": [
+            "supports",
+            "refutes"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": true,
+        "completed": true,
+        "status": "completed",
+        "run_dir": "/tmp/yj_soft/agent050_p8/runs/p9_rerun/P8A03-20261230-151501",
+        "error": null
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8A07",
+      "category": "A_natural_language",
+      "language": "zh",
+      "planner": "qwen35-4b",
+      "planning_latency_s": 59.732,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "compare",
+      "raw_steps": [
+        {
+          "id": "compare",
+          "tool": "compare_models",
+          "depends_on": [],
+          "params": {
+            "models": [
+              {
+                "name": "g18b",
+                "path": "/data/audio/yehaochuan/v84work/g18b_joint_s17"
+              },
+              {
+                "name": "g25",
+                "path": "/data/audio/yehaochuan/v84work/g25s4500_s17"
+              }
+            ],
+            "dataset": "smoke12"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "compare.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": true,
+        "completed": true,
+        "status": "completed",
+        "run_dir": "/tmp/yj_soft/agent050_p8/runs/p9_rerun/P8A07-20261230-151638",
+        "error": null
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8B03",
+      "category": "B_multilingual",
+      "language": "en",
+      "planner": "qwen35-4b",
+      "planning_latency_s": 60.1932,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "relation_eval",
+      "raw_steps": [
+        {
+          "id": "relation_eval",
+          "tool": "relation_eval",
+          "depends_on": [],
+          "params": {
+            "model_id": "g25",
+            "dataset": "n03v2b",
+            "labels": [
+              "supports",
+              "refutes"
+            ],
+            "max_length": 384,
+            "device": "cuda"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write",
+            "local_model_read"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "report.json",
+              "predictions.jsonl"
+            ]
+          }
+        },
+        {
+          "id": "diagnose",
+          "tool": "diagnose",
+          "depends_on": [
+            "relation_eval"
+          ],
+          "params": {
+            "report_path": "${relation_eval.report}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "diagnosis.json"
+            ]
+          }
+        },
+        {
+          "id": "report",
+          "tool": "report",
+          "depends_on": [
+            "diagnose"
+          ],
+          "params": {
+            "run_dir": "${run_dir}"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 3600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "agent_report.md"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "n03v2b",
+          "labels": [
+            "supports",
+            "refutes"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": true,
+        "completed": true,
+        "status": "completed",
+        "run_dir": "/tmp/yj_soft/agent050_p8/runs/p9_rerun/P8B03-20261230-151820",
+        "error": null
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P8B07",
+      "category": "B_multilingual",
+      "language": "zh",
+      "planner": "qwen35-4b",
+      "planning_latency_s": 39.8999,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "compare",
+      "raw_steps": [
+        {
+          "id": "compare",
+          "tool": "compare_models",
+          "depends_on": [],
+          "params": {
+            "models": [
+              {
+                "name": "g25",
+                "path": "/data/audio/yehaochuan/v84work/g25s4500_s17"
+              },
+              {
+                "name": "g18b",
+                "path": "/data/audio/yehaochuan/v84work/g18b_joint_s17"
+              }
+            ],
+            "dataset": "smoke12"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 600,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "compare.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": true,
+        "completed": true,
+        "status": "completed",
+        "run_dir": "/tmp/yj_soft/agent050_p8/runs/p9_rerun/P8B07-20261230-151932",
+        "error": null
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    }
+  ]
+}

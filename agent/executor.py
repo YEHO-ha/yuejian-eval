@@ -126,7 +126,8 @@ def _validate_security(spec, cfg):
 def preflight(spec, config_path=None):
     """Run all non-executing safety checks and return a normalized spec/security record."""
     cfg = load_config(config_path)
-    spec = validate_task_spec(spec)
+    from .plan_normalizer import normalize_task_spec
+    spec = normalize_task_spec(spec, cfg=cfg)
     engine = assert_frozen_engine()
     security = _validate_security(spec, cfg)
     return {"ok": True, "spec": spec, "security": security, "engine_sha": engine}
@@ -146,7 +147,8 @@ def _run_id(spec):
 
 def plan_run(spec, run_dir, config_path=None):
     cfg = load_config(config_path)
-    spec = validate_task_spec(spec)
+    from .plan_normalizer import normalize_task_spec
+    spec = normalize_task_spec(spec, cfg=cfg)
     assert_frozen_engine()
     security = _validate_security(spec, cfg)
     run_dir = prepare_run_dir(run_dir, cfg)
@@ -169,7 +171,8 @@ def execute(spec, run_dir, confirm=False, timeout=3600, config_path=None):
     if not confirm:
         raise AgentError("execution requires confirm=True")
     cfg = load_config(config_path)
-    spec = validate_task_spec(spec)
+    from .plan_normalizer import normalize_task_spec
+    spec = normalize_task_spec(spec, cfg=cfg)
     before = assert_frozen_engine()
     security = _validate_security(spec, cfg)
     run_dir = prepare_run_dir(run_dir, cfg)
@@ -221,6 +224,16 @@ def execute(spec, run_dir, confirm=False, timeout=3600, config_path=None):
                     raw["predictions_sha256"] = file_sha256(preds)
                 metrics = {k: data.get(k) for k in ("total", "coverage", "scored", "macro_f1",
                                                      "class_counts", "per_class", "status")}
+                if len(spec.get("labels") or []) == 2:
+                    from .binary_projection import project
+                    projection_path = os.path.join(run_dir, "binary_projection.json")
+                    projection = project(
+                        spec["dataset"], preds,
+                        order=(spec.get("label_projection") or {}).get("engine_labels"),
+                        output_path=projection_path)
+                    raw["binary_projection"] = projection_path
+                    raw["binary_projection_sha256"] = file_sha256(projection_path) if os.path.isfile(projection_path) else None
+                    metrics["binary_projection"] = projection
         elif spec["task"] == "span_eval":
             metrics_path = os.path.join(run_dir, "span_metrics.json")
             preds = os.path.join(run_dir, "span_predictions.jsonl")

@@ -1,3 +1,11 @@
+## 0.6.0rc3 - 2026-12-30 (Evaluation Agent 0.6 候选)
+- P9-01：修复 7 个 compare 参数不完整与 3 个 relation 执行失败；compare 模型从 steps[0].params.models 提升到顶层，二分类 relation 走完整三标签引擎后做外部投影；10/10 历史失败任务重跑并完成。
+- P9-02：加入结构化意图、任务图、参数补全与计划校验；新增 120 条独立挑战集与 30 条 Rule/LLM/Auto 公平对比集；LLM 规划缺两个模型时拒绝臆造，规则规划只作明确标注的 fallback。
+- P9-03/04：六类插件适配器与注册表，12 个内置插件；JSONL/JSON/CSV + 可选 Parquet/HF；六种模型访问适配器，外部预测无需 GPU，自定义代码默认 BLOCKED。
+- P9-05/06：RAGTruth 与 ToxicSpans 真实闭环；AG News/MNLI/XNLI/CIFAR/MVTec/3DMatch 缺资源记 BLOCKED，不用合成替代；诊断只陈述可追溯到样本的关联。
+- P9-07/08：Studio 14 页面、插件管理、任务向导；0.6.0rc3 wheel + SHA256 + 清洁安装 + 安装后 dataset-profile 端到端。人工试用仍 BLOCKED（无真实参与者）。
+- 说明：RC7 冻结引擎字节不变；不宣称超越原生大模型或粤语三态达标。
+
 ## 0.6.0rc2 — 2026-12-29 (Evaluation Agent 0.5 候选)
 - Agent 0.5.0：P8-01 P7 指标修复（JSON 合法性纳入完整计划正确率，澄清/拒绝/异常失败分开；原始 P7 文件字节保留）；P8-04 数据集能力描述与执行前兼容性闸门（ragtruth50 不静默映射为关系数据）；P8-07 项目隔离实验记忆（搜索、备注、导出、tombstone、revision、历史续跑草案）。
 - 四规划模式 `auto` / `rule` / `local_llm` / `compatible_api`，兼容 API 未授权保持 BLOCKED；静态 prompt 缓存；P8-02 独立 100 条挑战集（30 条真实执行）与 P8-05 六类科研诊断函数。

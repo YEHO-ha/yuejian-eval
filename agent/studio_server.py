@@ -57,6 +57,22 @@ def _new_run_dir(cfg, requested=""):
     return os.path.join(root, name)
 
 
+def _plugins_summary():
+    try:
+        from agent.plugins import default_registry
+        registry = default_registry()
+        plugins = registry.list()
+        return {"ok": True, "plugins": plugins, "validation": registry.validate(),
+                "n": len(plugins)}
+    except Exception as exc:
+        return {"ok": False, "plugins": [], "error": "%s: %s" % (type(exc).__name__, exc)}
+
+
+def _wizard(dataset, task="relation_eval", model_id=None):
+    from agent.task_wizard import build_wizard
+    return build_wizard(dataset, task=task, model_id=model_id, cfg=load_config())
+
+
 def _bootstrap():
     cfg = load_config()
     models = []
@@ -72,13 +88,15 @@ def _bootstrap():
             "planners": {mode: planner_status(mode, cfg) for mode in ("auto", "rule", "local_llm", "compatible_api")},
             "runs_root": cfg.get("runs_root"),
             "project": cfg.get("project") or "default",
-            "version": "0.5.0", "bind": "127.0.0.1",
+            "version": "0.6.0", "bind": "127.0.0.1",
             "pages": ["home", "agent", "datasets", "models", "plan", "running", "results",
-                      "compare", "errors", "memory", "export", "settings"],
+                      "compare", "errors", "memory", "export", "settings", "plugins", "wizard"],
+            "plugins": _plugins_summary(),
             "capabilities": {"real_backend": True, "plan_confirmation": True,
                              "live_progress": True, "resume": True,
                              "experiment_memory": True, "memory_api": "/api/agent/memory",
                              "dataset_profiles": True, "model_connect": True,
+                             "plugin_manager": True, "task_wizard": True,
                              "report_export": ["md", "json"]}}
 
 
@@ -408,6 +426,10 @@ class Handler(BaseHTTPRequestHandler):
             self._json(200, _datasets())
         elif path == "/api/agent/models":
             self._json(200, _models())
+        elif path == "/api/agent/plugins":
+            self._json(200, _plugins_summary())
+        elif path == "/api/agent/wizard":
+            self._json(200, _wizard(q.get("dataset"), q.get("task", "relation_eval"), q.get("model_id")))
         elif path == "/api/agent/errors":
             self._json(200, _errors(q.get("id")))
         elif path == "/api/agent/history":
@@ -447,6 +469,9 @@ class Handler(BaseHTTPRequestHandler):
                 cfg = load_config()
                 return self._json(200, {"ok": True, "model": save_model(
                     body.get("alias"), body.get("path"), body.get("task"), cfg=cfg)})
+            if self.path == "/api/agent/wizard":
+                return self._json(200, _wizard(body.get("dataset"), body.get("task", "relation_eval"),
+                                               body.get("model_id")))
             if self.path == "/api/agent/datasets/import":
                 from agent.config_store import save_dataset
                 cfg = load_config()
