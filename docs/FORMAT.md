@@ -1,22 +1,37 @@
-# 输入与评测约定 · Draft v0.1
+# 输入与指标 · v0.1.0
 
-每行一个 UTF-8 JSON 对象。id 全文件唯一。group_id 标识同一情景的改写，语言和关系变体需一起划分。lang 取 zh、yue 或 en。question 是问题，answer 是原始回答，evidence 是带唯一 id 和 text 的证据列表。预测时先移除 reference，禁止将答案标签作为模型输入。
+每个文件为 UTF-8 JSONL，一行一个对象。禁止空行、重复键和重复 ID。使用文件中的原始字符串，工具不做繁简转换或 Unicode 归一化。
 
-## 三类参考判断
+## 样本 · Labeled data
+
+`id`、`lang`、`question`、`answer` 是非空字符串。`evidence` 是记录列表，每条包含唯一的非空字符串 `id` 和非空 `text`。参考标注 `reference` 必填。推理时移除参考标注，避免将类别信息送给模型。
 
 | reference.relation | 含义 | evidence_ids | spans |
 |---|---|---|---|
-| supports | 材料支持回答 | 支持它的记录 | 空列表 |
-| refutes | 材料明确反驳回答 | 反驳它的记录 | 回答中可定位的冲突片段 |
-| insufficient | 现有材料无法判断 | 空列表 | 空列表 |
+| supports | 材料支持回答 | 至少一个有效引用 | [] |
+| refutes | 材料反驳回答 | 至少一个有效引用 | 冲突片段列表 |
+| insufficient | 材料不足 | [] | [] |
 
-区间采用 Unicode 码点，起点包含、终点不含。必须满足 `answer[start:end] == text`，坐标相对原始回答。不要先繁简转换、删除空格或转换为 UTF-16 偏移。比如“下午五点开始”的“五点”是 [2,4)。
+引用 ID 不得重复。若提供 `split`，所有行必须提供非空字符串 `split` 和 `group_id`，同组不得跨分区。此检查只识别显式分组，无法检测语义近似。
 
-## 如何读结果
+## 预测 · Predictions
 
-运行状态单列 completed、abstained 和 failed。证据不足属于完成判断，模型弃判和执行失败各自保留原因。缺少参考时只展示输出差异。
+```jsonl
+{"id":"g01-zh-2","status":"completed","relation":"refutes","spans":[{"start":2,"end":4,"text":"三点"}]}
+{"id":"g01-zh-1","status":"failed"}
+{"id":"g01-zh-3","status":"abstained"}
+```
 
-- 完成率按完成判断数除以所有输入数。单列失败数、弃判数和未返回的 ID。
-- 三态 Macro-F1 对各类 F1 等权平均，同时列出各类数量与覆盖率。缺类时标明不可比。
-- 字符 F1 在有定位参考的完成项上按样本 ID 和位置统计交集，重叠位置只计一次。正常误报率按完成的支持样本中被错误高亮的条数占比计算，同时报告未完成的支持样本。
-- 版本对比按 ID 对齐，单列输入变动、修复、新增错误和缺失记录。仅当样本和配置可比时解释差异。
+完成项必须有三态标签和 spans 列表。没有高亮时填 []，不接受未知坐标。失败和弃判时省略 relation、spans 或设为 null。缺失的 ID 自动记为 missing，未知 ID 报错。额外字段不参与计算。
+
+区间使用 Unicode 码点，起点包含、终点不含。必须满足 `answer[start:end] == text`。例如“📚三点”的“三点”是 [1,3)。不要使用 UTF-8 字节或 UTF-16 代码单元。
+
+## 分母 · Metrics
+
+- Coverage = completed / all rows. Accuracy = correct / completed. Missing, failed and abstained rows stay in the coverage denominator.
+- 每类 F1 = 2 × 正确数 / (该类参考数 + 该类预测数)，按完成项计算。Macro-F1 为三类均值，完成项缺任一参考类时返回 null。
+- Character F1 = 2 × overlapping positions / (predicted positions + gold positions). Count each (ID, code point index) once across completed rows. Empty lists mean zero highlighted positions. Undefined ratios return null.
+- 支持样本误高亮率按完成的支持项计算，未完成支持项另报。分语言使用相同规则。
+- Compare aligns predictions by ID on a single fixed dataset. Relation outcomes are fixed, regression, kept_correct, still_wrong or incomplete. Changes in highlight positions are tracked independently. Reports omit original text but retain IDs, language tags and labels.
+
+参见 [Quick start](../README.md)。

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yuejian-eval"
+version = "0.1.0"
+description = "Compare evidence-grounded predictions by ID, language and Unicode span"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+
+[project.urls]
+Repository = "https://github.com/YEHO-ha/yuejian-eval"
+
+[project.scripts]
+yuejian = "yuejian_eval.__main__:main"
+
+[tool.setuptools]
+packages = ["yuejian_eval"]
