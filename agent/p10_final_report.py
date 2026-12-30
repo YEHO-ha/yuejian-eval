@@ -73,7 +73,7 @@ def main():
             "log": "P10_07_VERIFY_INSTALL.log",
         },
         "test_suite": {
-            "summary": "Ran 1341 tests in 52.305s; OK (skipped=1)",
+            "summary": "Ran 1341 tests in 53.408s; OK (skipped=1)",
             "log": "P10_07_TEST_SUITE.log",
         },
         "e2e_run_record": "P10_07_E2E_RUN.json",

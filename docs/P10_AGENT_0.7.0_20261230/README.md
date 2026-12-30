@@ -12,7 +12,7 @@
 | P10-04 真实 MVTec AD 图像异常检测 | PASS | `P10_04_IMAGE_ANOMALY.json`、`P10_04_REAL_DATA_AUDIT.md`、`p10_image/` |
 | P10-05 3DMatch 点云配准指标契约 | BLOCKED（真实点云缺失；插件契约 PASS） | `P10_05_POINTCLOUD.json`、`P10_05_DATA_AUDIT.md`、`P10_05_INTAKE_CONTRACT.md` |
 | P10-06 14 页 Studio + 双语教程/模板/错误帮助 | PASS | `P10_06_UX.json`、`P10_06_FIRST_USE_SMOKE.json`、`USER_TUTORIAL_*.md`、`PLUGIN_TUTORIAL_*.md`、`templates/` |
-| P10-07 0.7.0rc1 wheel + 清洁安装 + 真实流程 | 见 `P10_07_INSTALL.json` | wheel、`P10_07_INSTALL.json` |
+| P10-07 0.7.0rc1 wheel + 清洁安装 + 真实流程 | PASS（人工试用 BLOCKED） | wheel、`P10_07_INSTALL.json` |
 
 ## P10-02 说明
 

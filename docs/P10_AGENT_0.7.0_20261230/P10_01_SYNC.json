@@ -181,8 +181,8 @@
   "p10_source_branch": "feature/evaluation-agent-0.7.0",
   "p10_code_commit": "d45ad9b1b1b0b69e40f81e7d61f4e5ac1147cab3",
   "p10_remote_branch": "feature/evaluation-agent-0.7.0",
-  "p10_remote_head": "d45ad9b1b1b0b69e40f81e7d61f4e5ac1147cab3",
-  "p10_remote_readback_ls_remote": "d45ad9b1b1b0b69e40f81e7d61f4e5ac1147cab3\trefs/heads/feature/evaluation-agent-0.7.0",
+  "p10_remote_head": "5b399d6c4635157670a5fe91cd99a49f7aa0ff27",
+  "p10_remote_readback_ls_remote": "5b399d6c4635157670a5fe91cd99a49f7aa0ff27\trefs/heads/feature/evaluation-agent-0.7.0\\n5b399d6c4635157670a5fe91cd99a49f7aa0ff27\trefs/heads/agent/evaluation-agent-0.7.0\\nc6523e2c220feb7e1dc36788021dbe786102fcb6\trefs/tags/p10-final-5b399d6c",
   "p10_wheel": {
     "path": "dist_p10/yuejian_eval-0.7.0rc1-py3-none-any.whl",
     "sha256": "5f04e89b5a6073bac74016e00d545df81d95acde72aa288a52f3c909dfa99a0e",
@@ -271,12 +271,12 @@
     },
     {
       "path": "docs/P10_AGENT_0.7.0_20261230/P10_07_INSTALL.json",
-      "sha256": "5a5cbfe3ff055aef142457b0d9b2316d6f7696d2c802b78124ffee9fe45c07f2",
+      "sha256": "d8d82ce21b29acf7b523952781bd9b24d51e437f7c46f0619ae918af61f56514",
       "bytes": 3775
     },
     {
       "path": "docs/P10_AGENT_0.7.0_20261230/P10_07_TEST_SUITE.log",
-      "sha256": "4c8501a8daa0f834a13a92f618f4dacfaf7157525dea67ad01e615c314be6c99",
+      "sha256": "950dfdcdbbdb695ad2e4b42c496ca37c0b96edacad3f63989e9be2155abd18c8",
       "bytes": 42
     },
     {
@@ -971,8 +971,8 @@
     },
     {
       "path": "docs/P10_AGENT_0.7.0_20261230/README.md",
-      "sha256": "56beedd787c88e07f45397cca4cdffd4b31928ac6d32adeee6f67a3f634636ec",
-      "bytes": 4192
+      "sha256": "2f26d29cd54d1a89763a5e5ad4628ab00627bedbb6865ede54b712d495f3a3f8",
+      "bytes": 4197
     },
     {
       "path": "docs/P10_AGENT_0.7.0_20261230/templates/image_anomaly.json",
