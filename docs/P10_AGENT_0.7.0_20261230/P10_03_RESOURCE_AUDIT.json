@@ -1,0 +1,72 @@
+{
+  "schema": "yuejian.p10_03_resource_audit.v1",
+  "generated_at": "2026-12-30",
+  "checked_at": "2026-12-30T21:05:00+08:00",
+  "python": {
+    "datasets_installed": false,
+    "huggingface_hub_installed": false
+  },
+  "network": {
+    "host": "huggingface.co",
+    "port": 443,
+    "tcp_reachable": true,
+    "http_reachable": false,
+    "http_error": "URLError: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+  },
+  "server_observed": {
+    "cache_root": "/home/yehaochuan/.cache/huggingface",
+    "cache_datasets": [
+      "datasets--KRLabsOrg--lettucedetect-prose-hallucination",
+      "datasets--KRLabsOrg--lettucedetect-code-hallucination"
+    ],
+    "ag_news_or_mnli_xnli_dataset_dirs": [],
+    "mdeberta_model_present": "/data/audio/yehaochuan/TTS-TraceBench/pretrained/mDeBERTa-v3-base-mnli-xnli",
+    "network_probe": "curl https://huggingface.co -> timeout after 8s"
+  },
+  "items": [
+    {
+      "dataset": "AG News",
+      "task": "ordinary_text_classification",
+      "local_cache_hits": [],
+      "server_cache_hits": [],
+      "license": "NOT_VERIFIED",
+      "license_note": "No local dataset card/license file found; do not redistribute or claim a license.",
+      "download_status": "blocked: huggingface.co connection timed out",
+      "usable": false,
+      "status": "BLOCKED"
+    },
+    {
+      "dataset": "MNLI",
+      "task": "natural_language_inference",
+      "local_cache_hits": [],
+      "server_cache_hits": [
+        "/data/audio/yehaochuan/TTS-TraceBench/pretrained/mDeBERTa-v3-base-mnli-xnli"
+      ],
+      "license": "NOT_VERIFIED",
+      "license_note": "Only the mDeBERTa model is present; the MNLI dataset card/license is not present.",
+      "download_status": "blocked: huggingface.co connection timed out",
+      "usable": false,
+      "status": "BLOCKED"
+    },
+    {
+      "dataset": "XNLI",
+      "task": "cross_lingual_natural_language_inference",
+      "local_cache_hits": [
+        "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\微调数据集建设_20261117\\_分词依赖\\transformers\\data\\processors\\xnli.py",
+        "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\微调数据集建设_20261117\\_分词依赖\\transformers\\data\\processors\\__pycache__\\xnli.cpython-312.pyc"
+      ],
+      "server_cache_hits": [],
+      "license": "NOT_VERIFIED",
+      "license_note": "Only Transformers processor source code was found, not an XNLI dataset or license.",
+      "download_status": "blocked: huggingface.co connection timed out",
+      "usable": false,
+      "status": "BLOCKED"
+    }
+  ],
+  "summary": {
+    "available": 0,
+    "blocked": 3,
+    "status": "BLOCKED"
+  },
+  "honesty": "No AG News/MNLI/XNLI rows were fabricated; existing 4 real datasets/2 external models in P10_03_NLP.json remain the completed evidence."
+}

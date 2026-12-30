@@ -1,0 +1,156 @@
+{
+  "schema": "yuejian.p10_02_auto_diagnosis.v1",
+  "generated_at": "2026-12-30",
+  "p9_evidence": {
+    "path": "docs/P9_AGENT_0.6.0_20261230/P9_02_AUTO_30.json",
+    "sha256": "c26ed39326410d3eb98e8337f0279b07bcdc1260f32aca3ae09e9bb4f8a7fe26",
+    "n_tasks": 30,
+    "plan_correct_full_rate": 0.9333,
+    "planner_paths": {},
+    "failures": [
+      {
+        "id": "P9D13",
+        "text": "g25 versus g18b on smoke12, same-row comparison.",
+        "expected_task": "compare",
+        "expected_tools": [
+          "compare_models"
+        ],
+        "expected_params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "smoke12"
+        },
+        "actual_task": "relation_eval",
+        "actual_tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "actual_params": {
+          "model_id": "g25",
+          "dataset": "/tmp/yj_soft/evalgen/candidate_smoke12.jsonl",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ],
+          "max_length": 384,
+          "device": "cuda"
+        },
+        "planner_path": "rule",
+        "classification": "routing_misclassification",
+        "root_cause": "P9 task parser did not recognize 'versus' and 'same-row comparison'; the request was routed to relation_eval instead of compare.",
+        "cascade": "Because compare_models was never selected, the compare models parameter was absent; this is a downstream effect, not an independent parameter-loss bug.",
+        "source": "P9_02_AUTO_30.json"
+      },
+      {
+        "id": "P9D14",
+        "text": "g18b versus g25 on n03v2b, same-row comparison.",
+        "expected_task": "compare",
+        "expected_tools": [
+          "compare_models"
+        ],
+        "expected_params": {
+          "models": [
+            "g18b",
+            "g25"
+          ],
+          "dataset": "n03v2b"
+        },
+        "actual_task": "relation_eval",
+        "actual_tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "actual_params": {
+          "model_id": "g18b",
+          "dataset": "/tmp/yj_soft/evalgen/devN03v2b_agent.jsonl",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ],
+          "max_length": 384,
+          "device": "cuda"
+        },
+        "planner_path": "rule",
+        "classification": "routing_misclassification",
+        "root_cause": "P9 task parser did not recognize 'versus' and 'same-row comparison'; the request was routed to relation_eval instead of compare.",
+        "cascade": "Because compare_models was never selected, the compare models parameter was absent; this is a downstream effect, not an independent parameter-loss bug.",
+        "source": "P9_02_AUTO_30.json"
+      }
+    ]
+  },
+  "cause_matrix": {
+    "routing_choice": 2,
+    "task_params": 0,
+    "context_parse": 2,
+    "fixed_chain": 1,
+    "tool_data_compatibility": 0,
+    "failure_recovery": 0
+  },
+  "diagnosis": [
+    {
+      "cause": "routing_choice",
+      "verdict": "confirmed",
+      "evidence": "P9D13/P9D14 actual task is relation_eval, expected compare."
+    },
+    {
+      "cause": "context_parse",
+      "verdict": "confirmed",
+      "evidence": "Both failing texts contain 'versus' and 'same-row comparison'; P9 parser did not map these markers to compare."
+    },
+    {
+      "cause": "task_params",
+      "verdict": "downstream_only",
+      "evidence": "Expected compare has models=[g25,g18b]; actual relation_eval plan has one model. No compare tool was selected, so compare params could not be retained."
+    },
+    {
+      "cause": "fixed_chain",
+      "verdict": "confirmed",
+      "evidence": "P9 Auto returned the rule plan directly with no semantic validation that the chosen tool matched the requested task."
+    },
+    {
+      "cause": "tool_data_compatibility",
+      "verdict": "not_supported",
+      "evidence": "compare_models is registered and dataset aliases smoke12/n03v2b exist; no missing-tool evidence in these two rows."
+    },
+    {
+      "cause": "failure_recovery",
+      "verdict": "not_supported",
+      "evidence": "No execution failure was reached; the wrong plan was accepted before execution."
+    }
+  ],
+  "fix": {
+    "files": [
+      "agent/task_parser.py",
+      "agent/planner.py",
+      "test_p10_planner.py"
+    ],
+    "compare_markers": [
+      "versus",
+      "same-row",
+      "comparison"
+    ],
+    "simple_data_quality_policy": "data_quality requests with one configured dataset are resolved by the deterministic rule path; LLM is not called for fields/missing-value wording."
+  },
+  "post_fix_p10": {
+    "path": "docs/P10_AGENT_0.7.0_20261230/P10_02_HOLDOUT_AUTO.json",
+    "sha256": "a868ab12835b2248de65476bc834ab424a86dd40601e214e61c418baf6f7d684",
+    "n_tasks": 40,
+    "plan_correct_full_rate": 1.0,
+    "simple_rate": 1.0,
+    "complex_rate": 1.0,
+    "planner_paths": {
+      "rule_fallback": 40
+    },
+    "llm_calls": 0,
+    "simple_llm_call_count": 0,
+    "simple_llm_call_ids": []
+  },
+  "status": "PASS",
+  "honesty": "P9 failures are reported unchanged; P10 Auto was rerun on the frozen 40-task holdout. No model training and no synthetic data were used."
+}

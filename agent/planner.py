@@ -520,12 +520,20 @@ def validate_plan(plan, cfg=None):
 def _is_simple_request(text):
     """Conservative complexity gate: only clear single-step requests get rules first."""
     text = str(text or "")
+    low = text.lower()
+    # A data-quality probe is a single deterministic inspect_dataset task even when
+    # the wording mentions fields/missing values.  Do not call an LLM merely
+    # because those words appear.  Multi-dataset/multi-model work still counts as
+    # complex and is allowed to use the configured LLM.
+    if _target_task(text) == "data_quality":
+        complex_markers = ("多个模型", "多个数据集", "多个", "multiple", "compare",
+                           "对比", "比较", "versus", "然后", "接着", "同时")
+        return not any(m in low for m in complex_markers)
     if len(text) > 120:
         return False
     markers = ("然后", "接着", "再", "如果", "否则", "同时", "比较", "对比", "继续",
                "上次", "历史", "多个模型", "多个数据集", "缺失", "未知字段", "格式",
                "then", "if", "otherwise", "compare", "continue", "previous", "multiple")
-    low = text.lower()
     if any(m in low for m in markers):
         return False
     return bool(re.search(r"[a-zA-Z0-9_\u4e00-\u9fff]", text))

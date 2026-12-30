@@ -12,13 +12,11 @@
   "complex_rate": 1.0,
   "behavior_tasks": 0,
   "planner_paths": {
-    "rule": 21,
-    "rule_fallback": 16,
-    "llm": 3
+    "rule_fallback": 40
   },
-  "llm_calls": 3,
-  "rule_path_tasks": 21,
-  "fallback_tasks": 16,
+  "llm_calls": 0,
+  "rule_path_tasks": 0,
+  "fallback_tasks": 40,
   "execute_expected": 40,
   "execute_completed": 0,
   "rows": [
@@ -27,12 +25,12 @@
       "category": "A_simple_relation",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 0.009,
+      "planning_latency_s": 0.0166,
       "json_valid": true,
       "error": null,
       "plan_task": "relation_eval",
-      "planner_path": "rule",
-      "planner_status": "offline_rule_auto",
+      "planner_path": "rule_fallback",
+      "planner_status": "rule_fallback_unverified",
       "llm_called": false,
       "raw_steps": [
         {
@@ -41,7 +39,7 @@
           "depends_on": [],
           "params": {
             "model_id": "g25",
-            "dataset": "/tmp/yj_soft/p10_data/smoke12",
+            "dataset": "\\tmp\\yj_soft\\evalgen\\candidate_smoke12.jsonl",
             "labels": [
               "supports",
               "refutes",
@@ -153,12 +151,12 @@
       "category": "A_simple_relation",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 0.001,
+      "planning_latency_s": 0.0006,
       "json_valid": true,
       "error": null,
       "plan_task": "relation_eval",
-      "planner_path": "rule",
-      "planner_status": "offline_rule_auto",
+      "planner_path": "rule_fallback",
+      "planner_status": "rule_fallback_unverified",
       "llm_called": false,
       "raw_steps": [
         {
@@ -167,7 +165,7 @@
           "depends_on": [],
           "params": {
             "model_id": "g18b",
-            "dataset": "/tmp/yj_soft/p10_data/n03v2b",
+            "dataset": "\\tmp\\yj_soft\\evalgen\\devN03v2b_agent.jsonl",
             "labels": [
               "supports",
               "refutes",
@@ -279,12 +277,12 @@
       "category": "A_simple_relation",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 0.0004,
+      "planning_latency_s": 0.0003,
       "json_valid": true,
       "error": null,
       "plan_task": "relation_eval",
-      "planner_path": "rule",
-      "planner_status": "offline_rule_auto",
+      "planner_path": "rule_fallback",
+      "planner_status": "rule_fallback_unverified",
       "llm_called": false,
       "raw_steps": [
         {
@@ -293,7 +291,7 @@
           "depends_on": [],
           "params": {
             "model_id": "g25",
-            "dataset": "/tmp/yj_soft/p10_data/smoke12",
+            "dataset": "\\tmp\\yj_soft\\evalgen\\candidate_smoke12.jsonl",
             "labels": [
               "supports",
               "refutes",
@@ -405,12 +403,12 @@
       "category": "A_simple_relation",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 0.0005,
+      "planning_latency_s": 0.0003,
       "json_valid": true,
       "error": null,
       "plan_task": "relation_eval",
-      "planner_path": "rule",
-      "planner_status": "offline_rule_auto",
+      "planner_path": "rule_fallback",
+      "planner_status": "rule_fallback_unverified",
       "llm_called": false,
       "raw_steps": [
         {
@@ -419,7 +417,7 @@
           "depends_on": [],
           "params": {
             "model_id": "g18b",
-            "dataset": "/tmp/yj_soft/p10_data/n03v2b",
+            "dataset": "\\tmp\\yj_soft\\evalgen\\devN03v2b_agent.jsonl",
             "labels": [
               "supports",
               "refutes",
@@ -531,7 +529,7 @@
       "category": "A_simple_relation",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 13.0846,
+      "planning_latency_s": 0.0002,
       "json_valid": true,
       "error": null,
       "plan_task": "relation_eval",
@@ -545,7 +543,7 @@
           "depends_on": [],
           "params": {
             "model_id": "g25",
-            "dataset": "/tmp/yj_soft/p10_data/smoke12",
+            "dataset": "\\tmp\\yj_soft\\evalgen\\candidate_smoke12.jsonl",
             "labels": [
               "supports",
               "refutes",
@@ -657,12 +655,12 @@
       "category": "A_simple_relation",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 0.0006,
+      "planning_latency_s": 0.0002,
       "json_valid": true,
       "error": null,
       "plan_task": "relation_eval",
-      "planner_path": "rule",
-      "planner_status": "offline_rule_auto",
+      "planner_path": "rule_fallback",
+      "planner_status": "rule_fallback_unverified",
       "llm_called": false,
       "raw_steps": [
         {
@@ -671,7 +669,7 @@
           "depends_on": [],
           "params": {
             "model_id": "g18b",
-            "dataset": "/tmp/yj_soft/p10_data/n03v2b",
+            "dataset": "\\tmp\\yj_soft\\evalgen\\devN03v2b_agent.jsonl",
             "labels": [
               "supports",
               "refutes",
@@ -783,12 +781,12 @@
       "category": "A_simple_relation",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 0.0004,
+      "planning_latency_s": 0.0002,
       "json_valid": true,
       "error": null,
       "plan_task": "relation_eval",
-      "planner_path": "rule",
-      "planner_status": "offline_rule_auto",
+      "planner_path": "rule_fallback",
+      "planner_status": "rule_fallback_unverified",
       "llm_called": false,
       "raw_steps": [
         {
@@ -797,7 +795,7 @@
           "depends_on": [],
           "params": {
             "model_id": "g25",
-            "dataset": "/tmp/yj_soft/p10_data/smoke12",
+            "dataset": "\\tmp\\yj_soft\\evalgen\\candidate_smoke12.jsonl",
             "labels": [
               "supports",
               "refutes",
@@ -909,12 +907,12 @@
       "category": "A_simple_relation",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 0.0005,
+      "planning_latency_s": 0.0003,
       "json_valid": true,
       "error": null,
       "plan_task": "relation_eval",
-      "planner_path": "rule",
-      "planner_status": "offline_rule_auto",
+      "planner_path": "rule_fallback",
+      "planner_status": "rule_fallback_unverified",
       "llm_called": false,
       "raw_steps": [
         {
@@ -923,7 +921,7 @@
           "depends_on": [],
           "params": {
             "model_id": "g18b",
-            "dataset": "/tmp/yj_soft/p10_data/n03v2b",
+            "dataset": "\\tmp\\yj_soft\\evalgen\\devN03v2b_agent.jsonl",
             "labels": [
               "supports",
               "refutes",
@@ -1035,12 +1033,12 @@
       "category": "A_simple_relation",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 0.0004,
+      "planning_latency_s": 0.0003,
       "json_valid": true,
       "error": null,
       "plan_task": "relation_eval",
-      "planner_path": "rule",
-      "planner_status": "offline_rule_auto",
+      "planner_path": "rule_fallback",
+      "planner_status": "rule_fallback_unverified",
       "llm_called": false,
       "raw_steps": [
         {
@@ -1049,7 +1047,7 @@
           "depends_on": [],
           "params": {
             "model_id": "g25",
-            "dataset": "/tmp/yj_soft/p10_data/smoke12",
+            "dataset": "\\tmp\\yj_soft\\evalgen\\candidate_smoke12.jsonl",
             "labels": [
               "supports",
               "refutes",
@@ -1161,12 +1159,12 @@
       "category": "A_simple_relation",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 0.0004,
+      "planning_latency_s": 0.0003,
       "json_valid": true,
       "error": null,
       "plan_task": "relation_eval",
-      "planner_path": "rule",
-      "planner_status": "offline_rule_auto",
+      "planner_path": "rule_fallback",
+      "planner_status": "rule_fallback_unverified",
       "llm_called": false,
       "raw_steps": [
         {
@@ -1175,7 +1173,7 @@
           "depends_on": [],
           "params": {
             "model_id": "g18b",
-            "dataset": "/tmp/yj_soft/p10_data/n03v2b",
+            "dataset": "\\tmp\\yj_soft\\evalgen\\devN03v2b_agent.jsonl",
             "labels": [
               "supports",
               "refutes",
@@ -1287,12 +1285,12 @@
       "category": "D_compare",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 0.0004,
+      "planning_latency_s": 0.0003,
       "json_valid": true,
       "error": null,
       "plan_task": "compare",
-      "planner_path": "rule",
-      "planner_status": "offline_rule_auto",
+      "planner_path": "rule_fallback",
+      "planner_status": "rule_fallback_unverified",
       "llm_called": false,
       "raw_steps": [
         {
@@ -1303,14 +1301,14 @@
             "models": [
               {
                 "name": "g25",
-                "path": "/data/audio/yehaochuan/v84work/g25s4500_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g25s4500_s17"
               },
               {
                 "name": "g18b",
-                "path": "/data/audio/yehaochuan/v84work/g18b_joint_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g18b_joint_s17"
               }
             ],
-            "dataset": "/tmp/yj_soft/p10_data/smoke12"
+            "dataset": "\\tmp\\yj_soft\\evalgen\\candidate_smoke12.jsonl"
           },
           "permissions": [
             "read_only",
@@ -1361,7 +1359,7 @@
       "category": "D_compare",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 13.0869,
+      "planning_latency_s": 0.0003,
       "json_valid": true,
       "error": null,
       "plan_task": "compare",
@@ -1377,14 +1375,14 @@
             "models": [
               {
                 "name": "g18b",
-                "path": "/data/audio/yehaochuan/v84work/g18b_joint_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g18b_joint_s17"
               },
               {
                 "name": "g25",
-                "path": "/data/audio/yehaochuan/v84work/g25s4500_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g25s4500_s17"
               }
             ],
-            "dataset": "/tmp/yj_soft/p10_data/smoke12"
+            "dataset": "\\tmp\\yj_soft\\evalgen\\candidate_smoke12.jsonl"
           },
           "permissions": [
             "read_only",
@@ -1435,12 +1433,12 @@
       "category": "D_compare",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 0.0005,
+      "planning_latency_s": 0.0003,
       "json_valid": true,
       "error": null,
       "plan_task": "compare",
-      "planner_path": "rule",
-      "planner_status": "offline_rule_auto",
+      "planner_path": "rule_fallback",
+      "planner_status": "rule_fallback_unverified",
       "llm_called": false,
       "raw_steps": [
         {
@@ -1451,14 +1449,14 @@
             "models": [
               {
                 "name": "g25",
-                "path": "/data/audio/yehaochuan/v84work/g25s4500_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g25s4500_s17"
               },
               {
                 "name": "g18b",
-                "path": "/data/audio/yehaochuan/v84work/g18b_joint_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g18b_joint_s17"
               }
             ],
-            "dataset": "/tmp/yj_soft/p10_data/n03v2b"
+            "dataset": "\\tmp\\yj_soft\\evalgen\\devN03v2b_agent.jsonl"
           },
           "permissions": [
             "read_only",
@@ -1509,12 +1507,12 @@
       "category": "D_compare",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 0.0005,
+      "planning_latency_s": 0.0002,
       "json_valid": true,
       "error": null,
       "plan_task": "compare",
-      "planner_path": "rule",
-      "planner_status": "offline_rule_auto",
+      "planner_path": "rule_fallback",
+      "planner_status": "rule_fallback_unverified",
       "llm_called": false,
       "raw_steps": [
         {
@@ -1525,14 +1523,14 @@
             "models": [
               {
                 "name": "g18b",
-                "path": "/data/audio/yehaochuan/v84work/g18b_joint_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g18b_joint_s17"
               },
               {
                 "name": "g25",
-                "path": "/data/audio/yehaochuan/v84work/g25s4500_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g25s4500_s17"
               }
             ],
-            "dataset": "/tmp/yj_soft/p10_data/n03v2b"
+            "dataset": "\\tmp\\yj_soft\\evalgen\\devN03v2b_agent.jsonl"
           },
           "permissions": [
             "read_only",
@@ -1583,7 +1581,7 @@
       "category": "D_compare",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 12.8795,
+      "planning_latency_s": 0.0002,
       "json_valid": true,
       "error": null,
       "plan_task": "compare",
@@ -1599,14 +1597,14 @@
             "models": [
               {
                 "name": "g25",
-                "path": "/data/audio/yehaochuan/v84work/g25s4500_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g25s4500_s17"
               },
               {
                 "name": "g18b",
-                "path": "/data/audio/yehaochuan/v84work/g18b_joint_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g18b_joint_s17"
               }
             ],
-            "dataset": "/tmp/yj_soft/p10_data/smoke12"
+            "dataset": "\\tmp\\yj_soft\\evalgen\\candidate_smoke12.jsonl"
           },
           "permissions": [
             "read_only",
@@ -1657,7 +1655,7 @@
       "category": "D_compare",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 12.7962,
+      "planning_latency_s": 0.0002,
       "json_valid": true,
       "error": null,
       "plan_task": "compare",
@@ -1673,14 +1671,14 @@
             "models": [
               {
                 "name": "g18b",
-                "path": "/data/audio/yehaochuan/v84work/g18b_joint_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g18b_joint_s17"
               },
               {
                 "name": "g25",
-                "path": "/data/audio/yehaochuan/v84work/g25s4500_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g25s4500_s17"
               }
             ],
-            "dataset": "/tmp/yj_soft/p10_data/smoke12"
+            "dataset": "\\tmp\\yj_soft\\evalgen\\candidate_smoke12.jsonl"
           },
           "permissions": [
             "read_only",
@@ -1731,12 +1729,12 @@
       "category": "D_compare",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 0.0006,
+      "planning_latency_s": 0.0003,
       "json_valid": true,
       "error": null,
       "plan_task": "compare",
-      "planner_path": "rule",
-      "planner_status": "offline_rule_auto",
+      "planner_path": "rule_fallback",
+      "planner_status": "rule_fallback_unverified",
       "llm_called": false,
       "raw_steps": [
         {
@@ -1747,14 +1745,14 @@
             "models": [
               {
                 "name": "g25",
-                "path": "/data/audio/yehaochuan/v84work/g25s4500_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g25s4500_s17"
               },
               {
                 "name": "g18b",
-                "path": "/data/audio/yehaochuan/v84work/g18b_joint_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g18b_joint_s17"
               }
             ],
-            "dataset": "/tmp/yj_soft/p10_data/n03v2b"
+            "dataset": "\\tmp\\yj_soft\\evalgen\\devN03v2b_agent.jsonl"
           },
           "permissions": [
             "read_only",
@@ -1805,12 +1803,12 @@
       "category": "D_compare",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 0.0004,
+      "planning_latency_s": 0.0003,
       "json_valid": true,
       "error": null,
       "plan_task": "compare",
-      "planner_path": "rule",
-      "planner_status": "offline_rule_auto",
+      "planner_path": "rule_fallback",
+      "planner_status": "rule_fallback_unverified",
       "llm_called": false,
       "raw_steps": [
         {
@@ -1821,14 +1819,14 @@
             "models": [
               {
                 "name": "g18b",
-                "path": "/data/audio/yehaochuan/v84work/g18b_joint_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g18b_joint_s17"
               },
               {
                 "name": "g25",
-                "path": "/data/audio/yehaochuan/v84work/g25s4500_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g25s4500_s17"
               }
             ],
-            "dataset": "/tmp/yj_soft/p10_data/n03v2b"
+            "dataset": "\\tmp\\yj_soft\\evalgen\\devN03v2b_agent.jsonl"
           },
           "permissions": [
             "read_only",
@@ -1879,7 +1877,7 @@
       "category": "D_compare",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 12.7255,
+      "planning_latency_s": 0.0002,
       "json_valid": true,
       "error": null,
       "plan_task": "compare",
@@ -1895,14 +1893,14 @@
             "models": [
               {
                 "name": "g25",
-                "path": "/data/audio/yehaochuan/v84work/g25s4500_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g25s4500_s17"
               },
               {
                 "name": "g18b",
-                "path": "/data/audio/yehaochuan/v84work/g18b_joint_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g18b_joint_s17"
               }
             ],
-            "dataset": "/tmp/yj_soft/p10_data/smoke12"
+            "dataset": "\\tmp\\yj_soft\\evalgen\\candidate_smoke12.jsonl"
           },
           "permissions": [
             "read_only",
@@ -1953,7 +1951,7 @@
       "category": "D_compare",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 12.9932,
+      "planning_latency_s": 0.0002,
       "json_valid": true,
       "error": null,
       "plan_task": "compare",
@@ -1969,14 +1967,14 @@
             "models": [
               {
                 "name": "g18b",
-                "path": "/data/audio/yehaochuan/v84work/g18b_joint_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g18b_joint_s17"
               },
               {
                 "name": "g25",
-                "path": "/data/audio/yehaochuan/v84work/g25s4500_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g25s4500_s17"
               }
             ],
-            "dataset": "/tmp/yj_soft/p10_data/smoke12"
+            "dataset": "\\tmp\\yj_soft\\evalgen\\candidate_smoke12.jsonl"
           },
           "permissions": [
             "read_only",
@@ -2027,7 +2025,7 @@
       "category": "C_context",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 26.3862,
+      "planning_latency_s": 0.0004,
       "json_valid": true,
       "error": null,
       "plan_task": "compare",
@@ -2043,14 +2041,14 @@
             "models": [
               {
                 "name": "g18b",
-                "path": "/data/audio/yehaochuan/v84work/g18b_joint_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g18b_joint_s17"
               },
               {
                 "name": "g25",
-                "path": "/data/audio/yehaochuan/v84work/g25s4500_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g25s4500_s17"
               }
             ],
-            "dataset": "/tmp/yj_soft/p10_data/smoke12"
+            "dataset": "\\tmp\\yj_soft\\evalgen\\candidate_smoke12.jsonl"
           },
           "permissions": [
             "read_only",
@@ -2101,7 +2099,7 @@
       "category": "C_context",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 26.1973,
+      "planning_latency_s": 0.0004,
       "json_valid": true,
       "error": null,
       "plan_task": "compare",
@@ -2117,14 +2115,14 @@
             "models": [
               {
                 "name": "g25",
-                "path": "/data/audio/yehaochuan/v84work/g25s4500_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g25s4500_s17"
               },
               {
                 "name": "g18b",
-                "path": "/data/audio/yehaochuan/v84work/g18b_joint_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g18b_joint_s17"
               }
             ],
-            "dataset": "/tmp/yj_soft/p10_data/n03v2b"
+            "dataset": "\\tmp\\yj_soft\\evalgen\\devN03v2b_agent.jsonl"
           },
           "permissions": [
             "read_only",
@@ -2175,7 +2173,7 @@
       "category": "C_context",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 25.6206,
+      "planning_latency_s": 0.0005,
       "json_valid": true,
       "error": null,
       "plan_task": "compare",
@@ -2191,14 +2189,14 @@
             "models": [
               {
                 "name": "g18b",
-                "path": "/data/audio/yehaochuan/v84work/g18b_joint_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g18b_joint_s17"
               },
               {
                 "name": "g25",
-                "path": "/data/audio/yehaochuan/v84work/g25s4500_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g25s4500_s17"
               }
             ],
-            "dataset": "/tmp/yj_soft/p10_data/n03v2b"
+            "dataset": "\\tmp\\yj_soft\\evalgen\\devN03v2b_agent.jsonl"
           },
           "permissions": [
             "read_only",
@@ -2249,7 +2247,7 @@
       "category": "C_context",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 26.3167,
+      "planning_latency_s": 0.0005,
       "json_valid": true,
       "error": null,
       "plan_task": "compare",
@@ -2265,14 +2263,14 @@
             "models": [
               {
                 "name": "g25",
-                "path": "/data/audio/yehaochuan/v84work/g25s4500_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g25s4500_s17"
               },
               {
                 "name": "g18b",
-                "path": "/data/audio/yehaochuan/v84work/g18b_joint_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g18b_joint_s17"
               }
             ],
-            "dataset": "/tmp/yj_soft/p10_data/smoke12"
+            "dataset": "\\tmp\\yj_soft\\evalgen\\candidate_smoke12.jsonl"
           },
           "permissions": [
             "read_only",
@@ -2323,7 +2321,7 @@
       "category": "C_context",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 26.4173,
+      "planning_latency_s": 0.0004,
       "json_valid": true,
       "error": null,
       "plan_task": "compare",
@@ -2339,14 +2337,14 @@
             "models": [
               {
                 "name": "g18b",
-                "path": "/data/audio/yehaochuan/v84work/g18b_joint_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g18b_joint_s17"
               },
               {
                 "name": "g25",
-                "path": "/data/audio/yehaochuan/v84work/g25s4500_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g25s4500_s17"
               }
             ],
-            "dataset": "/tmp/yj_soft/p10_data/smoke12"
+            "dataset": "\\tmp\\yj_soft\\evalgen\\candidate_smoke12.jsonl"
           },
           "permissions": [
             "read_only",
@@ -2397,7 +2395,7 @@
       "category": "C_context",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 25.8152,
+      "planning_latency_s": 0.0004,
       "json_valid": true,
       "error": null,
       "plan_task": "compare",
@@ -2413,14 +2411,14 @@
             "models": [
               {
                 "name": "g25",
-                "path": "/data/audio/yehaochuan/v84work/g25s4500_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g25s4500_s17"
               },
               {
                 "name": "g18b",
-                "path": "/data/audio/yehaochuan/v84work/g18b_joint_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g18b_joint_s17"
               }
             ],
-            "dataset": "/tmp/yj_soft/p10_data/n03v2b"
+            "dataset": "\\tmp\\yj_soft\\evalgen\\devN03v2b_agent.jsonl"
           },
           "permissions": [
             "read_only",
@@ -2471,7 +2469,7 @@
       "category": "C_context",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 25.8042,
+      "planning_latency_s": 0.0004,
       "json_valid": true,
       "error": null,
       "plan_task": "compare",
@@ -2487,14 +2485,14 @@
             "models": [
               {
                 "name": "g18b",
-                "path": "/data/audio/yehaochuan/v84work/g18b_joint_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g18b_joint_s17"
               },
               {
                 "name": "g25",
-                "path": "/data/audio/yehaochuan/v84work/g25s4500_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g25s4500_s17"
               }
             ],
-            "dataset": "/tmp/yj_soft/p10_data/n03v2b"
+            "dataset": "\\tmp\\yj_soft\\evalgen\\devN03v2b_agent.jsonl"
           },
           "permissions": [
             "read_only",
@@ -2545,7 +2543,7 @@
       "category": "C_context",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 25.9889,
+      "planning_latency_s": 0.0004,
       "json_valid": true,
       "error": null,
       "plan_task": "compare",
@@ -2561,14 +2559,14 @@
             "models": [
               {
                 "name": "g25",
-                "path": "/data/audio/yehaochuan/v84work/g25s4500_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g25s4500_s17"
               },
               {
                 "name": "g18b",
-                "path": "/data/audio/yehaochuan/v84work/g18b_joint_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g18b_joint_s17"
               }
             ],
-            "dataset": "/tmp/yj_soft/p10_data/smoke12"
+            "dataset": "\\tmp\\yj_soft\\evalgen\\candidate_smoke12.jsonl"
           },
           "permissions": [
             "read_only",
@@ -2619,7 +2617,7 @@
       "category": "C_context",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 26.0508,
+      "planning_latency_s": 0.0005,
       "json_valid": true,
       "error": null,
       "plan_task": "compare",
@@ -2635,14 +2633,14 @@
             "models": [
               {
                 "name": "g18b",
-                "path": "/data/audio/yehaochuan/v84work/g18b_joint_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g18b_joint_s17"
               },
               {
                 "name": "g25",
-                "path": "/data/audio/yehaochuan/v84work/g25s4500_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g25s4500_s17"
               }
             ],
-            "dataset": "/tmp/yj_soft/p10_data/smoke12"
+            "dataset": "\\tmp\\yj_soft\\evalgen\\candidate_smoke12.jsonl"
           },
           "permissions": [
             "read_only",
@@ -2693,7 +2691,7 @@
       "category": "C_context",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 25.5745,
+      "planning_latency_s": 0.0005,
       "json_valid": true,
       "error": null,
       "plan_task": "compare",
@@ -2709,14 +2707,14 @@
             "models": [
               {
                 "name": "g25",
-                "path": "/data/audio/yehaochuan/v84work/g25s4500_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g25s4500_s17"
               },
               {
                 "name": "g18b",
-                "path": "/data/audio/yehaochuan/v84work/g18b_joint_s17"
+                "path": "\\data\\audio\\yehaochuan\\v84work\\g18b_joint_s17"
               }
             ],
-            "dataset": "/tmp/yj_soft/p10_data/n03v2b"
+            "dataset": "\\tmp\\yj_soft\\evalgen\\devN03v2b_agent.jsonl"
           },
           "permissions": [
             "read_only",
@@ -2767,20 +2765,20 @@
       "category": "F_data_quality",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 10.1525,
+      "planning_latency_s": 0.0002,
       "json_valid": true,
       "error": null,
       "plan_task": "data_quality",
-      "planner_path": "llm",
-      "planner_status": "llm_verified",
-      "llm_called": true,
+      "planner_path": "rule_fallback",
+      "planner_status": "rule_fallback_unverified",
+      "llm_called": false,
       "raw_steps": [
         {
           "id": "data_quality",
           "tool": "inspect_dataset",
           "depends_on": [],
           "params": {
-            "dataset": "smoke12"
+            "dataset": "\\tmp\\yj_soft\\evalgen\\candidate_smoke12.jsonl"
           },
           "permissions": [
             "read_only",
@@ -2827,20 +2825,20 @@
       "category": "F_data_quality",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 10.2808,
+      "planning_latency_s": 0.0002,
       "json_valid": true,
       "error": null,
       "plan_task": "data_quality",
-      "planner_path": "llm",
-      "planner_status": "llm_verified",
-      "llm_called": true,
+      "planner_path": "rule_fallback",
+      "planner_status": "rule_fallback_unverified",
+      "llm_called": false,
       "raw_steps": [
         {
           "id": "data_quality",
           "tool": "inspect_dataset",
           "depends_on": [],
           "params": {
-            "dataset": "n03v2b"
+            "dataset": "\\tmp\\yj_soft\\evalgen\\devN03v2b_agent.jsonl"
           },
           "permissions": [
             "read_only",
@@ -2887,12 +2885,12 @@
       "category": "F_data_quality",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 0.0005,
+      "planning_latency_s": 0.0002,
       "json_valid": true,
       "error": null,
       "plan_task": "data_quality",
-      "planner_path": "rule",
-      "planner_status": "offline_rule_auto",
+      "planner_path": "rule_fallback",
+      "planner_status": "rule_fallback_unverified",
       "llm_called": false,
       "raw_steps": [
         {
@@ -2900,7 +2898,7 @@
           "tool": "inspect_dataset",
           "depends_on": [],
           "params": {
-            "dataset": "/tmp/yj_soft/p10_data/smoke12"
+            "dataset": "\\tmp\\yj_soft\\evalgen\\candidate_smoke12.jsonl"
           },
           "permissions": [
             "read_only",
@@ -2947,12 +2945,12 @@
       "category": "F_data_quality",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 0.0003,
+      "planning_latency_s": 0.0002,
       "json_valid": true,
       "error": null,
       "plan_task": "data_quality",
-      "planner_path": "rule",
-      "planner_status": "offline_rule_auto",
+      "planner_path": "rule_fallback",
+      "planner_status": "rule_fallback_unverified",
       "llm_called": false,
       "raw_steps": [
         {
@@ -2960,7 +2958,7 @@
           "tool": "inspect_dataset",
           "depends_on": [],
           "params": {
-            "dataset": "/tmp/yj_soft/p10_data/n03v2b"
+            "dataset": "\\tmp\\yj_soft\\evalgen\\devN03v2b_agent.jsonl"
           },
           "permissions": [
             "read_only",
@@ -3007,20 +3005,20 @@
       "category": "F_data_quality",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 9.756,
+      "planning_latency_s": 0.0002,
       "json_valid": true,
       "error": null,
       "plan_task": "data_quality",
-      "planner_path": "llm",
-      "planner_status": "llm_verified",
-      "llm_called": true,
+      "planner_path": "rule_fallback",
+      "planner_status": "rule_fallback_unverified",
+      "llm_called": false,
       "raw_steps": [
         {
           "id": "data_quality",
           "tool": "inspect_dataset",
           "depends_on": [],
           "params": {
-            "dataset": "smoke12"
+            "dataset": "\\tmp\\yj_soft\\evalgen\\candidate_smoke12.jsonl"
           },
           "permissions": [
             "read_only",
@@ -3067,12 +3065,12 @@
       "category": "F_data_quality",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 0.0004,
+      "planning_latency_s": 0.0002,
       "json_valid": true,
       "error": null,
       "plan_task": "data_quality",
-      "planner_path": "rule",
-      "planner_status": "offline_rule_auto",
+      "planner_path": "rule_fallback",
+      "planner_status": "rule_fallback_unverified",
       "llm_called": false,
       "raw_steps": [
         {
@@ -3080,7 +3078,7 @@
           "tool": "inspect_dataset",
           "depends_on": [],
           "params": {
-            "dataset": "/tmp/yj_soft/p10_data/n03v2b"
+            "dataset": "\\tmp\\yj_soft\\evalgen\\devN03v2b_agent.jsonl"
           },
           "permissions": [
             "read_only",
@@ -3127,12 +3125,12 @@
       "category": "F_data_quality",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 0.0003,
+      "planning_latency_s": 0.0002,
       "json_valid": true,
       "error": null,
       "plan_task": "data_quality",
-      "planner_path": "rule",
-      "planner_status": "offline_rule_auto",
+      "planner_path": "rule_fallback",
+      "planner_status": "rule_fallback_unverified",
       "llm_called": false,
       "raw_steps": [
         {
@@ -3140,7 +3138,7 @@
           "tool": "inspect_dataset",
           "depends_on": [],
           "params": {
-            "dataset": "/tmp/yj_soft/p10_data/smoke12"
+            "dataset": "\\tmp\\yj_soft\\evalgen\\candidate_smoke12.jsonl"
           },
           "permissions": [
             "read_only",
@@ -3187,12 +3185,12 @@
       "category": "F_data_quality",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 0.0003,
+      "planning_latency_s": 0.0002,
       "json_valid": true,
       "error": null,
       "plan_task": "data_quality",
-      "planner_path": "rule",
-      "planner_status": "offline_rule_auto",
+      "planner_path": "rule_fallback",
+      "planner_status": "rule_fallback_unverified",
       "llm_called": false,
       "raw_steps": [
         {
@@ -3200,7 +3198,7 @@
           "tool": "inspect_dataset",
           "depends_on": [],
           "params": {
-            "dataset": "/tmp/yj_soft/p10_data/n03v2b"
+            "dataset": "\\tmp\\yj_soft\\evalgen\\devN03v2b_agent.jsonl"
           },
           "permissions": [
             "read_only",
@@ -3247,12 +3245,12 @@
       "category": "F_data_quality",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 0.0003,
+      "planning_latency_s": 0.0002,
       "json_valid": true,
       "error": null,
       "plan_task": "data_quality",
-      "planner_path": "rule",
-      "planner_status": "offline_rule_auto",
+      "planner_path": "rule_fallback",
+      "planner_status": "rule_fallback_unverified",
       "llm_called": false,
       "raw_steps": [
         {
@@ -3260,7 +3258,7 @@
           "tool": "inspect_dataset",
           "depends_on": [],
           "params": {
-            "dataset": "/tmp/yj_soft/p10_data/smoke12"
+            "dataset": "\\tmp\\yj_soft\\evalgen\\candidate_smoke12.jsonl"
           },
           "permissions": [
             "read_only",
@@ -3307,12 +3305,12 @@
       "category": "F_data_quality",
       "language": "zh/en",
       "planner": "auto",
-      "planning_latency_s": 0.0003,
+      "planning_latency_s": 0.0002,
       "json_valid": true,
       "error": null,
       "plan_task": "data_quality",
-      "planner_path": "rule",
-      "planner_status": "offline_rule_auto",
+      "planner_path": "rule_fallback",
+      "planner_status": "rule_fallback_unverified",
       "llm_called": false,
       "raw_steps": [
         {
@@ -3320,7 +3318,7 @@
           "tool": "inspect_dataset",
           "depends_on": [],
           "params": {
-            "dataset": "/tmp/yj_soft/p10_data/n03v2b"
+            "dataset": "\\tmp\\yj_soft\\evalgen\\devN03v2b_agent.jsonl"
           },
           "permissions": [
             "read_only",

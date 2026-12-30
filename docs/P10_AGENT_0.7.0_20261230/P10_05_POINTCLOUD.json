@@ -7,6 +7,8 @@
     "3DLoMatch .pth point clouds"
   ],
   "plugin_contract": "PASS",
+  "intake_contract": "P10_05_INTAKE_CONTRACT.md",
+  "plugin_contract_test": "2 pointcloud tests OK",
   "note": "no synthetic point cloud is reported as real generalization",
   "data_audit": {
     "doc": "P10_05_DATA_AUDIT.md",

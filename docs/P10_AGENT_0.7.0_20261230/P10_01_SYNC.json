@@ -20,7 +20,7 @@
     "garbage: 0",
     "size-garbage: 0 bytes"
   ],
-  "remote_readback_ls_remote": "1ce24db0aded6911aa71ee015ac8f7506708214d\trefs/heads/agent/evaluation-agent-0.6.0",
+  "remote_readback_ls_remote": "1ce24db0aded6911aa71ee015ac8f7506708214d\trefs/heads/agent/evaluation-agent-0.6.0\ncd97d08ba602b316ffc93b4d96c40e28b5df0a60\trefs/heads/agent/evaluation-agent-0.7.0\n1ce24db0aded6911aa71ee015ac8f7506708214d\trefs/heads/feature/evaluation-agent-0.6.0\ncd97d08ba602b316ffc93b4d96c40e28b5df0a60\trefs/heads/feature/evaluation-agent-0.7.0\n20dc81b698fed447fbe5af0a2af36987e2246b14\trefs/tags/p9-final-1ce24db\n261e416bde7a781f2e8fa0d7a4b74b17220c44f0\trefs/tags/p8-baseline-9268e6a\ne85636b6f3b5885228bc9e2a1c7ad24e99ae65e5\trefs/tags/p10-final-cd97d08",
   "files": [
     {
       "path": "docs/P9_AGENT_0.6.0_20261230/DEPENDENCIES.md",
@@ -179,20 +179,25 @@
     "No credentials, model weights, or restricted data are included in this manifest."
   ],
   "p10_source_branch": "feature/evaluation-agent-0.7.0",
-  "p10_code_commit": "a144e54b5457ec7cd9391262d1647d29c500418b",
+  "p10_code_commit": "cd97d08",
   "p10_remote_branch": "agent/evaluation-agent-0.7.0",
-  "p10_remote_head": "8f4c8df9d6fe64563bdec66cc052bebac21d0310",
-  "p10_remote_readback_ls_remote": "8f4c8df9d6fe64563bdec66cc052bebac21d0310\trefs/heads/agent/evaluation-agent-0.7.0",
+  "p10_remote_head": "cd97d08ba602b316ffc93b4d96c40e28b5df0a60",
+  "p10_remote_readback_ls_remote": "cd97d08ba602b316ffc93b4d96c40e28b5df0a60\trefs/heads/agent/evaluation-agent-0.7.0",
   "p10_wheel": {
     "path": "dist_p10/yuejian_eval-0.7.0rc1-py3-none-any.whl",
-    "sha256": "cf15f0ed48c7f91edede7a7aa5e0126d3c6ea3a14b52909f3a73b67ddefc9631",
-    "bytes": 1169232
+    "sha256": "5f04e89b5a6073bac74016e00d545df81d95acde72aa288a52f3c909dfa99a0e",
+    "bytes": 1176499
   },
   "p10_files": [
     {
+      "path": "docs/P10_AGENT_0.7.0_20261230/P10_02_AUTO_DIAGNOSIS.json",
+      "sha256": "aece45d0985725c36b57fa5cc4651fe2e5c690ca7e8c0d515346935fc7139d1b",
+      "bytes": 5271
+    },
+    {
       "path": "docs/P10_AGENT_0.7.0_20261230/P10_02_HOLDOUT_AUTO.json",
-      "sha256": "0cecc65526c4d877f910fae6a84432b1eccb9a68fa01618f8d7bb5946aa9d4db",
-      "bytes": 82334
+      "sha256": "a868ab12835b2248de65476bc834ab424a86dd40601e214e61c418baf6f7d684",
+      "bytes": 83700
     },
     {
       "path": "docs/P10_AGENT_0.7.0_20261230/P10_02_HOLDOUT_QWEN4B.json",
@@ -211,13 +216,18 @@
     },
     {
       "path": "docs/P10_AGENT_0.7.0_20261230/P10_02_PLANNER.json",
-      "sha256": "c18350bb118d31437363d5906cdf2b8cf37c4207dc733ca5797b6e477893cf36",
-      "bytes": 1504
+      "sha256": "eb5847ba1c57c297cbd1971718858bc54adafe2c230c2a5711ae6d0cdf160823",
+      "bytes": 1539
     },
     {
       "path": "docs/P10_AGENT_0.7.0_20261230/P10_03_NLP.json",
-      "sha256": "2494890773c90db88733b4cdcadd04183fa9b77bafe322cfea0c008045138b5a",
-      "bytes": 10987
+      "sha256": "8eb1421f93a01367e2f03f42592a17e922287cf14d6e7017bf078663ed7b31ab",
+      "bytes": 11211
+    },
+    {
+      "path": "docs/P10_AGENT_0.7.0_20261230/P10_03_RESOURCE_AUDIT.json",
+      "sha256": "cf7f7b8a5b3f442df6eabc54a4d903af4ca50921a74bcefee76781e319389622",
+      "bytes": 2825
     },
     {
       "path": "docs/P10_AGENT_0.7.0_20261230/P10_04_IMAGE_ANOMALY.json",
@@ -225,39 +235,54 @@
       "bytes": 5060
     },
     {
+      "path": "docs/P10_AGENT_0.7.0_20261230/P10_04_REAL_DATA_AUDIT.md",
+      "sha256": "630a74c5301fc8c205e178b1db681f05101e1acd8e389dd4dcc1cbfe7efa0e66",
+      "bytes": 1814
+    },
+    {
       "path": "docs/P10_AGENT_0.7.0_20261230/P10_05_DATA_AUDIT.md",
       "sha256": "831f2e4207ede25089fd454496b19e692cf844f608a26f2afafa6162133a53c9",
       "bytes": 1115
     },
     {
+      "path": "docs/P10_AGENT_0.7.0_20261230/P10_05_INTAKE_CONTRACT.md",
+      "sha256": "89eb143fb2b61567806a1bce2e4decf0811abdb558b047cc6cd6d0487e78ca75",
+      "bytes": 1718
+    },
+    {
       "path": "docs/P10_AGENT_0.7.0_20261230/P10_05_POINTCLOUD.json",
-      "sha256": "518595d9d15611d6eb4e61e6c1d43c246d94918ec2448620b6dd989d05b8d6e3",
-      "bytes": 753
+      "sha256": "ffdb701acf1b1bd0ba3ea936dbfeb757fd16c5f63deb54ffeb8d284299cba85f",
+      "bytes": 854
+    },
+    {
+      "path": "docs/P10_AGENT_0.7.0_20261230/P10_06_FIRST_USE_SMOKE.json",
+      "sha256": "3695f36033aa24bb29fd511d6c5bca4eb33c10c933095bbba89de53546215caf",
+      "bytes": 4125
     },
     {
       "path": "docs/P10_AGENT_0.7.0_20261230/P10_06_UX.json",
-      "sha256": "f3ad69b00df4801ef0a3e9c066f55191dc9648f86fb5cb43fcbd6475de0bc15f",
-      "bytes": 2627
+      "sha256": "e179306f359e32d03cd7ad90a647e504125d9d6c565225c4fc57105153b2091e",
+      "bytes": 2811
     },
     {
       "path": "docs/P10_AGENT_0.7.0_20261230/P10_07_E2E_RUN.json",
-      "sha256": "52ce435167080f43dbdc8a87c2553205175ac8e4a232e5f1945f8ebd30c2b5e0",
+      "sha256": "47a762c7be0a833d7bcfa345fe6b2edb9cb63a4773723df09ae58e01f1ace2b7",
       "bytes": 2361
     },
     {
       "path": "docs/P10_AGENT_0.7.0_20261230/P10_07_INSTALL.json",
-      "sha256": "3e16702465b8a85832d22c3de414655380652f4dfcbc020ff3d749eb220d94f0",
-      "bytes": 3771
+      "sha256": "5a5cbfe3ff055aef142457b0d9b2316d6f7696d2c802b78124ffee9fe45c07f2",
+      "bytes": 3775
     },
     {
       "path": "docs/P10_AGENT_0.7.0_20261230/P10_07_TEST_SUITE.log",
-      "sha256": "185383b47c55c5a10b0bf7c78da398d28cc3b4c99f34d919a16e11b92e4b0502",
+      "sha256": "4c8501a8daa0f834a13a92f618f4dacfaf7157525dea67ad01e615c314be6c99",
       "bytes": 42
     },
     {
       "path": "docs/P10_AGENT_0.7.0_20261230/P10_07_VERIFY_INSTALL.log",
-      "sha256": "7748c5d51c999cb974f4ce263ff79f1e051fc8dc753186c59b123791cf816590",
-      "bytes": 2488
+      "sha256": "0bd5821de6d36f5cfe297886f3dcdadb3ce1c7f4f12d99ce201fd183f37f5c8c",
+      "bytes": 2119
     },
     {
       "path": "docs/P10_AGENT_0.7.0_20261230/P10_FINAL_ACCEPTANCE.json",
@@ -946,8 +971,8 @@
     },
     {
       "path": "docs/P10_AGENT_0.7.0_20261230/README.md",
-      "sha256": "ce8a38e1bffff8705fdcf5ab0198e8620b5ca513eaf4aef525834ee8ae8e9e69",
-      "bytes": 3560
+      "sha256": "56beedd787c88e07f45397cca4cdffd4b31928ac6d32adeee6f67a3f634636ec",
+      "bytes": 4192
     },
     {
       "path": "docs/P10_AGENT_0.7.0_20261230/templates/image_anomaly.json",
@@ -980,6 +1005,26 @@
       "bytes": 2672
     }
   ],
-  "p10_file_count": 158,
-  "p10_note": "P10 internal history is pushed only to the private archive; the public source repository receives no internal P10 history."
+  "p10_file_count": 163,
+  "p10_note": "P10 internal history is pushed only to the private archive; the public source repository receives no internal P10 history.",
+  "p8_baseline_branch": "codex/agent-0.5.0-p8-20261229",
+  "p8_baseline_tag": "p8-baseline-9268e6a",
+  "p8_baseline_url": "https://github.com/YEHO-ha/yuejian-v7-archive/tree/p8-baseline-9268e6a",
+  "p9_source_branch_alias": "feature/evaluation-agent-0.6.0",
+  "p9_private_branch_url": "https://github.com/YEHO-ha/yuejian-v7-archive/tree/feature/evaluation-agent-0.6.0",
+  "p9_commit_url": "https://github.com/YEHO-ha/yuejian-v7-archive/commit/1ce24db0aded6911aa71ee015ac8f7506708214d",
+  "p9_code_commit_url": "https://github.com/YEHO-ha/yuejian-v7-archive/commit/e269700cdeebfa448b2b5db4eb84e3955b7a63b4",
+  "p9_tag": "p9-final-1ce24db",
+  "p10_source_branch_alias": "feature/evaluation-agent-0.7.0",
+  "p10_private_branch_url": "https://github.com/YEHO-ha/yuejian-v7-archive/tree/feature/evaluation-agent-0.7.0",
+  "p10_remote_head_url": "https://github.com/YEHO-ha/yuejian-v7-archive/commit/cd97d08ba602b316ffc93b4d96c40e28b5df0a60",
+  "p10_tag": "p10-final-cd97d08",
+  "recovery_commands": [
+    "git clone https://github.com/YEHO-ha/yuejian-v7-archive.git",
+    "git -C yuejian-v7-archive checkout feature/evaluation-agent-0.6.0   # P9 final evidence = 1ce24db",
+    "git -C yuejian-v7-archive checkout feature/evaluation-agent-0.7.0   # P10 candidate = cd97d08",
+    "git -C yuejian-v7-archive show p9-final-1ce24db:P9_FINAL_ACCEPTANCE.json",
+    "pip install dist_p9/yuejian_eval-0.6.0rc3-py3-none-any.whl   # SHA256 851a90f7...",
+    "pip install dist_p10/yuejian_eval-0.7.0rc1-py3-none-any.whl  # SHA256 cf15f0ed..."
+  ]
 }

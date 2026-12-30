@@ -7,16 +7,16 @@
 | 任务 | 状态 | 证据 |
 |---|---|---|
 | P10-01 私有归档同步 | PASS | `P10_01_SYNC.json` |
-| P10-02 Auto/规则规划 + 40 条冻结 holdout | PASS | `P10_02_HOLDOUT_RULE.json`、`P10_02_HOLDOUT_QWEN4B.json`、`P10_02_HOLDOUT_QWEN8B.json`、`P10_02_HOLDOUT_AUTO.json` |
-| P10-03 真实外部 NLP 案例 | PASS | `P10_03_NLP.json`、`p10_nlp/` |
-| P10-04 真实 MVTec AD 图像异常检测 | PASS | `P10_04_IMAGE_ANOMALY.json`、`p10_image/` |
-| P10-05 3DMatch 点云配准指标契约 | BLOCKED（真实点云缺失；插件契约 PASS） | `P10_05_POINTCLOUD.json` |
-| P10-06 14 页 Studio + 双语教程/模板/错误帮助 | PASS | `P10_06_UX.json`、`USER_TUTORIAL_*.md`、`PLUGIN_TUTORIAL_*.md`、`templates/` |
+| P10-02 Auto/规则规划 + 40 条冻结 holdout | PASS | `P10_02_HOLDOUT_RULE.json`、`P10_02_HOLDOUT_QWEN4B.json`、`P10_02_HOLDOUT_QWEN8B.json`、`P10_02_HOLDOUT_AUTO.json`、`P10_02_AUTO_DIAGNOSIS.json` |
+| P10-03 真实外部 NLP 案例 | PASS（AG News/MNLI/XNLI 资源审计为 BLOCKED） | `P10_03_NLP.json`、`P10_03_RESOURCE_AUDIT.json`、`p10_nlp/` |
+| P10-04 真实 MVTec AD 图像异常检测 | PASS | `P10_04_IMAGE_ANOMALY.json`、`P10_04_REAL_DATA_AUDIT.md`、`p10_image/` |
+| P10-05 3DMatch 点云配准指标契约 | BLOCKED（真实点云缺失；插件契约 PASS） | `P10_05_POINTCLOUD.json`、`P10_05_DATA_AUDIT.md`、`P10_05_INTAKE_CONTRACT.md` |
+| P10-06 14 页 Studio + 双语教程/模板/错误帮助 | PASS | `P10_06_UX.json`、`P10_06_FIRST_USE_SMOKE.json`、`USER_TUTORIAL_*.md`、`PLUGIN_TUTORIAL_*.md`、`templates/` |
 | P10-07 0.7.0rc1 wheel + 清洁安装 + 真实流程 | 见 `P10_07_INSTALL.json` | wheel、`P10_07_INSTALL.json` |
 
 ## P10-02 说明
 
-40 条冻结挑战集 SHA256 `8c91ef033756a24d155de7d4e574133ef599bcbc98a144cd6ba258e465cf51ec`。规则规划 40/40（简单 1.0、复杂 1.0、LLM 调用 0）；精确 Qwen3.5-4B 40 题 0.95（4 个本地 4-bit 常驻服务分片并行，按行合并）；Auto 1.0（21 rule + 16 rule_fallback + 3 llm，简单题 LLM 调用 0）。Qwen3-8B 的真实低分 `0.25` 也保留，未隐藏。
+40 条冻结挑战集 SHA256 `8c91ef033756a24d155de7d4e574133ef599bcbc98a144cd6ba258e465cf51ec`。规则规划 40/40（简单 1.0、复杂 1.0、LLM 调用 0）；精确 Qwen3.5-4B 40 题 0.95（4 个本地 4-bit 常驻服务分片并行，按行合并）；Auto 1.0（无可用 LLM 时全部确定性 rule_fallback；简单题 LLM 调用 0）。Qwen3-8B 的真实低分 `0.25` 也保留，未隐藏。P9 Auto 的 2 条 compare 误路由（`P9D13`/`P9D14`）已在 `P10_02_AUTO_DIAGNOSIS.json` 逐条归因；P10 还修复了 `F_data_quality` 因“字段/缺失”字样误调 LLM 的问题。
 
 ## P10-03 说明
 
@@ -24,7 +24,7 @@
 - NLI：ANLI 300 行，accuracy `0.686667`、macro-F1 `0.682737`。
 - RAGTruth：分类 accuracy/macro-F1 `0.92`，字符跨度 F1 `0.64265`（P9 真实外部预测）。
 - ToxicSpans：字符跨度 F1 `0.444904`（P9 真实外部预测）。
-- AG News、MNLI/XNLI：本地无资源且 HF 下载不可用，明确 BLOCKED，未用替代数据冒充。
+- AG News、MNLI/XNLI：本地无数据缓存，Hugging Face HTTP 探测在 TCP 连接后被重置，许可证未核实；`P10_03_RESOURCE_AUDIT.json` 记录本次实际检查，明确 BLOCKED，未用替代数据冒充。
 
 ## P10-04 说明
 
@@ -40,7 +40,7 @@
 
 ## P10-07 说明
 
-版本 `0.7.0rc1` / Agent `0.7.0`；最终 wheel 构建、清洁 venv 安装、`verify_install.py` 全步骤 `ok=true`；安装后用 wheel 内 `agent.generic_eval` 跑真实外部预测评测（600 行，accuracy `0.356667`）。人工试用因无真实参与者保持 `BLOCKED`。
+版本 `0.7.0rc1` / Agent `0.7.0`；最终 wheel SHA256 `5f04e89b5a6073bac74016e00d545df81d95acde72aa288a52f3c909dfa99a0e`（1,176,499 bytes），清洁 venv 安装、`verify_install.py` 全步骤 `ok=true`；安装后用 wheel 内 `agent.generic_eval` 跑真实外部预测评测（600 行，accuracy `0.356667`）。人工试用因无真实参与者保持 `BLOCKED`。
 
 ## 边界
 

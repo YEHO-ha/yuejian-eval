@@ -18,7 +18,7 @@
     "wizard"
   ],
   "page_count": 14,
-  "studio_html_sha256": "6a0347399e5e9105d0d8d975a7112883fa106a9ee5cbb3ab21ae6c08d9c4f26a",
+  "studio_html_sha256": "be4fb5a892711a76c6108889b07906c6f13ce133c61492f56add7a2bb7de24a7",
   "kept_14_pages": true,
   "wizard_tasks": [
     "relation_eval",
@@ -88,7 +88,9 @@
   "notes": [
     "No new Studio pages were added; the 14-page contract is preserved.",
     "Tutorials and templates cover text, NLI, image anomaly, and point-cloud registration.",
-    "No internal YueJian aliases are required in the external user flow."
+    "No internal YueJian aliases are required in the external user flow.",
+    "P10-06 smoke re-run after exposing all 9 wizard tasks in Studio and adding the visible error-help codes; 14 pages preserved."
   ],
-  "status": "PASS"
+  "status": "PASS",
+  "first_use_smoke": "P10_06_FIRST_USE_SMOKE.json"
 }

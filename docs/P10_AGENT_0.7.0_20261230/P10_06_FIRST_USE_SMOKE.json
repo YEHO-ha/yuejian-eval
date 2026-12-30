@@ -1,0 +1,170 @@
+{
+  "schema": "yuejian.p10_06_first_use_smoke.v1",
+  "generated_at": "2026-12-30",
+  "studio_html_sha256": "be4fb5a892711a76c6108889b07906c6f13ce133c61492f56add7a2bb7de24a7",
+  "pages": [
+    "home",
+    "agent",
+    "datasets",
+    "models",
+    "plan",
+    "running",
+    "results",
+    "compare",
+    "errors",
+    "memory",
+    "export",
+    "plugins",
+    "wizard",
+    "settings"
+  ],
+  "page_count": 14,
+  "page_sections_found": [
+    "page-home",
+    "page-agent",
+    "page-datasets",
+    "page-models",
+    "page-plan",
+    "page-running",
+    "page-results",
+    "page-compare",
+    "page-errors",
+    "page-memory",
+    "page-export",
+    "page-plugins",
+    "page-wizard",
+    "page-settings"
+  ],
+  "wizard_tasks": [
+    "relation_eval",
+    "span_eval",
+    "compare",
+    "diagnose",
+    "data_quality",
+    "text_classification",
+    "nli",
+    "image_anomaly",
+    "pointcloud_registration"
+  ],
+  "wizard_options": [
+    "${esc(m.alias)}",
+    "'+esc(d.alias)+'",
+    "'+esc(m.alias)+'",
+    "auto",
+    "compare",
+    "compatible_api",
+    "data_quality",
+    "diagnose",
+    "image_anomaly",
+    "llm",
+    "local_llm",
+    "nli",
+    "pointcloud_registration",
+    "relation_eval",
+    "rule",
+    "span_eval",
+    "text_classification"
+  ],
+  "templates": {
+    "image_anomaly": {
+      "path": "docs/P10_AGENT_0.7.0_20261230/templates/image_anomaly.json",
+      "sha256": "1b3fccd4288cff383f16a326eb75cfffe919542997efa8ee50bb545e3d0de57e",
+      "fields": [
+        "heatmap",
+        "id",
+        "image",
+        "label",
+        "mask",
+        "score"
+      ],
+      "unsupported_fields": []
+    },
+    "nli": {
+      "path": "docs/P10_AGENT_0.7.0_20261230/templates/nli.json",
+      "sha256": "14ae24511915011ae9c68855002d080b678733e362187eb71ed56ffba9588ae7",
+      "fields": [
+        "context",
+        "id",
+        "label",
+        "text"
+      ],
+      "unsupported_fields": []
+    },
+    "pointcloud_registration": {
+      "path": "docs/P10_AGENT_0.7.0_20261230/templates/pointcloud_registration.json",
+      "sha256": "a8175ba0064abbc002be44fa18320f9f31760fd8734b6006e10d104c8dd8cc2f",
+      "fields": [
+        "gt_correspondences",
+        "gt_transform",
+        "id",
+        "pred_correspondences",
+        "pred_transform"
+      ],
+      "unsupported_fields": []
+    },
+    "text_classification": {
+      "path": "docs/P10_AGENT_0.7.0_20261230/templates/text_classification.json",
+      "sha256": "64df0e402e32d2fb6b8ecc1d8317607d723e7026fbc86f421d53b2a8ac543373",
+      "fields": [
+        "id",
+        "label",
+        "text"
+      ],
+      "unsupported_fields": []
+    }
+  },
+  "checks": {
+    "page_count_14": true,
+    "wizard_task_count_9": true,
+    "wizard_options_cover_all_tasks": true,
+    "templates_cover_text_nli_image_pointcloud": true,
+    "templates_have_known_fields": true,
+    "text_fixture_field_mapping": true,
+    "metric_defaults_cover_plugins": true,
+    "error_help_codes_present": true
+  },
+  "first_use_flow": [
+    {
+      "step": "install",
+      "evidence": "P10_07_INSTALL.json"
+    },
+    {
+      "step": "project",
+      "evidence": "home page and recent-projects link"
+    },
+    {
+      "step": "data",
+      "evidence": "datasets page + field mapping"
+    },
+    {
+      "step": "model_or_prediction",
+      "evidence": "models page + precomputed adapter templates"
+    },
+    {
+      "step": "task_inference",
+      "evidence": "WIZARD_TASKS and wizard dropdown"
+    },
+    {
+      "step": "metrics",
+      "evidence": "METRIC_DEFAULTS and metric plugin mapping"
+    },
+    {
+      "step": "execute",
+      "evidence": "plan/running pages"
+    },
+    {
+      "step": "errors",
+      "evidence": "error help codes"
+    },
+    {
+      "step": "report",
+      "evidence": "export page"
+    }
+  ],
+  "status": "PASS",
+  "notes": [
+    "No new page was added; the 14-page contract is preserved.",
+    "The wizard dropdown now exposes text classification, NLI, image anomaly and point-cloud registration in addition to the original five tasks.",
+    "The field-mapping check uses the real local HateXplain fixture; no dataset is fabricated."
+  ]
+}

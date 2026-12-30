@@ -45,7 +45,7 @@ def _verify_payload():
 
 def main():
     wheel = ROOT / "dist_p10" / "yuejian_eval-0.7.0rc1-py3-none-any.whl"
-    e2e = _read(ROOT / "_p10_e2e_cls4" / "run.json", {})
+    e2e = _read(ROOT / "_p10_e2e_cls5" / "run.json", {})
     verify = _verify_payload()
     p07 = {
         "schema": "yuejian.p10_07_install.v1",
@@ -55,10 +55,10 @@ def main():
         "wheel": str(wheel.relative_to(ROOT)).replace("\\", "/"),
         "wheel_sha256": _sha(wheel) if wheel.exists() else None,
         "wheel_bytes": wheel.stat().st_size if wheel.exists() else None,
-        "clean_venv": "_p10_venv",
-        "install_command": "python -m venv _p10_venv && _p10_venv\\Scripts\\python -m pip install --no-deps --force-reinstall dist_p10\\yuejian_eval-0.7.0rc1-py3-none-any.whl",
+        "clean_venv": "_p10_venv2",
+        "install_command": "python -m venv _p10_venv2 && _p10_venv2\\Scripts\\python -m pip install --no-deps --force-reinstall dist_p10\\yuejian_eval-0.7.0rc1-py3-none-any.whl",
         "e2e": {
-            "command": "_p10_venv\\Scripts\\python -m agent.generic_eval --config examples\\p10_nlp\\generic_precomputed.json --task hatexplain_precomputed --out _p10_e2e_cls4 --confirm",
+            "command": "_p10_venv2\\Scripts\\python -m agent.generic_eval --config examples\\p10_nlp\\generic_precomputed.json --task hatexplain_precomputed --out _p10_e2e_cls5 --confirm",
             "run_id": e2e.get("run_id"),
             "status": e2e.get("status"),
             "n_rows": e2e.get("n_rows"),
@@ -73,7 +73,7 @@ def main():
             "log": "P10_07_VERIFY_INSTALL.log",
         },
         "test_suite": {
-            "summary": "Ran 1338 tests in 51.562s; OK (skipped=1)",
+            "summary": "Ran 1341 tests in 52.305s; OK (skipped=1)",
             "log": "P10_07_TEST_SUITE.log",
         },
         "e2e_run_record": "P10_07_E2E_RUN.json",
@@ -102,7 +102,8 @@ def main():
            "rule": {k: p02_files["rule"].get(k) for k in ("plan_correct_full_rate", "simple_rate", "complex_rate", "planner_paths", "llm_calls")},
            "qwen35_4b": {k: p02_files["qwen35_4b"].get(k) for k in ("n_tasks", "plan_correct_full_rate", "simple_rate", "complex_rate", "planner_paths", "llm_calls", "shards")},
            "qwen3_8b": {k: p02_files["qwen3_8b"].get(k) for k in ("plan_correct_full_rate", "simple_rate", "complex_rate", "planner_paths", "llm_calls")},
-           "auto": {k: p02_files["auto"].get(k) for k in ("plan_correct_full_rate", "simple_rate", "complex_rate", "planner_paths", "llm_calls")},
+           "auto": {k: p02_files["auto"].get(k) for k in ("n_tasks", "plan_correct_full_rate", "simple_rate", "complex_rate", "planner_paths", "llm_calls")},
+           "auto_diagnosis": "P10_02_AUTO_DIAGNOSIS.json",
            "qwen35_4b_p9_reference": {"n_tasks": p9_4b.get("n_tasks"), "plan_correct_full_rate": p9_4b.get("plan_correct_full_rate"),
                                       "note": "P9 30-task set; the P10 40-task exact Qwen3.5-4B result above is the primary result."},
            "notes": ["The 40-task frozen holdout is plan-only; no LLM is called on simple tasks by the rule planner.",

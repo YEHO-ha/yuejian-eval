@@ -1,19 +1,13 @@
-python.exe : Exception in thread Thread-29 (_readerthread):
-所在位置 行:1 字符: 314
-+ ... jian-eval'; & $py verify_install.py --wheel 'dist_p10\yuejian_eval-0. ...
-+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (Exception in th..._readerthread)::String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
+{"steps": {"build": {"rc": 0, "wheel": ["yuejian_eval-0.7.0rc1-py3-none-any.whl"], "sha256": "5f04e89b5a6073bac74016e00d545df81d95acde72aa288a52f3c909dfa99a0e", "bytes": 1176499, "source": "existing_wheel"}, "install": {"rc": 0}, "import_from_site": {"rc": 0, "file": "C:\\Users\\YEHO\\AppData\\Local\\Temp\\yj_install_2jzbr45i\\site\\yuejian_eval.py", "ok": true}, "demo": {"rc": 0, "html": ["review.html"], "self_contained": true, "bad_refs": [], "ok": true}, "studio_e2e": {"task_stress_rc": 0, "redact_rc": 0, "compare_rc": 0, "ok": true}, "check_examples": {"rc": 0, "ok": true}, "external_cli": {"rc": 0, "total": 36, "ok": true}, "backend_cli": {"rc": 0, "total": 36, "coverage": 1.0, "ok": true}, "preflight_cli": {"rc": 0, "all_pass": true, "ok": true}, "repro_audit_cli": {"rc": 0, "all_match": true, "ok": true}, "shortcut_auto_cli": {"rc": 0, "risk_fields": ["num_mismatch"], "auto_cues": ["num_mismatch", "neg_flip", "direction", "compare", "high_overlap"], "ok": true}, "error_decomp_cli": {"rc": 0, "n": 3, "total_errors": 2, "top_bucket": "refutes|high", "ok": true}, "ab_seeds_cli": {"rc": 0, "n": 40, "delta_pp": -30.0, "verdict": "significant", "ok": true}, "per_class_diag_cli": {"rc": 0, "mode": "3class", "n": 4, "acc": 0.75, "ok": true}, "g1_eval_cli": {"rc": 0, "n": 4, "acc": 0.75, "gate_cov": 0.75, "ok": true}, "api_backend_dryrun": {"rc": 0, "n": 3, "ok": 3, "dry_run": true, "ok_flag": true}}, "ok": true}
+
+[stderr]
+Exception in thread Thread-29 (_readerthread):
 Traceback (most recent call last):
-  File "C:\Users\YEHO\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\Lib\threading.py", line 1075, in _boots
-trap_inner
+  File "C:\Users\YEHO\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\Lib\threading.py", line 1075, in _bootstrap_inner
     self.run()
   File "C:\Users\YEHO\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\Lib\threading.py", line 1012, in run
     self._target(*self._args, **self._kwargs)
-  File "C:\Users\YEHO\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\Lib\subprocess.py", line 1599, in _read
-erthread
+  File "C:\Users\YEHO\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\Lib\subprocess.py", line 1599, in _readerthread
     buffer.append(fh.read())
                   ^^^^^^^^^
 UnicodeDecodeError: 'gbk' codec can't decode byte 0x92 in position 659: illegal multibyte sequence
-{"steps": {"build": {"rc": 0, "wheel": ["yuejian_eval-0.7.0rc1-py3-none-any.whl"], "sha256": "cf15f0ed48c7f91edede7a7aa5e0126d3c6ea3a14b52909f3a73b67ddefc9631", "bytes": 1169232, "source": "existing_wheel"}, "install": {"rc": 0}, "import_from_site": {"rc": 0, "file": "C:\\Users\\YEHO\\AppData\\Local\\Temp\\yj_install_ft5kk27j\\site\\yuejian_eval.py", "ok": true}, "demo": {"rc": 0, "html": ["review.html"], "self_contained": true, "bad_refs": [], "ok": true}, "studio_e2e": {"task_stress_rc": 0, "redact_rc": 0, "compare_rc": 0, "ok": true}, "check_examples": {"rc": 0, "ok": true}, "external_cli": {"rc": 0, "total": 36, "ok": true}, "backend_cli": {"rc": 0, "total": 36, "coverage": 1.0, "ok": true}, "preflight_cli": {"rc": 0, "all_pass": true, "ok": true}, "repro_audit_cli": {"rc": 0, "all_match": true, "ok": true}, "shortcut_auto_cli": {"rc": 0, "risk_fields": ["num_mismatch"], "auto_cues": ["num_mismatch", "neg_flip", "direction", "compare", "high_overlap"], "ok": true}, "error_decomp_cli": {"rc": 0, "n": 3, "total_errors": 2, "top_bucket": "refutes|high", "ok": true}, "ab_seeds_cli": {"rc": 0, "n": 40, "delta_pp": -30.0, "verdict": "significant", "ok": true}, "per_class_diag_cli": {"rc": 0, "mode": "3class", "n": 4, "acc": 0.75, "ok": true}, "g1_eval_cli": {"rc": 0, "n": 4, "acc": 0.75, "gate_cov": 0.75, "ok": true}, "api_backend_dryrun": {"rc": 0, "n": 3, "ok": 3, "dry_run": true, "ok_flag": true}}, "ok": true}

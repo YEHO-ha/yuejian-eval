@@ -5,7 +5,7 @@ import os
 import unittest
 
 from agent.task_parser import _target_task, parse_task
-from agent.planner import RulePlanner
+from agent.planner import RulePlanner, _is_simple_request
 from agent.benchmarks.build_p10_holdout import build
 
 
@@ -51,6 +51,20 @@ class P10PlannerTest(unittest.TestCase):
         self.assertEqual(sum(1 for t in tasks if t["category"] == "D_compare"), 10)
         self.assertEqual(sum(1 for t in tasks if t["category"] == "C_context"), 10)
         self.assertEqual(sum(1 for t in tasks if t["category"] == "F_data_quality"), 10)
+
+    def test_data_quality_words_do_not_force_llm(self):
+        for text in (
+            "检查 smoke12 的数据质量，看字段和缺失值。",
+            "先做 n03v2b 的数据质量审计，再告诉我能不能用于评测。",
+            "看一下 smoke12 的标签分布和缺失字段。",
+        ):
+            self.assertTrue(_is_simple_request(text), text)
+            spec = RulePlanner().plan(text, CFG)
+            self.assertEqual(spec["task"], "data_quality", text)
+            self.assertEqual(
+                os.path.splitext(os.path.basename(spec["dataset"]))[0],
+                "smoke12" if "smoke12" in text else "n03v2b",
+            )
 
 
 if __name__ == "__main__":

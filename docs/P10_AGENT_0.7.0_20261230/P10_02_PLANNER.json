@@ -34,16 +34,16 @@
     "llm_calls": 10
   },
   "auto": {
+    "n_tasks": 40,
     "plan_correct_full_rate": 1.0,
     "simple_rate": 1.0,
     "complex_rate": 1.0,
     "planner_paths": {
-      "rule": 21,
-      "rule_fallback": 16,
-      "llm": 3
+      "rule_fallback": 40
     },
-    "llm_calls": 3
+    "llm_calls": 0
   },
+  "auto_diagnosis": "P10_02_AUTO_DIAGNOSIS.json",
   "qwen35_4b_p9_reference": {
     "n_tasks": 30,
     "plan_correct_full_rate": 0.9667,
