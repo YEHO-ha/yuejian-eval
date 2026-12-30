@@ -1,0 +1,41 @@
+{
+  "schema": "yuejian.p11_04_model.v1",
+  "status": "PASS_REAL_LOCAL_INFERENCE",
+  "generated_at": "2026-12-31T01:12:00+08:00",
+  "claim": "The local Hugging Face adapter ran a real mDeBERTa NLI model on CPU with actual weights; it did not read precomputed predictions and did not train.",
+  "adapter": "agent.model_adapters.HFClassificationAdapter -> agent.generic_eval.LocalHFAdapter(hf_local)",
+  "model": "mDeBERTa-v3-base-mnli-xnli",
+  "model_path": "/data/audio/yehaochuan/TTS-TraceBench/pretrained/mDeBERTa-v3-base-mnli-xnli",
+  "device": "cpu",
+  "batch_size": 2,
+  "max_length": 64,
+  "labels": ["entailment", "neutral", "contradiction"],
+  "input_rows": [
+    {"id": "p11-hf-1", "claim": "The sky is blue.", "evidence": "The sky is blue during the day."},
+    {"id": "p11-hf-2", "claim": "It is raining.", "evidence": "The weather is sunny and dry."}
+  ],
+  "outputs": [
+    {"id": "p11-hf-1", "scores": {"entailment": 0.010745672509074211, "neutral": 0.988389253616333, "contradiction": 0.0008650370873510838}},
+    {"id": "p11-hf-2", "scores": {"entailment": 0.0003578914038371295, "neutral": 0.0008145853644236922, "contradiction": 0.9988275170326233}}
+  ],
+  "environment": {"python": "3.10", "torch": "2.4.0a0+07cecf4168.nv24.05", "transformers": "4.51.3", "PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION": "python"},
+  "network": false,
+  "training": false,
+  "installed_wheel_end_to_end": {
+    "wheel": "dist_p11/yuejian_eval-0.8.0rc1-py3-none-any.whl",
+    "installed_target": "/tmp/yj_p11_inst",
+    "command": "python3 -m agent.cli generic-eval --config /tmp/yj_p11_model/generic_hf.json --task p11_hf_local --out /tmp/yj_p11_model/run --confirm",
+    "status": "completed",
+    "n_rows": 3,
+    "accuracy": 0.666667,
+    "macro_f1": 0.555556,
+    "artifacts": ["docs/P11_AGENT_0.8.0_20261231/model_hf_local/run.json",
+                  "docs/P11_AGENT_0.8.0_20261231/model_hf_local/metrics.json",
+                  "docs/P11_AGENT_0.8.0_20261231/model_hf_local/predictions.jsonl",
+                  "docs/P11_AGENT_0.8.0_20261231/model_hf_local/report.md"],
+    "note": "The 3-row smoke set intentionally includes one error; it is plumbing evidence, not a quality benchmark."
+  },
+  "tests": ["_tmp_server_hf.py actual run; test_p11_model_adapter.py checks failure semantics; installed wheel generic-eval E2E completed"],
+  "rollback": "delete agent.generic_eval.LocalHFAdapter and the device parameter; default adapters remain unchanged",
+  "limitations": "The run validates actual inference plumbing and labels, not model quality; no benchmark claim is made. Installed-wheel E2E is recorded separately in P11_07."
+}

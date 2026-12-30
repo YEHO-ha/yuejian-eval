@@ -14,6 +14,15 @@
 | Python standard library | PSF | runtime of the CLI needs only stdlib |
 | `torch` (optional, local model backend) | BSD-3-Clause | only for real model inference |
 | `transformers` (optional, local model backend) | Apache-2.0 | only for real model inference |
+| `open3d` (optional, point-cloud backend) | MIT (verify wheel metadata) | only for real PCD/PLY registration |
+| `numpy` (optional/transitive for point-cloud metrics) | BSD-3-Clause | core CLI remains stdlib-only |
+
+## P11 point-cloud data (not bundled in this repo or wheel)
+| Data | License / provenance | Note |
+|---|---|---|
+| Open3D `DemoICPPointClouds` | Open3D official demo data; verify upstream data terms | downloaded locally, gitignored, not redistributed |
+| 3DMatch `7-scenes-redkitchen` | 7-Scenes non-commercial use only | internal research only; raw PLY not redistributed |
+| 3DMatch SUN3D scenes | LICENSE_UNVERIFIED | do not redistribute; audit required before any release |
 
 ## Models (internal, not redistributed)
 | Model | License / provenance | Note |

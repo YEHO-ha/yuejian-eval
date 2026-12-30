@@ -1,3 +1,14 @@
+## 0.8.0rc1 - 2026-12-31 (Evaluation Agent 0.8 候选)
+
+- P11-01：哈希校验的第三方插件加载器（允许根目录、SHA256、清单校验、kind 类校验、注册表），外部 fixture 加载通过，冻结引擎字节不变。
+- P11-02：统一文本/图像/点云任务清单与自包含 HTML 可视化报告（内嵌 SVG/图片 data URI，无 CDN）。
+- P11-03：真人试用包、安装脚本、快速入门、三个真实任务、反馈问卷和日志收集说明；因无真实参与者保持 BLOCKED，未伪造任何反馈。
+- P11-04：真实本地 mDeBERTa NLI 推理（CPU，实际权重，非预计算、不训练），并记录输出概率与标签。
+- P11-05：12 条多轮 Agent 任务的规则/auto 公平对照；auto 在无 LLM 时明确标注 rule_fallback_unverified。
+- P11-06：源码/依赖/数据许可审计；Open3D 与 3DMatch 点云数据不随包分发，7-Scenes 非商业限制明确记录。
+- P11-07：0.8.0rc1 wheel、清洁安装、真实点云 Open3D Demo 与 redkitchen 证据；人工试用仍 BLOCKED。
+- 边界：RC7 冻结引擎（yuejian_eval/backends/span_backend）字节不变；不做大训练/未授权 GPU；不编造结果；内部历史不推公开仓。
+
 ## 0.7.0rc1 - 2026-12-30 (Evaluation Agent 0.7 候选)
 
 - P10-01：将完整的 P9/P10 可恢复资产同步到私有研究归档（私有仓，不推到公开源码仓）。

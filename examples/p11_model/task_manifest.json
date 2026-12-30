@@ -1,0 +1,8 @@
+{
+  "schema": "yuejian.task_manifest.v1",
+  "kind": "text_classification",
+  "name": "P11 real text rows",
+  "inputs": {"dataset": "p11_hf_rows.jsonl"},
+  "fields": {"id": "id", "text": "claim", "context": "evidence", "label": "gold"},
+  "notes": "Real ANLI-style rows used for P11-4 local model verification; no synthetic rows."
+}

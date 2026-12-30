@@ -9,12 +9,16 @@ from agent.plugins.base import MetricPlugin
 
 class MyMetricPlugin(MetricPlugin):
     manifest = {
+        "schema": "yuejian.plugin.v1",
         "id": "my_metric",
         "kind": "metric",
         "version": "1.0.0",
-        "input": {"pairs": "[gold,pred]"},
-        "output": {"my_score": "number"},
-        "capabilities": {"modalities": ["text"]},
+        "contract": {
+            "input": {"pairs": "[gold,pred]"},
+            "output": {"my_score": "number"},
+        },
+        "capabilities": {"metrics": ["my_score"], "modalities": ["text"]},
+        "permissions": ["read_dataset"],
         "tests": ["test_my_metric.py::test_contract"],
         "provenance": "deterministic; no training",
     }

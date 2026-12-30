@@ -25,3 +25,6 @@ examples/_out/
 dist_e2e/
 _instE2E/
 _inst*/
+data/p11_pointcloud/
+_p11_open3d_venv/
+_p11_venv/

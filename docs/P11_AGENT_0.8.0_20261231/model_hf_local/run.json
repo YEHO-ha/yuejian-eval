@@ -1,0 +1,94 @@
+{
+  "run_id": "20261231-010512-1f32a207",
+  "task": "p11_hf_local",
+  "kind": "classification",
+  "status": "completed",
+  "dataset": "/tmp/yj_p11_model/p11_hf_rows.jsonl",
+  "dataset_sha256": "1f32a207ca036b4299b11f832bbc3dec9f0ff5e970352f7e6227edab1997387d",
+  "config": "/tmp/yj_p11_model/generic_hf.json",
+  "adapter": "p11-hf-local-mdeberta",
+  "model": {
+    "name": "mDeBERTa-v3-base-mnli-xnli",
+    "path": "/data/audio/yehaochuan/TTS-TraceBench/pretrained/mDeBERTa-v3-base-mnli-xnli",
+    "execution": "real local transformers inference; no training"
+  },
+  "inference": {
+    "batch_size": 2,
+    "max_length": 64
+  },
+  "fields": {
+    "id": "id",
+    "text": "claim",
+    "label": "gold",
+    "context": "evidence",
+    "spans": "gold_spans"
+  },
+  "input_template": "{text}\n{context}",
+  "protocol": {
+    "metrics": [
+      "accuracy",
+      "macro_f1"
+    ],
+    "kind": "classification"
+  },
+  "labels": {
+    "mapping": {
+      "entailment": "supports",
+      "contradiction": "refutes",
+      "neutral": "insufficient"
+    },
+    "positive": "supports"
+  },
+  "started_at": "2026-12-31T01:04:59",
+  "finished_at": "2026-12-31T01:05:12",
+  "n_rows": 3,
+  "metrics": {
+    "kind": "classification",
+    "total": 3,
+    "scored": 3,
+    "coverage": 1.0,
+    "accuracy": 0.666667,
+    "macro_f1": 0.555556,
+    "per_class": {
+      "insufficient": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      },
+      "refutes": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+      },
+      "supports": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.666667,
+        "support": 2
+      }
+    },
+    "confusion": {
+      "insufficient": {
+        "insufficient": 0,
+        "refutes": 0,
+        "supports": 0
+      },
+      "refutes": {
+        "insufficient": 0,
+        "refutes": 1,
+        "supports": 0
+      },
+      "supports": {
+        "insufficient": 1,
+        "refutes": 0,
+        "supports": 1
+      }
+    }
+  },
+  "metrics_sha256": "74955a6fcc72e2c2efad3a614677ae049ca5114ba2fb9113399578e7519b603b",
+  "predictions": "/tmp/yj_p11_model/run/predictions.jsonl",
+  "no_training": true,
+  "network": false
+}

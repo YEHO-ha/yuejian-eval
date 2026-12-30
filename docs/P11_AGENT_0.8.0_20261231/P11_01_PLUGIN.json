@@ -1,0 +1,22 @@
+{
+  "schema": "yuejian.p11_01_plugin.v1",
+  "status": "PASS",
+  "generated_at": "2026-12-31T01:05:00+08:00",
+  "claim": "A third-party metric plugin loads through a hash-checked external loader and registers without modifying the frozen engine.",
+  "fixture": "examples/p11_plugins/example_metric_plugin.py",
+  "fixture_sha256": "0f06447c8dadbd6e2dfb93f2970b51a69ced53ddf090926148c99579fce7685e",
+  "fixture_id": "p11_demo_exact_match",
+  "allowed_root": "examples/p11_plugins",
+  "loader": "agent.plugins.external.load_external_plugin",
+  "rejections_verified": ["bad SHA256", "path outside allowed_roots", "wrong plugin kind"],
+  "registry_validation": {"ok": true, "n_plugins": 13, "kinds": ["dataset", "diagnostic", "metric", "model", "report", "task"], "missing_kinds": []},
+  "frozen_engine_hashes": {
+    "yuejian_eval.py": "175c88a9d9526aa8e7544735692742bba2d6e3c378c639fa357fd49825780f09",
+    "backends.py": "9608ff67a4e1f3c928e1a1779a40523e31382d4acdf56436e3d263b523988b6c",
+    "span_backend.py": "70ddf7877b8a679b79001f05b432520d6af9eec68bcd3841b3929aa41285b28c"
+  },
+  "frozen_engine_unchanged_after_load": true,
+  "tests": ["test_p11_external_plugin.py (3 tests: load/no-engine-change, bad hash/outside root, registry)"],
+  "rollback": "delete agent/plugins/external.py and its export; no frozen-engine edit is involved",
+  "limitations": "The fixture is a deterministic exact-match metric, not a model-quality claim."
+}

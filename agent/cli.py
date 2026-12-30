@@ -49,7 +49,7 @@ def _dump(obj, path=None):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="YueJian Evaluation Agent workbench")
-    ap.add_argument("--version", action="version", version="yuejian-agent 0.5.0")
+    ap.add_argument("--version", action="version", version="yuejian-agent 0.8.0")
     sub = ap.add_subparsers(dest="cmd", required=False)
 
     sub.add_parser("models", help="list allow-listed models")
@@ -172,6 +172,26 @@ def main(argv=None):
     p.add_argument("--out")
     p.add_argument("--confirm", action="store_true")
 
+    p = sub.add_parser("pointcloud-run", help="run real PCD/PLY ICP or FPFH+RANSAC registration (CPU)")
+    p.add_argument("--manifest", required=True)
+    p.add_argument("--out", required=True)
+    p.add_argument("--method", choices=("icp", "fpfh_ransac"), default="fpfh_ransac")
+    p.add_argument("--voxel-size", type=float, default=0.05)
+    p.add_argument("--max-correspondence-distance", type=float, default=0.075)
+    p.add_argument("--max-iter", type=int, default=40000)
+    p.add_argument("--max-pairs", type=int, default=0)
+    p.add_argument("--force", action="store_true")
+
+    p = sub.add_parser("manifest-validate", help="validate a unified text/image/point-cloud task manifest")
+    p.add_argument("--manifest", required=True)
+    p.add_argument("--out")
+
+    p = sub.add_parser("visual-report", help="render a self-contained HTML report from metrics JSON")
+    p.add_argument("--metrics", required=True)
+    p.add_argument("--out", required=True)
+    p.add_argument("--image", action="append", default=[])
+    p.add_argument("--title")
+
     p = sub.add_parser("research-diagnose", help="traceable paired/protocol/false-alarm/FPR diagnostics")
     p.add_argument("--mode", choices=("paired", "protocol", "false-alarm", "fpr", "category",
                                       "false-alarm-miss", "span-boundary", "cross-language",
@@ -198,6 +218,26 @@ def main(argv=None):
     tp.add_argument("--packet", required=True)
     tp.add_argument("--responses", required=True)
     tp.add_argument("--out", required=True)
+
+    p = sub.add_parser("plugins", help="list, validate or load a hash-checked external plugin")
+    ps = p.add_subparsers(dest="plugins_cmd", required=True)
+    ps.add_parser("list", help="list built-in plugins")
+    ps.add_parser("validate", help="validate built-in plugin contracts")
+    pl = ps.add_parser("load", help="load one approved external plugin")
+    pl.add_argument("--module", required=True)
+    pl.add_argument("--allowed-root", action="append", default=[])
+    pl.add_argument("--sha256", required=True)
+    pl.add_argument("--kind", choices=("task", "dataset", "model", "metric", "diagnostic", "report"))
+    pl.add_argument("--class-name", default="Plugin")
+    pl.add_argument("--out")
+
+    p = sub.add_parser("doctor", help="first-use diagnostics: frozen engine, plugins, optional deps")
+    p.add_argument("--out")
+
+    p = sub.add_parser("benchmark-multiturn", help="run the P11 multi-turn rule/auto comparison")
+    p.add_argument("--cases", default="examples/p11_multiturn/P11_MULTITURN_12.json")
+    p.add_argument("--config")
+    p.add_argument("--out")
 
     a = ap.parse_args(argv)
     if not a.cmd:
@@ -339,6 +379,25 @@ def main(argv=None):
             record = run_generic_task(a.config, a.task, out_dir=a.out, confirm=a.confirm)
             _dump(record)
             return 0 if record.get("status") == "completed" else 1
+        if a.cmd == "pointcloud-run":
+            from .pointcloud_eval import run_manifest
+            result = run_manifest(a.manifest, a.out, method=a.method, voxel_size=a.voxel_size,
+                                  max_correspondence_distance=a.max_correspondence_distance,
+                                  max_iter=a.max_iter, max_pairs=a.max_pairs, force=a.force)
+            _dump({k: result.get(k) for k in ("status", "n_expected_pairs", "n_processed_pairs",
+                                              "metrics", "visual_html", "reason")})
+            return 0 if result.get("status") == "PASS" else 2
+        if a.cmd == "manifest-validate":
+            from .task_manifest import load_manifest
+            _dump({"ok": True, "manifest": load_manifest(a.manifest)}, a.out)
+            return 0
+        if a.cmd == "visual-report":
+            from .visual_report import write_visual_report
+            metrics = _load(a.metrics)
+            payload = {"metrics": metrics if isinstance(metrics, dict) else {},
+                       "images": a.image, "title": a.title}
+            _dump({"out": write_visual_report(payload, a.out, title=a.title)})
+            return 0
         if a.cmd == "research-diagnose":
             if a.mode == "paired":
                 model_rows = {}
@@ -394,6 +453,32 @@ def main(argv=None):
             return 0
         if a.cmd == "pipeline-control":
             _dump(request_control(a.state, a.action))
+            return 0
+        if a.cmd == "plugins":
+            from .plugins import default_registry
+            from .plugins.external import load_external_plugin
+            registry = default_registry()
+            if a.plugins_cmd == "list":
+                _dump({"plugins": registry.list(), "validation": registry.validate()}, a.out)
+            elif a.plugins_cmd == "validate":
+                _dump(registry.validate(), a.out)
+            else:
+                loaded = load_external_plugin(a.module, allowed_roots=a.allowed_root,
+                                              approved_sha256=a.sha256,
+                                              expected_kind=a.kind,
+                                              class_name=a.class_name,
+                                              register_into=registry)
+                _dump({"loaded": loaded["manifest"], "sha256": loaded["sha256"],
+                       "validation": registry.validate()}, a.out)
+            return 0
+        if a.cmd == "doctor":
+            from .doctor import run_doctor
+            _dump(run_doctor(), a.out)
+            return 0
+        if a.cmd == "benchmark-multiturn":
+            from .multiturn import run_file
+            cfg = _load(a.config) if a.config else load_config()
+            _dump(run_file(a.cases, cfg=cfg, out_path=a.out), a.out)
             return 0
         if a.cmd == "trial":
             packet = load_packet(a.packet)

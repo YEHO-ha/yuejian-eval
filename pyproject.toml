@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "yuejian-eval"
-version = "0.7.0rc1"
+version = "0.8.0rc1"
 description = "Offline audit, evaluation and reliability workbench for evidence-grounded answers"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -32,6 +32,7 @@ Issues = "https://github.com/YEHO-ha/OpenSource-Security-Award-2027/issues"
 [project.optional-dependencies]
 # the core workbench is dependency-free; only the local model backends need these
 ml = ["torch>=2.1", "transformers>=4.40"]
+pointcloud = ["open3d>=0.19", "numpy>=1.24"]
 
 [project.scripts]
 yuejian = "yuejian_eval:main"

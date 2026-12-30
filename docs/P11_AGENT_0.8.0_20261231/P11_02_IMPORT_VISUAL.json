@@ -1,0 +1,22 @@
+{
+  "schema": "yuejian.p11_02_import_visual.v1",
+  "status": "PASS",
+  "generated_at": "2026-12-31T01:08:00+08:00",
+  "claim": "A unified task manifest validates real text/image/point-cloud inputs, and a self-contained HTML visual report renders numeric metrics and real image pixels without a CDN.",
+  "modules": ["agent/task_manifest.py", "agent/visual_report.py"],
+  "supported_kinds": ["text_classification", "nli", "image_anomaly", "pointcloud_registration"],
+  "real_input_checks": {
+    "text": "examples/p10_nlp/anli.jsonl exists and resolves relative to a manifest",
+    "image": "test_p11_task_manifest creates a real 1x1 PNG and embeds its bytes in the HTML",
+    "pointcloud": "agent.pointcloud_eval consumes real PCD/PLY manifests; visual HTML written per run"
+  },
+  "visual_report": {
+    "inline_svg_metrics": true,
+    "embedded_image_data_uri": true,
+    "external_cdn": false,
+    "pointcloud_visual": "docs/P11_AGENT_0.8.0_20261231/pointcloud/open3d_demo_icp/visuals/index.html"
+  },
+  "tests": ["test_p11_task_manifest.py (5 tests)"],
+  "rollback": "delete agent/task_manifest.py and agent/visual_report.py plus their tests/CLI options",
+  "limitations": "This validates import and visualization plumbing; it does not claim image-model accuracy."
+}

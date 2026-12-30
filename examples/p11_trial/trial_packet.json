@@ -1,0 +1,75 @@
+{
+  "schema": "yuejian.p11_trial_packet.v1",
+  "status": "BLOCKED_NO_REAL_PARTICIPANT",
+  "note": "Do not fill review_fields by AI. Only a real participant may complete this packet.",
+  "source": "ANLI real rows + P10 model predictions",
+  "license_note": "ANLI example data is used internally; verify upstream license before redistribution.",
+  "cases": [
+    {
+      "case_id": "ANLI:0049c166-c2ea-41f1-b8f6-06cbf1e2b872",
+      "claim": "I said before that Detroit is not ready to go on that.",
+      "evidence": "And let me say again, Detroit is rearing to go on that. We differ on the Arctic National Wildlife Refuge, as I have said. We differ on whether or not pollution controls ought to be voluntary. I don't think you can -- I don't think you can get results that way.",
+      "expected_relation": "refutes",
+      "model_a": {
+        "name": "P10 mDeBERTa ANLI local inference",
+        "prediction": "refutes"
+      },
+      "model_b": {
+        "name": "majority-class baseline (computed from the same prediction file)",
+        "prediction": "refutes"
+      },
+      "review_fields": {
+        "human_relation": ""
+      },
+      "provenance": {
+        "dataset": "ANLI subset shipped as examples/p10_nlp/anli.jsonl",
+        "prediction_artifact": "docs/P10_AGENT_0.7.0_20261230/p10_nlp/anli/predictions.jsonl",
+        "prediction_status": "actual P10 local inference, already recorded; not rerun here"
+      }
+    },
+    {
+      "case_id": "ANLI:00aebe3b-244e-4c42-80bd-ccd2984833b0",
+      "claim": "Benny always practiced shooting hoops during recess.",
+      "evidence": "Low Self-esteem<br>Benny tried to practice cheerleading during recess. The other boys in the class made fun of him. This included calling him several names. Benny felt embarrassed. Although cheer leading was his passion, he decided to stop.",
+      "expected_relation": "refutes",
+      "model_a": {
+        "name": "P10 mDeBERTa ANLI local inference",
+        "prediction": "refutes"
+      },
+      "model_b": {
+        "name": "majority-class baseline (computed from the same prediction file)",
+        "prediction": "refutes"
+      },
+      "review_fields": {
+        "human_relation": ""
+      },
+      "provenance": {
+        "dataset": "ANLI subset shipped as examples/p10_nlp/anli.jsonl",
+        "prediction_artifact": "docs/P10_AGENT_0.7.0_20261230/p10_nlp/anli/predictions.jsonl",
+        "prediction_status": "actual P10 local inference, already recorded; not rerun here"
+      }
+    },
+    {
+      "case_id": "ANLI:01032fec-ba86-459f-9075-043e6ea5bd55",
+      "claim": "The US border station was built the year prior to 1940.",
+      "evidence": "The Calais - Milltown Border Crossing connects the towns of Calais, Maine and St. Stephen, New Brunswick on the Canada–US border. This crossing is located at the Milltown International Bridge. Various bridges have existed at this location since 1825. Canada built its border crossing station in 1967. The US border station was built in 1938 and is planned to be replaced in 2014.",
+      "expected_relation": "refutes",
+      "model_a": {
+        "name": "P10 mDeBERTa ANLI local inference",
+        "prediction": "supports"
+      },
+      "model_b": {
+        "name": "majority-class baseline (computed from the same prediction file)",
+        "prediction": "refutes"
+      },
+      "review_fields": {
+        "human_relation": ""
+      },
+      "provenance": {
+        "dataset": "ANLI subset shipped as examples/p10_nlp/anli.jsonl",
+        "prediction_artifact": "docs/P10_AGENT_0.7.0_20261230/p10_nlp/anli/predictions.jsonl",
+        "prediction_status": "actual P10 local inference, already recorded; not rerun here"
+      }
+    }
+  ]
+}

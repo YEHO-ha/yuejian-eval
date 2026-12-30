@@ -183,6 +183,58 @@ class PrecomputedAdapter:
         return out
 
 
+class LocalHFAdapter:
+    """First-class local Hugging Face inference adapter (no network, no training).
+
+    The adapter is deliberately explicit: the caller must provide a local model
+    directory and a mode.  Labels come from the model's config, and a mismatch is
+    reported instead of guessing.
+    """
+    network = False
+    uses_model = True
+
+    def __init__(self, spec, task):
+        self.name = spec.get("name") or "hf_local"
+        self.spec = dict(spec or {})
+        self.params = dict(self.spec.get("params") or {})
+        self.mode = str(self.params.get("mode") or "text_classification").lower()
+        self.model_dir = (task.get("model") or {}).get("path")
+        if not self.model_dir or not os.path.isdir(self.model_dir):
+            raise AgentError("MODEL_NOT_FOUND: local model directory is missing")
+
+    def predict(self, rows, task):
+        from .model_adapters import HFClassificationAdapter
+        req = []
+        for row in rows:
+            if self.mode == "nli":
+                claim = row.get(task["fields"].get("premise", task["fields"].get("text", "premise")), "")
+                evidence = row.get(task["fields"].get("hypothesis", task["fields"].get("context", "hypothesis")), "")
+            else:
+                claim = row.get(task["fields"].get("text", "text"), "")
+                evidence = ""
+            req.append({"id": row.get(task["fields"]["id"]), "claim": str(claim),
+                        "evidence": str(evidence)})
+        adapter = HFClassificationAdapter()
+        result = adapter.predict(
+            req, self.model_dir,
+            batch_size=int(self.params.get("batch_size", task.get("inference", {}).get("batch_size", 16))),
+            max_length=int(self.params.get("max_length", task.get("inference", {}).get("max_length", 384))),
+            device=self.params.get("device") or "cpu")
+        labels = [str(x) for x in (result.get("labels") or [])]
+        if not labels:
+            raise AgentError("MODEL_LABELS_MISSING: config.json has no id2label")
+        out = []
+        for row in result.get("rows") or []:
+            scores = [float(x) for x in (row.get("scores") or [])]
+            if not scores or len(scores) != len(labels):
+                raise AgentError("MODEL_OUTPUT_SHAPE_MISMATCH")
+            idx = max(range(len(scores)), key=lambda i: scores[i])
+            out.append({"id": row.get("id"), "prediction": labels[idx],
+                        "scores": {labels[i]: scores[i] for i in range(len(labels))},
+                        "device": result.get("device")})
+        return out
+
+
 def _load_python_adapter(task):
     spec = task["adapter"]
     path = _resolve(spec.get("entry") or spec.get("path"), task["_base"])
@@ -220,6 +272,8 @@ def build_adapter(task):
         raise AgentError("unknown builtin adapter: %s" % name)
     if kind == "python":
         return _load_python_adapter(task)
+    if kind == "hf_local":
+        return LocalHFAdapter(spec, task)
     if kind == "precomputed":
         return PrecomputedAdapter(spec, task)
     if kind == "command":

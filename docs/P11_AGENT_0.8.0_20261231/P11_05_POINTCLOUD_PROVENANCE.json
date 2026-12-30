@@ -1,0 +1,39 @@
+{
+  "schema": "yuejian.p11.pointcloud.provenance.v1",
+  "source": "official download URLs; raw files are gitignored and not redistributed",
+  "records": [
+    {
+      "dataset": "Open3D DemoICPPointClouds",
+      "url": "https://github.com/isl-org/open3d_downloads/releases/download/20220301-data/DemoICPPointClouds.zip",
+      "bytes": 10829466,
+      "sha256": "b94e0146c1d48c5edfc11af71b4af39ffca604485668c55a127c3b43203a6bd5",
+      "http_status": 200,
+      "cached": true,
+      "transport": "PowerShell/urllib",
+      "license_note": "Open3D official demo data; see Open3D/upstream data license; no redistribution in wheel",
+      "scene": null
+    },
+    {
+      "dataset": "3DMatch 7-scenes-redkitchen",
+      "url": "http://3dvision.princeton.edu/projects/2016/3DMatch/downloads/scene-fragments/7-scenes-redkitchen.zip",
+      "bytes": 39950111,
+      "sha256": "7cb9a1c9236e6833e910692b1d3f572b970c3fc3493e7641c28f1a45841fa51c",
+      "http_status": 200,
+      "cached": false,
+      "transport": "powershell",
+      "license_note": "7-Scenes: non-commercial use only; other SUN3D scenes: licence unverified in this audit",
+      "scene": "7-scenes-redkitchen"
+    },
+    {
+      "dataset": "3DMatch evaluation 7-scenes-redkitchen",
+      "url": "http://3dvision.princeton.edu/projects/2016/3DMatch/downloads/scene-fragments/7-scenes-redkitchen-evaluation.zip",
+      "bytes": 140319,
+      "sha256": "ff3eaa243025a0cdf6dd1ca5364a726acf7c08b36444e49c685e1f014bc4f16e",
+      "http_status": 200,
+      "cached": false,
+      "transport": "powershell",
+      "license_note": "7-Scenes: non-commercial use only; other SUN3D scenes: licence unverified in this audit",
+      "scene": "7-scenes-redkitchen"
+    }
+  ]
+}

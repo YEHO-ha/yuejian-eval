@@ -1,0 +1,25 @@
+{
+  "schema": "yuejian.p11_03_trial.v1",
+  "status": "BLOCKED_NO_REAL_PARTICIPANT",
+  "generated_at": "2026-12-31T01:10:00+08:00",
+  "claim": "The human-trial packet, installers, quickstart, three real operation tasks, feedback survey and log-collection instructions are prepared; no human has participated and no response is simulated.",
+  "packet": "examples/p11_trial/trial_packet.json",
+  "packet_cases": 3,
+  "packet_source": "ANLI real rows plus actual P10 model predictions already recorded; not rerun here",
+  "participant_count": 0,
+  "responses_present": false,
+  "ai_simulated_feedback": false,
+  "files": [
+    "examples/p11_trial/README.md",
+    "examples/p11_trial/QUICKSTART.md",
+    "examples/p11_trial/TASKS.md",
+    "examples/p11_trial/feedback_survey.md",
+    "examples/p11_trial/LOG_COLLECTION.md",
+    "examples/p11_trial/install.ps1",
+    "examples/p11_trial/install.sh",
+    "examples/p11_trial/collect_logs.ps1"
+  ],
+  "validation": {"packet_loads": true, "n_cases": 3},
+  "blocked_reason": "No real participant has completed the packet or survey. This state must not be changed by an AI.",
+  "unblock_condition": "Receive a real participant's completed review_fields and feedback/log bundle; then run `yuejian-agent trial score` and record their identity/consent."
+}

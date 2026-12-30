@@ -1,0 +1,43 @@
+{
+  "schema": "yuejian.p11_07_package.v1",
+  "status": "PASS",
+  "generated_at": "2026-12-31T01:25:00+08:00",
+  "claim": "A unique 0.8.0rc1 wheel was built, installed offline from the wheel in a clean optional-dependency venv, and exercised end-to-end on real Open3D point-cloud data; the frozen engine remains byte-identical.",
+  "wheel": {
+    "path": "dist_p11/yuejian_eval-0.8.0rc1-py3-none-any.whl",
+    "bytes": 1196088,
+    "sha256": "b250cf1825a7707c12eb4c8067b82a6b0a4108cb2582afce4f1cca548013f212",
+    "version_label": "0.8.0rc1",
+    "agent_version": "0.8.0",
+    "files_in_wheel": 269
+  },
+  "install": {
+    "command": "python -m pip install --no-index --no-deps --force-reinstall dist_p11/yuejian_eval-0.8.0rc1-py3-none-any.whl",
+    "venv": "_p11_open3d_venv (open3d 0.20.0, numpy 2.6.0; optional torch/transformers absent)",
+    "entrypoint": "yuejian-agent 0.8.0"
+  },
+  "end_to_end": {
+    "doctor_ok": true,
+    "pointcloud": {
+      "command": "yuejian-agent pointcloud-run --manifest C:\\Temp\\yj_p11\\manifests\\open3d_demo.jsonl --out docs/P11_AGENT_0.8.0_20261231/pointcloud/installed_icp_final --method icp --max-iter 2000",
+      "status": "PASS",
+      "n": 2,
+      "metrics": "docs/P11_AGENT_0.8.0_20261231/pointcloud/installed_icp_final/metrics.json"
+    },
+    "manifest_validate": "PASS on examples/p11_model/task_manifest.json",
+    "hf_local": "PASS on server installed target /tmp/yj_p11_inst; 3 real rows, accuracy 0.666667 (plumbing smoke, not a quality claim)"
+  },
+  "tests": {
+    "full_suite": "1362 tests, OK (skipped=1)",
+    "p11_tests": 21,
+    "log": "docs/P11_AGENT_0.8.0_20261231/P11_TEST_LOG.txt"
+  },
+  "version_hash_ledger": "docs/P11_AGENT_0.8.0_20261231/VERSION_HASH_LEDGER.json",
+  "frozen_engine": {
+    "yuejian_eval.py": "175c88a9d9526aa8e7544735692742bba2d6e3c378c639fa357fd49825780f09",
+    "backends.py": "9608ff67a4e1f3c928e1a1779a40523e31382d4acdf56436e3d263b523988b6c",
+    "span_backend.py": "70ddf7877b8a679b79001f05b432520d6af9eec68bcd3841b3929aa41285b28c"
+  },
+  "rollback": "Delete dist_p11 only; keep dist_p10 archive untouched. The 0.7.0rc1 wheels remain preserved under their original SHA paths.",
+  "limitations": "This is a research candidate, not a public release; no public push and no claim of surpassing a native model."
+}

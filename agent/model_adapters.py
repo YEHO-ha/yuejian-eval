@@ -112,7 +112,7 @@ class HFClassificationAdapter:
                 "trust_remote_code": False,
                 "label_mapping_checked": bool(labels)}
 
-    def predict(self, rows, model_dir, batch_size=16, max_length=384):
+    def predict(self, rows, model_dir, batch_size=16, max_length=384, device=None):
         status = self.status()
         if not status.details and status.status != "available":
             raise AgentError(status.reason)
@@ -124,7 +124,7 @@ class HFClassificationAdapter:
         tokenizer = transformers.AutoTokenizer.from_pretrained(model_dir, local_files_only=True)
         model = transformers.AutoModelForSequenceClassification.from_pretrained(
             model_dir, local_files_only=True, trust_remote_code=False)
-        device = "cuda" if torch.cuda.is_available() else "cpu"
+        device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         model.to(device)
         model.eval()
         out = []

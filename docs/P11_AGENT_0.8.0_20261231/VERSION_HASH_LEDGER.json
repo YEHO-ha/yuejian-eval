@@ -1,0 +1,33 @@
+{
+  "schema": "yuejian.version_hash_ledger.v1",
+  "generated_at": "2026-12-31T00:50:00+08:00",
+  "policy": "Never overwrite an existing artifact. A content change gets a new unique version; old artifacts stay immutable under archive/<version>/<sha-prefix>/.",
+  "entries": [
+    {
+      "version": "0.7.0rc1",
+      "artifact": "dist_p10/archive/0.7.0rc1/cf15f0ed/yuejian_eval-0.7.0rc1-py3-none-any.whl",
+      "bytes": 1169232,
+      "sha256": "cf15f0ed48c7f91edede7a7aa5e0126d3c6ea3a14b52909f3a73b67ddefc9631",
+      "status": "ARCHIVED_OLD",
+      "recovered_from": "git blob cd97d08b:dist_p10/yuejian_eval-0.7.0rc1-py3-none-any.whl",
+      "note": "Historical P10-07 wheel; do not overwrite."
+    },
+    {
+      "version": "0.7.0rc1",
+      "artifact": "dist_p10/yuejian_eval-0.7.0rc1-py3-none-any.whl",
+      "bytes": 1176499,
+      "sha256": "5f04e89b5a6073bac74016e00d545df81d95acde72aa288a52f3c909dfa99a0e",
+      "status": "CURRENT_P10",
+      "note": "Current P10 artifact with same version label but different content; retained unchanged."
+    },
+    {
+      "version": "0.8.0rc1",
+      "artifact": "dist_p11/yuejian_eval-0.8.0rc1-py3-none-any.whl",
+      "bytes": 1196088,
+      "sha256": "b250cf1825a7707c12eb4c8067b82a6b0a4108cb2582afce4f1cca548013f212",
+      "status": "CURRENT_P11",
+      "note": "P11 candidate; version label unique and must not reuse any 0.7.0rc1 artifact."
+    }
+  ],
+  "warning": "Two different 0.7.0rc1 artifacts exist historically. They are both preserved; the version label is not trusted without SHA256."
+}

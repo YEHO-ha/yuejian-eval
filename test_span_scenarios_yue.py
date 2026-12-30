@@ -50,7 +50,8 @@ class SpanYueScenarioTest(unittest.TestCase):
         out = tempfile.mkdtemp(prefix="span_yue_")
         proc = subprocess.run([sys.executable, os.path.join(HERE, "tools", "service_pipeline.py"),
                                "--config", CFG, "--out-dir", out],
-                              capture_output=True, text=True, cwd=HERE)
+                              capture_output=True, text=True, cwd=HERE, encoding="utf-8",
+                              env=dict(os.environ, PYTHONIOENCODING="utf-8"))
         self.assertEqual(proc.returncode, 0, proc.stderr[-2000:])
         vc = json.load(open(os.path.join(out, "C_span_yue_version_check.json"), encoding="utf-8"))
         ma = json.load(open(os.path.join(out, "C_span_yue_misattr.json"), encoding="utf-8"))

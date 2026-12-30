@@ -4,7 +4,9 @@ Evaluate evidence-grounded answers in English, Chinese and Cantonese. The projec
 
 粤鉴 AI 面向知识库问答开发者。我们希望让开发者能从一条可疑回答追溯到原始证据，检查模型标出的字符，并看清误报、漏报和未完成的样本。
 
-**v0.7.0rc1 · Evaluation Agent 0.7 候选**  Python 3.10+，核心运行时仅用标准库（模型后端另需 torch/transformers）。包含 RC7 离线评测工作台与 Evaluation Agent 0.7：自然语言任务理解、规则/本地LLM/兼容API混合规划、数据集能力描述、真实评测执行、科研诊断、项目隔离实验记忆和统一 Studio。**包内不含内置模型，也不发起任何外部网络请求；Agent 的兼容 API 模式必须显式授权，否则 BLOCKED。**
+**v0.8.0rc1 · Evaluation Agent 0.8 候选**  Python 3.10+，核心运行时仅用标准库（模型后端另需 torch/transformers）。包含 RC7 离线评测工作台与 Evaluation Agent 0.8：自然语言任务理解、规则/本地LLM/兼容API混合规划、数据集能力描述、真实评测执行、科研诊断、项目隔离实验记忆和统一 Studio。**包内不含内置模型，也不发起任何外部网络请求；Agent 的兼容 API 模式必须显式授权，否则 BLOCKED。**
+
+P11 候选验收与证据索引：[docs/P11_AGENT_0.8.0_20261231/README.md](docs/P11_AGENT_0.8.0_20261231/README.md)。
 
 Audit JSONL, score external predictions and compare two runs locally. The demo predictions are synthetic. No model runs in this package.
 
@@ -23,8 +25,8 @@ python -m pip install yuejian_eval-<version>-py3-none-any.whl   # or: python -m 
 python -m yuejian_tools.demo
 # 3) your own data (external prediction JSONL; pass both to compare two runs)
 yuejian samples.jsonl --predictions preds.jsonl --baseline base.jsonl --html review.html --include-text
-# 4) discover the packaged tools and check the version (0.7.0rc1+)
-yuejian --version      # -> "yuejian-eval 0.6.0rc1" (frozen engine version; package 0.7.0rc1)
+# 4) discover the packaged tools and check the version (0.8.0rc1+)
+yuejian --version      # -> "yuejian-eval 0.6.0rc1" (frozen engine version; package 0.8.0rc1)
 yuejian --list-tools   # -> JSON {"yuejian_eval": "...", "n_tools": 120, "tools": [...]}
 # 5) Agent Studio (local only; no JSON editing required for normal users)
 yuejian-studio --port 8877

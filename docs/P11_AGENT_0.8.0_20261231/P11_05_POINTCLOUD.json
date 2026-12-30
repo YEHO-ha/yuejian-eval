@@ -1,0 +1,62 @@
+{
+  "schema": "yuejian.p11_05_pointcloud.v1",
+  "status": "PASS_REAL_DATA",
+  "generated_at": "2026-12-31T01:15:00+08:00",
+  "claim": "Real Open3D point clouds and real 3DMatch redkitchen data were registered on CPU with strict geometric metrics; no synthetic point clouds were substituted.",
+  "metric_contract": {
+    "RRE": "acos(clamp((trace(R_gt.T @ R_pred)-1)/2,-1,1)) in degrees",
+    "RTE": "||t_pred - t_gt||_2 in metres",
+    "IR": "predicted correspondences (i,j) whose transformed source is within 0.05 m of target / n predicted; never an index-overlap proxy",
+    "FMR": "fraction of pairs with IR > 0.05",
+    "RegistrationRecall": "RRE < 5 deg and RTE < 0.3 m",
+    "RMSE": "auxiliary residual over inlier correspondences only; null when there are no inliers",
+    "missing_gt": "RRE/RTE/registered = null, never zero"
+  },
+  "open3d_demo_icp": {
+    "data": "Open3D DemoICPPointClouds.zip (cloud_bin_0/1/2.pcd)",
+    "ground_truth": "NONE — init.log is a provided initialization, not ground truth; RRE/RTE correctly null",
+    "method": "ICP from init.log",
+    "status": "PASS",
+    "n": 2,
+    "inlier_ratio": 0.63117031,
+    "feature_matching_recall": 1.0,
+    "rmse": 0.02653145,
+    "visual": "docs/P11_AGENT_0.8.0_20261231/pointcloud/open3d_demo_icp/visuals/index.html"
+  },
+  "redkitchen_smoke3": {
+    "data": "3DMatch 7-scenes-redkitchen (official gt.log)",
+    "method": "FPFH + RANSAC",
+    "status": "PASS",
+    "n": 3,
+    "inlier_ratio": 0.19975073,
+    "feature_matching_recall": 0.33333333,
+    "registration_recall": 0.0,
+    "rotation_error_deg": 44.60854295,
+    "translation_error": 0.84256871,
+    "rmse": 0.02513229,
+    "visual": "docs/P11_AGENT_0.8.0_20261231/pointcloud/redkitchen_smoke3/visuals/index.html"
+  },
+  "full_redkitchen_506": {
+    "data": "3DMatch 7-scenes-redkitchen gt.log (506 pairs)",
+    "method": "FPFH + RANSAC, max_iterations=1000 (bounded CPU run)",
+    "status": "PASS",
+    "n": 506,
+    "n_rre_rte": 506,
+    "n_inlier_ratio": 371,
+    "inlier_ratio": 0.17645438,
+    "feature_matching_recall": 0.42048518,
+    "registration_recall": 0.0,
+    "rotation_error_deg": 80.03377707,
+    "translation_error": 2.12153647,
+    "rmse": 0.03645819,
+    "visual": "docs/P11_AGENT_0.8.0_20261231/pointcloud/redkitchen_506_bounded/visuals/index.html",
+    "note": "A prior 10k-iteration full run was stopped after ~56 CPU-min without completion; this complete 506-pair run uses a bounded 1000-iteration budget and is not claimed to be the strongest possible registration result. Partial pairs with no predicted correspondence correctly report IR/FMR as null."
+  },
+  "license": {
+    "open3d_demo": "official Open3D demo data; check upstream terms",
+    "redkitchen": "7-Scenes non-commercial use only; raw PLY not redistributed",
+    "sun3d": "LICENSE_UNVERIFIED; no other scene claimed"
+  },
+  "tests": ["test_p11_pointcloud.py (7 tests)", "test_p10_pointcloud.py (2 tests)", "installed-wheel pointcloud-run E2E on Open3D demo"],
+  "rollback": "remove optional pointcloud extra and agent/pointcloud_*.py; frozen engine and core package unaffected"
+}

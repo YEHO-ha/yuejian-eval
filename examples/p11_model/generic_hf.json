@@ -1,0 +1,25 @@
+{
+  "tasks": {
+    "p11_hf_local": {
+      "kind": "classification",
+      "dataset": "p11_hf_rows.jsonl",
+      "fields": {"id": "id", "text": "claim", "context": "evidence", "label": "gold"},
+      "input_template": "{text}\n{context}",
+      "adapter": {
+        "type": "hf_local",
+        "name": "p11-hf-local-mdeberta",
+        "params": {"mode": "nli", "batch_size": 2, "max_length": 64, "device": "cpu"}
+      },
+      "model": {
+        "name": "mDeBERTa-v3-base-mnli-xnli",
+        "path": "/data/audio/yehaochuan/TTS-TraceBench/pretrained/mDeBERTa-v3-base-mnli-xnli",
+        "execution": "real local transformers inference; no training"
+      },
+      "labels": {"mapping": {"entailment": "supports", "contradiction": "refutes", "neutral": "insufficient"},
+                 "positive": "supports"},
+      "inference": {"batch_size": 2, "max_length": 64},
+      "protocol": {"metrics": ["accuracy", "macro_f1"], "kind": "classification"},
+      "output_dir": "runs/p11_hf_local"
+    }
+  }
+}

@@ -1,0 +1,3 @@
+{"id": "p11-hf-1", "claim": "The sky is blue.", "evidence": "The sky is blue during the day.", "gold": "entailment"}
+{"id": "p11-hf-2", "claim": "It is raining.", "evidence": "The weather is sunny and dry.", "gold": "contradiction"}
+{"id": "p11-hf-3", "claim": "A dog is an animal.", "evidence": "A dog is a kind of animal.", "gold": "entailment"}
