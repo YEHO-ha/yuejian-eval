@@ -1,0 +1,23 @@
+{
+  "tasks": {
+    "hatexplain_precomputed": {
+      "kind": "classification",
+      "dataset": "hatexplain.jsonl",
+      "fields": {"id": "id", "text": "text", "label": "gold"},
+      "input_template": "{text}",
+      "adapter": {
+        "type": "precomputed",
+        "name": "mDeBERTa-v3-base-mnli-xnli-zero-shot",
+        "predictions": "../../docs/P10_AGENT_0.7.0_20261230/p10_nlp/hatexplain/predictions.jsonl"
+      },
+      "model": {
+        "name": "mDeBERTa-v3-base-mnli-xnli",
+        "path": "/data/audio/yehaochuan/TTS-TraceBench/pretrained/mDeBERTa-v3-base-mnli-xnli",
+        "execution": "real inference performed off-line; predictions are the evaluation input"
+      },
+      "labels": {"mapping": {}, "positive": "hatespeech"},
+      "protocol": {"metrics": ["accuracy", "macro_f1"], "kind": "classification"},
+      "output_dir": "runs/hatexplain_precomputed"
+    }
+  }
+}

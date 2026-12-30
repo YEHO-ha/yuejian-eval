@@ -63,7 +63,7 @@ class PyprojectTest(unittest.TestCase):
             self.assertIn('__version__ = "0.6.0rc1"', text, name)
         self.assertEqual(self.data["project"]["version"] if self.data is not None else
                          re.search(r'(?m)^version = "([^"]+)"', self.text).group(1),
-                         "0.6.0rc3")
+                         "0.7.0rc1")
 
     def test_ml_dependencies_are_optional(self):
         if self.data is not None:
@@ -143,6 +143,8 @@ class PackageContentTest(unittest.TestCase):
             sys.path.insert(0, tools_dir)
         heavy = {"torch", "transformers", "numpy", "pandas"}
         saved = {k: v for k, v in sys.modules.items() if k in heavy}
+        for k in heavy:
+            sys.modules.pop(k, None)
         for name in ("task_stress", "calib_report", "aggregate_audit", "stress_build", "stress_report"):
             importlib.import_module(name)
         self.assertFalse(heavy & set(sys.modules), "a core tool pulled in a heavy dependency at import")

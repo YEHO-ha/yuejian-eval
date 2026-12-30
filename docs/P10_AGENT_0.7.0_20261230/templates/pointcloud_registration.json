@@ -1,0 +1,13 @@
+{
+  "task": "pointcloud_registration",
+  "dataset": "data/registration_pairs.jsonl",
+  "fields": {"id": "id", "pred_transform": "pred_transform",
+             "gt_transform": "gt_transform",
+             "pred_correspondences": "pred_correspondences",
+             "gt_correspondences": "gt_correspondences"},
+  "protocol": {"metrics": ["inlier_ratio", "feature_matching_recall",
+                            "registration_recall", "rotation_error_deg", "translation_error"],
+               "rotation_recall_deg": 5.0, "translation_recall_m": 0.3},
+  "status_if_data_missing": "BLOCKED",
+  "output_dir": "runs/pointcloud_registration"
+}

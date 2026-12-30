@@ -1,0 +1,10 @@
+{
+  "task": "image_anomaly",
+  "dataset": "data/image_anomaly_scores.jsonl",
+  "fields": {"id": "id", "image": "image_path", "label": "label",
+             "score": "score", "mask": "mask_path", "heatmap": "heatmap_path"},
+  "protocol": {"metrics": ["image_auroc", "image_ap", "pixel_auroc",
+                            "pixel_ap", "fpr_at_threshold", "miss_rate_at_threshold"]},
+  "threshold_policy": "normal-image 95th percentile; document it in the report",
+  "output_dir": "runs/image_anomaly"
+}

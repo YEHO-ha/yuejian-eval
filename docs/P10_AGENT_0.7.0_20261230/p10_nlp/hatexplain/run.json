@@ -1,0 +1,90 @@
+{
+  "run_id": "20261230-174118-f4099186",
+  "task": "hatexplain_zeroshot",
+  "kind": "classification",
+  "status": "completed",
+  "dataset": "/tmp/yj_soft/agent070_p10_code/examples/p10_nlp/hatexplain.jsonl",
+  "dataset_sha256": "f4099186aa7989b13fd7dcd48badbb5e7d24c69bffce15a2a8bce40329d338ee",
+  "config": "/tmp/yj_soft/agent070_p10_code/examples/p10_nlp/generic_tasks.json",
+  "adapter": "mdeberta_zero_shot_hatexplain",
+  "model": {
+    "name": "mDeBERTa-v3-base-mnli-xnli",
+    "path": "/data/audio/yehaochuan/TTS-TraceBench/pretrained/mDeBERTa-v3-base-mnli-xnli",
+    "execution": "local transformers inference; no training"
+  },
+  "inference": {
+    "batch_size": 16,
+    "max_length": 256
+  },
+  "fields": {
+    "id": "id",
+    "text": "text",
+    "label": "gold",
+    "context": "context",
+    "spans": "gold_spans"
+  },
+  "input_template": "{text}",
+  "protocol": {
+    "metrics": [
+      "accuracy",
+      "macro_f1"
+    ],
+    "kind": "classification"
+  },
+  "labels": {
+    "mapping": {},
+    "positive": "hatespeech"
+  },
+  "started_at": "2026-12-30T17:40:57",
+  "finished_at": "2026-12-30T17:41:18",
+  "n_rows": 600,
+  "metrics": {
+    "kind": "classification",
+    "total": 600,
+    "scored": 600,
+    "coverage": 1.0,
+    "accuracy": 0.356667,
+    "macro_f1": 0.315244,
+    "per_class": {
+      "hatespeech": {
+        "precision": 0.329545,
+        "recall": 0.29,
+        "f1": 0.308511,
+        "support": 200
+      },
+      "normal": {
+        "precision": 0.552632,
+        "recall": 0.105,
+        "f1": 0.176471,
+        "support": 200
+      },
+      "offensive": {
+        "precision": 0.349741,
+        "recall": 0.675,
+        "f1": 0.460751,
+        "support": 200
+      }
+    },
+    "confusion": {
+      "hatespeech": {
+        "hatespeech": 58,
+        "normal": 6,
+        "offensive": 136
+      },
+      "normal": {
+        "hatespeech": 64,
+        "normal": 21,
+        "offensive": 115
+      },
+      "offensive": {
+        "hatespeech": 54,
+        "normal": 11,
+        "offensive": 135
+      }
+    }
+  },
+  "metrics_sha256": "22990bd566c56fc72228a172440d66095f11641263051699b0e59d9e6e11eef4",
+  "predictions": "/tmp/yj_soft/agent070_p10_code/p10_nlp_runs/hatexplain3/predictions.jsonl",
+  "no_training": true,
+  "network": false
+}

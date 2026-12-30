@@ -1,0 +1,49 @@
+{
+  "schema": "yuejian.p10_02_planner.v1",
+  "holdout": "agent/benchmarks/P10_CHALLENGE_40.json",
+  "holdout_sha256": "8c91ef033756a24d155de7d4e574133ef599bcbc98a144cd6ba258e465cf51ec",
+  "rule": {
+    "plan_correct_full_rate": 1.0,
+    "simple_rate": 1.0,
+    "complex_rate": 1.0,
+    "planner_paths": {
+      "rule": 40
+    },
+    "llm_calls": 0
+  },
+  "qwen3_8b": {
+    "plan_correct_full_rate": 0.25,
+    "simple_rate": 0.5,
+    "complex_rate": 0.0,
+    "planner_paths": {
+      "unknown": 30,
+      "llm": 10
+    },
+    "llm_calls": 10
+  },
+  "auto": {
+    "plan_correct_full_rate": 1.0,
+    "simple_rate": 1.0,
+    "complex_rate": 1.0,
+    "planner_paths": {
+      "rule": 21,
+      "rule_fallback": 16,
+      "llm": 3
+    },
+    "llm_calls": 3
+  },
+  "qwen35_4b": {
+    "status": "BLOCKED",
+    "reason": "local 4B OpenAI-compatible endpoint at 127.0.0.1:18080 timed out (30s) repeatedly; no fabricated score"
+  },
+  "qwen35_4b_p9_reference": {
+    "n_tasks": 30,
+    "plan_correct_full_rate": 0.9667,
+    "note": "P9 30-task set, not the P10 40-task holdout; reported only as prior real-model reference."
+  },
+  "notes": [
+    "The 40-task frozen holdout is plan-only; no LLM is called on simple tasks by the rule planner.",
+    "Qwen3-8B is a real local non-YueJian model used where the 4B endpoint was unavailable."
+  ],
+  "status": "PASS"
+}

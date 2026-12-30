@@ -1,0 +1,90 @@
+{
+  "run_id": "20261230-174158-eac13c2f",
+  "task": "anli_nli",
+  "kind": "classification",
+  "status": "completed",
+  "dataset": "/tmp/yj_soft/agent070_p10_code/examples/p10_nlp/anli.jsonl",
+  "dataset_sha256": "eac13c2f09c954b14a0b2d9054c57af5355e611add7fc6b42169925cd10083ed",
+  "config": "/tmp/yj_soft/agent070_p10_code/examples/p10_nlp/generic_tasks.json",
+  "adapter": "mdeberta_nli",
+  "model": {
+    "name": "mDeBERTa-v3-base-mnli-xnli",
+    "path": "/data/audio/yehaochuan/TTS-TraceBench/pretrained/mDeBERTa-v3-base-mnli-xnli",
+    "execution": "local transformers inference; no training"
+  },
+  "inference": {
+    "batch_size": 16,
+    "max_length": 256
+  },
+  "fields": {
+    "id": "id",
+    "text": "premise",
+    "label": "gold",
+    "context": "hypothesis",
+    "spans": "gold_spans"
+  },
+  "input_template": "PREMISE:\n{context}\n\nHYPOTHESIS:\n{text}",
+  "protocol": {
+    "metrics": [
+      "accuracy",
+      "macro_f1"
+    ],
+    "kind": "classification"
+  },
+  "labels": {
+    "mapping": {},
+    "positive": "entailment"
+  },
+  "started_at": "2026-12-30T17:41:32",
+  "finished_at": "2026-12-30T17:41:58",
+  "n_rows": 300,
+  "metrics": {
+    "kind": "classification",
+    "total": 300,
+    "scored": 300,
+    "coverage": 1.0,
+    "accuracy": 0.686667,
+    "macro_f1": 0.682737,
+    "per_class": {
+      "contradiction": {
+        "precision": 0.744444,
+        "recall": 0.67,
+        "f1": 0.705263,
+        "support": 100
+      },
+      "entailment": {
+        "precision": 0.723684,
+        "recall": 0.55,
+        "f1": 0.625,
+        "support": 100
+      },
+      "neutral": {
+        "precision": 0.626866,
+        "recall": 0.84,
+        "f1": 0.717949,
+        "support": 100
+      }
+    },
+    "confusion": {
+      "contradiction": {
+        "contradiction": 67,
+        "entailment": 15,
+        "neutral": 18
+      },
+      "entailment": {
+        "contradiction": 13,
+        "entailment": 55,
+        "neutral": 32
+      },
+      "neutral": {
+        "contradiction": 10,
+        "entailment": 6,
+        "neutral": 84
+      }
+    }
+  },
+  "metrics_sha256": "e8c3c60c3dede225cbc9fa61fb8874451edcb43d01af0b272a98832ff94474b4",
+  "predictions": "/tmp/yj_soft/agent070_p10_code/p10_nlp_runs/anli/predictions.jsonl",
+  "no_training": true,
+  "network": false
+}

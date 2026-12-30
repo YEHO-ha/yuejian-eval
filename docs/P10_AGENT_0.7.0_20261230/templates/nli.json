@@ -1,0 +1,13 @@
+{
+  "kind": "classification",
+  "dataset": "data/nli.jsonl",
+  "fields": {"id": "id", "text": "premise", "context": "hypothesis", "label": "gold"},
+  "labels": {"mapping": {"e": "entailment", "n": "neutral", "c": "contradiction"}},
+  "adapter": {
+    "type": "precomputed",
+    "name": "my_nli_model",
+    "predictions": "predictions.jsonl"
+  },
+  "protocol": {"metrics": ["accuracy", "macro_f1"], "kind": "classification"},
+  "output_dir": "runs/nli"
+}

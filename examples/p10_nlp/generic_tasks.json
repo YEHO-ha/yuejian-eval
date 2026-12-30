@@ -1,0 +1,55 @@
+{
+  "tasks": {
+    "hatexplain_zeroshot": {
+      "kind": "classification",
+      "dataset": "hatexplain.jsonl",
+      "fields": {"id": "id", "text": "text", "label": "gold"},
+      "input_template": "{text}",
+      "adapter": {
+        "type": "python",
+        "name": "mdeberta_zero_shot_hatexplain",
+        "entry": "hf_adapter.py",
+        "authorized": true,
+        "params": {
+          "mode": "zero_shot",
+          "candidate_labels": ["normal", "offensive", "hatespeech"],
+          "hypothesis_template": "This text is {}.",
+          "device": "cuda"
+        }
+      },
+      "adapter_roots": ["."],
+      "model": {
+        "name": "mDeBERTa-v3-base-mnli-xnli",
+        "path": "/data/audio/yehaochuan/TTS-TraceBench/pretrained/mDeBERTa-v3-base-mnli-xnli",
+        "execution": "local transformers inference; no training"
+      },
+      "labels": {"mapping": {}, "positive": "hatespeech"},
+      "inference": {"batch_size": 16, "max_length": 256},
+      "protocol": {"metrics": ["accuracy", "macro_f1"], "kind": "classification"},
+      "output_dir": "runs/hatexplain_zeroshot"
+    },
+    "anli_nli": {
+      "kind": "classification",
+      "dataset": "anli.jsonl",
+      "fields": {"id": "id", "text": "premise", "context": "hypothesis", "label": "gold"},
+      "input_template": "PREMISE:\n{context}\n\nHYPOTHESIS:\n{text}",
+      "adapter": {
+        "type": "python",
+        "name": "mdeberta_nli",
+        "entry": "hf_adapter.py",
+        "authorized": true,
+        "params": {"mode": "nli", "device": "cuda"}
+      },
+      "adapter_roots": ["."],
+      "model": {
+        "name": "mDeBERTa-v3-base-mnli-xnli",
+        "path": "/data/audio/yehaochuan/TTS-TraceBench/pretrained/mDeBERTa-v3-base-mnli-xnli",
+        "execution": "local transformers inference; no training"
+      },
+      "labels": {"mapping": {}, "positive": "entailment"},
+      "inference": {"batch_size": 16, "max_length": 256},
+      "protocol": {"metrics": ["accuracy", "macro_f1"], "kind": "classification"},
+      "output_dir": "runs/anli_nli"
+    }
+  }
+}

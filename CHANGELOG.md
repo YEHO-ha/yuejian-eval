@@ -1,3 +1,14 @@
+## 0.7.0rc1 - 2026-12-30 (Evaluation Agent 0.7 候选)
+
+- P10-01：将完整的 P9/P10 可恢复资产同步到私有研究归档（私有仓，不推到公开源码仓）。
+- P10-02：修复 Auto/规则规划，冻结 40 条挑战 holdout；规则 40/40、简单任务不调用 LLM。
+- P10-03：真实外部 NLP 闭环：HateXplain 普通分类、ANLI 推理、RAGTruth 分类/跨度、ToxicSpans 跨度；非粤鉴模型 2 个；AG News/MNLI/XNLI 明确 BLOCKED。
+- P10-04：真实 MVTec AD bottle/carpet 图像异常检测（真实图片、参考 mask、真实 checkpoint、真实热力图）；不训练、不伪造热力图。
+- P10-05：实现 3DMatch/MCINet 指标契约（inlier ratio、FMR、registration recall、旋转/平移误差）；真实点云缺失，状态 BLOCKED，不以合成数据冒充。
+- P10-06：保留 14 个 Studio 页面；新增中英用户/插件教程、四类任务字段映射模板、错误帮助；支持文本/图像/点云任务。
+- P10-07：版本 0.7.0rc1 / Agent 0.7.0；构建最终 wheel、清洁安装与真实文本模型流程；人工试用因无真实参与者保持 BLOCKED。
+- 边界：RC7 冻结引擎字节不变；不做大训练/未授权 GPU；无编造结果；内部历史不推公开仓。
+
 ## 0.6.0rc3 - 2026-12-30 (Evaluation Agent 0.6 候选)
 - P9-01：修复 7 个 compare 参数不完整与 3 个 relation 执行失败；compare 模型从 steps[0].params.models 提升到顶层，二分类 relation 走完整三标签引擎后做外部投影；10/10 历史失败任务重跑并完成。
 - P9-02：加入结构化意图、任务图、参数补全与计划校验；新增 120 条独立挑战集与 30 条 Rule/LLM/Auto 公平对比集；LLM 规划缺两个模型时拒绝臆造，规则规划只作明确标注的 fallback。

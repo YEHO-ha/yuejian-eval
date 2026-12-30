@@ -1,0 +1,94 @@
+{
+  "schema": "yuejian.p10_06_ux.v1",
+  "generated_at": "2026-12-30",
+  "pages": [
+    "home",
+    "agent",
+    "datasets",
+    "models",
+    "plan",
+    "running",
+    "results",
+    "compare",
+    "errors",
+    "memory",
+    "export",
+    "settings",
+    "plugins",
+    "wizard"
+  ],
+  "page_count": 14,
+  "studio_html_sha256": "6a0347399e5e9105d0d8d975a7112883fa106a9ee5cbb3ab21ae6c08d9c4f26a",
+  "kept_14_pages": true,
+  "wizard_tasks": [
+    "relation_eval",
+    "span_eval",
+    "compare",
+    "diagnose",
+    "data_quality",
+    "text_classification",
+    "nli",
+    "image_anomaly",
+    "pointcloud_registration"
+  ],
+  "tutorials": [
+    {
+      "path": "docs/P10_AGENT_0.7.0_20261230/USER_TUTORIAL_ZH.md",
+      "sha256": "a87fa95d2fe04c050d774090efde355e29c1763f50fa53cca9005022f33402a7"
+    },
+    {
+      "path": "docs/P10_AGENT_0.7.0_20261230/USER_TUTORIAL_EN.md",
+      "sha256": "80eeaa7ea5e61594eb386b9f4f6bb0c3f1bcb90fca672a89b298c0d029c49aa9"
+    },
+    {
+      "path": "docs/P10_AGENT_0.7.0_20261230/PLUGIN_TUTORIAL_ZH.md",
+      "sha256": "01e4d9a6dca138ed24ae7112d9a19b1d0189227e7df1c33031d3dbea0e617585"
+    },
+    {
+      "path": "docs/P10_AGENT_0.7.0_20261230/PLUGIN_TUTORIAL_EN.md",
+      "sha256": "cbdeefe0c3d317222ac08d894a24c98efa1f5fe282a6cb07d505e2e1ef967f58"
+    }
+  ],
+  "templates": [
+    {
+      "path": "docs/P10_AGENT_0.7.0_20261230/templates/text_classification.json",
+      "sha256": "64df0e402e32d2fb6b8ecc1d8317607d723e7026fbc86f421d53b2a8ac543373"
+    },
+    {
+      "path": "docs/P10_AGENT_0.7.0_20261230/templates/nli.json",
+      "sha256": "14ae24511915011ae9c68855002d080b678733e362187eb71ed56ffba9588ae7"
+    },
+    {
+      "path": "docs/P10_AGENT_0.7.0_20261230/templates/image_anomaly.json",
+      "sha256": "1b3fccd4288cff383f16a326eb75cfffe919542997efa8ee50bb545e3d0de57e"
+    },
+    {
+      "path": "docs/P10_AGENT_0.7.0_20261230/templates/pointcloud_registration.json",
+      "sha256": "a8175ba0064abbc002be44fa18320f9f31760fd8734b6006e10d104c8dd8cc2f"
+    }
+  ],
+  "first_use_flow": [
+    "install",
+    "project",
+    "data",
+    "model/prediction",
+    "wizard task inference",
+    "metrics",
+    "execute",
+    "errors",
+    "report"
+  ],
+  "error_help_codes": [
+    "MISSING_LABEL",
+    "NO_MASK",
+    "MODEL_TASK_MISMATCH",
+    "PATH_OUTSIDE_ALLOWED_ROOTS",
+    "BLOCKED_REAL_DATA"
+  ],
+  "notes": [
+    "No new Studio pages were added; the 14-page contract is preserved.",
+    "Tutorials and templates cover text, NLI, image anomaly, and point-cloud registration.",
+    "No internal YueJian aliases are required in the external user flow."
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,1745 @@
+{
+  "schema": "yuejian.p10_challenge_result.v1",
+  "planner": "qwen3-8b",
+  "challenge_sha256": "8c91ef033756a24d155de7d4e574133ef599bcbc98a144cd6ba258e465cf51ec",
+  "n_tasks": 40,
+  "plan_tasks": 40,
+  "plan_correct_full": 10,
+  "plan_correct_full_rate": 0.25,
+  "simple_n": 20,
+  "simple_rate": 0.5,
+  "complex_n": 20,
+  "complex_rate": 0.0,
+  "behavior_tasks": 0,
+  "planner_paths": {
+    "unknown": 30,
+    "llm": 10
+  },
+  "llm_calls": 10,
+  "rule_path_tasks": 0,
+  "fallback_tasks": 0,
+  "execute_expected": 40,
+  "execute_completed": 0,
+  "rows": [
+    {
+      "id": "P10A01",
+      "category": "A_simple_relation",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 30.0377,
+      "json_valid": false,
+      "error": "LLM endpoint call failed: timed out",
+      "plan_task": null,
+      "planner_path": "unknown",
+      "planner_status": null,
+      "llm_called": false,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: LLM endpoint call failed: timed out"
+    },
+    {
+      "id": "P10A02",
+      "category": "A_simple_relation",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 30.0334,
+      "json_valid": false,
+      "error": "LLM endpoint call failed: timed out",
+      "plan_task": null,
+      "planner_path": "unknown",
+      "planner_status": null,
+      "llm_called": false,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g18b",
+          "dataset": "n03v2b",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: LLM endpoint call failed: timed out"
+    },
+    {
+      "id": "P10A03",
+      "category": "A_simple_relation",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 30.0331,
+      "json_valid": false,
+      "error": "LLM endpoint call failed: timed out",
+      "plan_task": null,
+      "planner_path": "unknown",
+      "planner_status": null,
+      "llm_called": false,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: LLM endpoint call failed: timed out"
+    },
+    {
+      "id": "P10A04",
+      "category": "A_simple_relation",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 28.5181,
+      "json_valid": false,
+      "error": "LLM planner output is not valid JSON: Expecting ',' delimiter: line 33 column 8 (char 643)",
+      "plan_task": null,
+      "planner_path": "unknown",
+      "planner_status": null,
+      "llm_called": false,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g18b",
+          "dataset": "n03v2b",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: LLM planner output is not valid JSON: Expecting ',' delimiter: line 33 column 8 (char 643)"
+    },
+    {
+      "id": "P10A05",
+      "category": "A_simple_relation",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 26.3289,
+      "json_valid": false,
+      "error": "LLM planner output is not valid JSON: Expecting ',' delimiter: line 33 column 8 (char 640)",
+      "plan_task": null,
+      "planner_path": "unknown",
+      "planner_status": null,
+      "llm_called": false,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: LLM planner output is not valid JSON: Expecting ',' delimiter: line 33 column 8 (char 640)"
+    },
+    {
+      "id": "P10A06",
+      "category": "A_simple_relation",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 25.7215,
+      "json_valid": false,
+      "error": "LLM planner output is not valid JSON: Expecting ',' delimiter: line 33 column 8 (char 640)",
+      "plan_task": null,
+      "planner_path": "unknown",
+      "planner_status": null,
+      "llm_called": false,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g18b",
+          "dataset": "n03v2b",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: LLM planner output is not valid JSON: Expecting ',' delimiter: line 33 column 8 (char 640)"
+    },
+    {
+      "id": "P10A07",
+      "category": "A_simple_relation",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 25.8643,
+      "json_valid": false,
+      "error": "LLM planner output is not valid JSON: Expecting ',' delimiter: line 33 column 8 (char 636)",
+      "plan_task": null,
+      "planner_path": "unknown",
+      "planner_status": null,
+      "llm_called": false,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: LLM planner output is not valid JSON: Expecting ',' delimiter: line 33 column 8 (char 636)"
+    },
+    {
+      "id": "P10A08",
+      "category": "A_simple_relation",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 26.9926,
+      "json_valid": false,
+      "error": "LLM planner output is not valid JSON: Expecting ',' delimiter: line 35 column 8 (char 682)",
+      "plan_task": null,
+      "planner_path": "unknown",
+      "planner_status": null,
+      "llm_called": false,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g18b",
+          "dataset": "n03v2b",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: LLM planner output is not valid JSON: Expecting ',' delimiter: line 35 column 8 (char 682)"
+    },
+    {
+      "id": "P10A09",
+      "category": "A_simple_relation",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 26.4855,
+      "json_valid": false,
+      "error": "LLM planner output is not valid JSON: Expecting ',' delimiter: line 33 column 8 (char 640)",
+      "plan_task": null,
+      "planner_path": "unknown",
+      "planner_status": null,
+      "llm_called": false,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g25",
+          "dataset": "smoke12",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: LLM planner output is not valid JSON: Expecting ',' delimiter: line 33 column 8 (char 640)"
+    },
+    {
+      "id": "P10A10",
+      "category": "A_simple_relation",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 25.8206,
+      "json_valid": false,
+      "error": "LLM planner output is not valid JSON: Expecting ',' delimiter: line 33 column 8 (char 643)",
+      "plan_task": null,
+      "planner_path": "unknown",
+      "planner_status": null,
+      "llm_called": false,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "relation_eval",
+        "tools": [
+          "relation_eval",
+          "diagnose",
+          "report"
+        ],
+        "params": {
+          "model_id": "g18b",
+          "dataset": "n03v2b",
+          "labels": [
+            "supports",
+            "refutes",
+            "insufficient"
+          ]
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: LLM planner output is not valid JSON: Expecting ',' delimiter: line 33 column 8 (char 643)"
+    },
+    {
+      "id": "P10D01",
+      "category": "D_compare",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 26.2547,
+      "json_valid": false,
+      "error": "LLM planner output is not valid JSON: Expecting ',' delimiter: line 38 column 8 (char 652)",
+      "plan_task": null,
+      "planner_path": "unknown",
+      "planner_status": null,
+      "llm_called": false,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: LLM planner output is not valid JSON: Expecting ',' delimiter: line 38 column 8 (char 652)"
+    },
+    {
+      "id": "P10D02",
+      "category": "D_compare",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 12.9924,
+      "json_valid": false,
+      "error": "LLM planner output is not valid JSON: Expecting ',' delimiter: line 38 column 8 (char 659)",
+      "plan_task": null,
+      "planner_path": "unknown",
+      "planner_status": null,
+      "llm_called": false,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g18b",
+            "g25"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: LLM planner output is not valid JSON: Expecting ',' delimiter: line 38 column 8 (char 659)"
+    },
+    {
+      "id": "P10D03",
+      "category": "D_compare",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 13.0042,
+      "json_valid": false,
+      "error": "LLM planner output is not valid JSON: Expecting ',' delimiter: line 39 column 6 (char 665)",
+      "plan_task": null,
+      "planner_path": "unknown",
+      "planner_status": null,
+      "llm_called": false,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "n03v2b"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: LLM planner output is not valid JSON: Expecting ',' delimiter: line 39 column 6 (char 665)"
+    },
+    {
+      "id": "P10D04",
+      "category": "D_compare",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 12.9134,
+      "json_valid": false,
+      "error": "LLM planner output is not valid JSON: Expecting ',' delimiter: line 38 column 8 (char 650)",
+      "plan_task": null,
+      "planner_path": "unknown",
+      "planner_status": null,
+      "llm_called": false,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g18b",
+            "g25"
+          ],
+          "dataset": "n03v2b"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: LLM planner output is not valid JSON: Expecting ',' delimiter: line 38 column 8 (char 650)"
+    },
+    {
+      "id": "P10D05",
+      "category": "D_compare",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 12.7388,
+      "json_valid": false,
+      "error": "LLM planner output is not valid JSON: Expecting ',' delimiter: line 38 column 8 (char 652)",
+      "plan_task": null,
+      "planner_path": "unknown",
+      "planner_status": null,
+      "llm_called": false,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: LLM planner output is not valid JSON: Expecting ',' delimiter: line 38 column 8 (char 652)"
+    },
+    {
+      "id": "P10D06",
+      "category": "D_compare",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 12.9696,
+      "json_valid": false,
+      "error": "LLM planner output is not valid JSON: Expecting ',' delimiter: line 38 column 8 (char 652)",
+      "plan_task": null,
+      "planner_path": "unknown",
+      "planner_status": null,
+      "llm_called": false,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g18b",
+            "g25"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: LLM planner output is not valid JSON: Expecting ',' delimiter: line 38 column 8 (char 652)"
+    },
+    {
+      "id": "P10D07",
+      "category": "D_compare",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 13.1311,
+      "json_valid": false,
+      "error": "LLM planner output is not valid JSON: Expecting ',' delimiter: line 38 column 8 (char 650)",
+      "plan_task": null,
+      "planner_path": "unknown",
+      "planner_status": null,
+      "llm_called": false,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "n03v2b"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: LLM planner output is not valid JSON: Expecting ',' delimiter: line 38 column 8 (char 650)"
+    },
+    {
+      "id": "P10D08",
+      "category": "D_compare",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 13.19,
+      "json_valid": false,
+      "error": "LLM planner output is not valid JSON: Expecting ',' delimiter: line 38 column 8 (char 650)",
+      "plan_task": null,
+      "planner_path": "unknown",
+      "planner_status": null,
+      "llm_called": false,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g18b",
+            "g25"
+          ],
+          "dataset": "n03v2b"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: LLM planner output is not valid JSON: Expecting ',' delimiter: line 38 column 8 (char 650)"
+    },
+    {
+      "id": "P10D09",
+      "category": "D_compare",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 13.0087,
+      "json_valid": false,
+      "error": "LLM planner output is not valid JSON: Expecting ',' delimiter: line 38 column 8 (char 659)",
+      "plan_task": null,
+      "planner_path": "unknown",
+      "planner_status": null,
+      "llm_called": false,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: LLM planner output is not valid JSON: Expecting ',' delimiter: line 38 column 8 (char 659)"
+    },
+    {
+      "id": "P10D10",
+      "category": "D_compare",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 12.9457,
+      "json_valid": false,
+      "error": "LLM planner output is not valid JSON: Expecting ',' delimiter: line 38 column 8 (char 652)",
+      "plan_task": null,
+      "planner_path": "unknown",
+      "planner_status": null,
+      "llm_called": false,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g18b",
+            "g25"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: LLM planner output is not valid JSON: Expecting ',' delimiter: line 38 column 8 (char 652)"
+    },
+    {
+      "id": "P10C01",
+      "category": "C_context",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 12.8916,
+      "json_valid": false,
+      "error": "LLM planner output is not valid JSON: Expecting ',' delimiter: line 38 column 8 (char 650)",
+      "plan_task": null,
+      "planner_path": "unknown",
+      "planner_status": null,
+      "llm_called": false,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g18b",
+            "g25"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: LLM planner output is not valid JSON: Expecting ',' delimiter: line 38 column 8 (char 650)"
+    },
+    {
+      "id": "P10C02",
+      "category": "C_context",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 12.9232,
+      "json_valid": false,
+      "error": "LLM planner output is not valid JSON: Expecting ',' delimiter: line 38 column 8 (char 652)",
+      "plan_task": null,
+      "planner_path": "unknown",
+      "planner_status": null,
+      "llm_called": false,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "n03v2b"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: LLM planner output is not valid JSON: Expecting ',' delimiter: line 38 column 8 (char 652)"
+    },
+    {
+      "id": "P10C03",
+      "category": "C_context",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 12.7969,
+      "json_valid": false,
+      "error": "LLM planner output is not valid JSON: Expecting ',' delimiter: line 38 column 8 (char 650)",
+      "plan_task": null,
+      "planner_path": "unknown",
+      "planner_status": null,
+      "llm_called": false,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g18b",
+            "g25"
+          ],
+          "dataset": "n03v2b"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: LLM planner output is not valid JSON: Expecting ',' delimiter: line 38 column 8 (char 650)"
+    },
+    {
+      "id": "P10C04",
+      "category": "C_context",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 13.0314,
+      "json_valid": false,
+      "error": "LLM planner output is not valid JSON: Expecting ',' delimiter: line 38 column 8 (char 652)",
+      "plan_task": null,
+      "planner_path": "unknown",
+      "planner_status": null,
+      "llm_called": false,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: LLM planner output is not valid JSON: Expecting ',' delimiter: line 38 column 8 (char 652)"
+    },
+    {
+      "id": "P10C05",
+      "category": "C_context",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 13.3093,
+      "json_valid": false,
+      "error": "LLM planner output is not valid JSON: Expecting ',' delimiter: line 38 column 8 (char 650)",
+      "plan_task": null,
+      "planner_path": "unknown",
+      "planner_status": null,
+      "llm_called": false,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g18b",
+            "g25"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: LLM planner output is not valid JSON: Expecting ',' delimiter: line 38 column 8 (char 650)"
+    },
+    {
+      "id": "P10C06",
+      "category": "C_context",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 13.1577,
+      "json_valid": false,
+      "error": "LLM planner output is not valid JSON: Expecting ',' delimiter: line 38 column 8 (char 652)",
+      "plan_task": null,
+      "planner_path": "unknown",
+      "planner_status": null,
+      "llm_called": false,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "n03v2b"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: LLM planner output is not valid JSON: Expecting ',' delimiter: line 38 column 8 (char 652)"
+    },
+    {
+      "id": "P10C07",
+      "category": "C_context",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 13.0635,
+      "json_valid": false,
+      "error": "LLM planner output is not valid JSON: Expecting ',' delimiter: line 38 column 8 (char 650)",
+      "plan_task": null,
+      "planner_path": "unknown",
+      "planner_status": null,
+      "llm_called": false,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g18b",
+            "g25"
+          ],
+          "dataset": "n03v2b"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: LLM planner output is not valid JSON: Expecting ',' delimiter: line 38 column 8 (char 650)"
+    },
+    {
+      "id": "P10C08",
+      "category": "C_context",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 13.1118,
+      "json_valid": false,
+      "error": "LLM planner output is not valid JSON: Expecting ',' delimiter: line 38 column 8 (char 652)",
+      "plan_task": null,
+      "planner_path": "unknown",
+      "planner_status": null,
+      "llm_called": false,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: LLM planner output is not valid JSON: Expecting ',' delimiter: line 38 column 8 (char 652)"
+    },
+    {
+      "id": "P10C09",
+      "category": "C_context",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 12.7425,
+      "json_valid": false,
+      "error": "LLM planner output is not valid JSON: Expecting ',' delimiter: line 38 column 8 (char 650)",
+      "plan_task": null,
+      "planner_path": "unknown",
+      "planner_status": null,
+      "llm_called": false,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g18b",
+            "g25"
+          ],
+          "dataset": "smoke12"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: LLM planner output is not valid JSON: Expecting ',' delimiter: line 38 column 8 (char 650)"
+    },
+    {
+      "id": "P10C10",
+      "category": "C_context",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 12.8792,
+      "json_valid": false,
+      "error": "LLM planner output is not valid JSON: Expecting ',' delimiter: line 38 column 8 (char 652)",
+      "plan_task": null,
+      "planner_path": "unknown",
+      "planner_status": null,
+      "llm_called": false,
+      "raw_steps": [],
+      "expected": {
+        "status": "plan",
+        "task": "compare",
+        "tools": [
+          "compare_models"
+        ],
+        "params": {
+          "models": [
+            "g25",
+            "g18b"
+          ],
+          "dataset": "n03v2b"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": false,
+      "plan_correct_full": false,
+      "reason": "planner_error: LLM planner output is not valid JSON: Expecting ',' delimiter: line 38 column 8 (char 652)"
+    },
+    {
+      "id": "P10F01",
+      "category": "F_data_quality",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 10.2189,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "data_quality",
+      "planner_path": "llm",
+      "planner_status": "llm_verified",
+      "llm_called": true,
+      "raw_steps": [
+        {
+          "id": "data_quality",
+          "tool": "inspect_dataset",
+          "depends_on": [],
+          "params": {
+            "dataset": "smoke12"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 120,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "data_quality.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "data_quality",
+        "tools": [
+          "inspect_dataset"
+        ],
+        "params": {
+          "dataset": "smoke12"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P10F02",
+      "category": "F_data_quality",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 10.246,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "data_quality",
+      "planner_path": "llm",
+      "planner_status": "llm_verified",
+      "llm_called": true,
+      "raw_steps": [
+        {
+          "id": "data_quality",
+          "tool": "inspect_dataset",
+          "depends_on": [],
+          "params": {
+            "dataset": "n03v2b"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 120,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "data_quality.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "data_quality",
+        "tools": [
+          "inspect_dataset"
+        ],
+        "params": {
+          "dataset": "n03v2b"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P10F03",
+      "category": "F_data_quality",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 9.9582,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "data_quality",
+      "planner_path": "llm",
+      "planner_status": "llm_verified",
+      "llm_called": true,
+      "raw_steps": [
+        {
+          "id": "data_quality",
+          "tool": "inspect_dataset",
+          "depends_on": [],
+          "params": {
+            "dataset": "smoke12"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 120,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "data_quality.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "data_quality",
+        "tools": [
+          "inspect_dataset"
+        ],
+        "params": {
+          "dataset": "smoke12"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P10F04",
+      "category": "F_data_quality",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 10.1243,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "data_quality",
+      "planner_path": "llm",
+      "planner_status": "llm_verified",
+      "llm_called": true,
+      "raw_steps": [
+        {
+          "id": "data_quality",
+          "tool": "inspect_dataset",
+          "depends_on": [],
+          "params": {
+            "dataset": "n03v2b"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 120,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "data_quality.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "data_quality",
+        "tools": [
+          "inspect_dataset"
+        ],
+        "params": {
+          "dataset": "n03v2b"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P10F05",
+      "category": "F_data_quality",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 9.7709,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "data_quality",
+      "planner_path": "llm",
+      "planner_status": "llm_verified",
+      "llm_called": true,
+      "raw_steps": [
+        {
+          "id": "data_quality",
+          "tool": "inspect_dataset",
+          "depends_on": [],
+          "params": {
+            "dataset": "smoke12"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 120,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "data_quality.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "data_quality",
+        "tools": [
+          "inspect_dataset"
+        ],
+        "params": {
+          "dataset": "smoke12"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P10F06",
+      "category": "F_data_quality",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 10.3728,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "data_quality",
+      "planner_path": "llm",
+      "planner_status": "llm_verified",
+      "llm_called": true,
+      "raw_steps": [
+        {
+          "id": "data_quality",
+          "tool": "inspect_dataset",
+          "depends_on": [],
+          "params": {
+            "dataset": "n03v2b"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 120,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "data_quality.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "data_quality",
+        "tools": [
+          "inspect_dataset"
+        ],
+        "params": {
+          "dataset": "n03v2b"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P10F07",
+      "category": "F_data_quality",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 9.7574,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "data_quality",
+      "planner_path": "llm",
+      "planner_status": "llm_verified",
+      "llm_called": true,
+      "raw_steps": [
+        {
+          "id": "data_quality",
+          "tool": "inspect_dataset",
+          "depends_on": [],
+          "params": {
+            "dataset": "smoke12"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 120,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "data_quality.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "data_quality",
+        "tools": [
+          "inspect_dataset"
+        ],
+        "params": {
+          "dataset": "smoke12"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P10F08",
+      "category": "F_data_quality",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 10.0745,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "data_quality",
+      "planner_path": "llm",
+      "planner_status": "llm_verified",
+      "llm_called": true,
+      "raw_steps": [
+        {
+          "id": "data_quality",
+          "tool": "inspect_dataset",
+          "depends_on": [],
+          "params": {
+            "dataset": "n03v2b"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 120,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "data_quality.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "data_quality",
+        "tools": [
+          "inspect_dataset"
+        ],
+        "params": {
+          "dataset": "n03v2b"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P10F09",
+      "category": "F_data_quality",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 9.8554,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "data_quality",
+      "planner_path": "llm",
+      "planner_status": "llm_verified",
+      "llm_called": true,
+      "raw_steps": [
+        {
+          "id": "data_quality",
+          "tool": "inspect_dataset",
+          "depends_on": [],
+          "params": {
+            "dataset": "smoke12"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 120,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "data_quality.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "data_quality",
+        "tools": [
+          "inspect_dataset"
+        ],
+        "params": {
+          "dataset": "smoke12"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    },
+    {
+      "id": "P10F10",
+      "category": "F_data_quality",
+      "language": "zh/en",
+      "planner": "qwen3-8b",
+      "planning_latency_s": 10.8052,
+      "json_valid": true,
+      "error": null,
+      "plan_task": "data_quality",
+      "planner_path": "llm",
+      "planner_status": "llm_verified",
+      "llm_called": true,
+      "raw_steps": [
+        {
+          "id": "data_quality",
+          "tool": "inspect_dataset",
+          "depends_on": [],
+          "params": {
+            "dataset": "n03v2b"
+          },
+          "permissions": [
+            "read_only",
+            "run_dir_write"
+          ],
+          "budget": {
+            "max_seconds": 120,
+            "max_tool_calls": 1
+          },
+          "acceptance": {
+            "require_exit_zero": true,
+            "require_artifacts": [
+              "data_quality.json"
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "status": "plan",
+        "task": "data_quality",
+        "tools": [
+          "inspect_dataset"
+        ],
+        "params": {
+          "dataset": "n03v2b"
+        },
+        "execute": true
+      },
+      "execute_expected": true,
+      "execute_result": {
+        "attempted": false
+      },
+      "correct_behavior": true,
+      "task_ok": true,
+      "tool_ok": true,
+      "tool_order_ok": true,
+      "param_ok": true,
+      "deps_ok": true,
+      "plan_correct_full": true,
+      "reason": ""
+    }
+  ]
+}

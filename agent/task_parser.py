@@ -29,12 +29,17 @@ def _target_task(text):
                             "缺字段", "缺失值", "重复记录", "重複記錄", "id 重", "id重",
                             "字段是否", "字段和", "数据检查", "數據檢查",
                             "gold 分布", "gold分布", "分布是否", "标注分布",
-                            "先检查", "检查数据", "检查数据集")):
+                            "先检查", "检查数据", "检查数据集",
+                            "missing value", "missing values", "field quality", "duplicate ids",
+                            "duplicates", "missing fields")):
         return "data_quality"
     if any(x in t for x in ("span", "字符", "片段")):
         return "span_eval"
+    if re.search(r"supports\s*(?:versus|/|和|与|、)\s*refutes|refutes\s*(?:versus|/)\s*supports", t):
+        return "relation_eval"
     if any(x in t for x in ("对比", "比较", "比一次", "再比", "换成", "谁更稳", "更稳",
-                            "谁更好", "谁好", "相比", "compare")):
+                            "谁更好", "谁好", "相比", "compare", "versus", "comparison",
+                            "same-row", "same row")):
         return "compare"
     if any(x in t for x in ("关系", "三态", "三類", "三分类", "分類", "分类", "relation", "classif")):
         return "relation_eval"

@@ -1,0 +1,23 @@
+{
+  "schema": "yuejian.p10_image_anomaly.v1",
+  "category": "bottle",
+  "dataset": "/data/audio/yehaochuan/dtsnet/data/MVTec-AD/bottle",
+  "dataset_path": "/data/audio/yehaochuan/dtsnet/data/MVTec-AD",
+  "checkpoint": "/data/audio/yehaochuan/dtsnet/experiments/bottle_candidate_200_20261203_131846/bottle/last.pth",
+  "checkpoint_sha256": "a82c515bccebea11999f7a0a271aca596efb87ed0546c5f8c1e90343c69dd89a",
+  "n_images": 83,
+  "n_normal": 20,
+  "n_anomalous": 63,
+  "image_auroc": 0.9992063492063492,
+  "image_ap": 0.999751984126984,
+  "pixel_auroc": 0.9879018226085651,
+  "pixel_ap": 0.8095799521315987,
+  "image_threshold_normal_p95": 0.5551795167372778,
+  "pixel_threshold_normal_p95": 0.42788577377796133,
+  "fpr_at_threshold": 0.05,
+  "miss_rate_at_threshold": 0.0,
+  "pixel_fpr_at_threshold": 0.050000048778822186,
+  "pixel_miss_rate_at_threshold": 0.043291241533121444,
+  "threshold_policy": "normal-image / normal-pixel 95th percentile from the same real test split; documented, not hidden",
+  "training": false
+}

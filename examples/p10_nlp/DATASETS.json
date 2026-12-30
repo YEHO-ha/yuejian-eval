@@ -1,0 +1,48 @@
+{
+  "schema": "yuejian.p10_nlp_data.v1",
+  "datasets": [
+    {
+      "name": "hatexplain",
+      "path": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\examples\\p10_nlp\\hatexplain.jsonl",
+      "rows_used": 600,
+      "source_rows": 3846,
+      "source_path": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\YueJian-DualBench-V6_P0_20261204\\04_external\\safety_reference\\reference_hatexplain_20148.jsonl",
+      "source_sha256": "161d403c7e9763a85af13dca9fbed49ad0ef925a5e93422f2085e4775d88de0c",
+      "materialized_sha256": "f4099186aa7989b13fd7dcd48badbb5e7d24c69bffce15a2a8bce40329d338ee",
+      "gold_distribution_source": {
+        "normal": 1563,
+        "hatespeech": 1187,
+        "offensive": 1096
+      },
+      "license_note": "evaluation-only local derivative; no training, no redistribution claim"
+    },
+    {
+      "name": "anli",
+      "path": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\examples\\p10_nlp\\anli.jsonl",
+      "rows_used": 300,
+      "source_rows": 1500,
+      "source_path": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\微调数据集建设_20261117\\外部训练数据借用\\ANLI_复核抽样.jsonl",
+      "source_sha256": "2d9a48e1b178e6d486aa5c0afb6816bd9db5ef35813f9e80de47d9e8537b38d3",
+      "materialized_sha256": "eac13c2f09c954b14a0b2d9054c57af5355e611add7fc6b42169925cd10083ed",
+      "gold_distribution_source": {
+        "entailment": 500,
+        "contradiction": 500,
+        "neutral": 500
+      },
+      "license_note": "evaluation-only local derivative; no training, no redistribution claim"
+    },
+    {
+      "name": "ocnli",
+      "path": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\examples\\p10_nlp\\ocnli.jsonl",
+      "rows_used": 300,
+      "source_rows": 470,
+      "source_path": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\微调数据集建设_20261117\\外部训练数据借用\\OCNLI_均衡复核批次.jsonl",
+      "source_sha256": "cff6b8cc4f2a4f7091952e8073b67aa77ed6cd64523bbdcb35bce5f54c597b0d",
+      "materialized_sha256": "cb5f7661bfad6b4216cbcbdb33811c7c6dad9afa9f94708f6739830bbee35279",
+      "gold_distribution_source": {
+        "contradiction": 470
+      },
+      "license_note": "evaluation-only local derivative; no training, no redistribution claim"
+    }
+  ]
+}

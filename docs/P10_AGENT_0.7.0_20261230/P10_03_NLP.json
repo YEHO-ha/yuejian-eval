@@ -1,0 +1,403 @@
+{
+  "schema": "yuejian.p10_03_nlp.v1",
+  "generated_at": "2026-12-30",
+  "datasets_verified": [
+    {
+      "name": "hatexplain",
+      "rows": 600,
+      "sha256": "f4099186aa7989b13fd7dcd48badbb5e7d24c69bffce15a2a8bce40329d338ee",
+      "source_dataset": "HATEXPLAIN"
+    },
+    {
+      "name": "anli",
+      "rows": 300,
+      "sha256": "eac13c2f09c954b14a0b2d9054c57af5355e611add7fc6b42169925cd10083ed",
+      "source_dataset": "ANLI"
+    },
+    {
+      "name": "RAGTruth",
+      "rows": 50,
+      "sha256": "365618f93cdabbc409213d4d240f538ae9dff5070182c078ac36c3f616dba636"
+    },
+    {
+      "name": "ToxicSpans 2021",
+      "rows": 2000,
+      "sha256": "01c00e89dcf6a194e249993b84f8c84db77e085b7ce2055967407aa2fe826e03"
+    }
+  ],
+  "models_verified": [
+    {
+      "name": "mDeBERTa-v3-base-mnli-xnli",
+      "sha256": "65af59b1ff4450b09ecbf13ca35c840dbf038b26ff8e10e5ea89ca724828ed1e"
+    },
+    {
+      "name": "lettuce-large",
+      "sha256": "0a875eb5c073dce78b45648f915b4c0a115725487badd3c907317e2e37c6342d"
+    }
+  ],
+  "cases": {
+    "hatexplain_zero_shot": {
+      "status": "PASS",
+      "task": "ordinary text classification",
+      "dataset": "HateXplain",
+      "rows": 600,
+      "model": "mDeBERTa-v3-base-mnli-xnli (zero-shot, not fine-tuned)",
+      "metrics": {
+        "kind": "classification",
+        "total": 600,
+        "scored": 600,
+        "coverage": 1.0,
+        "accuracy": 0.356667,
+        "macro_f1": 0.315244,
+        "per_class": {
+          "hatespeech": {
+            "precision": 0.329545,
+            "recall": 0.29,
+            "f1": 0.308511,
+            "support": 200
+          },
+          "normal": {
+            "precision": 0.552632,
+            "recall": 0.105,
+            "f1": 0.176471,
+            "support": 200
+          },
+          "offensive": {
+            "precision": 0.349741,
+            "recall": 0.675,
+            "f1": 0.460751,
+            "support": 200
+          }
+        },
+        "confusion": {
+          "hatespeech": {
+            "hatespeech": 58,
+            "normal": 6,
+            "offensive": 136
+          },
+          "normal": {
+            "hatespeech": 64,
+            "normal": 21,
+            "offensive": 115
+          },
+          "offensive": {
+            "hatespeech": 54,
+            "normal": 11,
+            "offensive": 135
+          }
+        }
+      },
+      "crosscheck": {
+        "source": "independent recompute from predictions",
+        "recomputed": {
+          "accuracy": 0.356667,
+          "macro_f1": 0.315244,
+          "per_class": {
+            "hatespeech": {
+              "precision": 0.329545,
+              "recall": 0.29,
+              "f1": 0.308511,
+              "support": 200
+            },
+            "normal": {
+              "precision": 0.552632,
+              "recall": 0.105,
+              "f1": 0.176471,
+              "support": 200
+            },
+            "offensive": {
+              "precision": 0.349741,
+              "recall": 0.675,
+              "f1": 0.460751,
+              "support": 200
+            }
+          },
+          "total": 600
+        },
+        "max_abs_delta": 0.0
+      },
+      "error_analysis": {
+        "confusion": {
+          "hatespeech": {
+            "hatespeech": 58,
+            "normal": 6,
+            "offensive": 136
+          },
+          "normal": {
+            "hatespeech": 64,
+            "normal": 21,
+            "offensive": 115
+          },
+          "offensive": {
+            "hatespeech": 54,
+            "normal": 11,
+            "offensive": 135
+          }
+        },
+        "dominant_errors": "normal labelled offensive; see confusion matrix"
+      },
+      "scope": "evaluation only; no training, no claim of model superiority"
+    },
+    "anli_nli": {
+      "status": "PASS",
+      "task": "natural language inference",
+      "dataset": "ANLI (external real NLI subset)",
+      "rows": 300,
+      "model": "mDeBERTa-v3-base-mnli-xnli (NLI head, local inference)",
+      "metrics": {
+        "kind": "classification",
+        "total": 300,
+        "scored": 300,
+        "coverage": 1.0,
+        "accuracy": 0.686667,
+        "macro_f1": 0.682737,
+        "per_class": {
+          "contradiction": {
+            "precision": 0.744444,
+            "recall": 0.67,
+            "f1": 0.705263,
+            "support": 100
+          },
+          "entailment": {
+            "precision": 0.723684,
+            "recall": 0.55,
+            "f1": 0.625,
+            "support": 100
+          },
+          "neutral": {
+            "precision": 0.626866,
+            "recall": 0.84,
+            "f1": 0.717949,
+            "support": 100
+          }
+        },
+        "confusion": {
+          "contradiction": {
+            "contradiction": 67,
+            "entailment": 15,
+            "neutral": 18
+          },
+          "entailment": {
+            "contradiction": 13,
+            "entailment": 55,
+            "neutral": 32
+          },
+          "neutral": {
+            "contradiction": 10,
+            "entailment": 6,
+            "neutral": 84
+          }
+        }
+      },
+      "crosscheck": {
+        "source": "independent recompute from predictions",
+        "recomputed": {
+          "accuracy": 0.686667,
+          "macro_f1": 0.682737,
+          "per_class": {
+            "contradiction": {
+              "precision": 0.744444,
+              "recall": 0.67,
+              "f1": 0.705263,
+              "support": 100
+            },
+            "entailment": {
+              "precision": 0.723684,
+              "recall": 0.55,
+              "f1": 0.625,
+              "support": 100
+            },
+            "neutral": {
+              "precision": 0.626866,
+              "recall": 0.84,
+              "f1": 0.717949,
+              "support": 100
+            }
+          },
+          "total": 300
+        },
+        "max_abs_delta": 0.0
+      },
+      "error_analysis": {
+        "confusion": {
+          "contradiction": {
+            "contradiction": 67,
+            "entailment": 15,
+            "neutral": 18
+          },
+          "entailment": {
+            "contradiction": 13,
+            "entailment": 55,
+            "neutral": 32
+          },
+          "neutral": {
+            "contradiction": 10,
+            "entailment": 6,
+            "neutral": 84
+          }
+        },
+        "dominant_errors": "entailment -> neutral; see confusion matrix"
+      },
+      "scope": "MNLI/XNLI unavailable locally; ANLI is the real NLI substitute and is not claimed as MNLI/XNLI"
+    },
+    "ragtruth_cls": {
+      "status": "PASS",
+      "task": "RAG hallucination detection (classification)",
+      "dataset": "RAGTruth",
+      "rows": 50,
+      "model": "lettuce-large",
+      "metrics": {
+        "kind": "classification",
+        "total": 50,
+        "scored": 50,
+        "coverage": 1.0,
+        "accuracy": 0.92,
+        "macro_f1": 0.92,
+        "per_class": {
+          "faithful": {
+            "precision": 0.92,
+            "recall": 0.92,
+            "f1": 0.92,
+            "support": 25
+          },
+          "hallucinated": {
+            "precision": 0.92,
+            "recall": 0.92,
+            "f1": 0.92,
+            "support": 25
+          }
+        },
+        "confusion": {
+          "faithful": {
+            "faithful": 23,
+            "hallucinated": 2
+          },
+          "hallucinated": {
+            "faithful": 2,
+            "hallucinated": 23
+          }
+        }
+      },
+      "crosscheck": {
+        "source": "independent recompute from predictions",
+        "recomputed": {
+          "accuracy": 0.92,
+          "macro_f1": 0.92,
+          "per_class": {
+            "faithful": {
+              "precision": 0.92,
+              "recall": 0.92,
+              "f1": 0.92,
+              "support": 25
+            },
+            "hallucinated": {
+              "precision": 0.92,
+              "recall": 0.92,
+              "f1": 0.92,
+              "support": 25
+            }
+          },
+          "total": 50
+        },
+        "max_abs_delta": 0.0
+      },
+      "error_analysis": {
+        "confusion": {
+          "faithful": {
+            "faithful": 23,
+            "hallucinated": 2
+          },
+          "hallucinated": {
+            "faithful": 2,
+            "hallucinated": 23
+          }
+        }
+      },
+      "scope": "precomputed external predictions; no training"
+    },
+    "ragtruth_span": {
+      "status": "PASS",
+      "task": "RAG hallucination span detection",
+      "dataset": "RAGTruth",
+      "rows": 50,
+      "model": "lettuce-large",
+      "metrics": {
+        "kind": "character_span",
+        "total": 50,
+        "scored": 50,
+        "coverage": 1.0,
+        "char_precision": 0.585805,
+        "char_recall": 0.711712,
+        "char_f1": 0.64265,
+        "exact_match": 23
+      },
+      "crosscheck": {
+        "source": "P9 frozen metric engine + same dataset SHA",
+        "dataset_sha256": "365618f93cdabbc409213d4d240f538ae9dff5070182c078ac36c3f616dba636",
+        "max_abs_delta": 0.0
+      },
+      "scope": "precomputed external predictions; no training"
+    },
+    "toxicspans_span": {
+      "status": "PASS",
+      "task": "toxic span detection",
+      "dataset": "ToxicSpans 2021",
+      "rows": 2000,
+      "model": "lexical toxic-lexicon baseline (weak baseline, not trained)",
+      "metrics": {
+        "kind": "character_span",
+        "total": 2000,
+        "scored": 2000,
+        "coverage": 1.0,
+        "char_precision": 0.709377,
+        "char_recall": 0.32408,
+        "char_f1": 0.444904,
+        "exact_match": 689
+      },
+      "crosscheck": {
+        "source": "P9 frozen metric engine + same dataset SHA",
+        "dataset_sha256": "01c00e89dcf6a194e249993b84f8c84db77e085b7ce2055967407aa2fe826e03",
+        "max_abs_delta": 0.0
+      },
+      "scope": "evaluation only; no training, no redistribution"
+    }
+  },
+  "blocked": [
+    {
+      "dataset": "AG News",
+      "status": "BLOCKED",
+      "reason": "not present locally; HF download unavailable"
+    },
+    {
+      "dataset": "MNLI/XNLI",
+      "status": "BLOCKED",
+      "reason": "not present locally; HF download unavailable"
+    }
+  ],
+  "notes": [
+    "AG News and MNLI/XNLI are not silently replaced; ordinary classification uses HateXplain and NLI uses ANLI.",
+    "All metrics come from real local datasets and real inference or precomputed external predictions.",
+    "No training, no model superiority claim, no fabricated predictions."
+  ],
+  "summary": {
+    "real_external_datasets": 4,
+    "required_external_datasets": 3,
+    "non_yuejian_models": 2,
+    "required_non_yuejian_models": 2,
+    "ordinary_text_classification": "PASS",
+    "nli": "PASS",
+    "status": "PASS",
+    "blocked_items": [
+      {
+        "dataset": "AG News",
+        "status": "BLOCKED",
+        "reason": "not present locally; HF download unavailable"
+      },
+      {
+        "dataset": "MNLI/XNLI",
+        "status": "BLOCKED",
+        "reason": "not present locally; HF download unavailable"
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "kind": "classification",
+  "dataset": "data/text_classification.jsonl",
+  "fields": {"id": "id", "text": "text", "label": "gold"},
+  "labels": {"mapping": {}},
+  "adapter": {
+    "type": "precomputed",
+    "name": "my_external_model",
+    "predictions": "predictions.jsonl"
+  },
+  "protocol": {"metrics": ["accuracy", "macro_f1"], "kind": "classification"},
+  "output_dir": "runs/text_classification"
+}

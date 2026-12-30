@@ -1,0 +1,181 @@
+{
+  "schema": "yuejian.p10_01_sync.v1",
+  "generated_at": "2026-12-30",
+  "private_archive_remote": "https://github.com/YEHO-ha/yuejian-v7-archive.git",
+  "p8_baseline_commit": "9268e6a",
+  "p8_archive_branch": "codex/agent-0.5.0-p8-20261229",
+  "p9_source_branch": "feature/evaluation-agent-0.6.0",
+  "p9_code_commit": "e269700",
+  "p9_evidence_commit": "1ce24db",
+  "p9_remote_branch": "agent/evaluation-agent-0.6.0",
+  "p9_remote_head": "1ce24db0aded6911aa71ee015ac8f7506708214d",
+  "p9_git_commit_count": 452,
+  "p9_git_object_size": [
+    "count: 265",
+    "size: 1.83 MiB",
+    "in-pack: 4262",
+    "packs: 2",
+    "size-pack: 9.46 MiB",
+    "prune-packable: 0",
+    "garbage: 0",
+    "size-garbage: 0 bytes"
+  ],
+  "remote_readback_ls_remote": "1ce24db0aded6911aa71ee015ac8f7506708214d\trefs/heads/agent/evaluation-agent-0.6.0",
+  "files": [
+    {
+      "path": "docs/P9_AGENT_0.6.0_20261230/DEPENDENCIES.md",
+      "sha256": "bce88c87c019689befd02a999e3c35e7ccf157ee3c331e12d3c02f39a4b6d44a",
+      "bytes": 1007
+    },
+    {
+      "path": "docs/P9_AGENT_0.6.0_20261230/p9_01/P9_01_RERUN_4B.json",
+      "sha256": "3e582027f651a10916075bc8c5595313beeac9eae96fa9560a30655ecd6e4924",
+      "bytes": 10434
+    },
+    {
+      "path": "docs/P9_AGENT_0.6.0_20261230/p9_01/P9_01_RERUN_RULE.json",
+      "sha256": "b860f6fcad2c8cadc486fb0b89936ba401f1711d81624d100572b512ff8ed3d9",
+      "bytes": 13111
+    },
+    {
+      "path": "docs/P9_AGENT_0.6.0_20261230/P9_01_REPAIR.json",
+      "sha256": "dc42c80aa07d4c10f77a92392ceada7e4ceec0860718a5ac657ed8afa33f71e1",
+      "bytes": 2649
+    },
+    {
+      "path": "docs/P9_AGENT_0.6.0_20261230/P9_02_4B_30.json",
+      "sha256": "85047131fd13cebf6a7ea7467b4e36e7b61f555110ab6a0e848274488069c2fb",
+      "bytes": 68711
+    },
+    {
+      "path": "docs/P9_AGENT_0.6.0_20261230/P9_02_AUTO_30.json",
+      "sha256": "c26ed39326410d3eb98e8337f0279b07bcdc1260f32aca3ae09e9bb4f8a7fe26",
+      "bytes": 72835
+    },
+    {
+      "path": "docs/P9_AGENT_0.6.0_20261230/P9_02_PLANNER.json",
+      "sha256": "68d638ab398253e1eda5492859bd92f257f460597bbbe3efb5fb202ebd69a701",
+      "bytes": 1453
+    },
+    {
+      "path": "docs/P9_AGENT_0.6.0_20261230/P9_02_RULE.json",
+      "sha256": "6e8b1d1cf524e24b16a570dfe46c88f2beb9098a0d53d36a835248dade6ca2ad",
+      "bytes": 248413
+    },
+    {
+      "path": "docs/P9_AGENT_0.6.0_20261230/P9_03_PLUGINS.json",
+      "sha256": "4632e7647f9afd6339a7cf60d3be9a8b97032872ce8c1af0696345452248d8d7",
+      "bytes": 9973
+    },
+    {
+      "path": "docs/P9_AGENT_0.6.0_20261230/P9_04_ADAPTERS.json",
+      "sha256": "873f81156e65b80c9bc7b188cba128bc1d23aa3a6bce219f86782e51b9ebd015",
+      "bytes": 2279
+    },
+    {
+      "path": "docs/P9_AGENT_0.6.0_20261230/p9_05/ragtruth_cls_model/metrics.json",
+      "sha256": "44fd804e1e1679e7fb778a03fd3df1600755cb424241d8b4e80d116f90968fa0",
+      "bytes": 532
+    },
+    {
+      "path": "docs/P9_AGENT_0.6.0_20261230/p9_05/ragtruth_cls_model/predictions.jsonl",
+      "sha256": "78a96605e20e78b8d379cbd43ac9a9b8fc8c2b3ee0048b285c9bdd4aeedd7f2d",
+      "bytes": 4868
+    },
+    {
+      "path": "docs/P9_AGENT_0.6.0_20261230/p9_05/ragtruth_cls_model/report.md",
+      "sha256": "34cfc8a0534ba2077b5616146fb05b1e3e85ead6d746f7cf32a70adb0e5eaac0",
+      "bytes": 768
+    },
+    {
+      "path": "docs/P9_AGENT_0.6.0_20261230/p9_05/ragtruth_cls_model/run.json",
+      "sha256": "16ebffa469c295a0ae6a422ef151bf6b6000790a6cc7b78aecc17560efbdcba8",
+      "bytes": 2212
+    },
+    {
+      "path": "docs/P9_AGENT_0.6.0_20261230/p9_05/ragtruth_span_model/metrics.json",
+      "sha256": "ea8e485149ef367eab5e20464ed84d5231950f5ce62775a8ba5a12412e0cfca5",
+      "bytes": 180
+    },
+    {
+      "path": "docs/P9_AGENT_0.6.0_20261230/p9_05/ragtruth_span_model/predictions.jsonl",
+      "sha256": "ecb2ed059661b3ac64f7b98daa1b6d19a9cb0a4f0d911ab37e881467cbd138fc",
+      "bytes": 10091
+    },
+    {
+      "path": "docs/P9_AGENT_0.6.0_20261230/p9_05/ragtruth_span_model/report.md",
+      "sha256": "371ed0cbaccddafa3dd7037fa1a989ef5dca17a3b119e76ff76053d24e830ff9",
+      "bytes": 417
+    },
+    {
+      "path": "docs/P9_AGENT_0.6.0_20261230/p9_05/ragtruth_span_model/run.json",
+      "sha256": "2f1cd2e9bd098b853f93ef7172039392bdbf380b00d48200cd11cc8ba2f58a65",
+      "bytes": 1798
+    },
+    {
+      "path": "docs/P9_AGENT_0.6.0_20261230/P9_05_EXTERNAL_GENERALIZATION.json",
+      "sha256": "392bdf5f30d3a56c4f5fe8771b016cd0d57ff92b9b249115eface4f7bd0d1ad1",
+      "bytes": 5443
+    },
+    {
+      "path": "docs/P9_AGENT_0.6.0_20261230/P9_06_RESEARCH_DIAGNOSTICS.json",
+      "sha256": "c571b6511d0c18769f062127afdc6ce452899d153f6048fc3467e0791ac77ec2",
+      "bytes": 8917
+    },
+    {
+      "path": "docs/P9_AGENT_0.6.0_20261230/P9_07_STUDIO.json",
+      "sha256": "aee207810365b4f14c495c1d64414e88d17ccdf424fc56717c817f2c577a32a1",
+      "bytes": 4504
+    },
+    {
+      "path": "docs/P9_AGENT_0.6.0_20261230/P9_08_INSTALL.json",
+      "sha256": "024c94e20b29bd30934dbd6131d84229465ddd0e8777a37167624d75bd083447",
+      "bytes": 1440
+    },
+    {
+      "path": "docs/P9_AGENT_0.6.0_20261230/P9_08_SHA256.txt",
+      "sha256": "a0daf29c5abdda52ec8633ed4b410e40b895cd81f335b25d48244deab0602d51",
+      "bytes": 105
+    },
+    {
+      "path": "docs/P9_AGENT_0.6.0_20261230/P9_08_SOURCE.txt",
+      "sha256": "15f2499d5e9e95a3001f1df73c9775c27e194346812af97b68ef8ab7c15fb70d",
+      "bytes": 924
+    },
+    {
+      "path": "docs/P9_AGENT_0.6.0_20261230/P9_FINAL_ACCEPTANCE.json",
+      "sha256": "1b3cb495404e1036a98973a4a88a031059f6d695c2bc6802a37f05b063e75e2d",
+      "bytes": 4930
+    },
+    {
+      "path": "docs/P9_AGENT_0.6.0_20261230/PLUGIN_TUTORIAL.md",
+      "sha256": "5e434cc54b12e45783ded0e2c717c117940aae9f34c578b980996485115c3201",
+      "bytes": 2563
+    },
+    {
+      "path": "docs/P9_AGENT_0.6.0_20261230/README.md",
+      "sha256": "2b56b2ac51b58ff893e318d8bc921349a6058187516883abbeb34f93523c0abe",
+      "bytes": 2581
+    },
+    {
+      "path": "docs/P9_AGENT_0.6.0_20261230/USER_TUTORIAL.md",
+      "sha256": "8706c88ee9aae5a40f22b94dd8055ab4c58cac05e4f738009e467257239155f4",
+      "bytes": 1327
+    },
+    {
+      "path": "dist_p9/yuejian_eval-0.6.0rc3-py3-none-any.whl",
+      "sha256": "851a90f735baf77b6982c7c24805e255ab1bea60e5a996c2b164293730ed14b6",
+      "bytes": 1144636
+    }
+  ],
+  "wheel": {
+    "path": "dist_p9/yuejian_eval-0.6.0rc3-py3-none-any.whl",
+    "sha256": "851a90f735baf77b6982c7c24805e255ab1bea60e5a996c2b164293730ed14b6",
+    "bytes": 1144636
+  },
+  "notes": [
+    "P9 complete Git history is available on the private archive branch; no public push was performed.",
+    "P8 baseline 9268e6a remains unchanged in the private research archive.",
+    "No credentials, model weights, or restricted data are included in this manifest."
+  ]
+}

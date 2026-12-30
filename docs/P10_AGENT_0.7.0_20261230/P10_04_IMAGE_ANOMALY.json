@@ -1,0 +1,119 @@
+{
+  "schema": "yuejian.p10_04_image_anomaly.v1",
+  "generated_at": "2026-12-30",
+  "dataset": "MVTec AD (real local images + real ground-truth masks)",
+  "cases": {
+    "bottle": {
+      "status": "PASS",
+      "real_images": true,
+      "reference_masks": true,
+      "model": "DTSNet wide_resnet50_2 decoder + APR",
+      "checkpoint": "/data/audio/yehaochuan/dtsnet/experiments/bottle_candidate_200_20261203_131846/bottle/last.pth",
+      "checkpoint_sha256": "a82c515bccebea11999f7a0a271aca596efb87ed0546c5f8c1e90343c69dd89a",
+      "n_images": 83,
+      "n_normal": 20,
+      "n_anomalous": 63,
+      "metrics": {
+        "image_auroc": 0.9992063492063492,
+        "image_ap": 0.999751984126984,
+        "pixel_auroc": 0.9879018226085651,
+        "pixel_ap": 0.8095799521315987,
+        "fpr_at_threshold": 0.05,
+        "miss_rate_at_threshold": 0.0,
+        "pixel_fpr_at_threshold": 0.050000048778822186,
+        "pixel_miss_rate_at_threshold": 0.043291241533121444,
+        "image_threshold_normal_p95": 0.5551795167372778,
+        "pixel_threshold_normal_p95": 0.42788577377796133
+      },
+      "official_reference": {
+        "source": "dtsnet experiments/bottle_candidate_200_20261203_131846/bottle/last_metrics.json",
+        "image_auroc": 0.9992,
+        "pixel_auroc": 0.9879,
+        "official_per_image_pro": 0.9709
+      },
+      "official_crosscheck": {
+        "image_auroc_abs_delta": 6.35e-06,
+        "pixel_auroc_abs_delta": 1.82e-06,
+        "note": "official per-image PRO is not the same metric as image AP/AUROC and is not compared directly except AUROC"
+      },
+      "visuals": [
+        "p10_image/bottle/visuals/000_overlay.png",
+        "p10_image/bottle/visuals/001_overlay.png",
+        "p10_image/bottle/visuals/002_overlay.png",
+        "p10_image/bottle/visuals/003_overlay.png",
+        "p10_image/bottle/visuals/004_overlay.png",
+        "p10_image/bottle/visuals/005_overlay.png",
+        "p10_image/bottle/visuals/006_overlay.png",
+        "p10_image/bottle/visuals/007_overlay.png"
+      ],
+      "training": false,
+      "threshold_policy": "normal-image / normal-pixel 95th percentile from the same real test split; documented, not hidden",
+      "error_analysis": {
+        "image_level": "miss_rate_at_threshold and fpr_at_threshold above; inspect visuals/ for false negatives",
+        "pixel_level": "pixel FPR/miss reported; pixel AP is stricter than AUROC and is shown separately"
+      }
+    },
+    "carpet": {
+      "status": "PASS",
+      "real_images": true,
+      "reference_masks": true,
+      "model": "DTSNet wide_resnet50_2 decoder + APR",
+      "checkpoint": "/data/audio/yehaochuan/dtsnet/experiments/carpet_server_20261201_202337/carpet/last.pth",
+      "checkpoint_sha256": "df8874ba21de2513137bfcd13f57668023bc651d95f7a0bc7717b2034e39da9e",
+      "n_images": 117,
+      "n_normal": 28,
+      "n_anomalous": 89,
+      "metrics": {
+        "image_auroc": 1.0,
+        "image_ap": 1.0,
+        "pixel_auroc": 0.9927156668755114,
+        "pixel_ap": 0.6624831911842424,
+        "fpr_at_threshold": 0.07142857142857142,
+        "miss_rate_at_threshold": 0.0,
+        "pixel_fpr_at_threshold": 0.05000013254583435,
+        "pixel_miss_rate_at_threshold": 0.010921462907626347,
+        "image_threshold_normal_p95": 0.6460871666495891,
+        "pixel_threshold_normal_p95": 0.5124077290296554
+      },
+      "official_reference": {
+        "source": "dtsnet experiments/carpet_server_20261201_202337/carpet/last_metrics.json",
+        "image_auroc": 1.0,
+        "pixel_auroc": 0.9927,
+        "official_per_image_pro": 0.9783
+      },
+      "official_crosscheck": {
+        "image_auroc_abs_delta": 0.0,
+        "pixel_auroc_abs_delta": 1.567e-05,
+        "note": "official per-image PRO is not the same metric as image AP/AUROC and is not compared directly except AUROC"
+      },
+      "visuals": [
+        "p10_image/carpet/visuals/000_overlay.png",
+        "p10_image/carpet/visuals/001_overlay.png",
+        "p10_image/carpet/visuals/002_overlay.png",
+        "p10_image/carpet/visuals/003_overlay.png",
+        "p10_image/carpet/visuals/004_overlay.png",
+        "p10_image/carpet/visuals/005_overlay.png",
+        "p10_image/carpet/visuals/006_overlay.png",
+        "p10_image/carpet/visuals/007_overlay.png"
+      ],
+      "training": false,
+      "threshold_policy": "normal-image / normal-pixel 95th percentile from the same real test split; documented, not hidden",
+      "error_analysis": {
+        "image_level": "miss_rate_at_threshold and fpr_at_threshold above; inspect visuals/ for false negatives",
+        "pixel_level": "pixel FPR/miss reported; pixel AP is stricter than AUROC and is shown separately"
+      }
+    }
+  },
+  "summary": {
+    "categories": [
+      "bottle",
+      "carpet"
+    ],
+    "real_images_used": true,
+    "real_reference_masks_used": true,
+    "training": false,
+    "fabricated_heatmaps": false,
+    "status": "PASS",
+    "honesty": "Metrics and heatmaps come from actual checkpoint inference on real MVTec test images; no synthetic anomaly maps."
+  }
+}

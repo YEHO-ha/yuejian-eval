@@ -1,0 +1,23 @@
+{
+  "schema": "yuejian.p10_image_anomaly.v1",
+  "category": "carpet",
+  "dataset": "/data/audio/yehaochuan/dtsnet/data/MVTec-AD/carpet",
+  "dataset_path": "/data/audio/yehaochuan/dtsnet/data/MVTec-AD",
+  "checkpoint": "/data/audio/yehaochuan/dtsnet/experiments/carpet_server_20261201_202337/carpet/last.pth",
+  "checkpoint_sha256": "df8874ba21de2513137bfcd13f57668023bc651d95f7a0bc7717b2034e39da9e",
+  "n_images": 117,
+  "n_normal": 28,
+  "n_anomalous": 89,
+  "image_auroc": 1.0,
+  "image_ap": 1.0,
+  "pixel_auroc": 0.9927156668755114,
+  "pixel_ap": 0.6624831911842424,
+  "image_threshold_normal_p95": 0.6460871666495891,
+  "pixel_threshold_normal_p95": 0.5124077290296554,
+  "fpr_at_threshold": 0.07142857142857142,
+  "miss_rate_at_threshold": 0.0,
+  "pixel_fpr_at_threshold": 0.05000013254583435,
+  "pixel_miss_rate_at_threshold": 0.010921462907626347,
+  "threshold_policy": "normal-image / normal-pixel 95th percentile from the same real test split; documented, not hidden",
+  "training": false
+}

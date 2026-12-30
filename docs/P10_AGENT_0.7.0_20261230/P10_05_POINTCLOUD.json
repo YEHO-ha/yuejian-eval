@@ -1,0 +1,11 @@
+{
+  "schema": "yuejian.p10_05_pointcloud.v1",
+  "status": "BLOCKED",
+  "reason": "real 3DMatch point-cloud files are not present; only metadata .pkl exists",
+  "expected_data": [
+    "3DMatch .pth point clouds",
+    "3DLoMatch .pth point clouds"
+  ],
+  "plugin_contract": "PASS",
+  "note": "no synthetic point cloud is reported as real generalization"
+}

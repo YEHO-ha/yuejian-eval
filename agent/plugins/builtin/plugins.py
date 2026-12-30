@@ -153,13 +153,52 @@ class AnomalyDetectionMetricPlugin(MetricPlugin):
                 wins += 1.0 if p > n else (0.5 if p == n else 0.0)
         return wins / (len(pos) * len(neg))
 
+    @staticmethod
+    def _ap(scored):
+        pos = [s for s, y in scored if int(y) == 1]
+        neg = [s for s, y in scored if int(y) == 0]
+        if not pos:
+            return None
+        # average precision over descending score order (tie-aware)
+        ordered = sorted(scored, key=lambda x: x[0], reverse=True)
+        tp = fp = 0
+        points = []
+        for score, label in ordered:
+            if int(label) == 1:
+                tp += 1
+            else:
+                fp += 1
+            points.append((tp / float(tp + fp), tp / float(len(pos))))
+        return sum(p for _, p in points) / len(points) if points else None
+
     def compute(self, pairs, task=None):
         scored = []
+        pixel_scored = []
         for item in pairs or []:
-            if isinstance(item, dict) and item.get("score") is not None and item.get("label") is not None:
+            if not isinstance(item, dict):
+                continue
+            if item.get("score") is not None and item.get("label") is not None:
                 scored.append((float(item["score"]), int(item["label"])))
-        return {"image_auroc": self._auroc(scored), "n_scored": len(scored),
-                "note": "AUROC uses image-level scores; pixel-level mask overlap is reported separately when masks exist."}
+            ps = item.get("pixel_scores")
+            pl = item.get("pixel_labels")
+            if isinstance(ps, list) and isinstance(pl, list) and len(ps) == len(pl):
+                pixel_scored.extend((float(s), int(y)) for s, y in zip(ps, pl))
+        threshold = (task or {}).get("threshold")
+        if threshold is None:
+            threshold = (task or {}).get("anomaly_threshold")
+        fpr = miss = None
+        if threshold is not None and scored:
+            positives = [s for s, y in scored if int(y) == 1]
+            negatives = [s for s, y in scored if int(y) == 0]
+            fpr = (sum(1 for s in negatives if s >= float(threshold)) / float(len(negatives))
+                   if negatives else None)
+            miss = (sum(1 for s in positives if s < float(threshold)) / float(len(positives))
+                    if positives else None)
+        return {"image_auroc": self._auroc(scored), "image_ap": self._ap(scored),
+                "pixel_auroc": self._auroc(pixel_scored), "pixel_ap": self._ap(pixel_scored),
+                "fpr_at_threshold": fpr, "miss_rate_at_threshold": miss,
+                "threshold": threshold, "n_scored": len(scored), "n_pixels": len(pixel_scored),
+                "note": "image/pixel metrics use external scores and reference labels; masks are not fabricated."}
 
 
 class PointCloudRegistrationMetricPlugin(MetricPlugin):
@@ -174,13 +213,25 @@ class PointCloudRegistrationMetricPlugin(MetricPlugin):
     def compute(self, pairs, task=None):
         rows = [r for r in pairs or [] if isinstance(r, dict)]
         if not rows:
-            return {"rmse": None, "inlier_ratio": None, "registration_recall": None, "n": 0}
-        rmses = [float(r.get("rmse", 0.0)) for r in rows if r.get("rmse") is not None]
-        inliers = [float(r.get("inlier_ratio", 0.0)) for r in rows if r.get("inlier_ratio") is not None]
+            return {"rmse": None, "inlier_ratio": None, "registration_recall": None,
+                    "feature_matching_recall": None, "rotation_error_deg": None,
+                    "translation_error": None, "n": 0}
+        def mean(key):
+            values = [float(r[key]) for r in rows if r.get(key) is not None]
+            return round(sum(values) / len(values), 6) if values else None
         registered = [bool(r.get("registered")) for r in rows if r.get("registered") is not None]
-        return {"rmse": round(sum(rmses) / len(rmses), 6) if rmses else None,
-                "inlier_ratio": round(sum(inliers) / len(inliers), 6) if inliers else None,
-                "registration_recall": round(sum(1 for x in registered if x) / float(len(registered)), 6) if registered else None,
+        if not registered:
+            eligible = [r for r in rows
+                        if r.get("rotation_error_deg") is not None and r.get("translation_error") is not None]
+            registered = [float(r["rotation_error_deg"]) < 5.0 and float(r["translation_error"]) < 0.3
+                          for r in eligible]
+        return {"rmse": mean("rmse"),
+                "inlier_ratio": mean("inlier_ratio"),
+                "feature_matching_recall": mean("feature_matching_recall"),
+                "rotation_error_deg": mean("rotation_error_deg"),
+                "translation_error": mean("translation_error"),
+                "registration_recall": (round(sum(1 for x in registered if x) / float(len(registered)), 6)
+                                         if registered else None),
                 "n": len(rows)}
 
 
