@@ -181,8 +181,8 @@
   "p10_source_branch": "feature/evaluation-agent-0.7.0",
   "p10_code_commit": "a144e54b5457ec7cd9391262d1647d29c500418b",
   "p10_remote_branch": "agent/evaluation-agent-0.7.0",
-  "p10_remote_head": "a144e54b5457ec7cd9391262d1647d29c500418b",
-  "p10_remote_readback_ls_remote": "a144e54b5457ec7cd9391262d1647d29c500418b\trefs/heads/agent/evaluation-agent-0.7.0",
+  "p10_remote_head": "27d8a445101ad16402f549003afdcdbc23884ca3",
+  "p10_remote_readback_ls_remote": "27d8a445101ad16402f549003afdcdbc23884ca3\trefs/heads/agent/evaluation-agent-0.7.0",
   "p10_wheel": {
     "path": "dist_p10/yuejian_eval-0.7.0rc1-py3-none-any.whl",
     "sha256": "51a428fc477669f0bc6a750b747db5d3617d0a97ef508b0adcfde03cb84d3e80",
@@ -251,8 +251,8 @@
     },
     {
       "path": "docs/P10_AGENT_0.7.0_20261230/P10_FINAL_ACCEPTANCE.json",
-      "sha256": "0a97e835142625621e5bb44269b3adee2d884147ef16fd95853a431fc2979314",
-      "bytes": 1320
+      "sha256": "5649cc86bcae53a15683e5b929efcf7d687df5751aeb664cdd0cd0b3bdaa962c",
+      "bytes": 1415
     },
     {
       "path": "docs/P10_AGENT_0.7.0_20261230/p10_image/bottle/000_anomaly_map.npy",
