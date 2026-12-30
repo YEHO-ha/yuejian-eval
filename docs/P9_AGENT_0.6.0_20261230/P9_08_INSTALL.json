@@ -23,5 +23,27 @@
   "human_trial": "BLOCKED",
   "human_trial_reason": "no real participants available in this session",
   "source_branch": "feature/evaluation-agent-0.6.0",
-  "source_commit": "e269700cdeebfa448b2b5db4eb84e3955b7a63b4"
+  "source_commit": "e269700cdeebfa448b2b5db4eb84e3955b7a63b4",
+  "verify_install": {
+    "command": "verify_install.py --wheel ... --require-sha256 ...",
+    "ok": true,
+    "checks": [
+      "build",
+      "install",
+      "import_from_site",
+      "demo",
+      "studio_e2e",
+      "check_examples",
+      "external_cli",
+      "backend_cli",
+      "preflight_cli",
+      "repro_audit_cli",
+      "shortcut_auto_cli",
+      "error_decomp_cli",
+      "ab_seeds_cli",
+      "per_class_diag_cli",
+      "g1_eval_cli",
+      "api_backend_dryrun"
+    ]
+  }
 }
