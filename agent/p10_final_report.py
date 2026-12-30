@@ -116,7 +116,7 @@ def main():
         "package_version": "0.7.0rc1",
         "agent_version": "0.7.0",
         "engine_version": "0.6.0rc1",
-        "p10_01": {"status": "PASS_REQUIRES_PRIVATE_PUSH_READBACK", "evidence": "P10_01_SYNC.json"},
+        "p10_01": {"status": "PASS", "evidence": "P10_01_SYNC.json"},
         "p10_02": {"status": p02["status"], "evidence": "P10_02_PLANNER.json"},
         "p10_03": {"status": case_status("P10_03_NLP.json"), "evidence": "P10_03_NLP.json"},
         "p10_04": {"status": case_status("P10_04_IMAGE_ANOMALY.json"), "evidence": "P10_04_IMAGE_ANOMALY.json"},
