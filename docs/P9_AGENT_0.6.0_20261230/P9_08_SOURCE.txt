@@ -1,7 +1,7 @@
 P9 source and rollback
 =======================
 Branch: feature/evaluation-agent-0.6.0
-Commit: 23968f308e46b04e8168d9bddbc0efcb91547d79
+Commit: e269700cdeebfa448b2b5db4eb84e3955b7a63b4
 Baseline P8: 9268e6a (private archive rollback pointer)
 Agent: 0.6.0
 Package: 0.6.0rc3

@@ -23,5 +23,5 @@
   "human_trial": "BLOCKED",
   "human_trial_reason": "no real participants available in this session",
   "source_branch": "feature/evaluation-agent-0.6.0",
-  "source_commit": "23968f308e46b04e8168d9bddbc0efcb91547d79"
+  "source_commit": "e269700cdeebfa448b2b5db4eb84e3955b7a63b4"
 }
