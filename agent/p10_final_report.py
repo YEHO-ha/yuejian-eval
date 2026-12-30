@@ -91,6 +91,7 @@ def main():
 
     p02_files = {
         "rule": _read(DOC / "P10_02_HOLDOUT_RULE.json", {}),
+        "qwen35_4b": _read(DOC / "P10_02_HOLDOUT_QWEN4B.json", {}),
         "qwen3_8b": _read(DOC / "P10_02_HOLDOUT_QWEN8B.json", {}),
         "auto": _read(DOC / "P10_02_HOLDOUT_AUTO.json", {}),
     }
@@ -99,14 +100,14 @@ def main():
            "holdout": "agent/benchmarks/P10_CHALLENGE_40.json",
            "holdout_sha256": "8c91ef033756a24d155de7d4e574133ef599bcbc98a144cd6ba258e465cf51ec",
            "rule": {k: p02_files["rule"].get(k) for k in ("plan_correct_full_rate", "simple_rate", "complex_rate", "planner_paths", "llm_calls")},
+           "qwen35_4b": {k: p02_files["qwen35_4b"].get(k) for k in ("n_tasks", "plan_correct_full_rate", "simple_rate", "complex_rate", "planner_paths", "llm_calls", "shards")},
            "qwen3_8b": {k: p02_files["qwen3_8b"].get(k) for k in ("plan_correct_full_rate", "simple_rate", "complex_rate", "planner_paths", "llm_calls")},
            "auto": {k: p02_files["auto"].get(k) for k in ("plan_correct_full_rate", "simple_rate", "complex_rate", "planner_paths", "llm_calls")},
-           "qwen35_4b": {"status": "BLOCKED", "reason": "local 4B OpenAI-compatible endpoint at 127.0.0.1:18080 timed out (30s) repeatedly; no fabricated score"},
            "qwen35_4b_p9_reference": {"n_tasks": p9_4b.get("n_tasks"), "plan_correct_full_rate": p9_4b.get("plan_correct_full_rate"),
-                                      "note": "P9 30-task set, not the P10 40-task holdout; reported only as prior real-model reference."},
+                                      "note": "P9 30-task set; the P10 40-task exact Qwen3.5-4B result above is the primary result."},
            "notes": ["The 40-task frozen holdout is plan-only; no LLM is called on simple tasks by the rule planner.",
-                     "Qwen3-8B is a real local non-YueJian model used where the 4B endpoint was unavailable."],
-           "status": "PASS" if p02_files["rule"].get("plan_correct_full_rate") == 1.0 and p02_files["qwen3_8b"].get("n_tasks") == 40 and p02_files["auto"].get("n_tasks") == 40 else "PARTIAL"}
+                     "The exact Qwen3.5-4B result was produced by four independent resident 4-bit local servers (one per shard), then merged row-for-row; the product runner and holdout were not altered."],
+           "status": "PASS" if p02_files["rule"].get("plan_correct_full_rate") == 1.0 and p02_files["qwen35_4b"].get("n_tasks") == 40 and p02_files["auto"].get("n_tasks") == 40 else "PARTIAL"}
     (DOC / "P10_02_PLANNER.json").write_text(json.dumps(p02, ensure_ascii=False, indent=2) + "\n",
                                               encoding="utf-8", newline="\n")
 
@@ -123,8 +124,7 @@ def main():
         "p10_05": {"status": "BLOCKED", "reason": "real 3DMatch point-cloud files unavailable; metric contract tested only", "evidence": "P10_05_POINTCLOUD.json"},
         "p10_06": {"status": case_status("P10_06_UX.json"), "evidence": "P10_06_UX.json"},
         "p10_07": {"status": p07["status"], "human_trial": "BLOCKED", "evidence": "P10_07_INSTALL.json"},
-        "blocked": ["P10-02 exact Qwen3.5-4B 40-task endpoint (timeout; Qwen3-8B/Rule/Auto measured instead)",
-                    "P10-05 real 3DMatch data", "P10-07 human trial (no real participants)"],
+        "blocked": ["P10-05 real 3DMatch data", "P10-07 human trial (no real participants)"],
         "honesty": ["No synthetic data is presented as real generalization.",
                     "No fabricated heatmaps or metrics.",
                     "No public push of internal history.",

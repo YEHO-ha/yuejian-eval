@@ -35,7 +35,6 @@
     "evidence": "P10_07_INSTALL.json"
   },
   "blocked": [
-    "P10-02 exact Qwen3.5-4B 40-task endpoint (timeout; Qwen3-8B/Rule/Auto measured instead)",
     "P10-05 real 3DMatch data",
     "P10-07 human trial (no real participants)"
   ],

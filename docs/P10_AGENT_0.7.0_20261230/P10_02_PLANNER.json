@@ -11,6 +11,18 @@
     },
     "llm_calls": 0
   },
+  "qwen35_4b": {
+    "n_tasks": 40,
+    "plan_correct_full_rate": 0.95,
+    "simple_rate": 0.9,
+    "complex_rate": 1.0,
+    "planner_paths": {
+      "unknown": 2,
+      "llm": 38
+    },
+    "llm_calls": 38,
+    "shards": 4
+  },
   "qwen3_8b": {
     "plan_correct_full_rate": 0.25,
     "simple_rate": 0.5,
@@ -32,18 +44,14 @@
     },
     "llm_calls": 3
   },
-  "qwen35_4b": {
-    "status": "BLOCKED",
-    "reason": "local 4B OpenAI-compatible endpoint at 127.0.0.1:18080 timed out (30s) repeatedly; no fabricated score"
-  },
   "qwen35_4b_p9_reference": {
     "n_tasks": 30,
     "plan_correct_full_rate": 0.9667,
-    "note": "P9 30-task set, not the P10 40-task holdout; reported only as prior real-model reference."
+    "note": "P9 30-task set; the P10 40-task exact Qwen3.5-4B result above is the primary result."
   },
   "notes": [
     "The 40-task frozen holdout is plan-only; no LLM is called on simple tasks by the rule planner.",
-    "Qwen3-8B is a real local non-YueJian model used where the 4B endpoint was unavailable."
+    "The exact Qwen3.5-4B result was produced by four independent resident 4-bit local servers (one per shard), then merged row-for-row; the product runner and holdout were not altered."
   ],
   "status": "PASS"
 }

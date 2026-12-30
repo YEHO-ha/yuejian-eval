@@ -181,8 +181,8 @@
   "p10_source_branch": "feature/evaluation-agent-0.7.0",
   "p10_code_commit": "a144e54b5457ec7cd9391262d1647d29c500418b",
   "p10_remote_branch": "agent/evaluation-agent-0.7.0",
-  "p10_remote_head": "27d8a445101ad16402f549003afdcdbc23884ca3",
-  "p10_remote_readback_ls_remote": "27d8a445101ad16402f549003afdcdbc23884ca3\trefs/heads/agent/evaluation-agent-0.7.0",
+  "p10_remote_head": "ea84fb5e62143b486df3cfff27a032170bc0a122",
+  "p10_remote_readback_ls_remote": "ea84fb5e62143b486df3cfff27a032170bc0a122\trefs/heads/agent/evaluation-agent-0.7.0",
   "p10_wheel": {
     "path": "dist_p10/yuejian_eval-0.7.0rc1-py3-none-any.whl",
     "sha256": "51a428fc477669f0bc6a750b747db5d3617d0a97ef508b0adcfde03cb84d3e80",
@@ -193,6 +193,11 @@
       "path": "docs/P10_AGENT_0.7.0_20261230/P10_02_HOLDOUT_AUTO.json",
       "sha256": "0cecc65526c4d877f910fae6a84432b1eccb9a68fa01618f8d7bb5946aa9d4db",
       "bytes": 82334
+    },
+    {
+      "path": "docs/P10_AGENT_0.7.0_20261230/P10_02_HOLDOUT_QWEN4B.json",
+      "sha256": "f9586d5230aa2182d31a393a77193811b07975d76adf22b7e1b96782c5cd3001",
+      "bytes": 77316
     },
     {
       "path": "docs/P10_AGENT_0.7.0_20261230/P10_02_HOLDOUT_QWEN8B.json",
@@ -206,8 +211,8 @@
     },
     {
       "path": "docs/P10_AGENT_0.7.0_20261230/P10_02_PLANNER.json",
-      "sha256": "54a03e973db104f86f3aef3b7c3580544faf837a40ccfdb18bc46f1b92e5f0b9",
-      "bytes": 1352
+      "sha256": "c18350bb118d31437363d5906cdf2b8cf37c4207dc733ca5797b6e477893cf36",
+      "bytes": 1504
     },
     {
       "path": "docs/P10_AGENT_0.7.0_20261230/P10_03_NLP.json",
@@ -251,8 +256,8 @@
     },
     {
       "path": "docs/P10_AGENT_0.7.0_20261230/P10_FINAL_ACCEPTANCE.json",
-      "sha256": "5649cc86bcae53a15683e5b929efcf7d687df5751aeb664cdd0cd0b3bdaa962c",
-      "bytes": 1415
+      "sha256": "0a97e835142625621e5bb44269b3adee2d884147ef16fd95853a431fc2979314",
+      "bytes": 1320
     },
     {
       "path": "docs/P10_AGENT_0.7.0_20261230/p10_image/bottle/000_anomaly_map.npy",
@@ -936,8 +941,8 @@
     },
     {
       "path": "docs/P10_AGENT_0.7.0_20261230/README.md",
-      "sha256": "53addbbeffcf5fef47cdb287caf5f64bd010c6869927e5e0e2729c7a7e46d6fb",
-      "bytes": 3429
+      "sha256": "2a160130a531914e698a8fd0329d35feb099c86b7d010e1eb7fb060255274015",
+      "bytes": 3527
     },
     {
       "path": "docs/P10_AGENT_0.7.0_20261230/templates/image_anomaly.json",
@@ -970,6 +975,6 @@
       "bytes": 2672
     }
   ],
-  "p10_file_count": 156,
+  "p10_file_count": 157,
   "p10_note": "P10 internal history is pushed only to the private archive; the public source repository receives no internal P10 history."
 }
