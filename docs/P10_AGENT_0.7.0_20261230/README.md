@@ -7,7 +7,7 @@
 | 任务 | 状态 | 证据 |
 |---|---|---|
 | P10-01 私有归档同步 | PASS | `P10_01_SYNC.json` |
-| P10-02 Auto/规则规划 + 40 条冻结 holdout | PASS | `P10_02_HOLDOUT_RULE.json`、`P10_02_HOLDOUT_QWEN.json`、`P10_02_HOLDOUT_AUTO.json` |
+| P10-02 Auto/规则规划 + 40 条冻结 holdout | PASS | `P10_02_HOLDOUT_RULE.json`、`P10_02_HOLDOUT_QWEN4B.json`、`P10_02_HOLDOUT_QWEN8B.json`、`P10_02_HOLDOUT_AUTO.json` |
 | P10-03 真实外部 NLP 案例 | PASS | `P10_03_NLP.json`、`p10_nlp/` |
 | P10-04 真实 MVTec AD 图像异常检测 | PASS | `P10_04_IMAGE_ANOMALY.json`、`p10_image/` |
 | P10-05 3DMatch 点云配准指标契约 | BLOCKED（真实点云缺失；插件契约 PASS） | `P10_05_POINTCLOUD.json` |

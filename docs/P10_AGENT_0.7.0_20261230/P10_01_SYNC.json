@@ -181,8 +181,8 @@
   "p10_source_branch": "feature/evaluation-agent-0.7.0",
   "p10_code_commit": "a144e54b5457ec7cd9391262d1647d29c500418b",
   "p10_remote_branch": "agent/evaluation-agent-0.7.0",
-  "p10_remote_head": "1fc5aae10cdb0f0415d0d058d209df998702e99c",
-  "p10_remote_readback_ls_remote": "1fc5aae10cdb0f0415d0d058d209df998702e99c\trefs/heads/agent/evaluation-agent-0.7.0",
+  "p10_remote_head": "5906959751d2f04a41fd23de9147899a8a3e14aa",
+  "p10_remote_readback_ls_remote": "5906959751d2f04a41fd23de9147899a8a3e14aa\trefs/heads/agent/evaluation-agent-0.7.0",
   "p10_wheel": {
     "path": "dist_p10/yuejian_eval-0.7.0rc1-py3-none-any.whl",
     "sha256": "51a428fc477669f0bc6a750b747db5d3617d0a97ef508b0adcfde03cb84d3e80",
@@ -946,8 +946,8 @@
     },
     {
       "path": "docs/P10_AGENT_0.7.0_20261230/README.md",
-      "sha256": "2a160130a531914e698a8fd0329d35feb099c86b7d010e1eb7fb060255274015",
-      "bytes": 3527
+      "sha256": "ce8a38e1bffff8705fdcf5ab0198e8620b5ca513eaf4aef525834ee8ae8e9e69",
+      "bytes": 3560
     },
     {
       "path": "docs/P10_AGENT_0.7.0_20261230/templates/image_anomaly.json",
