@@ -1,0 +1,17 @@
+{
+  "dataset": "/data/audio/yehaochuan/v84work/d40k_v4_train.jsonl",
+  "n_rows": 40000,
+  "elapsed_seconds": 7.989,
+  "rows_per_second": 5006.64,
+  "max_rss_mb": 424.7,
+  "schema": "yuejian.data_diagnostics.v1",
+  "diagnostics_version": "2.0",
+  "review_queue_n": 200,
+  "near_duplicate_meta": {
+    "sampled_rows": 13334,
+    "skipped_rows": 26666,
+    "compared_pairs": 133,
+    "capped": false
+  },
+  "duplicate_id_count": 0
+}

@@ -9,7 +9,7 @@ flow when available; otherwise open a minimal issue asking for a private channel
 
 ## Supported version
 
-The `1.0.0b1` Beta is a pre-release. Security fixes apply to the current private
+The `1.0.0b2` Beta is a pre-release. Security fixes apply to the current private
 line only; older `0.x` wheels are retained for reproduction, not supported as
 production services.
 

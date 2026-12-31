@@ -218,3 +218,6 @@ async function connectDataset(){const r=await api('/api/agent/datasets/import',{
 async function connectModel(){const r=await api('/api/agent/models/connect',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({alias:$('#mAlias').value,path:$('#mPath').value,task:$('#mTask').value})});alert(r.ok?'已登记模型':(r.error||'失败'));if(r.ok)loadModels();}
 boot();
 </script></body></html>'''
+
+from .studio_p14_ui import inject as _p14_inject
+STUDIO_HTML = _p14_inject(STUDIO_HTML)

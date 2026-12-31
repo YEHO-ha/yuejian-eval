@@ -1,6 +1,6 @@
 {
   "schema": "yuejian.feature_catalog.v1",
-  "version": "1.0.0b1",
+  "version": "1.0.0b2",
   "generated_from": [
     "agent/*.py",
     "tools/*.py"
@@ -39,6 +39,24 @@
     {
       "path": "agent/binary_projection.py",
       "name": "binary_projection",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/claim_extract.py",
+      "name": "claim_extract",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/claim_verify.py",
+      "name": "claim_verify",
       "category": "foundation",
       "status": "stable",
       "preserved": true,
@@ -397,6 +415,15 @@
       "notes": "existing module preserved; do not delete or rename without a compatibility shim"
     },
     {
+      "path": "agent/p14_workspace.py",
+      "name": "p14_workspace",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
       "path": "agent/p9_diagnostics.py",
       "name": "p9_diagnostics",
       "category": "experimental",
@@ -478,6 +505,15 @@
       "notes": "existing module preserved; do not delete or rename without a compatibility shim"
     },
     {
+      "path": "agent/qualifier.py",
+      "name": "qualifier",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
       "path": "agent/reliability_eval.py",
       "name": "reliability_eval",
       "category": "core",
@@ -523,6 +559,15 @@
       "notes": "existing module preserved; do not delete or rename without a compatibility shim"
     },
     {
+      "path": "agent/review_store.py",
+      "name": "review_store",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
       "path": "agent/safety.py",
       "name": "safety",
       "category": "foundation",
@@ -538,6 +583,15 @@
       "status": "stable",
       "preserved": true,
       "ui_exposed": true,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/studio_p14_ui.py",
+      "name": "studio_p14_ui",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
       "notes": "existing module preserved; do not delete or rename without a compatibility shim"
     },
     {
@@ -637,6 +691,15 @@
       "status": "stable",
       "preserved": true,
       "ui_exposed": true,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/workbench_service.py",
+      "name": "workbench_service",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
       "notes": "existing module preserved; do not delete or rename without a compatibility shim"
     },
     {

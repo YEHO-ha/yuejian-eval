@@ -1,0 +1,20 @@
+{
+  "version_id": "20261231-185152-3dbdeed1",
+  "manifest": {
+    "schema": "yuejian.data_version.v1",
+    "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\docs\\P14_PRODUCT_1.0.0b2\\demo_workspace\\imports\\20261231-185152-demo_source.jsonl",
+    "file_sha256": "3dbdeed18c6b4a3a79626d2ee6b542759e760f2672259d632d4dc4d4ad806dfc",
+    "rows_sha256": "2f584e2fdd4362698653c4aa4dae1faca5f994e4d99600cf21093d6d81de71ee",
+    "schema_sha256": "c2b23eea764eb1424dbff187e33be5e91a56fe66d9ed2b2b0a278e5b43e19262",
+    "n_rows": 12,
+    "label_counts": {
+      "supports": 7,
+      "refutes": 5
+    },
+    "parent": null,
+    "created_at": "2026-12-31T18:51:52",
+    "tool_version": "1.0.0b2",
+    "note": "",
+    "read_only_source": true
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "yuejian.p14_operation_log.v1",
+  "date": "2026-12-31",
+  "status": "COMPLETED_FOR_PRIVATE_BETA_CANDIDATE",
+  "operations": [
+    {
+      "step": "P14 backend modules",
+      "command": "implement p14_workspace.py, workbench_service.py, review_store.py, claim_extract.py, qualifier.py, claim_verify.py, data_diagnostics/data_versions/model_diagnostics rewrites, reliability_eval layer split",
+      "result": "modules import and compile"
+    },
+    {
+      "step": "P14 tests",
+      "command": "python -m unittest test_p14_workbench test_p14_data_governance test_p14_reliability test_p14_security test_p14_ui_api",
+      "result": "18 tests OK"
+    },
+    {
+      "step": "full regression",
+      "command": "python -m unittest discover -s . -p 'test_*.py'",
+      "result": "1409 tests OK (skipped=1)"
+    },
+    {
+      "step": "version bump",
+      "command": "pyproject/agent/README/MODEL_CARD/SECURITY/data_versions/feature_catalog -> 1.0.0b2",
+      "result": "version tests pass; feature catalog 197 modules, audit.ok=true"
+    },
+    {
+      "step": "wheel build",
+      "command": "python -m pip wheel . --no-deps --no-build-isolation -w dist_p14",
+      "result": "yuejian_eval-1.0.0b2-py3-none-any.whl, 1,265,680 B, SHA256 b8cc75e7f0742a0f9bbd5ffce850115050244358922e35249e5a061e35d510b4"
+    },
+    {
+      "step": "Windows clean venv install",
+      "command": "python -m venv _tmp/p14_venv; pip install --no-index --no-deps dist_p14/...whl; python -c 'import agent'",
+      "result": "version 1.0.0b2; real 12-row data diagnostics OK"
+    },
+    {
+      "step": "real Chrome acceptance",
+      "command": "python scripts/p14_acceptance.py --base-url http://127.0.0.1:8899 ...",
+      "result": "status COMPLETED; 8 steps; 7 real screenshots"
+    },
+    {
+      "step": "Windows HTTP/API check",
+      "command": "python scripts/p14_http_check.py --out docs/P14_PRODUCT_1.0.0b2/http_check_windows.json",
+      "result": "COMPLETED: bootstrap, dataset_import, prediction_import, workbench_run, model_diagnostics, data_diagnostics, review_queue, claim_check"
+    },
+    {
+      "step": "Linux wheel install + HTTP/API check",
+      "command": "pip install --target /tmp/yj_p14wheel yuejian_eval-1.0.0b2...whl; PYTHONPATH=/tmp/yj_p14wheel python3 scripts/p14_http_check.py",
+      "result": "COMPLETED on Linux Python 3.10.12; see http_check_linux.json"
+    },
+    {
+      "step": "40k data diagnostics performance",
+      "command": "python3 perf_remote.py on /data/audio/yehaochuan/v84work/d40k_v4_train.jsonl",
+      "result": "40000 rows in 7.989 s; 5006.64 rows/s; peak RSS 424.7 MB; see performance_40k.json"
+    },
+    {
+      "step": "public release",
+      "command": "no public push",
+      "result": "PUBLIC_RELEASE_PENDING_USER_CONFIRMATION; human trial BLOCKED_NO_REAL_PARTICIPANT"
+    }
+  ]
+}

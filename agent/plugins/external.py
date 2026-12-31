@@ -62,6 +62,18 @@ def _inside(path, roots):
     return False
 
 
+def _worker_env(root, allow_network):
+    """Whitelist the child environment; never inherit credentials or proxies."""
+    allowed = ("PATH", "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "TMPDIR", "COMSPEC",
+               "PATHEXT", "NUMBER_OF_PROCESSORS", "PROCESSOR_ARCHITECTURE",
+               "LANG", "LC_ALL", "HOME", "USERPROFILE")
+    env = {k: os.environ[k] for k in allowed if k in os.environ}
+    env["PYTHONIOENCODING"] = "utf-8"
+    env["PYTHONPATH"] = root + (os.pathsep + os.environ["PYTHONPATH"] if os.environ.get("PYTHONPATH") else "")
+    env["YJ_PLUGIN_ALLOW_NETWORK"] = "1" if allow_network else "0"
+    return env
+
+
 def _run_worker(module_path, class_name, manifest_path, method, args,
                 timeout_seconds=10, memory_mb=512, allow_network=False):
     root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -76,10 +88,7 @@ def _run_worker(module_path, class_name, manifest_path, method, args,
     try:
         with open(request_path, "w", encoding="utf-8") as fh:
             json.dump(request, fh, ensure_ascii=False)
-        env = dict(os.environ)
-        env["PYTHONIOENCODING"] = "utf-8"
-        env["PYTHONPATH"] = root + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
-        env["YJ_PLUGIN_ALLOW_NETWORK"] = "1" if allow_network else "0"
+        env = _worker_env(root, allow_network)
         proc = subprocess.run(
             [sys.executable, "-m", "agent.plugins.worker", request_path],
             cwd=root, env=env, capture_output=True, text=True,

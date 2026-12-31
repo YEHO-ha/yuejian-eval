@@ -1,0 +1,12 @@
+{"id": "1", "claim": "某市2023年地区生产总值同比增长6.8%。", "evidence": "统计公报显示，某市2023年地区生产总值同比增长6.8%。", "gold": "supports", "source": "demo"}
+{"id": "1", "claim": "某市2023年地区生产总值同比增长6.8%。", "evidence": "统计公报显示，某市2023年地区生产总值同比增长6.8%。", "gold": "supports", "source": "demo"}
+{"id": "2", "claim": "某公司2024年一季度营收增长12%。", "evidence": "", "gold": "refutes", "source": "demo"}
+{"id": "3", "claim": "同一段声明用于标签冲突检查。", "evidence": "同一段证据文本，长度足够用于近似重复检测。", "gold": "supports", "source": "demo"}
+{"id": "4", "claim": "同一段声明用于标签冲突检查。", "evidence": "同一段证据文本，长度足够用于近似重复检测。", "gold": "refutes", "source": "demo"}
+{"id": "5", "claim": "某研究院2022年发布报告称样本量约为1200人。", "evidence": "研究院2022年报告显示样本量约为1200人。", "gold": "supports", "source": "demo"}
+{"id": "6", "claim": "某研究院2022年发布报告称样本量约为1200人。", "evidence": "研究院2022年报告显示样本量约为1500人。", "gold": "refutes", "source": "demo"}
+{"id": "7", "claim": "该产品在全部地区均已上线。", "evidence": "该产品目前仅在部分地区上线。", "gold": "refutes", "source": "demo"}
+{"id": "8", "claim": "该项目于2021年启动。", "evidence": "该项目于2021年正式启动。", "gold": "supports", "source": "demo"}
+{"id": "9", "claim": "除特殊地区外，该政策适用于全省。", "evidence": "该政策适用于全省，特殊地区另行规定。", "gold": "supports", "source": "demo"}
+{"id": "10", "claim": "该指标同比下降3.2个百分点。", "evidence": "该指标同比下降3.2个百分点。", "gold": "supports", "source": "demo"}
+{"id": "11", "claim": "会议于3月15日举行。", "evidence": "会议于3月16日举行。", "gold": "refutes", "source": "demo"}

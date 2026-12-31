@@ -63,7 +63,7 @@ class PyprojectTest(unittest.TestCase):
             self.assertIn('__version__ = "0.6.0rc1"', text, name)
         self.assertEqual(self.data["project"]["version"] if self.data is not None else
                          re.search(r'(?m)^version = "([^"]+)"', self.text).group(1),
-                         "1.0.0b1")
+                         "1.0.0b2")
 
     def test_ml_dependencies_are_optional(self):
         if self.data is not None:

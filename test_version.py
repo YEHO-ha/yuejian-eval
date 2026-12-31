@@ -24,8 +24,8 @@ class VersionExportTest(unittest.TestCase):
 
     def test_package_and_agent_versions_match_docs(self):
         import agent
-        self.assertEqual(_pyproject_version(), "1.0.0b1")
-        self.assertEqual(agent.__version__, "1.0.0b1")
+        self.assertEqual(_pyproject_version(), "1.0.0b2")
+        self.assertEqual(agent.__version__, "1.0.0b2")
 
     def test_version_is_semver(self):
         import yuejian_eval

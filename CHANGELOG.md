@@ -1,3 +1,12 @@
+## 1.0.0b2 - 2026-12-31 (Beta 2 / P14 workbench depth)
+
+- P14-01: user workspace for direct dataset/model/prediction import into an isolated local directory; source files remain read-only.
+- P14-02: data governance 2.0 with role-aware field mapping, duplicate/near-duplicate/missing/label-conflict/split-provenance checks, row IDs on every finding, append-only review ledger and version diff.
+- P14-03: model diagnostics 2.0 with comparability protocol, paired-only-when-comparable, slice error rates, high-confidence errors and per-sample drill-down.
+- P14-04: claim-level reliability separates answer-level classification from claim extraction, qualifier understanding, evidence comparison, three-state verdicts and character-level doubt spans. Heuristic layers are labelled experimental; missing layers are NOT_PROVIDED.
+- P14-05: P14 API endpoints and Studio workbench panels; external plugin child environment is now an allow-list, not the full parent environment.
+- P14-06: candidate wheel `dist_p14/yuejian_eval-1.0.0b2-py3-none-any.whl`; `dist_p13` b1 wheel and SHA256 preserved. Full public release remains blocked pending explicit user confirmation.
+
 ## 1.0.0b1 - 2026-12-31 (Beta candidate)
 
 - P12-01: audited metric protocols and denominators; 506-pair FMR full 0.3083004 vs valid 0.42048518; official 3DMatch RR 1/506 with covariance-based RMSE; P11 evidence preserved.

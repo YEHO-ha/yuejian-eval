@@ -1,0 +1,11 @@
+{
+  "models": {},
+  "datasets": {},
+  "allowed_roots": [
+    "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\docs\\P14_PRODUCT_1.0.0b2\\demo_workspace"
+  ],
+  "data_roots": [
+    "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\docs\\P14_PRODUCT_1.0.0b2\\demo_workspace"
+  ],
+  "runs_root": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\docs\\P14_PRODUCT_1.0.0b2\\demo_workspace\\legacy_runs"
+}

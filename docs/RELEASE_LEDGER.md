@@ -738,6 +738,21 @@
 | 真实模型 | RAGTruth 50 条：lettuce-large 0.92 vs mDeBERTa 0.68；配对 n=50 Δ=-24.0pp，McNemar p=.007538 |
 | 数据诊断 | 50 行；2 个近似重复组；10 条复核队列导出；源文件字节未改动 |
 | 可靠性 | 声明级 acc .92；字符级 char F1 .64265；缺层 NOT_PROVIDED |
-| 候选 wheel | `dist_p13/yuejian_eval-1.0.0b1-py3-none-any.whl` 1,234,242 B SHA256 `84f5652c…9372` |
+| 候选 wheel | `dist_p13/yuejian_eval-1.0.0b1-py3-none-any.whl` 1,233,739 B SHA256 `8f56e40c…a930` |
 | 验证 | Windows venv + Linux --target 安装并真实跑通数据/模型/可靠性路径 |
 | 边界 | 人工试用 BLOCKED_NO_REAL_PARTICIPANT；仅私有仓，不公开推送 |
+
+## 1.0.0b2 — 2026-12-31（P14 工作台深度：导入执行 / 交互复核 / 声明级核验）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 1.0.0b2（冻结引擎 0.6.0rc1） |
+| 单元测试 | **1409 passed**（skipped=1；新增 P14 测试 18 个） |
+| 功能台账 | 197 个 agent/tools 模块：core 33 / professional 49 / foundation 52 / experimental 63，audit.ok=true |
+| 工作台 | 用户工作区直接导入数据集/预测/模型；数据治理 row_ids + 复核账本；模型诊断 comparability + 逐样本；claim 级三层分离 |
+| 真实 Chrome | 7 张截图、acceptance.json，8 步 COMPLETED；真实文件上传与真实后端执行 |
+| 数据治理 40k | 40000 行 / 7.989s / 5006.64 rows/s / 424.7MB；有界近重复抽样如实记录 |
+| Windows/Linux | wheel 安装后 HTTP/API 8 步全部 COMPLETED |
+| 候选 wheel | `dist_p14/yuejian_eval-1.0.0b2-py3-none-any.whl` 1,265,680 B SHA256 `b8cc75e7…10b4` |
+| 回滚 | P13 b1 wheel 与 SHA256 保留；冻结引擎字节未改 |
+| 边界 | 人工试用 BLOCKED_NO_REAL_PARTICIPANT；claim 启发式标 EXPERIMENTAL_HEURISTIC；公开待用户确认 |

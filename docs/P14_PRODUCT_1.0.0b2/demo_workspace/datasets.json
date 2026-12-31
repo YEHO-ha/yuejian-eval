@@ -1,0 +1,26 @@
+{
+  "demo": {
+    "alias": "demo",
+    "path": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\docs\\P14_PRODUCT_1.0.0b2\\demo_workspace\\imports\\20261231-185152-demo_source.jsonl",
+    "source_path": null,
+    "sha256": "3dbdeed18c6b4a3a79626d2ee6b542759e760f2672259d632d4dc4d4ad806dfc",
+    "n_rows": 12,
+    "fields": [
+      "claim",
+      "evidence",
+      "gold",
+      "id",
+      "source"
+    ],
+    "roles": {
+      "id": "id",
+      "claim": "claim",
+      "evidence": "evidence",
+      "label": "gold",
+      "source": "source"
+    },
+    "created_at": "2026-12-31T18:51:52",
+    "read_only_source": true,
+    "note": ""
+  }
+}

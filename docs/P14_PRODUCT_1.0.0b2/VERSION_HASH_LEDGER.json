@@ -1,0 +1,24 @@
+{
+  "schema": "yuejian.version_hash_ledger.v1",
+  "package": "yuejian-eval",
+  "entries": [
+    {
+      "label": "P13 b1 baseline (preserved)",
+      "version": "1.0.0b1",
+      "wheel": "dist_p13/yuejian_eval-1.0.0b1-py3-none-any.whl",
+      "size_bytes": 1233739,
+      "sha256": "8f56e40c32191405f2ebe09ac92e8ca47920b4c9355459b911f9a33ae75ea930",
+      "status": "preserved_rollback"
+    },
+    {
+      "label": "P14 b2 candidate",
+      "version": "1.0.0b2",
+      "wheel": "dist_p14/yuejian_eval-1.0.0b2-py3-none-any.whl",
+      "size_bytes": 1265660,
+      "sha256": "b8cc75e7f0742a0f9bbd5ffce850115050244358922e35249e5a061e35d510b4",
+      "status": "private_beta_candidate"
+    }
+  ],
+  "frozen_engine": "0.6.0rc1",
+  "public_release": "PUBLIC_RELEASE_PENDING_USER_CONFIRMATION"
+}

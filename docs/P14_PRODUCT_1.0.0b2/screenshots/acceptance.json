@@ -1,0 +1,49 @@
+{
+  "schema": "yuejian.p14_acceptance_trace.v1",
+  "base_url": "http://127.0.0.1:8899",
+  "screenshots": [
+    "docs\\P14_PRODUCT_1.0.0b2\\screenshots\\01_home.png",
+    "docs\\P14_PRODUCT_1.0.0b2\\screenshots\\02_dataset_import.png",
+    "docs\\P14_PRODUCT_1.0.0b2\\screenshots\\03_data_diagnostics.png",
+    "docs\\P14_PRODUCT_1.0.0b2\\screenshots\\04_prediction_import.png",
+    "docs\\P14_PRODUCT_1.0.0b2\\screenshots\\05_model_diagnostics.png",
+    "docs\\P14_PRODUCT_1.0.0b2\\screenshots\\06_claim_check.png",
+    "docs\\P14_PRODUCT_1.0.0b2\\screenshots\\07_review_queue.png"
+  ],
+  "steps": [
+    {
+      "step": "home",
+      "page": "page-home",
+      "workspace_loaded": true
+    },
+    {
+      "step": "dataset_import",
+      "status": "已导入 demo · 12 行 · SHA 3dbdeed18c"
+    },
+    {
+      "step": "data_diagnostics",
+      "result": "行数\n12\n问题\n11\n重复 ID\n1\n近重复\n2\n字段映射\n{\"id\":\"id\",\"answer\":null,\"claim\":\"claim\",\"evidence\":\"evidence\",\"label\":\"gold\",\"reference\":null,\"source\":\"source\",\"claim_source\":\"claim\"}\n问题清单\n问题\t严重度\t行数\trow_ids\t建议\nDUPLICATE_ID\thigh\t2\t1, 1\t合并或重新分配 id 后人工复核\nDUPLICATE_CONTENT\thigh\t2\t1, 1\t确认是否保留重复内容并人工复核\nNEAR_DUPLICATE\tmedium\t2\t1, 1\t人工查看近似文本，确认是否重复或同源\nNEAR_DUPLICATE\tmedium\t2\t5, 6\t人工查看近似文本，确认是否重复或同源\nMISSING_FIELD\tmedium\t1\t2\t补齐字段或从评测集排除\nLABEL_CONFLICT\thigh\t2\t3, 4\t人工确认 gold 标签，保留原始记录\nCONFLICT_SIGNAL\tmedium\t1\t2\t抽查 claim/evidence 是否自相矛盾\nCONFLICT_SIGNAL\tmedium\t1\t3\t抽查 claim/evidence 是否自相矛盾\nCONFLICT_SIGNAL\tmedium\t1\t4\t抽查 claim/evidence 是否自相矛盾\nCONFLICT_SIGNAL\tmedium\t1\t6\t抽查 claim/evidence 是否自相矛盾\nCONFLICT_SIGNAL\tmedium\t1\t11\t抽查"
+    },
+    {
+      "step": "prediction_import",
+      "status": "已导入预测 pred_ui · 覆盖 100.00%"
+    },
+    {
+      "step": "workbench_run",
+      "status": "完成：C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\docs\\P14_PRODUCT_1.0.0b2\\demo_workspace\\runs\\import-20261231-185153-dbb810 · {\"kind\":\"classification\",\"total\":12,\"scored\":12,\"coverage\":1,\"total_rows\":12,\"scored_rows\":12,\"missing_predictions\":0,\"invalid_gold\":0,\"invalid_pred\":0,\"accuracy\":1,\"accuracy_scored\":1,\"accuracy_full_as_wrong\":1,\"macro_f1\":1,\"macro_f1_gold_labels\":1,\"per_class\":{\"refutes\":{\"precision\":1,\"recall\":1,\"f1\":1,\"support\":5},\"supports\":{\"precision\":1,\"recall\":1,\"f1\":1,\"support\":7}},\"confusion\":{\"refutes\":{\"refutes\":5,\"supports\":0},\"supports\":{\"refutes\":0,\"supports\":7}}}"
+    },
+    {
+      "step": "model_diagnostics",
+      "result": "pred_ui\nacc 100.00% · n=12\nimport-20261231-185153-dbb810\nDemoModelB\nacc 50.00% · n=12\nimport-20261231-185141-9cb826\nDemoModelA\nacc 100.00% · n=12\nimport-20261231-185141-329798\n比较协议：COMPARABLE\n配对：pred_ui vs DemoModelB · n=11 · Δ -45.45pp · 净修复 0 · 净退化 5 · McNemar p=0.0625\n高置信错误 available\nmodel\tid\tgold→pred\tconf\tclaim\nDemoModelB\t1\tsupports→refutes\t0.96\t某市2023年地区生产总值同比增长6.8%。\nDemoModelB\t1\tsupports→refutes\t0.96\t某市2023年地区生产总值同比增长6.8%。\nDemoModelB\t2\trefutes→supports\t0.96\t某公司2024年一季度营收增长12%。\nDemoModelB\t5\tsupports→refutes\t0.96\t某研究院2022年发布报告称样本量约为1200人。\nDemoModelB\t7\trefutes→supports\t0.96\t该产品在全部地区均已上线。\nDemoModelB\t11\trefutes→supports\t0.96\t会议于3月15日举行。\n薄弱切片\nslice\tn\terrors\trate\n建议\n先人工复核 6 条高置信错误：优先检查标签、重复样本和证据口径。\n逐样本（11 条）\n 只看错误\nid\tgold\tpred_ui\tDemoModelB\tDemoModelA\tclaim\n1\tsupports\tsupports (0.91)\trefutes (0.96)\tsupports (0.91)\t某市2023年地区生产总值同比增长6.8%。\n10\tsupports\tsupports (0.91)\tsupports (0.96)\tsupport"
+    },
+    {
+      "step": "claim_check",
+      "result": "总体：refutes · claim_extract+qualifier+evidence_compare\nclaims=1 · {\"supports\":0,\"refutes\":1,\"insufficient\":0}\nclaim：某市2023年地区生产总值同比增长6.8%。\n判定：refutes · EXPERIMENTAL_HEURISTIC · 置信 0.875\n限定：{\"quantity\":2,\"time\":1}\n疑点：6.8% number_not_in_evidence;quantity_not_in_evidence\n证据：e0\n原始 JSON"
+    },
+    {
+      "step": "review_queue",
+      "result": "问题\trow_ids\t状态\t操作\nDUPLICATE_ID\n合并或重新分配 id 后人工复核\n\t1, 1\topen\t确认忽略需修复\nDUPLICATE_CONTENT\n确认是否保留重复内容并人工复核\n\t1, 1\topen\t确认忽略需修复\nNEAR_DUPLICATE\n人工查看近似文本，确认是否重复或同源\n\t1, 1\topen\t确认忽略需修复\nNEAR_DUPLICATE\n人工查看近似文本，确认是否重复或同源\n\t5, 6\topen\t确认忽略需修复\nMISSING_FIELD\n补齐字段或从评测集排除\n\t2\topen\t确认忽略需修复\nLABEL_CONFLICT\n人工确认 gold 标签，保留原始记录\n\t3, 4\topen\t确认忽略需修复\nCONFLICT_SIGNAL\n抽查 claim/evidence 是否自相矛盾\n\t2\topen\t确认忽略需修复\nCONFLICT_SIGNAL\n抽查 claim/evidence 是否自相矛盾\n\t3\topen\t确认忽略需修复\nCONFLICT_SIGNAL\n抽查 claim/evidence 是否自相矛盾\n\t4\topen\t确认忽略需修复\nCONFLICT_SIGNAL\n抽查 claim/evidence 是否自相矛盾\n\t6\topen\t确认忽略需修复\nCONFLICT_SIGNAL\n抽查 claim/evidence 是否自相矛盾\n\t11\topen\t确"
+    }
+  ],
+  "status": "COMPLETED"
+}

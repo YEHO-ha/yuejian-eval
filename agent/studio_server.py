@@ -27,6 +27,7 @@ from agent.experiment_memory import load_records, memory_path, summarize_records
 from agent.memory_store import MemoryStore
 from agent.orchestrator import load_state, request_control, run_pipeline
 from agent.planner import plan_task, planner_status, validate_plan
+from agent import p14_workspace
 
 _JOBS = {}
 _LOCK = threading.Lock()
@@ -108,20 +109,35 @@ def _wizard(dataset, task="relation_eval", model_id=None):
 
 def _bootstrap():
     cfg = load_config()
+    try:
+        ws = p14_workspace.workspace_info(cfg)
+    except Exception:
+        ws = {"root": p14_workspace.workspace_root(cfg), "datasets": [], "models": [], "predictions": []}
     models = []
     for alias, entry in sorted((cfg.get("models") or {}).items()):
         models.append({"alias": alias, "task": entry.get("task"), "family": entry.get("family"),
                        "path": entry.get("path"), "labels": entry.get("labels"),
-                       "max_length": entry.get("max_length"),
+                       "max_length": entry.get("max_length"), "source": "legacy_config",
                        "authorized": bool((entry.get("authorization") or {}).get("approved"))})
-    datasets = [{"alias": k, "path": v} for k, v in sorted(dataset_aliases(cfg).items())]
+    for item in ws.get("models") or []:
+        models.append({"alias": item.get("alias"), "task": item.get("task"),
+                       "family": item.get("family") or item.get("kind"), "path": item.get("path"),
+                       "labels": item.get("labels"), "source": "workspace",
+                       "kind": item.get("kind"), "authorized": True})
+    datasets = [{"alias": k, "path": v, "source": "legacy_config"} for k, v in sorted(dataset_aliases(cfg).items())]
+    for item in ws.get("datasets") or []:
+        datasets.append({"alias": item.get("alias"), "path": item.get("path"), "source": "workspace",
+                         "n_rows": item.get("n_rows"), "fields": item.get("fields"),
+                         "roles": item.get("roles"), "sha256": item.get("sha256")})
     return {"ok": True, "models": models, "datasets": datasets,
             "dataset_profiles": profile_all(cfg),
+            "workspace": ws,
+            "predictions": ws.get("predictions") or [],
             "planner": planner_status("auto", cfg),
             "planners": {mode: planner_status(mode, cfg) for mode in ("auto", "rule", "local_llm", "compatible_api")},
             "runs_root": cfg.get("runs_root"),
             "project": cfg.get("project") or "default",
-            "version": "1.0.0b1", "bind": "127.0.0.1",
+            "version": "1.0.0b2", "bind": "127.0.0.1",
             "pages": ["home", "agent", "datasets", "models", "plan", "running", "results",
                       "compare", "errors", "memory", "export", "settings", "plugins", "wizard"],
             "plugins": _plugins_summary(),
@@ -132,6 +148,8 @@ def _bootstrap():
                              "experiment_memory": True, "memory_api": "/api/agent/memory",
                              "dataset_profiles": True, "model_connect": True,
                              "plugin_manager": True, "task_wizard": True,
+                             "workspace_import": True, "review_queue": True,
+                             "claim_check": True, "data_version_compare": True,
                              "report_export": ["md", "json"]}}
 
 
@@ -139,6 +157,9 @@ def _resolve_dataset(alias_or_path):
     cfg = load_config()
     if alias_or_path in (cfg.get("datasets") or {}):
         return cfg["datasets"][alias_or_path]
+    item = p14_workspace.get_dataset(alias_or_path, cfg)
+    if item:
+        return item.get("path")
     return alias_or_path
 
 
@@ -170,32 +191,54 @@ def _plan(body):
 
 def _history():
     cfg = load_config()
-    root = os.path.abspath(cfg["runs_root"])
+    roots = [os.path.abspath(cfg["runs_root"])]
+    try:
+        roots.append(p14_workspace.runs_root(cfg))
+    except Exception:
+        pass
     out = []
-    if os.path.isdir(root):
-        for name in sorted(os.listdir(root)):
+    seen = set()
+    for root in roots:
+        if not os.path.isdir(root):
+            continue
+        for name in sorted(os.listdir(root), reverse=True):
             d = os.path.join(root, name)
+            if d in seen or not os.path.isdir(d):
+                continue
+            seen.add(d)
             st = os.path.join(d, "pipeline_state.json")
-            if not os.path.isfile(st):
-                continue
-            try:
-                state = load_state(st)
-            except (OSError, ValueError):
-                continue
-            metrics = {}
-            run_json = (state.get("artifacts") or {}).get("eval_run_json")
-            if run_json and os.path.isfile(run_json):
+            rj = os.path.join(d, "run.json")
+            if os.path.isfile(st):
                 try:
-                    metrics = load_state(run_json).get("metrics") or {}
+                    state = load_state(st)
                 except (OSError, ValueError):
-                    pass
-            out.append({"id": name, "run_dir": d, "status": state.get("status"),
-                        "task": (state.get("spec") or {}).get("task"),
-                        "model": (state.get("spec") or {}).get("model_id"),
-                        "started_at": state.get("started_at"), "finished_at": state.get("finished_at"),
-                        "metrics": {k: metrics.get(k) for k in ("macro_f1", "f1", "precision", "recall",
-                                                                 "clean_false_alarm_rate", "n_rows") if k in metrics},
-                        "steps": len(state.get("steps") or [])})
+                    continue
+                metrics = {}
+                run_json = (state.get("artifacts") or {}).get("eval_run_json")
+                if run_json and os.path.isfile(run_json):
+                    try:
+                        metrics = load_state(run_json).get("metrics") or {}
+                    except (OSError, ValueError):
+                        pass
+                out.append({"id": name, "run_dir": d, "status": state.get("status"),
+                            "task": (state.get("spec") or {}).get("task"),
+                            "model": (state.get("spec") or {}).get("model_id"),
+                            "started_at": state.get("started_at"), "finished_at": state.get("finished_at"),
+                            "metrics": {k: metrics.get(k) for k in ("macro_f1", "f1", "precision", "recall",
+                                                                     "clean_false_alarm_rate", "n_rows") if k in metrics},
+                            "steps": len(state.get("steps") or []), "source": "pipeline"})
+            elif os.path.isfile(rj):
+                try:
+                    rec = load_state(rj)
+                except (OSError, ValueError):
+                    continue
+                out.append({"id": name, "run_dir": d, "run_id": rec.get("run_id") or name,
+                            "status": rec.get("status"), "task": rec.get("task"),
+                            "model": (rec.get("model") or {}).get("name") if isinstance(rec.get("model"), dict) else rec.get("model"),
+                            "started_at": rec.get("started_at"), "finished_at": rec.get("finished_at"),
+                            "metrics": rec.get("metrics") or {}, "steps": 0, "source": "run_json",
+                            "dataset": rec.get("dataset"), "dataset_sha256": rec.get("dataset_sha256")})
+    out.sort(key=lambda x: str(x.get("started_at") or ""), reverse=True)
     return {"ok": True, "runs": out}
 
 
@@ -220,7 +263,10 @@ def _memory(query=None):
 
 def _datasets():
     cfg = load_config()
-    return {"ok": True, "datasets": profile_all(cfg)}
+    legacy = profile_all(cfg)
+    workspace = p14_workspace.list_datasets(cfg)
+    return {"ok": True, "datasets": legacy, "workspace_datasets": workspace,
+            "predictions": p14_workspace.list_predictions(cfg)}
 
 
 def _models():
@@ -228,8 +274,13 @@ def _models():
     out = []
     for alias, entry in sorted((cfg.get("models") or {}).items()):
         out.append({"alias": alias, "task": entry.get("task"), "family": entry.get("family"),
-                    "path": entry.get("path"),
+                    "path": entry.get("path"), "source": "legacy_config",
                     "authorized": bool((entry.get("authorization") or {}).get("approved"))})
+    for item in p14_workspace.list_models(cfg):
+        out.append({"alias": item.get("alias"), "task": item.get("task"),
+                    "family": item.get("family") or item.get("kind"), "path": item.get("path"),
+                    "kind": item.get("kind"), "labels": item.get("labels"),
+                    "source": "workspace", "authorized": True})
     return {"ok": True, "models": out}
 
 
@@ -429,28 +480,43 @@ def _artifact_entries(state):
 
 def _model_diagnostics(body):
     from agent.model_diagnostics import diagnose_runs
-    run_dirs = body.get("run_dirs") or body.get("runs") or []
-    if isinstance(run_dirs, str):
-        run_dirs = [x.strip() for x in run_dirs.split(",") if x.strip()]
-    return diagnose_runs(run_dirs, high_conf_threshold=float(body.get("high_conf_threshold") or 0.9),
-                         weak_min_support=int(body.get("weak_min_support") or 3))
+    from agent.workbench_service import find_run
+    run_ids = body.get("run_ids") or body.get("run_dirs") or body.get("runs") or []
+    if isinstance(run_ids, str):
+        run_ids = [x.strip() for x in run_ids.split(",") if x.strip()]
+    resolved = []
+    for item in run_ids:
+        if os.path.isdir(str(item)) and os.path.isfile(os.path.join(str(item), "run.json")):
+            resolved.append(str(item))
+        else:
+            try:
+                resolved.append(find_run(item))
+            except AgentError:
+                resolved.append(str(item))
+    if not resolved:
+        raise AgentError("请选择至少一个运行记录")
+    return diagnose_runs(resolved, high_conf_threshold=float(body.get("high_conf_threshold") or 0.9),
+                         weak_min_support=int(body.get("weak_min_support") or 3),
+                         sample_limit=int(body.get("sample_limit") or 1000),
+                         slice_fields=body.get("slice_fields") or None)
 
 
 def _data_diagnostics(body):
-    from agent.data_diagnostics import diagnose_dataset
+    from agent.data_diagnostics import diagnose_dataset, export_review_queue
     cfg = load_config()
     dataset = _resolve_dataset(body.get("dataset") or body.get("dataset_alias"))
     if not dataset:
         raise AgentError("dataset is required")
-    version_root = body.get("version_root") or os.path.join(cfg["runs_root"], "_data_versions")
-    result = diagnose_dataset(dataset, train_path=body.get("train_path"),
-                              version_root=version_root,
+    alias = body.get("dataset_id") or body.get("dataset_alias") or body.get("dataset")
+    result = diagnose_dataset(dataset, train_path=_resolve_dataset(body.get("train_path")) if body.get("train_path") else None,
+                              version_root=body.get("version_root") or p14_workspace.versions_root(cfg),
                               text_field=body.get("text_field") or "evidence",
                               claim_field=body.get("claim_field"),
                               evidence_field=body.get("evidence_field"),
-                              label_field=body.get("label_field"))
-    from agent.data_diagnostics import export_review_queue
-    review_dir = os.path.join(cfg["runs_root"], "_review")
+                              label_field=body.get("label_field"),
+                              dataset_id=str(alias or os.path.abspath(dataset)),
+                              review_root=p14_workspace.review_root(cfg))
+    review_dir = os.path.join(p14_workspace.review_root(cfg), "exports")
     os.makedirs(review_dir, exist_ok=True)
     review_path = os.path.join(review_dir, time.strftime("%Y%m%d-%H%M%S") + "-review.jsonl")
     export_review_queue(result, review_path)
@@ -467,8 +533,73 @@ def _reliability(body):
     if body.get("error_rows_path"):
         from agent.reliability_eval import _read_jsonl
         error_rows = _read_jsonl(body["error_rows_path"])
+    claim_batch = None
+    claim_single = None
+    if body.get("claim_batch") is not None:
+        claim_batch = body["claim_batch"]
+    elif body.get("batch_path"):
+        from agent.claim_verify import evaluate_batch
+        from agent.data_diagnostics import _read_jsonl
+        claim_batch = evaluate_batch(_read_jsonl(body["batch_path"]),
+                                     answer_field=body.get("answer_field") or "answer",
+                                     evidence_field=body.get("evidence_field") or "evidence",
+                                     claim_field=body.get("claim_field"),
+                                     model_dir=body.get("model_dir"))
+    if body.get("answer") is not None or body.get("claim") is not None:
+        from agent.claim_verify import run_single
+        claim_single = run_single(answer=body.get("answer"), claim=body.get("claim"),
+                                  evidence=body.get("evidence"), model_dir=body.get("model_dir"))
     return build_report(run_dir=body.get("run_dir"), span=span, error_rows=error_rows,
-                        span_run_dir=body.get("span_run"))
+                        span_run_dir=body.get("span_run"), claim_batch=claim_batch,
+                        claim_single=claim_single)
+
+
+def _qone(query, name, default=None):
+    value = (query or {}).get(name)
+    if isinstance(value, (list, tuple)):
+        return value[0] if value else default
+    return value if value is not None else default
+
+
+def _import_dataset(data, query):
+    alias = _qone(query, "alias")
+    filename = _qone(query, "filename", "import.jsonl")
+    if not alias:
+        alias = os.path.splitext(os.path.basename(filename))[0]
+    return p14_workspace.register_dataset(alias, data=data, filename=filename)
+
+
+def _import_predictions(data, query):
+    alias = _qone(query, "alias")
+    dataset = _qone(query, "dataset")
+    filename = _qone(query, "filename", "predictions.jsonl")
+    if not alias or not dataset:
+        raise AgentError("alias and dataset are required for prediction import")
+    return p14_workspace.register_predictions(alias, dataset, data=data, filename=filename,
+                                               model_name=_qone(query, "model"))
+
+
+def _import_model(body):
+    return p14_workspace.register_model(body.get("alias"), body.get("path"),
+                                        task=body.get("task") or "text_classification",
+                                        family=body.get("family") or "local_hf")
+
+
+def _run_workbench(body):
+    from agent.workbench_service import run_generic, create_prediction_run
+    if body.get("prediction_alias"):
+        return {"ok": True, "result": create_prediction_run(
+            body["prediction_alias"], dataset_alias=body.get("dataset") or body.get("dataset_alias"),
+            model_name=body.get("model_name"))}
+    return {"ok": True, "result": run_generic(
+        body.get("dataset") or body.get("dataset_alias"),
+        model_alias=body.get("model_alias"),
+        prediction_alias=body.get("prediction_alias"),
+        task=body.get("task") or "text_classification",
+        kind=body.get("kind") or "classification",
+        fields=body.get("fields"),
+        labels=body.get("labels"),
+        out_dir=body.get("out_dir"))}
 
 
 def _artifact(job_id, rel_path):
@@ -598,10 +729,34 @@ class Handler(BaseHTTPRequestHandler):
                 self._json(400, {"ok": False, "error": str(exc)})
         elif path == "/api/agent/data-versions":
             try:
-                from agent.data_versions import list_versions
+                from agent.data_versions import list_versions, compare_versions
                 cfg = load_config()
+                if q.get("compare_a") and q.get("compare_b"):
+                    return self._json(200, {"ok": True, "compare": compare_versions(
+                        q.get("compare_a"), q.get("compare_b"))})
                 self._json(200, {"ok": True, "versions": list_versions(
-                    q.get("version_root") or os.path.join(cfg["runs_root"], "_data_versions"))})
+                    q.get("version_root") or p14_workspace.versions_root(cfg))})
+            except Exception as exc:
+                self._json(400, {"ok": False, "error": str(exc)})
+        elif path == "/api/agent/review":
+            try:
+                from agent.review_store import list_reviews, export
+                cfg = load_config()
+                if q.get("export"):
+                    path = q.get("export") if q.get("export") != "1" else os.path.join(
+                        p14_workspace.review_root(cfg), "exports", time.strftime("%Y%m%d-%H%M%S") + "-review.jsonl")
+                    return self._json(200, {"ok": True, "export": export(q.get("dataset_id"), path, cfg=cfg)})
+                self._json(200, {"ok": True, "items": list_reviews(
+                    dataset_id=q.get("dataset_id"), issue_code=q.get("issue_code"),
+                    status=q.get("status"), cfg=cfg)})
+            except Exception as exc:
+                self._json(400, {"ok": False, "error": str(exc)})
+        elif path == "/api/agent/workbench/resources":
+            try:
+                cfg = load_config()
+                from agent.workbench_service import list_runs
+                self._json(200, {"ok": True, "workspace": p14_workspace.workspace_info(cfg),
+                                 "runs": list_runs(cfg)})
             except Exception as exc:
                 self._json(400, {"ok": False, "error": str(exc)})
         elif path == "/api/agent/artifact":
@@ -622,12 +777,56 @@ class Handler(BaseHTTPRequestHandler):
             self._json(404, {"ok": False, "error": "not found"})
 
     def do_POST(self):
+        path = self.path.split("?", 1)[0]
+        q = dict(urllib.parse.parse_qsl(self.path.split("?", 1)[1])) if "?" in self.path else {}
         length = int(self.headers.get("Content-Length", 0) or 0)
+        if path in ("/api/agent/imports/dataset", "/api/agent/imports/predictions"):
+            try:
+                data = self.rfile.read(length) if length else b""
+                if path.endswith("/dataset"):
+                    return self._json(200, {"ok": True, "dataset": _import_dataset(data, q)})
+                return self._json(200, {"ok": True, "prediction": _import_predictions(data, q)})
+            except (AgentError, OSError, ValueError) as exc:
+                return self._json(400, {"ok": False, "error": str(exc), "error_code": "IMPORT_FAILED"})
         raw = self.rfile.read(length).decode("utf-8") if length else "{}"
         try:
             body = json.loads(raw or "{}")
             if self.path == "/api/agent/plan":
                 return self._json(200, {"ok": True, "plan": _plan(body)})
+            if self.path == "/api/agent/review/decision":
+                from agent.review_store import decide
+                return self._json(200, {"ok": True, "decision": decide(
+                    body.get("review_id"), body.get("status"), body.get("note") or "",
+                    reviewer=body.get("reviewer") or "local-user")})
+            if self.path == "/api/agent/review/export":
+                from agent.review_store import export
+                cfg = load_config()
+                path = body.get("path") or os.path.join(p14_workspace.review_root(cfg), "exports",
+                                                       time.strftime("%Y%m%d-%H%M%S") + "-review.jsonl")
+                return self._json(200, {"ok": True, "export": export(body.get("dataset_id"), path, cfg=cfg)})
+            if self.path == "/api/agent/imports/model":
+                return self._json(200, {"ok": True, "model": _import_model(body)})
+            if self.path == "/api/agent/workbench/run":
+                return self._json(200, _run_workbench(body))
+            if self.path == "/api/agent/claim-check":
+                from agent.claim_verify import run_single
+                return self._json(200, {"ok": True, "report": run_single(
+                    answer=body.get("answer"), claim=body.get("claim"), evidence=body.get("evidence"),
+                    model_dir=body.get("model_dir"), source_id=body.get("id"))})
+            if self.path == "/api/agent/claim-eval":
+                from agent.claim_verify import evaluate_batch, error_taxonomy
+                from agent.data_diagnostics import _read_jsonl
+                if body.get("batch"):
+                    rows = body["batch"]
+                elif body.get("dataset"):
+                    rows = _read_jsonl(_resolve_dataset(body["dataset"]))
+                else:
+                    raise AgentError("claim-eval needs batch rows or dataset")
+                result = evaluate_batch(rows, answer_field=body.get("answer_field") or "answer",
+                                        evidence_field=body.get("evidence_field") or "evidence",
+                                        claim_field=body.get("claim_field"), model_dir=body.get("model_dir"))
+                result["error_taxonomy"] = error_taxonomy(result.get("rows") or [])
+                return self._json(200, {"ok": True, "report": result})
             if self.path == "/api/agent/model-diagnostics":
                 try:
                     return self._json(200, {"ok": True, "report": _model_diagnostics(body)})

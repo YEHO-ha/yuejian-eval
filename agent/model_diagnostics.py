@@ -1,13 +1,14 @@
 # -*- coding: utf-8 -*-
-"""P13-02A: model diagnostics over real evaluation runs.
+"""P14 model diagnostics over real evaluation runs.
 
-No model is trained or invented here.  The module reads existing run artifacts
-(``run.json`` + ``predictions.jsonl``) and produces sample-level, paired and
-slice-level diagnostics.  When confidence is absent it explicitly reports
-``confidence_unavailable`` rather than fabricating a score.
+Reads existing run artifacts only.  No model is trained or invented.  P14 adds
+strict comparability checks, all-pairs diagnostics, configurable slices,
+interactive sample rows and traceable recommendations while keeping the P13
+``yuejian.model_diagnostics.v1`` envelope.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 from collections import Counter, defaultdict
@@ -27,6 +28,26 @@ def _read_jsonl(path):
             if line.strip():
                 out.append(json.loads(line))
     return out
+
+
+def _flatten(value):
+    if value is None:
+        return ""
+    if isinstance(value, str):
+        return value
+    if isinstance(value, (list, tuple)):
+        return "\n".join(_flatten(x) for x in value)
+    if isinstance(value, dict):
+        return str(value.get("text") or value.get("content") or value.get("value") or value)
+    return str(value)
+
+
+def _sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def _find_predictions(run_dir, run):
@@ -95,10 +116,11 @@ def _load_text_map(dataset_path):
         for row in _read_jsonl(dataset_path):
             rid = str(row.get("id"))
             out[rid] = {
-                "claim": row.get("claim") or row.get("question") or row.get("answer") or "",
-                "evidence": row.get("evidence") or row.get("context") or "",
+                "claim": _flatten(row.get("claim") or row.get("question") or row.get("answer") or ""),
+                "evidence": _flatten(row.get("evidence") or row.get("context") or ""),
                 "language": row.get("language") or row.get("lang") or "unknown",
                 "category": row.get("category") or row.get("task") or "unknown",
+                "raw": row,
             }
     except (OSError, ValueError):
         return {}
@@ -120,6 +142,12 @@ def load_run(run_dir):
     text_map = _load_text_map(dataset)
     model = run.get("model") or {}
     label = model.get("name") or model.get("path") or run.get("model_id") or os.path.basename(run_dir)
+    dataset_sha = run.get("dataset_sha256")
+    if not dataset_sha and dataset:
+        try:
+            dataset_sha = _sha256(dataset)
+        except OSError:
+            dataset_sha = None
     normalized = []
     for row in rows:
         rid = str(row.get("id"))
@@ -128,6 +156,8 @@ def load_run(run_dir):
         probs = row.get("probs", row.get("probabilities"))
         confidence = _confidence(row, probs)
         text = text_map.get(rid) or {}
+        raw = dict(text.get("raw") or {})
+        raw.update({k: v for k, v in row.items() if k not in raw})
         normalized.append({
             "id": rid,
             "gold": gold,
@@ -140,11 +170,13 @@ def load_run(run_dir):
             "evidence": text.get("evidence", ""),
             "language": text.get("language", "unknown"),
             "category": text.get("category", "unknown"),
+            "raw": raw,
         })
     return {"run_id": run.get("run_id") or os.path.basename(run_dir),
             "model": label, "run_dir": os.path.abspath(run_dir),
-            "dataset": dataset, "dataset_sha256": run.get("dataset_sha256"),
-            "rows": normalized, "kind": run.get("kind"), "metrics": run.get("metrics") or {}}
+            "dataset": dataset, "dataset_sha256": dataset_sha,
+            "rows": normalized, "kind": run.get("kind"), "metrics": run.get("metrics") or {},
+            "source_run": run}
 
 
 def _overall(rows):
@@ -169,7 +201,39 @@ def _overall(rows):
             "n_errors": len(scored) - correct}
 
 
-def _paired(rows_a, rows_b):
+def _comparability(runs):
+    if not runs:
+        return {"status": "EMPTY", "reasons": ["no runs"]}
+    shas = {r.get("dataset_sha256") for r in runs if r.get("dataset_sha256")}
+    ids = [set(x["id"] for x in r["rows"]) for r in runs]
+    labels = [set(str(x["gold"]) for x in r["rows"] if x["gold"] is not None) for r in runs]
+    kinds = {str(r.get("kind") or "unknown") for r in runs}
+    reasons = []
+    warnings = []
+    if len(shas) > 1:
+        reasons.append("dataset_sha256_mismatch")
+    if shas == set():
+        warnings.append("dataset_fingerprint_unavailable")
+    intersection = set.intersection(*ids) if ids else set()
+    union = set.union(*ids) if ids else set()
+    if ids and any(x != ids[0] for x in ids[1:]):
+        if intersection != union:
+            warnings.append("sample_id_sets_differ")
+        if not intersection:
+            reasons.append("no_shared_sample_ids")
+    if len(labels) > 1 and any(x != labels[0] for x in labels[1:]):
+        warnings.append("gold_label_sets_differ")
+    if len(kinds) > 1:
+        reasons.append("task_kind_mismatch")
+    status = "NOT_COMPARABLE" if reasons else ("COMPARABLE_WITH_WARNINGS" if warnings else "COMPARABLE")
+    return {"status": status, "reasons": reasons, "warnings": warnings,
+            "dataset_sha256": sorted(shas), "n_sample_union": len(union),
+            "n_shared_samples": len(intersection),
+            "gold_label_sets": [sorted(x) for x in labels], "kinds": sorted(kinds),
+            "coverage": [round(len([x for x in r["rows"] if x["gold"] is not None and x["prediction"] is not None]) / len(r["rows"]), 6) if r["rows"] else 0.0 for r in runs]}
+
+
+def _paired(rows_a, rows_b, model_a="A", model_b="B"):
     a = {r["id"]: r for r in rows_a}
     b = {r["id"]: r for r in rows_b}
     ids = sorted(set(a) & set(b))
@@ -180,38 +244,44 @@ def _paired(rows_a, rows_b):
     test = mcnemar(ca, cb)
     acc_a = sum(ca) / len(ca) if ca else None
     acc_b = sum(cb) / len(cb) if cb else None
-    return {"n": len(ids), "acc_a": round(acc_a, 6) if acc_a is not None else None,
+    return {"model_a": model_a, "model_b": model_b, "n": len(ids),
+            "acc_a": round(acc_a, 6) if acc_a is not None else None,
             "acc_b": round(acc_b, 6) if acc_b is not None else None,
             "delta_pp": round((acc_b - acc_a) * 100, 2) if acc_a is not None and acc_b is not None else None,
             "only_a_correct": sum(1 for x, y in zip(ca, cb) if x and not y),
             "only_b_correct": sum(1 for x, y in zip(ca, cb) if y and not x),
+            "net_repair": sum(1 for x, y in zip(ca, cb) if y and not x),
+            "net_degrade": sum(1 for x, y in zip(ca, cb) if x and not y),
             "mcnemar": test}
 
 
-def _labels_for(rows):
-    out = []
+def _slice_values(row, slice_fields):
+    values = {}
+    for field in slice_fields or []:
+        if field == "label":
+            values["label"] = row.get("gold")
+        elif field == "length_bucket":
+            n = len(str(row.get("claim") or ""))
+            values["length_bucket"] = "short" if n < 40 else ("medium" if n < 120 else "long")
+        else:
+            raw = row.get("raw") or {}
+            values[field] = raw.get(field, row.get(field))
+    return values
+
+
+def _weak_slices(rows, min_support=3, slice_fields=None):
+    slice_fields = list(slice_fields or ["label", "language", "category", "length_bucket"])
+    groups = defaultdict(lambda: {"n": 0, "errors": 0, "sample_ids": []})
     for r in rows:
         if r["gold"] is None or r["prediction"] is None:
             continue
-        if r["gold"] != r["prediction"]:
-            out.append({"id": r["id"], "gold": r["gold"], "prediction": r["prediction"],
-                        "confidence": r["confidence"], "margin": r["margin"],
-                        "claim": r["claim"], "evidence": r["evidence"]})
-    return out
-
-
-def _weak_slices(rows, min_support=3):
-    groups = defaultdict(lambda: {"n": 0, "errors": 0})
-    for r in rows:
-        if r["gold"] is None or r["prediction"] is None:
-            continue
-        keys = ["label:" + str(r["gold"]), "language:" + str(r["language"]),
-                "category:" + str(r["category"])]
-        claim_len = len(str(r["claim"]))
-        keys.append("length:" + ("short" if claim_len < 40 else ("medium" if claim_len < 120 else "long")))
-        for key in keys:
+        values = _slice_values(r, slice_fields)
+        for field, value in values.items():
+            key = "%s:%s" % (field, value if value is not None else "unknown")
             groups[key]["n"] += 1
             groups[key]["errors"] += 0 if r["correct"] else 1
+            if not r["correct"] and len(groups[key]["sample_ids"]) < 20:
+                groups[key]["sample_ids"].append(r["id"])
     out = []
     for key, value in groups.items():
         if value["n"] < min_support:
@@ -219,26 +289,36 @@ def _weak_slices(rows, min_support=3):
         rate = value["errors"] / value["n"]
         if rate > 0:
             out.append({"slice": key, "n": value["n"], "errors": value["errors"],
-                        "error_rate": round(rate, 6)})
+                        "error_rate": round(rate, 6), "coverage": round(value["n"] / len(rows), 6),
+                        "sample_ids": value["sample_ids"]})
     out.sort(key=lambda x: (-x["error_rate"], -x["n"]))
-    return out[:12]
+    return out[:60]
 
 
 def _recommendations(high_conf, weak, paired):
     out = []
     if high_conf:
-        out.append("先人工复核 %d 条高置信错误：优先检查标签、重复样本和证据口径。" % len(high_conf))
+        ids = [x.get("sample_id") or x.get("id") for x in high_conf[:20]]
+        out.append({"text": "先人工复核 %d 条高置信错误：优先检查标签、重复样本和证据口径。" % len(high_conf),
+                    "sample_ids": ids, "metrics": {"high_confidence_errors": len(high_conf)},
+                    "slice": None, "priority": "high", "action": "review_high_confidence_errors"})
     if weak:
         top = weak[0]
-        out.append("薄弱切片 %s 错误率 %.1f%%，建议做定向数据补充或规则审计。" % (top["slice"], 100 * top["error_rate"]))
+        out.append({"text": "薄弱切片 %s 错误率 %.1f%%，建议做定向数据补充或规则审计。" % (top["slice"], 100 * top["error_rate"]),
+                    "sample_ids": top.get("sample_ids") or [], "metrics": {"n": top["n"], "errors": top["errors"]},
+                    "slice": top["slice"], "priority": "medium", "action": "audit_weak_slice"})
     if paired and paired.get("mcnemar", {}).get("p", 1.0) < 0.05:
-        out.append("两个模型在配对样本上存在显著差异（McNemar p=%.4f），可进入净收益复核。" % paired["mcnemar"]["p"])
+        out.append({"text": "两个模型在配对样本上存在显著差异（McNemar p=%.4f），可进入净收益复核。" % paired["mcnemar"]["p"],
+                    "sample_ids": [], "metrics": {"p": paired["mcnemar"]["p"], "delta_pp": paired.get("delta_pp")},
+                    "slice": None, "priority": "medium", "action": "review_paired_gain"})
     if not out:
-        out.append("当前没有足够证据给出定向建议；先扩大真实样本或补充置信度字段。")
+        out.append({"text": "当前没有足够证据给出定向建议；先扩大真实样本或补充置信度字段。",
+                    "sample_ids": [], "metrics": {}, "slice": None, "priority": "low", "action": "collect_more_data"})
     return out
 
 
-def diagnose_runs(run_dirs, high_conf_threshold=0.9, weak_min_support=3):
+def diagnose_runs(run_dirs, high_conf_threshold=0.9, weak_min_support=3,
+                  sample_limit=1000, slice_fields=None):
     if not run_dirs:
         raise AgentError("at least one run directory is required")
     runs = [load_run(d if os.path.isdir(d) else str(d)) for d in run_dirs]
@@ -246,16 +326,16 @@ def diagnose_runs(run_dirs, high_conf_threshold=0.9, weak_min_support=3):
     for run in runs:
         summaries.append({"run_id": run["run_id"], "model": run["model"],
                           "dataset": run["dataset"], "dataset_sha256": run["dataset_sha256"],
-                          "overall": _overall(run["rows"]), "n_rows": len(run["rows"])})
-    rows_by_model = {run["model"]: run["rows"] for run in runs}
-    # Common sample table keyed by id; models are columns.
+                          "overall": _overall(run["rows"]), "n_rows": len(run["rows"]),
+                          "coverage": _overall(run["rows"])["coverage"]})
     all_ids = sorted({r["id"] for run in runs for r in run["rows"]})
     sample_index = {}
     for run in runs:
         for row in run["rows"]:
             entry = sample_index.setdefault(row["id"], {"id": row["id"], "gold": row["gold"],
                                                        "claim": row["claim"], "evidence": row["evidence"],
-                                                       "language": row["language"], "category": row["category"]})
+                                                       "language": row["language"], "category": row["category"],
+                                                       "raw": row.get("raw") or {}})
             entry[run["model"]] = {"prediction": row["prediction"], "correct": row["correct"],
                                    "confidence": row["confidence"], "margin": row["margin"]}
     confidence_available = any(r["confidence"] is not None for run in runs for r in run["rows"])
@@ -263,22 +343,47 @@ def diagnose_runs(run_dirs, high_conf_threshold=0.9, weak_min_support=3):
     for run in runs:
         for row in run["rows"]:
             if not row["correct"] and row["confidence"] is not None and row["confidence"] >= high_conf_threshold:
-                high_conf.append({"model": run["model"], "id": row["id"], "gold": row["gold"],
-                                  "prediction": row["prediction"], "confidence": row["confidence"],
-                                  "margin": row["margin"], "claim": row["claim"], "evidence": row["evidence"]})
+                high_conf.append({"model": run["model"], "id": row["id"], "sample_id": row["id"],
+                                  "gold": row["gold"], "prediction": row["prediction"],
+                                  "confidence": row["confidence"], "margin": row["margin"],
+                                  "claim": row["claim"], "evidence": row["evidence"]})
     high_conf.sort(key=lambda x: -x["confidence"])
-    paired = _paired(runs[0]["rows"], runs[1]["rows"]) if len(runs) >= 2 else None
-    weak = _weak_slices(runs[0]["rows"], min_support=weak_min_support)
+    comparability = _comparability(runs)
+    paired = None
+    pairwise = []
+    if len(runs) >= 2:
+        for i in range(len(runs)):
+            for j in range(i + 1, len(runs)):
+                pair = _paired(runs[i]["rows"], runs[j]["rows"], runs[i]["model"], runs[j]["model"])
+                pair["status"] = comparability["status"]
+                pairwise.append(pair)
+        paired = pairwise[0]
+        if comparability["status"] == "NOT_COMPARABLE":
+            paired = dict(paired, status="NOT_COMPARABLE", n=0, only_a_correct=0, only_b_correct=0,
+                          net_repair=0, net_degrade=0, acc_a=None, acc_b=None, delta_pp=None,
+                          mcnemar={"p": None, "status": "NOT_COMPARABLE"})
+    weak = _weak_slices(runs[0]["rows"], min_support=weak_min_support, slice_fields=slice_fields)
+    samples = [sample_index[i] for i in all_ids]
+    if sample_limit and len(samples) > int(sample_limit):
+        samples = samples[:int(sample_limit)]
+    recs = _recommendations(high_conf, weak, paired)
     return {
         "schema": "yuejian.model_diagnostics.v1",
+        "diagnostics_version": "2.0",
         "status": "COMPLETED" if runs else "EMPTY",
         "models": summaries,
+        "comparability": comparability,
         "paired": paired,
-        "samples": [sample_index[i] for i in all_ids][:200],
-        "high_confidence_errors": high_conf[:50],
+        "pairwise": pairwise,
+        "samples": samples,
+        "sample_total": len(all_ids),
+        "sample_truncated": len(samples) < len(all_ids),
+        "high_confidence_errors": high_conf[:100],
         "confidence_source": "available" if confidence_available else "confidence_unavailable",
         "weak_slices": weak,
-        "recommendations": _recommendations(high_conf, weak, paired),
+        "recommendations": recs,
+        "recommendations_text": [x["text"] for x in recs],
         "limitations": ["synthetic or fixture runs are not benchmark evidence",
-                        "confidence unavailable means no high-confidence ranking was produced"],
+                        "confidence unavailable means no high-confidence ranking was produced",
+                        "paired statistics are suppressed when comparability is NOT_COMPARABLE"],
     }

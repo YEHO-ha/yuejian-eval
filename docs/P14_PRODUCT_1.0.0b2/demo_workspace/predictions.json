@@ -1,0 +1,44 @@
+{
+  "pred_a": {
+    "alias": "pred_a",
+    "dataset": "demo",
+    "path": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\docs\\P14_PRODUCT_1.0.0b2\\demo_workspace\\imports\\20261231-185141-pred_a.jsonl",
+    "sha256": "281d8a2eea42d9e56876fa881862181a7da591c29d869013272fde73ced28b5d",
+    "n_rows": 12,
+    "n_ids": 11,
+    "n_dataset_ids": 11,
+    "n_overlap": 11,
+    "coverage": 1.0,
+    "model_name": "DemoModelA",
+    "created_at": "2026-12-31T18:51:41",
+    "read_only_source": true
+  },
+  "pred_b": {
+    "alias": "pred_b",
+    "dataset": "demo",
+    "path": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\docs\\P14_PRODUCT_1.0.0b2\\demo_workspace\\imports\\20261231-185141-pred_b.jsonl",
+    "sha256": "4be6faa84712529fde0b3dc22d681a1e94da3c88102c8a6f2b500f3e41bca84f",
+    "n_rows": 12,
+    "n_ids": 11,
+    "n_dataset_ids": 11,
+    "n_overlap": 11,
+    "coverage": 1.0,
+    "model_name": "DemoModelB",
+    "created_at": "2026-12-31T18:51:41",
+    "read_only_source": true
+  },
+  "pred_ui": {
+    "alias": "pred_ui",
+    "dataset": "demo",
+    "path": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\docs\\P14_PRODUCT_1.0.0b2\\demo_workspace\\imports\\20261231-185153-pred_a.jsonl",
+    "sha256": "281d8a2eea42d9e56876fa881862181a7da591c29d869013272fde73ced28b5d",
+    "n_rows": 12,
+    "n_ids": 11,
+    "n_dataset_ids": 11,
+    "n_overlap": 11,
+    "coverage": 1.0,
+    "model_name": "pred_ui",
+    "created_at": "2026-12-31T18:51:53",
+    "read_only_source": true
+  }
+}

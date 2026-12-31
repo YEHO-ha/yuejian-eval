@@ -1,5 +1,13 @@
 # -*- coding: utf-8 -*-
-"""P13-02C: reliability evaluation across claim, character and RAG error layers."""
+"""P14 reliability report with explicit answer-level / claim-level separation.
+
+P13 called a normal classification run "claim_level".  P14 fixes that naming:
+the classification metrics are reported as ``answer_level`` and ``claim_level``
+is reserved for the real claim extraction + evidence comparison pipeline.  The
+old ``evaluate_claim`` function remains as a compatibility alias for callers
+that really meant answer-level classification, but it is not placed in
+``claim_level`` by :func:`build_report`.
+"""
 from __future__ import annotations
 
 import json
@@ -17,14 +25,14 @@ def _read_jsonl(path):
     return rows
 
 
-def _claim_rows(run_dir):
+def _answer_rows(run_dir):
     from .model_diagnostics import load_run, _overall
     run = load_run(run_dir)
     return run, _overall(run["rows"])
 
 
-def evaluate_claim(run_dir):
-    run, overall = _claim_rows(run_dir)
+def evaluate_answer_level(run_dir):
+    run, overall = _answer_rows(run_dir)
     return {
         "status": "COMPLETED",
         "source": os.path.abspath(run_dir),
@@ -34,7 +42,14 @@ def evaluate_claim(run_dir):
         "n": len(run["rows"]),
         "samples": [{k: r.get(k) for k in ("id", "gold", "prediction", "confidence", "margin", "claim", "evidence")}
                     for r in run["rows"][:200]],
+        "layer": "answer_level",
+        "note": "classification metrics over answer/hallucination labels; NOT claim-level verification",
     }
+
+
+def evaluate_claim(run_dir):
+    """Deprecated compatibility alias: this is answer-level classification."""
+    return evaluate_answer_level(run_dir)
 
 
 def evaluate_span(gold_path, pred_path):
@@ -45,7 +60,7 @@ def evaluate_span(gold_path, pred_path):
     pred_map = load_preds(pred_path)
     result = char_span_prf(gold_rows, pred_map)
     return {"status": "COMPLETED", "gold": os.path.abspath(gold_path),
-            "pred": os.path.abspath(pred_path), "metrics": result}
+            "pred": os.path.abspath(pred_path), "metrics": result, "layer": "character_level"}
 
 
 def evaluate_span_run(run_dir):
@@ -60,7 +75,7 @@ def evaluate_span_run(run_dir):
         return {"status": "NOT_PROVIDED", "reason": "run has no character-span metrics"}
     return {"status": "COMPLETED", "source": os.path.abspath(run_dir),
             "model": (run.get("model") or {}).get("name") if isinstance(run.get("model"), dict) else run.get("model"),
-            "metrics": metrics, "n": run.get("n_rows")}
+            "metrics": metrics, "n": run.get("n_rows"), "layer": "character_level"}
 
 
 def classify_errors(rows):
@@ -84,16 +99,29 @@ def robustness(rows, scorer=None, thresholds=(0.1, 0.2, 0.3)):
     return {"status": "COMPLETED", "metrics": screen(cands, probs, thresholds=thresholds)}
 
 
-def build_report(run_dir=None, span=None, error_rows=None, robustness_rows=None, span_run_dir=None):
-    out = {"schema": "yuejian.reliability_report.v1", "status": "COMPLETED"}
+def build_report(run_dir=None, span=None, error_rows=None, robustness_rows=None, span_run_dir=None,
+                 claim_batch=None, claim_single=None):
+    out = {"schema": "yuejian.reliability_report.v2", "status": "COMPLETED"}
     run_kind = None
     if run_dir and os.path.isfile(os.path.join(run_dir, "run.json")):
         with open(os.path.join(run_dir, "run.json"), encoding="utf-8-sig") as fh:
             run_kind = json.load(fh).get("kind")
+
+    # Answer-level is the old classification layer, explicitly renamed.
     if run_dir and run_kind in (None, "classification"):
-        out["claim_level"] = evaluate_claim(run_dir)
+        out["answer_level"] = evaluate_answer_level(run_dir)
     else:
-        out["claim_level"] = {"status": "NOT_PROVIDED"}
+        out["answer_level"] = {"status": "NOT_PROVIDED"}
+
+    # Claim-level comes only from the claim pipeline.
+    if claim_batch is not None:
+        out["claim_level"] = claim_batch
+    elif claim_single is not None:
+        out["claim_level"] = claim_single
+    else:
+        out["claim_level"] = {"status": "NOT_PROVIDED",
+                              "reason": "provide answer/claim + evidence to run claim extraction and comparison"}
+
     if span:
         out["character_level"] = evaluate_span(span[0], span[1])
     elif span_run_dir:
@@ -102,16 +130,22 @@ def build_report(run_dir=None, span=None, error_rows=None, robustness_rows=None,
         out["character_level"] = evaluate_span_run(run_dir)
     else:
         out["character_level"] = {"status": "NOT_PROVIDED"}
-    if not error_rows and run_dir and out.get("claim_level", {}).get("status") == "COMPLETED":
+
+    if not error_rows and run_dir and out.get("answer_level", {}).get("status") == "COMPLETED":
         from .model_diagnostics import load_run
         error_rows = load_run(run_dir)["rows"]
     if error_rows:
         out["error_taxonomy"] = classify_errors(error_rows)
+    elif claim_batch is not None:
+        from .claim_verify import error_taxonomy
+        out["error_taxonomy"] = error_taxonomy(claim_batch.get("rows") or [])
     else:
         out["error_taxonomy"] = {"status": "NOT_PROVIDED"}
     if robustness_rows:
         out["robustness"] = robustness(robustness_rows)
     else:
         out["robustness"] = {"status": "NOT_PROVIDED"}
-    out["limitations"] = ["a missing layer is reported NOT_PROVIDED, never filled with a fake score"]
+    out["limitations"] = ["answer_level and claim_level are separate; a missing layer is NOT_PROVIDED",
+                          "claim-level heuristic output is experimental unless a real NLI model is configured",
+                          "character-level metrics do not imply claim-level verdict accuracy"]
     return out

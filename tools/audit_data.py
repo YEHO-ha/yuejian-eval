@@ -52,7 +52,9 @@ def _label_of(r):
 def audit(rows, text_field="evidence", neardup_threshold=0.9):
     n = len(rows)
     ids = [r.get("id") for r in rows if r.get("id") is not None]
-    dup_ids = sorted({i for i in ids if ids.count(i) > 1})
+    from collections import Counter
+    id_counts = Counter(ids)
+    dup_ids = sorted([i for i, count in id_counts.items() if count > 1])
     parse_errors = sum(1 for r in rows if "__parse_error__" in r)
     missing = {f: sum(1 for r in rows if not r.get(f)) for f in ("id", "claim", text_field)}
     labels = {}

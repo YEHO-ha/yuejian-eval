@@ -1,0 +1,80 @@
+{
+  "schema": "yuejian.p14_http_check.v1",
+  "status": "COMPLETED",
+  "steps": [
+    {
+      "step": "bootstrap",
+      "version": "1.0.0b2",
+      "datasets": 0
+    },
+    {
+      "step": "dataset_import",
+      "n_rows": 4
+    },
+    {
+      "step": "prediction_import",
+      "coverage": 1.0
+    },
+    {
+      "step": "workbench_run",
+      "record": {
+        "kind": "classification",
+        "total": 4,
+        "scored": 4,
+        "coverage": 1.0,
+        "total_rows": 4,
+        "scored_rows": 4,
+        "missing_predictions": 0,
+        "invalid_gold": 0,
+        "invalid_pred": 0,
+        "accuracy": 0.75,
+        "accuracy_scored": 0.75,
+        "accuracy_full_as_wrong": 0.75,
+        "macro_f1": 0.428571,
+        "macro_f1_gold_labels": 0.428571,
+        "per_class": {
+          "refutes": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "supports": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.857143,
+            "support": 3
+          }
+        },
+        "confusion": {
+          "refutes": {
+            "refutes": 0,
+            "supports": 1
+          },
+          "supports": {
+            "refutes": 0,
+            "supports": 3
+          }
+        }
+      }
+    },
+    {
+      "step": "model_diagnostics",
+      "n_rows": 4
+    },
+    {
+      "step": "data_diagnostics",
+      "schema": "yuejian.data_diagnostics.v1",
+      "review_n": 5
+    },
+    {
+      "step": "review_queue",
+      "n": 5
+    },
+    {
+      "step": "claim_check",
+      "verdict": "refutes"
+    }
+  ],
+  "workspace": "/tmp/tmpo011thzd/ws"
+}
