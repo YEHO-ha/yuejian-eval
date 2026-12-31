@@ -137,7 +137,7 @@ def _bootstrap():
             "planners": {mode: planner_status(mode, cfg) for mode in ("auto", "rule", "local_llm", "compatible_api")},
             "runs_root": cfg.get("runs_root"),
             "project": cfg.get("project") or "default",
-            "version": "1.0.0b2", "bind": "127.0.0.1",
+            "version": "1.0.0b3", "bind": "127.0.0.1",
             "pages": ["home", "agent", "datasets", "models", "plan", "running", "results",
                       "compare", "errors", "memory", "export", "settings", "plugins", "wizard"],
             "plugins": _plugins_summary(),
@@ -515,11 +515,16 @@ def _data_diagnostics(body):
                               evidence_field=body.get("evidence_field"),
                               label_field=body.get("label_field"),
                               dataset_id=str(alias or os.path.abspath(dataset)),
-                              review_root=p14_workspace.review_root(cfg))
+                              review_root=p14_workspace.review_root(cfg),
+                              scan_mode=body.get("scan_mode") or "quick",
+                              max_rows=body.get("max_rows"),
+                              review_page=int(body.get("review_page") or 1),
+                              review_page_size=int(body.get("review_page_size") or 100))
     review_dir = os.path.join(p14_workspace.review_root(cfg), "exports")
     os.makedirs(review_dir, exist_ok=True)
     review_path = os.path.join(review_dir, time.strftime("%Y%m%d-%H%M%S") + "-review.jsonl")
-    export_review_queue(result, review_path)
+    from agent.review_store import export
+    export(result.get("dataset_id"), review_path, cfg=cfg)
     result["review_queue"]["export_path"] = review_path
     return result
 
@@ -746,9 +751,45 @@ class Handler(BaseHTTPRequestHandler):
                     path = q.get("export") if q.get("export") != "1" else os.path.join(
                         p14_workspace.review_root(cfg), "exports", time.strftime("%Y%m%d-%H%M%S") + "-review.jsonl")
                     return self._json(200, {"ok": True, "export": export(q.get("dataset_id"), path, cfg=cfg)})
-                self._json(200, {"ok": True, "items": list_reviews(
+                rv = list_reviews(
                     dataset_id=q.get("dataset_id"), issue_code=q.get("issue_code"),
-                    status=q.get("status"), cfg=cfg)})
+                    status=q.get("status"), cfg=cfg,
+                    page=int(q.get("page") or 0) or None,
+                    page_size=int(q.get("page_size") or 0) or None)
+                if isinstance(rv, dict):
+                    payload = {"ok": True}
+                    payload.update(rv)
+                    self._json(200, payload)
+                else:
+                    self._json(200, {"ok": True, "items": rv})
+            except Exception as exc:
+                self._json(400, {"ok": False, "error": str(exc)})
+        elif path == "/api/agent/dataset-row":
+            try:
+                from agent.data_diagnostics import _read_jsonl
+                cfg = load_config()
+                dataset = q.get("dataset_id")
+                if not dataset:
+                    raise AgentError("dataset_id is required")
+                alias = p14_workspace.get_dataset(dataset, cfg=cfg)
+                path = alias.get("path") if alias else dataset
+                rows = _read_jsonl(path)
+                idx = int(q.get("row_index") or -1)
+                key = q.get("row_key") or ""
+                row = None
+                if 0 <= idx < len(rows):
+                    row = rows[idx]
+                elif key:
+                    for i, item in enumerate(rows):
+                        rid = str(item.get("id")) if isinstance(item, dict) else ""
+                        if rid == key or rid + "#0" == key:
+                            row, idx = item, i
+                            break
+                if row is None:
+                    raise AgentError("row not found")
+                self._json(200, {"ok": True, "row": row, "row_index": idx,
+                                 "row_key": key or str(row.get("id")),
+                                 "original_id": row.get("id"), "dataset_path": path})
             except Exception as exc:
                 self._json(400, {"ok": False, "error": str(exc)})
         elif path == "/api/agent/workbench/resources":
@@ -757,6 +798,12 @@ class Handler(BaseHTTPRequestHandler):
                 from agent.workbench_service import list_runs
                 self._json(200, {"ok": True, "workspace": p14_workspace.workspace_info(cfg),
                                  "runs": list_runs(cfg)})
+            except Exception as exc:
+                self._json(400, {"ok": False, "error": str(exc)})
+        elif path == "/api/agent/yuejian/status":
+            try:
+                from agent.yuejian_pipeline import pipeline_status
+                self._json(200, {"ok": True, "status": pipeline_status()})
             except Exception as exc:
                 self._json(400, {"ok": False, "error": str(exc)})
         elif path == "/api/agent/artifact":
@@ -842,6 +889,19 @@ class Handler(BaseHTTPRequestHandler):
                     return self._json(200, {"ok": True, "report": _reliability(body)})
                 except (AgentError, OSError, ValueError) as exc:
                     return self._json(400, {"ok": False, "error": str(exc)})
+            if self.path == "/api/agent/yuejian/run":
+                from agent.yuejian_pipeline import run_pipeline
+                return self._json(200, {"ok": True, "report": run_pipeline(
+                    body.get("claim") or body.get("answer") or "", body.get("evidence") or "",
+                    use_model=body.get("use_model"))})
+            if self.path == "/api/agent/yuejian/compare":
+                from agent.yuejian_pipeline import compare_baseline
+                from agent.data_diagnostics import _read_jsonl
+                rows = body.get("batch") or []
+                if body.get("dataset"):
+                    rows = _read_jsonl(_resolve_dataset(body["dataset"]))
+                return self._json(200, {"ok": True, "report": compare_baseline(
+                    rows, use_model=bool(body.get("use_model", True)))})
             if self.path == "/api/agent/plugins/toggle":
                 from agent.plugins.state import set_enabled
                 if not body.get("id"):

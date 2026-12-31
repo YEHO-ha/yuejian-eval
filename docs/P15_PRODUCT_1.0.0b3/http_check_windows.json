@@ -1,0 +1,121 @@
+{
+  "schema": "yuejian.p15_http_check.v1",
+  "status": "COMPLETED",
+  "steps": [
+    {
+      "step": "bootstrap",
+      "version": "1.0.0b3",
+      "datasets": 0
+    },
+    {
+      "step": "dataset_import",
+      "n_rows": 3
+    },
+    {
+      "step": "prediction_import",
+      "coverage": 1.0
+    },
+    {
+      "step": "workbench_run",
+      "metrics": {
+        "kind": "classification",
+        "metrics_version": "3.0",
+        "total": 3,
+        "dataset_total_rows": 3,
+        "valid_scored_rows": 3,
+        "coverage": 1.0,
+        "accuracy": 0.333333,
+        "accuracy_valid": 0.333333,
+        "accuracy_scored": 0.333333,
+        "accuracy_full_as_wrong": 0.333333,
+        "macro_f1": 0.166667,
+        "macro_f1_valid": 0.166667,
+        "macro_f1_full_as_wrong": 0.166667,
+        "per_class": {
+          "insufficient": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "refutes": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "supports": {
+            "precision": 0.333333,
+            "recall": 1.0,
+            "f1": 0.5,
+            "support": 1
+          }
+        },
+        "missing_predictions": 0,
+        "missing_prediction_rows": 0,
+        "ambiguous_predictions": 0,
+        "invalid_gold": 0,
+        "invalid_pred": 0,
+        "invalid_gold_rows": 0,
+        "invalid_prediction_rows": 0,
+        "label_space": [
+          "insufficient",
+          "refutes",
+          "supports"
+        ],
+        "alignment_status": "OK",
+        "trustworthy_pairing": true,
+        "duplicate_dataset_ids": {},
+        "duplicate_prediction_ids": {},
+        "missing_row_keys": [],
+        "ambiguous_row_keys": []
+      }
+    },
+    {
+      "step": "model_diagnostics",
+      "n_rows": 3,
+      "coverage": 1.0
+    },
+    {
+      "step": "data_diagnostics",
+      "schema": "yuejian.data_diagnostics.v1",
+      "review_n": 2,
+      "scan": {
+        "mode": "quick",
+        "eligible_rows": 0,
+        "sampled_rows": 0,
+        "skipped_rows": 0,
+        "candidate_pairs_generated": 0,
+        "candidate_pairs_compared": 0,
+        "matches": 0,
+        "threshold": 0.9,
+        "capped": false,
+        "truncated": false,
+        "coverage": 0.0,
+        "coverage_of_eligible": 0.0,
+        "uncovered_reason": "ineligible_short_rows",
+        "excluded_short_rows": 3
+      }
+    },
+    {
+      "step": "review_queue",
+      "n": 2,
+      "total": 2
+    },
+    {
+      "step": "claim_check",
+      "verdict": "insufficient",
+      "actual_method": "RULE_HEURISTIC"
+    },
+    {
+      "step": "yuejian_status",
+      "overall": "PARTIAL_RULE_ONLY",
+      "stages": 5
+    },
+    {
+      "step": "dataset_row",
+      "row_id": "1"
+    }
+  ],
+  "workspace": "C:\\Users\\YEHO\\AppData\\Local\\Temp\\tmpgdjv0s2h\\ws"
+}

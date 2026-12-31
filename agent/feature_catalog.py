@@ -116,7 +116,7 @@ def build_catalog():
             entries.append(_entry(rel, path.name, _category_for(rel, path.name)))
     return {
         "schema": "yuejian.feature_catalog.v1",
-        "version": "1.0.0b2",
+        "version": "1.0.0b3",
         "generated_from": ["agent/*.py", "tools/*.py"],
         "categories": list(VALID_CATEGORIES),
         "statuses": list(VALID_STATUSES),

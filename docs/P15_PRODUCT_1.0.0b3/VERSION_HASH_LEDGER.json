@@ -1,0 +1,31 @@
+{
+  "schema": "yuejian.p15.release_manifest.v1",
+  "version": "1.0.0b3",
+  "frozen_engine": "0.6.0rc1",
+  "wheel": {
+    "path": "dist_p15/yuejian_eval-1.0.0b3-py3-none-any.whl",
+    "bytes": 1289188,
+    "sha256": "99fdd500a16e84e7ccc03b23bf6ee3f73989494cf6285ee52416a500514c03e3"
+  },
+  "tests": {"ran": 1433, "status": "OK", "skipped": 1},
+  "feature_catalog": {"total": 202, "core": 33, "professional": 49, "foundation": 57, "experimental": 63},
+  "public_release": "PUBLIC_RELEASE_PENDING_USER_CONFIRMATION",
+  "human_trial": "BLOCKED_NO_REAL_PARTICIPANT",
+  "preserved_baselines": {
+    "p13_wheel": "dist_p13/yuejian_eval-1.0.0b1-py3-none-any.whl",
+    "p13_sha256": "8f56e40c32191405f2ebe09ac92e8ca47920b4c9355459b911f9a33ae75ea930",
+    "p14_wheel": "dist_p14/yuejian_eval-1.0.0b2-py3-none-any.whl",
+    "p14_sha256": "b8cc75e7f0742a0f9bbd5ffce850115050244358922e35249e5a061e35d510b4"
+  },
+  "real_acceptance": {
+    "model_diagnostics": "real_acceptance.json",
+    "claim_level": "claim_level_acceptance.json",
+    "answer_level": "answer_level_acceptance.json",
+    "data_governance_40k_quick": "data_governance_40k_quick.json",
+    "data_governance_40k_deep": "data_governance_40k_deep.json",
+    "data_governance_relation_quick": "data_governance_relation_quick.json",
+    "span": "evidence/real/span_misattr_report.json",
+    "ui": "screenshots/acceptance.json",
+    "visual_audit": "screenshots/visual_audit.json"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "schema": "yuejian.reliability_report.v2",
+  "status": "COMPLETED",
+  "answer_level": {
+    "status": "COMPLETED",
+    "source": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\docs\\P13_PRODUCT_1.0.0b1\\runs\\mdeberta_ragtruth50",
+    "model": "mDeBERTa-v3-base-mnli-xnli",
+    "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\docs\\P13_PRODUCT_1.0.0b1\\runs\\mdeberta_ragtruth50\\dataset.jsonl",
+    "metrics": {
+      "total": 50,
+      "dataset_total_rows": 50,
+      "valid_scored_rows": 50,
+      "scored": 50,
+      "coverage": 1.0,
+      "accuracy": 0.68,
+      "accuracy_valid": 0.68,
+      "accuracy_full_as_wrong": 0.68,
+      "missing_predictions": 0,
+      "invalid_gold": 0,
+      "per_class": {
+        "faithful": {
+          "precision": 0.8,
+          "recall": 0.48,
+          "f1": 0.6,
+          "support": 25
+        },
+        "hallucinated": {
+          "precision": 0.628571,
+          "recall": 0.88,
+          "f1": 0.733333,
+          "support": 25
+        }
+      },
+      "n_errors": 16
+    },
+    "n": 50,
+    "samples": [],
+    "layer": "answer_level",
+    "note": "classification metrics over answer/hallucination labels; NOT claim-level verification"
+  },
+  "claim_level": {
+    "status": "NOT_PROVIDED",
+    "reason": "provide answer/claim + evidence to run claim extraction and comparison"
+  },
+  "character_level": {
+    "status": "NOT_PROVIDED"
+  },
+  "error_taxonomy": {
+    "n_rows": 50,
+    "categories": {
+      "all": {
+        "n": 50,
+        "n_scored": 50,
+        "n_errors": 16,
+        "error_rate": 0.32,
+        "top_confusions": [
+          {
+            "confusion": "faithful->hallucinated",
+            "count": 13
+          },
+          {
+            "confusion": "hallucinated->faithful",
+            "count": 3
+          }
+        ],
+        "example_ids": [
+          "15555",
+          "13919",
+          "7096",
+          "15130",
+          "857",
+          "8666",
+          "10017",
+          "10818",
+          "15346",
+          "6246"
+        ],
+        "n_unscored_or_failed": 0
+      }
+    }
+  },
+  "robustness": {
+    "status": "NOT_PROVIDED"
+  },
+  "limitations": [
+    "answer_level and claim_level are separate; a missing layer is NOT_PROVIDED",
+    "claim-level heuristic output is experimental unless a real NLI model is configured",
+    "character-level metrics do not imply claim-level verdict accuracy"
+  ]
+}

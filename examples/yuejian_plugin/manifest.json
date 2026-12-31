@@ -2,22 +2,31 @@
   "schema": "yuejian.plugin.v1",
   "id": "yuejian-specialty",
   "name": "粤鉴 AI 专项插件",
-  "version": "1.0.0b1",
-  "kind": "model_and_contract_adapter",
-  "description": "可选的粤鉴模型/数据契约/诊断适配器；不安装不影响通用软件。",
+  "version": "1.0.0-b3",
+  "kind": "task",
+  "description": "可选的粤鉴声明抽取/限定分析/证据选择/三态核验/字符疑点定位流水线；不安装不影响通用软件。",
   "entrypoint": "yuejian_plugin.py",
   "default_enabled": false,
   "requires": ["python>=3.9"],
-  "optional_dependencies": ["yuejian-eval"],
+  "optional_dependencies": ["yuejian-eval", "transformers", "torch"],
   "config": {
+    "config_file": "YJ_YUEJIAN_CONFIG",
     "model_path": "YJ_YUEJIAN_MODEL_PATH",
     "data_contract": "YJ_YUEJIAN_DATA_CONTRACT",
     "label_map": "YJ_YUEJIAN_LABEL_MAP"
   },
-  "capabilities": ["model_adapter", "data_contract", "diagnosis_bridge"],
+  "stages": [
+    {"id": "claim_extractor", "type": "rule", "required": true},
+    {"id": "qualifier", "type": "rule", "required": true},
+    {"id": "evidence_selector", "type": "heuristic", "required": true},
+    {"id": "relation_verifier", "type": "hf_local", "required": false, "label_order_required": true},
+    {"id": "doubt_localizer", "type": "rule", "required": true}
+  ],
+  "capabilities": ["claim_pipeline", "model_adapter", "data_contract", "diagnosis_bridge"],
   "security": {
     "executes_external_code": false,
     "network": false,
-    "reads_internal_paths_by_default": false
+    "reads_internal_paths_by_default": false,
+    "weights_bundled": false
   }
 }

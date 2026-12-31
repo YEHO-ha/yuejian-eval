@@ -12,6 +12,7 @@ import re
 
 from .claim_extract import extract_claims, extract_answer
 from .qualifier import analyze as analyze_qualifiers
+from .claim_semantics import compare_semantics
 from .contracts import AgentError
 
 LABELS = ("supports", "refutes", "insufficient")
@@ -109,25 +110,35 @@ def _nli(claim, evidence, model_dir):
 
 
 def _heuristic(claim, evidence_text):
-    overlap = _overlap(claim, evidence_text)
-    c_nums = _numbers(claim)
-    e_vals = {round(v, 6) for _, _, v, _ in _numbers(evidence_text)}
-    missing_numbers = [(a, b, v, s) for (a, b, v, s) in c_nums if round(v, 6) not in e_vals]
-    c_neg = bool(re.search(r"(?:不|沒|没|無|无|未|非|否|not|never|no)", claim, re.I))
-    e_neg = bool(re.search(r"(?:不|沒|没|無|无|未|非|否|not|never|no)", evidence_text, re.I))
-    if missing_numbers:
-        verdict, reason = "refutes", "number_missing_from_evidence"
-    elif c_neg != e_neg and overlap >= 0.20:
-        verdict, reason = "refutes", "negation_polarity_mismatch"
-    elif overlap >= 0.75:
-        verdict, reason = "supports", "high_lexical_overlap"
-    else:
-        verdict, reason = "insufficient", "insufficient_evidence_overlap"
-    scores = {"supports": round(overlap, 6), "refutes": round(max(0.0, 1.0 - overlap) if verdict == "refutes" else 0.0, 6),
-              "insufficient": round(max(0.0, 1.0 - overlap), 6)}
-    return {"status": "COMPLETED", "verdict": verdict, "confidence": round(max(scores.values()), 6),
-            "scores": scores, "method": "EXPERIMENTAL_HEURISTIC", "experimental": True,
-            "reason": reason, "missing_numbers": [x[3] for x in missing_numbers]}
+    """P15 semantic shortlist.  No calibrated confidence is exposed."""
+    semantic = compare_semantics(claim, evidence_text)
+    verdict = semantic["relation"]
+    components = {
+        "evidence_coverage": round(_overlap(claim, evidence_text), 6),
+        "semantic_supports": len(semantic.get("supports") or []),
+        "semantic_conflicts": len(semantic.get("conflicts") or []),
+        "scope_mismatch": len(semantic.get("scope_mismatch") or []),
+        "matched_numbers": len(semantic.get("matched_numbers") or []),
+    }
+    return {
+        "status": "COMPLETED",
+        "verdict": verdict,
+        "confidence": None,
+        "scores": {"supports": 0.0, "refutes": 0.0, "insufficient": 1.0}
+        if verdict == "insufficient" else {"supports": 0.0, "refutes": 0.0, "insufficient": 0.0},
+        "score_type": "HEURISTIC_UNCALIBRATED",
+        "heuristic_components": components,
+        "method": "EXPERIMENTAL_HEURISTIC",
+        "actual_method": "RULE_HEURISTIC",
+        "experimental": True,
+        "reason": ",".join(semantic.get("reason_codes") or []),
+        "semantic": semantic,
+        "conflicts": semantic.get("conflicts") or [],
+        "scope_mismatch": semantic.get("scope_mismatch") or [],
+        "doubt_spans": semantic.get("doubt_spans") or [],
+        "missing_numbers": semantic.get("missing_numbers") or [],
+        "review_status": semantic.get("review_status"),
+    }
 
 
 def _doubt_spans(claim, evidence_text, verdict, qualifiers):
@@ -162,29 +173,78 @@ def compare_claim(claim, evidence, model_dir=None):
     evidences = _select(claim, _normalize_evidence(evidence), topk=2)
     evidence_text = "\n".join(x.get("text", "") for x in evidences)
     qualifiers = analyze_qualifiers(claim)
+    model_status = "NOT_PROVIDED"
     if not str(evidence_text).strip():
-        judged = {"status": "COMPLETED", "verdict": "insufficient", "confidence": 0.0,
-                  "scores": {"supports": 0.0, "refutes": 0.0, "insufficient": 1.0},
-                  "method": "EXPERIMENTAL_HEURISTIC", "experimental": True, "reason": "no_evidence"}
+        semantic = compare_semantics(claim, "")
+        judged = {
+            "status": "COMPLETED", "verdict": "insufficient", "confidence": None,
+            "scores": None, "score_type": "HEURISTIC_UNCALIBRATED",
+            "method": "EXPERIMENTAL_HEURISTIC", "actual_method": "RULE_HEURISTIC",
+            "experimental": True, "reason": "no_evidence",
+            "semantic": semantic, "conflicts": [], "scope_mismatch": [], "doubt_spans": [],
+            "review_status": "pending_verification",
+        }
     elif model_dir:
+        model_status = "AVAILABLE"
         judged = _nli(claim, evidence_text, model_dir)
         if judged.get("status") != "COMPLETED":
-            judged = _heuristic(claim, evidence_text)
-            judged["model_note"] = model_dir
+            semantic = compare_semantics(claim, evidence_text)
+            judged = {
+                "status": "COMPLETED", "verdict": semantic["relation"], "confidence": None,
+                "scores": None, "score_type": "HEURISTIC_UNCALIBRATED",
+                "method": "EXPERIMENTAL_HEURISTIC", "actual_method": "RULE_HEURISTIC_FALLBACK",
+                "experimental": True, "reason": judged.get("reason") or "model_unavailable",
+                "model_status": "FAILED", "model_path": model_dir,
+                "semantic": semantic, "conflicts": semantic.get("conflicts") or [],
+                "scope_mismatch": semantic.get("scope_mismatch") or [],
+                "doubt_spans": semantic.get("doubt_spans") or [],
+                "review_status": "pending_verification" if semantic["relation"] == "insufficient" else "auto_checked",
+            }
+        else:
+            model_status = "REAL_MODEL"
+            judged["actual_method"] = "REAL_NLI_MODEL"
+            judged["score_type"] = "RAW_MODEL_SCORE_UNCALIBRATED"
+            judged["calibration_status"] = "RAW_MODEL_SCORE"
+            judged["semantic"] = compare_semantics(claim, evidence_text)
     else:
-        judged = _heuristic(claim, evidence_text)
-    spans = _doubt_spans(claim, evidence_text, judged.get("verdict"), qualifiers)
+        semantic = compare_semantics(claim, evidence_text)
+        judged = {
+            "status": "COMPLETED", "verdict": semantic["relation"], "confidence": None,
+            "scores": None, "score_type": "HEURISTIC_UNCALIBRATED",
+            "method": "EXPERIMENTAL_HEURISTIC", "actual_method": "RULE_HEURISTIC",
+            "experimental": True, "reason": ",".join(semantic.get("reason_codes") or []),
+            "semantic": semantic, "conflicts": semantic.get("conflicts") or [],
+            "scope_mismatch": semantic.get("scope_mismatch") or [],
+            "doubt_spans": semantic.get("doubt_spans") or [],
+            "review_status": semantic.get("review_status"),
+        }
+    spans = judged.get("doubt_spans")
+    if spans is None:
+        spans = _doubt_spans(claim, evidence_text, judged.get("verdict"), qualifiers)
     return {
-        "schema": "yuejian.claim_verification.v1",
+        "schema": "yuejian.claim_verification.v2",
         "claim": claim,
         "evidence_used": evidences,
         "qualifiers": qualifiers,
         "verdict": judged.get("verdict"),
         "confidence": judged.get("confidence"),
         "scores": judged.get("scores"),
+        "score_type": judged.get("score_type", "HEURISTIC_UNCALIBRATED"),
+        "heuristic_components": judged.get("heuristic_components"),
         "method": judged.get("method"),
+        "actual_method": judged.get("actual_method", "RULE_HEURISTIC"),
+        "model_status": judged.get("model_status", model_status),
+        "calibration_status": judged.get("calibration_status"),
         "experimental": bool(judged.get("experimental")),
         "reason": judged.get("reason"),
+        "review_status": judged.get("review_status", "pending_verification"),
+        "judgement_basis": {
+            "supports": (judged.get("semantic") or {}).get("supports") or [],
+            "conflicts": judged.get("conflicts") or [],
+            "scope_mismatch": judged.get("scope_mismatch") or [],
+            "reason_codes": (judged.get("semantic") or {}).get("reason_codes") or [],
+        },
+        "semantics": judged.get("semantic"),
         "doubt_spans": spans,
         "evidence_ids": [x.get("id") for x in evidences],
         "status": judged.get("status"),
@@ -205,14 +265,25 @@ def run_single(answer=None, claim=None, evidence=None, model_dir=None, source_id
         results.append(result)
     counts = {label: sum(1 for x in results if x.get("verdict") == label) for label in LABELS}
     verdict = "refutes" if counts["refutes"] else ("insufficient" if counts["insufficient"] else "supports")
+    actual_methods = sorted({x.get("actual_method") for x in results if x.get("actual_method")})
+    actual_claim = "MIXED" if len(actual_methods) > 1 else (actual_methods[0] if actual_methods else "RULE_HEURISTIC")
     return {
         "schema": "yuejian.claim_reliability.v1", "status": "COMPLETED",
         "input": {"answer": answer, "claim": claim, "source_id": source_id},
         "claims": results, "n_claims": len(results), "counts": counts, "verdict": verdict,
-        "method": "claim_extract+qualifier+evidence_compare",
+        "method": "claim_extract+qualifier+semantic_compare",
         "layers": {"answer_level": "NOT_PROVIDED", "claim_level": "EXPERIMENTAL_HEURISTIC" if not model_dir else "REAL_MODEL",
-                   "character_level": "doubt_spans_only"},
+                   "actual_claim_level": actual_claim, "character_level": "doubt_spans_only"},
+        "layer_methods": {
+            "claim_extraction": "RULE_HEURISTIC",
+            "qualifier": "RULE_HEURISTIC",
+            "evidence_selection": "HEURISTIC_STRESS",
+            "claim_verdict": actual_claim,
+            "doubt_span": "RULE_HEURISTIC",
+        },
+        "model_status": "NOT_PROVIDED" if not model_dir else ("FAILED" if actual_claim == "RULE_HEURISTIC_FALLBACK" else "REAL_MODEL"),
         "limitations": ["heuristic extraction/verification is experimental without a real NLI model and gold labels",
+                        "heuristic scores are uncalibrated review signals, not calibrated confidence",
                         "doubt spans are cues for review, not proof"],
     }
 
@@ -234,15 +305,31 @@ def evaluate_batch(rows, answer_field="answer", claim_field=None, evidence_field
     counts = {label: sum(1 for x in items if x.get("verdict") == label) for label in LABELS}
     offsets_ok = sum(1 for x in items for c in x.get("claims", []) if c.get("offset_ok"))
     offsets_total = sum(len(x.get("claims", [])) for x in items)
+    method_counts = {}
+    for item in items:
+        for claim in item.get("claims") or []:
+            method = claim.get("actual_method") or "RULE_HEURISTIC"
+            method_counts[method] = method_counts.get(method, 0) + 1
+    actual_claim = "MIXED" if len(method_counts) > 1 else (next(iter(method_counts)) if method_counts else "NOT_PROVIDED")
     return {
         "schema": "yuejian.claim_batch.v1", "status": "COMPLETED",
         "n_rows": len(items), "rows": items, "counts": counts,
         "offset_integrity": round(offsets_ok / offsets_total, 6) if offsets_total else None,
-        "method": "claim_extract+qualifier+evidence_compare",
+        "method": "claim_extract+qualifier+semantic_compare",
         "layers": {"answer_level": "NOT_PROVIDED",
-                   "claim_level": "REAL_MODEL" if model_dir else "EXPERIMENTAL_HEURISTIC",
+                   "claim_level": "EXPERIMENTAL_HEURISTIC" if not model_dir else "REAL_MODEL",
+                   "actual_claim_level": actual_claim,
                    "character_level": "doubt_spans_only"},
-        "limitations": ["batch claim verdicts are not gold accuracy without human claim-level labels"],
+        "layer_methods": {
+            "claim_extraction": "RULE_HEURISTIC",
+            "qualifier": "RULE_HEURISTIC",
+            "evidence_selection": "HEURISTIC_STRESS",
+            "claim_verdict": actual_claim,
+            "doubt_span": "RULE_HEURISTIC",
+        },
+        "layer_method_counts": method_counts,
+        "limitations": ["batch claim verdicts are not gold accuracy without human claim-level labels",
+                        "heuristic verdicts and doubt spans are uncalibrated review signals"],
     }
 
 
@@ -251,11 +338,18 @@ def error_taxonomy(items):
     for item in items or []:
         for claim in item.get("claims") or []:
             verdict = claim.get("verdict")
-            method = claim.get("method")
+            reasons = claim.get("judgement_basis", {}).get("reason_codes") or []
             if verdict == "refutes":
-                code = "claim_contradicted" if method == "REAL_MODEL" else "claim_unsupported_or_contradicted"
+                if any("QUANTITY" in x for x in reasons):
+                    code = "claim_numeric_conflict"
+                elif any("NEGATION" in x for x in reasons):
+                    code = "claim_negation_conflict"
+                elif any("TIME" in x or "PLACE" in x or "SCOPE" in x for x in reasons):
+                    code = "claim_scope_mismatch"
+                else:
+                    code = "claim_contradicted"
             elif verdict == "insufficient":
-                code = "evidence_missing"
+                code = "lexical_overlap_not_support" if any("LEXICAL" in x for x in reasons) else "evidence_missing"
             else:
                 code = "claim_supported"
             out[code] = out.get(code, 0) + 1

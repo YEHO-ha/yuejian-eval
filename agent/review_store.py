@@ -84,7 +84,8 @@ def _latest_decisions(cfg=None):
     return latest
 
 
-def list_reviews(dataset_id=None, issue_code=None, status=None, cfg=None):
+def list_reviews(dataset_id=None, issue_code=None, status=None, cfg=None,
+                 page=None, page_size=None):
     latest = _latest_decisions(cfg)
     out = []
     if dataset_id:
@@ -108,6 +109,16 @@ def list_reviews(dataset_id=None, issue_code=None, status=None, cfg=None):
             if status and merged.get("status") != status:
                 continue
             out.append(merged)
+    if page is not None or page_size is not None:
+        page = max(1, int(page or 1))
+        page_size = max(1, int(page_size or 50))
+        start = (page - 1) * page_size
+        counts = {}
+        for item in out:
+            counts[item.get("issue_code")] = counts.get(item.get("issue_code"), 0) + 1
+        return {"items": out[start:start + page_size], "total": len(out), "page": page,
+                "page_size": page_size, "has_more": start + page_size < len(out),
+                "issue_stats": counts}
     return out
 
 

@@ -96,15 +96,24 @@ def _canonical_rows(rows, claim_field=None, evidence_field=None, label_field=Non
               "answer": answer_field, "claim": claim_field, "evidence": evidence_field,
               "label": label_field, "reference": reference_field, "source": source_field}
     out = []
+    seen_ids = Counter()
     for idx, row in enumerate(rows):
         if not isinstance(row, dict):
             continue
         item = dict(row)
         original_id = _get(row, values["id"])
-        row_key = str(original_id) if original_id is not None and str(original_id) != "" else "row:%d" % idx
+        if original_id is not None and str(original_id) != "":
+            base_key = str(original_id)
+            occurrence = seen_ids[base_key]
+            seen_ids[base_key] += 1
+            row_key = base_key if occurrence == 0 else "%s#%d" % (base_key, occurrence)
+        else:
+            occurrence = 0
+            row_key = "row:%d" % idx
         item["_row_key"] = row_key
         item["_row_index"] = idx
         item["_original_id"] = original_id
+        item["_occurrence"] = occurrence
         answer = _flatten(_get(row, answer_field)) if answer_field else _flatten(row.get("answer"))
         claim_value = _flatten(_get(row, claim_field)) if claim_field else ""
         claim_source = claim_field if claim_field else None
@@ -148,7 +157,8 @@ def _duplicate_id_groups(rows):
         if len(items) > 1:
             out.append({"id": rid, "count": len(items),
                         "row_ids": [x["_row_key"] for x in items],
-                        "row_indexes": [x["_row_index"] for x in items]})
+                        "row_indexes": [x["_row_index"] for x in items],
+                        "original_ids": [x.get("_original_id") for x in items]})
     return out
 
 
@@ -166,13 +176,134 @@ def _duplicate_content_groups(rows):
         if len(items) > 1:
             out.append({"content_sha": sig[:16], "count": len(items),
                         "row_ids": [x["_row_key"] for x in items],
-                        "row_indexes": [x["_row_index"] for x in items]})
-    return out[:200]
+                        "row_indexes": [x["_row_index"] for x in items],
+                        "original_ids": [x.get("_original_id") for x in items]})
+    return out
 
 
-def _near_duplicate_groups(rows, threshold=0.9, max_rows=12000, max_pairs=50000):
-    """Bounded near-duplicate shortlist; never an O(n^2) full comparison."""
+_MERSENNE = (1 << 61) - 1
+
+
+def _shingles(text, k=3):
+    text = _norm(text)
+    if not text:
+        return set()
+    if len(text) <= k:
+        return {text}
+    return {text[i:i + k] for i in range(len(text) - k + 1)}
+
+
+def _minhash_signature(shingles, n_hashes=32):
+    if not shingles:
+        return []
+    ordered = sorted(shingles)[:128]
+    sig = []
+    for seed in range(n_hashes):
+        best = None
+        for value in ordered:
+            h = (seed + 1) * 1315423911 + sum((i + 1) * ord(ch) for i, ch in enumerate(value))
+            h = ((h ^ (h >> 13)) * 1274126177) & _MERSENNE
+            best = h if best is None or h < best else best
+        sig.append(best)
+    return sig
+
+
+def _jaccard(a, b):
+    if not a and not b:
+        return 1.0
+    if not a or not b:
+        return 0.0
+    return len(a & b) / float(len(a | b))
+
+
+def _minhash_near_groups(rows, threshold=0.9, max_rows=40000, max_pairs=500000):
+    """MinHash + LSH candidate generation with exact Jaccard verification."""
     candidates = [r for r in rows if len(_norm(r.get("claim") or r.get("evidence"))) >= 20]
+    skipped = max(0, len(candidates) - max_rows)
+    candidates = candidates[:max_rows]
+    shingle_map = {}
+    sigs = []
+    for row in candidates:
+        text = _norm(row.get("claim")) + "\n" + _norm(row.get("evidence"))[:4000]
+        shingles = _shingles(text, 3)
+        shingle_map[row["_row_key"]] = shingles
+        sigs.append(_minhash_signature(shingles, 64))
+    bands = 8
+    rows_per_band = 4
+    buckets = defaultdict(list)
+    for idx, sig in enumerate(sigs):
+        if not sig:
+            continue
+        for band in range(bands):
+            start = band * rows_per_band
+            key = tuple(sig[start:start + rows_per_band])
+            buckets[(band, key)].append(idx)
+    pairs = 0
+    compared = 0
+    matched = []
+    seen = set()
+    truncated = False
+    for bucket in buckets.values():
+        if len(bucket) < 2:
+            continue
+        for i in range(len(bucket)):
+            for j in range(i + 1, len(bucket)):
+                a_idx, b_idx = bucket[i], bucket[j]
+                key = tuple(sorted((a_idx, b_idx)))
+                if key in seen:
+                    continue
+                seen.add(key)
+                pairs += 1
+                if pairs > max_pairs:
+                    truncated = True
+                    break
+                a, b = candidates[a_idx], candidates[b_idx]
+                compared += 1
+                sim = _jaccard(shingle_map.get(a["_row_key"], set()), shingle_map.get(b["_row_key"], set()))
+                if sim >= threshold:
+                    matched.append((a, b, round(sim, 6)))
+            if truncated:
+                break
+        if truncated:
+            break
+    # connected components
+    parent = {}
+
+    def find(x):
+        parent.setdefault(x, x)
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for a, b, _ in matched:
+        ra, rb = find(a["_row_key"]), find(b["_row_key"])
+        if ra != rb:
+            parent[rb] = ra
+    clusters = defaultdict(list)
+    for row in candidates:
+        if row["_row_key"] in parent:
+            clusters[find(row["_row_key"])].append(row)
+    groups = []
+    for items in clusters.values():
+        if len(items) > 1:
+            groups.append({"count": len(items), "row_ids": [x["_row_key"] for x in items],
+                           "row_indexes": [x["_row_index"] for x in items],
+                           "original_ids": [x.get("_original_id") for x in items]})
+    return groups, {"mode": "deep", "eligible_rows": len(candidates), "sampled_rows": len(candidates),
+                    "skipped_rows": skipped, "candidate_pairs_generated": pairs,
+                    "candidate_pairs_compared": compared, "matches": len(matched),
+                    "threshold": threshold, "truncated": truncated,
+                    "coverage": round(len(candidates) / len(rows), 6) if rows else 0.0,
+                    "uncovered_reason": "max_rows" if skipped else None}
+
+
+def _near_duplicate_groups(rows, threshold=0.9, max_rows=12000, max_pairs=50000, scan_mode="quick"):
+    if scan_mode == "deep":
+        return _minhash_near_groups(rows, threshold=threshold, max_rows=max_rows, max_pairs=max_pairs)
+    """Bounded quick shortlist; never an O(n^2) full comparison."""
+    eligible = [r for r in rows if len(_norm(r.get("claim") or r.get("evidence"))) >= 20]
+    candidates = list(eligible)
     skipped = 0
     if len(candidates) > max_rows:
         step = max(1, len(candidates) // max_rows)
@@ -239,9 +370,16 @@ def _near_duplicate_groups(rows, threshold=0.9, max_rows=12000, max_pairs=50000)
     for items in clusters.values():
         if len(items) > 1:
             out.append({"count": len(items), "row_ids": [x["_row_key"] for x in items],
-                        "row_indexes": [x["_row_index"] for x in items]})
-    return out[:200], {"sampled_rows": len(candidates), "skipped_rows": skipped,
-                       "compared_pairs": pairs, "capped": pairs > max_pairs}
+                        "row_indexes": [x["_row_index"] for x in items],
+                        "original_ids": [x.get("_original_id") for x in items]})
+    return out, {"mode": "quick", "eligible_rows": len(eligible), "sampled_rows": len(candidates), "skipped_rows": skipped,
+                 "candidate_pairs_generated": pairs, "candidate_pairs_compared": pairs,
+                 "matches": len(out), "threshold": threshold,
+                 "capped": pairs > max_pairs, "truncated": pairs > max_pairs,
+                 "coverage": round(len(candidates) / len(rows), 6) if rows else 0.0,
+                 "coverage_of_eligible": round(len(candidates) / len(eligible), 6) if eligible else 0.0,
+                 "uncovered_reason": "max_rows" if skipped else ("ineligible_short_rows" if len(candidates) < len(rows) else ("max_pairs" if pairs > max_pairs else None)),
+                 "excluded_short_rows": len(rows) - len(eligible)}
 
 
 def _missing_fields(rows):
@@ -253,7 +391,7 @@ def _missing_fields(rows):
     for field, fn in checks.items():
         row_ids = [r["_row_key"] for r in rows if not fn(r)]
         if row_ids:
-            out[field] = row_ids[:500]
+            out[field] = row_ids
     return out
 
 
@@ -269,8 +407,9 @@ def _label_conflicts(rows):
             conflicts.append({"text_sha": hashlib.sha256(text.encode("utf-8")).hexdigest()[:16],
                               "labels": labels, "n_labels": len(labels),
                               "row_ids": [x["_row_key"] for x in items],
-                              "row_indexes": [x["_row_index"] for x in items]})
-    return conflicts[:100]
+                              "row_indexes": [x["_row_index"] for x in items],
+                              "original_ids": [x.get("_original_id") for x in items]})
+    return conflicts
 
 
 def _ids_from_examples(report, rows_by_key):
@@ -343,13 +482,29 @@ def _review_items(rows, audit, conflicts, provenance, contamination, near_groups
     for item in items:
         if not item.get("row_ids"):
             item["row_ids"] = [r["_row_key"] for r in rows[:50]]
+    row_by_key = {r["_row_key"]: r for r in rows}
+    for item in items:
+        keys = [str(x) for x in (item.get("row_ids") or [])]
+        item["row_indexes"] = item.get("row_indexes") or [
+            row_by_key[x]["_row_index"] for x in keys if x in row_by_key]
+        item["original_ids"] = item.get("original_ids") or [
+            row_by_key[x].get("_original_id") for x in keys if x in row_by_key]
+        item["occurrences"] = [row_by_key[x].get("_occurrence", 0) for x in keys if x in row_by_key]
+        item["stable_record_ids"] = [
+            {"row_key": x, "row_index": row_by_key[x]["_row_index"],
+             "original_id": row_by_key[x].get("_original_id"),
+             "occurrence": row_by_key[x].get("_occurrence", 0)}
+            for x in keys if x in row_by_key]
+        if item["stable_record_ids"]:
+            item["locator"] = item["stable_record_ids"][0]
     return items
 
 
 def diagnose_dataset(dataset_path, train_path=None, version_root=None,
                      text_field="evidence", near_threshold=0.9,
                      claim_field=None, evidence_field=None, label_field=None,
-                     dataset_id=None, review_root=None):
+                     dataset_id=None, review_root=None, scan_mode="quick",
+                     max_rows=None, review_page=1, review_page_size=100):
     raw_rows = _read_jsonl(dataset_path)
     rows, field_map = _canonical_rows(raw_rows, claim_field, evidence_field, label_field)
     from ._tooling import tool_module
@@ -359,9 +514,13 @@ def diagnose_dataset(dataset_path, train_path=None, version_root=None,
     conflict = conflict_report(rows, text_field=text_field)
     audit_result["conflict_items"] = conflict.get("items") or []
     conflicts = _label_conflicts(rows)
-    near_groups, near_meta = _near_duplicate_groups(rows, threshold=near_threshold)
+    if max_rows is None:
+        max_rows = 40000 if scan_mode == "deep" else 12000
+    near_groups, near_meta = _near_duplicate_groups(
+        rows, threshold=near_threshold, max_rows=max_rows, scan_mode=scan_mode)
     audit_result["near_duplicate_groups"] = len(near_groups)
     audit_result["near_duplicate_meta"] = near_meta
+    audit_result["scan"] = near_meta
 
     contamination = {"status": "NOT_PROVIDED"}
     provenance = {"status": "NOT_PROVIDED"}
@@ -380,7 +539,19 @@ def diagnose_dataset(dataset_path, train_path=None, version_root=None,
     review_items = _review_items(rows, audit_result, conflicts, provenance, contamination, near_groups, near_meta)
     for item in review_items:
         item["dataset_id"] = dataset_id or os.path.abspath(dataset_path)
-        item["review_id"] = review_store.review_id(item["dataset_id"], item.get("issue_code"), item.get("row_ids"))
+        item["review_id"] = review_store.review_id(item["dataset_id"], item.get("issue_code"),
+                                                   [x.get("row_key") for x in item.get("stable_record_ids") or []]
+                                                   or item.get("row_ids"))
+    page = max(1, int(review_page or 1))
+    page_size = max(1, int(review_page_size or 100))
+    start = (page - 1) * page_size
+    issue_stats = {}
+    severity_stats = {}
+    for item in review_items:
+        code = item.get("issue_code")
+        issue_stats[code] = issue_stats.get(code, 0) + 1
+        sev = item.get("severity") or "unknown"
+        severity_stats[sev] = severity_stats.get(sev, 0) + 1
     manifest = None
     if version_root:
         current = data_versions.create_version(dataset_path, version_root)
@@ -388,6 +559,7 @@ def diagnose_dataset(dataset_path, train_path=None, version_root=None,
     result = {
         "schema": "yuejian.data_diagnostics.v1",
         "diagnostics_version": "2.0",
+        "p15_version": "3.0",
         "status": "COMPLETED",
         "dataset": os.path.abspath(dataset_path),
         "dataset_id": dataset_id or os.path.abspath(dataset_path),
@@ -399,11 +571,15 @@ def diagnose_dataset(dataset_path, train_path=None, version_root=None,
         "near_duplicates": near_groups,
         "contamination": contamination,
         "provenance": provenance,
-        "review_queue": {"schema": "yuejian.review_queue.v2", "n": len(review_items),
-                         "items": review_items[:500], "status": "open"},
+        "review_queue": {"schema": "yuejian.review_queue.v3", "n": len(review_items),
+                         "total": len(review_items), "page": page, "page_size": page_size,
+                         "items": review_items[start:start + page_size],
+                         "has_more": start + page_size < len(review_items),
+                         "issue_stats": issue_stats, "severity_stats": severity_stats,
+                         "status": "open"},
         "data_version": manifest,
         "limitations": ["duplicate/contamination heuristics are shortlists, not labels",
-                        "near-duplicate scan is bounded and may sample very large datasets",
+                        "near-duplicate scan reports sampled/skipped rows and candidate caps explicitly",
                         "no dataset row was modified",
                         "no detection accuracy is claimed without human confirmation"],
     }

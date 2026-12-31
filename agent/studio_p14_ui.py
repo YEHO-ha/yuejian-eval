@@ -9,31 +9,32 @@ from __future__ import annotations
 
 P14_STYLE = r"""
 <style id="p14-style">
-.p14-card{margin-top:14px}
+.p14-card{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;color:var(--fg)}
 .p14-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
-.p14-box{border:1px solid #d9e2ef;border-radius:10px;padding:10px;background:#fbfdff}
+.p14-box{border:1px solid var(--border-subtle,var(--line));border-radius:10px;padding:10px;background:var(--surface-raised,var(--panel2));color:var(--text-primary,var(--fg))}
 .p14-box h4{margin:0 0 6px;font-size:14px}
 .p14-inline{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
-.p14-inline label{font-size:12px;color:#53657d}
-.p14-input,.p14-select{max-width:360px;width:100%;padding:7px 9px;border:1px solid #c9d5e5;border-radius:7px;background:#fff}
+.p14-inline label{font-size:12px;color:var(--text-muted,var(--mut))}
+.p14-input,.p14-select{max-width:360px;width:100%;padding:7px 9px;border:1px solid var(--border-strong,var(--line));border-radius:7px;background:var(--surface-input,var(--bg));color:var(--text-primary,var(--fg))}
 .p14-select[multiple]{min-height:86px}
-.p14-btn{cursor:pointer;border:1px solid #b9c9df;background:#fff;border-radius:7px;padding:7px 10px}
-.p14-btn.primary{background:#2563eb;color:#fff;border-color:#2563eb}
-.p14-btn.danger{background:#fff0f0;color:#a11;border-color:#e3b4b4}
-.p14-table{width:100%;border-collapse:collapse;font-size:12px}
-.p14-table th,.p14-table td{border-bottom:1px solid #e8eef6;padding:6px 7px;text-align:left;vertical-align:top}
-.p14-table tr:hover{background:#f4f8ff;cursor:pointer}
-.p14-pill{display:inline-block;padding:2px 7px;border-radius:999px;background:#eef4ff;color:#2457a8;font-size:11px}
-.p14-ok{color:#0b7a42}.p14-warn{color:#9a5b00}.p14-bad{color:#b42318}
-.p14-scroll{max-height:420px;overflow:auto;border:1px solid #e5edf7;border-radius:8px}
-.p14-msg{font-size:12px;color:#53657d;margin-top:6px}
-.p14-mark{background:#fff2a8;border-radius:3px;padding:0 1px}
-.p14-doubt{background:#ffd6d6;border-bottom:2px solid #d33;border-radius:3px;padding:0 1px}
-.p14-detail{white-space:pre-wrap;background:#f7f9fc;border:1px solid #e3ebf5;border-radius:8px;padding:10px;font-size:12px;max-height:300px;overflow:auto}
+.p14-btn{cursor:pointer;border:1px solid var(--border-strong,var(--line));background:var(--surface-raised,var(--panel2));color:var(--text-primary,var(--fg));border-radius:7px;padding:7px 10px}
+.p14-btn.primary{background:var(--accent,var(--acc));color:var(--accent-contrast,#00131f);border-color:var(--accent,var(--acc));font-weight:700}
+.p14-btn.danger{background:color-mix(in srgb,var(--danger,var(--bad)) 12%,var(--surface-raised,var(--panel2)));color:var(--danger,var(--bad));border-color:var(--danger,var(--bad))}
+.p14-table{width:100%;border-collapse:collapse;font-size:12px;color:var(--text-primary,var(--fg))}
+.p14-table th,.p14-table td{border-bottom:1px solid var(--border-subtle,var(--line));padding:6px 7px;text-align:left;vertical-align:top}
+.p14-table th{color:var(--text-muted,var(--mut))}
+.p14-table tr:hover{background:var(--surface-hover,var(--panel2));cursor:pointer}
+.p14-pill{display:inline-block;padding:2px 7px;border-radius:999px;background:color-mix(in srgb,var(--accent,var(--acc)) 16%,var(--surface-raised,var(--panel2)));color:var(--accent-text,var(--acc));font-size:11px}
+.p14-ok{color:var(--success,var(--ok))}.p14-warn{color:var(--warning,var(--warn))}.p14-bad{color:var(--danger,var(--bad))}
+.p14-scroll{max-height:420px;overflow:auto;border:1px solid var(--border-subtle,var(--line));border-radius:8px}
+.p14-msg{font-size:12px;color:var(--text-secondary,var(--mut));margin-top:6px}
+.p14-mark{background:color-mix(in srgb,var(--warning,var(--warn)) 35%,transparent);border-radius:3px;padding:0 1px;color:var(--text-primary,var(--fg))}
+.p14-doubt{background:color-mix(in srgb,var(--danger,var(--bad)) 26%,transparent);border-bottom:2px solid var(--danger,var(--bad));border-radius:3px;padding:0 1px;color:var(--text-primary,var(--fg))}
+.p14-detail{white-space:pre-wrap;background:var(--surface-page,var(--bg));border:1px solid var(--border-subtle,var(--line));border-radius:8px;padding:10px;font-size:12px;max-height:300px;overflow:auto;color:var(--text-primary,var(--fg))}
 .p14-tabs{display:flex;gap:6px;margin:8px 0}
-.p14-tab{padding:5px 10px;border-radius:7px;background:#eef4ff;cursor:pointer;font-size:12px}
-.p14-tab.active{background:#2563eb;color:#fff}
-details.p14-raw{margin-top:8px} details.p14-raw pre{max-height:240px;overflow:auto;background:#f7f9fc;padding:8px;border-radius:6px}
+.p14-tab{padding:5px 10px;border-radius:7px;background:var(--surface-raised,var(--panel2));cursor:pointer;font-size:12px;color:var(--text-secondary,var(--mut))}
+.p14-tab.active{background:var(--accent,var(--acc));color:var(--accent-contrast,#00131f)}
+details.p14-raw{margin-top:8px} details.p14-raw pre{max-height:240px;overflow:auto;background:var(--surface-page,var(--bg));color:var(--text-primary,var(--fg));padding:8px;border-radius:6px}
 </style>
 """
 
@@ -243,7 +244,7 @@ function highlight14(text,spans,cls){
 }
 function renderClaim14(r){
   let h='<div class="p14-box"><h4>总体：'+esc14(r.verdict)+' · '+esc14(r.method)+'</h4><div class="tiny">claims='+esc14(r.n_claims)+' · '+esc14(JSON.stringify(r.counts))+'</div></div>';
-  for(const c of (r.claims||[])){h+=`<div class="p14-box" style="margin-top:8px"><div><b>claim：</b>${esc14(c.claim)}</div><div><b>判定：</b><span class="${c.verdict==='refutes'?'p14-bad':(c.verdict==='supports'?'p14-ok':'p14-warn')}">${esc14(c.verdict)}</span> · ${esc14(c.method)} · 置信 ${esc14(c.confidence)}</div><div><b>限定：</b>${esc14(JSON.stringify(c.qualifiers&&c.qualifiers.types||{}))}</div><div><b>疑点：</b>${(c.doubt_spans||[]).length?(c.doubt_spans||[]).map(s=>`<span class="p14-doubt">${esc14(s.text)}</span> <span class="tiny">${esc14(s.reason)}</span>`).join(' '):'无'}</div><div class="tiny muted">证据：${esc14((c.evidence_ids||[]).join(', '))}</div></div>`;}
+  for(const c of (r.claims||[])){h+=`<div class="p14-box" style="margin-top:8px"><div><b>claim：</b>${esc14(c.claim)}</div><div><b>判定：</b><span class="${c.verdict==='refutes'?'p14-bad':(c.verdict==='supports'?'p14-ok':'p14-warn')}">${esc14(c.verdict)}</span> · <span class="yj-level">${esc14(c.actual_method||c.method)}</span> · ${esc14(c.score_type||'')} ${c.confidence==null?'':'· 原生分 '+esc14(c.confidence)}</div><div><b>限定：</b>${esc14(JSON.stringify(c.qualifiers&&c.qualifiers.types||{}))}</div><div><b>依据：</b>${esc14(JSON.stringify(c.judgement_basis||{}))}</div><div><b>疑点：</b>${(c.doubt_spans||[]).length?(c.doubt_spans||[]).map(s=>`<span class="p14-doubt">${esc14(s.text)}</span> <span class="tiny">${esc14(s.reason)}</span>`).join(' '):'无'}</div><div class="tiny muted">证据：${esc14((c.evidence_ids||[]).join(', '))}</div></div>`;}
   h+='<details class="p14-raw"><summary>原始 JSON</summary><pre>'+esc14(JSON.stringify(r,null,2))+'</pre></details>';
   $14('#p14ClaimResult').innerHTML=h;
 }

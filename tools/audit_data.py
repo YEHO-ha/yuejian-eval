@@ -158,7 +158,7 @@ def conflict_report(rows, text_field="evidence", label_of=None):
         for rs in x["reasons"]:
             by_reason[rs] = by_reason.get(rs, 0) + 1
     return {"n": len(rows), "flagged": len(out), "flagged_rate": round(len(out) / len(rows), 4) if rows else 0.0,
-            "by_reason": by_reason, "items": out[:200]}
+            "by_reason": by_reason, "items": out, "n_items": len(out), "items_truncated": False}
 
 
 def _content_sig(r):

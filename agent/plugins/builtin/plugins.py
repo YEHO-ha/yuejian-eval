@@ -310,6 +310,52 @@ class ImageDiagnosticPlugin(DiagnosticPlugin):
                 "blocked": [], "note": "image-level diagnostic; no text cause assignment"}
 
 
+class YueJianClaimPipelinePlugin(TaskAdapter):
+    manifest = _manifest(
+        "yuejian_claim_pipeline", "task", "1.0.0-b3",
+        {"input": {"claim": "string", "evidence": "string", "config": "object?"},
+         "output": {"verdict": "string", "stages": "object", "actual_method": "string"}},
+        {"tasks": ["yuejian_claim_verification"], "stages": [
+            "claim_extractor", "qualifier", "evidence_selector", "relation_verifier", "doubt_localizer"],
+         "optional": True, "default_enabled": False},
+        ["read_dataset", "load_model", "gpu"],
+        ["test_p15_yuejian_plugin.py::YueJianPluginTest.test_pipeline_plugin_contract"],
+        dependencies=["transformers?", "torch?"],
+        provenance="optional YueJian specialty pipeline; rule-only unless explicitly configured")
+
+    def supports(self, task_spec):
+        return isinstance(task_spec, dict) and task_spec.get("task") in (
+            "yuejian_claim_verification", "yuejian_specialty")
+
+    def run(self, claim, evidence, config=None, use_model=None):
+        from ...yuejian_pipeline import run_pipeline
+        return run_pipeline(claim, evidence, cfg=config, use_model=use_model)
+
+
+class YueJianRelationModelPlugin(ModelAdapter):
+    manifest = _manifest(
+        "yuejian_relation_hf", "model", "1.0.0-b3",
+        {"input": {"rows": "array", "model_dir": "string", "label_order": "array"},
+         "output": {"predictions": "array", "actual_method": "string", "model_sha256": "string?"}},
+        {"execution": "hf_local", "needs_gpu": True, "network": False,
+         "optional": True, "default_enabled": False,
+         "label_order_required": True},
+        ["read_dataset", "load_model", "gpu"],
+        ["test_p15_yuejian_plugin.py::YueJianPluginTest.test_relation_model_plugin_contract"],
+        dependencies=["transformers?", "torch?"],
+        provenance="optional local HF relation model; no network, no arbitrary code")
+    needs_gpu = True
+
+    def predict(self, rows, task):
+        from ...yuejian_pipeline import _predict_real_relation
+        task = task or {}
+        return _predict_real_relation(
+            (rows or [{}])[0].get("claim", ""), (rows or [{}])[0].get("evidence", ""),
+            {"path": task.get("model_dir") or task.get("path"),
+             "label_order": task.get("label_order") or task.get("labels"),
+             "max_length": task.get("max_length") or 384, "device": task.get("device") or "cpu"})
+
+
 class MarkdownReportPlugin(ReportPlugin):
     manifest = _manifest(
         "markdown_report", "report", "1.0.0",
@@ -335,6 +381,7 @@ def register_builtins(registry):
         ImageClassificationMetricPlugin(), AnomalyDetectionMetricPlugin(),
         PointCloudRegistrationMetricPlugin(), TextRelationDiagnosticPlugin(),
         ImageDiagnosticPlugin(), MarkdownReportPlugin(),
+        YueJianClaimPipelinePlugin(), YueJianRelationModelPlugin(),
     ]
     for plugin in plugins:
         registry.register(plugin)

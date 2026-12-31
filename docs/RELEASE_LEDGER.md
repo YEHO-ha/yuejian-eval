@@ -756,3 +756,25 @@
 | 候选 wheel | `dist_p14/yuejian_eval-1.0.0b2-py3-none-any.whl` 1,265,680 B SHA256 `b8cc75e7…10b4` |
 | 回滚 | P13 b1 wheel 与 SHA256 保留；冻结引擎字节未改 |
 | 边界 | 人工试用 BLOCKED_NO_REAL_PARTICIPANT；claim 启发式标 EXPERIMENTAL_HEURISTIC；公开待用户确认 |
+
+## 1.0.0b3 — 2026-12-31（P15 核心专精 / 评估正确性 / 数据治理深度 / UI 整改）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 1.0.0b3（冻结引擎 0.6.0rc1 字节未改） |
+| 单元测试 | **1433 passed**（skipped=1；新增 P15 测试 24 个） |
+| 功能台账 | 202 个 agent/tools 模块：core 33 / professional 49 / foundation 57 / experimental 63，audit.ok=true |
+| 评估正确性 | 稳定 row key；重复 ID/无效标签显式 `alignment_status`；全量分母 + valid/full 两套指标；不可信配对抑制 |
+| claim 语义 | 数值缺失≠反驳；高词面重叠≠支持；限定/量纲/范围冲突分开；每层 `actual_method` 真实记录；规则分不称校准置信 |
+| 粤鉴专项 | 可选五阶段插件；每个阶段模型状态/版本/SHA256/实际方法；g25 关系模型必须显式 `label_order` |
+| 数据治理 | quick/deep 双扫描；40k quick 5.15s、deep 140.48s 全量；问题总数 1077、分页与 row_index/row_key 定位；源文件 SHA 前后一致 |
+| 关系池治理 | 17,558 行 quick：覆盖 15,115 可扫描行（86.08%，2,443 短行显式排除），1,929 近似组 |
+| 真实模型 | g25s4500_s17 dev2 n=2800 acc .844286/macroF1 .817211；s29 acc .842143；配对 Δ -0.21pp（s29 vs s17）McNemar p=.64826 |
+| 真实 claim | g25s17 devN03v2 n=230 acc .878261，规则基线 .473913；方法 REAL_NLI_MODEL_RAW_SCORE |
+| 真实字符 | span_model_bio yue_misattr n=870 char F1 .8088 / P .679 / R 1.0 |
+| 真实回答级 | P13 mDeBERTa RAGTruth50 n=50 acc .68，保留原结果 |
+| 真实 Chrome | 8 张截图 + acceptance.json，7 步 COMPLETED；dark 对比度 8.81–16.08:1，light 5.93–16.5:1；白底像素 dark ≤1.3% |
+| Windows/Linux | wheel 安装后 HTTP/API 10 步全部 COMPLETED |
+| 候选 wheel | `dist_p15/yuejian_eval-1.0.0b3-py3-none-any.whl` 1,289,188 B SHA256 `99fdd500a16e84e7ccc03b23bf6ee3f73989494cf6285ee52416a500514c03e3` |
+| 回滚 | P11/P13 b1/P14 b2 wheel 与 SHA256 保留；P14 历史文档与结果不改 |
+| 边界 | 人工试用 BLOCKED_NO_REAL_PARTICIPANT；无真实粤语人工金标；仅两 seed 检查点对比，不称模型能力优越；公开待用户确认 |

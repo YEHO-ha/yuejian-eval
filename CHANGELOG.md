@@ -1,3 +1,13 @@
+## 1.0.0b3 - 2026-12-31 (Beta 3 / P15 core-depth and UI remediation)
+
+- P15-01: evaluation correctness with stable row keys, duplicate-ID alignment status, full denominators, valid-vs-full metrics; duplicate IDs can never yield a trustworthy paired conclusion.
+- P15-02: claim semantics separate numeric absence from refutation, block lexical-overlap-as-support, and label every layer's actual method (real model vs rule fallback) without calling heuristic scores calibrated.
+- P15-03: optional YueJian specialty pipeline with per-stage model configuration, SHA/version/actual-method status, explicit label-order requirement for the real relation model.
+- P15-04: data-governance quick/deep scans with explicit sample coverage, MinHash/LSH candidate counts, complete issue statistics, pagination and original-row locators.
+- P15-05: unified theme tokens and full UI remediation; four primary entries plus advanced legacy pages; dark/light contrast verified by real Chrome screenshots.
+- P15-06: real-scenario acceptance on two real g25 checkpoints (dev2 2,800), real 40k/17,558-row governance scans, real claim/character-level reports; synthetic data only for boundary tests.
+- P15-07: candidate wheel `dist_p15/yuejian_eval-1.0.0b3-py3-none-any.whl`; P11/P13/P14 wheels preserved. Public release remains pending explicit user confirmation.
+
 ## 1.0.0b2 - 2026-12-31 (Beta 2 / P14 workbench depth)
 
 - P14-01: user workspace for direct dataset/model/prediction import into an isolated local directory; source files remain read-only.

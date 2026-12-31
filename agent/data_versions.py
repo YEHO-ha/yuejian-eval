@@ -59,7 +59,7 @@ def create_version(dataset_path, version_root, parent=None, note=""):
         "label_counts": label_distribution(rows),
         "parent": parent,
         "created_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
-        "tool_version": "1.0.0b2",
+        "tool_version": "1.0.0b3",
         "note": str(note or ""),
         "read_only_source": True,
     }

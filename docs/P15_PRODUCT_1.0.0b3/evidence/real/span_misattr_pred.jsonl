@@ -1,0 +1,870 @@
+{"id": "8eef43ed6e1933bdcd54facb95863c71afc782ec904183181171229b029a67ed_mis", "status": "completed", "spans": [{"start": 13, "end": 18, "prob": 0.7517, "text": "1989年"}], "reason": null}
+{"id": "7326730d8246cdc8d072e877cda77f740eaa949c5229053ddc3dced4cdb8a49b_mis", "status": "completed", "spans": [{"start": 24, "end": 25, "prob": 0.996, "text": "9"}], "reason": null}
+{"id": "516b3f177002cdcfe0e7e96370bb396b712dd07f898aea57599cb82906ad8e51_mis", "status": "completed", "spans": [{"start": 9, "end": 13, "prob": 0.9852, "text": "1908"}], "reason": null}
+{"id": "925e022481006aa289901a81e82b7238aa6179cdeed7463396fbda07fedb1941_mis", "status": "completed", "spans": [{"start": 16, "end": 20, "prob": 0.9902, "text": "2005"}], "reason": null}
+{"id": "741dd4c3ece1267dc2bbf3ea7e74ffcaddd9958ffd50ffdb68925dc8bef22e15_mis", "status": "completed", "spans": [{"start": 21, "end": 25, "prob": 0.8054, "text": "1997"}, {"start": 51, "end": 56, "prob": 0.9246, "text": "2000集"}], "reason": null}
+{"id": "b644c1a375cd9b8e082bcadf38ea67d18f95359e0f0cfd2494cca04986e89113_mis", "status": "completed", "spans": [{"start": 20, "end": 24, "prob": 0.9853, "text": "1978"}, {"start": 35, "end": 39, "prob": 0.9812, "text": "1979"}, {"start": 41, "end": 45, "prob": 0.8576, "text": "1000"}], "reason": null}
+{"id": "3749daaca97bb46428e2310b597ce866a26324d19154db4d4f5c639d3ca3b1cb_mis", "status": "completed", "spans": [{"start": 56, "end": 59, "prob": 0.7977, "text": "近8萬"}], "reason": null}
+{"id": "7788b1ec9e5959abed9f24ae16ffd9283fe403b1a7e8dd430e6bb33efa440555_mis", "status": "completed", "spans": [{"start": 38, "end": 39, "prob": 0.7848, "text": "3"}, {"start": 40, "end": 41, "prob": 0.9898, "text": "5"}], "reason": null}
+{"id": "e3b178fd506fdee49d2f3d5c03c87a9e97e06f5af9eaf80ce17c85644a558f41_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.553, "text": "2015年"}], "reason": null}
+{"id": "cf943bf748605e820ecd6c589c7a37e2340b7c1ae3109ebc3f9961402aa6b1bf_mis", "status": "completed", "spans": [{"start": 31, "end": 36, "prob": 0.723, "text": "（2000"}], "reason": null}
+{"id": "985e49b20a6ec12fe4fe5c0bde59624f1ab7b3aa67ddcd9dbfd39f3c94a3f255_mis", "status": "completed", "spans": [{"start": 4, "end": 8, "prob": 0.9913, "text": "2009"}], "reason": null}
+{"id": "8845d409d287dcf713c7fc64b5e6b4382aa6ff8e0fbd0b529d15c7ba81fe339b_mis", "status": "completed", "spans": [{"start": 1, "end": 6, "prob": 0.6805, "text": "1970年"}], "reason": null}
+{"id": "0a3780463655753135f2af61e5e2b315b517189ad1cc646857fda7e44c3ce3ff_mis", "status": "completed", "spans": [{"start": 42, "end": 44, "prob": 0.9955, "text": "63"}], "reason": null}
+{"id": "99bda247ad53e53bfe05df6d1873b635c5ecdda6ffea6362878606c6d29e300e_mis", "status": "completed", "spans": [{"start": 50, "end": 55, "prob": 0.7736, "text": "18月16"}], "reason": null}
+{"id": "6b6befd8bf908e9f4dd71727e82363424d27f12f219dced2c7a1a1ed51f630a1_mis", "status": "completed", "spans": [{"start": 33, "end": 37, "prob": 0.9959, "text": "2006"}], "reason": null}
+{"id": "f60ef19f3933371d2381c4ece1909d915f0fee8a61efc489f149f1a131ca5103_mis", "status": "completed", "spans": [{"start": 0, "end": 12, "prob": 0.5364, "text": "2021年2018月25"}], "reason": null}
+{"id": "49bf7744fbaa13e02cc5136a4ec06fb9644bb115e93379dac33452a4d1d8c470_mis", "status": "completed", "spans": [{"start": 40, "end": 45, "prob": 0.6012, "text": "2011年"}], "reason": null}
+{"id": "7f52d832672e72c4c915014f8183485ad53807010b4ef168d915232c7310e42a_mis", "status": "completed", "spans": [{"start": 12, "end": 16, "prob": 0.9813, "text": "1923"}], "reason": null}
+{"id": "54000cc7580ba1768a31129e7500b0b9571215efd7b5e847b73b9eb8ea5d24dc_mis", "status": "completed", "spans": [{"start": 0, "end": 3, "prob": 0.9513, "text": "13年"}], "reason": null}
+{"id": "c86074f0d8dcbcfddf31542c5a95a53a21d9dbcee5e4d1346eb0ab345ca44f63_mis", "status": "completed", "spans": [{"start": 38, "end": 40, "prob": 0.5324, "text": "1月"}], "reason": null}
+{"id": "b978a10ad7329600be520dab65ce06dc5310c202f922429f0825c2b3887ff814_mis", "status": "completed", "spans": [{"start": 29, "end": 33, "prob": 0.9944, "text": "1857"}], "reason": null}
+{"id": "facdd78d2d5341bde35795f35bf0f3c6fa914f3435d2b91f596a4eb928a4eaa4_mis", "status": "completed", "spans": [{"start": 1, "end": 4, "prob": 0.6707, "text": "喺9年"}], "reason": null}
+{"id": "129e75a5f59c3a41fdd5e72c24079449e8d6a15d7fd8001e131d3c0bc71671ac_mis", "status": "completed", "spans": [{"start": 19, "end": 23, "prob": 0.9908, "text": "2017"}, {"start": 46, "end": 47, "prob": 0.9707, "text": "5"}], "reason": null}
+{"id": "b737dca77bd87f339591f73ba6b7131531da1060bb2013e8364030356c1ba492_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.9311, "text": "2020年"}], "reason": null}
+{"id": "ff378e9d7cf691f6f226408ac0b255696aa4ddbcd671378f081c62171ece6813_mis", "status": "completed", "spans": [{"start": 2, "end": 6, "prob": 0.9959, "text": "2014"}, {"start": 20, "end": 24, "prob": 0.5193, "text": "2008"}], "reason": null}
+{"id": "7a3f9e207e98ca3ad0a0d423e7c094ba588a9a2d654a9f24a9477e061c4b87fd_mis", "status": "completed", "spans": [{"start": 40, "end": 45, "prob": 0.8921, "text": "1997噸"}], "reason": null}
+{"id": "ade015cadec604931f27a8d32694668eebedad962c2df54e11587219c742b07b_mis", "status": "completed", "spans": [{"start": 0, "end": 2, "prob": 0.9359, "text": "7年"}], "reason": null}
+{"id": "ada63305e4af4367d0d7913ae31fe81a3cbcf9fdcb8de125e04069fa35631647_mis", "status": "completed", "spans": [{"start": 0, "end": 4, "prob": 0.9919, "text": "2008"}], "reason": null}
+{"id": "dd3fa43eeee4d1c4e23104f691ec913c1266f9baf514311534223ab965bd72df_mis", "status": "completed", "spans": [{"start": 14, "end": 22, "prob": 0.9781, "text": "2017,125"}], "reason": null}
+{"id": "f3a641455580259c2f93386b306d67acfa8b983c829821df774ffe994d562fe5_mis", "status": "completed", "spans": [{"start": 49, "end": 53, "prob": 0.9945, "text": "1984"}], "reason": null}
+{"id": "5576f0e88597d426867ca68713bbabfc632c9d7addb85625a13ba837deeb7394_mis", "status": "completed", "spans": [{"start": 8, "end": 10, "prob": 0.8296, "text": "1個"}], "reason": null}
+{"id": "063cbcd3e6703af79418180fd5c853ed2fa5d3f8ca06126cd2564369a9d77d7d_mis", "status": "completed", "spans": [{"start": 0, "end": 12, "prob": 0.5338, "text": "2016年2013月20"}], "reason": null}
+{"id": "a6f6f8d26427dcf5d1e18640e710b86c5763ab14c83ed601664d66848a584657_mis", "status": "completed", "spans": [{"start": 16, "end": 17, "prob": 0.9912, "text": "3"}], "reason": null}
+{"id": "63340a0db2cf5253beb865f9b89e6aefe1120df878d005967b8481fa2dfce49a_mis", "status": "completed", "spans": [{"start": 15, "end": 18, "prob": 0.931, "text": "12年"}], "reason": null}
+{"id": "d7d2381d8b69e43ff3b7e9e23b2714ee0d3a69e213da3052032d3369ca4e1485_mis", "status": "completed", "spans": [{"start": 0, "end": 3, "prob": 0.8521, "text": "83年"}], "reason": null}
+{"id": "b39f22d1825d6884385436d44af47848cfdf00c251dfea6b0e8afc633af9d830_mis", "status": "completed", "spans": [{"start": 39, "end": 43, "prob": 0.9961, "text": "1930"}], "reason": null}
+{"id": "0e435ae2ac088187d8f371c9ae5dd37d863c4aedaa9267e40f2ec2ffde956d46_mis", "status": "completed", "spans": [{"start": 0, "end": 2, "prob": 0.6738, "text": "3月"}], "reason": null}
+{"id": "62c086e68cb82c6d750a1aba84404f7fb820096e8021d6056de0e1427470708b_mis", "status": "completed", "spans": [{"start": 12, "end": 17, "prob": 0.5258, "text": "28月26"}], "reason": null}
+{"id": "8813ea35b99c1d9d1ad9dcf1d6de6b35814b57043d3f5296372aa5e2d80ae893_mis", "status": "completed", "spans": [{"start": 25, "end": 27, "prob": 0.9957, "text": "11"}], "reason": null}
+{"id": "92789e16e655d595cb44f0a696a34c2c3122bfdcf797c92aaa2a5cd999c034c0_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.8878, "text": "1989年"}], "reason": null}
+{"id": "5e1b4d62bf662dfa2a61d3ad19db8cbd3279685327a001a7b358ba20987faefc_mis", "status": "completed", "spans": [{"start": 41, "end": 42, "prob": 0.9929, "text": "8"}], "reason": null}
+{"id": "cdafe1f1d24b4d6d444bfb8951880e000b1be37ad9f094a7333b9a5b883c1e2f_mis", "status": "completed", "spans": [{"start": 27, "end": 30, "prob": 0.5296, "text": "43萬"}], "reason": null}
+{"id": "b4cfaf4e5d441203710c53ecbe3775f2a550445b3eabe5eefcb4f82f7850b1f7_mis", "status": "completed", "spans": [{"start": 3, "end": 8, "prob": 0.8916, "text": "2003年"}], "reason": null}
+{"id": "1bfe3ec4f07554d1629e2db267b8dcf6a53c380de81544ddb13ef9fddb470c74_mis", "status": "completed", "spans": [{"start": 1, "end": 5, "prob": 0.5517, "text": "2019"}, {"start": 6, "end": 11, "prob": 0.577, "text": "2018月"}], "reason": null}
+{"id": "0ca49f16a7d2bb3177e7998ed5ca3f0a96e54c5f3b229310347499f39fe45f4a_mis", "status": "completed", "spans": [{"start": 7, "end": 12, "prob": 0.5641, "text": "2017年"}], "reason": null}
+{"id": "e94425b370eab0c64c94c8fc2804eda6f691a8b5e1cc023730fdd7d71ad70fb5_mis", "status": "completed", "spans": [{"start": 22, "end": 25, "prob": 0.9953, "text": "383"}], "reason": null}
+{"id": "fdd60ce72024285b76ed4f334732214d5183293a9f64493a3d7fdb9b9dfd1c0d_mis", "status": "completed", "spans": [{"start": 8, "end": 11, "prob": 0.6146, "text": "第47"}], "reason": null}
+{"id": "b0267f535899bc942d68606d157706542814051a42332ba083d003bae6b06d17_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.8192, "text": "2006年"}], "reason": null}
+{"id": "df6b03e81601829e5c989c9521f099230c207ba905dc3693d94b444729b2bfb8_mis", "status": "completed", "spans": [{"start": 63, "end": 67, "prob": 0.9964, "text": "2014"}], "reason": null}
+{"id": "c562f1bebb15fb865931aef8d255b205b8b84a354f0840b53f1653986319fb01_mis", "status": "completed", "spans": [{"start": 61, "end": 66, "prob": 0.8519, "text": "2021年"}], "reason": null}
+{"id": "313b8537ac3aa9652ef16de4908204c9cd4ea69c4dae91704f127b0bb78facb0_mis", "status": "completed", "spans": [{"start": 0, "end": 4, "prob": 0.9875, "text": "2023"}], "reason": null}
+{"id": "918ae2da949d8bd6dbe4c5d8cd5f7bed9345e8dc368ffe9d50bdb52c3ca95b27_mis", "status": "completed", "spans": [{"start": 0, "end": 10, "prob": 0.6072, "text": "2016年18月21"}], "reason": null}
+{"id": "7c62c5e8c99e0a59a14c54d58f318c7fe890bcae9c1d23b29514a5160aa92f2d_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.7793, "text": "2013年"}], "reason": null}
+{"id": "5c68597c631dc1b638dac83e1b528ba2058bc3d4746721880e485b3abb24f71d_mis", "status": "completed", "spans": [{"start": 5, "end": 9, "prob": 0.9958, "text": "2001"}], "reason": null}
+{"id": "1e984f101811f77dbcadb325df673ce47f8860fea328bbcc2ead1ae5c8f6d99d_mis", "status": "completed", "spans": [{"start": 60, "end": 64, "prob": 0.9954, "text": "2013"}, {"start": 105, "end": 109, "prob": 0.7346, "text": "2015"}], "reason": null}
+{"id": "7f27c832a8dc56f34546788a688b31ea6d956b2f76adf1ab259c8a52e08b6651_mis", "status": "completed", "spans": [{"start": 8, "end": 12, "prob": 0.992, "text": "1993"}], "reason": null}
+{"id": "69c84e2822137037f490d3c16a4c1217e4bc5ea90e4276249d8f637269bb7418_mis", "status": "completed", "spans": [{"start": 11, "end": 16, "prob": 0.8281, "text": "2015年"}], "reason": null}
+{"id": "a0756ad74dbbaef0af9d45a21b0ffdcc8c41e7c619f0f55c1f9a5c296f70f774_mis", "status": "completed", "spans": [{"start": 48, "end": 53, "prob": 0.626, "text": "2009年"}], "reason": null}
+{"id": "1d7a395555c545fdd1d9ddb377ba9161faf34728dc5752d0113e976ced309c2a_mis", "status": "completed", "spans": [{"start": 33, "end": 35, "prob": 0.9943, "text": "10"}], "reason": null}
+{"id": "0d189390c0edec7bf1f6bde9423a495f045d236db2481fa1777d2c87426b3a37_mis", "status": "completed", "spans": [{"start": 0, "end": 4, "prob": 0.5192, "text": "1949"}, {"start": 5, "end": 7, "prob": 0.6358, "text": "7月"}], "reason": null}
+{"id": "fed1a5db03bec19ad65bca3b38561bcdc173e2bc6339008728fb4c106eb5b17b_mis", "status": "completed", "spans": [{"start": 0, "end": 6, "prob": 0.5053, "text": "2017年7"}], "reason": null}
+{"id": "270786d0546457f3e6d1c87cc08bf8ccd53b0b7e32d58c79664a10899162386f_mis", "status": "completed", "spans": [{"start": 23, "end": 28, "prob": 0.7143, "text": "1924年"}], "reason": null}
+{"id": "648be9ceb738e1e0f7182ff807ad4899b0e2b164c3c55dae0ad7b1fbd10a1d5c_mis", "status": "completed", "spans": [{"start": 25, "end": 29, "prob": 0.9957, "text": "1949"}], "reason": null}
+{"id": "190bbd27906c77738f7a03fe838133690e303b8dd6fd0c6772d100f580044944_mis", "status": "completed", "spans": [{"start": 16, "end": 18, "prob": 0.9929, "text": "11"}], "reason": null}
+{"id": "0a8b88fd4a7cd2b2736b45e419779826800f0cd7e3535915a6e22d918df19f70_mis", "status": "completed", "spans": [{"start": 3, "end": 7, "prob": 0.5886, "text": "2011"}, {"start": 8, "end": 13, "prob": 0.7326, "text": "23月26"}], "reason": null}
+{"id": "9c1bc48c2cb3c3a83eea2460dc0f9571a3aed2601f7ce68292b455a466ba27e5_mis", "status": "completed", "spans": [{"start": 17, "end": 23, "prob": 0.7285, "text": "6.07km"}], "reason": null}
+{"id": "eb9dafc7a2b3b2ffd9057d5074951682a2a14426027e1ad8018c06de621d5234_mis", "status": "completed", "spans": [{"start": 10, "end": 15, "prob": 0.575, "text": "2019年"}, {"start": 30, "end": 34, "prob": 0.8178, "text": "2018"}], "reason": null}
+{"id": "5b9842a19fe530c6de23816b8d69d71b5b53a2f8d556049692d8b45259f1dc2c_mis", "status": "completed", "spans": [{"start": 4, "end": 8, "prob": 0.9925, "text": "2018"}], "reason": null}
+{"id": "70b500adfb066649e82c684c58b60590be2fc14e726e5fad676fe9ed87df4c82_mis", "status": "completed", "spans": [{"start": 0, "end": 10, "prob": 0.6014, "text": "2019年13月11"}], "reason": null}
+{"id": "a37140bd17a38ba14c3840cd2d5c52dfa7167f9e578323223f1e79b34521199b_mis", "status": "completed", "spans": [{"start": 38, "end": 43, "prob": 0.6736, "text": "1925年"}], "reason": null}
+{"id": "518711fc6dcb5e9eadcc9e9799c44ad0fa167ff40014961e87f281e67fad550b_mis", "status": "completed", "spans": [{"start": 32, "end": 36, "prob": 0.9957, "text": "2018"}], "reason": null}
+{"id": "d2d6ce64cf17e3b2adf83eb35c894abb745b4ef275cd2fd0564c633d7f0716fd_mis", "status": "completed", "spans": [{"start": 0, "end": 3, "prob": 0.7593, "text": "12年"}], "reason": null}
+{"id": "5286e30b1c652e4f493d506b97de7927349edd7a42114a47c6737e068188077f_mis", "status": "completed", "spans": [{"start": 17, "end": 22, "prob": 0.9058, "text": "1797年"}], "reason": null}
+{"id": "671f20f3999cbfbd4dfdea342172b25ece4ca737911a444377398ea14d74bed9_mis", "status": "completed", "spans": [{"start": 25, "end": 30, "prob": 0.7158, "text": "1979月"}], "reason": null}
+{"id": "ab43761eafe5391417b915625ba44c39b3bf4f3e7261d1f815655ab9ac25c364_mis", "status": "completed", "spans": [{"start": 18, "end": 21, "prob": 0.808, "text": "3個位"}], "reason": null}
+{"id": "07b17d5266da45f00ca4c7b3bb19da346d7c7889a915ab717bfbc220eed0b861_mis", "status": "completed", "spans": [{"start": 0, "end": 4, "prob": 0.9881, "text": "2014"}, {"start": 35, "end": 39, "prob": 0.7097, "text": "2016"}], "reason": null}
+{"id": "4fdebf64a0228db4e6dee3b72b1eabf16099f11e39438d173e8c3eef39ddc6fe_mis", "status": "completed", "spans": [{"start": 69, "end": 73, "prob": 0.9965, "text": "2012"}, {"start": 80, "end": 84, "prob": 0.8609, "text": "2016"}], "reason": null}
+{"id": "7d306b638515efef35076def2321df0f5959d1769109e67c04fe2af11f9506ba_mis", "status": "completed", "spans": [{"start": 41, "end": 45, "prob": 0.9969, "text": "2005"}], "reason": null}
+{"id": "fcadd13e523adab01e1dff0ca2e5df28556632f2c9429740430947b4172bc718_mis", "status": "completed", "spans": [{"start": 9, "end": 14, "prob": 0.9049, "text": "2016年"}], "reason": null}
+{"id": "7b17a5fab45f7b6712fc43287907aa903548566e2541d6852da795a18e5ce988_mis", "status": "completed", "spans": [{"start": 35, "end": 36, "prob": 0.9932, "text": "6"}], "reason": null}
+{"id": "317ee58e00df80d434204be1899a32e0f23154122d2b66413e0fed91dc8bd7d7_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.9073, "text": "2000年"}], "reason": null}
+{"id": "fc7b4a467a399a593021af23a5de114ebe0384bf44d42bbae28efce17913beef_mis", "status": "completed", "spans": [{"start": 0, "end": 1, "prob": 0.9834, "text": "2"}], "reason": null}
+{"id": "a8eb0237b8e7725b35acb2e56308635beb2d6657db7d7821613f8f1dc26c3643_mis", "status": "completed", "spans": [{"start": 5, "end": 10, "prob": 0.5152, "text": "年1971"}], "reason": null}
+{"id": "60b3ee9593df09c3531e84813fdec771a0f6e60d731e2c71e91b2fb0f40e4631_mis", "status": "completed", "spans": [{"start": 9, "end": 11, "prob": 0.9887, "text": "30"}], "reason": null}
+{"id": "8002a9b0e3d5b2f59065a340293df1af90c9528281a60db01ea8fa3cf45ed062_mis", "status": "completed", "spans": [{"start": 4, "end": 8, "prob": 0.9943, "text": "1975"}], "reason": null}
+{"id": "87574b62a7d7c65aa3e3c9ba43b1b4a955658743d52aa186d2d9c5fb3f06ba67_mis", "status": "completed", "spans": [{"start": 53, "end": 56, "prob": 0.7842, "text": "14個"}], "reason": null}
+{"id": "9fd65b73352d539276c7d0a0ac365289eeda7e4e4bcb57541a392d2e592b9a74_mis", "status": "completed", "spans": [{"start": 3, "end": 7, "prob": 0.9948, "text": "4000"}], "reason": null}
+{"id": "a27bec65f694106b8d79081c26165d11988dc7ae4a284c171d80540168902689_mis", "status": "completed", "spans": [{"start": 61, "end": 62, "prob": 0.5079, "text": "8"}, {"start": 63, "end": 65, "prob": 0.992, "text": "78"}], "reason": null}
+{"id": "2d1708ec38f2e870b73fbc52c83ba11c5d2de46d388dc673320e9166b53b1d62_mis", "status": "completed", "spans": [{"start": 39, "end": 44, "prob": 0.5847, "text": "咗1919"}], "reason": null}
+{"id": "3a019e6932182808e21e72ffe528714e8447adadf3d2e09e06c2f828e082a13e_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.9142, "text": "1994年"}], "reason": null}
+{"id": "e3157733dee4057c768713d04f9fce9b3458abb45c9a596efabfdbf9a2796475_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.5168, "text": "佢2012"}], "reason": null}
+{"id": "270364d344257255d34e14be47f793b73a0447732fd7a2af38d34e2ec224fe59_mis", "status": "completed", "spans": [{"start": 13, "end": 15, "prob": 0.9914, "text": "17"}], "reason": null}
+{"id": "c53eada708d7e1ce206a261823e9ef00de54b95a27c3c27e569e08f45888fcf4_mis", "status": "completed", "spans": [{"start": 5, "end": 12, "prob": 0.7002, "text": "9月1810號"}], "reason": null}
+{"id": "ea9762baa08d0d8a5b4f49c83935556e1a276e9a918371619a821d5b30f07b9a_mis", "status": "completed", "spans": [{"start": 9, "end": 14, "prob": 0.5951, "text": "2006年"}], "reason": null}
+{"id": "137f526a668ae70a9f3cfe9c5e7f347e5f65773d81d9d869520c3abd0beeac9d_mis", "status": "completed", "spans": [{"start": 75, "end": 80, "prob": 0.921, "text": "1003人"}], "reason": null}
+{"id": "b1ab7ba5ebace10035e5593294624a4a8f3a6941a1108112a6c1465aa679ba64_mis", "status": "completed", "spans": [{"start": 5, "end": 8, "prob": 0.9331, "text": "32次"}], "reason": null}
+{"id": "cee07a606568151c6a43102f7ec769edd7266a6d87719157aa661f6dcb058271_mis", "status": "completed", "spans": [{"start": 4, "end": 9, "prob": 0.6723, "text": "2001年"}], "reason": null}
+{"id": "56ff174d1d45307b0f0f91c4ca0b3461fb11b48c7cb3ff2ecbd7d99ae64b0c3c_mis", "status": "completed", "spans": [{"start": 75, "end": 79, "prob": 0.9917, "text": "2016"}, {"start": 84, "end": 88, "prob": 0.6803, "text": "6004"}], "reason": null}
+{"id": "06d78265b40fd222f9fb1a8c0ce6184f4a8e15025d74cd9165bc47fb024ba375_mis", "status": "completed", "spans": [{"start": 10, "end": 12, "prob": 0.9932, "text": "15"}], "reason": null}
+{"id": "f67a6289bbbddd57d6672711d8ea14d4083856631bea8497afa3b80ecf05d761_mis", "status": "completed", "spans": [{"start": 121, "end": 124, "prob": 0.5789, "text": "60位"}], "reason": null}
+{"id": "0eb47271e0dde4de80ed22e46cbc0effca62aaab2e813de39a87faf31d0a28e4_mis", "status": "completed", "spans": [{"start": 0, "end": 7, "prob": 0.6464, "text": "2018年開始"}], "reason": null}
+{"id": "ec16ba9e8c5028e90be19d2d84321ed5d0f417d1d1de7d9435329f185938abb1_mis", "status": "completed", "spans": [{"start": 22, "end": 26, "prob": 0.993, "text": "1964"}], "reason": null}
+{"id": "3c4c2a0ec6963f7b28900db0ca74aa2df30430c9bb1fdf4bdb09a5f4b1affc04_mis", "status": "completed", "spans": [{"start": 11, "end": 13, "prob": 0.9954, "text": "41"}], "reason": null}
+{"id": "5c8e0b72d2818bfc3fa8c515ea226f09d623a1d235324c09c9c3c9feee29e91e_mis", "status": "completed", "spans": [{"start": 33, "end": 37, "prob": 0.5339, "text": "2010"}, {"start": 38, "end": 43, "prob": 0.8198, "text": "2011月"}], "reason": null}
+{"id": "cf93fe07360862a53e8d6e1bdbc85f77334d675842dfab0220b71d28d819ee2c_mis", "status": "completed", "spans": [{"start": 8, "end": 13, "prob": 0.5599, "text": "2019歲"}], "reason": null}
+{"id": "dc122143a6002921290360f3b91c8b00e86f33ad6786d7e225d3f51c358699ba_mis", "status": "completed", "spans": [{"start": 35, "end": 38, "prob": 0.9965, "text": "988"}], "reason": null}
+{"id": "72cf2b47aad0b52cfb3eb2ddaac3de3ddf29c6e7f60d24272204e713e29d1544_mis", "status": "completed", "spans": [{"start": 0, "end": 6, "prob": 0.7424, "text": "11年12月"}], "reason": null}
+{"id": "1d865f38d729b9a1419529c5cfd59955e20815286783057ba85cecbd4be95b35_mis", "status": "completed", "spans": [{"start": 22, "end": 26, "prob": 0.9956, "text": "1986"}], "reason": null}
+{"id": "1e449478647b22d5f4f19f4425a776cf04e5427654557ecf4c46975464ed1a55_mis", "status": "completed", "spans": [{"start": 14, "end": 19, "prob": 0.8319, "text": "2016年"}], "reason": null}
+{"id": "124a92840ae828927c4098221c18e96862aa159a23637c9aa42263a889ff6cb0_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.6375, "text": "全長10米"}], "reason": null}
+{"id": "2e7ac6e99925925bc3385b2b6b2fcfd32bb5255855b0aa507e2dded722c842e7_mis", "status": "completed", "spans": [{"start": 106, "end": 111, "prob": 0.6798, "text": "2004月"}], "reason": null}
+{"id": "c9c829af0dbc2acca5c697371480de6547b9150bda3b18510915e7ec1124fad8_mis", "status": "completed", "spans": [{"start": 68, "end": 73, "prob": 0.8716, "text": "1975年"}], "reason": null}
+{"id": "887f17d4f4a961bbf0594c8187be63a2a46211c85049d6c3acb72993d73187a4_mis", "status": "completed", "spans": [{"start": 9, "end": 11, "prob": 0.9796, "text": "23"}], "reason": null}
+{"id": "2ab7b02ec6b53dee7f44f13c78cbe253c924d7e4c0be8f80ff8dc7a115b36b78_mis", "status": "completed", "spans": [{"start": 35, "end": 37, "prob": 0.9956, "text": "15"}], "reason": null}
+{"id": "6b45ca80f552df8b3b0cf16d1ec73408d016d16a495dee86a680cff434d1b1f1_mis", "status": "completed", "spans": [{"start": 4, "end": 7, "prob": 0.5124, "text": "18歲"}, {"start": 39, "end": 41, "prob": 0.5092, "text": "28"}], "reason": null}
+{"id": "4e777c189945ecfc1cd8fd8f5f32e3dfaac95d938bd23d99eb53ed2c7c7b66cf_mis", "status": "completed", "spans": [{"start": 24, "end": 28, "prob": 0.9913, "text": "2010"}], "reason": null}
+{"id": "f616b35878d12a362b97226e6ca9412ecedc7d71600977f907676b53ea493d7e_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.8645, "text": "2013年"}], "reason": null}
+{"id": "7346f1b57b0018ca539c2cb08628dc2b290c7217727e6d8e4c9cdbaaac5bb1d2_mis", "status": "completed", "spans": [{"start": 12, "end": 14, "prob": 0.8243, "text": "5月"}], "reason": null}
+{"id": "ea7bb8d03a03f4ea5dff8c2382e991ec9aba4259d9ae69336215eaa5d0ff8665_mis", "status": "completed", "spans": [{"start": 3, "end": 8, "prob": 0.57, "text": "1999年"}], "reason": null}
+{"id": "6c9f0cb037c5266099a62e45082e943b606d2b4a5a55fb0ee28ee6980d8c06e0_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.8397, "text": "2012年"}], "reason": null}
+{"id": "1cf61c9237665642a9c5a448baaa56a188ee72efcd1d627bb6813affae9a0c37_mis", "status": "completed", "spans": [{"start": 18, "end": 23, "prob": 0.9684, "text": "第1999"}], "reason": null}
+{"id": "3a79553a610829e8724fd26c60846aa11354bb75ffcffb312ac08348a20429ad_mis", "status": "completed", "spans": [{"start": 11, "end": 13, "prob": 0.9819, "text": "26"}], "reason": null}
+{"id": "e8010d096f973b64608049db20f21ce57055c103bc5ba4f9dfbe8fb7fb33453d_mis", "status": "completed", "spans": [{"start": 30, "end": 36, "prob": 0.8226, "text": "2019年後"}], "reason": null}
+{"id": "b4fb8247b410e100b13c709ff89338e26c89199529829f9f8a02d2626d7fe5cf_mis", "status": "completed", "spans": [{"start": 26, "end": 31, "prob": 0.8883, "text": "2015年"}], "reason": null}
+{"id": "5cb3b5480bf6cb76fd5a3540c3693ee93213671ecb5292a738256956b7370c3b_mis", "status": "completed", "spans": [{"start": 17, "end": 20, "prob": 0.5281, "text": "同5座"}], "reason": null}
+{"id": "9790d232b419ed13c85d4a423fadcc0d38ac3a2e06fd436d17956aa81e19c767_mis", "status": "completed", "spans": [{"start": 1, "end": 6, "prob": 0.8114, "text": "2012年"}], "reason": null}
+{"id": "82aae96042a86cbc699e7deb572d2e19fc3532c0aa4298e05e8edf1a800d915b_mis", "status": "completed", "spans": [{"start": 11, "end": 16, "prob": 0.7009, "text": "2001年"}], "reason": null}
+{"id": "0560e444434f7b28775f56dba18b0d1997e458a57edabd9b873bd34c1c644b27_mis", "status": "completed", "spans": [{"start": 3, "end": 5, "prob": 0.9926, "text": "17"}], "reason": null}
+{"id": "e8412da3d9cd9b99eb6021b2b56c009ba9434cf1cad050eafd77b885d0c88cd6_mis", "status": "completed", "spans": [{"start": 67, "end": 71, "prob": 0.9934, "text": "1995"}, {"start": 93, "end": 97, "prob": 0.6018, "text": "2010"}, {"start": 107, "end": 111, "prob": 0.5171, "text": "2017"}], "reason": null}
+{"id": "d0f66e765e44f6b59585b4e5d56df2d2d7038f65f4c77bcad613432931442654_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.5368, "text": "2022年"}], "reason": null}
+{"id": "f639508958e8f8f25e384691d1ff964cb94437d56c9715e28ddc70fc550139fd_mis", "status": "completed", "spans": [{"start": 1, "end": 11, "prob": 0.6641, "text": "2016年2015月"}], "reason": null}
+{"id": "831534e62c567622117bded458fee1e59569b76be1b623120ea752046ddfc074_mis", "status": "completed", "spans": [{"start": 41, "end": 45, "prob": 0.9957, "text": "2017"}], "reason": null}
+{"id": "05238e1cfd982ed77598fdb088b2c382423c2f954b22aae152a7560cc7fac7fd_mis", "status": "completed", "spans": [{"start": 1, "end": 5, "prob": 0.9911, "text": "1943"}], "reason": null}
+{"id": "a8f33d8f5b75ea181d637ad47c0f49c72c7e24c16e412795630a06c68f02885a_mis", "status": "completed", "spans": [{"start": 4, "end": 8, "prob": 0.982, "text": "2010"}], "reason": null}
+{"id": "13d17772320136425af55ed3a6cee174659fd693baadac7114db4255c7aafeab_mis", "status": "completed", "spans": [{"start": 41, "end": 43, "prob": 0.9946, "text": "33"}], "reason": null}
+{"id": "ae43b338bfb08befbe62aa175be317a2694fa54ae4358b08899fdbb304ff1449_mis", "status": "completed", "spans": [{"start": 23, "end": 26, "prob": 0.9941, "text": "101"}], "reason": null}
+{"id": "43249d578ee7f23bcece2ba7e4fb01ef8d636ce1567854871be72f3bbe56d075_mis", "status": "completed", "spans": [{"start": 0, "end": 10, "prob": 0.7058, "text": "2020年81月21"}], "reason": null}
+{"id": "b2cc1538c9a4b8ff2f98ea77e0348129306757e4cf709fd81674ea1389dc9cb0_mis", "status": "completed", "spans": [{"start": 69, "end": 73, "prob": 0.5209, "text": "1989"}, {"start": 74, "end": 77, "prob": 0.7994, "text": "55月"}], "reason": null}
+{"id": "b7f1de35e77a6e691eb5d5c61a5f55d162009efbcfacfeb763ca60fb58f80860_mis", "status": "completed", "spans": [{"start": 11, "end": 17, "prob": 0.9137, "text": "2014年第"}], "reason": null}
+{"id": "04312599c2f41da6e873cba42f8b3a74b2e1693b1a394f3a891316f7cadaacb7_mis", "status": "completed", "spans": [{"start": 37, "end": 40, "prob": 0.5844, "text": "6月8"}], "reason": null}
+{"id": "599cff5527ca3c9e8f6c2886a08085dd8cfcfe3a674e8e83decbd0a4b5078d51_mis", "status": "completed", "spans": [{"start": 22, "end": 27, "prob": 0.6463, "text": "25月27"}], "reason": null}
+{"id": "d5493e2bf6ac7500c60dacb042265d4fea8320568871c20de276f1cecc363be2_mis", "status": "completed", "spans": [{"start": 8, "end": 9, "prob": 0.9743, "text": "2"}], "reason": null}
+{"id": "1ad64b0c51fc195f79fe0a67d3ec5a42249e5a7c688d814bb7a4576f99f14842_mis", "status": "completed", "spans": [{"start": 29, "end": 33, "prob": 0.9955, "text": "2023"}], "reason": null}
+{"id": "b74d6ad11c36793b413e2cc8009a96d3944fe7a670c7637f7204fdcc4b7a9f89_mis", "status": "completed", "spans": [{"start": 8, "end": 10, "prob": 0.5973, "text": "29"}, {"start": 27, "end": 33, "prob": 0.5362, "text": "月28號開始"}], "reason": null}
+{"id": "7877e295faa11880e5aac3cc93d5026ea3d5a4952ddbc80662f0e679187d4a7a_mis", "status": "completed", "spans": [{"start": 44, "end": 49, "prob": 0.7892, "text": "2009年"}], "reason": null}
+{"id": "3583019fd68e9855e0dd7f662201edef89b0a3b34dcf73962888ea225249ee63_mis", "status": "completed", "spans": [{"start": 7, "end": 12, "prob": 0.9382, "text": "2013年"}], "reason": null}
+{"id": "d1792af87336783e480e84112eccb7c3bd600851758fbe8afc2fe6a2613d240e_mis", "status": "completed", "spans": [{"start": 0, "end": 6, "prob": 0.5788, "text": "而1995年"}], "reason": null}
+{"id": "3c1850a2cc60829a7e84acf60a5c333b9d74c58f6e5d31a13e8fb5759348ba76_mis", "status": "completed", "spans": [{"start": 32, "end": 38, "prob": 0.6355, "text": "4月2018"}], "reason": null}
+{"id": "84bf21c3b2fcab7a67c35c286304f12c9c128a0c67c1ee77a8f2b185983c48f3_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.7288, "text": "1911年"}, {"start": 76, "end": 80, "prob": 0.9795, "text": "1913"}], "reason": null}
+{"id": "4f7caa5624bab355bda842c1085eeb0951862b2fd9419604b6ebc6e0adb7fc0a_mis", "status": "completed", "spans": [{"start": 0, "end": 8, "prob": 0.6081, "text": "2016年4月2"}], "reason": null}
+{"id": "f6e20f9e1ff8fb1583d2cdd31a901fb26e2e73941406ff1a4614658609c1ceec_mis", "status": "completed", "spans": [{"start": 27, "end": 30, "prob": 0.9482, "text": "75萬"}], "reason": null}
+{"id": "5d2da7d6cf1daebd4b510012e5f3827a536922e93888e8121980cff5fdaf81e1_mis", "status": "completed", "spans": [{"start": 29, "end": 34, "prob": 0.5616, "text": "1859年"}], "reason": null}
+{"id": "8ff75b6e1e3e7cfec38e2c38fa073ee00f2e01c80ce72f53e27b3f264356cb4d_mis", "status": "completed", "spans": [{"start": 27, "end": 33, "prob": 0.5833, "text": "2003月1"}], "reason": null}
+{"id": "3b0ab96cb634c43be76384261e2066779392eceb87e9d98b627a78f9ec2ab710_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.8594, "text": "1994年"}], "reason": null}
+{"id": "9103f0bfe96b5889e14e8b290eb74e1a6e648fed052cdb8cc5eff84dce366bff_mis", "status": "completed", "spans": [{"start": 49, "end": 53, "prob": 0.9956, "text": "1931"}], "reason": null}
+{"id": "0e5428e41b569d54b4308f884b67acad0f30f11580fd74dcd781a9ff31b5d482_mis", "status": "completed", "spans": [{"start": 5, "end": 12, "prob": 0.6149, "text": "9月2019號"}, {"start": 38, "end": 40, "prob": 0.6841, "text": "例外"}], "reason": null}
+{"id": "6f11918d9373f6c1b31616332b8a55288df98b8f0fba3010b28055f646616af2_mis", "status": "completed", "spans": [{"start": 27, "end": 32, "prob": 0.5878, "text": "27月24"}], "reason": null}
+{"id": "d38820cdb37ac3a32efbf53349b80cb3465364ea5a0ddb2c9df8f8179b317ecb_mis", "status": "completed", "spans": [{"start": 4, "end": 9, "prob": 0.6983, "text": "2007年"}], "reason": null}
+{"id": "28d9722246a6eca95f7bc314f12e9da3b9cc26fdb06f6315d727bbd116a0aa44_mis", "status": "completed", "spans": [{"start": 26, "end": 28, "prob": 0.9718, "text": "2年"}], "reason": null}
+{"id": "997866d245830072fbc9002aae4aec32fa0999c7041f08ea749fdb7e61898915_mis", "status": "completed", "spans": [{"start": 7, "end": 11, "prob": 0.9956, "text": "1888"}, {"start": 23, "end": 27, "prob": 0.5239, "text": "1890"}], "reason": null}
+{"id": "971ac2259cdb13ee7525186aef2d26e714957433d3528464938ddb57f2fb22db_mis", "status": "completed", "spans": [{"start": 35, "end": 39, "prob": 0.996, "text": "1871"}], "reason": null}
+{"id": "415e643d5b0fe19ece8f5a1ac68971316652cd473ea78f5368d04f827da2e6d3_mis", "status": "completed", "spans": [{"start": 42, "end": 46, "prob": 0.9891, "text": "1894"}], "reason": null}
+{"id": "5d36ebbe4e9d3d72620dda6431492814ec5860556617869fca52173a30655502_mis", "status": "completed", "spans": [{"start": 19, "end": 23, "prob": 0.9272, "text": "101個"}], "reason": null}
+{"id": "52fcd5569d2cc6e5163a0eb3c0b0e65e06cb7731eb730d2759919dfe60c7eed3_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.8365, "text": "1922年"}], "reason": null}
+{"id": "9c4cd29d5cc61393d2f6c02051ed84eb57e03c635d647a07facbaf5bda341bd3_mis", "status": "completed", "spans": [{"start": 5, "end": 9, "prob": 0.9239, "text": "214個"}], "reason": null}
+{"id": "a52d8aa1d766e4c72dd8a30563fe3de834eae4b05e11171dc175c79a67654966_mis", "status": "completed", "spans": [{"start": 14, "end": 18, "prob": 0.5453, "text": "2000"}, {"start": 19, "end": 24, "prob": 0.6957, "text": "1999月"}], "reason": null}
+{"id": "c541d9a12d3e2bb8e4416d38dd430bff9db91c1d0f08f06e4a9648067e61d8ce_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.8395, "text": "2009年"}], "reason": null}
+{"id": "5d211ad81d80d61147727010837815e8553a3c068b11bdcad75c1a5e670a885e_mis", "status": "completed", "spans": [{"start": 26, "end": 29, "prob": 0.9396, "text": "16粒"}], "reason": null}
+{"id": "3372ab524adeb89d7caaccb02754387f721a82461fadd30f04852ae7f19a124f_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.8559, "text": "2008年"}], "reason": null}
+{"id": "567f2dca745013a461f0cca4f99591912da01c61ccab74c49acd981f07522c05_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.8208, "text": "1953年"}], "reason": null}
+{"id": "17daab09460cc6711ca9094e8b2eb547da5b03ab2a3ebc537da1d8b5b0a99fd5_mis", "status": "completed", "spans": [{"start": 5, "end": 9, "prob": 0.9952, "text": "2007"}], "reason": null}
+{"id": "8a6b2311abd3ec843e346d23cc9b0f2f47eb4b903250a99c1eae8811a9b2e256_mis", "status": "completed", "spans": [{"start": 10, "end": 12, "prob": 0.9493, "text": "29"}], "reason": null}
+{"id": "b9b7228dd027ccff8c79ecd7d38fae07ec3190a1a2e70d867e8b0026416bf0b8_mis", "status": "completed", "spans": [{"start": 1, "end": 5, "prob": 0.991, "text": "2015"}], "reason": null}
+{"id": "32345e637f6937003128e4f0a0c71136d9618c425efccdb97148dc7460aff441_mis", "status": "completed", "spans": [{"start": 25, "end": 29, "prob": 0.9943, "text": "1995"}], "reason": null}
+{"id": "eb42eba9966b1a41a4bb0057ac5e080ba04138e7ff2d34cf45d32c757b456405_mis", "status": "completed", "spans": [{"start": 27, "end": 31, "prob": 0.9893, "text": "2021"}], "reason": null}
+{"id": "ce90e4d1cea3f31ddcf887a45dcc286c4dd0ea793a969523523a495a86b9f85a_mis", "status": "completed", "spans": [{"start": 5, "end": 11, "prob": 0.6629, "text": "4月2017"}], "reason": null}
+{"id": "bb57c5f1a4ff3993a9d301eaa3f1512fddcd8811e61d0f777630b9973360eada_mis", "status": "completed", "spans": [{"start": 16, "end": 19, "prob": 0.9955, "text": "114"}], "reason": null}
+{"id": "672d05b5570b0ff7d76fda15d88f5fdb3f628f338d2926b92f929405bf3525c4_mis", "status": "completed", "spans": [{"start": 0, "end": 2, "prob": 0.8719, "text": "4人"}], "reason": null}
+{"id": "5c1ea7d4a313b799646d585bb108c58a6477cf670c3344b30a54a65d2c0d8e1e_mis", "status": "completed", "spans": [{"start": 35, "end": 39, "prob": 0.996, "text": "1700"}, {"start": 75, "end": 79, "prob": 0.9706, "text": "1699"}], "reason": null}
+{"id": "b75c54b393fb82b4e59ec3289103b9484b47323c707adb4dd13c0ad74211d024_mis", "status": "completed", "spans": [{"start": 22, "end": 23, "prob": 0.9951, "text": "3"}], "reason": null}
+{"id": "9ac52ca96471efa3265789a5fa58743cd3d18f3acfa5f74f797e304c970a5cc8_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.8438, "text": "2022年"}], "reason": null}
+{"id": "3a00137031ae705a3664f7cb76832bd1dd2435b1017718c4344dd39402e72c6f_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.9061, "text": "1998年"}], "reason": null}
+{"id": "b4ef1c87ff1edca14786af30e9e3e0160dd05cb990f017d70ce4a64f05e4dd3f_mis", "status": "completed", "spans": [{"start": 0, "end": 4, "prob": 0.5142, "text": "2009"}, {"start": 5, "end": 6, "prob": 0.6185, "text": "7"}, {"start": 7, "end": 9, "prob": 0.9851, "text": "28"}], "reason": null}
+{"id": "7f10dcc5ba117436d58d25d5541323905c55cbb89ecd631b493b5a18fd89180e_mis", "status": "completed", "spans": [{"start": 31, "end": 33, "prob": 0.99, "text": "93"}], "reason": null}
+{"id": "72a7f40206369e975bf03baee40728a94b28251c4065c6a653ed2d66a4013a1b_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.5462, "text": "到咗12年"}], "reason": null}
+{"id": "868d8e2b85860c031521be582b3b7de90747ef9c248398587b6a1bfdbf6cd920_mis", "status": "completed", "spans": [{"start": 7, "end": 11, "prob": 0.9453, "text": "1879"}], "reason": null}
+{"id": "f851bbc2aba4bc7bd422d9b38c2a0af6d051a7c4196e9da39f01b821579345cb_mis", "status": "completed", "spans": [{"start": 17, "end": 23, "prob": 0.5203, "text": "83平方公里"}], "reason": null}
+{"id": "9059c33f26c60dcbbf7e12be9330689d2111112e7cccf789942670d3e72b6dda_mis", "status": "completed", "spans": [{"start": 23, "end": 26, "prob": 0.9956, "text": "145"}], "reason": null}
+{"id": "d164906cd00dd3bff3c592a9f07f0cdf5de0191b2c9370fc9ac899921d289e22_mis", "status": "completed", "spans": [{"start": 13, "end": 15, "prob": 0.8911, "text": "4個"}], "reason": null}
+{"id": "55b8dcdcc38c2bcca5465a1b514c142bc57a12f5c2925cf4ab21f4eb62291221_mis", "status": "completed", "spans": [{"start": 18, "end": 19, "prob": 0.9945, "text": "6"}], "reason": null}
+{"id": "4a46ca5daea123192c2f1185fb007ee73b0648cc41f018d1aabf70a4459978ac_mis", "status": "completed", "spans": [{"start": 37, "end": 39, "prob": 0.9885, "text": "80"}], "reason": null}
+{"id": "9af7fb078bcb9f2cb71701dc284f8ec62acdd5b3adf6e81d3ac686746f5e7075_mis", "status": "completed", "spans": [{"start": 11, "end": 16, "prob": 0.6893, "text": "1993年"}], "reason": null}
+{"id": "b6a192dc3e5783478f29ca7202b1b846fab4d631d64c56be527eef030c92456f_mis", "status": "completed", "spans": [{"start": 14, "end": 16, "prob": 0.5468, "text": "5隻"}], "reason": null}
+{"id": "33a72fe8e1b84d9c1d32df79df89ac61aabed61da029d3d5ed9270e3f312d2fb_mis", "status": "completed", "spans": [{"start": 5, "end": 7, "prob": 0.5843, "text": "10"}, {"start": 8, "end": 10, "prob": 0.9863, "text": "17"}], "reason": null}
+{"id": "9c2c6c6201713f1af36990271de03b8743a38b1740bea16a36d5a1a1d54eead5_mis", "status": "completed", "spans": [{"start": 0, "end": 8, "prob": 0.6776, "text": "1992年13月"}], "reason": null}
+{"id": "331686a334916bbeea4705d37d5b62a3db029c6bdebf81ae7116483f16829f4b_mis", "status": "completed", "spans": [{"start": 18, "end": 27, "prob": 0.5216, "text": "超過10,2007"}], "reason": null}
+{"id": "a78d76241114a58f072f2bdfa907548980f369edb86591213d93f7b5ac9bbc63_mis", "status": "completed", "spans": [{"start": 31, "end": 36, "prob": 0.6454, "text": "2016年"}], "reason": null}
+{"id": "77989e02fe025f66d77fa1c0617d9f3a158edd2752bd853f9a5487440693cfb4_mis", "status": "completed", "spans": [{"start": 6, "end": 10, "prob": 0.9953, "text": "2011"}], "reason": null}
+{"id": "5178cc6809ef47c5df6ee7b045dda71fe970949cc64735a6a7227c860f87c44f_mis", "status": "completed", "spans": [{"start": 71, "end": 74, "prob": 0.997, "text": "200"}], "reason": null}
+{"id": "02f768313d7e703af00e3fce700745d455ab04aa44e8e0b4d9825c4acb66302c_mis", "status": "completed", "spans": [{"start": 4, "end": 8, "prob": 0.9952, "text": "2004"}], "reason": null}
+{"id": "79b557ad84a0b0df29d364a2bf4b65c050d45aef20854fc472d89bfdaeb3835c_mis", "status": "completed", "spans": [{"start": 35, "end": 38, "prob": 0.9961, "text": "494"}], "reason": null}
+{"id": "052de41ca6a16ac09c40a532e1495a32b47fc3ef75fbccf401b84f5d9108c651_mis", "status": "completed", "spans": [{"start": 6, "end": 11, "prob": 0.8205, "text": "2004年"}], "reason": null}
+{"id": "514f7ffadc19330dd0fba2fe031f3a4ae8a49778fa7a441188e6d55011f3c331_mis", "status": "completed", "spans": [{"start": 26, "end": 30, "prob": 0.9931, "text": "1896"}], "reason": null}
+{"id": "c5f799d9342ded99438b659603416a11a2993e8b4f0572a8a38873927fe5dfa0_mis", "status": "completed", "spans": [{"start": 23, "end": 26, "prob": 0.9955, "text": "175"}], "reason": null}
+{"id": "10a54033a10d5807813ac46f9a2f2c3d11164ae6cd6ad4ff3c492f64611405a1_mis", "status": "completed", "spans": [{"start": 37, "end": 42, "prob": 0.7413, "text": "26月28"}], "reason": null}
+{"id": "7be356081e8d14130fe33b483a43093e8564c1de06b57a443c3e6f672087bc5e_mis", "status": "completed", "spans": [{"start": 19, "end": 24, "prob": 0.6256, "text": "2006幾"}], "reason": null}
+{"id": "e3e99e6d6c059d617caa60bc7abe88ff766aec0d327609fde5b76417aa31df04_mis", "status": "completed", "spans": [{"start": 7, "end": 11, "prob": 0.9908, "text": "1983"}], "reason": null}
+{"id": "a7db9d0c08d4c63ae69ae7bc5459411ee4d88942e4c682b78fcf61c51e632d9e_mis", "status": "completed", "spans": [{"start": 18, "end": 19, "prob": 0.9898, "text": "1"}], "reason": null}
+{"id": "676ee30ccf0343e61f6f5c17b552662f16ec2bd5bb46f398e9c2327e0aeccd09_mis", "status": "completed", "spans": [{"start": 17, "end": 22, "prob": 0.915, "text": "1966月"}], "reason": null}
+{"id": "4a8186a9711843310e833d9047c9a4140dd6867e39f0f520b826ec5c453f54c4_mis", "status": "completed", "spans": [{"start": 5, "end": 9, "prob": 0.9923, "text": "2010"}], "reason": null}
+{"id": "115117f915100dee9db5e63b34a837872410ebbeb67e44dfb6531ce2cd775af6_mis", "status": "completed", "spans": [{"start": 52, "end": 54, "prob": 0.7263, "text": "5萬"}], "reason": null}
+{"id": "89e2fcb3ca7926c99f458d4645670111c48333530a8018992aff94c6281e251a_mis", "status": "completed", "spans": [{"start": 5, "end": 6, "prob": 0.6956, "text": "4"}, {"start": 7, "end": 8, "prob": 0.9882, "text": "3"}], "reason": null}
+{"id": "ad7fefa261cbfbf314e858ee59a63f68693f2bc104222225d00ee894ce9247f8_mis", "status": "completed", "spans": [{"start": 42, "end": 44, "prob": 0.952, "text": "1位"}], "reason": null}
+{"id": "02fa694ec5db60030c2e87173f19efc9a478ed6aac5dd7146a66cc5eb49d9682_mis", "status": "completed", "spans": [{"start": 33, "end": 35, "prob": 0.6515, "text": "2號"}], "reason": null}
+{"id": "4cfba5049905d1cbd66e2ff574c0e629b18a1a82608d2c2bed8bcd3ee47664c2_mis", "status": "completed", "spans": [{"start": 21, "end": 22, "prob": 0.9939, "text": "7"}], "reason": null}
+{"id": "11e39ddb2c52405203a5cd7181eb521db200538a4c864f5d8883ed20859548c8_mis", "status": "completed", "spans": [{"start": 12, "end": 14, "prob": 0.9873, "text": "15"}], "reason": null}
+{"id": "c963b898cc82c5433df0fbc5a1c3970b970b0280e6988a5d0fb52df9dc7ee840_mis", "status": "completed", "spans": [{"start": 18, "end": 20, "prob": 0.9913, "text": "18"}], "reason": null}
+{"id": "ed0982622bf393ca5b3f4197b4a4c9b0abc40850f25c20ae032de0ff693370d1_mis", "status": "completed", "spans": [{"start": 8, "end": 12, "prob": 0.9909, "text": "1941"}], "reason": null}
+{"id": "db44b9c0e724058d866a590b3bc4166f0b4f4769e3d4bc3026d0842e7fe81ba4_mis", "status": "completed", "spans": [{"start": 0, "end": 10, "prob": 0.6759, "text": "2019年2017月"}], "reason": null}
+{"id": "cd63e2f009143c129aa58c4070799da650f1c7f91516b176a42e146358ef51a9_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.8791, "text": "1986年"}], "reason": null}
+{"id": "1a35caa78e34e45e5212ec07129733c99113c65ffe8d5df83381262a75a3ea8f_mis", "status": "completed", "spans": [{"start": 2, "end": 7, "prob": 0.7874, "text": "1996年"}], "reason": null}
+{"id": "ba85820325266ee5aebb76942e697ffe9056b3e5adbc29a46d361f7482040869_mis", "status": "completed", "spans": [{"start": 18, "end": 24, "prob": 0.9559, "text": "7000公里"}], "reason": null}
+{"id": "64026d89c23ba9808b94bc38675455585f63c3adaefe01255daa6d408eb63eec_mis", "status": "completed", "spans": [{"start": 8, "end": 15, "prob": 0.6341, "text": "2月1002號"}], "reason": null}
+{"id": "4c82f04abdee3944a61a867d5f7522f85ae50e83a3a086356303d4ace293a3a2_mis", "status": "completed", "spans": [{"start": 11, "end": 12, "prob": 0.9902, "text": "5"}], "reason": null}
+{"id": "748e0d3a6d7937a40abbea3ecb1bd42ded6cbb54667ede1de4cc73427334c982_mis", "status": "completed", "spans": [{"start": 34, "end": 39, "prob": 0.8433, "text": "2001年"}], "reason": null}
+{"id": "7e85577e62bcc5917dccf69341eb13617437846372b246e39517625c68cb7deb_mis", "status": "completed", "spans": [{"start": 0, "end": 6, "prob": 0.8342, "text": "2005年中"}], "reason": null}
+{"id": "808a3abe16ee93525733a4a0e575120aaea935aba382eba40493ef648b5f55ac_mis", "status": "completed", "spans": [{"start": 2, "end": 6, "prob": 0.9887, "text": "2009"}], "reason": null}
+{"id": "bbe493c39bca0adf035a671c8cd67dc1378729dd981cfdf5c884ea5cc30a6a7c_mis", "status": "completed", "spans": [{"start": 24, "end": 28, "prob": 0.5575, "text": "7月13"}], "reason": null}
+{"id": "ad83fdcce2dcec0b628d6ae5cef2c877f76bcdfaf5882869641276c700e635af_mis", "status": "completed", "spans": [{"start": 31, "end": 36, "prob": 0.9292, "text": "1981次"}], "reason": null}
+{"id": "c3d25ed391759e92d788b6d47ce08b8852183378ba93e69b2e303304432eab32_mis", "status": "completed", "spans": [{"start": 0, "end": 4, "prob": 0.6118, "text": "2004"}, {"start": 5, "end": 8, "prob": 0.5806, "text": "10月"}], "reason": null}
+{"id": "eec95109839d3758eccee9bd1f33f727ba229be50018690aa4f9d773dd3eb0f7_mis", "status": "completed", "spans": [{"start": 2, "end": 6, "prob": 0.664, "text": "2015"}, {"start": 7, "end": 8, "prob": 0.9889, "text": "7"}, {"start": 9, "end": 10, "prob": 0.6723, "text": "8"}], "reason": null}
+{"id": "c7967665e55d73c490bbbc41dcfbcca1a4f791b16f43202e77d59f6fc52ab5b7_mis", "status": "completed", "spans": [{"start": 2, "end": 6, "prob": 0.9906, "text": "2017"}], "reason": null}
+{"id": "ed2fc2f8748bbbd1c07b31708c94cb99ef790c7bd39088234d30596aeb81fef0_mis", "status": "completed", "spans": [{"start": 22, "end": 26, "prob": 0.9947, "text": "2013"}, {"start": 27, "end": 31, "prob": 0.5187, "text": "2012"}], "reason": null}
+{"id": "f374e8bdd73a7078f2702837f430c68b1d6dc5ab97c9d8fab69319deb945898b_mis", "status": "completed", "spans": [{"start": 11, "end": 15, "prob": 0.9928, "text": "1465"}], "reason": null}
+{"id": "bdf6876bb50028fbdd44db8b4d09ac961219fd562b054b212d200f2904ec4f91_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.8784, "text": "2013年"}], "reason": null}
+{"id": "7b2bcdf48357d021a89120f354fd8d137932ebae0538967a8e38256de786d11b_mis", "status": "completed", "spans": [{"start": 39, "end": 42, "prob": 0.6624, "text": "25點"}], "reason": null}
+{"id": "de9fbfb5daf63fb740cbc70a97b575c2258c2dc3306c756a22ab67ef6abc85e1_mis", "status": "completed", "spans": [{"start": 26, "end": 27, "prob": 0.995, "text": "4"}], "reason": null}
+{"id": "4fd9a88abe5808a924a6102a755477fe6762b432dce764b095c1e05b9420e64a_mis", "status": "completed", "spans": [{"start": 11, "end": 13, "prob": 0.9918, "text": "43"}], "reason": null}
+{"id": "7379b5977c7ea20f44322003e92880d519ee8151f067f355d62e8ad3d471a67b_mis", "status": "completed", "spans": [{"start": 30, "end": 36, "prob": 0.5304, "text": "第2002期"}], "reason": null}
+{"id": "65081216d6b23ea31c0011948cbbe2543d4ad450031c3f71ac8df4fc8ffa77cb_mis", "status": "completed", "spans": [{"start": 53, "end": 57, "prob": 0.9947, "text": "1963"}], "reason": null}
+{"id": "f0c4e13fab3add05dc7d6c33247c24adaa088c48db6fe22363956370e3ce302c_mis", "status": "completed", "spans": [{"start": 30, "end": 32, "prob": 0.9962, "text": "43"}, {"start": 34, "end": 36, "prob": 0.772, "text": "公里"}, {"start": 39, "end": 41, "prob": 0.5112, "text": "40"}], "reason": null}
+{"id": "3d2c2dbaff596d2ad1b62a2aa09031771b88fc6092a5c794ae3d03d023f08590_mis", "status": "completed", "spans": [{"start": 36, "end": 40, "prob": 0.9962, "text": "2009"}], "reason": null}
+{"id": "04bea983f8fa2ea5266008bf5bd6aeb5037e8b5920127bc9277b68c856fed77f_mis", "status": "completed", "spans": [{"start": 18, "end": 23, "prob": 0.7335, "text": "1981月"}], "reason": null}
+{"id": "657a26a4d80ed58c1e27cfa53a01575808f8d110129529b549377c3b43fd7ae8_mis", "status": "completed", "spans": [{"start": 36, "end": 40, "prob": 0.6584, "text": "2016"}, {"start": 50, "end": 55, "prob": 0.8795, "text": "2013年"}], "reason": null}
+{"id": "1622d803c209fa7af518671f0f87b6d91db58d04b34d5b9fc08df8dc25c947f1_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.8077, "text": "1864年"}], "reason": null}
+{"id": "b910bd8ff19566f60403f3bd1408f2a155c381e0afb0345b569042d0f32ed9e1_mis", "status": "completed", "spans": [{"start": 6, "end": 10, "prob": 0.992, "text": "1872"}], "reason": null}
+{"id": "3be937d407ee13defa4b301962a360d7c456b836b7be555eb1e4aceb03ffe069_mis", "status": "completed", "spans": [{"start": 0, "end": 4, "prob": 0.989, "text": "2008"}], "reason": null}
+{"id": "8569f52f43adc1b7436e9c606097519118d3b9e4bd8ca8fb98c69b0a812e1484_mis", "status": "completed", "spans": [{"start": 0, "end": 4, "prob": 0.5741, "text": "2001"}, {"start": 5, "end": 6, "prob": 0.5858, "text": "9"}, {"start": 7, "end": 9, "prob": 0.5576, "text": "8號"}], "reason": null}
+{"id": "b3950f603c553187e0c6bc20df1ab494437a66210d2292ae10033e73fb5881b4_mis", "status": "completed", "spans": [{"start": 38, "end": 42, "prob": 0.9957, "text": "1996"}], "reason": null}
+{"id": "dce7c4ffdc83e6254ad7c5ba57b15e3b67e6210554d0de61fbefaaea907e73a7_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.8809, "text": "1987年"}], "reason": null}
+{"id": "fe9e56a81f5a9ff91b1f0af53a0d1f65f570b28084bbc9917d4645d04ff7e424_mis", "status": "completed", "spans": [{"start": 17, "end": 19, "prob": 0.9941, "text": "18"}], "reason": null}
+{"id": "3263ea3e5746d1f2795202499f7b7eef4429f31073a344dd7f8f8a9bfd90d925_mis", "status": "completed", "spans": [{"start": 20, "end": 23, "prob": 0.6935, "text": "22萬"}], "reason": null}
+{"id": "f52a666e62a9fcd2c06034bf8a162d2bf911f9ba0849c02d97b52eb49715f79c_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.58, "text": "2009年"}], "reason": null}
+{"id": "4d934c3076068df5ab31a67c494e1da7eefd197cdfe5575cc102603f77ca2f3c_mis", "status": "completed", "spans": [{"start": 3, "end": 7, "prob": 0.9949, "text": "2010"}, {"start": 17, "end": 21, "prob": 0.5602, "text": "2011"}], "reason": null}
+{"id": "647d32ff1f6bea065f969db7d49830ca41092981932a55799e1e432777bb8bf3_mis", "status": "completed", "spans": [{"start": 0, "end": 4, "prob": 0.9277, "text": "122年"}], "reason": null}
+{"id": "ee95ae240989065c2409c851b06557eece1ba2179468be6ebf1adf6b0365f0e1_mis", "status": "completed", "spans": [{"start": 39, "end": 46, "prob": 0.9413, "text": "1952-19"}], "reason": null}
+{"id": "f6ad5628a2fc245cbb331da1b4b3ed8741751becca7d62fc05295b7f621b3668_mis", "status": "completed", "spans": [{"start": 8, "end": 10, "prob": 0.9827, "text": "21"}], "reason": null}
+{"id": "95cbbabd5beaf6e25a891acf19d4242232acbc1ebd61f7e1160a349e75764218_mis", "status": "completed", "spans": [{"start": 7, "end": 9, "prob": 0.9624, "text": "3年"}], "reason": null}
+{"id": "d37acad206aa749b89046f39ae153dbb469fe0df0e9bbaabd3814abaa815f618_mis", "status": "completed", "spans": [{"start": 9, "end": 15, "prob": 0.7952, "text": "3.27公里"}], "reason": null}
+{"id": "645cd95dd3b5e13518806c0e6a07cc6b6d071b2534db83974c40f50be8350b9d_mis", "status": "completed", "spans": [{"start": 6, "end": 7, "prob": 0.9937, "text": "9"}], "reason": null}
+{"id": "c4ef7a972610e555f4e382e9a77d6954284fbcca2f662175e699b62e13d51833_mis", "status": "completed", "spans": [{"start": 19, "end": 22, "prob": 0.5496, "text": "15間"}], "reason": null}
+{"id": "5508a75ce17923e4b77717a0861a6b891536d5d9baf6c8560559067cc36e6ffe_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.8609, "text": "2011年"}, {"start": 22, "end": 26, "prob": 0.8281, "text": "2010"}], "reason": null}
+{"id": "e9ed10f8eddd7fc0d93c6e625eef229a24cf074692dbbe5bf81ea2c75beef3a5_mis", "status": "completed", "spans": [{"start": 8, "end": 9, "prob": 0.9652, "text": "3"}], "reason": null}
+{"id": "775849daff87db110356be800d819bfa3ee72be6949bec3d18248efe15d2d353_mis", "status": "completed", "spans": [{"start": 38, "end": 42, "prob": 0.9964, "text": "2016"}], "reason": null}
+{"id": "03102d3e9df20a7c8bfae8055bdf38835244dd3ca09642ee32eb7dc62c547573_mis", "status": "completed", "spans": [{"start": 13, "end": 15, "prob": 0.9956, "text": "13"}, {"start": 28, "end": 30, "prob": 0.7153, "text": "10"}], "reason": null}
+{"id": "3af8a27fe75a4877493432b47d70491bcea476ce9dfbda9921d073782d2f62fc_mis", "status": "completed", "spans": [{"start": 35, "end": 40, "prob": 0.8276, "text": "1986座"}], "reason": null}
+{"id": "b1fbc2e88f636c842e8a9ba74e9fa1a69267ddc6d8bbf45a34cbe3bef4849b17_mis", "status": "completed", "spans": [{"start": 1, "end": 5, "prob": 0.8882, "text": "6/24"}], "reason": null}
+{"id": "e134a1be85c227c6d26075cc0f45a1cd0610445ad80b73b47ead3bacf977d341_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.8813, "text": "1975年"}], "reason": null}
+{"id": "4888478763e7a779e0fab1d540b12c2898554b12320712a6b219d2cb5e6591a3_mis", "status": "completed", "spans": [{"start": 90, "end": 95, "prob": 0.6874, "text": "1996億"}], "reason": null}
+{"id": "ce901938ec38203da832fd82580f449ceb413cdbdb67bf58a4f6a076445b3644_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.5252, "text": "2019年"}], "reason": null}
+{"id": "00a6e43f49dc8ede9672e1149569b572e597eeed84ac15bfacfc5b96f273a90e_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.8713, "text": "2012年"}], "reason": null}
+{"id": "088db1cbb7c86b08c74f35507dc4e627c84f44907510fb20e7bd0c461d22d510_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.7678, "text": "2020年"}], "reason": null}
+{"id": "368a49bafd0a1f70d8a2b1077b3c4992d599e8724544a7752b3031e35ac93ae6_mis", "status": "completed", "spans": [{"start": 55, "end": 62, "prob": 0.6017, "text": "晚上1969點"}], "reason": null}
+{"id": "cbea553bda733cf314bcdc0273ba62eded0899e2b5650126922505af00fbaba4_mis", "status": "completed", "spans": [{"start": 46, "end": 52, "prob": 0.8848, "text": "1998年後"}], "reason": null}
+{"id": "b054add4b198b3429d32daf0213cdd1ea63d2814056030a7c8a2f0a858541ea2_mis", "status": "completed", "spans": [{"start": 0, "end": 4, "prob": 0.9848, "text": "2010"}], "reason": null}
+{"id": "b986fa52a79e3196152a20227b0f4bff237482f500ce9df10372ac777a50bad7_mis", "status": "completed", "spans": [{"start": 19, "end": 23, "prob": 0.9929, "text": "1960"}], "reason": null}
+{"id": "2feeb993de711102df1cf36ab9d9d91acec57382ab07529c4e3a90f88834d127_mis", "status": "completed", "spans": [{"start": 23, "end": 25, "prob": 0.9939, "text": "12"}], "reason": null}
+{"id": "83690fb9c757516b042d99648d14a327a4ba0c5dbd0414002d738ef572d72a73_mis", "status": "completed", "spans": [{"start": 21, "end": 26, "prob": 0.5705, "text": "18月21"}], "reason": null}
+{"id": "c0199eda716f263d40b98938dd47485a3e6c1ec88b4c39c9cd8a62c01e7c5ff1_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.8562, "text": "1842年"}], "reason": null}
+{"id": "a1e6d4e0532b132066b13dc83352735179c8d1b9d9368407fd0c29a8e226830b_mis", "status": "completed", "spans": [{"start": 21, "end": 25, "prob": 0.9912, "text": "1973"}], "reason": null}
+{"id": "6a208039226f9a8d13404ae98b70a2401cfe8eb16b78a74f2406cc90cfdbf6ed_mis", "status": "completed", "spans": [{"start": 1, "end": 5, "prob": 0.5484, "text": "2011"}, {"start": 6, "end": 11, "prob": 0.7171, "text": "2014年"}], "reason": null}
+{"id": "e2bec506d276cda5a06ef8fc26fcea8f72c741f05ffb98df38a63a8a5c4e1a1b_mis", "status": "completed", "spans": [{"start": 15, "end": 19, "prob": 0.9927, "text": "1836"}], "reason": null}
+{"id": "d526f54ef10e961449f0b6c27aa97e084557a02bbd9cda3f1ef31cc5301b956e_mis", "status": "completed", "spans": [{"start": 4, "end": 7, "prob": 0.9866, "text": "120"}], "reason": null}
+{"id": "c8777470a6c0fbbc9e91169400950459333994fa02649cc320a59aabd6eb6ff4_mis", "status": "completed", "spans": [{"start": 31, "end": 35, "prob": 0.9935, "text": "1909"}], "reason": null}
+{"id": "3012319190d4420c8fa5f6aef6340954c090e3cb8c0b0026e1a858dbb02bc03e_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.8775, "text": "1996年"}], "reason": null}
+{"id": "47785744c5a8679ac329a7d247d31a721dbba0b778d31eb98a445c17bbb4737d_mis", "status": "completed", "spans": [{"start": 57, "end": 59, "prob": 0.9524, "text": "7年"}], "reason": null}
+{"id": "e2ee5313cfd6d416974b1e3d03fdfcb54cb883ff3bbfaf01f45008346225d0ce_mis", "status": "completed", "spans": [{"start": 30, "end": 34, "prob": 0.9938, "text": "1955"}], "reason": null}
+{"id": "20f630c4b5ee1be2095bb4adf3a4276314ee50f930cf0bf9bd5b9711432190a0_mis", "status": "completed", "spans": [{"start": 38, "end": 43, "prob": 0.9949, "text": "1995）"}, {"start": 57, "end": 61, "prob": 0.8038, "text": "2015"}], "reason": null}
+{"id": "b65985cc2f54764b8e4a50f19ad2896c89f50a9e9ca992c258fec14b13436296_mis", "status": "completed", "spans": [{"start": 30, "end": 34, "prob": 0.7426, "text": "350米"}], "reason": null}
+{"id": "b4c3c09e1a37b2ecc0ac20ffc58e146866a20dcbf25f118fd6cdf0bccdedc35c_mis", "status": "completed", "spans": [{"start": 23, "end": 27, "prob": 0.9945, "text": "2016"}], "reason": null}
+{"id": "71840ee341df83c714e31279b8b4482eb6bc6622cde846ac110a7c24674c1448_mis", "status": "completed", "spans": [{"start": 66, "end": 70, "prob": 0.9932, "text": "1-19"}], "reason": null}
+{"id": "48b154aca428d08d778b16e8aba0871a1e9672aa3c9bfd2277c06e6bbad3d682_mis", "status": "completed", "spans": [{"start": 1, "end": 5, "prob": 0.9893, "text": "1937"}], "reason": null}
+{"id": "2878f0c94802d1f28d437ec023e0318fc5af3d9d0f1a300025015c6c8154a60f_mis", "status": "completed", "spans": [{"start": 0, "end": 4, "prob": 0.6311, "text": "7年4月"}], "reason": null}
+{"id": "9e34ba63c16b5abae6792b0b5c9d18e96a715546f134fec8d3dd4c04d7861f8e_mis", "status": "completed", "spans": [{"start": 1, "end": 6, "prob": 0.6491, "text": "2020年"}], "reason": null}
+{"id": "3bc9261880e7b71213e1734f93fa45f3f12f4c767fdaaa58ecc6b732e7b73a65_mis", "status": "completed", "spans": [{"start": 32, "end": 34, "prob": 0.8785, "text": "3次"}], "reason": null}
+{"id": "ae882a25bbb00bf85af7ed68eb6ea8b909e4608e94aebc350604acb4b651e98e_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.8708, "text": "2020年"}], "reason": null}
+{"id": "04abcc74083c9ee2fd5bad260e8739e6b447f3caba9ed9965e6b4612ed41e15c_mis", "status": "completed", "spans": [{"start": 15, "end": 22, "prob": 0.6783, "text": "全長3250米"}], "reason": null}
+{"id": "4a3e2bdfcda1b672cdf860ab2f00939a0d37dff526a9c86a9cdf39aac3b2a2bf_mis", "status": "completed", "spans": [{"start": 35, "end": 40, "prob": 0.6349, "text": "2004年"}], "reason": null}
+{"id": "d9af087a3032c79c17e4e53950076ffbed77beb192695455e9af1b91236cb5aa_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.5755, "text": "1994年"}], "reason": null}
+{"id": "b0b2d43c85c42c6de35f0501269adb32ea09ce016cc2dfdc3dd76b0a96129077_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.9072, "text": "1989年"}], "reason": null}
+{"id": "7b15d7fcd7a8c552d3175e582db64c3f91d14c7822fcd9c6e55ac71eef38e789_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.8068, "text": "2016年"}], "reason": null}
+{"id": "d31faf6da31dcc724ee3aea438cb07870b271423911d95e65e73f6f6bf746a72_mis", "status": "completed", "spans": [{"start": 27, "end": 30, "prob": 0.5054, "text": "37萬"}], "reason": null}
+{"id": "a10b14b7927c9aebbe1816f6b888502f3e627c6850166a3036fcd13ae49fc054_mis", "status": "completed", "spans": [{"start": 5, "end": 6, "prob": 0.9293, "text": "3"}], "reason": null}
+{"id": "6da9c3fca3d232aeb2e3da539f06db764d01320e8b7b86496f7e7050660b73ba_mis", "status": "completed", "spans": [{"start": 36, "end": 40, "prob": 0.9956, "text": "1986"}], "reason": null}
+{"id": "1117fe62c37c5dd170821b53a45ddce12e551cec6efaa8c934a0b82b653460b7_mis", "status": "completed", "spans": [{"start": 5, "end": 11, "prob": 0.6115, "text": "6月1996"}], "reason": null}
+{"id": "0fc945d954415c6e68e7d68c85c13164c980c452e5da507ce8ee7baf00066c09_mis", "status": "completed", "spans": [{"start": 24, "end": 32, "prob": 0.8995, "text": "2015.33億"}, {"start": 33, "end": 34, "prob": 0.5558, "text": "元"}], "reason": null}
+{"id": "7f17fd42ff79d2783957aa8dad98a84c0d14faed0c3dcf7f26cf5048fb400bc3_mis", "status": "completed", "spans": [{"start": 6, "end": 8, "prob": 0.9858, "text": "25"}], "reason": null}
+{"id": "347561a6d4c3f38b03cf0a1df0d527c4d995677f93a05c59e9818d73ddfc4d56_mis", "status": "completed", "spans": [{"start": 2, "end": 7, "prob": 0.8252, "text": "2013年"}], "reason": null}
+{"id": "9ecfac107ce5f12e54a74dcb07893e6c5190957dc6aef0b22ed73ac364cf503f_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.6908, "text": "1894年"}], "reason": null}
+{"id": "54c8a987578eb26b7a19ac1b1289c329406c06ea8f4e15f9e2e07b24686f172f_mis", "status": "completed", "spans": [{"start": 56, "end": 60, "prob": 0.9959, "text": "1981"}], "reason": null}
+{"id": "73d3c0dee5c0fb060ee9f27b45bc0cae6581b4900a9486d1088d9852b714435e_mis", "status": "completed", "spans": [{"start": 64, "end": 71, "prob": 0.6331, "text": "4月2012號"}], "reason": null}
+{"id": "e344e4ac14f747c323c3ea6d8af939cd4a4e3f6878c5cc9f0ef6d3adf457ce83_mis", "status": "completed", "spans": [{"start": 2, "end": 6, "prob": 0.9935, "text": "1987"}], "reason": null}
+{"id": "5206b786199a7dd60666bcedc1b4adc82694161b7378bd59ea207f59e15271ed_mis", "status": "completed", "spans": [{"start": 42, "end": 47, "prob": 0.7999, "text": "21月18"}], "reason": null}
+{"id": "f2588691d7b8bfc0c52e2a2cc47afdc2d97a45d6c683ff82643ab2733334afbd_mis", "status": "completed", "spans": [{"start": 36, "end": 41, "prob": 0.7641, "text": "1989歲"}], "reason": null}
+{"id": "cfd7d208a87b5a8b042cb174940e68b0c9f305e832a67de8d5ea7418cae74ef9_mis", "status": "completed", "spans": [{"start": 3, "end": 8, "prob": 0.5439, "text": "2013年"}], "reason": null}
+{"id": "1d620028cbd5e5af7261cb5a6687949b6f9e58cf68a48392e49bd03056e54448_mis", "status": "completed", "spans": [{"start": 2, "end": 7, "prob": 0.819, "text": "Y1977"}], "reason": null}
+{"id": "d0d13c13390687c9e5a90c08c0d83b143dae29cd5dc6f3702544305b09e06531_mis", "status": "completed", "spans": [{"start": 28, "end": 32, "prob": 0.9921, "text": "1980"}], "reason": null}
+{"id": "7702d933d995e0a9c41bb5bed4e080c6a6f54e87e52b2555cdfcd9a07b4bac11_mis", "status": "completed", "spans": [{"start": 56, "end": 59, "prob": 0.9964, "text": "152"}], "reason": null}
+{"id": "4ab349dd9543e14f3b7424762ecea8bfed3e9484b9cdd0d719029cddde2c5720_mis", "status": "completed", "spans": [{"start": 0, "end": 11, "prob": 0.5393, "text": "2018年2015月2"}], "reason": null}
+{"id": "dd42cea2900bbf0c1f02b9f4a629390a08146c7cdaba9fdcf7444c6d0b63b821_mis", "status": "completed", "spans": [{"start": 30, "end": 33, "prob": 0.5968, "text": "3月2"}], "reason": null}
+{"id": "7f4109005c738db46171bbb34672f6b4f6ad8570ef2525c8f5b29bcd8fbb43b2_mis", "status": "completed", "spans": [{"start": 10, "end": 14, "prob": 0.9943, "text": "1942"}], "reason": null}
+{"id": "77f79a7d3e77a8cf71a8037e8a17b0208f52b55bbded64449edc67360357cfdb_mis", "status": "completed", "spans": [{"start": 12, "end": 14, "prob": 0.7516, "text": "1個"}], "reason": null}
+{"id": "eee794f65fa15c3b62a384130230fdab979b82f68f7c5d7c2fc6351e221e74cd_mis", "status": "completed", "spans": [{"start": 0, "end": 3, "prob": 0.888, "text": "28年"}], "reason": null}
+{"id": "b061f993128dad180dfd0199befe36bd1e26be5422597d1ebada41f5da55c56f_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.7807, "text": "1898年"}], "reason": null}
+{"id": "2e8c2008ec4b4c277adfcde6a314b6b4c9ab799f18690e13a2a2b87728c3eb86_mis", "status": "completed", "spans": [{"start": 25, "end": 29, "prob": 0.9955, "text": "1958"}], "reason": null}
+{"id": "7e4f1ed64d42257763fecb71e12d036450764154ad13165c37149d1016f5a352_mis", "status": "completed", "spans": [{"start": 3, "end": 7, "prob": 0.9916, "text": "1984"}], "reason": null}
+{"id": "22c195cee9f2000ee7c01f2ea57564a48808ef13f972a1fc1c27f113a2f1b54b_mis", "status": "completed", "spans": [{"start": 40, "end": 48, "prob": 0.5222, "text": "約2003.5萬"}], "reason": null}
+{"id": "acf953d94a39e8c7c6af3cddfa5fb28857296d3c494f377b83c7ac0686cc9346_mis", "status": "completed", "spans": [{"start": 32, "end": 38, "prob": 0.7619, "text": "第2013期"}], "reason": null}
+{"id": "1a6a0873b54170977df3c50985237feca57079187f663fe992edc97712998f82_mis", "status": "completed", "spans": [{"start": 58, "end": 60, "prob": 0.9957, "text": "24"}, {"start": 67, "end": 69, "prob": 0.5274, "text": "26"}], "reason": null}
+{"id": "370bac33952ee97784fa1195ca175d6fcd6f099453b608934fc8388fcad4dff0_mis", "status": "completed", "spans": [{"start": 40, "end": 45, "prob": 0.7685, "text": "142公里"}], "reason": null}
+{"id": "a0cb8a2ded9ba60178611653056b1da37481c1870342fccb9414f554cf4b41ac_mis", "status": "completed", "spans": [{"start": 14, "end": 18, "prob": 0.9949, "text": "1901"}], "reason": null}
+{"id": "8faa79b638a43fc50c008da84d85cfdacf03348ee41ea6ffe58adf140d0dea66_mis", "status": "completed", "spans": [{"start": 37, "end": 42, "prob": 0.9224, "text": "（1743"}], "reason": null}
+{"id": "02c390e19a411de34756e43b535591c233d5adef813f564796d218ba6899913a_mis", "status": "completed", "spans": [{"start": 36, "end": 38, "prob": 0.9305, "text": "5年"}], "reason": null}
+{"id": "1e264e0ea3ca8622e592e79c94b149010ad3959bbc3ae73a232e737f99ad38e4_mis", "status": "completed", "spans": [{"start": 0, "end": 4, "prob": 0.9928, "text": "1969"}, {"start": 12, "end": 16, "prob": 0.5116, "text": "1965"}], "reason": null}
+{"id": "b057fe6b7b1349f0512cb61238fc345a2c547f6092413ff840fa9b240ca8aa0e_mis", "status": "completed", "spans": [{"start": 12, "end": 17, "prob": 0.7381, "text": "2020月"}], "reason": null}
+{"id": "59506e275ba7f8558d1d8d0023950b2d92bea36f0a446877746c8dca8a695623_mis", "status": "completed", "spans": [{"start": 14, "end": 16, "prob": 0.7225, "text": "1號"}], "reason": null}
+{"id": "e4ee05d2ddfb003bf5e87ea9e5a71a28ccd43a2e613f2f18800a32c6a2a15006_mis", "status": "completed", "spans": [{"start": 22, "end": 26, "prob": 0.995, "text": "2013"}], "reason": null}
+{"id": "491a5c15b72ae5c54ae3d17fdabe0c0a8ed8b8b44df2650ebede73e76ee5e8fa_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.9026, "text": "1940年"}], "reason": null}
+{"id": "8dfe691e2631bfecf98e9edc24836a97acc862c00f8f3cd887e3af6ade0d3aea_mis", "status": "completed", "spans": [{"start": 50, "end": 54, "prob": 0.9962, "text": "1724"}], "reason": null}
+{"id": "bc028c2bb7c5997d1a23e8d01b9a82e9c65f1a0aeda445214160e7501c092bfd_mis", "status": "completed", "spans": [{"start": 20, "end": 23, "prob": 0.8377, "text": "73歲"}], "reason": null}
+{"id": "4f88a79b9a2b9cd642b6482ec827769f6a850aa9be69bd3727f4a19bef57e73b_mis", "status": "completed", "spans": [{"start": 6, "end": 8, "prob": 0.9885, "text": "13"}], "reason": null}
+{"id": "a5b94fff4d87dbcf7be2aef64f6fb8aaca1565a259cc370fe7f7f7d000d7fc42_mis", "status": "completed", "spans": [{"start": 15, "end": 19, "prob": 0.9886, "text": "1983"}], "reason": null}
+{"id": "1c4f6da97a93b665108b92b361ffa6115292ddd7822eb5549596670a6b83f8ed_mis", "status": "completed", "spans": [{"start": 45, "end": 52, "prob": 0.7298, "text": "1974-23"}], "reason": null}
+{"id": "e09cd148c0c0edf898ad441e1b2f3b8e15860360c576e0e3cebbfa94406d63b5_mis", "status": "completed", "spans": [{"start": 37, "end": 41, "prob": 0.9956, "text": "2019"}], "reason": null}
+{"id": "b6c2aed0d4824806e42e25f7ec7174a329c947a43bc2dcedeb488e6be73a0b84_mis", "status": "completed", "spans": [{"start": 51, "end": 53, "prob": 0.9496, "text": "6年"}], "reason": null}
+{"id": "201e7ff7811afc68aab8d3902e905244020e07ef6a15e857c392eec2828a9422_mis", "status": "completed", "spans": [{"start": 3, "end": 7, "prob": 0.8936, "text": "150月"}], "reason": null}
+{"id": "23a85845003a071981d601a79572ba16daa110c2d86ea20d290388c2d092900f_mis", "status": "completed", "spans": [{"start": 6, "end": 9, "prob": 0.8186, "text": "、2號"}], "reason": null}
+{"id": "ac4f69818c79811077e61961dcf921f58a900bb584e9f3260b016a40d1b199df_mis", "status": "completed", "spans": [{"start": 7, "end": 11, "prob": 0.9953, "text": "2010"}], "reason": null}
+{"id": "0915e138c3ce9f60078b839a6a43af46a465ff2568fa3ba21a219f79e329ee5b_mis", "status": "completed", "spans": [{"start": 28, "end": 34, "prob": 0.8587, "text": " 2022）"}], "reason": null}
+{"id": "dc1d9634d547f4555f2bb8da0072a90f6b1ecc162468c19b7775f8a801cc7591_mis", "status": "completed", "spans": [{"start": 7, "end": 12, "prob": 0.9004, "text": "2005年"}], "reason": null}
+{"id": "8f7662bd3b52a351d8c9d70219a1212ae3ec4c8b35f9c7ccb805cbbd99d20d0a_mis", "status": "completed", "spans": [{"start": 1, "end": 5, "prob": 0.9945, "text": "1962"}], "reason": null}
+{"id": "4384cf29f11d933e359d764300ce1d9f8b856a230fe93966d2e0d06509532d7d_mis", "status": "completed", "spans": [{"start": 25, "end": 26, "prob": 0.9911, "text": "7"}], "reason": null}
+{"id": "848f13b36eaee5600724cdc5c9530f8045e31ecdc2f68fb34d2b36fda66636e1_mis", "status": "completed", "spans": [{"start": 2, "end": 7, "prob": 0.631, "text": "2011年"}], "reason": null}
+{"id": "c43c3d1f5e9c655c995d93ef203a3afc8ee037e72fd31bf2e797e9bc2f8641b7_mis", "status": "completed", "spans": [{"start": 0, "end": 6, "prob": 0.5216, "text": "喺2017年"}], "reason": null}
+{"id": "7a5e533937ae3939da002a958a0f7dd5d81b1dcba49784a4a196ef6805633162_mis", "status": "completed", "spans": [{"start": 28, "end": 32, "prob": 0.9865, "text": "1329"}], "reason": null}
+{"id": "55c0435644c1cfa784d340a962c3c45be62054a2bef9454930f7f9d27b4be48c_mis", "status": "completed", "spans": [{"start": 31, "end": 35, "prob": 0.9959, "text": "1991"}], "reason": null}
+{"id": "7047b2d60dcac949f6ad2d09e13b0fcc14d7b17928f2723331069cdf81ed117c_mis", "status": "completed", "spans": [{"start": 19, "end": 21, "prob": 0.9577, "text": "7分"}], "reason": null}
+{"id": "031c722d6005a73792cba02e970199c5397372c7d4a498bf367558ad4d45dd71_mis", "status": "completed", "spans": [{"start": 21, "end": 25, "prob": 0.9963, "text": "1857"}], "reason": null}
+{"id": "df43e7138b4ccd4cd14e9edec1c7f9281151776e8d7e1843898d0ed838fc429b_mis", "status": "completed", "spans": [{"start": 20, "end": 24, "prob": 0.5028, "text": "2017"}, {"start": 25, "end": 30, "prob": 0.6751, "text": "2020月"}], "reason": null}
+{"id": "6ac18e1a9fff115dec52979ee604fc01b8551e68718dc09c354d1d8f1ec272da_mis", "status": "completed", "spans": [{"start": 6, "end": 10, "prob": 0.9958, "text": "1995"}], "reason": null}
+{"id": "90087aa5d58c58831889637e0b42bc7e3073f9fe5bd0cd1d1ae05300a888ce28_mis", "status": "completed", "spans": [{"start": 22, "end": 26, "prob": 0.927, "text": "686個"}], "reason": null}
+{"id": "af61bddf9c0857185219a0e2c34e6e19c6d55c14745ddfbfdb923131c0029f7b_mis", "status": "completed", "spans": [{"start": 5, "end": 11, "prob": 0.5102, "text": "5月2007"}], "reason": null}
+{"id": "2e0a3532903d00d72db54e5073770d5eda339f99b6b9e6e18af51bd825879e1f_mis", "status": "completed", "spans": [{"start": 0, "end": 4, "prob": 0.9889, "text": "2022"}], "reason": null}
+{"id": "84d43bb14783ff796f798231fbbec53123e0b087dcadb432116733963cec8821_mis", "status": "completed", "spans": [{"start": 5, "end": 12, "prob": 0.6505, "text": "4月2016號"}], "reason": null}
+{"id": "3aab8752051780ec555394bb2ae060f89a5964f5c9c86622e800161008bed226_mis", "status": "completed", "spans": [{"start": 53, "end": 56, "prob": 0.8863, "text": "44月"}], "reason": null}
+{"id": "398baa2b9bda867174bec275b01bfa0d116b7704dcf8621707a67fbe70bc904d_mis", "status": "completed", "spans": [{"start": 1, "end": 6, "prob": 0.8565, "text": "1947年"}], "reason": null}
+{"id": "c84322f59926ab00851327840aac39dc24e7d6d64bc0d368da8ea4dcd5e14481_mis", "status": "completed", "spans": [{"start": 34, "end": 38, "prob": 0.993, "text": "2019"}], "reason": null}
+{"id": "733b9dafa58297270b45b25381dd8049989e3ed4a5468ff14628df0eca68c9f1_mis", "status": "completed", "spans": [{"start": 7, "end": 9, "prob": 0.5764, "text": "3位"}], "reason": null}
+{"id": "21eafca5ece03cc10295d38d23cafac160687387cb80bbf23af2db27cfd5e830_mis", "status": "completed", "spans": [{"start": 12, "end": 16, "prob": 0.9952, "text": "1919"}], "reason": null}
+{"id": "950adabedd418ff0b8bbc3ea87ee32ea0994a9135331d3421d6acd8ca84844a2_mis", "status": "completed", "spans": [{"start": 6, "end": 9, "prob": 0.6116, "text": "6月8"}], "reason": null}
+{"id": "0656c751946650779c564a57253aea138813c79399274452b38659af514aa74d_mis", "status": "completed", "spans": [{"start": 8, "end": 12, "prob": 0.9957, "text": "2016"}], "reason": null}
+{"id": "45399baa31602e5f97b0e6015c137a68fed571349b6175f15442cfed2397bfb3_mis", "status": "completed", "spans": [{"start": 49, "end": 54, "prob": 0.5103, "text": "1月697"}], "reason": null}
+{"id": "3e64f6c9c83d8d93f73ae39c8a7ae1d8540d89aabfbcba79a5d3afea7fb0de4a_mis", "status": "completed", "spans": [{"start": 12, "end": 16, "prob": 0.6781, "text": "35公里"}], "reason": null}
+{"id": "e999312a5d3086a0406485764112e490176fa3823ad7251fb60ae21872c2f9bd_mis", "status": "completed", "spans": [{"start": 20, "end": 25, "prob": 0.7551, "text": "2008月"}], "reason": null}
+{"id": "eb983b50580e776e13c1b7c5d7cc6e57640f38655b998c1c97413ec33e245ed7_mis", "status": "completed", "spans": [{"start": 4, "end": 6, "prob": 0.9834, "text": "52"}], "reason": null}
+{"id": "f617184f686405afd2f3b9c5a448dd6be130fa4e63b2b2a2cf51f578ecfdc690_mis", "status": "completed", "spans": [{"start": 6, "end": 10, "prob": 0.8522, "text": "14年間"}], "reason": null}
+{"id": "fb6e8d6c7b237c99c8178b09134b4e91689dc804fd6f75c70ac4236540a3859e_mis", "status": "completed", "spans": [{"start": 56, "end": 60, "prob": 0.9967, "text": "2010"}], "reason": null}
+{"id": "3caa3a1d5d6551e4767b42c4981cdf7ab0432ab1abbe85f491701ea9a6a3ff25_mis", "status": "completed", "spans": [{"start": 27, "end": 32, "prob": 0.6705, "text": "1985年"}], "reason": null}
+{"id": "1c29c8672f3d75227c6a265d2ea27d2c7e85d39562ec32d01f60d159617f5371_mis", "status": "completed", "spans": [{"start": 19, "end": 21, "prob": 0.9296, "text": "8單"}], "reason": null}
+{"id": "ccd7d1919fa6e1a015939d4f1e13887ac126cd9654706fb3fd384020f05f1f12_mis", "status": "completed", "spans": [{"start": 45, "end": 49, "prob": 0.9962, "text": "1899"}], "reason": null}
+{"id": "54e27be93fffbb2eff82a6e60e6f0b29bae2e6ee38e5979c4eb9dfa9aab1e2dc_mis", "status": "completed", "spans": [{"start": 31, "end": 36, "prob": 0.5234, "text": "2010年"}], "reason": null}
+{"id": "c9048749cc6c78a922c025d7821200493594bc88c3148ce674d4fe0f7e7a67e3_mis", "status": "completed", "spans": [{"start": 1, "end": 8, "prob": 0.5506, "text": "2003年11"}], "reason": null}
+{"id": "0f959a65cd30117cfc639ffcbac2a357689f0a2a1d05ff74a7ac64fc322b0369_mis", "status": "completed", "spans": [{"start": 56, "end": 57, "prob": 0.9933, "text": "3"}], "reason": null}
+{"id": "59290c21fdab0c131b909d484a20a4d5c2515a54ee9d0d4cb75645bc704f7559_mis", "status": "completed", "spans": [{"start": 4, "end": 13, "prob": 0.5889, "text": "年11月2015號"}], "reason": null}
+{"id": "feabebe17b1b8f89b871219fb18b257b3df8ffc03baf1d89e2a1bb1f4a997cf9_mis", "status": "completed", "spans": [{"start": 0, "end": 6, "prob": 0.522, "text": "2000年秋"}], "reason": null}
+{"id": "a57609e0d45c20b6439009bc63dda26c9d49aa09f2f7debc70c070c903d48c4d_mis", "status": "completed", "spans": [{"start": 11, "end": 13, "prob": 0.6429, "text": "5月"}], "reason": null}
+{"id": "82349062aab899520817a135a84d87ff6f302749e0f3d8ea0e6042c66b1d3d81_mis", "status": "completed", "spans": [{"start": 0, "end": 8, "prob": 0.6404, "text": "2015年12月"}], "reason": null}
+{"id": "a8e48ea6ff8c16844d1debd556e81e44980792160cd9d54d99133337b40918b9_mis", "status": "completed", "spans": [{"start": 59, "end": 64, "prob": 0.7836, "text": "14月17"}], "reason": null}
+{"id": "3c14492e20f692d15bf3ce793c1ccba0e27167a264785c9fd057990529c65063_mis", "status": "completed", "spans": [{"start": 0, "end": 7, "prob": 0.6458, "text": "2015年3月"}], "reason": null}
+{"id": "25e01f33b49c9bf1595f887cea75ec7c1232e9e3751d1e45815b4bb7ddf3ebc5_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.8192, "text": "2006年"}], "reason": null}
+{"id": "6f8c7fe19bf667e3cdc5be13a12252ea4a9d9052aac4d9a5b522980eda8cf01a_mis", "status": "completed", "spans": [{"start": 39, "end": 43, "prob": 0.9956, "text": "1941"}], "reason": null}
+{"id": "abdb3e36c4025b03b02bbb93da3723bb1002fe899dafe06d88de4e31de779701_mis", "status": "completed", "spans": [{"start": 0, "end": 10, "prob": 0.5261, "text": "2014年11月7號"}], "reason": null}
+{"id": "69e98718da4196f861648c0f5ebf964524f4016f9ec167d98e8d9367f05f2a31_mis", "status": "completed", "spans": [{"start": 32, "end": 36, "prob": 0.9939, "text": "2008"}], "reason": null}
+{"id": "bcff2f4febee282a30c6815ebd3a537e033271db879c831adbe8b68d4fa8255d_mis", "status": "completed", "spans": [{"start": 68, "end": 70, "prob": 0.9951, "text": "15"}], "reason": null}
+{"id": "980acab6a5a8837aa0c47a1bb31b8266eccd7c290dbcb10e4b3a5cca81c60f19_mis", "status": "completed", "spans": [{"start": 1, "end": 6, "prob": 0.8233, "text": "2014年"}], "reason": null}
+{"id": "7738556f0ac646ba1bebc39b5d425e52104c53ae67e0d1863d396c03d8079029_mis", "status": "completed", "spans": [{"start": 11, "end": 13, "prob": 0.5283, "text": "10"}, {"start": 34, "end": 36, "prob": 0.5999, "text": "4集"}], "reason": null}
+{"id": "8aa215ce324dfa14dea8690b1ea0801cc209793e879062952575eb41a601556f_mis", "status": "completed", "spans": [{"start": 0, "end": 6, "prob": 0.7513, "text": "12年10月"}], "reason": null}
+{"id": "bd89cf537997781b208c15cdb5edf2ce82832ca1e72f9ffaba9637c51a406504_mis", "status": "completed", "spans": [{"start": 28, "end": 31, "prob": 0.8516, "text": "13萬"}], "reason": null}
+{"id": "ea11eb9f2fcbda98e1c14fc281efac5c749cc03fd6bf114ff4e80a7b56fd30bf_mis", "status": "completed", "spans": [{"start": 3, "end": 8, "prob": 0.758, "text": "2019年"}], "reason": null}
+{"id": "b0c458ef282bf46a99f0aeefe94554e70fa1be85ee5409f8439f6c57a3f1ab55_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.5478, "text": "2019年"}], "reason": null}
+{"id": "04b6211e932dc6dffca7ab5bd3948f944f339a8e7994c1e16503145859be8030_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.5221, "text": "人口33萬"}], "reason": null}
+{"id": "9aea192f52a55e266a6a4fa4ebc1e584431963dbf5b77cd72888b49fb3b58fd5_mis", "status": "completed", "spans": [{"start": 19, "end": 23, "prob": 0.9957, "text": "2015"}], "reason": null}
+{"id": "9c00ca181fa0e1e8b3b91e6ea90c6b8d456ead9b70e5230a6d168ca357a81339_mis", "status": "completed", "spans": [{"start": 13, "end": 17, "prob": 0.9961, "text": "1918"}], "reason": null}
+{"id": "ed880a00877fec476cd127f86729bdb2d6b523f4f2adde971b437c7ce4210d93_mis", "status": "completed", "spans": [{"start": 27, "end": 32, "prob": 0.9216, "text": "1179萬"}], "reason": null}
+{"id": "bc178ab02d365ce71469a3322ec3b8c03f427b423f83f5d9ae2942c0eca0f866_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.9345, "text": "2020年"}], "reason": null}
+{"id": "a0359b3c0aab61c0ee1950d856b3de8eb14b7954da0022deb6275a22db7be88a_mis", "status": "completed", "spans": [{"start": 52, "end": 55, "prob": 0.9956, "text": "599"}], "reason": null}
+{"id": "9f1f9e00d324bcbc3168e622fdb5bd7f168b1fb1d288e971a8e180c7e15a584c_mis", "status": "completed", "spans": [{"start": 26, "end": 28, "prob": 0.9912, "text": "33"}], "reason": null}
+{"id": "39dbc025eb188e8030799d7bb011ce2b06da7bc6c99f1ade66d2d56b2a602988_mis", "status": "completed", "spans": [{"start": 28, "end": 30, "prob": 0.9952, "text": "16"}], "reason": null}
+{"id": "efca4968bbfa2e1f366dd306a0f1c3c54ad29851d061cf279234838e140755ba_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.7787, "text": "2010年"}], "reason": null}
+{"id": "804bb7e412a5b7707100fe420d3d45383fdaf739da3b330dfa905a9172d72318_mis", "status": "completed", "spans": [{"start": 0, "end": 10, "prob": 0.5527, "text": "2003年第2005"}], "reason": null}
+{"id": "56051b8e39848925c8c19835ee0493208b668b2abb8aa0c5a552920c2224d206_mis", "status": "completed", "spans": [{"start": 83, "end": 88, "prob": 0.5599, "text": "1979月"}], "reason": null}
+{"id": "e2b15bbf74b11b2ff56576a8e8b84c1a89e527056418014b254b2eaa34ab27ea_mis", "status": "completed", "spans": [{"start": 10, "end": 15, "prob": 0.668, "text": "2005年"}], "reason": null}
+{"id": "0b6569b670da706fe2deb2684a4d92bfe0839cedea837a6607b65d9f216cc587_mis", "status": "completed", "spans": [{"start": 22, "end": 26, "prob": 0.996, "text": "1961"}], "reason": null}
+{"id": "d0b3c698cdf52fbeb97bfa0158b3dfa856712de2a1956921a662378b869cc9be_mis", "status": "completed", "spans": [{"start": 53, "end": 57, "prob": 0.9951, "text": "1939"}], "reason": null}
+{"id": "a216cbff96a01f4a6a868010599f84a9478ae1695d1330c6c403e7aa0660ed74_mis", "status": "completed", "spans": [{"start": 31, "end": 35, "prob": 0.9946, "text": "2010"}], "reason": null}
+{"id": "c84eac450a045a164c414b4aa04bd580458e19fa52e662fb263c94271437350d_mis", "status": "completed", "spans": [{"start": 1, "end": 6, "prob": 0.7433, "text": "2006年"}], "reason": null}
+{"id": "c22b1234b8abc5cb46f437fb6838b71f8cb19bddb045b49acaa1f5997e7f825a_mis", "status": "completed", "spans": [{"start": 2, "end": 6, "prob": 0.9898, "text": "2015"}], "reason": null}
+{"id": "5d7be12c11bde87b299fd35e1f38ad3a6931a578af5b038847cde462c74c9cf9_mis", "status": "completed", "spans": [{"start": 43, "end": 49, "prob": 0.9622, "text": "1,45公里"}], "reason": null}
+{"id": "4805babd6d1cc06d30b4ee022121c033f4cf3988dc65d217f11492e678668e13_mis", "status": "completed", "spans": [{"start": 0, "end": 4, "prob": 0.5477, "text": "2019"}, {"start": 5, "end": 6, "prob": 0.6237, "text": "8"}, {"start": 7, "end": 9, "prob": 0.9901, "text": "25"}], "reason": null}
+{"id": "f6d0707bbddc968c3b53543c8ef6c860790b2bc02319bdeaf13c4f898ace960c_mis", "status": "completed", "spans": [{"start": 26, "end": 30, "prob": 0.9961, "text": "1960"}], "reason": null}
+{"id": "50db4bdb0d0d81ffbd59a9d4d62a85858aa462e4bdbec52ded9b1add2c54527f_mis", "status": "completed", "spans": [{"start": 37, "end": 42, "prob": 0.753, "text": "640萬噸"}], "reason": null}
+{"id": "2ed8db8da7ccd66dff46163075193f52ddc98dbd9d07f343fc564d14a18796cd_mis", "status": "completed", "spans": [{"start": 39, "end": 42, "prob": 0.7852, "text": "13萬"}], "reason": null}
+{"id": "0b9b2e9d824b230007c65b6ab69ac2753802460e41e2f5bc1ba3340b7f8e85ac_mis", "status": "completed", "spans": [{"start": 0, "end": 2, "prob": 0.9927, "text": "92"}], "reason": null}
+{"id": "88fb1531d4c71edd1de47674a57ef31f53a65cd3d1f1bc8401b3a2366b333597_mis", "status": "completed", "spans": [{"start": 28, "end": 32, "prob": 0.9949, "text": "1861"}], "reason": null}
+{"id": "6dd4bafa68237b075ddbcbaee2c06a6fdbee2b1d77723493701dcd16efe822ab_mis", "status": "completed", "spans": [{"start": 13, "end": 17, "prob": 0.9949, "text": "1785"}], "reason": null}
+{"id": "f55055721aef6ad5631cecb2421705ac7df1f1a2091de43b991ddf62e2d54bc6_mis", "status": "completed", "spans": [{"start": 0, "end": 3, "prob": 0.958, "text": "22年"}], "reason": null}
+{"id": "ce292fe867898c8e605696dae24b5a6691a27ac4fca4acdadc74d2d154a5abca_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.8906, "text": "1937年"}], "reason": null}
+{"id": "a856998d4dcd21cb0d887b0af10443ae83f162b34b3b5a97194f13f7836dcefe_mis", "status": "completed", "spans": [{"start": 66, "end": 67, "prob": 0.9956, "text": "4"}], "reason": null}
+{"id": "b7297cde8a9bd7da546fca07bdd01879e355c8beef0f25c0abfc88346471fd90_mis", "status": "completed", "spans": [{"start": 31, "end": 34, "prob": 0.9086, "text": "16年"}], "reason": null}
+{"id": "ef664ae1383dbb0548a2df791935266fd5fe07fef00ea1d486072dfae0ac0e76_mis", "status": "completed", "spans": [{"start": 0, "end": 5, "prob": 0.8666, "text": "1923年"}], "reason": null}
+{"id": "996d24e39e13b1e3db21c2ffdabb32284659e98a926579348c4fb3c4ad217957_mis", "status": "completed", "spans": [{"start": 29, "end": 35, "prob": 0.639, "text": "年1999月"}], "reason": null}
+{"id": "65a41c7ddf145db38c6bc497da188b9647d21d2a3dfd2bb9831558285c1d6a71_mis", "status": "completed", "spans": [{"start": 4, "end": 9, "prob": 0.6203, "text": "2012年"}], "reason": null}
+{"id": "7f55c66cb1b3eec6ca57fcb307b4b2e895e557ed490080f494a811d5f8b24286_mis", "status": "completed", "spans": [{"start": 4, "end": 8, "prob": 0.5675, "text": "2015"}, {"start": 9, "end": 11, "prob": 0.9926, "text": "13"}], "reason": null}
+{"id": "55a067c950101125a5f733391266844eb93b2579dc5570e200f9cff94ead6e5e_mis", "status": "completed", "spans": [{"start": 44, "end": 48, "prob": 0.9959, "text": "1925"}], "reason": null}
+{"id": "f0122be2034a9eab8ee8f0ceb9f24c371a9b4e023bec6612509960f30bb26f10_mis", "status": "completed", "spans": [{"start": 16, "end": 20, "prob": 0.9945, "text": "1979"}], "reason": null}
+{"id": "8eef43ed6e1933bdcd54facb95863c71afc782ec904183181171229b029a67ed_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "7326730d8246cdc8d072e877cda77f740eaa949c5229053ddc3dced4cdb8a49b_cln", "status": "completed", "spans": [{"start": 24, "end": 26, "prob": 0.5358, "text": "17"}], "reason": null}
+{"id": "516b3f177002cdcfe0e7e96370bb396b712dd07f898aea57599cb82906ad8e51_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "925e022481006aa289901a81e82b7238aa6179cdeed7463396fbda07fedb1941_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "741dd4c3ece1267dc2bbf3ea7e74ffcaddd9958ffd50ffdb68925dc8bef22e15_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "b644c1a375cd9b8e082bcadf38ea67d18f95359e0f0cfd2494cca04986e89113_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "3749daaca97bb46428e2310b597ce866a26324d19154db4d4f5c639d3ca3b1cb_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "7788b1ec9e5959abed9f24ae16ffd9283fe403b1a7e8dd430e6bb33efa440555_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "e3b178fd506fdee49d2f3d5c03c87a9e97e06f5af9eaf80ce17c85644a558f41_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "cf943bf748605e820ecd6c589c7a37e2340b7c1ae3109ebc3f9961402aa6b1bf_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "985e49b20a6ec12fe4fe5c0bde59624f1ab7b3aa67ddcd9dbfd39f3c94a3f255_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "8845d409d287dcf713c7fc64b5e6b4382aa6ff8e0fbd0b529d15c7ba81fe339b_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "0a3780463655753135f2af61e5e2b315b517189ad1cc646857fda7e44c3ce3ff_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "99bda247ad53e53bfe05df6d1873b635c5ecdda6ffea6362878606c6d29e300e_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "6b6befd8bf908e9f4dd71727e82363424d27f12f219dced2c7a1a1ed51f630a1_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "f60ef19f3933371d2381c4ece1909d915f0fee8a61efc489f149f1a131ca5103_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "49bf7744fbaa13e02cc5136a4ec06fb9644bb115e93379dac33452a4d1d8c470_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "7f52d832672e72c4c915014f8183485ad53807010b4ef168d915232c7310e42a_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "54000cc7580ba1768a31129e7500b0b9571215efd7b5e847b73b9eb8ea5d24dc_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "c86074f0d8dcbcfddf31542c5a95a53a21d9dbcee5e4d1346eb0ab345ca44f63_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "b978a10ad7329600be520dab65ce06dc5310c202f922429f0825c2b3887ff814_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "facdd78d2d5341bde35795f35bf0f3c6fa914f3435d2b91f596a4eb928a4eaa4_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "129e75a5f59c3a41fdd5e72c24079449e8d6a15d7fd8001e131d3c0bc71671ac_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "b737dca77bd87f339591f73ba6b7131531da1060bb2013e8364030356c1ba492_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "ff378e9d7cf691f6f226408ac0b255696aa4ddbcd671378f081c62171ece6813_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "7a3f9e207e98ca3ad0a0d423e7c094ba588a9a2d654a9f24a9477e061c4b87fd_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "ade015cadec604931f27a8d32694668eebedad962c2df54e11587219c742b07b_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "ada63305e4af4367d0d7913ae31fe81a3cbcf9fdcb8de125e04069fa35631647_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "dd3fa43eeee4d1c4e23104f691ec913c1266f9baf514311534223ab965bd72df_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "f3a641455580259c2f93386b306d67acfa8b983c829821df774ffe994d562fe5_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "5576f0e88597d426867ca68713bbabfc632c9d7addb85625a13ba837deeb7394_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "063cbcd3e6703af79418180fd5c853ed2fa5d3f8ca06126cd2564369a9d77d7d_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "a6f6f8d26427dcf5d1e18640e710b86c5763ab14c83ed601664d66848a584657_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "63340a0db2cf5253beb865f9b89e6aefe1120df878d005967b8481fa2dfce49a_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "d7d2381d8b69e43ff3b7e9e23b2714ee0d3a69e213da3052032d3369ca4e1485_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "b39f22d1825d6884385436d44af47848cfdf00c251dfea6b0e8afc633af9d830_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "0e435ae2ac088187d8f371c9ae5dd37d863c4aedaa9267e40f2ec2ffde956d46_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "62c086e68cb82c6d750a1aba84404f7fb820096e8021d6056de0e1427470708b_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "8813ea35b99c1d9d1ad9dcf1d6de6b35814b57043d3f5296372aa5e2d80ae893_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "92789e16e655d595cb44f0a696a34c2c3122bfdcf797c92aaa2a5cd999c034c0_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "5e1b4d62bf662dfa2a61d3ad19db8cbd3279685327a001a7b358ba20987faefc_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "cdafe1f1d24b4d6d444bfb8951880e000b1be37ad9f094a7333b9a5b883c1e2f_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "b4cfaf4e5d441203710c53ecbe3775f2a550445b3eabe5eefcb4f82f7850b1f7_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "1bfe3ec4f07554d1629e2db267b8dcf6a53c380de81544ddb13ef9fddb470c74_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "0ca49f16a7d2bb3177e7998ed5ca3f0a96e54c5f3b229310347499f39fe45f4a_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "e94425b370eab0c64c94c8fc2804eda6f691a8b5e1cc023730fdd7d71ad70fb5_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "fdd60ce72024285b76ed4f334732214d5183293a9f64493a3d7fdb9b9dfd1c0d_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "b0267f535899bc942d68606d157706542814051a42332ba083d003bae6b06d17_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "df6b03e81601829e5c989c9521f099230c207ba905dc3693d94b444729b2bfb8_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "c562f1bebb15fb865931aef8d255b205b8b84a354f0840b53f1653986319fb01_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "313b8537ac3aa9652ef16de4908204c9cd4ea69c4dae91704f127b0bb78facb0_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "918ae2da949d8bd6dbe4c5d8cd5f7bed9345e8dc368ffe9d50bdb52c3ca95b27_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "7c62c5e8c99e0a59a14c54d58f318c7fe890bcae9c1d23b29514a5160aa92f2d_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "5c68597c631dc1b638dac83e1b528ba2058bc3d4746721880e485b3abb24f71d_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "1e984f101811f77dbcadb325df673ce47f8860fea328bbcc2ead1ae5c8f6d99d_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "7f27c832a8dc56f34546788a688b31ea6d956b2f76adf1ab259c8a52e08b6651_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "69c84e2822137037f490d3c16a4c1217e4bc5ea90e4276249d8f637269bb7418_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "a0756ad74dbbaef0af9d45a21b0ffdcc8c41e7c619f0f55c1f9a5c296f70f774_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "1d7a395555c545fdd1d9ddb377ba9161faf34728dc5752d0113e976ced309c2a_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "0d189390c0edec7bf1f6bde9423a495f045d236db2481fa1777d2c87426b3a37_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "fed1a5db03bec19ad65bca3b38561bcdc173e2bc6339008728fb4c106eb5b17b_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "270786d0546457f3e6d1c87cc08bf8ccd53b0b7e32d58c79664a10899162386f_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "648be9ceb738e1e0f7182ff807ad4899b0e2b164c3c55dae0ad7b1fbd10a1d5c_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "190bbd27906c77738f7a03fe838133690e303b8dd6fd0c6772d100f580044944_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "0a8b88fd4a7cd2b2736b45e419779826800f0cd7e3535915a6e22d918df19f70_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "9c1bc48c2cb3c3a83eea2460dc0f9571a3aed2601f7ce68292b455a466ba27e5_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "eb9dafc7a2b3b2ffd9057d5074951682a2a14426027e1ad8018c06de621d5234_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "5b9842a19fe530c6de23816b8d69d71b5b53a2f8d556049692d8b45259f1dc2c_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "70b500adfb066649e82c684c58b60590be2fc14e726e5fad676fe9ed87df4c82_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "a37140bd17a38ba14c3840cd2d5c52dfa7167f9e578323223f1e79b34521199b_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "518711fc6dcb5e9eadcc9e9799c44ad0fa167ff40014961e87f281e67fad550b_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "d2d6ce64cf17e3b2adf83eb35c894abb745b4ef275cd2fd0564c633d7f0716fd_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "5286e30b1c652e4f493d506b97de7927349edd7a42114a47c6737e068188077f_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "671f20f3999cbfbd4dfdea342172b25ece4ca737911a444377398ea14d74bed9_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "ab43761eafe5391417b915625ba44c39b3bf4f3e7261d1f815655ab9ac25c364_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "07b17d5266da45f00ca4c7b3bb19da346d7c7889a915ab717bfbc220eed0b861_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "4fdebf64a0228db4e6dee3b72b1eabf16099f11e39438d173e8c3eef39ddc6fe_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "7d306b638515efef35076def2321df0f5959d1769109e67c04fe2af11f9506ba_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "fcadd13e523adab01e1dff0ca2e5df28556632f2c9429740430947b4172bc718_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "7b17a5fab45f7b6712fc43287907aa903548566e2541d6852da795a18e5ce988_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "317ee58e00df80d434204be1899a32e0f23154122d2b66413e0fed91dc8bd7d7_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "fc7b4a467a399a593021af23a5de114ebe0384bf44d42bbae28efce17913beef_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "a8eb0237b8e7725b35acb2e56308635beb2d6657db7d7821613f8f1dc26c3643_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "60b3ee9593df09c3531e84813fdec771a0f6e60d731e2c71e91b2fb0f40e4631_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "8002a9b0e3d5b2f59065a340293df1af90c9528281a60db01ea8fa3cf45ed062_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "87574b62a7d7c65aa3e3c9ba43b1b4a955658743d52aa186d2d9c5fb3f06ba67_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "9fd65b73352d539276c7d0a0ac365289eeda7e4e4bcb57541a392d2e592b9a74_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "a27bec65f694106b8d79081c26165d11988dc7ae4a284c171d80540168902689_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "2d1708ec38f2e870b73fbc52c83ba11c5d2de46d388dc673320e9166b53b1d62_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "3a019e6932182808e21e72ffe528714e8447adadf3d2e09e06c2f828e082a13e_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "e3157733dee4057c768713d04f9fce9b3458abb45c9a596efabfdbf9a2796475_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "270364d344257255d34e14be47f793b73a0447732fd7a2af38d34e2ec224fe59_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "c53eada708d7e1ce206a261823e9ef00de54b95a27c3c27e569e08f45888fcf4_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "ea9762baa08d0d8a5b4f49c83935556e1a276e9a918371619a821d5b30f07b9a_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "137f526a668ae70a9f3cfe9c5e7f347e5f65773d81d9d869520c3abd0beeac9d_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "b1ab7ba5ebace10035e5593294624a4a8f3a6941a1108112a6c1465aa679ba64_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "cee07a606568151c6a43102f7ec769edd7266a6d87719157aa661f6dcb058271_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "56ff174d1d45307b0f0f91c4ca0b3461fb11b48c7cb3ff2ecbd7d99ae64b0c3c_cln", "status": "completed", "spans": [{"start": 84, "end": 88, "prob": 0.7144, "text": "6004"}], "reason": null}
+{"id": "06d78265b40fd222f9fb1a8c0ce6184f4a8e15025d74cd9165bc47fb024ba375_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "f67a6289bbbddd57d6672711d8ea14d4083856631bea8497afa3b80ecf05d761_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "0eb47271e0dde4de80ed22e46cbc0effca62aaab2e813de39a87faf31d0a28e4_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "ec16ba9e8c5028e90be19d2d84321ed5d0f417d1d1de7d9435329f185938abb1_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "3c4c2a0ec6963f7b28900db0ca74aa2df30430c9bb1fdf4bdb09a5f4b1affc04_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "5c8e0b72d2818bfc3fa8c515ea226f09d623a1d235324c09c9c3c9feee29e91e_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "cf93fe07360862a53e8d6e1bdbc85f77334d675842dfab0220b71d28d819ee2c_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "dc122143a6002921290360f3b91c8b00e86f33ad6786d7e225d3f51c358699ba_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "72cf2b47aad0b52cfb3eb2ddaac3de3ddf29c6e7f60d24272204e713e29d1544_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "1d865f38d729b9a1419529c5cfd59955e20815286783057ba85cecbd4be95b35_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "1e449478647b22d5f4f19f4425a776cf04e5427654557ecf4c46975464ed1a55_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "124a92840ae828927c4098221c18e96862aa159a23637c9aa42263a889ff6cb0_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "2e7ac6e99925925bc3385b2b6b2fcfd32bb5255855b0aa507e2dded722c842e7_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "c9c829af0dbc2acca5c697371480de6547b9150bda3b18510915e7ec1124fad8_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "887f17d4f4a961bbf0594c8187be63a2a46211c85049d6c3acb72993d73187a4_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "2ab7b02ec6b53dee7f44f13c78cbe253c924d7e4c0be8f80ff8dc7a115b36b78_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "6b45ca80f552df8b3b0cf16d1ec73408d016d16a495dee86a680cff434d1b1f1_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "4e777c189945ecfc1cd8fd8f5f32e3dfaac95d938bd23d99eb53ed2c7c7b66cf_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "f616b35878d12a362b97226e6ca9412ecedc7d71600977f907676b53ea493d7e_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "7346f1b57b0018ca539c2cb08628dc2b290c7217727e6d8e4c9cdbaaac5bb1d2_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "ea7bb8d03a03f4ea5dff8c2382e991ec9aba4259d9ae69336215eaa5d0ff8665_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "6c9f0cb037c5266099a62e45082e943b606d2b4a5a55fb0ee28ee6980d8c06e0_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "1cf61c9237665642a9c5a448baaa56a188ee72efcd1d627bb6813affae9a0c37_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "3a79553a610829e8724fd26c60846aa11354bb75ffcffb312ac08348a20429ad_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "e8010d096f973b64608049db20f21ce57055c103bc5ba4f9dfbe8fb7fb33453d_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "b4fb8247b410e100b13c709ff89338e26c89199529829f9f8a02d2626d7fe5cf_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "5cb3b5480bf6cb76fd5a3540c3693ee93213671ecb5292a738256956b7370c3b_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "9790d232b419ed13c85d4a423fadcc0d38ac3a2e06fd436d17956aa81e19c767_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "82aae96042a86cbc699e7deb572d2e19fc3532c0aa4298e05e8edf1a800d915b_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "0560e444434f7b28775f56dba18b0d1997e458a57edabd9b873bd34c1c644b27_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "e8412da3d9cd9b99eb6021b2b56c009ba9434cf1cad050eafd77b885d0c88cd6_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "d0f66e765e44f6b59585b4e5d56df2d2d7038f65f4c77bcad613432931442654_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "f639508958e8f8f25e384691d1ff964cb94437d56c9715e28ddc70fc550139fd_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "831534e62c567622117bded458fee1e59569b76be1b623120ea752046ddfc074_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "05238e1cfd982ed77598fdb088b2c382423c2f954b22aae152a7560cc7fac7fd_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "a8f33d8f5b75ea181d637ad47c0f49c72c7e24c16e412795630a06c68f02885a_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "13d17772320136425af55ed3a6cee174659fd693baadac7114db4255c7aafeab_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "ae43b338bfb08befbe62aa175be317a2694fa54ae4358b08899fdbb304ff1449_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "43249d578ee7f23bcece2ba7e4fb01ef8d636ce1567854871be72f3bbe56d075_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "b2cc1538c9a4b8ff2f98ea77e0348129306757e4cf709fd81674ea1389dc9cb0_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "b7f1de35e77a6e691eb5d5c61a5f55d162009efbcfacfeb763ca60fb58f80860_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "04312599c2f41da6e873cba42f8b3a74b2e1693b1a394f3a891316f7cadaacb7_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "599cff5527ca3c9e8f6c2886a08085dd8cfcfe3a674e8e83decbd0a4b5078d51_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "d5493e2bf6ac7500c60dacb042265d4fea8320568871c20de276f1cecc363be2_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "1ad64b0c51fc195f79fe0a67d3ec5a42249e5a7c688d814bb7a4576f99f14842_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "b74d6ad11c36793b413e2cc8009a96d3944fe7a670c7637f7204fdcc4b7a9f89_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "7877e295faa11880e5aac3cc93d5026ea3d5a4952ddbc80662f0e679187d4a7a_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "3583019fd68e9855e0dd7f662201edef89b0a3b34dcf73962888ea225249ee63_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "d1792af87336783e480e84112eccb7c3bd600851758fbe8afc2fe6a2613d240e_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "3c1850a2cc60829a7e84acf60a5c333b9d74c58f6e5d31a13e8fb5759348ba76_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "84bf21c3b2fcab7a67c35c286304f12c9c128a0c67c1ee77a8f2b185983c48f3_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "4f7caa5624bab355bda842c1085eeb0951862b2fd9419604b6ebc6e0adb7fc0a_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "f6e20f9e1ff8fb1583d2cdd31a901fb26e2e73941406ff1a4614658609c1ceec_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "5d2da7d6cf1daebd4b510012e5f3827a536922e93888e8121980cff5fdaf81e1_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "8ff75b6e1e3e7cfec38e2c38fa073ee00f2e01c80ce72f53e27b3f264356cb4d_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "3b0ab96cb634c43be76384261e2066779392eceb87e9d98b627a78f9ec2ab710_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "9103f0bfe96b5889e14e8b290eb74e1a6e648fed052cdb8cc5eff84dce366bff_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "0e5428e41b569d54b4308f884b67acad0f30f11580fd74dcd781a9ff31b5d482_cln", "status": "completed", "spans": [{"start": 36, "end": 38, "prob": 0.737, "text": "例外"}], "reason": null}
+{"id": "6f11918d9373f6c1b31616332b8a55288df98b8f0fba3010b28055f646616af2_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "d38820cdb37ac3a32efbf53349b80cb3465364ea5a0ddb2c9df8f8179b317ecb_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "28d9722246a6eca95f7bc314f12e9da3b9cc26fdb06f6315d727bbd116a0aa44_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "997866d245830072fbc9002aae4aec32fa0999c7041f08ea749fdb7e61898915_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "971ac2259cdb13ee7525186aef2d26e714957433d3528464938ddb57f2fb22db_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "415e643d5b0fe19ece8f5a1ac68971316652cd473ea78f5368d04f827da2e6d3_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "5d36ebbe4e9d3d72620dda6431492814ec5860556617869fca52173a30655502_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "52fcd5569d2cc6e5163a0eb3c0b0e65e06cb7731eb730d2759919dfe60c7eed3_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "9c4cd29d5cc61393d2f6c02051ed84eb57e03c635d647a07facbaf5bda341bd3_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "a52d8aa1d766e4c72dd8a30563fe3de834eae4b05e11171dc175c79a67654966_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "c541d9a12d3e2bb8e4416d38dd430bff9db91c1d0f08f06e4a9648067e61d8ce_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "5d211ad81d80d61147727010837815e8553a3c068b11bdcad75c1a5e670a885e_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "3372ab524adeb89d7caaccb02754387f721a82461fadd30f04852ae7f19a124f_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "567f2dca745013a461f0cca4f99591912da01c61ccab74c49acd981f07522c05_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "17daab09460cc6711ca9094e8b2eb547da5b03ab2a3ebc537da1d8b5b0a99fd5_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "8a6b2311abd3ec843e346d23cc9b0f2f47eb4b903250a99c1eae8811a9b2e256_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "b9b7228dd027ccff8c79ecd7d38fae07ec3190a1a2e70d867e8b0026416bf0b8_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "32345e637f6937003128e4f0a0c71136d9618c425efccdb97148dc7460aff441_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "eb42eba9966b1a41a4bb0057ac5e080ba04138e7ff2d34cf45d32c757b456405_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "ce90e4d1cea3f31ddcf887a45dcc286c4dd0ea793a969523523a495a86b9f85a_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "bb57c5f1a4ff3993a9d301eaa3f1512fddcd8811e61d0f777630b9973360eada_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "672d05b5570b0ff7d76fda15d88f5fdb3f628f338d2926b92f929405bf3525c4_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "5c1ea7d4a313b799646d585bb108c58a6477cf670c3344b30a54a65d2c0d8e1e_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "b75c54b393fb82b4e59ec3289103b9484b47323c707adb4dd13c0ad74211d024_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "9ac52ca96471efa3265789a5fa58743cd3d18f3acfa5f74f797e304c970a5cc8_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "3a00137031ae705a3664f7cb76832bd1dd2435b1017718c4344dd39402e72c6f_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "b4ef1c87ff1edca14786af30e9e3e0160dd05cb990f017d70ce4a64f05e4dd3f_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "7f10dcc5ba117436d58d25d5541323905c55cbb89ecd631b493b5a18fd89180e_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "72a7f40206369e975bf03baee40728a94b28251c4065c6a653ed2d66a4013a1b_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "868d8e2b85860c031521be582b3b7de90747ef9c248398587b6a1bfdbf6cd920_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "f851bbc2aba4bc7bd422d9b38c2a0af6d051a7c4196e9da39f01b821579345cb_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "9059c33f26c60dcbbf7e12be9330689d2111112e7cccf789942670d3e72b6dda_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "d164906cd00dd3bff3c592a9f07f0cdf5de0191b2c9370fc9ac899921d289e22_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "55b8dcdcc38c2bcca5465a1b514c142bc57a12f5c2925cf4ab21f4eb62291221_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "4a46ca5daea123192c2f1185fb007ee73b0648cc41f018d1aabf70a4459978ac_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "9af7fb078bcb9f2cb71701dc284f8ec62acdd5b3adf6e81d3ac686746f5e7075_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "b6a192dc3e5783478f29ca7202b1b846fab4d631d64c56be527eef030c92456f_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "33a72fe8e1b84d9c1d32df79df89ac61aabed61da029d3d5ed9270e3f312d2fb_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "9c2c6c6201713f1af36990271de03b8743a38b1740bea16a36d5a1a1d54eead5_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "331686a334916bbeea4705d37d5b62a3db029c6bdebf81ae7116483f16829f4b_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "a78d76241114a58f072f2bdfa907548980f369edb86591213d93f7b5ac9bbc63_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "77989e02fe025f66d77fa1c0617d9f3a158edd2752bd853f9a5487440693cfb4_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "5178cc6809ef47c5df6ee7b045dda71fe970949cc64735a6a7227c860f87c44f_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "02f768313d7e703af00e3fce700745d455ab04aa44e8e0b4d9825c4acb66302c_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "79b557ad84a0b0df29d364a2bf4b65c050d45aef20854fc472d89bfdaeb3835c_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "052de41ca6a16ac09c40a532e1495a32b47fc3ef75fbccf401b84f5d9108c651_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "514f7ffadc19330dd0fba2fe031f3a4ae8a49778fa7a441188e6d55011f3c331_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "c5f799d9342ded99438b659603416a11a2993e8b4f0572a8a38873927fe5dfa0_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "10a54033a10d5807813ac46f9a2f2c3d11164ae6cd6ad4ff3c492f64611405a1_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "7be356081e8d14130fe33b483a43093e8564c1de06b57a443c3e6f672087bc5e_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "e3e99e6d6c059d617caa60bc7abe88ff766aec0d327609fde5b76417aa31df04_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "a7db9d0c08d4c63ae69ae7bc5459411ee4d88942e4c682b78fcf61c51e632d9e_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "676ee30ccf0343e61f6f5c17b552662f16ec2bd5bb46f398e9c2327e0aeccd09_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "4a8186a9711843310e833d9047c9a4140dd6867e39f0f520b826ec5c453f54c4_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "115117f915100dee9db5e63b34a837872410ebbeb67e44dfb6531ce2cd775af6_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "89e2fcb3ca7926c99f458d4645670111c48333530a8018992aff94c6281e251a_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "ad7fefa261cbfbf314e858ee59a63f68693f2bc104222225d00ee894ce9247f8_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "02fa694ec5db60030c2e87173f19efc9a478ed6aac5dd7146a66cc5eb49d9682_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "4cfba5049905d1cbd66e2ff574c0e629b18a1a82608d2c2bed8bcd3ee47664c2_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "11e39ddb2c52405203a5cd7181eb521db200538a4c864f5d8883ed20859548c8_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "c963b898cc82c5433df0fbc5a1c3970b970b0280e6988a5d0fb52df9dc7ee840_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "ed0982622bf393ca5b3f4197b4a4c9b0abc40850f25c20ae032de0ff693370d1_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "db44b9c0e724058d866a590b3bc4166f0b4f4769e3d4bc3026d0842e7fe81ba4_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "cd63e2f009143c129aa58c4070799da650f1c7f91516b176a42e146358ef51a9_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "1a35caa78e34e45e5212ec07129733c99113c65ffe8d5df83381262a75a3ea8f_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "ba85820325266ee5aebb76942e697ffe9056b3e5adbc29a46d361f7482040869_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "64026d89c23ba9808b94bc38675455585f63c3adaefe01255daa6d408eb63eec_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "4c82f04abdee3944a61a867d5f7522f85ae50e83a3a086356303d4ace293a3a2_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "748e0d3a6d7937a40abbea3ecb1bd42ded6cbb54667ede1de4cc73427334c982_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "7e85577e62bcc5917dccf69341eb13617437846372b246e39517625c68cb7deb_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "808a3abe16ee93525733a4a0e575120aaea935aba382eba40493ef648b5f55ac_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "bbe493c39bca0adf035a671c8cd67dc1378729dd981cfdf5c884ea5cc30a6a7c_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "ad83fdcce2dcec0b628d6ae5cef2c877f76bcdfaf5882869641276c700e635af_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "c3d25ed391759e92d788b6d47ce08b8852183378ba93e69b2e303304432eab32_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "eec95109839d3758eccee9bd1f33f727ba229be50018690aa4f9d773dd3eb0f7_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "c7967665e55d73c490bbbc41dcfbcca1a4f791b16f43202e77d59f6fc52ab5b7_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "ed2fc2f8748bbbd1c07b31708c94cb99ef790c7bd39088234d30596aeb81fef0_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "f374e8bdd73a7078f2702837f430c68b1d6dc5ab97c9d8fab69319deb945898b_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "bdf6876bb50028fbdd44db8b4d09ac961219fd562b054b212d200f2904ec4f91_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "7b2bcdf48357d021a89120f354fd8d137932ebae0538967a8e38256de786d11b_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "de9fbfb5daf63fb740cbc70a97b575c2258c2dc3306c756a22ab67ef6abc85e1_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "4fd9a88abe5808a924a6102a755477fe6762b432dce764b095c1e05b9420e64a_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "7379b5977c7ea20f44322003e92880d519ee8151f067f355d62e8ad3d471a67b_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "65081216d6b23ea31c0011948cbbe2543d4ad450031c3f71ac8df4fc8ffa77cb_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "f0c4e13fab3add05dc7d6c33247c24adaa088c48db6fe22363956370e3ce302c_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "3d2c2dbaff596d2ad1b62a2aa09031771b88fc6092a5c794ae3d03d023f08590_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "04bea983f8fa2ea5266008bf5bd6aeb5037e8b5920127bc9277b68c856fed77f_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "657a26a4d80ed58c1e27cfa53a01575808f8d110129529b549377c3b43fd7ae8_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "1622d803c209fa7af518671f0f87b6d91db58d04b34d5b9fc08df8dc25c947f1_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "b910bd8ff19566f60403f3bd1408f2a155c381e0afb0345b569042d0f32ed9e1_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "3be937d407ee13defa4b301962a360d7c456b836b7be555eb1e4aceb03ffe069_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "8569f52f43adc1b7436e9c606097519118d3b9e4bd8ca8fb98c69b0a812e1484_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "b3950f603c553187e0c6bc20df1ab494437a66210d2292ae10033e73fb5881b4_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "dce7c4ffdc83e6254ad7c5ba57b15e3b67e6210554d0de61fbefaaea907e73a7_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "fe9e56a81f5a9ff91b1f0af53a0d1f65f570b28084bbc9917d4645d04ff7e424_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "3263ea3e5746d1f2795202499f7b7eef4429f31073a344dd7f8f8a9bfd90d925_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "f52a666e62a9fcd2c06034bf8a162d2bf911f9ba0849c02d97b52eb49715f79c_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "4d934c3076068df5ab31a67c494e1da7eefd197cdfe5575cc102603f77ca2f3c_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "647d32ff1f6bea065f969db7d49830ca41092981932a55799e1e432777bb8bf3_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "ee95ae240989065c2409c851b06557eece1ba2179468be6ebf1adf6b0365f0e1_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "f6ad5628a2fc245cbb331da1b4b3ed8741751becca7d62fc05295b7f621b3668_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "95cbbabd5beaf6e25a891acf19d4242232acbc1ebd61f7e1160a349e75764218_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "d37acad206aa749b89046f39ae153dbb469fe0df0e9bbaabd3814abaa815f618_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "645cd95dd3b5e13518806c0e6a07cc6b6d071b2534db83974c40f50be8350b9d_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "c4ef7a972610e555f4e382e9a77d6954284fbcca2f662175e699b62e13d51833_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "5508a75ce17923e4b77717a0861a6b891536d5d9baf6c8560559067cc36e6ffe_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "e9ed10f8eddd7fc0d93c6e625eef229a24cf074692dbbe5bf81ea2c75beef3a5_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "775849daff87db110356be800d819bfa3ee72be6949bec3d18248efe15d2d353_cln", "status": "completed", "spans": [{"start": 38, "end": 42, "prob": 0.6058, "text": "2015"}], "reason": null}
+{"id": "03102d3e9df20a7c8bfae8055bdf38835244dd3ca09642ee32eb7dc62c547573_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "3af8a27fe75a4877493432b47d70491bcea476ce9dfbda9921d073782d2f62fc_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "b1fbc2e88f636c842e8a9ba74e9fa1a69267ddc6d8bbf45a34cbe3bef4849b17_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "e134a1be85c227c6d26075cc0f45a1cd0610445ad80b73b47ead3bacf977d341_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "4888478763e7a779e0fab1d540b12c2898554b12320712a6b219d2cb5e6591a3_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "ce901938ec38203da832fd82580f449ceb413cdbdb67bf58a4f6a076445b3644_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "00a6e43f49dc8ede9672e1149569b572e597eeed84ac15bfacfc5b96f273a90e_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "088db1cbb7c86b08c74f35507dc4e627c84f44907510fb20e7bd0c461d22d510_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "368a49bafd0a1f70d8a2b1077b3c4992d599e8724544a7752b3031e35ac93ae6_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "cbea553bda733cf314bcdc0273ba62eded0899e2b5650126922505af00fbaba4_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "b054add4b198b3429d32daf0213cdd1ea63d2814056030a7c8a2f0a858541ea2_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "b986fa52a79e3196152a20227b0f4bff237482f500ce9df10372ac777a50bad7_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "2feeb993de711102df1cf36ab9d9d91acec57382ab07529c4e3a90f88834d127_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "83690fb9c757516b042d99648d14a327a4ba0c5dbd0414002d738ef572d72a73_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "c0199eda716f263d40b98938dd47485a3e6c1ec88b4c39c9cd8a62c01e7c5ff1_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "a1e6d4e0532b132066b13dc83352735179c8d1b9d9368407fd0c29a8e226830b_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "6a208039226f9a8d13404ae98b70a2401cfe8eb16b78a74f2406cc90cfdbf6ed_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "e2bec506d276cda5a06ef8fc26fcea8f72c741f05ffb98df38a63a8a5c4e1a1b_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "d526f54ef10e961449f0b6c27aa97e084557a02bbd9cda3f1ef31cc5301b956e_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "c8777470a6c0fbbc9e91169400950459333994fa02649cc320a59aabd6eb6ff4_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "3012319190d4420c8fa5f6aef6340954c090e3cb8c0b0026e1a858dbb02bc03e_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "47785744c5a8679ac329a7d247d31a721dbba0b778d31eb98a445c17bbb4737d_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "e2ee5313cfd6d416974b1e3d03fdfcb54cb883ff3bbfaf01f45008346225d0ce_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "20f630c4b5ee1be2095bb4adf3a4276314ee50f930cf0bf9bd5b9711432190a0_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "b65985cc2f54764b8e4a50f19ad2896c89f50a9e9ca992c258fec14b13436296_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "b4c3c09e1a37b2ecc0ac20ffc58e146866a20dcbf25f118fd6cdf0bccdedc35c_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "71840ee341df83c714e31279b8b4482eb6bc6622cde846ac110a7c24674c1448_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "48b154aca428d08d778b16e8aba0871a1e9672aa3c9bfd2277c06e6bbad3d682_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "2878f0c94802d1f28d437ec023e0318fc5af3d9d0f1a300025015c6c8154a60f_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "9e34ba63c16b5abae6792b0b5c9d18e96a715546f134fec8d3dd4c04d7861f8e_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "3bc9261880e7b71213e1734f93fa45f3f12f4c767fdaaa58ecc6b732e7b73a65_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "ae882a25bbb00bf85af7ed68eb6ea8b909e4608e94aebc350604acb4b651e98e_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "04abcc74083c9ee2fd5bad260e8739e6b447f3caba9ed9965e6b4612ed41e15c_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "4a3e2bdfcda1b672cdf860ab2f00939a0d37dff526a9c86a9cdf39aac3b2a2bf_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "d9af087a3032c79c17e4e53950076ffbed77beb192695455e9af1b91236cb5aa_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "b0b2d43c85c42c6de35f0501269adb32ea09ce016cc2dfdc3dd76b0a96129077_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "7b15d7fcd7a8c552d3175e582db64c3f91d14c7822fcd9c6e55ac71eef38e789_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "d31faf6da31dcc724ee3aea438cb07870b271423911d95e65e73f6f6bf746a72_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "a10b14b7927c9aebbe1816f6b888502f3e627c6850166a3036fcd13ae49fc054_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "6da9c3fca3d232aeb2e3da539f06db764d01320e8b7b86496f7e7050660b73ba_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "1117fe62c37c5dd170821b53a45ddce12e551cec6efaa8c934a0b82b653460b7_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "0fc945d954415c6e68e7d68c85c13164c980c452e5da507ce8ee7baf00066c09_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "7f17fd42ff79d2783957aa8dad98a84c0d14faed0c3dcf7f26cf5048fb400bc3_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "347561a6d4c3f38b03cf0a1df0d527c4d995677f93a05c59e9818d73ddfc4d56_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "9ecfac107ce5f12e54a74dcb07893e6c5190957dc6aef0b22ed73ac364cf503f_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "54c8a987578eb26b7a19ac1b1289c329406c06ea8f4e15f9e2e07b24686f172f_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "73d3c0dee5c0fb060ee9f27b45bc0cae6581b4900a9486d1088d9852b714435e_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "e344e4ac14f747c323c3ea6d8af939cd4a4e3f6878c5cc9f0ef6d3adf457ce83_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "5206b786199a7dd60666bcedc1b4adc82694161b7378bd59ea207f59e15271ed_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "f2588691d7b8bfc0c52e2a2cc47afdc2d97a45d6c683ff82643ab2733334afbd_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "cfd7d208a87b5a8b042cb174940e68b0c9f305e832a67de8d5ea7418cae74ef9_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "1d620028cbd5e5af7261cb5a6687949b6f9e58cf68a48392e49bd03056e54448_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "d0d13c13390687c9e5a90c08c0d83b143dae29cd5dc6f3702544305b09e06531_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "7702d933d995e0a9c41bb5bed4e080c6a6f54e87e52b2555cdfcd9a07b4bac11_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "4ab349dd9543e14f3b7424762ecea8bfed3e9484b9cdd0d719029cddde2c5720_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "dd42cea2900bbf0c1f02b9f4a629390a08146c7cdaba9fdcf7444c6d0b63b821_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "7f4109005c738db46171bbb34672f6b4f6ad8570ef2525c8f5b29bcd8fbb43b2_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "77f79a7d3e77a8cf71a8037e8a17b0208f52b55bbded64449edc67360357cfdb_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "eee794f65fa15c3b62a384130230fdab979b82f68f7c5d7c2fc6351e221e74cd_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "b061f993128dad180dfd0199befe36bd1e26be5422597d1ebada41f5da55c56f_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "2e8c2008ec4b4c277adfcde6a314b6b4c9ab799f18690e13a2a2b87728c3eb86_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "7e4f1ed64d42257763fecb71e12d036450764154ad13165c37149d1016f5a352_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "22c195cee9f2000ee7c01f2ea57564a48808ef13f972a1fc1c27f113a2f1b54b_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "acf953d94a39e8c7c6af3cddfa5fb28857296d3c494f377b83c7ac0686cc9346_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "1a6a0873b54170977df3c50985237feca57079187f663fe992edc97712998f82_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "370bac33952ee97784fa1195ca175d6fcd6f099453b608934fc8388fcad4dff0_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "a0cb8a2ded9ba60178611653056b1da37481c1870342fccb9414f554cf4b41ac_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "8faa79b638a43fc50c008da84d85cfdacf03348ee41ea6ffe58adf140d0dea66_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "02c390e19a411de34756e43b535591c233d5adef813f564796d218ba6899913a_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "1e264e0ea3ca8622e592e79c94b149010ad3959bbc3ae73a232e737f99ad38e4_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "b057fe6b7b1349f0512cb61238fc345a2c547f6092413ff840fa9b240ca8aa0e_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "59506e275ba7f8558d1d8d0023950b2d92bea36f0a446877746c8dca8a695623_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "e4ee05d2ddfb003bf5e87ea9e5a71a28ccd43a2e613f2f18800a32c6a2a15006_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "491a5c15b72ae5c54ae3d17fdabe0c0a8ed8b8b44df2650ebede73e76ee5e8fa_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "8dfe691e2631bfecf98e9edc24836a97acc862c00f8f3cd887e3af6ade0d3aea_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "bc028c2bb7c5997d1a23e8d01b9a82e9c65f1a0aeda445214160e7501c092bfd_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "4f88a79b9a2b9cd642b6482ec827769f6a850aa9be69bd3727f4a19bef57e73b_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "a5b94fff4d87dbcf7be2aef64f6fb8aaca1565a259cc370fe7f7f7d000d7fc42_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "1c4f6da97a93b665108b92b361ffa6115292ddd7822eb5549596670a6b83f8ed_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "e09cd148c0c0edf898ad441e1b2f3b8e15860360c576e0e3cebbfa94406d63b5_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "b6c2aed0d4824806e42e25f7ec7174a329c947a43bc2dcedeb488e6be73a0b84_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "201e7ff7811afc68aab8d3902e905244020e07ef6a15e857c392eec2828a9422_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "23a85845003a071981d601a79572ba16daa110c2d86ea20d290388c2d092900f_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "ac4f69818c79811077e61961dcf921f58a900bb584e9f3260b016a40d1b199df_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "0915e138c3ce9f60078b839a6a43af46a465ff2568fa3ba21a219f79e329ee5b_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "dc1d9634d547f4555f2bb8da0072a90f6b1ecc162468c19b7775f8a801cc7591_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "8f7662bd3b52a351d8c9d70219a1212ae3ec4c8b35f9c7ccb805cbbd99d20d0a_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "4384cf29f11d933e359d764300ce1d9f8b856a230fe93966d2e0d06509532d7d_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "848f13b36eaee5600724cdc5c9530f8045e31ecdc2f68fb34d2b36fda66636e1_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "c43c3d1f5e9c655c995d93ef203a3afc8ee037e72fd31bf2e797e9bc2f8641b7_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "7a5e533937ae3939da002a958a0f7dd5d81b1dcba49784a4a196ef6805633162_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "55c0435644c1cfa784d340a962c3c45be62054a2bef9454930f7f9d27b4be48c_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "7047b2d60dcac949f6ad2d09e13b0fcc14d7b17928f2723331069cdf81ed117c_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "031c722d6005a73792cba02e970199c5397372c7d4a498bf367558ad4d45dd71_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "df43e7138b4ccd4cd14e9edec1c7f9281151776e8d7e1843898d0ed838fc429b_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "6ac18e1a9fff115dec52979ee604fc01b8551e68718dc09c354d1d8f1ec272da_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "90087aa5d58c58831889637e0b42bc7e3073f9fe5bd0cd1d1ae05300a888ce28_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "af61bddf9c0857185219a0e2c34e6e19c6d55c14745ddfbfdb923131c0029f7b_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "2e0a3532903d00d72db54e5073770d5eda339f99b6b9e6e18af51bd825879e1f_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "84d43bb14783ff796f798231fbbec53123e0b087dcadb432116733963cec8821_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "3aab8752051780ec555394bb2ae060f89a5964f5c9c86622e800161008bed226_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "398baa2b9bda867174bec275b01bfa0d116b7704dcf8621707a67fbe70bc904d_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "c84322f59926ab00851327840aac39dc24e7d6d64bc0d368da8ea4dcd5e14481_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "733b9dafa58297270b45b25381dd8049989e3ed4a5468ff14628df0eca68c9f1_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "21eafca5ece03cc10295d38d23cafac160687387cb80bbf23af2db27cfd5e830_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "950adabedd418ff0b8bbc3ea87ee32ea0994a9135331d3421d6acd8ca84844a2_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "0656c751946650779c564a57253aea138813c79399274452b38659af514aa74d_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "45399baa31602e5f97b0e6015c137a68fed571349b6175f15442cfed2397bfb3_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "3e64f6c9c83d8d93f73ae39c8a7ae1d8540d89aabfbcba79a5d3afea7fb0de4a_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "e999312a5d3086a0406485764112e490176fa3823ad7251fb60ae21872c2f9bd_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "eb983b50580e776e13c1b7c5d7cc6e57640f38655b998c1c97413ec33e245ed7_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "f617184f686405afd2f3b9c5a448dd6be130fa4e63b2b2a2cf51f578ecfdc690_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "fb6e8d6c7b237c99c8178b09134b4e91689dc804fd6f75c70ac4236540a3859e_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "3caa3a1d5d6551e4767b42c4981cdf7ab0432ab1abbe85f491701ea9a6a3ff25_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "1c29c8672f3d75227c6a265d2ea27d2c7e85d39562ec32d01f60d159617f5371_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "ccd7d1919fa6e1a015939d4f1e13887ac126cd9654706fb3fd384020f05f1f12_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "54e27be93fffbb2eff82a6e60e6f0b29bae2e6ee38e5979c4eb9dfa9aab1e2dc_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "c9048749cc6c78a922c025d7821200493594bc88c3148ce674d4fe0f7e7a67e3_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "0f959a65cd30117cfc639ffcbac2a357689f0a2a1d05ff74a7ac64fc322b0369_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "59290c21fdab0c131b909d484a20a4d5c2515a54ee9d0d4cb75645bc704f7559_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "feabebe17b1b8f89b871219fb18b257b3df8ffc03baf1d89e2a1bb1f4a997cf9_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "a57609e0d45c20b6439009bc63dda26c9d49aa09f2f7debc70c070c903d48c4d_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "82349062aab899520817a135a84d87ff6f302749e0f3d8ea0e6042c66b1d3d81_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "a8e48ea6ff8c16844d1debd556e81e44980792160cd9d54d99133337b40918b9_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "3c14492e20f692d15bf3ce793c1ccba0e27167a264785c9fd057990529c65063_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "25e01f33b49c9bf1595f887cea75ec7c1232e9e3751d1e45815b4bb7ddf3ebc5_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "6f8c7fe19bf667e3cdc5be13a12252ea4a9d9052aac4d9a5b522980eda8cf01a_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "abdb3e36c4025b03b02bbb93da3723bb1002fe899dafe06d88de4e31de779701_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "69e98718da4196f861648c0f5ebf964524f4016f9ec167d98e8d9367f05f2a31_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "bcff2f4febee282a30c6815ebd3a537e033271db879c831adbe8b68d4fa8255d_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "980acab6a5a8837aa0c47a1bb31b8266eccd7c290dbcb10e4b3a5cca81c60f19_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "7738556f0ac646ba1bebc39b5d425e52104c53ae67e0d1863d396c03d8079029_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "8aa215ce324dfa14dea8690b1ea0801cc209793e879062952575eb41a601556f_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "bd89cf537997781b208c15cdb5edf2ce82832ca1e72f9ffaba9637c51a406504_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "ea11eb9f2fcbda98e1c14fc281efac5c749cc03fd6bf114ff4e80a7b56fd30bf_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "b0c458ef282bf46a99f0aeefe94554e70fa1be85ee5409f8439f6c57a3f1ab55_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "04b6211e932dc6dffca7ab5bd3948f944f339a8e7994c1e16503145859be8030_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "9aea192f52a55e266a6a4fa4ebc1e584431963dbf5b77cd72888b49fb3b58fd5_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "9c00ca181fa0e1e8b3b91e6ea90c6b8d456ead9b70e5230a6d168ca357a81339_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "ed880a00877fec476cd127f86729bdb2d6b523f4f2adde971b437c7ce4210d93_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "bc178ab02d365ce71469a3322ec3b8c03f427b423f83f5d9ae2942c0eca0f866_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "a0359b3c0aab61c0ee1950d856b3de8eb14b7954da0022deb6275a22db7be88a_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "9f1f9e00d324bcbc3168e622fdb5bd7f168b1fb1d288e971a8e180c7e15a584c_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "39dbc025eb188e8030799d7bb011ce2b06da7bc6c99f1ade66d2d56b2a602988_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "efca4968bbfa2e1f366dd306a0f1c3c54ad29851d061cf279234838e140755ba_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "804bb7e412a5b7707100fe420d3d45383fdaf739da3b330dfa905a9172d72318_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "56051b8e39848925c8c19835ee0493208b668b2abb8aa0c5a552920c2224d206_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "e2b15bbf74b11b2ff56576a8e8b84c1a89e527056418014b254b2eaa34ab27ea_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "0b6569b670da706fe2deb2684a4d92bfe0839cedea837a6607b65d9f216cc587_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "d0b3c698cdf52fbeb97bfa0158b3dfa856712de2a1956921a662378b869cc9be_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "a216cbff96a01f4a6a868010599f84a9478ae1695d1330c6c403e7aa0660ed74_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "c84eac450a045a164c414b4aa04bd580458e19fa52e662fb263c94271437350d_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "c22b1234b8abc5cb46f437fb6838b71f8cb19bddb045b49acaa1f5997e7f825a_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "5d7be12c11bde87b299fd35e1f38ad3a6931a578af5b038847cde462c74c9cf9_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "4805babd6d1cc06d30b4ee022121c033f4cf3988dc65d217f11492e678668e13_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "f6d0707bbddc968c3b53543c8ef6c860790b2bc02319bdeaf13c4f898ace960c_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "50db4bdb0d0d81ffbd59a9d4d62a85858aa462e4bdbec52ded9b1add2c54527f_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "2ed8db8da7ccd66dff46163075193f52ddc98dbd9d07f343fc564d14a18796cd_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "0b9b2e9d824b230007c65b6ab69ac2753802460e41e2f5bc1ba3340b7f8e85ac_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "88fb1531d4c71edd1de47674a57ef31f53a65cd3d1f1bc8401b3a2366b333597_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "6dd4bafa68237b075ddbcbaee2c06a6fdbee2b1d77723493701dcd16efe822ab_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "f55055721aef6ad5631cecb2421705ac7df1f1a2091de43b991ddf62e2d54bc6_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "ce292fe867898c8e605696dae24b5a6691a27ac4fca4acdadc74d2d154a5abca_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "a856998d4dcd21cb0d887b0af10443ae83f162b34b3b5a97194f13f7836dcefe_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "b7297cde8a9bd7da546fca07bdd01879e355c8beef0f25c0abfc88346471fd90_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "ef664ae1383dbb0548a2df791935266fd5fe07fef00ea1d486072dfae0ac0e76_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "996d24e39e13b1e3db21c2ffdabb32284659e98a926579348c4fb3c4ad217957_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "65a41c7ddf145db38c6bc497da188b9647d21d2a3dfd2bb9831558285c1d6a71_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "7f55c66cb1b3eec6ca57fcb307b4b2e895e557ed490080f494a811d5f8b24286_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "55a067c950101125a5f733391266844eb93b2579dc5570e200f9cff94ead6e5e_cln", "status": "completed", "spans": [], "reason": null}
+{"id": "f0122be2034a9eab8ee8f0ceb9f24c371a9b4e023bec6612509960f30bb26f10_cln", "status": "completed", "spans": [], "reason": null}

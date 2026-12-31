@@ -1,0 +1,24 @@
+{
+  "n_rows": 870,
+  "unknown": 0,
+  "failed": 0,
+  "char_tp": 1358,
+  "char_fp": 642,
+  "char_fn": 0,
+  "precision": 0.679,
+  "recall": 1.0,
+  "f1": 0.8088,
+  "per_source": {
+    "na": {
+      "n": 870,
+      "gold_chars": 1358,
+      "pred_chars": 2000,
+      "precision": 0.679,
+      "recall": 1.0,
+      "f1": 0.8088
+    }
+  },
+  "model": "/data/audio/yehaochuan/v84work/span_model_bio",
+  "dataset": "/data/audio/yehaochuan/v84work/yue_eval/yue_misattr_eval.jsonl",
+  "n_input": 870
+}

@@ -14,6 +14,7 @@ import os
 from collections import Counter, defaultdict
 
 from .contracts import AgentError
+from . import eval_alignment
 
 
 def _read_json(path):
@@ -115,16 +116,25 @@ def _load_text_map(dataset_path):
     try:
         for row in _read_jsonl(dataset_path):
             rid = str(row.get("id"))
-            out[rid] = {
+            item = {
                 "claim": _flatten(row.get("claim") or row.get("question") or row.get("answer") or ""),
                 "evidence": _flatten(row.get("evidence") or row.get("context") or ""),
                 "language": row.get("language") or row.get("lang") or "unknown",
                 "category": row.get("category") or row.get("task") or "unknown",
                 "raw": row,
             }
+            out.setdefault(rid, []).append(item)
     except (OSError, ValueError):
         return {}
     return out
+
+
+def _pick_text(entries, occurrence=0):
+    if not entries:
+        return {}
+    if 0 <= occurrence < len(entries):
+        return entries[occurrence]
+    return entries[0]
 
 
 def load_run(run_dir):
@@ -149,17 +159,23 @@ def load_run(run_dir):
         except OSError:
             dataset_sha = None
     normalized = []
-    for row in rows:
+    seen_ids = Counter()
+    for row_index, row in enumerate(rows):
         rid = str(row.get("id"))
+        occurrence = seen_ids[rid]
+        seen_ids[rid] += 1
         gold = row.get("gold", row.get("reference", row.get("label")))
         pred = row.get("prediction", row.get("pred"))
         probs = row.get("probs", row.get("probabilities"))
         confidence = _confidence(row, probs)
-        text = text_map.get(rid) or {}
+        text = _pick_text(text_map.get(rid), occurrence)
         raw = dict(text.get("raw") or {})
         raw.update({k: v for k, v in row.items() if k not in raw})
         normalized.append({
             "id": rid,
+            "row_key": rid if occurrence == 0 else "%s#%d" % (rid, occurrence),
+            "row_index": row_index,
+            "occurrence": occurrence,
             "gold": gold,
             "prediction": pred,
             "correct": gold is not None and pred is not None and str(gold) == str(pred),
@@ -176,7 +192,8 @@ def load_run(run_dir):
             "model": label, "run_dir": os.path.abspath(run_dir),
             "dataset": dataset, "dataset_sha256": dataset_sha,
             "rows": normalized, "kind": run.get("kind"), "metrics": run.get("metrics") or {},
-            "source_run": run}
+            "source_run": run,
+            "duplicate_ids": {k: v for k, v in Counter(r["id"] for r in normalized).items() if v > 1}}
 
 
 def _overall(rows):
@@ -194,9 +211,13 @@ def _overall(rows):
         f1 = 2 * p * rec / (p + rec) if p + rec else 0.0
         per_class[label] = {"precision": round(p, 6), "recall": round(rec, 6),
                             "f1": round(f1, 6), "support": sum(1 for r in scored if str(r["gold"]) == label)}
-    return {"total": total, "scored": len(scored), "coverage": round(len(scored) / total, 6) if total else 0.0,
+    return {"total": total, "dataset_total_rows": total, "valid_scored_rows": len(scored),
+            "scored": len(scored), "coverage": round(len(scored) / total, 6) if total else 0.0,
             "accuracy": round(correct / len(scored), 6) if scored else None,
+            "accuracy_valid": round(correct / len(scored), 6) if scored else None,
             "accuracy_full_as_wrong": round(correct / total, 6) if total else None,
+            "missing_predictions": sum(1 for r in rows if r["prediction"] is None),
+            "invalid_gold": sum(1 for r in rows if r["gold"] is None),
             "per_class": per_class,
             "n_errors": len(scored) - correct}
 
@@ -205,7 +226,8 @@ def _comparability(runs):
     if not runs:
         return {"status": "EMPTY", "reasons": ["no runs"]}
     shas = {r.get("dataset_sha256") for r in runs if r.get("dataset_sha256")}
-    ids = [set(x["id"] for x in r["rows"]) for r in runs]
+    id_counts = [Counter(x["id"] for x in r["rows"]) for r in runs]
+    ids = [set(x) for x in id_counts]
     labels = [set(str(x["gold"]) for x in r["rows"] if x["gold"] is not None) for r in runs]
     kinds = {str(r.get("kind") or "unknown") for r in runs}
     reasons = []
@@ -214,6 +236,8 @@ def _comparability(runs):
         reasons.append("dataset_sha256_mismatch")
     if shas == set():
         warnings.append("dataset_fingerprint_unavailable")
+    if any(v > 1 for counts in id_counts for v in counts.values()):
+        reasons.append("duplicate_sample_ids")
     intersection = set.intersection(*ids) if ids else set()
     union = set.union(*ids) if ids else set()
     if ids and any(x != ids[0] for x in ids[1:]):
@@ -230,21 +254,29 @@ def _comparability(runs):
             "dataset_sha256": sorted(shas), "n_sample_union": len(union),
             "n_shared_samples": len(intersection),
             "gold_label_sets": [sorted(x) for x in labels], "kinds": sorted(kinds),
+            "duplicate_sample_count": {str(r.get("run_id")): sum(1 for v in c.values() if v > 1)
+                                        for r, c in zip(runs, id_counts)},
             "coverage": [round(len([x for x in r["rows"] if x["gold"] is not None and x["prediction"] is not None]) / len(r["rows"]), 6) if r["rows"] else 0.0 for r in runs]}
 
 
 def _paired(rows_a, rows_b, model_a="A", model_b="B"):
-    a = {r["id"]: r for r in rows_a}
-    b = {r["id"]: r for r in rows_b}
-    ids = sorted(set(a) & set(b))
-    ca = [a[i]["correct"] for i in ids]
-    cb = [b[i]["correct"] for i in ids]
+    if any(v > 1 for v in Counter(r["id"] for r in rows_a).values()) or \
+       any(v > 1 for v in Counter(r["id"] for r in rows_b).values()):
+        return {"model_a": model_a, "model_b": model_b, "n": 0, "status": "BLOCKED_DUPLICATE_IDS",
+                "acc_a": None, "acc_b": None, "delta_pp": None, "only_a_correct": 0,
+                "only_b_correct": 0, "net_repair": 0, "net_degrade": 0,
+                "mcnemar": {"p": None, "status": "BLOCKED_DUPLICATE_IDS"}}
+    a = {r["row_key"]: r for r in rows_a}
+    b = {r["row_key"]: r for r in rows_b}
+    keys = sorted(set(a) & set(b))
+    ca = [a[i]["correct"] for i in keys]
+    cb = [b[i]["correct"] for i in keys]
     from ._tooling import tool_module
     mcnemar = tool_module("paired_test").mcnemar
     test = mcnemar(ca, cb)
     acc_a = sum(ca) / len(ca) if ca else None
     acc_b = sum(cb) / len(cb) if cb else None
-    return {"model_a": model_a, "model_b": model_b, "n": len(ids),
+    return {"model_a": model_a, "model_b": model_b, "n": len(keys),
             "acc_a": round(acc_a, 6) if acc_a is not None else None,
             "acc_b": round(acc_b, 6) if acc_b is not None else None,
             "delta_pp": round((acc_b - acc_a) * 100, 2) if acc_a is not None and acc_b is not None else None,
@@ -252,6 +284,7 @@ def _paired(rows_a, rows_b, model_a="A", model_b="B"):
             "only_b_correct": sum(1 for x, y in zip(ca, cb) if y and not x),
             "net_repair": sum(1 for x, y in zip(ca, cb) if y and not x),
             "net_degrade": sum(1 for x, y in zip(ca, cb) if x and not y),
+            "missing_a": len(set(b) - set(a)), "missing_b": len(set(a) - set(b)),
             "mcnemar": test}
 
 
@@ -281,7 +314,7 @@ def _weak_slices(rows, min_support=3, slice_fields=None):
             groups[key]["n"] += 1
             groups[key]["errors"] += 0 if r["correct"] else 1
             if not r["correct"] and len(groups[key]["sample_ids"]) < 20:
-                groups[key]["sample_ids"].append(r["id"])
+                groups[key]["sample_ids"].append(r.get("row_key") or r["id"])
     out = []
     for key, value in groups.items():
         if value["n"] < min_support:
@@ -328,14 +361,16 @@ def diagnose_runs(run_dirs, high_conf_threshold=0.9, weak_min_support=3,
                           "dataset": run["dataset"], "dataset_sha256": run["dataset_sha256"],
                           "overall": _overall(run["rows"]), "n_rows": len(run["rows"]),
                           "coverage": _overall(run["rows"])["coverage"]})
-    all_ids = sorted({r["id"] for run in runs for r in run["rows"]})
+    all_ids = sorted({r["row_key"] for run in runs for r in run["rows"]})
     sample_index = {}
     for run in runs:
         for row in run["rows"]:
-            entry = sample_index.setdefault(row["id"], {"id": row["id"], "gold": row["gold"],
-                                                       "claim": row["claim"], "evidence": row["evidence"],
-                                                       "language": row["language"], "category": row["category"],
-                                                       "raw": row.get("raw") or {}})
+            entry = sample_index.setdefault(row["row_key"], {"id": row["id"], "row_key": row["row_key"],
+                                                           "row_index": row.get("row_index"),
+                                                           "gold": row["gold"],
+                                                           "claim": row["claim"], "evidence": row["evidence"],
+                                                           "language": row["language"], "category": row["category"],
+                                                           "raw": row.get("raw") or {}})
             entry[run["model"]] = {"prediction": row["prediction"], "correct": row["correct"],
                                    "confidence": row["confidence"], "margin": row["margin"]}
     confidence_available = any(r["confidence"] is not None for run in runs for r in run["rows"])
@@ -343,8 +378,8 @@ def diagnose_runs(run_dirs, high_conf_threshold=0.9, weak_min_support=3,
     for run in runs:
         for row in run["rows"]:
             if not row["correct"] and row["confidence"] is not None and row["confidence"] >= high_conf_threshold:
-                high_conf.append({"model": run["model"], "id": row["id"], "sample_id": row["id"],
-                                  "gold": row["gold"], "prediction": row["prediction"],
+                high_conf.append({"model": run["model"], "id": row["id"], "sample_id": row["row_key"],
+                                  "row_key": row["row_key"], "gold": row["gold"], "prediction": row["prediction"],
                                   "confidence": row["confidence"], "margin": row["margin"],
                                   "claim": row["claim"], "evidence": row["evidence"]})
     high_conf.sort(key=lambda x: -x["confidence"])
@@ -369,7 +404,7 @@ def diagnose_runs(run_dirs, high_conf_threshold=0.9, weak_min_support=3,
     recs = _recommendations(high_conf, weak, paired)
     return {
         "schema": "yuejian.model_diagnostics.v1",
-        "diagnostics_version": "2.0",
+        "diagnostics_version": "3.0",
         "status": "COMPLETED" if runs else "EMPTY",
         "models": summaries,
         "comparability": comparability,
@@ -383,7 +418,14 @@ def diagnose_runs(run_dirs, high_conf_threshold=0.9, weak_min_support=3,
         "weak_slices": weak,
         "recommendations": recs,
         "recommendations_text": [x["text"] for x in recs],
+        "metric_definitions": {
+            "coverage": "valid_scored_rows / dataset_total_rows; missing predictions are not dropped from the denominator",
+            "accuracy_valid": "correct / valid_scored_rows",
+            "accuracy_full_as_wrong": "correct / dataset_total_rows; missing/invalid predictions count as wrong",
+            "trustworthy_pairing": "false when duplicate ids, gold conflicts or alignment ambiguity make row pairing unsafe",
+        },
         "limitations": ["synthetic or fixture runs are not benchmark evidence",
                         "confidence unavailable means no high-confidence ranking was produced",
-                        "paired statistics are suppressed when comparability is NOT_COMPARABLE"],
+                        "paired statistics are suppressed when comparability is NOT_COMPARABLE",
+                        "P14 historical runs without alignment remain legacy artifacts and are not silently re-scored"],
     }

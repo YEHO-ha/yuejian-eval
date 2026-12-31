@@ -264,11 +264,19 @@ def register_predictions(alias, dataset_alias, source_path=None, data=None, file
     ids = [str(r.get("id")) for r in rows if isinstance(r, dict) and r.get("id") is not None]
     ds_rows = _read_rows(ds["path"])
     ds_ids = {str(r.get("id")) for r in ds_rows if isinstance(r, dict) and r.get("id") is not None}
-    overlap = len(set(ids) & ds_ids)
+    from . import eval_alignment
+    alignment = eval_alignment.align_predictions(ds_rows, rows)
+    overlap = alignment.get("matched_rows", 0)
     item = {"alias": alias, "dataset": dataset_alias, "path": target,
             "sha256": _sha256_file(target), "n_rows": len(rows), "n_ids": len(set(ids)),
-            "n_dataset_ids": len(ds_ids), "n_overlap": overlap,
-            "coverage": round(overlap / len(ds_ids), 6) if ds_ids else None,
+            "n_dataset_rows": len(ds_rows), "n_dataset_ids": len(ds_ids),
+            "duplicate_dataset_ids": alignment.get("dataset_duplicate_ids") or {},
+            "duplicate_prediction_ids": alignment.get("prediction_duplicate_ids") or {},
+            "n_overlap": overlap,
+            "coverage": round(overlap / len(ds_rows), 6) if ds_rows else None,
+            "coverage_type": "row_level",
+            "alignment_status": alignment.get("alignment_status"),
+            "trustworthy_pairing": alignment.get("trustworthy_pairing"),
             "model_name": str(model_name or alias),
             "created_at": time.strftime("%Y-%m-%dT%H:%M:%S"), "read_only_source": True}
     store = _load(_path(root, "predictions"))

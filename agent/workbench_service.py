@@ -15,6 +15,7 @@ import time
 
 from .contracts import AgentError
 from . import p14_workspace
+from . import eval_alignment
 
 
 def _read_rows(path):
@@ -42,32 +43,35 @@ def _field_roles(dataset):
 
 
 def _normalize_predictions(path, dataset_path):
+    """Align predictions to the full dataset with explicit failure buckets.
+
+    Returns ``(rows, alignment)`` where ``rows`` are the dataset rows that have
+    a matched prediction and ``alignment`` contains total/missing/ambiguous
+    counts.  Duplicate ids never overwrite one another.
+    """
     ds_rows = _read_rows(dataset_path)
-    ds_by_id = {str(r.get("id")): r for r in ds_rows if isinstance(r, dict) and r.get("id") is not None}
-    rows = _read_rows(path)
+    pred_rows = _read_rows(path)
+    alignment = eval_alignment.align_predictions(ds_rows, pred_rows)
     out = []
-    missing = []
-    for row in rows:
-        if not isinstance(row, dict):
+    for item in alignment.get("rows") or []:
+        pred_row = item.get("prediction_row")
+        if not pred_row or item.get("prediction_status") != "matched":
             continue
-        rid = row.get("id")
-        if rid is None:
-            continue
-        key = str(rid)
-        if key not in ds_by_id:
-            missing.append(key)
-            continue
-        ds = ds_by_id[key]
-        gold = ds.get("gold", ds.get("label", ds.get("relation")))
-        pred = row.get("prediction", row.get("pred", row.get("label")))
-        if pred is None and row.get("spans"):
+        pred = pred_row.get("prediction", pred_row.get("pred", pred_row.get("label")))
+        if pred is None and pred_row.get("spans"):
             pred = 1
-        item = {"id": rid, "gold": gold, "prediction": pred}
-        for k in ("confidence", "conf", "score", "margin", "probs", "probabilities"):
-            if k in row:
-                item[k] = row[k]
-        out.append(item)
-    return out, missing
+        row = {
+            "id": item.get("_original_id"),
+            "row_key": item.get("_row_key"),
+            "row_index": item.get("_row_index"),
+            "gold": item.get("gold", item.get("label", item.get("relation"))),
+            "prediction": pred,
+        }
+        for key in ("confidence", "conf", "score", "margin", "probs", "probabilities"):
+            if key in pred_row:
+                row[key] = pred_row[key]
+        out.append(row)
+    return out, alignment
 
 
 def create_prediction_run(alias, dataset_alias=None, model_name=None, cfg=None, out_dir=None):
@@ -81,8 +85,9 @@ def create_prediction_run(alias, dataset_alias=None, model_name=None, cfg=None, 
     if not ds:
         raise AgentError("DATASET_NOT_FOUND: %s" % dataset_alias)
     rows, missing = _normalize_predictions(pred["path"], ds["path"])
-    if not rows:
-        raise AgentError("PREDICTIONS_INVALID: no row matched the dataset ids")
+    alignment = missing
+    if not rows and not (alignment.get("dataset_total_rows") or 0):
+        raise AgentError("PREDICTIONS_INVALID: dataset has no rows")
     root = out_dir or p14_workspace.runs_root(cfg)
     name = "import-" + time.strftime("%Y%m%d-%H%M%S") + "-" + hashlib.sha256(
         (alias + str(time.time_ns())).encode()).hexdigest()[:6]
@@ -92,17 +97,24 @@ def create_prediction_run(alias, dataset_alias=None, model_name=None, cfg=None, 
     with open(pred_path, "w", encoding="utf-8", newline="\n") as fh:
         for row in rows:
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")
-    from .generic_eval import _classification_metrics
-    pairs = [(r.get("gold"), r.get("prediction")) for r in rows]
-    metrics = _classification_metrics(pairs)
+    from .eval_alignment import classification_metrics_v3
+    metrics = classification_metrics_v3(alignment)
+    alignment_path = os.path.join(target, "alignment.json")
+    with open(alignment_path, "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(alignment, fh, ensure_ascii=False, indent=2)
     record = {
         "run_id": name, "task": "external_predictions", "kind": "classification",
         "status": "completed", "dataset": ds["path"], "dataset_sha256": ds["sha256"],
         "adapter": "external_predictions", "model": {"name": model_name or pred.get("model_name") or alias},
-        "n_rows": len(rows), "metrics": metrics, "predictions": pred_path,
+        "n_rows": alignment.get("dataset_total_rows", len(rows)),
+        "n_matched_rows": len(rows), "metrics": metrics,
+        "predictions": pred_path, "alignment": alignment_path,
+        "trustworthy_pairing": metrics.get("trustworthy_pairing"),
+        "suppressed_reason": None if metrics.get("trustworthy_pairing") else metrics.get("alignment_status"),
         "started_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
         "finished_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
-        "missing_ids": missing[:100], "n_missing_ids": len(missing),
+        "missing_ids": alignment.get("missing_row_keys")[:100],
+        "n_missing_ids": alignment.get("missing_prediction_rows", 0),
         "source_prediction": pred["path"], "source_sha256": pred.get("sha256"),
         "no_training": True, "network": False,
     }

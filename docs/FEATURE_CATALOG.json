@@ -1,6 +1,6 @@
 {
   "schema": "yuejian.feature_catalog.v1",
-  "version": "1.0.0b2",
+  "version": "1.0.0b3",
   "generated_from": [
     "agent/*.py",
     "tools/*.py"
@@ -48,6 +48,15 @@
     {
       "path": "agent/claim_extract.py",
       "name": "claim_extract",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/claim_semantics.py",
+      "name": "claim_semantics",
       "category": "foundation",
       "status": "stable",
       "preserved": true,
@@ -192,6 +201,15 @@
     {
       "path": "agent/doctor.py",
       "name": "doctor",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/eval_alignment.py",
+      "name": "eval_alignment",
       "category": "foundation",
       "status": "stable",
       "preserved": true,
@@ -595,6 +613,15 @@
       "notes": "existing module preserved; do not delete or rename without a compatibility shim"
     },
     {
+      "path": "agent/studio_p15_ui.py",
+      "name": "studio_p15_ui",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
       "path": "agent/studio_server.py",
       "name": "studio_server",
       "category": "core",
@@ -696,6 +723,24 @@
     {
       "path": "agent/workbench_service.py",
       "name": "workbench_service",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/yuejian_config.py",
+      "name": "yuejian_config",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/yuejian_pipeline.py",
+      "name": "yuejian_pipeline",
       "category": "foundation",
       "status": "stable",
       "preserved": true,

@@ -22,6 +22,7 @@ import os
 import re
 import subprocess
 import time
+from collections import Counter
 
 from .contracts import AgentError
 
@@ -167,7 +168,10 @@ class PrecomputedAdapter:
             for line in fh:
                 if line.strip():
                     item = json.loads(line)
-                    self.rows[str(item.get("id"))] = item
+                    key = str(item.get("id"))
+                    if key in self.rows:
+                        raise AgentError("DUPLICATE_PREDICTION_ID: %s" % key)
+                    self.rows[key] = item
         self.from_spans = bool(spec.get("prediction_from_spans", True))
 
     def predict(self, rows, task):
@@ -448,6 +452,11 @@ def run_task(config_path, task_name, out_dir=None, confirm=False):
         raise AgentError("output directory is not empty; refusing to overwrite: %s" % target)
     os.makedirs(target, exist_ok=True)
     rows = _read_rows(task)
+    ids = [str(r.get(task["fields"]["id"])) for r in rows if isinstance(r, dict)]
+    counts = Counter(ids)
+    duplicate_ids = sorted([x for x, n in counts.items() if n > 1])
+    if duplicate_ids:
+        raise AgentError("DUPLICATE_DATASET_ID: row pairing is ambiguous for %s" % duplicate_ids[:10])
     prepared = []
     for row in rows:
         item = dict(row)

@@ -5,8 +5,8 @@ STUDIO_HTML = r'''<!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>YueJian Agent Studio</title>
 <style>
-:root{--bg:#0d141c;--panel:#141f2b;--panel2:#1a2837;--fg:#e8f0f7;--mut:#8da3b8;--line:#27394a;--acc:#38bdf8;--ok:#34d399;--warn:#fbbf24;--bad:#fb7185;--gold:#facc15;--pred:#fb923c}
-body.light{--bg:#f4f7fb;--panel:#fff;--panel2:#eef3f9;--fg:#14202c;--mut:#5b6b7c;--line:#d7e0ea;--acc:#0369a1;--ok:#047857;--warn:#b45309;--bad:#be123c;--gold:#a16207;--pred:#c2410c}
+:root{--bg:#0d141c;--panel:#141f2b;--panel2:#1a2837;--fg:#e8f0f7;--mut:#8da3b8;--line:#27394a;--acc:#38bdf8;--ok:#34d399;--warn:#fbbf24;--bad:#fb7185;--gold:#facc15;--pred:#fb923c;--surface-page:#0d141c;--surface-card:#141f2b;--surface-raised:#1a2837;--surface-input:#111c27;--surface-hover:#22364a;--text-primary:#e8f0f7;--text-secondary:#b7c7d6;--text-muted:#8da3b8;--border-subtle:#27394a;--border-strong:#3b5066;--accent:#38bdf8;--accent-contrast:#00131f;--accent-text:#7dd3fc;--success:#34d399;--warning:#fbbf24;--danger:#fb7185;--focus-ring:#38bdf8;--shadow:0 8px 24px #0006;--radius-sm:7px;--radius-md:10px;--radius-lg:14px}
+body.light{--bg:#f4f7fb;--panel:#fff;--panel2:#eef3f9;--fg:#14202c;--mut:#5b6b7c;--line:#d7e0ea;--acc:#0369a1;--ok:#047857;--warn:#b45309;--bad:#be123c;--gold:#a16207;--pred:#c2410c;--surface-page:#f4f7fb;--surface-card:#fff;--surface-raised:#fff;--surface-input:#fff;--surface-hover:#eef6ff;--text-primary:#14202c;--text-secondary:#425466;--text-muted:#5b6b7c;--border-subtle:#d7e0ea;--border-strong:#b8c7d8;--accent:#0369a1;--accent-contrast:#ffffff;--accent-text:#075985;--success:#047857;--warning:#b45309;--danger:#be123c;--focus-ring:#0369a1;--shadow:0 8px 24px #0f172a1f;--radius-sm:7px;--radius-md:10px;--radius-lg:14px}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 system-ui,"Segoe UI","Microsoft YaHei",sans-serif}
 header{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;padding:12px 20px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
 header .brand{font-weight:700;font-size:17px;letter-spacing:.2px}header .sub{color:var(--mut);font-size:12px}
@@ -221,3 +221,5 @@ boot();
 
 from .studio_p14_ui import inject as _p14_inject
 STUDIO_HTML = _p14_inject(STUDIO_HTML)
+from .studio_p15_ui import inject as _p15_inject
+STUDIO_HTML = _p15_inject(STUDIO_HTML)
