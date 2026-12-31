@@ -5,8 +5,8 @@
 ## 包内容
 
 - wheel：`dist_p15/yuejian_eval-1.0.0b3-py3-none-any.whl`
-- 大小：`1,289,188` B
-- SHA256：`99fdd500a16e84e7ccc03b23bf6ee3f73989494cf6285ee52416a500514c03e3`
+- 大小：`1,291,301` B
+- SHA256：`fb3a610d6445f83656fcec56aacefaea5364e49ec6edf18d467e0f547cf77dcc`
 - 版本：package/Agent `1.0.0b3`；冻结引擎 `0.6.0rc1`
 - 包内文件：`293` 个；含 P15 新增 `agent/eval_alignment.py`、`agent/claim_semantics.py`、`agent/yuejian_config.py`、`agent/yuejian_pipeline.py`、`agent/studio_p15_ui.py`。
 - 包内扫描：`C:\Users\YEHO`、`/data/audio/yehaochuan`、内部服务器地址命中 `0`；无账号/凭证。
@@ -26,8 +26,8 @@
 
 ## 独立安装证据
 
-- Windows `pip install --target`：安装成功；bootstrap 版本 `1.0.0b3`；HTTP/API 10 步 `COMPLETED`。
-- Linux `pip install --target`：同 wheel 安装成功；HTTP/API 10 步 `COMPLETED`。
+- Windows `pip install --target`：安装成功；bootstrap 版本 `1.0.0b3`；HTTP/API 11 步 `COMPLETED`。
+- Linux `pip install --target`：同 wheel 安装成功；HTTP/API 11 步 `COMPLETED`。
 - 真实 Chrome：8 张截图与 `screenshots/acceptance.json`，页面由真实 Studio handler 提供。
 - 包内不含个人绝对路径、内部服务器地址或凭证。
 

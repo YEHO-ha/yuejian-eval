@@ -76,19 +76,19 @@ function addCards15(){
       <div id="p15ScanStatus" class="p14-msg">选择数据集后开始；问题超过 200 项会分页显示，不会静默截断。</div>`;
     datasets.insertBefore(sec,datasets.firstChild);
   }
-  const models=$15('#page-models');
-  if(models && !$15('#p15YueJianCard')){
-    const sec=document.createElement('section'); sec.className='card yj-card'; sec.id='p15YueJianCard';
-    sec.innerHTML=`<div class="yj-section-title"><h3>粤鉴AI 专项能力（可选）</h3><span id="p15YjBadge" class="yj-badge">未检查</span></div>
-      <p class="muted tiny">声明抽取 → 限定分析 → 证据选择 → 三态核验 → 字符疑点定位。未配置真实 NLI 模型时每一步都显示规则回退，不伪装成真实模型。</p>
-      <div id="p15YjStages"></div><button class="p14-btn" onclick="loadYueJianStatus15()">刷新能力状态</button>`;
-    models.appendChild(sec);
-  }
   const compare=$15('#page-compare');
-  if(compare && !$15('#p15ReliabilityNote')){
-    const sec=document.createElement('section'); sec.className='card yj-card'; sec.id='p15ReliabilityNote';
-    sec.innerHTML=`<div class="yj-section-title"><h3>可靠性评测边界</h3><span id="p15ClaimMethod" class="yj-badge">方法待检测</span></div><p class="muted tiny">回答级分类准确率不等于声明级核验；规则分只是未校准复核信号；证据不足/待核验会明确显示。近重复与原文定位只用于人工复核。</p>`;
+  if(compare && !$15('#p15YueJianCard')){
+    const sec=document.createElement('section'); sec.className='card yj-card'; sec.id='p15YueJianCard';
+    sec.innerHTML=`<div class="yj-section-title"><h3>粤鉴AI 专项核验 · 真实模型优先</h3><span id="p15YjBadge" class="yj-badge">未检查</span></div>
+      <p class="muted tiny">声明抽取 → 限定分析 → 证据选择 → 三态核验 → 字符疑点定位。选择已登记的真实关系模型后，三态判定由真实模型给出；未选择或模型失败时明确显示规则回退，不伪装成真实模型。</p>
+      <div class="yj-scan" style="margin:8px 0"><div><label>真实关系模型</label><select id="p15YjModel" class="p14-select" onchange="loadYueJianStatus15()"><option value="">不选（只用规则）</option></select></div><div><label>标签顺序（必选）</label><select id="p15YjOrder" class="p14-select"><option value="supports,refutes,insufficient">supports / refutes / insufficient（g25 训练顺序）</option><option value="entailment,neutral,contradiction">entailment / neutral / contradiction</option></select></div><button class="p14-btn primary" onclick="runYueJian15('model')">用真实模型核验</button><button class="p14-btn" onclick="runYueJian15('baseline')">只看规则基线</button><button class="p14-btn" onclick="loadYueJianStatus15()">刷新能力状态</button></div>
+      <div id="p15YjStages"></div><div id="p15YjResult" class="p14-msg" style="margin-top:8px">结果会显示实际方法、模型状态和逐阶段方法，不再把规则分当校准置信。</div>`;
     compare.appendChild(sec);
+  }
+  if(compare && !$15('#p15ReliabilityNote')){
+    const note=document.createElement('section'); note.className='card yj-card'; note.id='p15ReliabilityNote';
+    note.innerHTML=`<div class="yj-section-title"><h3>可靠性评测边界</h3><span id="p15ClaimMethod" class="yj-badge">方法待检测</span></div><p class="muted tiny">回答级分类准确率不等于声明级核验；规则分只是未校准复核信号；证据不足/待核验会明确显示。近重复与原文定位只用于人工复核。</p>`;
+    compare.appendChild(note);
   }
   const errors=$15('#page-errors');
   if(errors && !$15('#p15RowDetail')){
@@ -97,12 +97,44 @@ function addCards15(){
     errors.appendChild(sec);
   }
 }
+async function loadYueJianModels15(){
+  const sel=$15('#p15YjModel'); if(!sel) return;
+  try{const r=await json15('/api/agent/bootstrap');
+    const models=(r.models||[]).filter(m=>(m.kind==='local_hf'||m.family==='local_hf'||m.path)&&m.path);
+    sel.innerHTML='<option value="">不选（只用规则）</option>'+models.map(m=>`<option value="${esc15(m.alias)}">${esc15(m.alias)} · ${esc15((m.labels||[]).join('/')||m.kind||'model')}</option>`).join('');
+  }catch(e){/* bootstrap error is surfaced by the main app */}
+}
 async function loadYueJianStatus15(){
   const box=$15('#p15YjStages'), badge=$15('#p15YjBadge');
-  try{const r=await json15('/api/agent/yuejian/status'); P15.status=r.status; const st=r.status;
-    if(badge){badge.textContent=st.overall_status==='READY'?'可用':'规则回退';badge.className='yj-badge '+(st.overall_status==='READY'?'ok':'warn');}
+  try{
+    const alias=$15('#p15YjModel')?.value||''; const order=$15('#p15YjOrder')?.value||'';
+    const qs=new URLSearchParams(); if(alias)qs.set('model_alias',alias); if(order)qs.set('label_order',order);
+    const r=await json15('/api/agent/yuejian/status'+(qs.toString()?'?'+qs.toString():'')); P15.status=r.status; const st=r.status;
+    if(badge){badge.textContent=st.overall_status==='READY'?'真实模型可用':'规则回退';badge.className='yj-badge '+(st.overall_status==='READY'?'ok':'warn');}
     if(box){box.innerHTML='<table class="p14-table"><thead><tr><th>阶段</th><th>状态</th><th>实际方法</th><th>版本</th><th>模型 SHA</th></tr></thead><tbody>'+(Object.values(st.stages||{})).map(x=>`<tr><td>${esc15(x.stage)}</td><td>${esc15(x.status)}</td><td>${esc15(x.actual_method)}</td><td>${esc15(x.version)}</td><td class="tiny">${esc15((x.model_sha256||'—').slice(0,12))}</td></tr>`).join('')+'</tbody></table>';}
-  }catch(e){if(box)box.innerHTML='<div class="p14-bad">'+esc15(e.message)+'</div>';}
+  }catch(e){if(box)box.innerHTML='<div class="p14-bad">'+esc15(e.message)+'</div>'; if(badge){badge.textContent='状态读取失败';badge.className='yj-badge bad';}}
+}
+function renderYueJianResult15(r){
+  const box=$15('#p15YjResult'); if(!box) return;
+  const real=r.model_status==='REAL_MODEL'||r.actual_method==='REAL_NLI_MODEL';
+  let h=`<div class="yj-kpis"><div class="yj-kpi"><b>${esc15(r.verdict||'—')}</b><span>三态判定</span></div><div class="yj-kpi"><b>${esc15(r.actual_method||'—')}</b><span>实际方法</span></div><div class="yj-kpi"><b>${esc15(r.model_status||'—')}</b><span>模型状态</span></div><div class="yj-kpi"><b>${esc15(r.score_type||r.confidence||'—')}</b><span>分数类型</span></div></div>`;
+  if(real && r.stages?.relation_verifier?.model?.scores){h+='<div class="p14-box" style="margin-top:8px"><b>真实模型输出（raw，未校准）</b>'+Object.entries(r.stages.relation_verifier.model.scores).map(([k,v])=>`<div class="tiny">${esc15(k)}：${num15(v,4)}</div>`).join('')+'</div>';}
+  if(!real){h+='<div class="p14-box" style="margin-top:8px"><b>当前为规则回退</b><div class="tiny muted">'+esc15(r.fallback_reason||r.judgement_basis||'没有真实模型可用；规则分不是校准置信。')+'</div></div>';}
+  if(r.semantics){const s=r.semantics; const conflicts=(s.conflicts||[]).map(x=>esc15(x.code||x)).join(' · ')||'无'; h+=`<div class="p14-box" style="margin-top:8px"><b>语义对照：</b>${esc15(s.relation||s.verdict||'—')} <span class="tiny muted">冲突：${conflicts}</span></div>`;}
+  if((r.doubt_spans||[]).length){h+='<div class="p14-box" style="margin-top:8px"><b>字符级疑点：</b>'+r.doubt_spans.map(x=>`<span class="yj-level">${esc15(x.text||x.span||x)}</span>`).join(' ')+'</div>';}
+  h+='<div class="p14-box" style="margin-top:8px"><b>逐阶段实际方法</b><table class="p14-table"><thead><tr><th>阶段</th><th>状态</th><th>实际方法</th></tr></thead><tbody>'+Object.values(r.stages||{}).map(x=>`<tr><td>${esc15(x.stage||'')}</td><td>${esc15(x.status||'')}</td><td>${esc15(x.actual_method||'')}</td></tr>`).join('')+'</tbody></table></div>';
+  box.innerHTML=h;
+}
+async function runYueJian15(mode){
+  const answer=($15('#p14ClaimAnswer')?.value||'').trim();
+  const evidence=($15('#p14ClaimEvidence')?.value||'').trim();
+  const box=$15('#p15YjResult');
+  if(!answer){if(box)box.textContent='请先在上方「单条核验」填写答案/原文。';return;}
+  const alias=$15('#p15YjModel')?.value||'';
+  const order=($15('#p15YjOrder')?.value||'').split(',').map(x=>x.trim()).filter(Boolean);
+  if(box)box.textContent='核验中…（真实模型首次加载可能需要数秒）';
+  try{const r=await json15('/api/agent/yuejian/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({claim:answer,evidence:evidence,use_model:mode!=='baseline',model_alias:alias,label_order:order})});P15.yj=r.report;renderYueJianResult15(r.report);}
+  catch(e){if(box)box.innerHTML='<div class="p14-bad">核验失败：'+esc15(e.message)+'</div>';}
 }
 function renderP15DataReport(d){
   const rq=d.review_queue||{}; const scan=(d.audit||{}).scan||{};
@@ -136,9 +168,10 @@ function p15ReviewPage(page){loadReviews15($15('#p14ReviewDataset')?.value||'',p
 function initP15(){
   fixNav15(); removeLegacy15(); addCards15();
   if($15('#p14ReviewBox')) { /* keep P14 markup */ }
-  ['runDataDiag14','loadReviews14','p15ShowRow','loadReviews15','runDataDiag15','loadYueJianStatus15'].forEach(n=>{if(typeof window[n]==='function'||n.startsWith('p15')||n==='runDataDiag14'||n==='loadReviews14'){window[n]=window[n]||eval(n);}});
+  ['runDataDiag14','loadReviews14','p15ShowRow','loadReviews15','runDataDiag15','loadYueJianStatus15','loadYueJianModels15','runYueJian15','renderYueJianResult15'].forEach(n=>{if(typeof window[n]==='function'||n.startsWith('p15')||n==='runDataDiag14'||n==='loadReviews14'||n.startsWith('runYueJian')||n.startsWith('loadYueJian')||n.startsWith('renderYueJian')){window[n]=window[n]||eval(n);}});
   window.runDataDiag14=runDataDiag15;
   window.loadReviews14=function(inputSel,boxSel){const ds=$15(inputSel||'#p14ReviewDataset')?.value||''; return loadReviews15(ds,1,boxSel||'#p14ReviewBox');};
+  loadYueJianModels15();
   loadYueJianStatus15();
 }
 document.addEventListener('DOMContentLoaded',function(){setTimeout(initP15,0);});

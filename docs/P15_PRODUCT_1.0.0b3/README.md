@@ -5,12 +5,12 @@
 ## 交付概览
 
 - 版本：package/Agent `1.0.0b3`；冻结引擎 `0.6.0rc1`（字节未改）。
-- 候选 wheel：`dist_p15/yuejian_eval-1.0.0b3-py3-none-any.whl`，`1,289,188` B，SHA256 `99fdd500a16e84e7ccc03b23bf6ee3f73989494cf6285ee52416a500514c03e3`。
+- 候选 wheel：`dist_p15/yuejian_eval-1.0.0b3-py3-none-any.whl`，`1,291,301` B，SHA256 `fb3a610d6445f83656fcec56aacefaea5364e49ec6edf18d467e0f547cf77dcc`。
 - 回滚基线：P11 / P13 `1.0.0b1` / P14 `1.0.0b2` wheel 与 SHA256 保留；P14 历史文档、历史运行结果不改。
 - 功能台账：`202` 个 agent/tools 模块（core 33 / professional 49 / foundation 57 / experimental 63），audit.ok=true。
-- 全量测试：`1433 passed`（`skipped=1`），新增 P15 测试 24 个。
-- 真实 Chrome：8 张截图 + `screenshots/acceptance.json`，核心步骤全部 `COMPLETED`；dark/light 对比度自动检测与像素亮度审计见 `screenshots/visual_audit.json`。
-- Windows/Linux：安装 P15 wheel 后 HTTP/API 各 10 步全部 `COMPLETED`，见 `http_check_windows.json`、`http_check_linux.json`。
+- 全量测试：`1434 passed`（`skipped=1`），新增 P15 测试 25 个。
+- 真实 Chrome：9 张截图 + `screenshots/acceptance.json`，核心步骤全部 `COMPLETED`；dark/light 对比度自动检测与像素亮度审计见 `screenshots/visual_audit.json`。
+- Windows/Linux：安装 P15 wheel 后 HTTP/API 各 11 步全部 `COMPLETED`，见 `http_check_windows.json`、`http_check_linux.json`。
 
 ## 三项核心验收
 
@@ -31,6 +31,7 @@
 
 - `agent/yuejian_config.py`、`agent/yuejian_pipeline.py`：五阶段可选配置（claim_extractor / qualifier / evidence_selector / relation_verifier / doubt_localizer）。
 - 关系模型必须显式 `label_order`；g25 检查点名义 `id2label=entailment/neutral/contradiction`，实际训练位置顺序是 `[supports, refutes, insufficient]`，插件不猜。
+- 可靠性评测页可直接从已登记模型中选择真实关系模型运行；结果卡显示 `actual_method`、`model_status`、raw 分数类型与逐阶段实际方法；未选模型或模型失败时明确显示规则回退及原因。
 - 状态接口 `/api/agent/yuejian/status` 与运行/比较接口；每个阶段返回 `status`、`actual_method`、`version`、模型 SHA256（可用时）或 `NOT_PROVIDED`。
 
 ### 4. 数据治理深度（P15-04）

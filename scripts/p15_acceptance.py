@@ -128,6 +128,14 @@ def run(base_url, out_dir, chrome, dataset_file, pred_a, pred_b):
         trace["steps"].append({"step": "claim_check", "result": _eval(ws, "document.querySelector('#p14ClaimResult').innerText.slice(0,900)")})
         trace["screenshots"].append(_shot(ws, os.path.join(out_dir, "06_claim_check_dark.png")))
 
+        # YueJian specialty pipeline: explicit method and rule fallback, never a fake real model.
+        _eval(ws, "showPage('compare')")
+        time.sleep(0.4)
+        _eval(ws, "document.querySelector('#p14ClaimAnswer').value='某公司2023年营业收入同比增长6.8%。'; document.querySelector('#p14ClaimEvidence').value='公司发布年度报告，营业收入保持增长，未披露具体增速。'; runYueJian15('baseline')")
+        wait(ws, "document.querySelector('#p15YjResult').innerText.indexOf('规则回退')>=0 || document.querySelector('#p15YjResult').innerText.indexOf('RULE_HEURISTIC')>=0", timeout=60)
+        trace["steps"].append({"step": "yuejian_pipeline", "result": _eval(ws, "document.querySelector('#p15YjResult').innerText.slice(0,1200)")})
+        trace["screenshots"].append(_shot(ws, os.path.join(out_dir, "06b_yuejian_pipeline_dark.png")))
+
         # Review queue with original row detail.
         _eval(ws, "showPage('errors')")
         time.sleep(0.4)

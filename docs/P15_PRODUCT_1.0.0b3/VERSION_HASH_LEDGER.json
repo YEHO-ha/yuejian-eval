@@ -4,10 +4,10 @@
   "frozen_engine": "0.6.0rc1",
   "wheel": {
     "path": "dist_p15/yuejian_eval-1.0.0b3-py3-none-any.whl",
-    "bytes": 1289188,
-    "sha256": "99fdd500a16e84e7ccc03b23bf6ee3f73989494cf6285ee52416a500514c03e3"
+    "bytes": 1291301,
+    "sha256": "fb3a610d6445f83656fcec56aacefaea5364e49ec6edf18d467e0f547cf77dcc"
   },
-  "tests": {"ran": 1433, "status": "OK", "skipped": 1},
+  "tests": {"ran": 1434, "status": "OK", "skipped": 1},
   "feature_catalog": {"total": 202, "core": 33, "professional": 49, "foundation": 57, "experimental": 63},
   "public_release": "PUBLIC_RELEASE_PENDING_USER_CONFIRMATION",
   "human_trial": "BLOCKED_NO_REAL_PARTICIPANT",

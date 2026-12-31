@@ -116,8 +116,28 @@ def inspect_stage(stage, cfg=None, compute_sha=False):
     return out
 
 
-def pipeline_status(cfg=None, compute_sha=False):
+def _apply_override(cfg, model_dir=None, label_order=None):
+    """Return a copy with an explicit relation-model override.
+
+    The override is only a per-request view; it does not silently persist a
+    model path or a label order.
+    """
+    if not model_dir and not label_order:
+        return cfg
+    import copy
+    out = copy.deepcopy(cfg)
+    stage = out.setdefault("stages", {}).setdefault("relation_verifier", {})
+    if model_dir:
+        stage["type"] = "hf_local"
+        stage["path"] = os.path.abspath(os.path.expanduser(str(model_dir)))
+    if label_order:
+        stage["label_order"] = [str(x) for x in label_order]
+    return out
+
+
+def pipeline_status(cfg=None, compute_sha=False, model_dir=None, label_order=None):
     cfg = cfg or yuejian_config.load_config()
+    cfg = _apply_override(cfg, model_dir=model_dir, label_order=label_order)
     stages = {name: inspect_stage(name, cfg=cfg, compute_sha=compute_sha) for name in STAGE_NAMES}
     relation = stages["relation_verifier"]
     overall = "READY" if relation["status"] == "AVAILABLE_NOT_RUN" else "PARTIAL_RULE_ONLY"
@@ -171,11 +191,12 @@ def _state_from_label(label):
     return "insufficient"
 
 
-def run_pipeline(claim, evidence, cfg=None, use_model=None):
+def run_pipeline(claim, evidence, cfg=None, use_model=None, model_dir=None, label_order=None):
     cfg = cfg or yuejian_config.load_config()
+    cfg = _apply_override(cfg, model_dir=model_dir, label_order=label_order)
     stage_cfg = dict((cfg.get("stages") or {}).get("relation_verifier") or {})
     if use_model is None:
-        use_model = bool(cfg.get("enabled")) and stage_cfg.get("type") == "hf_local"
+        use_model = bool(model_dir) or (bool(cfg.get("enabled")) and stage_cfg.get("type") == "hf_local")
     base = claim_verify.compare_claim(claim, evidence, model_dir=None)
     semantic = base.get("semantics") or claim_semantics.compare_semantics(claim, evidence)
     model_info = None
@@ -220,6 +241,7 @@ def run_pipeline(claim, evidence, cfg=None, use_model=None):
         "score_type": base.get("score_type"),
         "actual_method": base.get("actual_method"),
         "model_status": base.get("model_status") or "NOT_PROVIDED",
+        "fallback_reason": base.get("fallback_reason"),
         "semantics": semantic,
         "judgement_basis": base.get("judgement_basis"),
         "doubt_spans": base.get("doubt_spans") or [],
@@ -230,8 +252,9 @@ def run_pipeline(claim, evidence, cfg=None, use_model=None):
     }
 
 
-def compare_baseline(rows, cfg=None, use_model=True):
+def compare_baseline(rows, cfg=None, use_model=True, model_dir=None, label_order=None):
     cfg = cfg or yuejian_config.load_config()
+    cfg = _apply_override(cfg, model_dir=model_dir, label_order=label_order)
     out = []
     for row in rows or []:
         claim = row.get("claim") or row.get("answer") or ""

@@ -92,6 +92,13 @@ def run():
         yj = get(port, "/api/agent/yuejian/status")
         out["steps"].append({"step": "yuejian_status", "overall": yj["status"]["overall_status"],
                              "stages": len(yj["status"]["stages"])})
+        yjrun = post_json(port, "/api/agent/yuejian/run", {
+            "claim": "某公司2023年营业收入同比增长6.8%。",
+            "evidence": "公司发布年度报告，营业收入保持增长，未披露具体增速。",
+            "use_model": False})
+        out["steps"].append({"step": "yuejian_run", "verdict": yjrun["report"]["verdict"],
+                             "actual_method": yjrun["report"]["actual_method"],
+                             "model_status": yjrun["report"]["model_status"]})
         row = get(port, "/api/agent/dataset-row?dataset_id=demo&row_index=0")
         out["steps"].append({"step": "dataset_row", "row_id": row["row"].get("id")})
         out["status"] = "COMPLETED"

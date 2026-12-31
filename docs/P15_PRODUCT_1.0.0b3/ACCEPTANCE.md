@@ -37,16 +37,16 @@
 - 数据治理页：真实文件导入、quick/deep 选择、问题总数与分页、查看原文。
 - 模型诊断页：两真实 run 的多模型对比、协议、配对、高置信错误。
 - 可靠性页：claim 语义/方法/限定/疑点，明确规则回退。
-- 真实 Chrome：`screenshots/acceptance.json` 7 步 COMPLETED，8 张截图；dark 最差主按钮 8.81:1，light 最差主按钮 5.93:1。
-- 像素审计：dark 截图白底像素占比 ≤1.3%，light 首页高亮像素占比 92.3%，未出现深色主题大面积白面板。
+- 真实 Chrome：`screenshots/acceptance.json` 8 步 COMPLETED，9 张截图；dark 最差主按钮 8.81:1，light 最差主按钮 5.93:1。
+- 像素审计：dark 截图白底像素占比 ≤1.1%，light 首页高亮像素占比 66.6%，未出现深色主题大面积白面板。
 
 ## 6. Windows/Linux
 
-- Windows `pip install --target` 安装 P15 wheel 后：bootstrap 版本 `1.0.0b3`，HTTP/API 10 步 COMPLETED。
-- Linux `pip install --target` 同 wheel：同样 10 步 COMPLETED。
+- Windows `pip install --target` 安装 P15 wheel 后：bootstrap 版本 `1.0.0b3`，HTTP/API 11 步 COMPLETED。
+- Linux `pip install --target` 同 wheel：同样 11 步 COMPLETED。
 - 结果文件：`http_check_windows.json`、`http_check_linux.json`。
 
 ## 7. 测试
 
-- 全量 `python -m unittest discover -q`：`Ran 1433 tests`，`OK (skipped=1)`。
-- 未新增跳过；原有 P14 1409 项与新增 P15 24 项全部保留。
+- 全量 `python -m unittest discover -q`：`Ran 1434 tests`，`OK (skipped=1)`。
+- 未新增跳过；原有 P14 1409 项与新增 P15 25 项全部保留。

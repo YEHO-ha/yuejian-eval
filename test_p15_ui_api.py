@@ -34,6 +34,8 @@ class UiP15Test(unittest.TestCase):
         self.assertIn("p15YueJianCard", STUDIO_HTML)
         self.assertIn("p15RowDetail", STUDIO_HTML)
         self.assertIn("scan_mode", STUDIO_HTML)
+        self.assertIn("runYueJian15", STUDIO_HTML)
+        self.assertIn("p15YjModel", STUDIO_HTML)
 
 
 if __name__ == "__main__":

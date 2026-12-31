@@ -43,6 +43,45 @@ def _safe_name(text):
     return text[:60] or "agent-run"
 
 
+def _parse_label_order(value):
+    if isinstance(value, list):
+        return [str(x).strip() for x in value if str(x).strip()]
+    if isinstance(value, str):
+        text = value.strip()
+        if not text:
+            return []
+        try:
+            parsed = json.loads(text)
+            if isinstance(parsed, list):
+                return [str(x).strip() for x in parsed if str(x).strip()]
+        except ValueError:
+            pass
+        return [x.strip() for x in text.split(",") if x.strip()]
+    return []
+
+
+def _resolve_yuejian_model(body, cfg):
+    """Resolve a model alias or an allowed model directory for one request."""
+    alias = str(body.get("model_alias") or body.get("model") or "").strip()
+    if alias:
+        entry = (cfg.get("models") or {}).get(alias) or p14_workspace.get_model(alias, cfg)
+        if not entry:
+            raise AgentError("YUEJIAN_MODEL_NOT_REGISTERED: %s" % alias)
+        path = entry.get("path")
+    else:
+        path = body.get("model_dir") or ""
+    if not path:
+        return None
+    path = os.path.abspath(os.path.expanduser(str(path)))
+    if not os.path.isdir(path):
+        raise AgentError("YUEJIAN_MODEL_NOT_FOUND: %s" % path)
+    if not alias:
+        allowed = [os.path.abspath(os.path.expanduser(str(x))) for x in (cfg.get("allowed_roots") or [])]
+        if not any(path == root or path.startswith(root + os.sep) for root in allowed):
+            raise AgentError("YUEJIAN_MODEL_OUTSIDE_ALLOWED_ROOTS: %s" % path)
+    return path
+
+
 def _new_run_dir(cfg, requested=""):
     root = os.path.abspath(cfg["runs_root"])
     if requested:
@@ -803,7 +842,12 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/api/agent/yuejian/status":
             try:
                 from agent.yuejian_pipeline import pipeline_status
-                self._json(200, {"ok": True, "status": pipeline_status()})
+                cfg = load_config()
+                model_dir = _resolve_yuejian_model({"model_alias": q.get("model_alias"),
+                                                    "model_dir": q.get("model_dir")}, cfg)
+                label_order = _parse_label_order(q.get("label_order"))
+                self._json(200, {"ok": True, "status": pipeline_status(
+                    cfg=cfg, model_dir=model_dir, label_order=label_order)})
             except Exception as exc:
                 self._json(400, {"ok": False, "error": str(exc)})
         elif path == "/api/agent/artifact":
@@ -891,17 +935,26 @@ class Handler(BaseHTTPRequestHandler):
                     return self._json(400, {"ok": False, "error": str(exc)})
             if self.path == "/api/agent/yuejian/run":
                 from agent.yuejian_pipeline import run_pipeline
+                cfg = load_config()
+                model_dir = _resolve_yuejian_model(body, cfg)
+                use_model = body.get("use_model")
+                if use_model is None:
+                    use_model = bool(model_dir)
                 return self._json(200, {"ok": True, "report": run_pipeline(
                     body.get("claim") or body.get("answer") or "", body.get("evidence") or "",
-                    use_model=body.get("use_model"))})
+                    cfg=cfg, use_model=bool(use_model), model_dir=model_dir,
+                    label_order=_parse_label_order(body.get("label_order")))})
             if self.path == "/api/agent/yuejian/compare":
                 from agent.yuejian_pipeline import compare_baseline
                 from agent.data_diagnostics import _read_jsonl
+                cfg = load_config()
+                model_dir = _resolve_yuejian_model(body, cfg)
                 rows = body.get("batch") or []
                 if body.get("dataset"):
                     rows = _read_jsonl(_resolve_dataset(body["dataset"]))
                 return self._json(200, {"ok": True, "report": compare_baseline(
-                    rows, use_model=bool(body.get("use_model", True)))})
+                    rows, cfg=cfg, use_model=bool(body.get("use_model", True)),
+                    model_dir=model_dir, label_order=_parse_label_order(body.get("label_order")))})
             if self.path == "/api/agent/plugins/toggle":
                 from agent.plugins.state import set_enabled
                 if not body.get("id"):

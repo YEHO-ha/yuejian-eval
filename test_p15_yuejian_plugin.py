@@ -4,6 +4,7 @@ import json
 import os
 import tempfile
 import unittest
+from unittest import mock
 
 from agent import yuejian_config, yuejian_pipeline
 from agent.plugins.builtin.plugins import YueJianClaimPipelinePlugin, YueJianRelationModelPlugin
@@ -63,6 +64,19 @@ class YueJianPluginTest(unittest.TestCase):
         self.assertEqual(rel["status"], "AVAILABLE_NOT_RUN")
         self.assertEqual(rel["actual_method"], "NOT_RUN")
         self.assertTrue(rel["model_sha256"])
+
+    def test_pipeline_override_marks_fallback_when_model_fails(self):
+        path = self._fake_model()
+        with mock.patch("agent.yuejian_pipeline._predict_real_relation",
+                        side_effect=RuntimeError("fake load failure")):
+            out = yuejian_pipeline.run_pipeline(
+                "某公司2023年营收增长10%。", "某公司2023年营收增长10%。",
+                use_model=True, model_dir=path,
+                label_order=["supports", "refutes", "insufficient"])
+        self.assertEqual(out["actual_method"], "RULE_HEURISTIC_FALLBACK")
+        self.assertEqual(out["model_status"], "FAILED")
+        self.assertIn("fake load failure", out["fallback_reason"])
+        self.assertEqual(out["stages"]["relation_verifier"]["actual_method"], "RULE_HEURISTIC_FALLBACK")
 
     def test_pipeline_plugin_contract(self):
         plugin = YueJianClaimPipelinePlugin()
