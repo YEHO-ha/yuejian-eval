@@ -38,7 +38,7 @@
     "p15_wheel_sync_commit": "96bd112a",
     "p16_sync_evidence_commit": "d8fd74f2",
     "p16_b4_source": "working_tree_after_p16_fix_01_02_03",
-    "p16_b4_commit": "2839de33"
+    "p16_b4_commit": "c716ca49"
   },
   "evidence": {
     "yuejian_metrics": "evidence/yuejian/model_metrics.json",
