@@ -45,32 +45,41 @@ def main(argv=None):
     ap.add_argument("--out", required=True)
     ap.add_argument("--port", type=int, default=8901)
     ap.add_argument("--chrome", default=r"C:\Program Files\Google\Chrome\Application\chrome.exe")
+    ap.add_argument("--server-python", default=sys.executable,
+                    help="Python interpreter that owns the installed Studio package")
+    ap.add_argument("--server-cwd", default=ROOT,
+                    help="Working directory for the Studio process; use a non-source dir for wheel acceptance")
     ap.add_argument("--model-runs", required=True)
     ap.add_argument("--dataset", required=True)
     ap.add_argument("--reliability-run", required=True)
     ap.add_argument("--reliability-span-run", default=None)
     args = ap.parse_args(argv)
+    args.out = os.path.abspath(args.out)
+    args.config = os.path.abspath(args.config)
+    model_runs = [os.path.abspath(p.strip()) for p in args.model_runs.split(",") if p.strip()]
+    reliability_run = os.path.abspath(args.reliability_run)
+    reliability_span_run = os.path.abspath(args.reliability_span_run) if args.reliability_span_run else None
     os.makedirs(args.out, exist_ok=True)
     env = dict(os.environ)
     env["YJ_AGENT_CONFIG"] = args.config
     env["PYTHONIOENCODING"] = "utf-8"
-    server = subprocess.Popen([sys.executable, "-m", "agent.studio_server", "--port", str(args.port), "--no-open"],
-                              cwd=ROOT, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    server = subprocess.Popen([args.server_python, "-m", "agent.studio_server", "--port", str(args.port), "--no-open"],
+                              cwd=args.server_cwd, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     base = "http://127.0.0.1:%d" % args.port
     result = {"schema": "yuejian.p13_acceptance.v1", "status": "FAILED"}
     try:
         _wait(base + "/api/agent/bootstrap")
         trace = run_browser(base, os.path.join(args.out, "screenshots"), args.chrome,
-                            args.model_runs, args.dataset, args.reliability_run,
-                            args.reliability_span_run)
+                            ",".join(model_runs), args.dataset, reliability_run,
+                            reliability_span_run)
         result["ui_trace"] = trace
         result["model_diagnostics"] = _post(base + "/api/agent/model-diagnostics",
-                                            {"run_dirs": args.model_runs.split(",")})["report"]
+                                            {"run_dirs": model_runs})["report"]
         data = _post(base + "/api/agent/data-diagnostics", {"dataset": args.dataset})["report"]
         result["data_diagnostics"] = data
         result["reliability"] = _post(base + "/api/agent/reliability",
-                                      {"run_dir": args.reliability_run,
-                                       "span_run": args.reliability_span_run})["report"]
+                                      {"run_dir": reliability_run,
+                                       "span_run": reliability_span_run})["report"]
         result["status"] = "COMPLETED"
     except Exception as exc:
         result["error"] = "%s: %s" % (type(exc).__name__, exc)

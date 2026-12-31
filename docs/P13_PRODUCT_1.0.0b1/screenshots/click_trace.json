@@ -2,11 +2,11 @@
   "schema": "yuejian.ui_click_trace.v1",
   "base_url": "http://127.0.0.1:8901",
   "screenshots": [
-    "docs\\P13_PRODUCT_1.0.0b1\\screenshots\\01_home.png",
-    "docs\\P13_PRODUCT_1.0.0b1\\screenshots\\02_model_entry.png",
-    "docs\\P13_PRODUCT_1.0.0b1\\screenshots\\03_model_diagnostics.png",
-    "docs\\P13_PRODUCT_1.0.0b1\\screenshots\\04_data_diagnostics.png",
-    "docs\\P13_PRODUCT_1.0.0b1\\screenshots\\05_reliability.png"
+    "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\docs\\P13_PRODUCT_1.0.0b1\\screenshots\\01_home.png",
+    "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\docs\\P13_PRODUCT_1.0.0b1\\screenshots\\02_model_entry.png",
+    "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\docs\\P13_PRODUCT_1.0.0b1\\screenshots\\03_model_diagnostics.png",
+    "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\docs\\P13_PRODUCT_1.0.0b1\\screenshots\\04_data_diagnostics.png",
+    "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\docs\\P13_PRODUCT_1.0.0b1\\screenshots\\05_reliability.png"
   ],
   "steps": [
     {

@@ -66,9 +66,11 @@
 python scripts/build_feature_catalog.py --check
 python scripts/p13_acceptance.py --config _tmp/p13_accept_config.json `
   --out docs/P13_PRODUCT_1.0.0b1 `
-  --model-runs "docs/P2_EVIDENCE_20261229/ragtruth_cls_model,docs/P13_PRODUCT_1.0.0b1/runs/lettuce_base_ragtruth50" `
+  --server-python _tmp/p13_venv/Scripts/python.exe --server-cwd "$env:TEMP" `
+  --model-runs "docs/P2_EVIDENCE_20261229/ragtruth_cls_model,docs/P13_PRODUCT_1.0.0b1/runs/mdeberta_ragtruth50" `
   --dataset ragtruth_dev `
-  --reliability-run "docs/P2_EVIDENCE_20261229/ragtruth_span_model"
+  --reliability-run "docs/P2_EVIDENCE_20261229/ragtruth_cls_model" `
+  --reliability-span-run "docs/P2_EVIDENCE_20261229/ragtruth_span_model"
 ```
 
 ## 边界

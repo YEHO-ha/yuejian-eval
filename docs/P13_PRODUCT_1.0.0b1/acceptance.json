@@ -5,11 +5,11 @@
     "schema": "yuejian.ui_click_trace.v1",
     "base_url": "http://127.0.0.1:8901",
     "screenshots": [
-      "docs\\P13_PRODUCT_1.0.0b1\\screenshots\\01_home.png",
-      "docs\\P13_PRODUCT_1.0.0b1\\screenshots\\02_model_entry.png",
-      "docs\\P13_PRODUCT_1.0.0b1\\screenshots\\03_model_diagnostics.png",
-      "docs\\P13_PRODUCT_1.0.0b1\\screenshots\\04_data_diagnostics.png",
-      "docs\\P13_PRODUCT_1.0.0b1\\screenshots\\05_reliability.png"
+      "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\docs\\P13_PRODUCT_1.0.0b1\\screenshots\\01_home.png",
+      "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\docs\\P13_PRODUCT_1.0.0b1\\screenshots\\02_model_entry.png",
+      "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\docs\\P13_PRODUCT_1.0.0b1\\screenshots\\03_model_diagnostics.png",
+      "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\docs\\P13_PRODUCT_1.0.0b1\\screenshots\\04_data_diagnostics.png",
+      "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\docs\\P13_PRODUCT_1.0.0b1\\screenshots\\05_reliability.png"
     ],
     "steps": [
       {
@@ -1587,11 +1587,11 @@
         }
       ],
       "status": "open",
-      "export_path": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p13_runs\\_review\\20261231-172745-review.jsonl"
+      "export_path": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p13_runs\\_review\\20261231-173541-review.jsonl"
     },
     "data_version": {
-      "version_id": "20261231-172745-365618f9",
-      "path": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p13_runs\\_data_versions\\ragtruth_generic_dev\\20261231-172745-365618f9.json",
+      "version_id": "20261231-173541-365618f9",
+      "path": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p13_runs\\_data_versions\\ragtruth_generic_dev\\20261231-173541-365618f9.json",
       "latest": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p13_runs\\_data_versions\\ragtruth_generic_dev\\latest.json",
       "manifest": {
         "schema": "yuejian.data_version.v1",
@@ -1605,7 +1605,7 @@
           "0": 25
         },
         "parent": null,
-        "created_at": "2026-12-31T17:27:45",
+        "created_at": "2026-12-31T17:35:41",
         "tool_version": "1.0.0b1",
         "note": "",
         "read_only_source": true
