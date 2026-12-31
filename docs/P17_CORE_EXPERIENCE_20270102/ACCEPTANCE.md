@@ -2,6 +2,7 @@
 
 状态：`P17_CORE_EXPERIENCE_ACCEPTANCE_COMPLETED_WITH_BOUNDARIES`
 版本：`1.0.0b5`（P16 `1.0.0b4` 基线保留）
+源码/标签：`6dcc87945829a15d06b2bf91d3413b3cde4aa81c` / `p17-1.0.0b5-final`
 日期：2027-01-02
 原则：真实输入优先；不编造指标；不把夹具、计划、未提交草案或自动截图写成人工验收成功。
 

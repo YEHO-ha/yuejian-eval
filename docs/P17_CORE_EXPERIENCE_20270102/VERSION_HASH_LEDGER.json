@@ -43,7 +43,8 @@
   "source": {
     "p16_baseline_head": "434ca0aa",
     "p16_tag": "p16-1.0.0b4-final",
-    "p17_source": "working_tree_final_p17"
+    "p17_source": "6dcc87945829a15d06b2bf91d3413b3cde4aa81c",
+    "p17_tag": "p17-1.0.0b5-final"
   },
   "evidence": {
     "chrome_walkthrough": "screenshots/acceptance.json",
