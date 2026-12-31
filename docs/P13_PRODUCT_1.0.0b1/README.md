@@ -1,6 +1,6 @@
 # P13 产品收敛 · 1.0.0b1
 
-本目录记录基于 P11 `0.8.0rc1` / 私有提交 `530f170` 的产品收敛与真实验收。冻结引擎仍为 `0.6.0rc1`，P11 的 `dist_p11` wheel 保留为回滚基线。人读验收报告见 [ACCEPTANCE.md](ACCEPTANCE.md)，机器报告见 [acceptance.json](acceptance.json)。
+本目录记录基于 P11 `0.8.0rc1` / 私有提交 `530f170` 的产品收敛与真实验收。冻结引擎仍为 `0.6.0rc1`，P11 的 `dist_p11` wheel 保留为回滚基线。人读验收报告见 [ACCEPTANCE.md](ACCEPTANCE.md)，机器报告见 [acceptance.json](acceptance.json)，许可与独立候选审计见 [LICENSE_AUDIT.md](LICENSE_AUDIT.md)。
 
 ## 交付概况
 
