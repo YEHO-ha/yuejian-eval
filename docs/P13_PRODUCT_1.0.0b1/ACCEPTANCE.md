@@ -4,7 +4,7 @@
 
 ## 1. 交付物
 
-- 安装包：`dist_p13/yuejian_eval-1.0.0b1-py3-none-any.whl`，1,234,242 B，SHA256 `84f5652cc6632f2921e8e92e63d6d12c7a9eb853d9084edf75fbc173329b9372`。
+- 安装包：`dist_p13/yuejian_eval-1.0.0b1-py3-none-any.whl`，1,233,739 B，SHA256 `8f56e40c32191405f2ebe09ac92e8ca47920b4c9355459b911f9a33ae75ea930`。
 - 回滚基线：`dist_p11/yuejian_eval-0.8.0rc1-py3-none-any.whl`，SHA256 `b250cf1825a7707c12eb4c8067b82a6b0a4108cb2582afce4f1cca548013f212`。
 - 冻结引擎：`0.6.0rc1`，三个核心文件哈希保持不变（见 `VERSION_HASH_LEDGER.json`）。
 - 软件源码：`agent/model_diagnostics.py`、`agent/data_diagnostics.py`、`agent/data_versions.py`、`agent/reliability_eval.py`、`agent/provenance.py`、`agent/feature_catalog.py`。

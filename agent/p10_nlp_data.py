@@ -14,15 +14,9 @@ import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "examples", "p10_nlp")
-HATEX = os.path.join(
-    r"C:\Users\YEHO\Documents\ChatGPT\粤鉴AI\YueJian-DualBench-V6_P0_20261204",
-    "04_external", "safety_reference", "reference_hatexplain_20148.jsonl")
-ANLI = os.path.join(
-    r"C:\Users\YEHO\Documents\ChatGPT\粤鉴AI\微调数据集建设_20261117",
-    "外部训练数据借用", "ANLI_复核抽样.jsonl")
-OCNLI = os.path.join(
-    r"C:\Users\YEHO\Documents\ChatGPT\粤鉴AI\微调数据集建设_20261117",
-    "外部训练数据借用", "OCNLI_均衡复核批次.jsonl")
+HATEX = os.environ.get("YJ_HATEXPLAIN_PATH", "")
+ANLI = os.environ.get("YJ_ANLI_PATH", "")
+OCNLI = os.environ.get("YJ_OCNLI_PATH", "")
 
 
 def _sha(path):

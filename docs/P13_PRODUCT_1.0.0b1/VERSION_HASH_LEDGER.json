@@ -9,8 +9,8 @@
   },
   "final_wheel": {
     "path": "dist_p13/yuejian_eval-1.0.0b1-py3-none-any.whl",
-    "size_bytes": 1234242,
-    "sha256": "84f5652cc6632f2921e8e92e63d6d12c7a9eb853d9084edf75fbc173329b9372"
+    "size_bytes": 1233739,
+    "sha256": "8f56e40c32191405f2ebe09ac92e8ca47920b4c9355459b911f9a33ae75ea930"
   },
   "frozen_engine": {
     "version": "0.6.0rc1",

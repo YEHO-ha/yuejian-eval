@@ -87,9 +87,7 @@ def diagnose_ragtruth(root):
 
 
 def diagnose_toxic(root):
-    path = os.environ.get("P9_TOXICSPANS") or (
-        "C:/Users/YEHO/Documents/ChatGPT/粤鉴AI/YueJian-DualBench-V6_P0_20261204/"
-        "04_external/safety_reference/reference_toxicspans.jsonl")
+    path = os.environ.get("P9_TOXICSPANS", "")
     if not os.path.isfile(path):
         return {"status": "BLOCKED", "reason": "ToxicSpans file missing"}
     # Reuse the transparent baseline from p9_external without duplicating metrics.

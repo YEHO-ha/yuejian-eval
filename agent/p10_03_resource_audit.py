@@ -44,12 +44,11 @@ def _network_probe(host="huggingface.co", port=443, timeout=8):
 
 def build():
     local_cache = Path.home() / ".cache" / "huggingface"
-    server_cache = "/home/yehaochuan/.cache/huggingface"
-    roots = [
-        local_cache,
-        Path(r"C:\Users\YEHO\Documents\ChatGPT\粤鉴AI\YueJian-DualBench-V6_P0_20261204"),
-        Path(r"C:\Users\YEHO\Documents\ChatGPT\粤鉴AI\微调数据集建设_20261117"),
-    ]
+    server_cache = os.environ.get("YJ_HF_SERVER_CACHE", "")
+    roots = [local_cache]
+    for extra in os.environ.get("YJ_PROJECT_ROOTS", "").split(os.pathsep):
+        if extra.strip():
+            roots.append(Path(extra.strip()))
     search_hits = []
     for root in roots:
         if not root.exists():
@@ -68,7 +67,7 @@ def build():
             "datasets--KRLabsOrg--lettucedetect-code-hallucination",
         ],
         "ag_news_or_mnli_xnli_dataset_dirs": [],
-        "mdeberta_model_present": "/data/audio/yehaochuan/TTS-TraceBench/pretrained/mDeBERTa-v3-base-mnli-xnli",
+        "mdeberta_model_present": os.environ.get("YJ_MDEBERTA_MODEL", ""),
         "network_probe": "curl https://huggingface.co -> timeout after 8s",
     }
     items = [

@@ -1587,11 +1587,11 @@
         }
       ],
       "status": "open",
-      "export_path": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p13_runs\\_review\\20261231-173541-review.jsonl"
+      "export_path": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p13_runs\\_review\\20261231-173953-review.jsonl"
     },
     "data_version": {
-      "version_id": "20261231-173541-365618f9",
-      "path": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p13_runs\\_data_versions\\ragtruth_generic_dev\\20261231-173541-365618f9.json",
+      "version_id": "20261231-173953-365618f9",
+      "path": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p13_runs\\_data_versions\\ragtruth_generic_dev\\20261231-173953-365618f9.json",
       "latest": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_tmp\\p13_runs\\_data_versions\\ragtruth_generic_dev\\latest.json",
       "manifest": {
         "schema": "yuejian.data_version.v1",
@@ -1605,7 +1605,7 @@
           "0": 25
         },
         "parent": null,
-        "created_at": "2026-12-31T17:35:41",
+        "created_at": "2026-12-31T17:39:53",
         "tool_version": "1.0.0b1",
         "note": "",
         "read_only_source": true

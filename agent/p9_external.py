@@ -51,9 +51,7 @@ def _ragtruth(root):
 
 
 def _toxicspans():
-    path = os.environ.get("P9_TOXICSPANS") or (
-        "C:/Users/YEHO/Documents/ChatGPT/粤鉴AI/YueJian-DualBench-V6_P0_20261204/"
-        "04_external/safety_reference/reference_toxicspans.jsonl")
+    path = os.environ.get("P9_TOXICSPANS", "")
     if not os.path.isfile(path):
         return {"status": "BLOCKED", "reason": "ToxicSpans reference file is not present",
                 "expected_path": path}

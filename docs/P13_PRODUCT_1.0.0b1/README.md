@@ -16,7 +16,7 @@
 - 可选专项插件：`examples/yuejian_plugin/`，默认关闭，不进入通用 wheel，不绑定内部路径。
 - 浏览器点击验收：`tools/ui_click_acceptance.py` + `scripts/p13_acceptance.py`，真实 Chrome headless 点击、截图、trace。
 - 测试：`1391` 个 unittest，`OK (skipped=1)`。
-- 候选 wheel：`dist_p13/yuejian_eval-1.0.0b1-py3-none-any.whl`（1,234,242 B，SHA256 `84f5652c…9372`），Windows venv 与 Linux `--target` 均已安装并跑通真实数据路径。
+- 候选 wheel：`dist_p13/yuejian_eval-1.0.0b1-py3-none-any.whl`（1,233,739 B，SHA256 `8f56e40c…a930`），Windows venv 与 Linux `--target` 均已安装并跑通真实数据路径。
 
 ## 真实验收结果（本机，2026-12-31）
 
