@@ -1,6 +1,6 @@
 {
   "schema": "yuejian.p16.sync_evidence.v1",
-  "checked_at": "2027-01-01T01:20:00+08:00",
+  "checked_at": "2027-01-01T01:46:00+08:00",
   "software_repo": "yuejian-eval",
   "local_p15_source_head": "83f72aec8dd7b56f5c6382b5bf51db66f8757a1e",
   "p15_synced_head": "96bd112ab3b5a8b3546bdd1de3897e81512dc4f1",
@@ -33,5 +33,17 @@
   "limitations": [
     "private GitHub only; no public release",
     "P14 history untouched"
-  ]
+  ],
+  "p16_candidate": {
+    "source_local_head": "2839de33",
+    "version": "1.0.0b4",
+    "wheel": {
+      "path": "dist_p16/yuejian_eval-1.0.0b4-py3-none-any.whl",
+      "bytes": 1291776,
+      "sha256": "9df66771c4fac52167a72ef9e220c4900b5f4b57f737a289a9247f4a257ad87a"
+    },
+    "tests": "1437 tests OK (skipped=1)",
+    "public_release": "PUBLIC_RELEASE_PENDING_USER_CONFIRMATION",
+    "human_trial": "BLOCKED_NO_REAL_PARTICIPANT"
+  }
 }
