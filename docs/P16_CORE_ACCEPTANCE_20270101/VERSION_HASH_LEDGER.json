@@ -1,0 +1,59 @@
+{
+  "schema": "yuejian.p16.version_hash_ledger.v1",
+  "generated_at": "2027-01-01",
+  "candidate": "1.0.0b4",
+  "wheels": [
+    {
+      "version": "1.0.0b4",
+      "path": "dist_p16/yuejian_eval-1.0.0b4-py3-none-any.whl",
+      "size": 1291776,
+      "sha256": "9df66771c4fac52167a72ef9e220c4900b5f4b57f737a289a9247f4a257ad87a",
+      "status": "current_private_candidate",
+      "tests": "1437 tests OK (skipped=1)"
+    },
+    {
+      "version": "1.0.0b3",
+      "path": "dist_p15/yuejian_eval-1.0.0b3-py3-none-any.whl",
+      "size": 1291301,
+      "sha256": "fdcdb174c36ac097b5a8db7e45e7471d7db47c53c4eda3cfba8184317afce887",
+      "status": "preserved_p15_candidate"
+    },
+    {
+      "version": "1.0.0b2",
+      "path": "dist_p14/yuejian_eval-1.0.0b2-py3-none-any.whl",
+      "size": 1265680,
+      "sha256": "b8cc75e7f0742a0f9bbd5ffce850115050244358922e35249e5a061e35d510b4",
+      "status": "preserved_p14_candidate"
+    },
+    {
+      "version": "1.0.0b1",
+      "path": "dist_p13/yuejian_eval-1.0.0b1-py3-none-any.whl",
+      "size": 1233739,
+      "sha256": "8f56e40c32191405f2ebe09ac92e8ca47920b4c9355459b911f9a33ae75ea930",
+      "status": "preserved_p13_candidate"
+    }
+  ],
+  "source": {
+    "p15_source_head": "83f72aec",
+    "p15_wheel_sync_commit": "96bd112a",
+    "p16_sync_evidence_commit": "d8fd74f2",
+    "p16_b4_source": "working_tree_after_p16_fix_01_02_03",
+    "p16_b4_commit": "TO_BE_FILLED_AFTER_FINAL_COMMIT"
+  },
+  "evidence": {
+    "yuejian_metrics": "evidence/yuejian/model_metrics.json",
+    "yuejian_live_smoke": "evidence/yuejian/yuejian_case_server_relation.json",
+    "relation_quick": "evidence/yuejian/yuejian_case_server_relation.json",
+    "d40k_quick": "evidence/yuejian/d40k_quick.json",
+    "claim_case": "evidence/yuejian/claim_level_case.json",
+    "span_case": "evidence/yuejian/span_case.json",
+    "external_case": "evidence/external/external_case.json",
+    "external_manifest": "evidence/external/manifest.json",
+    "correctness_holdout": "evidence/correctness_holdout.json",
+    "chrome_walkthrough": "screenshots/acceptance.json",
+    "chrome_pixel_audit": "screenshots/visual_audit.json"
+  },
+  "public_release": "PUBLIC_RELEASE_PENDING_USER_CONFIRMATION",
+  "human_trial": "BLOCKED_NO_REAL_PARTICIPANT",
+  "visual_review": "VISUAL_REVIEW_BLOCKED_NO_VISION"
+}

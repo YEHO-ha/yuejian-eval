@@ -113,6 +113,10 @@ def _canonical_rows(rows, claim_field=None, evidence_field=None, label_field=Non
         item["_row_key"] = row_key
         item["_row_index"] = idx
         item["_original_id"] = original_id
+        # Keep a canonical id field for the lower-level audit tool.  Datasets may
+        # use uid/row_id/sample_id; without this copy the governance page reports
+        # every row as missing an id even though the field map found one.
+        item["id"] = str(original_id) if original_id is not None and str(original_id) != "" else None
         item["_occurrence"] = occurrence
         answer = _flatten(_get(row, answer_field)) if answer_field else _flatten(row.get("answer"))
         claim_value = _flatten(_get(row, claim_field)) if claim_field else ""

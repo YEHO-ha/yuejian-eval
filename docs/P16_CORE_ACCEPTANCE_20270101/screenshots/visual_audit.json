@@ -1,0 +1,83 @@
+{
+  "01_home_dark.png": {
+    "size": [
+      1582,
+      1004
+    ],
+    "mean_luma": 29.9,
+    "white_frac": 0.0,
+    "black_frac": 0.0
+  },
+  "02_dataset_import_dark.png": {
+    "size": [
+      1582,
+      1004
+    ],
+    "mean_luma": 30.9,
+    "white_frac": 0.0,
+    "black_frac": 0.0
+  },
+  "03_data_governance_dark.png": {
+    "size": [
+      1582,
+      1004
+    ],
+    "mean_luma": 39.8,
+    "white_frac": 0.011,
+    "black_frac": 0.0
+  },
+  "04_prediction_import_dark.png": {
+    "size": [
+      1582,
+      1004
+    ],
+    "mean_luma": 34.1,
+    "white_frac": 0.008,
+    "black_frac": 0.0
+  },
+  "05_model_diagnostics_dark.png": {
+    "size": [
+      1582,
+      1004
+    ],
+    "mean_luma": 42.4,
+    "white_frac": 0.01,
+    "black_frac": 0.0
+  },
+  "06_claim_check_dark.png": {
+    "size": [
+      1582,
+      1004
+    ],
+    "mean_luma": 35.9,
+    "white_frac": 0.005,
+    "black_frac": 0.0
+  },
+  "06b_yuejian_pipeline_dark.png": {
+    "size": [
+      1582,
+      1004
+    ],
+    "mean_luma": 37.2,
+    "white_frac": 0.006,
+    "black_frac": 0.0
+  },
+  "07_review_queue_dark.png": {
+    "size": [
+      1582,
+      1004
+    ],
+    "mean_luma": 31.7,
+    "white_frac": 0.003,
+    "black_frac": 0.0
+  },
+  "08_home_light.png": {
+    "size": [
+      1582,
+      1004
+    ],
+    "mean_luma": 247.9,
+    "white_frac": 0.666,
+    "black_frac": 0.0
+  }
+}

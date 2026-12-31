@@ -1,0 +1,374 @@
+{
+  "schema": "yuejian.p16.yuejian_case.v1",
+  "status": "COMPLETED",
+  "started_at": "2027-01-01T01:34:01",
+  "inputs": {
+    "dev2_rows": 2800,
+    "s17_rows": 2800,
+    "s29_rows": 2800
+  },
+  "s17": {
+    "metrics": {
+      "kind": "classification",
+      "metrics_version": "3.0",
+      "total": 2800,
+      "dataset_total_rows": 2800,
+      "valid_scored_rows": 2800,
+      "coverage": 1.0,
+      "accuracy": 0.844286,
+      "accuracy_valid": 0.844286,
+      "accuracy_scored": 0.844286,
+      "accuracy_full_as_wrong": 0.844286,
+      "macro_f1": 0.817211,
+      "macro_f1_valid": 0.817211,
+      "macro_f1_full_as_wrong": 0.817211,
+      "per_class": {
+        "insufficient": {
+          "precision": 0.866152,
+          "recall": 0.961429,
+          "f1": 0.911307,
+          "support": 1400
+        },
+        "refutes": {
+          "precision": 0.758242,
+          "recall": 0.805,
+          "f1": 0.780922,
+          "support": 600
+        },
+        "supports": {
+          "precision": 0.878489,
+          "recall": 0.66875,
+          "f1": 0.759404,
+          "support": 800
+        }
+      },
+      "missing_predictions": 0,
+      "missing_prediction_rows": 0,
+      "ambiguous_predictions": 0,
+      "invalid_gold": 0,
+      "invalid_pred": 0,
+      "invalid_gold_rows": 0,
+      "invalid_prediction_rows": 0,
+      "label_space": [
+        "insufficient",
+        "refutes",
+        "supports"
+      ],
+      "alignment_status": "OK",
+      "trustworthy_pairing": true,
+      "duplicate_dataset_ids": {},
+      "duplicate_prediction_ids": {},
+      "missing_row_keys": [],
+      "ambiguous_row_keys": []
+    },
+    "alignment": {
+      "dataset_total_rows": 2800,
+      "prediction_total_rows": 2800,
+      "matched_rows": 2800,
+      "missing_prediction_rows": 0,
+      "ambiguous_rows": 0,
+      "alignment_status": "OK",
+      "trustworthy_pairing": true,
+      "dataset_duplicate_ids": {},
+      "prediction_duplicate_ids": {}
+    }
+  },
+  "s29": {
+    "metrics": {
+      "kind": "classification",
+      "metrics_version": "3.0",
+      "total": 2800,
+      "dataset_total_rows": 2800,
+      "valid_scored_rows": 2800,
+      "coverage": 1.0,
+      "accuracy": 0.842143,
+      "accuracy_valid": 0.842143,
+      "accuracy_scored": 0.842143,
+      "accuracy_full_as_wrong": 0.842143,
+      "macro_f1": 0.815505,
+      "macro_f1_valid": 0.815505,
+      "macro_f1_full_as_wrong": 0.815505,
+      "per_class": {
+        "insufficient": {
+          "precision": 0.859885,
+          "recall": 0.96,
+          "f1": 0.907189,
+          "support": 1400
+        },
+        "refutes": {
+          "precision": 0.761146,
+          "recall": 0.796667,
+          "f1": 0.778502,
+          "support": 600
+        },
+        "supports": {
+          "precision": 0.880131,
+          "recall": 0.67,
+          "f1": 0.760823,
+          "support": 800
+        }
+      },
+      "missing_predictions": 0,
+      "missing_prediction_rows": 0,
+      "ambiguous_predictions": 0,
+      "invalid_gold": 0,
+      "invalid_pred": 0,
+      "invalid_gold_rows": 0,
+      "invalid_prediction_rows": 0,
+      "label_space": [
+        "insufficient",
+        "refutes",
+        "supports"
+      ],
+      "alignment_status": "OK",
+      "trustworthy_pairing": true,
+      "duplicate_dataset_ids": {},
+      "duplicate_prediction_ids": {},
+      "missing_row_keys": [],
+      "ambiguous_row_keys": []
+    },
+    "alignment": {
+      "dataset_total_rows": 2800,
+      "prediction_total_rows": 2800,
+      "matched_rows": 2800,
+      "missing_prediction_rows": 0,
+      "ambiguous_rows": 0,
+      "alignment_status": "OK",
+      "trustworthy_pairing": true,
+      "dataset_duplicate_ids": {},
+      "prediction_duplicate_ids": {}
+    }
+  },
+  "paired": {
+    "n": 2800,
+    "models": {
+      "g25s4500_s17": {
+        "n": 2800,
+        "accuracy": 0.844286,
+        "macro_f1": 0.817211,
+        "per_class": {
+          "insufficient": {
+            "support": 1400,
+            "precision": 0.866152,
+            "recall": 0.961429,
+            "f1": 0.911307
+          },
+          "refutes": {
+            "support": 600,
+            "precision": 0.758242,
+            "recall": 0.805,
+            "f1": 0.780922
+          },
+          "supports": {
+            "support": 800,
+            "precision": 0.878489,
+            "recall": 0.66875,
+            "f1": 0.759404
+          }
+        },
+        "confusion": {
+          "insufficient->insufficient": 1346,
+          "insufficient->refutes": 37,
+          "insufficient->supports": 17,
+          "refutes->insufficient": 60,
+          "refutes->refutes": 483,
+          "refutes->supports": 57,
+          "supports->insufficient": 148,
+          "supports->refutes": 117,
+          "supports->supports": 535
+        }
+      },
+      "g25s4500_s29": {
+        "n": 2800,
+        "accuracy": 0.842143,
+        "macro_f1": 0.815505,
+        "per_class": {
+          "insufficient": {
+            "support": 1400,
+            "precision": 0.859885,
+            "recall": 0.96,
+            "f1": 0.907189
+          },
+          "refutes": {
+            "support": 600,
+            "precision": 0.761146,
+            "recall": 0.796667,
+            "f1": 0.778502
+          },
+          "supports": {
+            "support": 800,
+            "precision": 0.880131,
+            "recall": 0.67,
+            "f1": 0.760823
+          }
+        },
+        "confusion": {
+          "insufficient->insufficient": 1344,
+          "insufficient->refutes": 40,
+          "insufficient->supports": 16,
+          "refutes->insufficient": 65,
+          "refutes->refutes": 478,
+          "refutes->supports": 57,
+          "supports->insufficient": 154,
+          "supports->refutes": 110,
+          "supports->supports": 536
+        }
+      }
+    },
+    "pairwise": {
+      "g25s4500_s17->g25s4500_s29": {
+        "fixed": 57,
+        "regressed": 63,
+        "net": -6,
+        "mcnemar_exact_p": 0.6482600518,
+        "direction": "a_better"
+      }
+    }
+  },
+  "common_errors_s17": {
+    "counts": {
+      "supports->refutes": 117,
+      "refutes->supports": 57,
+      "supports->insufficient": 148,
+      "refutes->insufficient": 60,
+      "insufficient->refutes": 37,
+      "insufficient->supports": 17
+    },
+    "examples": {
+      "supports->refutes": [
+        "CFEVER::2880",
+        "CFEVER::19638",
+        "CFEVER::5481",
+        "CFEVER::31182",
+        "CFEVER::7309",
+        "CFEVER::20309",
+        "CFEVER::21331",
+        "CFEVER::19729"
+      ],
+      "refutes->supports": [
+        "CFEVER::21530",
+        "CFEVER::31184",
+        "CFEVER::6456",
+        "CFEVER::10884",
+        "CFEVER::19160",
+        "CFEVER::30326",
+        "CFEVER::6870",
+        "CFEVER::5482"
+      ],
+      "supports->insufficient": [
+        "CFEVER::4730",
+        "CFEVER::2135",
+        "CFEVER::10003",
+        "CFEVER::17379",
+        "CFEVER::5185",
+        "CFEVER::7932",
+        "CFEVER::29192",
+        "CFEVER::17336"
+      ],
+      "refutes->insufficient": [
+        "CFEVER::8242",
+        "CFEVER::9909",
+        "CFEVER::21470",
+        "CFEVER::7937",
+        "CFEVER::15501",
+        "CFEVER::9434",
+        "CFEVER::5975",
+        "CFEVER::11476"
+      ],
+      "insufficient->refutes": [
+        "CFEVER::1843|ins",
+        "CFEVER::4759|ins",
+        "CFEVER::28907|ins",
+        "CFEVER::12574|ins",
+        "CFEVER::4786|ins",
+        "CFEVER::18847|ins",
+        "CFEVER::16225|ins",
+        "CFEVER::5426|ins"
+      ],
+      "insufficient->supports": [
+        "CFEVER::1741|ins",
+        "CFEVER::29358|ins",
+        "CFEVER::25537|ins",
+        "CFEVER::29362|ins",
+        "CFEVER::1742|ins",
+        "CFEVER::30700|ins",
+        "CFEVER::11251|ins",
+        "CFEVER::17557|ins"
+      ]
+    }
+  },
+  "common_errors_s29": {
+    "counts": {
+      "supports->insufficient": 154,
+      "refutes->insufficient": 65,
+      "refutes->supports": 57,
+      "insufficient->refutes": 40,
+      "supports->refutes": 110,
+      "insufficient->supports": 16
+    },
+    "examples": {
+      "supports->insufficient": [
+        "CFEVER::2880",
+        "CFEVER::4730",
+        "CFEVER::2135",
+        "CFEVER::10003",
+        "CFEVER::17379",
+        "CFEVER::5185",
+        "CFEVER::29192",
+        "CFEVER::17336"
+      ],
+      "refutes->insufficient": [
+        "CFEVER::22422",
+        "CFEVER::8242",
+        "CFEVER::9909",
+        "CFEVER::26569",
+        "CFEVER::7937",
+        "CFEVER::15501",
+        "CFEVER::9434",
+        "CFEVER::5914"
+      ],
+      "refutes->supports": [
+        "CFEVER::21530",
+        "CFEVER::31184",
+        "CFEVER::6456",
+        "CFEVER::19160",
+        "CFEVER::30326",
+        "CFEVER::6870",
+        "CFEVER::5482",
+        "CFEVER::11476"
+      ],
+      "insufficient->refutes": [
+        "CFEVER::1843|ins",
+        "CFEVER::4759|ins",
+        "CFEVER::28907|ins",
+        "CFEVER::12574|ins",
+        "CFEVER::17367|ins",
+        "CFEVER::4249|ins",
+        "CFEVER::4786|ins",
+        "CFEVER::18847|ins"
+      ],
+      "supports->refutes": [
+        "CFEVER::19638",
+        "CFEVER::5481",
+        "CFEVER::7309",
+        "CFEVER::20309",
+        "CFEVER::26786",
+        "CFEVER::19729",
+        "CFEVER::999",
+        "CFEVER::1584"
+      ],
+      "insufficient->supports": [
+        "CFEVER::1741|ins",
+        "CFEVER::29358|ins",
+        "CFEVER::25537|ins",
+        "CFEVER::29362|ins",
+        "CFEVER::1742|ins",
+        "CFEVER::30700|ins",
+        "CFEVER::11251|ins",
+        "CFEVER::25536|ins"
+      ]
+    }
+  },
+  "comparison_boundary": "g25s4500_s17 and g25s4500_s29 are seed checkpoints of the same training recipe; this is a stability comparison, not a model-architecture superiority claim.",
+  "finished_at": "2027-01-01T01:34:01"
+}

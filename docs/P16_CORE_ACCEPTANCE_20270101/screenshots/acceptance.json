@@ -1,0 +1,117 @@
+{
+  "schema": "yuejian.p16_walkthrough.v1",
+  "base_url": "http://127.0.0.1:8901",
+  "screenshots": [
+    "docs\\P16_CORE_ACCEPTANCE_20270101\\screenshots\\01_home_dark.png",
+    "docs\\P16_CORE_ACCEPTANCE_20270101\\screenshots\\02_dataset_import_dark.png",
+    "docs\\P16_CORE_ACCEPTANCE_20270101\\screenshots\\03_data_governance_dark.png",
+    "docs\\P16_CORE_ACCEPTANCE_20270101\\screenshots\\04_prediction_import_dark.png",
+    "docs\\P16_CORE_ACCEPTANCE_20270101\\screenshots\\05_model_diagnostics_dark.png",
+    "docs\\P16_CORE_ACCEPTANCE_20270101\\screenshots\\06_claim_check_dark.png",
+    "docs\\P16_CORE_ACCEPTANCE_20270101\\screenshots\\06b_yuejian_pipeline_dark.png",
+    "docs\\P16_CORE_ACCEPTANCE_20270101\\screenshots\\07_review_queue_dark.png",
+    "docs\\P16_CORE_ACCEPTANCE_20270101\\screenshots\\08_home_light.png"
+  ],
+  "steps": [
+    {
+      "step": "home",
+      "nav": "首页 / 模型诊断 / 数据治理 / 可靠性评测",
+      "primary_entries": 4
+    },
+    {
+      "step": "dataset_import",
+      "status": "已导入 real_dev2 · 2800 行 · SHA 36bbdd37a7"
+    },
+    {
+      "step": "data_governance",
+      "result": "2800\n总行数\n2322\n问题总数（完整统计）\nquick\n扫描模式\n85.61%\n扫描覆盖\n7021\n候选对比较\n问题分布：NEAR_DUPLICATE 186 · CONFLICT_SIGNAL 2136\n未覆盖原因：ineligible_short_rows\n问题清单（第 1 页 / 共 2322 项）\n问题\t严重度\t行数\t行号\t原始 ID\t建议\t操作\nNEAR_DUPLICATE\tmedium\t2\t4, 1423\tCFEVER::27968, CFEVER::27963\t人工查看近似文本，确认是否重复或同源\t查看原文\nNEAR_DUPLICATE\tmedium\t2\t8, 675\tCFEVER::19980|ins, CFEVER::19979|ins\t人工查看近似文本，确认是否重复或同源\t查看原文\nNEAR_DUPLICATE\tmedium\t2\t25, 2032\tCFEVER::11914, CFEVER::11909\t人工查看近似文本，确认是否重复或同源\t查看原文\nNEAR_DUPLICATE\tmedium\t4\t31, 899, 1802, 1921\tCFEVER::19620, CFEVER::19619, CFEVER::19618, CFEVER::19624\t人工查看近似文本，确认是否重复或同源\t查看原文\nNEAR_DUPLICATE\tmedium\t3\t39, 680, 2104\tCFEVER::3839, CFEVER::3835, CFEVER::3833\t人工查看近似文本，确认是否重复或同源\t查看原文\nNEAR_DUPLICATE\tmedium\t3\t42, 1026, 1830\tCFEVER::23909, CFEVER::23908, CFEVER::23906\t人工查看近似文本，确认是否重复或同源\t查看原文\nNEAR_DUPLICATE\tmedium\t2\t49, 901\tCFEVER::24709|ins, CFEVER::24710|ins\t人工查看近似文本，确认是否重复或同源\t查看原文\nNEAR_DUPLICATE\tmedium\t4\t5"
+    },
+    {
+      "step": "prediction_imports",
+      "status": "完成：C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_p16_ws\\workspace\\runs\\import-20270101-013623-86641b · {\"kind\":\"classification\",\"metrics_version\":\"3.0\",\"total\":2800,\"dataset_total_rows\":2800,\"valid_scored_rows\":2800,\"coverage\":1,\"accuracy\":0.842143,\"accuracy_valid\":0.842143,\"accuracy_scored\":0.842143,\"accuracy_full_as_wrong\":0.842143,\"macro_f1\":0.815505,\"macro_f1_valid\":0.815505,\"macro_f1_full_as_wrong\":0.815505,\"per_class\":{\"insufficient\":{\"precision\":0.859885,\"recall\":0.96,\"f1\":0.907189,\"support\":1400},\"refutes\":{\"precision\":0.761146,\"recall\":0.796667,\"f1\":0.778502,\"support\":600},\"supports\":{\"precision\":0.880131,\"recall\":0.67,\"f1\":0.760823,\"support\":800}},\"missing_predictions\":0,\"missing_prediction_rows\":0,\"ambiguous_predictions\":0,\"invalid_gold\":0,\"invalid_pred\":0,\"invalid_gold_rows\":0,\"invalid_prediction_rows\":0,\"label_space\":[\"insufficient\",\"refutes\",\"supports\"],\"alignment_status\":\"OK\",\"trustworthy_pairing\":true,\"duplicate_dataset_ids\":{},\"duplicate_prediction_ids\":{},\"missing_row_keys\":[],\"ambiguous_row_keys\":[]}"
+    },
+    {
+      "step": "model_diagnostics",
+      "result": "real_s29\nacc 84.21% · n=2800\nimport-20270101-013623-86641b\nreal_s17\nacc 84.43% · n=2800\nimport-20270101-013622-87e5b8\n比较协议：COMPARABLE\n配对：real_s29 vs real_s17 · n=2800 · Δ 0.21pp · 净修复 63 · 净退化 57 · McNemar p=0.64826\n高置信错误 available\nmodel\tid\tgold→pred\tconf\tclaim\nreal_s17\tCFEVER::522\trefutes→supports\t0.991707\t鐒是在1961年利用鐦轟擊硼合成的。\nreal_s29\tCFEVER::522\trefutes→supports\t0.991484\t鐒是在1961年利用鐦轟擊硼合成的。\nreal_s29\tCFEVER::2336\tsupports→insufficient\t0.987344\t家庭結構中，核心家庭存在於所有的人類社會當中，要不就是一個社會中唯一主要的家庭形式，要不就是更大型的家庭當中的基礎單位。\nreal_s17\tCFEVER::10884\trefutes→supports\t0.985787\t馬丁 · 路德 · 金於1968年被人在田納西州孟斐斯一家汽車旅館自殺。\nreal_s17\tCFEVER::30789\trefutes→supports\t0.985447\t猴痘於2022年5月在非洲傳播，是首次在英國以外地區發生廣泛社會傳播。\nreal_s29\tCFEVER::7887\tsupports→insufficient\t0.985033\t葉巒參加科舉考試得到第三十七名。\nreal_s29\tCFEVER::28047\tsupports→insufficient\t0.983716\t伊斯蘭曆以月相爲依據，新月出現的那天就是新的一月。\nreal_s29\tCFEVER::7283\tsupports→insufficient\t0.983476\t張學友在1990年以《笑傲江湖》榮獲金馬獎，他演出的音樂劇超過70部。\nreal_s29\tCFEVER::2778\trefutes→insufficient\t0.983016\t在實驗證據使愛因斯坦光量子假說得到充分證實後，發展出光子的現"
+    },
+    {
+      "step": "claim_check",
+      "result": "总体：insufficient · claim_extract+qualifier+semantic_compare\nclaims=1 · {\"supports\":0,\"refutes\":0,\"insufficient\":1}\nclaim：某公司2023年营业收入同比增长6.8%。\n判定：insufficient · RULE_HEURISTIC · HEURISTIC_UNCALIBRATED\n限定：{\"quantity\":2,\"time\":1}\n依据：{\"supports\":[{\"field\":\"metric\",\"claim\":{\"text\":\"收入\",\"start\":10,\"end\":12},\"evidence\":{\"text\":\"收入\",\"start\":11,\"end\":13}}],\"conflicts\":[{\"field\":\"statistical_scope\",\"claim\":{\"text\":\"同比\",\"start\":12,\"end\":14},\"evidence\":{\"text\":\"增速\",\"start\":23,\"end\":25}}],\"scope_mismatch\":[{\"field\":\"time\",\"claim\":{\"type\":\"time\",\"text\":\"2023年\",\"start\":3,\"end\":8,\"normalized\":\"2023年\"},\"evidence\":null}],\"reason_codes\":[\"EVIDENCE_SCOPE_MISMATCH\",\"NUMBER_NOT_IN_EVIDENCE\"]}\n疑点：2023年 number_not_in_evidence 同比 explicit_statistical_scope_conflict 6.8% number_not_in_evidence\n证据：e0\n原始 JSON"
+    },
+    {
+      "step": "yuejian_pipeline",
+      "result": "insufficient\n三态判定\nRULE_HEURISTIC\n实际方法\nNOT_PROVIDED\n模型状态\nHEURISTIC_UNCALIBRATED\n分数类型\n当前为规则回退\n[object Object]\n语义对照：insufficient 冲突：[object Object]\n字符级疑点：2023年 同比 6.8%\n逐阶段实际方法\n阶段\t状态\t实际方法\n\tCOMPUTED\tRULE_HEURISTIC\n\tCOMPUTED\tRULE_HEURISTIC\n\tCOMPUTED\tHEURISTIC_STRESS\n\tCOMPUTED\tRULE_HEURISTIC\n\tCOMPUTED\tRULE_HEURISTIC"
+    },
+    {
+      "step": "review_queue",
+      "result": "共 2322 项 · 第 1 页\n问题\t行号\t原始 ID\t状态\t操作\nNEAR_DUPLICATE\n人工查看近似文本，确认是否重复或同源\n\t4, 1423\tCFEVER::27968, CFEVER::27963\topen\t查看原文确认需修复\nNEAR_DUPLICATE\n人工查看近似文本，确认是否重复或同源\n\t8, 675\tCFEVER::19980|ins, CFEVER::19979|ins\topen\t查看原文确认需修复\nNEAR_DUPLICATE\n人工查看近似文本，确认是否重复或同源\n\t25, 2032\tCFEVER::11914, CFEVER::11909\topen\t查看原文确认需修复\nNEAR_DUPLICATE\n人工查看近似文本，确认是否重复或同源\n\t31, 899, 1802, 1921\tCFEVER::19620, CFEVER::19619, CFEVER::19618, CFEVER::19624\topen\t查看原文确认需修复\nNEAR_DUPLICATE\n人工查看近似文本，确认是否重复或同源\n\t39, 680, 2104\tCFEVER::3839, CFEVER::3835, CFEVER::3833\topen\t查看原文确认需修复\nNEAR_DUPLICATE\n人工查看近似文本，确认是否重复或同源\n\t42, 1026, 1830\tCFEVER::23909, CFEVER::23908, CFEVER::23906\topen\t查看原文确认需修复\nNEAR_DUPLICATE\n人工查看近似文本，确认是否重复或同源\n\t49, 901\tCFEVER::24"
+    }
+  ],
+  "status": "COMPLETED",
+  "font_info": {
+    "body": "14px",
+    "h1": "14px",
+    "bodyFamily": "system-ui, \"Segoe UI\", \"Microsoft YaHei\", sans-serif"
+  },
+  "core_ui": {
+    "pages": 14,
+    "nav": 4,
+    "tables": 8,
+    "charts": 0,
+    "feedback": 7
+  },
+  "contrast_dark": {
+    "body": {
+      "bg": "rgb(13, 20, 28)",
+      "fg": "rgb(232, 240, 247)",
+      "ratio": 16.08
+    },
+    "p14box": {
+      "bg": "rgb(26, 40, 55)",
+      "fg": "rgb(232, 240, 247)",
+      "ratio": 13
+    },
+    "p14input": {
+      "bg": "rgb(17, 28, 39)",
+      "fg": "rgb(232, 240, 247)",
+      "ratio": 14.96
+    },
+    "p14btn": {
+      "bg": "rgb(56, 189, 248)",
+      "fg": "rgb(0, 19, 31)",
+      "ratio": 8.81
+    },
+    "p14msg": {
+      "bg": "rgb(13, 20, 28)",
+      "fg": "rgb(183, 199, 214)",
+      "ratio": 10.72
+    }
+  },
+  "contrast_light": {
+    "body": {
+      "bg": "rgb(244, 247, 251)",
+      "fg": "rgb(20, 32, 44)",
+      "ratio": 15.36
+    },
+    "p14box": {
+      "bg": "rgb(255, 255, 255)",
+      "fg": "rgb(20, 32, 44)",
+      "ratio": 16.5
+    },
+    "p14input": {
+      "bg": "rgb(255, 255, 255)",
+      "fg": "rgb(20, 32, 44)",
+      "ratio": 16.5
+    },
+    "p14btn": {
+      "bg": "rgb(3, 105, 161)",
+      "fg": "rgb(255, 255, 255)",
+      "ratio": 5.93
+    },
+    "p14msg": {
+      "bg": "rgb(244, 247, 251)",
+      "fg": "rgb(66, 84, 102)",
+      "ratio": 7.26
+    }
+  }
+}

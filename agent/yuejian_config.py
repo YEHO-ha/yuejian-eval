@@ -33,7 +33,7 @@ def default_config():
     return {
         "schema": "yuejian.specialty.config.v1",
         "enabled": False,
-        "version": "1.0.0b3",
+        "version": "1.0.0b4",
         "stages": json.loads(json.dumps(DEFAULT_STAGES)),
         "limitations": ["optional and disabled by default", "no network", "no arbitrary code"],
     }

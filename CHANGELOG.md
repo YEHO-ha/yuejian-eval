@@ -1,3 +1,11 @@
+## 1.0.0b4 - 2027-01-01 (Beta 4 / P16 acceptance fixes)
+
+- P16-FIX-01: data governance now copies `uid/row_id/sample_id` into the canonical `id` field before the lower-level audit, so datasets without a literal `id` no longer report every row as `missing_id`.
+- P16-FIX-02: classification metrics now treat gold labels outside the declared task label space as invalid gold instead of silently scoring them as valid coverage.
+- P16-FIX-03: claim semantics now treats a differing short entity prefix before the first number as an evidence-scope mismatch, preventing identical numeric templates (e.g. `A公司` vs `B公司`) from being reported as support on lexical overlap alone.
+- P16-04: independent holdout checks cover duplicate IDs, missing predictions, stable-id alignment, invalid labels, tri-state numeric absence, entity-mismatch lexical overlap, heuristic-not-probability labelling, model fallback, invalid span coordinates and quick-vs-deep scan coverage. The three defects above were found and fixed; no training or new model weights were produced.
+- P16 section: P16-01 sync, P16-02 real YueJian case, P16-03 external RAGTruth case, P16-05 installed-wheel UX evidence and P16-06 freeze/license/security/rollback documentation live under `docs/P16_CORE_ACCEPTANCE_20270101/`.
+
 ## 1.0.0b3 - 2026-12-31 (Beta 3 / P15 core-depth and UI remediation)
 
 - P15-01: evaluation correctness with stable row keys, duplicate-ID alignment status, full denominators, valid-vs-full metrics; duplicate IDs can never yield a trustworthy paired conclusion.

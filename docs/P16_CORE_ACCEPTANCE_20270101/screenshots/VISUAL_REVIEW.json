@@ -1,0 +1,26 @@
+{
+  "schema": "yuejian.p16.visual_review.v1",
+  "status": "VISUAL_REVIEW_BLOCKED_NO_VISION",
+  "human_review_required": true,
+  "reason": "The active model does not declare image input; read_image returned: model deepseek-v4.1-flash-1017 does not declare image input.",
+  "screenshots": [
+    "01_home_dark.png",
+    "02_dataset_import_dark.png",
+    "03_data_governance_dark.png",
+    "04_prediction_import_dark.png",
+    "05_model_diagnostics_dark.png",
+    "06_claim_check_dark.png",
+    "06b_yuejian_pipeline_dark.png",
+    "07_review_queue_dark.png",
+    "08_home_light.png"
+  ],
+  "automated_checks_performed": [
+    "real Chrome CDP click-through",
+    "DOM page/nav/table/feedback counts",
+    "computed font size and family",
+    "dark/light color-contrast ratios",
+    "pixel white/black/luma audit",
+    "continuous screenshot capture"
+  ],
+  "not_claimed": "No human visual pass is claimed; pixel audit cannot replace opening each screenshot."
+}

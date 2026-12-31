@@ -1,0 +1,145 @@
+{
+  "schema": "yuejian.p16.holdout_check.v1",
+  "status": "PASS",
+  "cases_total": 11,
+  "cases_passed": 11,
+  "cases": [
+    {
+      "name": "duplicate_id_not_dict_overwrite",
+      "expected": "duplicate ids flagged and pairing not trustworthy",
+      "actual": {
+        "alignment_status": "DUPLICATE_ID_AMBIGUOUS",
+        "trustworthy_pairing": false,
+        "duplicate_dataset_ids": {
+          "dup": 2
+        }
+      },
+      "pass": true,
+      "detail": {
+        "ambiguous_rows": 2
+      }
+    },
+    {
+      "name": "missing_prediction_explicit",
+      "expected": "coverage < 1, missing count 1, full metrics present",
+      "actual": {
+        "coverage": 0.5,
+        "missing": 1,
+        "accuracy_full_as_wrong": 0.5,
+        "accuracy_valid": 1.0
+      },
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "stable_id_alignment",
+      "expected": "3 matched even when prediction order is shuffled",
+      "actual": {
+        "matched": 3,
+        "status": "OK",
+        "trustworthy": true
+      },
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "invalid_labels_reported",
+      "expected": "invalid gold/pred counts > 0 and valid metrics exclude them",
+      "actual": {
+        "invalid_gold": 1,
+        "invalid_pred": 1,
+        "valid_scored_rows": 0
+      },
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "missing_number_is_insufficient",
+      "expected": "insufficient with NUMBER_NOT_IN_EVIDENCE",
+      "actual": {
+        "relation": "insufficient",
+        "reason_codes": [
+          "EVIDENCE_SCOPE_MISMATCH",
+          "NUMBER_NOT_IN_EVIDENCE"
+        ]
+      },
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "high_overlap_entity_mismatch_not_support",
+      "expected": "insufficient / not supports; heuristic explicitly uncalibrated",
+      "actual": {
+        "semantic_relation": "insufficient",
+        "verdict": "insufficient",
+        "score_type": "HEURISTIC_UNCALIBRATED",
+        "confidence": null
+      },
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "heuristic_not_probability",
+      "expected": "actual_method=RULE_HEURISTIC, score_type=HEURISTIC_UNCALIBRATED, confidence None",
+      "actual": {
+        "actual_method": "RULE_HEURISTIC",
+        "score_type": "HEURISTIC_UNCALIBRATED",
+        "confidence": null
+      },
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "model_failure_is_explicit_fallback",
+      "expected": "RULE_HEURISTIC_FALLBACK / FAILED / reason present",
+      "actual": {
+        "actual_method": "RULE_HEURISTIC_FALLBACK",
+        "model_status": "FAILED",
+        "fallback_reason": "model directory does not exist: C:\\Users\\YEHO\\AppData\\Local\\Temp\\p16_no_such_model"
+      },
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "invalid_span_coordinates",
+      "expected": "invalid span counted as failed, not scored",
+      "actual": {
+        "failed": 1,
+        "char_fp": 0,
+        "f1": 0.0
+      },
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "quick_scan_not_full_scan",
+      "expected": "quick coverage < deep coverage and quick is marked partial",
+      "actual": {
+        "quick_coverage": 0.33335,
+        "deep_coverage": 1.0,
+        "quick_uncovered_reason": "max_rows"
+      },
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "external_holdout_alignment",
+      "expected": "all external rows matched; no silent missing rows",
+      "actual": {
+        "rows": 200,
+        "matched": 200,
+        "missing": 0,
+        "coverage": 1.0,
+        "accuracy": 0.78
+      },
+      "pass": true,
+      "detail": {}
+    }
+  ],
+  "external": {
+    "dataset": "docs\\P16_CORE_ACCEPTANCE_20270101\\evidence\\external\\dataset_200.jsonl",
+    "predictions": "docs\\P16_CORE_ACCEPTANCE_20270101\\evidence\\external\\pred_factcg.jsonl",
+    "model": "factcg"
+  },
+  "boundary": "Synthetic edge cases are marked only for control-flow checks; they are not real-data performance claims."
+}

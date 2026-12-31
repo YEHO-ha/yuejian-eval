@@ -1,0 +1,70 @@
+{
+  "schema": "yuejian.p16.span_case.v1",
+  "report": {
+    "n_rows": 870,
+    "unknown": 0,
+    "failed": 0,
+    "char_tp": 1358,
+    "char_fp": 642,
+    "char_fn": 0,
+    "precision": 0.679,
+    "recall": 1.0,
+    "f1": 0.8088,
+    "per_source": {
+      "na": {
+        "n": 870,
+        "gold_chars": 1358,
+        "pred_chars": 2000,
+        "precision": 0.679,
+        "recall": 1.0,
+        "f1": 0.8088
+      }
+    },
+    "model": "/data/audio/yehaochuan/v84work/span_model_bio",
+    "dataset": "/data/audio/yehaochuan/v84work/yue_eval/yue_misattr_eval.jsonl",
+    "n_input": 870
+  },
+  "examples": [
+    {
+      "id": "8eef43ed6e1933bdcd54facb95863c71afc782ec904183181171229b029a67ed_mis",
+      "status": "completed",
+      "spans": [
+        {
+          "start": 13,
+          "end": 18,
+          "prob": 0.7517,
+          "text": "1989年"
+        }
+      ],
+      "reason": null
+    },
+    {
+      "id": "7326730d8246cdc8d072e877cda77f740eaa949c5229053ddc3dced4cdb8a49b_mis",
+      "status": "completed",
+      "spans": [
+        {
+          "start": 24,
+          "end": 25,
+          "prob": 0.996,
+          "text": "9"
+        }
+      ],
+      "reason": null
+    },
+    {
+      "id": "516b3f177002cdcfe0e7e96370bb396b712dd07f898aea57599cb82906ad8e51_mis",
+      "status": "completed",
+      "spans": [
+        {
+          "start": 9,
+          "end": 13,
+          "prob": 0.9852,
+          "text": "1908"
+        }
+      ],
+      "reason": null
+    }
+  ],
+  "source_pred": "docs/P15_PRODUCT_1.0.0b3/evidence/real/span_misattr_pred.jsonl",
+  "boundary": "character-span evidence; real span model, not a new model"
+}

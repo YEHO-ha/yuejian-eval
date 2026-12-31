@@ -4,9 +4,9 @@ Evaluate evidence-grounded answers in English, Chinese and Cantonese. The projec
 
 粤鉴 AI 面向知识库问答开发者。我们希望让开发者能从一条可疑回答追溯到原始证据，检查模型标出的字符，并看清误报、漏报和未完成的样本。
 
-**v1.0.0b3 · Evaluation Agent 1.0 Beta 候选**  Python 3.10+，核心运行时仅用标准库（模型后端另需 torch/transformers）。包含 RC7 离线评测工作台与 Evaluation Agent 1.0 Beta：自然语言任务理解、规则/本地LLM/兼容API混合规划、数据集能力描述、真实评测执行、科研诊断、项目隔离实验记忆和统一 Studio。**包内不含内置模型，也不发起任何外部网络请求；Agent 的兼容 API 模式必须显式授权，否则 BLOCKED。**
+**v1.0.0b4 · Evaluation Agent 1.0 Beta 候选**  Python 3.10+，核心运行时仅用标准库（模型后端另需 torch/transformers）。包含 RC7 离线评测工作台与 Evaluation Agent 1.0 Beta：自然语言任务理解、规则/本地LLM/兼容API混合规划、数据集能力描述、真实评测执行、科研诊断、项目隔离实验记忆和统一 Studio。**包内不含内置模型，也不发起任何外部网络请求；Agent 的兼容 API 模式必须显式授权，否则 BLOCKED。**
 
-P11 候选验收与证据索引：[docs/P11_AGENT_0.8.0_20261231/README.md](docs/P11_AGENT_0.8.0_20261231/README.md)。P13 产品收敛与真实验收：[docs/P13_PRODUCT_1.0.0b1/README.md](docs/P13_PRODUCT_1.0.0b1/README.md)。P14 工作台深度与真实验收：[docs/P14_PRODUCT_1.0.0b2/README.md](docs/P14_PRODUCT_1.0.0b2/README.md)。P15 核心专精与 UI 整改：[docs/P15_PRODUCT_1.0.0b3/README.md](docs/P15_PRODUCT_1.0.0b3/README.md)。
+P11 候选验收与证据索引：[docs/P11_AGENT_0.8.0_20261231/README.md](docs/P11_AGENT_0.8.0_20261231/README.md)。P13 产品收敛与真实验收：[docs/P13_PRODUCT_1.0.0b1/README.md](docs/P13_PRODUCT_1.0.0b1/README.md)。P14 工作台深度与真实验收：[docs/P14_PRODUCT_1.0.0b2/README.md](docs/P14_PRODUCT_1.0.0b2/README.md)。P15 核心专精与 UI 整改：[docs/P15_PRODUCT_1.0.0b3/README.md](docs/P15_PRODUCT_1.0.0b3/README.md)。P16 核心产品验收与真实科研验证：[docs/P16_CORE_ACCEPTANCE_20270101/README.md](docs/P16_CORE_ACCEPTANCE_20270101/README.md)。
 
 首页三个核心入口是 **模型诊断 / 数据诊断 / 可靠性评测**；工业图像异常、点云配准等专业工具仍保留在既有页面，不新增无实际需求的页面。功能台账见 [docs/FEATURE_CATALOG.json](docs/FEATURE_CATALOG.json)。
 
@@ -27,8 +27,8 @@ python -m pip install yuejian_eval-<version>-py3-none-any.whl   # or: python -m 
 python -m yuejian_tools.demo
 # 3) your own data (external prediction JSONL; pass both to compare two runs)
 yuejian samples.jsonl --predictions preds.jsonl --baseline base.jsonl --html review.html --include-text
-# 4) discover the packaged tools and check the version (1.0.0b3+)
-yuejian --version      # -> "yuejian-eval 0.6.0rc1" (frozen engine version; package 1.0.0b3)
+# 4) discover the packaged tools and check the version (1.0.0b4+)
+yuejian --version      # -> "yuejian-eval 0.6.0rc1" (frozen engine version; package 1.0.0b4)
 yuejian --list-tools   # -> JSON {"yuejian_eval": "...", "n_tools": 120, "tools": [...]}
 # 5) Agent Studio (local only; no JSON editing required for normal users)
 yuejian-studio --port 8877

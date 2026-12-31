@@ -1,0 +1,89 @@
+{
+  "schema": "yuejian.p16.yuejian_examples.v1",
+  "examples": [
+    {
+      "case": "correct_supports",
+      "id": "CFEVER::2335",
+      "claim": "家庭結構中，核心家庭要不就是一個社會中唯一主要的家庭形式，要不就是更大型的家庭當中的基本單元。",
+      "evidence": "儘管不同社會中的家庭結構可能有所不同 ， 但所有的人類社會都有某種形式的家庭 ， 也就是說 ， 家庭是普世文化通則之一 ； 另外美國人類學家默多克 （ George P. Murdock ） 在1949年指出 ， 核心家庭存在於所有的人類社會當中 ， 核心家庭要不就是一個社會中唯一主要的家庭形式 ， 要不就是更大型的家庭當中的基礎單位 ， 在所有的人類社會中 ， 核心家庭都是顯著且具有強大作用的團體 。",
+      "gold": "supports",
+      "prediction": "supports",
+      "order": [
+        "supports",
+        "refutes",
+        "insufficient"
+      ],
+      "probs": [
+        0.966808,
+        0.024121,
+        0.009071
+      ],
+      "confidence": 0.966808,
+      "claim_len": 47,
+      "evidence_len": 203
+    },
+    {
+      "case": "support_as_insufficient",
+      "id": "CFEVER::4730",
+      "claim": "爲政清廉的韓國政治家高建曾被推舉爲韓國 “ 反腐敗國民聯合會 ” 會長，歷任韓國內政部部長、交通部部長、農林水產部部長、首爾特別市市長、明知大學校長，被監察貪污腐敗的國際非政府組織透明國際授予 “ 世界廉正獎章 ”。",
+      "evidence": "2001年 ， 透明國際馬來西亞分會授予了他 “ 世界廉正獎章 ” （ Global Integrity Medal ） 。",
+      "gold": "supports",
+      "prediction": "insufficient",
+      "order": [
+        "supports",
+        "refutes",
+        "insufficient"
+      ],
+      "probs": [
+        0.039502,
+        0.014147,
+        0.946351
+      ],
+      "confidence": 0.946351,
+      "claim_len": 108,
+      "evidence_len": 62
+    },
+    {
+      "case": "refute_as_supports",
+      "id": "CFEVER::21530",
+      "claim": "比嘉幹貴是日本職棒選手，沖繩縣出身，位置是啦啦隊。",
+      "evidence": "比嘉幹貴  是日本沖繩縣沖繩市出身的職業棒球選手 ， 司職投手 ， 效力於日本職棒歐力士野牛 。",
+      "gold": "refutes",
+      "prediction": "supports",
+      "order": [
+        "supports",
+        "refutes",
+        "insufficient"
+      ],
+      "probs": [
+        0.724183,
+        0.12061,
+        0.155207
+      ],
+      "confidence": 0.724183,
+      "claim_len": 25,
+      "evidence_len": 48
+    },
+    {
+      "case": "insufficient_as_refutes",
+      "id": "CFEVER::1843|ins",
+      "claim": "英超是蘇格蘭足球聯賽系統的組成部分。",
+      "evidence": "#REDIRECT[[英格兰足球超级联赛]]{{簡繁重定向}}",
+      "gold": "insufficient",
+      "prediction": "refutes",
+      "order": [
+        "supports",
+        "refutes",
+        "insufficient"
+      ],
+      "probs": [
+        0.024008,
+        0.91596,
+        0.060032
+      ],
+      "confidence": 0.91596,
+      "claim_len": 18,
+      "evidence_len": 31
+    }
+  ]
+}

@@ -169,6 +169,16 @@ def compare_semantics(claim, evidence):
     supports = []
     scope_mismatch = []
 
+    # A shared template plus identical numbers is still not support when the
+    # leading entity/subject differs (e.g. A公司 vs B公司).  Keep this narrow:
+    # only a short prefix before the first number is treated as an entity cue.
+    c_prefix = str(claim or "")[:c["numbers"][0]["start"]].strip(" ，,。；;：:") if c["numbers"] else ""
+    e_prefix = str(evidence or "")[:e["numbers"][0]["start"]].strip(" ，,。；;：:") if e["numbers"] else ""
+    if (c_prefix and e_prefix and len(c_prefix) <= 20 and len(e_prefix) <= 20
+            and not (_norm(c_prefix) == _norm(e_prefix)
+                     or _norm(c_prefix) in _norm(e_prefix) or _norm(e_prefix) in _norm(c_prefix))):
+        scope_mismatch.append({"field": "entity_prefix", "claim": c_prefix, "evidence": e_prefix})
+
     # Subject / event scope mismatch is a verification gap, not a refutation.
     if c["subject"] and e["subject"] and not _same_text(c["subject"], e["subject"]):
         scope_mismatch.append({"field": "subject", "claim": c["subject"], "evidence": e["subject"]})

@@ -245,6 +245,11 @@ def classification_metrics_v3(alignment, labels=None):
         if gold is None:
             invalid_gold.append(row)
             continue
+        if allowed and gold not in allowed:
+            # A label outside the declared task label space is invalid gold, not
+            # a valid row that silently inflates accuracy/coverage.
+            invalid_gold.append(row)
+            continue
         if pred is None or status != "matched":
             # Missing/ambiguous predictions are wrong in the full denominator
             # but are not eligible for the "valid only" metric.

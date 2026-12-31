@@ -176,7 +176,7 @@ def _bootstrap():
             "planners": {mode: planner_status(mode, cfg) for mode in ("auto", "rule", "local_llm", "compatible_api")},
             "runs_root": cfg.get("runs_root"),
             "project": cfg.get("project") or "default",
-            "version": "1.0.0b3", "bind": "127.0.0.1",
+            "version": "1.0.0b4", "bind": "127.0.0.1",
             "pages": ["home", "agent", "datasets", "models", "plan", "running", "results",
                       "compare", "errors", "memory", "export", "settings", "plugins", "wizard"],
             "plugins": _plugins_summary(),
