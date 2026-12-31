@@ -66,6 +66,7 @@
 - [ACCEPTANCE.md](ACCEPTANCE.md)：验收摘要
 - [MODEL_CAPABILITY.md](MODEL_CAPABILITY.md)：真实模型能力与边界
 - [KNOWN_ISSUES.md](KNOWN_ISSUES.md)：已知问题与不声称项
+- [PERFORMANCE.md](PERFORMANCE.md)：P14 性能保留与 P15 quick/deep 扫描记录
 - [LICENSE_AUDIT.md](LICENSE_AUDIT.md)：许可与包内扫描
 - [SECURITY_REPORT.md](SECURITY_REPORT.md)：导入/插件/本地服务边界
 - [ROLLBACK.md](ROLLBACK.md)：回滚
