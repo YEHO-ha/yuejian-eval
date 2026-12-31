@@ -7,7 +7,7 @@ STUDIO_HTML = r'''<!doctype html>
 <style>
 :root{--bg:#0d141c;--panel:#141f2b;--panel2:#1a2837;--fg:#e8f0f7;--mut:#8da3b8;--line:#27394a;--acc:#38bdf8;--ok:#34d399;--warn:#fbbf24;--bad:#fb7185;--gold:#facc15;--pred:#fb923c;--surface-page:#0d141c;--surface-card:#141f2b;--surface-raised:#1a2837;--surface-input:#111c27;--surface-hover:#22364a;--text-primary:#e8f0f7;--text-secondary:#b7c7d6;--text-muted:#8da3b8;--border-subtle:#27394a;--border-strong:#3b5066;--accent:#38bdf8;--accent-contrast:#00131f;--accent-text:#7dd3fc;--success:#34d399;--warning:#fbbf24;--danger:#fb7185;--focus-ring:#38bdf8;--shadow:0 8px 24px #0006;--radius-sm:7px;--radius-md:10px;--radius-lg:14px}
 body.light{--bg:#f4f7fb;--panel:#fff;--panel2:#eef3f9;--fg:#14202c;--mut:#5b6b7c;--line:#d7e0ea;--acc:#0369a1;--ok:#047857;--warn:#b45309;--bad:#be123c;--gold:#a16207;--pred:#c2410c;--surface-page:#f4f7fb;--surface-card:#fff;--surface-raised:#fff;--surface-input:#fff;--surface-hover:#eef6ff;--text-primary:#14202c;--text-secondary:#425466;--text-muted:#5b6b7c;--border-subtle:#d7e0ea;--border-strong:#b8c7d8;--accent:#0369a1;--accent-contrast:#ffffff;--accent-text:#075985;--success:#047857;--warning:#b45309;--danger:#be123c;--focus-ring:#0369a1;--shadow:0 8px 24px #0f172a1f;--radius-sm:7px;--radius-md:10px;--radius-lg:14px}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 system-ui,"Segoe UI","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}html,body{max-width:100%}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 system-ui,"Segoe UI","Microsoft YaHei",sans-serif}
 header{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;padding:12px 20px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
 header .brand{font-weight:700;font-size:17px;letter-spacing:.2px}header .sub{color:var(--mut);font-size:12px}
 header .grow{flex:1}button{font:inherit;border:1px solid var(--line);background:var(--panel2);color:var(--fg);border-radius:8px;padding:7px 12px;cursor:pointer}
@@ -31,7 +31,11 @@ mark.hl{padding:0 1px;border-radius:3px}.hl.gold{background:color-mix(in srgb,va
 .scroll{max-height:380px;overflow:auto}.notice{padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--mut)}
 .pagenav{display:flex;gap:4px;flex-wrap:wrap;padding:8px 20px;background:var(--panel);border-bottom:1px solid var(--line)}
 .pagenav button{border:none;background:transparent;color:var(--mut);padding:6px 9px}.pagenav button.active{color:var(--acc);border-bottom:2px solid var(--acc);border-radius:0}
-.page{display:none}.page.active{display:grid}
+.page{display:none;min-width:0;width:100%;max-width:100%}.page.active{display:grid;min-width:0}
+.page>.card,.page>.yj-card,.page>.p14-card,.page>.p14-card{min-width:0;max-width:100%}
+.planner-details{position:relative}.planner-details summary{list-style:none;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px;color:var(--mut)}
+.planner-details summary::-webkit-details-marker{display:none}.planner-body{position:absolute;right:0;top:40px;z-index:30;background:var(--panel);border:1px solid var(--border-strong,var(--line));border-radius:10px;padding:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-width:360px;box-shadow:var(--shadow,0 8px 24px #0006)}
+.planner-body select{max-width:190px;font-size:12px;padding:5px 8px}.planner-body .badge{white-space:nowrap}
 @media(max-width:900px){main{grid-template-columns:1fr}}
 .hero-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
 .mode-card{cursor:pointer;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px;transition:transform .15s,border-color .15s}
@@ -44,9 +48,9 @@ mark.hl{padding:0 1px;border-radius:3px}.hl.gold{background:color-mix(in srgb,va
 <header>
  <div><div class="brand">🐟 YueJian Agent Studio</div><div class="sub">自然语言 → 计划审批 → 真实评测 → 诊断报告 · 全本地 127.0.0.1</div></div>
  <div class="grow"></div>
- <select id="plannerSel" title="规划器模式"><option value="auto">自动（简单规则，复杂 LLM）</option><option value="rule">规则（离线）</option><option value="local_llm">本地 LLM</option><option value="compatible_api">兼容 API（需授权）</option><option value="llm">LLM（兼容旧）</option></select>
+ <details id="plannerDetails" class="planner-details"><summary>规划器设置</summary><div class="planner-body"><select id="plannerSel" title="规划器模式"><option value="auto">自动（简单规则，复杂 LLM）</option><option value="rule">规则（离线）</option><option value="local_llm">本地 LLM</option><option value="compatible_api">兼容 API（需授权）</option><option value="llm">LLM（兼容旧）</option></select>
  <button class="ghost" onclick="testPlanner()">测试规划器</button><span id="plannerTestMsg" class="badge warn">未测试</span>
- <span id="plannerBadge" class="badge">planner</span>
+ <span id="plannerBadge" class="badge">planner</span></div></details>
  <button class="ghost" onclick="toggleTheme()" aria-label="切换深浅色">🌓 主题</button>
 </header>
 <nav class="pagenav" id="pagenav">

@@ -176,7 +176,7 @@ def _bootstrap():
             "planners": {mode: planner_status(mode, cfg) for mode in ("auto", "rule", "local_llm", "compatible_api")},
             "runs_root": cfg.get("runs_root"),
             "project": cfg.get("project") or "default",
-            "version": "1.0.0b4", "bind": "127.0.0.1",
+            "version": "1.0.0b5", "bind": "127.0.0.1",
             "pages": ["home", "agent", "datasets", "models", "plan", "running", "results",
                       "compare", "errors", "memory", "export", "settings", "plugins", "wizard"],
             "plugins": _plugins_summary(),
@@ -562,9 +562,15 @@ def _data_diagnostics(body):
     review_dir = os.path.join(p14_workspace.review_root(cfg), "exports")
     os.makedirs(review_dir, exist_ok=True)
     review_path = os.path.join(review_dir, time.strftime("%Y%m%d-%H%M%S") + "-review.jsonl")
-    from agent.review_store import export
+    from agent.review_store import export, list_reviews
     export(result.get("dataset_id"), review_path, cfg=cfg)
     result["review_queue"]["export_path"] = review_path
+    current = list_reviews(dataset_id=result.get("dataset_id"), cfg=cfg)
+    status_counts = {x: 0 for x in ("open", "confirmed", "needs_fix", "ignored")}
+    for item in current:
+        status_counts[item.get("status") or "open"] = status_counts.get(item.get("status") or "open", 0) + 1
+    result["review_queue"]["status_stats"] = status_counts
+    result["review_queue"]["status"] = "open"
     return result
 
 
@@ -794,7 +800,8 @@ class Handler(BaseHTTPRequestHandler):
                     dataset_id=q.get("dataset_id"), issue_code=q.get("issue_code"),
                     status=q.get("status"), cfg=cfg,
                     page=int(q.get("page") or 0) or None,
-                    page_size=int(q.get("page_size") or 0) or None)
+                    page_size=int(q.get("page_size") or 0) or None,
+                    keyword=q.get("keyword"))
                 if isinstance(rv, dict):
                     payload = {"ok": True}
                     payload.update(rv)

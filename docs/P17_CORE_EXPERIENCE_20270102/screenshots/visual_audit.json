@@ -1,0 +1,98 @@
+{
+  "schema": "yuejian.p17.visual_audit.v1",
+  "screenshots": [
+    {
+      "file": "01_home_dark.png",
+      "width": 1582,
+      "height": 1004,
+      "mean_luminance": 28.94,
+      "white_fraction": 0.0,
+      "black_fraction": 0.0,
+      "non_blank": true
+    },
+    {
+      "file": "02_dataset_import_dark.png",
+      "width": 1582,
+      "height": 1004,
+      "mean_luminance": 32.04,
+      "white_fraction": 0.0,
+      "black_fraction": 0.0,
+      "non_blank": true
+    },
+    {
+      "file": "03_data_governance_dark.png",
+      "width": 1582,
+      "height": 1004,
+      "mean_luminance": 37.52,
+      "white_fraction": 0.0018,
+      "black_fraction": 0.0,
+      "non_blank": true
+    },
+    {
+      "file": "04_prediction_import_dark.png",
+      "width": 1582,
+      "height": 1004,
+      "mean_luminance": 28.4,
+      "white_fraction": 0.0,
+      "black_fraction": 0.0,
+      "non_blank": true
+    },
+    {
+      "file": "05_model_diagnostics_dark.png",
+      "width": 1582,
+      "height": 1004,
+      "mean_luminance": 41.17,
+      "white_fraction": 0.0033,
+      "black_fraction": 0.0,
+      "non_blank": true
+    },
+    {
+      "file": "06_claim_check_dark.png",
+      "width": 1582,
+      "height": 1004,
+      "mean_luminance": 36.3,
+      "white_fraction": 0.0008,
+      "black_fraction": 0.0,
+      "non_blank": true
+    },
+    {
+      "file": "06b_yuejian_pipeline_dark.png",
+      "width": 1582,
+      "height": 1004,
+      "mean_luminance": 37.11,
+      "white_fraction": 0.0024,
+      "black_fraction": 0.0,
+      "non_blank": true
+    },
+    {
+      "file": "06c_yuejian_real_model_dark.png",
+      "width": 1582,
+      "height": 1004,
+      "mean_luminance": 36.76,
+      "white_fraction": 0.0025,
+      "black_fraction": 0.0,
+      "non_blank": true
+    },
+    {
+      "file": "07_data_review_detail_dark.png",
+      "width": 1582,
+      "height": 1004,
+      "mean_luminance": 35.06,
+      "white_fraction": 0.0022,
+      "black_fraction": 0.0,
+      "non_blank": true
+    },
+    {
+      "file": "08_home_light.png",
+      "width": 1582,
+      "height": 1004,
+      "mean_luminance": 244.82,
+      "white_fraction": 0.3552,
+      "black_fraction": 0.0,
+      "non_blank": true
+    }
+  ],
+  "count": 10,
+  "all_non_blank": true,
+  "note": "Pixel/non-blank audit only. Not a substitute for human visual review; this model has no image input."
+}

@@ -1,0 +1,604 @@
+{
+  "schema": "yuejian.p17.layout_audit.v1",
+  "widths": [
+    1280,
+    1440,
+    1600,
+    1920
+  ],
+  "checks": [
+    {
+      "page": "page-home",
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "innerWidth": 1280,
+      "overflow": false,
+      "active": [
+        "home"
+      ],
+      "width": 1280,
+      "theme": "dark",
+      "page_name": "home"
+    },
+    {
+      "page": "page-datasets",
+      "scrollWidth": 1265,
+      "bodyScrollWidth": 1265,
+      "innerWidth": 1280,
+      "overflow": false,
+      "active": [
+        "datasets"
+      ],
+      "width": 1280,
+      "theme": "dark",
+      "page_name": "datasets"
+    },
+    {
+      "page": "page-models",
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "innerWidth": 1280,
+      "overflow": false,
+      "active": [],
+      "width": 1280,
+      "theme": "dark",
+      "page_name": "models"
+    },
+    {
+      "page": "page-results",
+      "scrollWidth": 1265,
+      "bodyScrollWidth": 1265,
+      "innerWidth": 1280,
+      "overflow": false,
+      "active": [
+        "results"
+      ],
+      "width": 1280,
+      "theme": "dark",
+      "page_name": "results"
+    },
+    {
+      "page": "page-compare",
+      "scrollWidth": 1265,
+      "bodyScrollWidth": 1265,
+      "innerWidth": 1280,
+      "overflow": false,
+      "active": [
+        "compare"
+      ],
+      "width": 1280,
+      "theme": "dark",
+      "page_name": "compare"
+    },
+    {
+      "page": "page-errors",
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "innerWidth": 1280,
+      "overflow": false,
+      "active": [],
+      "width": 1280,
+      "theme": "dark",
+      "page_name": "errors"
+    },
+    {
+      "page": "page-home",
+      "scrollWidth": 1440,
+      "bodyScrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "active": [
+        "home"
+      ],
+      "width": 1440,
+      "theme": "dark",
+      "page_name": "home"
+    },
+    {
+      "page": "page-datasets",
+      "scrollWidth": 1425,
+      "bodyScrollWidth": 1425,
+      "innerWidth": 1440,
+      "overflow": false,
+      "active": [
+        "datasets"
+      ],
+      "width": 1440,
+      "theme": "dark",
+      "page_name": "datasets"
+    },
+    {
+      "page": "page-models",
+      "scrollWidth": 1440,
+      "bodyScrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "active": [],
+      "width": 1440,
+      "theme": "dark",
+      "page_name": "models"
+    },
+    {
+      "page": "page-results",
+      "scrollWidth": 1425,
+      "bodyScrollWidth": 1425,
+      "innerWidth": 1440,
+      "overflow": false,
+      "active": [
+        "results"
+      ],
+      "width": 1440,
+      "theme": "dark",
+      "page_name": "results"
+    },
+    {
+      "page": "page-compare",
+      "scrollWidth": 1425,
+      "bodyScrollWidth": 1425,
+      "innerWidth": 1440,
+      "overflow": false,
+      "active": [
+        "compare"
+      ],
+      "width": 1440,
+      "theme": "dark",
+      "page_name": "compare"
+    },
+    {
+      "page": "page-errors",
+      "scrollWidth": 1440,
+      "bodyScrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "active": [],
+      "width": 1440,
+      "theme": "dark",
+      "page_name": "errors"
+    },
+    {
+      "page": "page-home",
+      "scrollWidth": 1600,
+      "bodyScrollWidth": 1600,
+      "innerWidth": 1600,
+      "overflow": false,
+      "active": [
+        "home"
+      ],
+      "width": 1600,
+      "theme": "dark",
+      "page_name": "home"
+    },
+    {
+      "page": "page-datasets",
+      "scrollWidth": 1585,
+      "bodyScrollWidth": 1585,
+      "innerWidth": 1600,
+      "overflow": false,
+      "active": [
+        "datasets"
+      ],
+      "width": 1600,
+      "theme": "dark",
+      "page_name": "datasets"
+    },
+    {
+      "page": "page-models",
+      "scrollWidth": 1600,
+      "bodyScrollWidth": 1600,
+      "innerWidth": 1600,
+      "overflow": false,
+      "active": [],
+      "width": 1600,
+      "theme": "dark",
+      "page_name": "models"
+    },
+    {
+      "page": "page-results",
+      "scrollWidth": 1585,
+      "bodyScrollWidth": 1585,
+      "innerWidth": 1600,
+      "overflow": false,
+      "active": [
+        "results"
+      ],
+      "width": 1600,
+      "theme": "dark",
+      "page_name": "results"
+    },
+    {
+      "page": "page-compare",
+      "scrollWidth": 1585,
+      "bodyScrollWidth": 1585,
+      "innerWidth": 1600,
+      "overflow": false,
+      "active": [
+        "compare"
+      ],
+      "width": 1600,
+      "theme": "dark",
+      "page_name": "compare"
+    },
+    {
+      "page": "page-errors",
+      "scrollWidth": 1600,
+      "bodyScrollWidth": 1600,
+      "innerWidth": 1600,
+      "overflow": false,
+      "active": [],
+      "width": 1600,
+      "theme": "dark",
+      "page_name": "errors"
+    },
+    {
+      "page": "page-home",
+      "scrollWidth": 1920,
+      "bodyScrollWidth": 1920,
+      "innerWidth": 1920,
+      "overflow": false,
+      "active": [
+        "home"
+      ],
+      "width": 1920,
+      "theme": "dark",
+      "page_name": "home"
+    },
+    {
+      "page": "page-datasets",
+      "scrollWidth": 1905,
+      "bodyScrollWidth": 1905,
+      "innerWidth": 1920,
+      "overflow": false,
+      "active": [
+        "datasets"
+      ],
+      "width": 1920,
+      "theme": "dark",
+      "page_name": "datasets"
+    },
+    {
+      "page": "page-models",
+      "scrollWidth": 1920,
+      "bodyScrollWidth": 1920,
+      "innerWidth": 1920,
+      "overflow": false,
+      "active": [],
+      "width": 1920,
+      "theme": "dark",
+      "page_name": "models"
+    },
+    {
+      "page": "page-results",
+      "scrollWidth": 1905,
+      "bodyScrollWidth": 1905,
+      "innerWidth": 1920,
+      "overflow": false,
+      "active": [
+        "results"
+      ],
+      "width": 1920,
+      "theme": "dark",
+      "page_name": "results"
+    },
+    {
+      "page": "page-compare",
+      "scrollWidth": 1905,
+      "bodyScrollWidth": 1905,
+      "innerWidth": 1920,
+      "overflow": false,
+      "active": [
+        "compare"
+      ],
+      "width": 1920,
+      "theme": "dark",
+      "page_name": "compare"
+    },
+    {
+      "page": "page-errors",
+      "scrollWidth": 1920,
+      "bodyScrollWidth": 1920,
+      "innerWidth": 1920,
+      "overflow": false,
+      "active": [],
+      "width": 1920,
+      "theme": "dark",
+      "page_name": "errors"
+    },
+    {
+      "page": "page-home",
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "innerWidth": 1280,
+      "overflow": false,
+      "active": [
+        "home"
+      ],
+      "width": 1280,
+      "theme": "light",
+      "page_name": "home"
+    },
+    {
+      "page": "page-datasets",
+      "scrollWidth": 1265,
+      "bodyScrollWidth": 1265,
+      "innerWidth": 1280,
+      "overflow": false,
+      "active": [
+        "datasets"
+      ],
+      "width": 1280,
+      "theme": "light",
+      "page_name": "datasets"
+    },
+    {
+      "page": "page-models",
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "innerWidth": 1280,
+      "overflow": false,
+      "active": [],
+      "width": 1280,
+      "theme": "light",
+      "page_name": "models"
+    },
+    {
+      "page": "page-results",
+      "scrollWidth": 1265,
+      "bodyScrollWidth": 1265,
+      "innerWidth": 1280,
+      "overflow": false,
+      "active": [
+        "results"
+      ],
+      "width": 1280,
+      "theme": "light",
+      "page_name": "results"
+    },
+    {
+      "page": "page-compare",
+      "scrollWidth": 1265,
+      "bodyScrollWidth": 1265,
+      "innerWidth": 1280,
+      "overflow": false,
+      "active": [
+        "compare"
+      ],
+      "width": 1280,
+      "theme": "light",
+      "page_name": "compare"
+    },
+    {
+      "page": "page-errors",
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "innerWidth": 1280,
+      "overflow": false,
+      "active": [],
+      "width": 1280,
+      "theme": "light",
+      "page_name": "errors"
+    },
+    {
+      "page": "page-home",
+      "scrollWidth": 1440,
+      "bodyScrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "active": [
+        "home"
+      ],
+      "width": 1440,
+      "theme": "light",
+      "page_name": "home"
+    },
+    {
+      "page": "page-datasets",
+      "scrollWidth": 1425,
+      "bodyScrollWidth": 1425,
+      "innerWidth": 1440,
+      "overflow": false,
+      "active": [
+        "datasets"
+      ],
+      "width": 1440,
+      "theme": "light",
+      "page_name": "datasets"
+    },
+    {
+      "page": "page-models",
+      "scrollWidth": 1440,
+      "bodyScrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "active": [],
+      "width": 1440,
+      "theme": "light",
+      "page_name": "models"
+    },
+    {
+      "page": "page-results",
+      "scrollWidth": 1425,
+      "bodyScrollWidth": 1425,
+      "innerWidth": 1440,
+      "overflow": false,
+      "active": [
+        "results"
+      ],
+      "width": 1440,
+      "theme": "light",
+      "page_name": "results"
+    },
+    {
+      "page": "page-compare",
+      "scrollWidth": 1425,
+      "bodyScrollWidth": 1425,
+      "innerWidth": 1440,
+      "overflow": false,
+      "active": [
+        "compare"
+      ],
+      "width": 1440,
+      "theme": "light",
+      "page_name": "compare"
+    },
+    {
+      "page": "page-errors",
+      "scrollWidth": 1440,
+      "bodyScrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "active": [],
+      "width": 1440,
+      "theme": "light",
+      "page_name": "errors"
+    },
+    {
+      "page": "page-home",
+      "scrollWidth": 1600,
+      "bodyScrollWidth": 1600,
+      "innerWidth": 1600,
+      "overflow": false,
+      "active": [
+        "home"
+      ],
+      "width": 1600,
+      "theme": "light",
+      "page_name": "home"
+    },
+    {
+      "page": "page-datasets",
+      "scrollWidth": 1585,
+      "bodyScrollWidth": 1585,
+      "innerWidth": 1600,
+      "overflow": false,
+      "active": [
+        "datasets"
+      ],
+      "width": 1600,
+      "theme": "light",
+      "page_name": "datasets"
+    },
+    {
+      "page": "page-models",
+      "scrollWidth": 1600,
+      "bodyScrollWidth": 1600,
+      "innerWidth": 1600,
+      "overflow": false,
+      "active": [],
+      "width": 1600,
+      "theme": "light",
+      "page_name": "models"
+    },
+    {
+      "page": "page-results",
+      "scrollWidth": 1585,
+      "bodyScrollWidth": 1585,
+      "innerWidth": 1600,
+      "overflow": false,
+      "active": [
+        "results"
+      ],
+      "width": 1600,
+      "theme": "light",
+      "page_name": "results"
+    },
+    {
+      "page": "page-compare",
+      "scrollWidth": 1585,
+      "bodyScrollWidth": 1585,
+      "innerWidth": 1600,
+      "overflow": false,
+      "active": [
+        "compare"
+      ],
+      "width": 1600,
+      "theme": "light",
+      "page_name": "compare"
+    },
+    {
+      "page": "page-errors",
+      "scrollWidth": 1600,
+      "bodyScrollWidth": 1600,
+      "innerWidth": 1600,
+      "overflow": false,
+      "active": [],
+      "width": 1600,
+      "theme": "light",
+      "page_name": "errors"
+    },
+    {
+      "page": "page-home",
+      "scrollWidth": 1920,
+      "bodyScrollWidth": 1920,
+      "innerWidth": 1920,
+      "overflow": false,
+      "active": [
+        "home"
+      ],
+      "width": 1920,
+      "theme": "light",
+      "page_name": "home"
+    },
+    {
+      "page": "page-datasets",
+      "scrollWidth": 1905,
+      "bodyScrollWidth": 1905,
+      "innerWidth": 1920,
+      "overflow": false,
+      "active": [
+        "datasets"
+      ],
+      "width": 1920,
+      "theme": "light",
+      "page_name": "datasets"
+    },
+    {
+      "page": "page-models",
+      "scrollWidth": 1920,
+      "bodyScrollWidth": 1920,
+      "innerWidth": 1920,
+      "overflow": false,
+      "active": [],
+      "width": 1920,
+      "theme": "light",
+      "page_name": "models"
+    },
+    {
+      "page": "page-results",
+      "scrollWidth": 1905,
+      "bodyScrollWidth": 1905,
+      "innerWidth": 1920,
+      "overflow": false,
+      "active": [
+        "results"
+      ],
+      "width": 1920,
+      "theme": "light",
+      "page_name": "results"
+    },
+    {
+      "page": "page-compare",
+      "scrollWidth": 1905,
+      "bodyScrollWidth": 1905,
+      "innerWidth": 1920,
+      "overflow": false,
+      "active": [
+        "compare"
+      ],
+      "width": 1920,
+      "theme": "light",
+      "page_name": "compare"
+    },
+    {
+      "page": "page-errors",
+      "scrollWidth": 1920,
+      "bodyScrollWidth": 1920,
+      "innerWidth": 1920,
+      "overflow": false,
+      "active": [],
+      "width": 1920,
+      "theme": "light",
+      "page_name": "errors"
+    }
+  ],
+  "overflow_count": 0
+}

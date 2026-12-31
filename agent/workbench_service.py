@@ -58,8 +58,17 @@ def _normalize_predictions(path, dataset_path):
         if not pred_row or item.get("prediction_status") != "matched":
             continue
         pred = pred_row.get("prediction", pred_row.get("pred", pred_row.get("label")))
+        probs = pred_row.get("probs", pred_row.get("probabilities"))
+        if pred is None and isinstance(probs, dict) and probs:
+            pred = max(probs.items(), key=lambda kv: float(kv[1] or 0.0))[0]
+        if pred is None and isinstance(probs, (list, tuple)) and probs:
+            order = pred_row.get("order") or pred_row.get("labels") or []
+            idx = max(range(len(probs)), key=lambda i: float(probs[i] or 0.0))
+            pred = order[idx] if idx < len(order) else idx
         if pred is None and pred_row.get("spans"):
             pred = 1
+        if pred is not None and isinstance(pred_row, dict) and pred_row.get("prediction") is None:
+            pred_row["prediction"] = pred
         row = {
             "id": item.get("_original_id"),
             "row_key": item.get("_row_key"),

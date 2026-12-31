@@ -1,0 +1,60 @@
+{
+  "schema": "yuejian.p17.version_hash_ledger.v1",
+  "generated_at": "2027-01-02",
+  "candidate": "1.0.0b5",
+  "wheels": [
+    {
+      "version": "1.0.0b5",
+      "path": "dist_p17/yuejian_eval-1.0.0b5-py3-none-any.whl",
+      "size": 1297128,
+      "sha256": "2c6ecb0a23faafaeb2e3b2b868fe3a5bf95b3165551bf5d0da2c9ec077ac5cf2",
+      "status": "current_private_candidate",
+      "tests": "1442 tests OK (skipped=1)"
+    },
+    {
+      "version": "1.0.0b4",
+      "path": "dist_p16/yuejian_eval-1.0.0b4-py3-none-any.whl",
+      "size": 1291776,
+      "sha256": "9df66771c4fac52167a72ef9e220c4900b5f4b57f737a289a9247f4a257ad87a",
+      "status": "preserved_p16_candidate"
+    },
+    {
+      "version": "1.0.0b3",
+      "path": "dist_p15/yuejian_eval-1.0.0b3-py3-none-any.whl",
+      "size": 1291301,
+      "sha256": "fdcdb174c36ac097b5a8db7e45e7471d7db47c53c4eda3cfba8184317afce887",
+      "status": "preserved_p15_candidate"
+    },
+    {
+      "version": "1.0.0b2",
+      "path": "dist_p14/yuejian_eval-1.0.0b2-py3-none-any.whl",
+      "size": 1265680,
+      "sha256": "b8cc75e7f0742a0f9bbd5ffce850115050244358922e35249e5a061e35d510b4",
+      "status": "preserved_p14_candidate"
+    },
+    {
+      "version": "1.0.0b1",
+      "path": "dist_p13/yuejian_eval-1.0.0b1-py3-none-any.whl",
+      "size": 1233739,
+      "sha256": "8f56e40c32191405f2ebe09ac92e8ca47920b4c9355459b911f9a33ae75ea930",
+      "status": "preserved_p13_candidate"
+    }
+  ],
+  "source": {
+    "p16_baseline_head": "434ca0aa",
+    "p16_tag": "p16-1.0.0b4-final",
+    "p17_source": "working_tree_final_p17"
+  },
+  "evidence": {
+    "chrome_walkthrough": "screenshots/acceptance.json",
+    "chrome_layout_audit": "screenshots/layout_audit.json",
+    "chrome_pixel_audit": "screenshots/visual_audit.json",
+    "windows_walkthrough": "windows_walkthrough/acceptance.json",
+    "real_model": "screenshots/06c_yuejian_real_model_dark.png",
+    "p16_errata": "../P16_CORE_ACCEPTANCE_20270101/ERRATA_20270102.md"
+  },
+  "public_release": "PUBLIC_RELEASE_PENDING_USER_CONFIRMATION",
+  "human_trial": "BLOCKED_NO_REAL_PARTICIPANT",
+  "visual_review": "VISUAL_DEFECTS_FIXED_PENDING_USER_CONFIRMATION",
+  "natural_cantonese_tristate": "UNVERIFIED_NO_HUMAN_GOLD"
+}

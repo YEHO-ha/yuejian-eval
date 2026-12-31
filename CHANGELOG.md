@@ -1,3 +1,12 @@
+## 1.0.0b5 - 2027-01-02 (Beta 5 / P17 core-experience remediation)
+
+- P17-01: fixed all P0 defects found in the nine P16 screenshots (prediction import overflow, YueJian `[object Object]`, claim-basis JSON wall, duplicated data lists, duplicated scan button/truncated selects, oversized planner header, mismatched home/light screenshot, missing review-row detail, and reversed s17/s29 direction wording).
+- P17-02: model diagnostics now expose macro F1, per-class metrics, confusion matrices, error distributions, paired fixed/regressed/net-change cards, sample filters and structured claim/evidence drill-down.
+- P17-03: data governance now has one review-queue table with issue/status/keyword filters, pagination, candidate/confirmed/needs_fix/ignored states, structured original-row detail and full-queue export; scan mode/coverage/near-duplicate/uncovered rows are explicit; source data remains read-only.
+- P17-04: installed Studio real YueJian GUI loop with explicit stage names and `REAL_MODEL`/heuristic/fallback/missing labels; raw scores are marked uncalibrated and raw JSON is confined to advanced details.
+- P17-05: corrected the canonical s17→s29 wording to fixed 57 / regressed 63 / net -6 (equivalently s17-only 63, s29-only 57) in P16 errata and P17 evidence.
+- P17-06: candidate wheel `dist_p17/yuejian_eval-1.0.0b5-py3-none-any.whl`; all earlier wheels preserved; public release remains pending explicit user confirmation and human trial remains blocked without a real participant.
+
 ## 1.0.0b4 - 2027-01-01 (Beta 4 / P16 acceptance fixes)
 
 - P16-FIX-01: data governance now copies `uid/row_id/sample_id` into the canonical `id` field before the lower-level audit, so datasets without a literal `id` no longer report every row as `missing_id`.

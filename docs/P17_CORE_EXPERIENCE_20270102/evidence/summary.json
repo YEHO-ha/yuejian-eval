@@ -1,0 +1,45 @@
+{
+  "schema": "yuejian.p17.summary.v1",
+  "version": "1.0.0b5",
+  "tests": "1442 tests OK (skipped=1)",
+  "wheel": {
+    "path": "dist_p17/yuejian_eval-1.0.0b5-py3-none-any.whl",
+    "bytes": 1297128,
+    "sha256": "2c6ecb0a23faafaeb2e3b2b868fe3a5bf95b3165551bf5d0da2c9ec077ac5cf2"
+  },
+  "real_model_gui": {
+    "model_alias": "g25s4500_s17",
+    "model_dir": "/data/audio/yehaochuan/v84work/g25s4500_s17",
+    "actual_method": "REAL_NLI_MODEL",
+    "model_status": "REAL_MODEL",
+    "score_type": "RAW_MODEL_SCORE_UNCALIBRATED",
+    "scores": {"supports": 0.2997, "refutes": 0.0346, "insufficient": 0.6658},
+    "evidence": "screenshots/acceptance.json#real_model_gui"
+  },
+  "model_diagnostics": {
+    "s17": {"accuracy": 0.844286, "macro_f1": 0.817211},
+    "s29": {"accuracy": 0.842143, "macro_f1": 0.815505},
+    "direction": "s17->s29",
+    "fixed": 57,
+    "regressed": 63,
+    "net_change": -6,
+    "mcnemar_p": 0.6482600518
+  },
+  "data_governance": {
+    "total_rows": 2800,
+    "issue_total": 2322,
+    "near_duplicate": 186,
+    "conflict_signal": 2136,
+    "quick_coverage": 0.8561,
+    "uncovered_rows": 403,
+    "review_detail": true
+  },
+  "layout_audit": {"checks": 48, "overflow_count": 0},
+  "visual_audit": {"screenshots": 10, "all_non_blank": true, "light_mean_luminance": 244.82},
+  "boundaries": {
+    "visual_review": "VISUAL_DEFECTS_FIXED_PENDING_USER_CONFIRMATION",
+    "human_trial": "BLOCKED_NO_REAL_PARTICIPANT",
+    "public_release": "PUBLIC_RELEASE_PENDING_USER_CONFIRMATION",
+    "natural_cantonese_tristate": "UNVERIFIED_NO_HUMAN_GOLD"
+  }
+}

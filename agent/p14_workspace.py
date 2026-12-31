@@ -208,7 +208,7 @@ def register_model(alias, path, task="text_classification", family="local_hf", c
     path = os.path.abspath(os.path.expanduser(str(path or "")))
     if not os.path.exists(path):
         raise AgentError("MODEL_NOT_FOUND: %s" % path)
-    meta = {"path": path, "task": task, "family": family, "note": str(note or ""),
+    meta = {"alias": alias, "path": path, "task": task, "family": family, "note": str(note or ""),
             "created_at": time.strftime("%Y-%m-%dT%H:%M:%S")}
     if os.path.isdir(path):
         config_path = os.path.join(path, "config.json")

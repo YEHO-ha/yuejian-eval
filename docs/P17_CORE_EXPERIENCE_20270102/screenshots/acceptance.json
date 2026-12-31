@@ -1,0 +1,707 @@
+{
+  "schema": "yuejian.p17_walkthrough.v1",
+  "base_url": "http://127.0.0.1:8879",
+  "screenshots": [
+    "docs\\P17_CORE_EXPERIENCE_20270102\\screenshots\\01_home_dark.png",
+    "docs\\P17_CORE_EXPERIENCE_20270102\\screenshots\\02_dataset_import_dark.png",
+    "docs\\P17_CORE_EXPERIENCE_20270102\\screenshots\\03_data_governance_dark.png",
+    "docs\\P17_CORE_EXPERIENCE_20270102\\screenshots\\04_prediction_import_dark.png",
+    "docs\\P17_CORE_EXPERIENCE_20270102\\screenshots\\05_model_diagnostics_dark.png",
+    "docs\\P17_CORE_EXPERIENCE_20270102\\screenshots\\06_claim_check_dark.png",
+    "docs\\P17_CORE_EXPERIENCE_20270102\\screenshots\\06b_yuejian_pipeline_dark.png",
+    "docs\\P17_CORE_EXPERIENCE_20270102\\screenshots\\06c_yuejian_real_model_dark.png",
+    "docs\\P17_CORE_EXPERIENCE_20270102\\screenshots\\07_data_review_detail_dark.png",
+    "docs\\P17_CORE_EXPERIENCE_20270102\\screenshots\\08_home_light.png"
+  ],
+  "steps": [
+    {
+      "step": "home",
+      "nav": "首页 / 模型诊断 / 数据治理 / 可靠性评测"
+    },
+    {
+      "step": "dataset_import",
+      "status": "已导入 real_dev2 · 2800 行 · SHA 36bbdd37a7"
+    },
+    {
+      "step": "data_governance",
+      "result": "2800\n总行数\n2322\n问题总数（完整统计）\nquick\n扫描模式\n85.61%\n实际扫描覆盖\n186\n近重复候选\n403\n未覆盖行\n问题分布：NEAR_DUPLICATE 186 · CONFLICT_SIGNAL 2136\n候选 2322 · 已确认 0 · 待修复 0 · 已忽略 0\n未覆盖原因：ineligible_short_rows · 抽样 2397 / 可评 2397 · 跳过短行 403\n说明\n问题明细统一在下方复核队列中分页展示；这里只显示概览，避免重复列表。源文件只读，不修改原始数据。\n扫描元数据 / 原始 JSON",
+      "review_result": "共 2322 项 · 第 1 页 · 每页 20 项\n问题\t严重度\t行数\t行号 / 原始 ID\t状态\t建议\t操作\nNEAR_DUPLICATE\tmedium\t2\t4, 1423\nCFEVER::27968, CFEVER::27963\n\t候选\t人工查看近似文本，确认是否重复或同源\t查看原文确认需修复忽略\nNEAR_DUPLICATE\tmedium\t2\t8, 675\nCFEVER::19980|ins, CFEVER::19979|ins\n\t候选\t人工查看近似文本，确认是否重复或同源\t查看原文确认需修复忽略\nNEAR_DUPLICATE\tmedium\t2\t25, 2032\nCFEVER::11914, CFEVER::11909\n\t候选\t人工查看近似文本，确认是否重复或同源\t查看原文确认需修复忽略\nNEAR_DUPLICATE\tmedium\t4\t31, 899, 1802, 1921\nCFEVER::19620, CFEVER::19619, CFEVER::19618, CFEVER::19624\n\t候选\t人工查看近似文本，确认是否重复或同源\t查看原文确认需修复忽略\nNEAR_DUPL"
+    },
+    {
+      "step": "prediction_imports",
+      "status": "完成：2800 / 2800 行可评分 · acc 84.21% · macro F1 0.8155 · 覆盖 100.00% · 运行记录 /tmp/p17_remote_ws/runs/import-20270101-043241-522ec1\n查看原始指标 JSON"
+    },
+    {
+      "step": "model_diagnostics",
+      "result": "real_s17\n84.43% acc · 0.8172 macro F1\ncoverage 100.00% · n=2800 · 错误 436\nimport-20270101-043240-3bb5ad\nreal_s29\n84.21% acc · 0.8155 macro F1\ncoverage 100.00% · n=2800 · 错误 442\nimport-20270101-043241-522ec1\n比较协议：COMPARABLE\nreal_s17 → real_s29\nn=2800 · Δ -0.21pp · 修复 57 · 退化 63 · 净变化 -6\n修复=B正确且A错；退化=A正确且B错。McNemar p=0.64826\nreal_s17 · 混淆矩阵\ngold \\ pred\tinsufficient\trefutes\tsupports\ninsufficient\nn=1400\n\t1346\n96%\n\t37\n3%\n\t17\n1%\n\nrefutes\nn=600\n\t60\n10%\n\t483\n81%\n\t57\n10%\n\nsupports\nn=800\n\t148\n19%\n\t117\n15%\n\t535\n67%\n行=gold，列=pred；百分比为该 gold 行内的占比。最大值 1346 仅用于热度显示，不改变原始计数。\nreal_s17 · 逐类指标\n类别\tprecision\trecall\tF1\tsupport\ninsufficient\t0.8662\t0.9614\t0.9113\t1400\nrefutes\t0.7582\t0.8050\t0.7809\t600\nsupports\t0.8785\t0.6687\t0.7594\t800\nreal_s29 · 混淆矩阵\ngold \\ pred\tinsufficient\trefutes\tsupports\ninsufficient\nn=1400\n\t1344\n96%\n\t40\n3%\n\t16\n1%\n\nrefutes\nn=600\n\t65\n11%\n\t478\n80%\n\t57\n10%\n\nsupports\nn=800\n\t154\n19%\n\t110\n14%\n\t536\n67%\n行=gold，列=pred；百分比为该 gold 行内的占比。最大值 1344 仅用于热度显示，不改变原始计数。\nreal_s29 · 逐类指标\n类别\tprecision\trecall\tF1\t",
+      "has_matrix": true,
+      "has_error_chart": true
+    },
+    {
+      "step": "claim_check",
+      "result": "总体：insufficient · claim_extract+qualifier+semantic_compare\nclaims=1 · supports 0 refutes 0 insufficient 1\nclaim：某公司2023年营业收入同比增长6.8%。\n判定：insufficient · RULE_HEURISTIC · HEURISTIC_UNCALIBRATED\n限定：quantity：2；time：1\n依据：\nfield：statistical_scope；claim：text：同比；start：12；end：14；evidence：text：增速；start：23；end：25\n疑点：2023年 number_not_in_evidence 同比 explicit_statistical_scope_conflict 6.8% number_not_in_evidence\n证据：e0\n本条核验依据原始 JSON\n完整原始 JSON",
+      "has_json_wall": false
+    },
+    {
+      "step": "yuejian_pipeline",
+      "result": "insufficient\n三态判定\nRULE_HEURISTIC\n实际方法\nNOT_PROVIDED\n模型状态\nHEURISTIC_UNCALIBRATED\n分数类型\n当前为规则回退\n没有真实模型可用；规则分不是校准置信。\n声明原文\n某公司2023年营业收入同比增长6.8%。\n证据原文\n公司发布年度报告，营业收入保持增长，未披露具体增速。\n核验依据\nsupports：field：metric；claim：text：收入；start：10；end：12；evidence：text：收入；start：11；end：13；conflicts：field：statistical_scope；claim：text：同比；start：12；end：14；evidence：text：增速；start：23；end：25；scope_mismatch：field：time；claim：type：time；text：2023年；start：3；end：8；normalized：2023年；evidence：—；reason_codes：EVIDENCE_SCOPE_MISMATCH；NUMBER_NOT_IN_EVIDENCE\n语义对照：insufficient 冲突：statistical_scope\n字符级疑点：2023年 同比 6.8%\n逐阶段实际方法\n阶段\t状态\t实际方法\t模型状态\n声明抽取\tCOMPUTED\tRULE_HEURISTIC\t—\n限定分析\tCOMPUTED\tRULE_HEURISTIC\t—\n证据选择\tCOMPUTED\tHEURISTIC_STRESS\t—\n三态核验\tCOMPUTED\tRULE_HEURISTIC\tNOT_PROVIDED\n字符疑点定位\tCOMPUTED\tRULE_HEURISTIC\t—\n高级详情（原始 JSON）",
+      "has_object_object": false
+    },
+    {
+      "step": "real_model_gui",
+      "result": "insufficient\n三态判定\nREAL_NLI_MODEL\n实际方法\nREAL_MODEL\n模型状态\nRAW_MODEL_SCORE_UNCALIBRATED\n分数类型\n真实模型输出（raw，未校准）\nsupports：0.2997\nrefutes：0.0346\ninsufficient：0.6658\n声明原文\n某公司2023年营业收入同比增长6.8%。\n证据原文\n公司发布年度报告，营业收入同比增长6.8%。\n核验依据\nsupports：field：metric；claim：text：收入；start：10；end：12；evidence：text：收入；start：11；end：13；field：statistical_scope；claim：text：同比；start：12；end：14；evidence：text：同比；start：13；end：15；field：quantity；claim：6.8%；evidence：6.8%；conflicts：—；scope_mismatch：field：entity_prefix；claim：某公司；evidence：公司发布年度报告，营业收入同比增长；field：time；claim：type：time；text：2023年；start：3；end：8；normalized：2023年；evidence：—；reason_codes：EVIDENCE_SCOPE_MISMATCH；NUMBER_NOT_IN_EVIDENCE\n语义对照：insufficient 冲突：无\n字符级疑点：2023年\n逐阶段实际方法\n阶段\t状态\t实际方法\t模型状态\n声明抽取\tCOMPUTED\tRULE_HEURISTIC\t—\n限定分析\tCOMPUTED\tRULE_HEURISTIC\t—\n证据选择\tCOMPUTED\tHEURISTIC_STRESS\t—\n三态核验\tCOMPUTED\tREAL_NLI_MODEL\tREAL_MODEL\n字符疑点定位\tCOMPUTED\tRULE_HEURISTIC\t—\n高级详情（原始 JSON）",
+      "real": true
+    },
+    {
+      "step": "data_review_detail",
+      "has_detail": true
+    }
+  ],
+  "layout_audit": [
+    {
+      "page": "page-home",
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "innerWidth": 1280,
+      "overflow": false,
+      "active": [
+        "home"
+      ],
+      "width": 1280,
+      "theme": "dark",
+      "page_name": "home"
+    },
+    {
+      "page": "page-datasets",
+      "scrollWidth": 1265,
+      "bodyScrollWidth": 1265,
+      "innerWidth": 1280,
+      "overflow": false,
+      "active": [
+        "datasets"
+      ],
+      "width": 1280,
+      "theme": "dark",
+      "page_name": "datasets"
+    },
+    {
+      "page": "page-models",
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "innerWidth": 1280,
+      "overflow": false,
+      "active": [],
+      "width": 1280,
+      "theme": "dark",
+      "page_name": "models"
+    },
+    {
+      "page": "page-results",
+      "scrollWidth": 1265,
+      "bodyScrollWidth": 1265,
+      "innerWidth": 1280,
+      "overflow": false,
+      "active": [
+        "results"
+      ],
+      "width": 1280,
+      "theme": "dark",
+      "page_name": "results"
+    },
+    {
+      "page": "page-compare",
+      "scrollWidth": 1265,
+      "bodyScrollWidth": 1265,
+      "innerWidth": 1280,
+      "overflow": false,
+      "active": [
+        "compare"
+      ],
+      "width": 1280,
+      "theme": "dark",
+      "page_name": "compare"
+    },
+    {
+      "page": "page-errors",
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "innerWidth": 1280,
+      "overflow": false,
+      "active": [],
+      "width": 1280,
+      "theme": "dark",
+      "page_name": "errors"
+    },
+    {
+      "page": "page-home",
+      "scrollWidth": 1440,
+      "bodyScrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "active": [
+        "home"
+      ],
+      "width": 1440,
+      "theme": "dark",
+      "page_name": "home"
+    },
+    {
+      "page": "page-datasets",
+      "scrollWidth": 1425,
+      "bodyScrollWidth": 1425,
+      "innerWidth": 1440,
+      "overflow": false,
+      "active": [
+        "datasets"
+      ],
+      "width": 1440,
+      "theme": "dark",
+      "page_name": "datasets"
+    },
+    {
+      "page": "page-models",
+      "scrollWidth": 1440,
+      "bodyScrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "active": [],
+      "width": 1440,
+      "theme": "dark",
+      "page_name": "models"
+    },
+    {
+      "page": "page-results",
+      "scrollWidth": 1425,
+      "bodyScrollWidth": 1425,
+      "innerWidth": 1440,
+      "overflow": false,
+      "active": [
+        "results"
+      ],
+      "width": 1440,
+      "theme": "dark",
+      "page_name": "results"
+    },
+    {
+      "page": "page-compare",
+      "scrollWidth": 1425,
+      "bodyScrollWidth": 1425,
+      "innerWidth": 1440,
+      "overflow": false,
+      "active": [
+        "compare"
+      ],
+      "width": 1440,
+      "theme": "dark",
+      "page_name": "compare"
+    },
+    {
+      "page": "page-errors",
+      "scrollWidth": 1440,
+      "bodyScrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "active": [],
+      "width": 1440,
+      "theme": "dark",
+      "page_name": "errors"
+    },
+    {
+      "page": "page-home",
+      "scrollWidth": 1600,
+      "bodyScrollWidth": 1600,
+      "innerWidth": 1600,
+      "overflow": false,
+      "active": [
+        "home"
+      ],
+      "width": 1600,
+      "theme": "dark",
+      "page_name": "home"
+    },
+    {
+      "page": "page-datasets",
+      "scrollWidth": 1585,
+      "bodyScrollWidth": 1585,
+      "innerWidth": 1600,
+      "overflow": false,
+      "active": [
+        "datasets"
+      ],
+      "width": 1600,
+      "theme": "dark",
+      "page_name": "datasets"
+    },
+    {
+      "page": "page-models",
+      "scrollWidth": 1600,
+      "bodyScrollWidth": 1600,
+      "innerWidth": 1600,
+      "overflow": false,
+      "active": [],
+      "width": 1600,
+      "theme": "dark",
+      "page_name": "models"
+    },
+    {
+      "page": "page-results",
+      "scrollWidth": 1585,
+      "bodyScrollWidth": 1585,
+      "innerWidth": 1600,
+      "overflow": false,
+      "active": [
+        "results"
+      ],
+      "width": 1600,
+      "theme": "dark",
+      "page_name": "results"
+    },
+    {
+      "page": "page-compare",
+      "scrollWidth": 1585,
+      "bodyScrollWidth": 1585,
+      "innerWidth": 1600,
+      "overflow": false,
+      "active": [
+        "compare"
+      ],
+      "width": 1600,
+      "theme": "dark",
+      "page_name": "compare"
+    },
+    {
+      "page": "page-errors",
+      "scrollWidth": 1600,
+      "bodyScrollWidth": 1600,
+      "innerWidth": 1600,
+      "overflow": false,
+      "active": [],
+      "width": 1600,
+      "theme": "dark",
+      "page_name": "errors"
+    },
+    {
+      "page": "page-home",
+      "scrollWidth": 1920,
+      "bodyScrollWidth": 1920,
+      "innerWidth": 1920,
+      "overflow": false,
+      "active": [
+        "home"
+      ],
+      "width": 1920,
+      "theme": "dark",
+      "page_name": "home"
+    },
+    {
+      "page": "page-datasets",
+      "scrollWidth": 1905,
+      "bodyScrollWidth": 1905,
+      "innerWidth": 1920,
+      "overflow": false,
+      "active": [
+        "datasets"
+      ],
+      "width": 1920,
+      "theme": "dark",
+      "page_name": "datasets"
+    },
+    {
+      "page": "page-models",
+      "scrollWidth": 1920,
+      "bodyScrollWidth": 1920,
+      "innerWidth": 1920,
+      "overflow": false,
+      "active": [],
+      "width": 1920,
+      "theme": "dark",
+      "page_name": "models"
+    },
+    {
+      "page": "page-results",
+      "scrollWidth": 1905,
+      "bodyScrollWidth": 1905,
+      "innerWidth": 1920,
+      "overflow": false,
+      "active": [
+        "results"
+      ],
+      "width": 1920,
+      "theme": "dark",
+      "page_name": "results"
+    },
+    {
+      "page": "page-compare",
+      "scrollWidth": 1905,
+      "bodyScrollWidth": 1905,
+      "innerWidth": 1920,
+      "overflow": false,
+      "active": [
+        "compare"
+      ],
+      "width": 1920,
+      "theme": "dark",
+      "page_name": "compare"
+    },
+    {
+      "page": "page-errors",
+      "scrollWidth": 1920,
+      "bodyScrollWidth": 1920,
+      "innerWidth": 1920,
+      "overflow": false,
+      "active": [],
+      "width": 1920,
+      "theme": "dark",
+      "page_name": "errors"
+    },
+    {
+      "page": "page-home",
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "innerWidth": 1280,
+      "overflow": false,
+      "active": [
+        "home"
+      ],
+      "width": 1280,
+      "theme": "light",
+      "page_name": "home"
+    },
+    {
+      "page": "page-datasets",
+      "scrollWidth": 1265,
+      "bodyScrollWidth": 1265,
+      "innerWidth": 1280,
+      "overflow": false,
+      "active": [
+        "datasets"
+      ],
+      "width": 1280,
+      "theme": "light",
+      "page_name": "datasets"
+    },
+    {
+      "page": "page-models",
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "innerWidth": 1280,
+      "overflow": false,
+      "active": [],
+      "width": 1280,
+      "theme": "light",
+      "page_name": "models"
+    },
+    {
+      "page": "page-results",
+      "scrollWidth": 1265,
+      "bodyScrollWidth": 1265,
+      "innerWidth": 1280,
+      "overflow": false,
+      "active": [
+        "results"
+      ],
+      "width": 1280,
+      "theme": "light",
+      "page_name": "results"
+    },
+    {
+      "page": "page-compare",
+      "scrollWidth": 1265,
+      "bodyScrollWidth": 1265,
+      "innerWidth": 1280,
+      "overflow": false,
+      "active": [
+        "compare"
+      ],
+      "width": 1280,
+      "theme": "light",
+      "page_name": "compare"
+    },
+    {
+      "page": "page-errors",
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "innerWidth": 1280,
+      "overflow": false,
+      "active": [],
+      "width": 1280,
+      "theme": "light",
+      "page_name": "errors"
+    },
+    {
+      "page": "page-home",
+      "scrollWidth": 1440,
+      "bodyScrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "active": [
+        "home"
+      ],
+      "width": 1440,
+      "theme": "light",
+      "page_name": "home"
+    },
+    {
+      "page": "page-datasets",
+      "scrollWidth": 1425,
+      "bodyScrollWidth": 1425,
+      "innerWidth": 1440,
+      "overflow": false,
+      "active": [
+        "datasets"
+      ],
+      "width": 1440,
+      "theme": "light",
+      "page_name": "datasets"
+    },
+    {
+      "page": "page-models",
+      "scrollWidth": 1440,
+      "bodyScrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "active": [],
+      "width": 1440,
+      "theme": "light",
+      "page_name": "models"
+    },
+    {
+      "page": "page-results",
+      "scrollWidth": 1425,
+      "bodyScrollWidth": 1425,
+      "innerWidth": 1440,
+      "overflow": false,
+      "active": [
+        "results"
+      ],
+      "width": 1440,
+      "theme": "light",
+      "page_name": "results"
+    },
+    {
+      "page": "page-compare",
+      "scrollWidth": 1425,
+      "bodyScrollWidth": 1425,
+      "innerWidth": 1440,
+      "overflow": false,
+      "active": [
+        "compare"
+      ],
+      "width": 1440,
+      "theme": "light",
+      "page_name": "compare"
+    },
+    {
+      "page": "page-errors",
+      "scrollWidth": 1440,
+      "bodyScrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "active": [],
+      "width": 1440,
+      "theme": "light",
+      "page_name": "errors"
+    },
+    {
+      "page": "page-home",
+      "scrollWidth": 1600,
+      "bodyScrollWidth": 1600,
+      "innerWidth": 1600,
+      "overflow": false,
+      "active": [
+        "home"
+      ],
+      "width": 1600,
+      "theme": "light",
+      "page_name": "home"
+    },
+    {
+      "page": "page-datasets",
+      "scrollWidth": 1585,
+      "bodyScrollWidth": 1585,
+      "innerWidth": 1600,
+      "overflow": false,
+      "active": [
+        "datasets"
+      ],
+      "width": 1600,
+      "theme": "light",
+      "page_name": "datasets"
+    },
+    {
+      "page": "page-models",
+      "scrollWidth": 1600,
+      "bodyScrollWidth": 1600,
+      "innerWidth": 1600,
+      "overflow": false,
+      "active": [],
+      "width": 1600,
+      "theme": "light",
+      "page_name": "models"
+    },
+    {
+      "page": "page-results",
+      "scrollWidth": 1585,
+      "bodyScrollWidth": 1585,
+      "innerWidth": 1600,
+      "overflow": false,
+      "active": [
+        "results"
+      ],
+      "width": 1600,
+      "theme": "light",
+      "page_name": "results"
+    },
+    {
+      "page": "page-compare",
+      "scrollWidth": 1585,
+      "bodyScrollWidth": 1585,
+      "innerWidth": 1600,
+      "overflow": false,
+      "active": [
+        "compare"
+      ],
+      "width": 1600,
+      "theme": "light",
+      "page_name": "compare"
+    },
+    {
+      "page": "page-errors",
+      "scrollWidth": 1600,
+      "bodyScrollWidth": 1600,
+      "innerWidth": 1600,
+      "overflow": false,
+      "active": [],
+      "width": 1600,
+      "theme": "light",
+      "page_name": "errors"
+    },
+    {
+      "page": "page-home",
+      "scrollWidth": 1920,
+      "bodyScrollWidth": 1920,
+      "innerWidth": 1920,
+      "overflow": false,
+      "active": [
+        "home"
+      ],
+      "width": 1920,
+      "theme": "light",
+      "page_name": "home"
+    },
+    {
+      "page": "page-datasets",
+      "scrollWidth": 1905,
+      "bodyScrollWidth": 1905,
+      "innerWidth": 1920,
+      "overflow": false,
+      "active": [
+        "datasets"
+      ],
+      "width": 1920,
+      "theme": "light",
+      "page_name": "datasets"
+    },
+    {
+      "page": "page-models",
+      "scrollWidth": 1920,
+      "bodyScrollWidth": 1920,
+      "innerWidth": 1920,
+      "overflow": false,
+      "active": [],
+      "width": 1920,
+      "theme": "light",
+      "page_name": "models"
+    },
+    {
+      "page": "page-results",
+      "scrollWidth": 1905,
+      "bodyScrollWidth": 1905,
+      "innerWidth": 1920,
+      "overflow": false,
+      "active": [
+        "results"
+      ],
+      "width": 1920,
+      "theme": "light",
+      "page_name": "results"
+    },
+    {
+      "page": "page-compare",
+      "scrollWidth": 1905,
+      "bodyScrollWidth": 1905,
+      "innerWidth": 1920,
+      "overflow": false,
+      "active": [
+        "compare"
+      ],
+      "width": 1920,
+      "theme": "light",
+      "page_name": "compare"
+    },
+    {
+      "page": "page-errors",
+      "scrollWidth": 1920,
+      "bodyScrollWidth": 1920,
+      "innerWidth": 1920,
+      "overflow": false,
+      "active": [],
+      "width": 1920,
+      "theme": "light",
+      "page_name": "errors"
+    }
+  ],
+  "status": "COMPLETED",
+  "screenshot_map": [
+    {
+      "file": "01_home_dark.png",
+      "page": "home",
+      "theme": "dark"
+    },
+    {
+      "file": "02_dataset_import_dark.png",
+      "page": "datasets",
+      "theme": "dark"
+    },
+    {
+      "file": "03_data_governance_dark.png",
+      "page": "datasets",
+      "theme": "dark"
+    },
+    {
+      "file": "04_prediction_import_dark.png",
+      "page": "models",
+      "theme": "dark"
+    },
+    {
+      "file": "05_model_diagnostics_dark.png",
+      "page": "results",
+      "theme": "dark"
+    },
+    {
+      "file": "06_claim_check_dark.png",
+      "page": "compare",
+      "theme": "dark"
+    },
+    {
+      "file": "06b_yuejian_pipeline_dark.png",
+      "page": "compare",
+      "theme": "dark"
+    },
+    {
+      "file": "06c_yuejian_real_model_dark.png",
+      "page": "compare",
+      "theme": "dark"
+    },
+    {
+      "file": "07_data_review_detail_dark.png",
+      "page": "datasets",
+      "theme": "dark"
+    },
+    {
+      "file": "08_home_light.png",
+      "page": "home",
+      "theme": "light"
+    }
+  ]
+}

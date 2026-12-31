@@ -201,8 +201,9 @@ def _overall(rows):
     total = len(rows)
     correct = sum(1 for r in scored if r["correct"])
     per_class = {}
-    labels = sorted({str(r["gold"]) for r in scored})
-    for label in labels:
+    gold_labels = sorted({str(r["gold"]) for r in scored})
+    all_labels = sorted({str(r["gold"]) for r in scored} | {str(r["prediction"]) for r in scored})
+    for label in gold_labels:
         tp = sum(1 for r in scored if str(r["gold"]) == label and str(r["prediction"]) == label)
         fp = sum(1 for r in scored if str(r["gold"]) != label and str(r["prediction"]) == label)
         fn = sum(1 for r in scored if str(r["gold"]) == label and str(r["prediction"]) != label)
@@ -211,14 +212,32 @@ def _overall(rows):
         f1 = 2 * p * rec / (p + rec) if p + rec else 0.0
         per_class[label] = {"precision": round(p, 6), "recall": round(rec, 6),
                             "f1": round(f1, 6), "support": sum(1 for r in scored if str(r["gold"]) == label)}
+    macro_f1 = round(sum(per_class[x]["f1"] for x in gold_labels) / len(gold_labels), 6) if gold_labels else None
+    confusion_rows = []
+    matrix = []
+    for gold_label in all_labels:
+        counts = {}
+        row_counts = []
+        for pred_label in all_labels:
+            n = sum(1 for r in scored if str(r["gold"]) == gold_label and str(r["prediction"]) == pred_label)
+            counts[pred_label] = n
+            row_counts.append(n)
+        confusion_rows.append({"gold": gold_label, "support": sum(1 for r in scored if str(r["gold"]) == gold_label),
+                               "counts": counts})
+        matrix.append(row_counts)
+    errors = Counter((str(r["gold"]), str(r["prediction"])) for r in scored if not r["correct"])
+    error_breakdown = [{"gold": gold_label, "prediction": pred_label, "count": count}
+                       for (gold_label, pred_label), count in errors.most_common()]
     return {"total": total, "dataset_total_rows": total, "valid_scored_rows": len(scored),
             "scored": len(scored), "coverage": round(len(scored) / total, 6) if total else 0.0,
             "accuracy": round(correct / len(scored), 6) if scored else None,
             "accuracy_valid": round(correct / len(scored), 6) if scored else None,
             "accuracy_full_as_wrong": round(correct / total, 6) if total else None,
+            "macro_f1": macro_f1, "per_class": per_class, "label_set": all_labels,
+            "confusion_matrix": {"labels": all_labels, "matrix": matrix, "rows": confusion_rows},
+            "error_breakdown": error_breakdown,
             "missing_predictions": sum(1 for r in rows if r["prediction"] is None),
             "invalid_gold": sum(1 for r in rows if r["gold"] is None),
-            "per_class": per_class,
             "n_errors": len(scored) - correct}
 
 
@@ -265,6 +284,7 @@ def _paired(rows_a, rows_b, model_a="A", model_b="B"):
         return {"model_a": model_a, "model_b": model_b, "n": 0, "status": "BLOCKED_DUPLICATE_IDS",
                 "acc_a": None, "acc_b": None, "delta_pp": None, "only_a_correct": 0,
                 "only_b_correct": 0, "net_repair": 0, "net_degrade": 0,
+                "fixed": 0, "regressed": 0, "net_change": 0,
                 "mcnemar": {"p": None, "status": "BLOCKED_DUPLICATE_IDS"}}
     a = {r["row_key"]: r for r in rows_a}
     b = {r["row_key"]: r for r in rows_b}
@@ -276,14 +296,15 @@ def _paired(rows_a, rows_b, model_a="A", model_b="B"):
     test = mcnemar(ca, cb)
     acc_a = sum(ca) / len(ca) if ca else None
     acc_b = sum(cb) / len(cb) if cb else None
+    fixed = sum(1 for x, y in zip(ca, cb) if y and not x)
+    regressed = sum(1 for x, y in zip(ca, cb) if x and not y)
     return {"model_a": model_a, "model_b": model_b, "n": len(keys),
             "acc_a": round(acc_a, 6) if acc_a is not None else None,
             "acc_b": round(acc_b, 6) if acc_b is not None else None,
             "delta_pp": round((acc_b - acc_a) * 100, 2) if acc_a is not None and acc_b is not None else None,
-            "only_a_correct": sum(1 for x, y in zip(ca, cb) if x and not y),
-            "only_b_correct": sum(1 for x, y in zip(ca, cb) if y and not x),
-            "net_repair": sum(1 for x, y in zip(ca, cb) if y and not x),
-            "net_degrade": sum(1 for x, y in zip(ca, cb) if x and not y),
+            "only_a_correct": regressed, "only_b_correct": fixed,
+            "net_repair": fixed, "net_degrade": regressed,
+            "fixed": fixed, "regressed": regressed, "net_change": fixed - regressed,
             "missing_a": len(set(b) - set(a)), "missing_b": len(set(a) - set(b)),
             "mcnemar": test}
 
@@ -395,7 +416,8 @@ def diagnose_runs(run_dirs, high_conf_threshold=0.9, weak_min_support=3,
         paired = pairwise[0]
         if comparability["status"] == "NOT_COMPARABLE":
             paired = dict(paired, status="NOT_COMPARABLE", n=0, only_a_correct=0, only_b_correct=0,
-                          net_repair=0, net_degrade=0, acc_a=None, acc_b=None, delta_pp=None,
+                          net_repair=0, net_degrade=0, fixed=0, regressed=0, net_change=0,
+                          acc_a=None, acc_b=None, delta_pp=None,
                           mcnemar={"p": None, "status": "NOT_COMPARABLE"})
     weak = _weak_slices(runs[0]["rows"], min_support=weak_min_support, slice_fields=slice_fields)
     samples = [sample_index[i] for i in all_ids]
@@ -404,7 +426,7 @@ def diagnose_runs(run_dirs, high_conf_threshold=0.9, weak_min_support=3,
     recs = _recommendations(high_conf, weak, paired)
     return {
         "schema": "yuejian.model_diagnostics.v1",
-        "diagnostics_version": "3.0",
+        "diagnostics_version": "4.0",
         "status": "COMPLETED" if runs else "EMPTY",
         "models": summaries,
         "comparability": comparability,

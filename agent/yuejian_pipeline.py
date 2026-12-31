@@ -16,6 +16,13 @@ import time
 from . import claim_extract, qualifier, claim_semantics, claim_verify, yuejian_config
 
 STAGE_NAMES = ("claim_extractor", "qualifier", "evidence_selector", "relation_verifier", "doubt_localizer")
+STAGE_LABELS = {
+    "claim_extractor": "声明抽取",
+    "qualifier": "限定分析",
+    "evidence_selector": "证据选择",
+    "relation_verifier": "三态核验",
+    "doubt_localizer": "字符疑点定位",
+}
 
 
 def _sha256(path, limit=None):
@@ -63,10 +70,11 @@ def inspect_stage(stage, cfg=None, compute_sha=False):
     stage_cfg = dict((cfg.get("stages") or {}).get(stage) or {})
     out = {
         "stage": stage,
+        "display_name": STAGE_LABELS.get(stage, stage),
         "configured_type": stage_cfg.get("type") or "rule",
         "status": "RULE_FALLBACK",
         "actual_method": "RULE_HEURISTIC",
-        "version": stage_cfg.get("version") or cfg.get("version") or "1.0.0b3",
+        "version": stage_cfg.get("version") or cfg.get("version") or "1.0.0b5",
         "path": stage_cfg.get("path") or "",
         "model_sha256": None,
         "config_sha256": None,
@@ -143,7 +151,7 @@ def pipeline_status(cfg=None, compute_sha=False, model_dir=None, label_order=Non
     overall = "READY" if relation["status"] == "AVAILABLE_NOT_RUN" else "PARTIAL_RULE_ONLY"
     return {
         "schema": "yuejian.specialty.status.v1",
-        "version": cfg.get("version") or "1.0.0b3",
+        "version": cfg.get("version") or "1.0.0b5",
         "enabled": bool(cfg.get("enabled")),
         "overall_status": overall,
         "config_path": cfg.get("config_path"),
@@ -219,15 +227,20 @@ def run_pipeline(claim, evidence, cfg=None, use_model=None, model_dir=None, labe
         {"claim": claim, "claim_start": 0, "claim_end": len(claim), "offset_ok": True, "method": "whole_text"}]
     q = qualifier.analyze(claim)
     stages = {
-        "claim_extractor": {"status": "COMPUTED", "actual_method": "RULE_HEURISTIC",
+        "claim_extractor": {"stage": "claim_extractor", "display_name": STAGE_LABELS["claim_extractor"],
+                            "status": "COMPUTED", "actual_method": "RULE_HEURISTIC",
                             "claims": claims, "n_claims": len(claims)},
-        "qualifier": {"status": "COMPUTED", "actual_method": "RULE_HEURISTIC", "report": q},
-        "evidence_selector": {"status": "COMPUTED", "actual_method": "HEURISTIC_STRESS",
+        "qualifier": {"stage": "qualifier", "display_name": STAGE_LABELS["qualifier"],
+                      "status": "COMPUTED", "actual_method": "RULE_HEURISTIC", "report": q},
+        "evidence_selector": {"stage": "evidence_selector", "display_name": STAGE_LABELS["evidence_selector"],
+                              "status": "COMPUTED", "actual_method": "HEURISTIC_STRESS",
                               "evidence_used": base.get("evidence_used") or []},
-        "relation_verifier": {"status": "COMPUTED", "actual_method": base.get("actual_method"),
+        "relation_verifier": {"stage": "relation_verifier", "display_name": STAGE_LABELS["relation_verifier"],
+                              "status": "COMPUTED", "actual_method": base.get("actual_method"),
                               "model_status": base.get("model_status") or "NOT_PROVIDED",
                               "model": model_info, "score_type": base.get("score_type")},
-        "doubt_localizer": {"status": "COMPUTED", "actual_method": "RULE_HEURISTIC",
+        "doubt_localizer": {"stage": "doubt_localizer", "display_name": STAGE_LABELS["doubt_localizer"],
+                            "status": "COMPUTED", "actual_method": "RULE_HEURISTIC",
                             "spans": base.get("doubt_spans") or []},
     }
     return {

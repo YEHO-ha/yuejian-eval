@@ -522,6 +522,9 @@ def diagnose_dataset(dataset_path, train_path=None, version_root=None,
         max_rows = 40000 if scan_mode == "deep" else 12000
     near_groups, near_meta = _near_duplicate_groups(
         rows, threshold=near_threshold, max_rows=max_rows, scan_mode=scan_mode)
+    near_meta["total_rows"] = len(rows)
+    near_meta["uncovered_rows"] = max(0, len(rows) - int(near_meta.get("sampled_rows") or 0))
+    near_meta["near_duplicate_groups"] = len(near_groups)
     audit_result["near_duplicate_groups"] = len(near_groups)
     audit_result["near_duplicate_meta"] = near_meta
     audit_result["scan"] = near_meta

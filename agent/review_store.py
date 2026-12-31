@@ -85,7 +85,7 @@ def _latest_decisions(cfg=None):
 
 
 def list_reviews(dataset_id=None, issue_code=None, status=None, cfg=None,
-                 page=None, page_size=None):
+                 page=None, page_size=None, keyword=None):
     latest = _latest_decisions(cfg)
     out = []
     if dataset_id:
@@ -97,6 +97,7 @@ def list_reviews(dataset_id=None, issue_code=None, status=None, cfg=None,
             for name in sorted(os.listdir(root)):
                 if name.endswith(".jsonl"):
                     queues.append(_load_jsonl(os.path.join(root, name)))
+    needle = str(keyword or "").strip().lower()
     for items in queues:
         for item in items:
             merged = dict(item)
@@ -104,21 +105,32 @@ def list_reviews(dataset_id=None, issue_code=None, status=None, cfg=None,
             if dec:
                 merged.update({"status": dec.get("status"), "note": dec.get("note", ""),
                                "reviewer": dec.get("reviewer"), "updated_at": dec.get("updated_at")})
+            merged.setdefault("status", "open")
             if issue_code and merged.get("issue_code") != issue_code:
                 continue
             if status and merged.get("status") != status:
                 continue
+            if needle:
+                haystack = " ".join(str(merged.get(k) or "") for k in (
+                    "review_id", "issue_code", "suggested_action", "row_ids", "row_keys",
+                    "original_ids", "row_indexes"))
+                if needle not in haystack.lower():
+                    continue
             out.append(merged)
+    counts = {}
+    status_counts = {x: 0 for x in VALID_STATUS}
+    for item in out:
+        code = item.get("issue_code")
+        counts[code] = counts.get(code, 0) + 1
+        st = item.get("status") or "open"
+        status_counts[st] = status_counts.get(st, 0) + 1
     if page is not None or page_size is not None:
         page = max(1, int(page or 1))
         page_size = max(1, int(page_size or 50))
         start = (page - 1) * page_size
-        counts = {}
-        for item in out:
-            counts[item.get("issue_code")] = counts.get(item.get("issue_code"), 0) + 1
         return {"items": out[start:start + page_size], "total": len(out), "page": page,
                 "page_size": page_size, "has_more": start + page_size < len(out),
-                "issue_stats": counts}
+                "issue_stats": counts, "status_stats": status_counts}
     return out
 
 
