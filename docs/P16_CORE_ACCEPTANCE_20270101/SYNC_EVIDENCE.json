@@ -35,7 +35,7 @@
     "P14 history untouched"
   ],
   "p16_candidate": {
-    "source_local_head": "2839de33",
+    "source_local_head": "1c3f55e292eaaca3b806973b205d099a147c22ae",
     "version": "1.0.0b4",
     "wheel": {
       "path": "dist_p16/yuejian_eval-1.0.0b4-py3-none-any.whl",
@@ -44,6 +44,21 @@
     },
     "tests": "1437 tests OK (skipped=1)",
     "public_release": "PUBLIC_RELEASE_PENDING_USER_CONFIRMATION",
-    "human_trial": "BLOCKED_NO_REAL_PARTICIPANT"
+    "human_trial": "BLOCKED_NO_REAL_PARTICIPANT",
+    "remote_refs": {
+      "origin/feature/evaluation-agent-0.8.0": "1c3f55e292eaaca3b806973b205d099a147c22ae",
+      "private/agent/evaluation-agent-1.0.0": "1c3f55e292eaaca3b806973b205d099a147c22ae"
+    },
+    "tags": {
+      "p16-1.0.0b4-final": "1c3f55e292eaaca3b806973b205d099a147c22ae"
+    },
+    "readback": {
+      "method": "git clone --depth 1 --branch agent/evaluation-agent-1.0.0 https://github.com/YEHO-ha/yuejian-v7-archive.git",
+      "head": "1c3f55e292eaaca3b806973b205d099a147c22ae",
+      "wheel_bytes_in_git_blob": 1291776,
+      "wheel_sha256_from_git_blob": "9df66771c4fac52167a72ef9e220c4900b5f4b57f737a289a9247f4a257ad87a",
+      "p16_readme_present": true,
+      "p16_summary_present": true
+    }
   }
 }
