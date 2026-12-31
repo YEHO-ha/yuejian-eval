@@ -1,0 +1,186 @@
+{
+  "scenario": "compare_degraded",
+  "status": "COMPLETED",
+  "inputs": {
+    "model_a": "examples\\canto_selection_controlled\\probs_g05v4_yue.jsonl",
+    "model_b": "examples\\canto_selection_controlled\\probs_s4500_s17_yue.jsonl"
+  },
+  "model_a": {
+    "n": 145,
+    "acc": 0.9103,
+    "recall_supports": 0.9149,
+    "recall_refutes": 0.8333,
+    "recall_insufficient": 0.98,
+    "macro_f1": 0.9089,
+    "auto_n": 139,
+    "coverage": 0.9586,
+    "auto_acc": 0.9281
+  },
+  "model_b": {
+    "n": 145,
+    "acc": 0.8552,
+    "recall_supports": 0.9149,
+    "recall_refutes": 0.6458,
+    "recall_insufficient": 1.0,
+    "macro_f1": 0.8474,
+    "auto_n": 114,
+    "coverage": 0.7862,
+    "auto_acc": 0.9211
+  },
+  "n_disagreements": 16,
+  "disagreements_sample": [
+    {
+      "id": "N03::1558::supports::yue",
+      "gold": "supports",
+      "model_a": "supports",
+      "model_b": "insufficient",
+      "a_correct": true,
+      "b_correct": false
+    },
+    {
+      "id": "N03::25256::supports::yue",
+      "gold": "supports",
+      "model_a": "refutes",
+      "model_b": "supports",
+      "a_correct": false,
+      "b_correct": true
+    },
+    {
+      "id": "N03::31980::refutes::yue",
+      "gold": "refutes",
+      "model_a": "refutes",
+      "model_b": "insufficient",
+      "a_correct": true,
+      "b_correct": false
+    },
+    {
+      "id": "N03::29818::refutes::yue",
+      "gold": "refutes",
+      "model_a": "refutes",
+      "model_b": "supports",
+      "a_correct": true,
+      "b_correct": false
+    },
+    {
+      "id": "N03::18387::refutes::yue",
+      "gold": "refutes",
+      "model_a": "refutes",
+      "model_b": "insufficient",
+      "a_correct": true,
+      "b_correct": false
+    },
+    {
+      "id": "N03::22422::refutes::yue",
+      "gold": "refutes",
+      "model_a": "refutes",
+      "model_b": "insufficient",
+      "a_correct": true,
+      "b_correct": false
+    },
+    {
+      "id": "N03::23810::refutes::yue",
+      "gold": "refutes",
+      "model_a": "refutes",
+      "model_b": "supports",
+      "a_correct": true,
+      "b_correct": false
+    },
+    {
+      "id": "N03::20383::refutes::yue",
+      "gold": "refutes",
+      "model_a": "refutes",
+      "model_b": "insufficient",
+      "a_correct": true,
+      "b_correct": false
+    },
+    {
+      "id": "N03::25482::refutes::yue",
+      "gold": "refutes",
+      "model_a": "refutes",
+      "model_b": "insufficient",
+      "a_correct": true,
+      "b_correct": false
+    },
+    {
+      "id": "N03::5536::refutes::yue",
+      "gold": "refutes",
+      "model_a": "supports",
+      "model_b": "refutes",
+      "a_correct": false,
+      "b_correct": true
+    }
+  ],
+  "degraded_samples": [
+    {
+      "id": "N03::3079::supports::yue",
+      "gold": "supports",
+      "pred": "refutes",
+      "confidence": 0.787764,
+      "correct": false
+    },
+    {
+      "id": "N03::27921::supports::yue",
+      "gold": "supports",
+      "pred": "refutes",
+      "confidence": 0.869519,
+      "correct": false
+    },
+    {
+      "id": "N03::1558::supports::yue",
+      "gold": "supports",
+      "pred": "insufficient",
+      "confidence": 0.935222,
+      "correct": false
+    },
+    {
+      "id": "N03::1174::supports::yue",
+      "gold": "supports",
+      "pred": "refutes",
+      "confidence": 0.915222,
+      "correct": false
+    },
+    {
+      "id": "N03::31980::refutes::yue",
+      "gold": "refutes",
+      "pred": "insufficient",
+      "confidence": 0.876466,
+      "correct": false
+    },
+    {
+      "id": "N03::29818::refutes::yue",
+      "gold": "refutes",
+      "pred": "supports",
+      "confidence": 0.660024,
+      "correct": false
+    },
+    {
+      "id": "N03::18387::refutes::yue",
+      "gold": "refutes",
+      "pred": "insufficient",
+      "confidence": 0.907854,
+      "correct": false
+    },
+    {
+      "id": "N03::22422::refutes::yue",
+      "gold": "refutes",
+      "pred": "insufficient",
+      "confidence": 0.514971,
+      "correct": false
+    },
+    {
+      "id": "N03::23810::refutes::yue",
+      "gold": "refutes",
+      "pred": "supports",
+      "confidence": 0.916091,
+      "correct": false
+    },
+    {
+      "id": "N03::522::refutes::yue",
+      "gold": "refutes",
+      "pred": "supports",
+      "confidence": 0.99108,
+      "correct": false
+    }
+  ],
+  "artifacts": []
+}

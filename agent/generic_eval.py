@@ -353,55 +353,90 @@ def _map_label(value, mapping):
 
 
 def _classification_metrics(pairs):
-    labels = sorted(set([g for g, p in pairs] + [p for g, p in pairs]))
     total = len(pairs)
-    correct = sum(1 for g, p in pairs if g == p)
+    missing_predictions = sum(1 for g, p in pairs if p is None)
+    invalid_gold = sum(1 for g, p in pairs if g is None)
+    invalid_pred = sum(1 for g, p in pairs if p is None)
+    scored = [(g, p) for g, p in pairs if g is not None and p is not None]
+    labels = sorted(set(g for g, _ in scored))
+    correct = sum(1 for g, p in scored if g == p)
     per = {}
     for label in labels:
-        tp = sum(1 for g, p in pairs if g == label and p == label)
-        fp = sum(1 for g, p in pairs if g != label and p == label)
-        fn = sum(1 for g, p in pairs if g == label and p != label)
+        tp = sum(1 for g, p in scored if g == label and p == label)
+        fp = sum(1 for g, p in scored if g != label and p == label)
+        fn = sum(1 for g, p in scored if g == label and p != label)
         precision = tp / (tp + fp) if tp + fp else 0.0
         recall = tp / (tp + fn) if tp + fn else 0.0
         f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
         per[label] = {"precision": round(precision, 6), "recall": round(recall, 6), "f1": round(f1, 6),
-                      "support": sum(1 for g, _ in pairs if g == label)}
+                      "support": sum(1 for g, _ in scored if g == label)}
     macro = sum(v["f1"] for v in per.values()) / len(per) if per else 0.0
-    return {"kind": "classification", "total": total, "scored": total, "coverage": 1.0,
-            "accuracy": round(correct / total, 6) if total else None,
-            "macro_f1": round(macro, 6), "per_class": per,
-            "confusion": {g: {p: sum(1 for x, y in pairs if x == g and y == p) for p in labels} for g in labels}}
+    return {
+        "kind": "classification", "total": total, "scored": len(scored), "coverage": (len(scored) / float(total)) if total else 0.0,
+        "total_rows": total, "scored_rows": len(scored),
+        "missing_predictions": missing_predictions, "invalid_gold": invalid_gold,
+        "invalid_pred": invalid_pred,
+        "accuracy": round(correct / len(scored), 6) if scored else None,
+        "accuracy_scored": round(correct / len(scored), 6) if scored else None,
+        "accuracy_full_as_wrong": round(correct / float(total), 6) if total else None,
+        "macro_f1": round(macro, 6), "macro_f1_gold_labels": round(macro, 6),
+        "per_class": per,
+        "confusion": {g: {p: sum(1 for x, y in scored if x == g and y == p) for p in labels} for g in labels},
+    }
 
 
 def _char_sets(spans):
     chars = set()
+    invalid = 0
     for span in spans or []:
+        if not isinstance(span, dict):
+            invalid += 1
+            continue
         try:
             start, end = int(span.get("start")), int(span.get("end"))
         except (TypeError, ValueError):
+            invalid += 1
             continue
         if 0 <= start < end:
             chars.update(range(start, end))
-    return chars
+        else:
+            invalid += 1
+    return chars, invalid
 
 
 def _span_metrics(pairs):
     tp = fp = fn = 0
     exact = 0
+    invalid_span_count = 0
+    rows_with_invalid = 0
     for gold, pred in pairs:
-        g, p = _char_sets(gold), _char_sets(pred)
+        g, gi = _char_sets(gold)
+        p, pi = _char_sets(pred)
+        invalid_span_count += gi + pi
+        if gi or pi:
+            rows_with_invalid += 1
         tp += len(g & p)
         fp += len(p - g)
         fn += len(g - p)
-        if {tuple(sorted((x.get("start"), x.get("end")))) for x in (gold or [])} == {
-                tuple(sorted((x.get("start"), x.get("end")))) for x in (pred or [])}:
+        if not gi and not pi and {
+                tuple(sorted((x.get("start"), x.get("end")))) for x in (gold or []) if isinstance(x, dict)
+        } == {tuple(sorted((x.get("start"), x.get("end")))) for x in (pred or []) if isinstance(x, dict)}:
             exact += 1
     precision = tp / (tp + fp) if tp + fp else 0.0
     recall = tp / (tp + fn) if tp + fn else 0.0
     f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
-    return {"kind": "character_span", "total": len(pairs), "scored": len(pairs), "coverage": 1.0,
-            "char_precision": round(precision, 6), "char_recall": round(recall, 6),
-            "char_f1": round(f1, 6), "exact_match": exact}
+    total = len(pairs)
+    return {
+        "kind": "character_span", "total": total, "scored": total,
+        "coverage": 1.0 if total else 0.0,
+        "total_rows": total, "scored_rows": total,
+        "invalid_span_count": invalid_span_count,
+        "rows_with_invalid_spans": rows_with_invalid,
+        "char_precision": round(precision, 6), "char_recall": round(recall, 6),
+        "char_f1": round(f1, 6), "exact_match": exact,
+        "exact_match_valid": exact,
+        "exact_match_full_as_wrong": exact,
+    }
 
 
 def run_task(config_path, task_name, out_dir=None, confirm=False):
@@ -434,15 +469,25 @@ def run_task(config_path, task_name, out_dir=None, confirm=False):
             gold = _map_label(row.get(field_label), mapping)
             got = _map_label(pred.get("prediction"), mapping)
             pairs.append((gold, got))
+            from .provenance import from_row
+            model_name = task.get("model")
+            if isinstance(model_name, dict):
+                model_name = model_name.get("name") or model_name.get("path")
             output_rows.append({"id": row.get(field_id), "gold": gold, "prediction": got,
-                                "score": pred.get("score"), "overlap": pred.get("overlap")})
+                                "score": pred.get("score"), "overlap": pred.get("overlap"),
+                                "provenance": from_row(row, adapter=adapter, model_id=model_name)})
     else:
         field_spans = task["fields"]["spans"]
         for row, pred in zip(rows, preds):
             gold = row.get(field_spans) or []
             got = pred.get("spans") or []
             pairs.append((gold, got))
-            output_rows.append({"id": row.get(field_id), "gold_spans": gold, "pred_spans": got})
+            from .provenance import from_row
+            model_name = task.get("model")
+            if isinstance(model_name, dict):
+                model_name = model_name.get("name") or model_name.get("path")
+            output_rows.append({"id": row.get(field_id), "gold_spans": gold, "pred_spans": got,
+                                "provenance": from_row(row, adapter=adapter, model_id=model_name)})
     metrics = _classification_metrics(pairs) if task["kind"] == "classification" else _span_metrics(pairs)
     with open(os.path.join(target, "predictions.jsonl"), "w", encoding="utf-8", newline="\n") as fh:
         for row in output_rows:

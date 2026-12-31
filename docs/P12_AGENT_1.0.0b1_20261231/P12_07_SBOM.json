@@ -1,0 +1,20 @@
+{
+  "schema": "yuejian.p12.sbom.v1",
+  "name": "yuejian-eval",
+  "version": "1.0.0b1",
+  "format": "CycloneDX-inspired inventory (not a certified SBOM)",
+  "components": [
+    {"name": "yuejian-eval", "version": "1.0.0b1", "license": "MIT", "type": "application"},
+    {"name": "numpy", "type": "dependency", "license": "BSD-3-Clause"},
+    {"name": "pandas", "type": "optional-dependency", "license": "BSD-3-Clause"},
+    {"name": "PyYAML", "type": "optional-dependency", "license": "MIT"},
+    {"name": "scikit-learn", "type": "optional-dependency", "license": "BSD-3-Clause"},
+    {"name": "torch", "type": "optional-dependency", "license": "BSD-3-Clause"},
+    {"name": "torchvision", "type": "optional-dependency", "license": "BSD-3-Clause"},
+    {"name": "transformers", "type": "optional-dependency", "license": "Apache-2.0"},
+    {"name": "opencv-python", "type": "optional-dependency", "license": "Apache-2.0 (verify wheel metadata)"},
+    {"name": "open3d", "type": "optional-dependency", "license": "MIT (verify wheel metadata)"},
+    {"name": "Pillow", "type": "optional-dependency", "license": "HPND"}
+  ],
+  "excluded": ["model weights", "restricted raw datasets", "internal server addresses", "accounts/credentials"]
+}

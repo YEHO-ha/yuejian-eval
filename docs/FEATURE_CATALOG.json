@@ -1,0 +1,1732 @@
+{
+  "schema": "yuejian.feature_catalog.v1",
+  "version": "1.0.0b1",
+  "generated_from": [
+    "agent/*.py",
+    "tools/*.py"
+  ],
+  "categories": [
+    "core",
+    "professional",
+    "foundation",
+    "experimental"
+  ],
+  "statuses": [
+    "stable",
+    "beta",
+    "experimental",
+    "evidence-only"
+  ],
+  "entries": [
+    {
+      "path": "agent/_tooling.py",
+      "name": "_tooling",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/acceptance.py",
+      "name": "acceptance",
+      "category": "core",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": true,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/binary_projection.py",
+      "name": "binary_projection",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/cli.py",
+      "name": "cli",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/compare_runner.py",
+      "name": "compare_runner",
+      "category": "core",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": true,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/compatibility.py",
+      "name": "compatibility",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/config.py",
+      "name": "config",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/config_store.py",
+      "name": "config_store",
+      "category": "core",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": true,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/contracts.py",
+      "name": "contracts",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/dashboard.py",
+      "name": "dashboard",
+      "category": "core",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": true,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/data_diagnostics.py",
+      "name": "data_diagnostics",
+      "category": "core",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": true,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/data_quality.py",
+      "name": "data_quality",
+      "category": "core",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": true,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/data_quality_runner.py",
+      "name": "data_quality_runner",
+      "category": "core",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": true,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/data_versions.py",
+      "name": "data_versions",
+      "category": "core",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": true,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/dataset_adapters.py",
+      "name": "dataset_adapters",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/dataset_profile.py",
+      "name": "dataset_profile",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/diagnose.py",
+      "name": "diagnose",
+      "category": "core",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": true,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/doctor.py",
+      "name": "doctor",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/executor.py",
+      "name": "executor",
+      "category": "core",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": true,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/experiment_memory.py",
+      "name": "experiment_memory",
+      "category": "core",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": true,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/failure.py",
+      "name": "failure",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/feature_catalog.py",
+      "name": "feature_catalog",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/frozen.py",
+      "name": "frozen",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/generic_eval.py",
+      "name": "generic_eval",
+      "category": "core",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": true,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/graph_runner.py",
+      "name": "graph_runner",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/llm_backend.py",
+      "name": "llm_backend",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/memory_store.py",
+      "name": "memory_store",
+      "category": "core",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": true,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/model_adapters.py",
+      "name": "model_adapters",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/model_diagnostics.py",
+      "name": "model_diagnostics",
+      "category": "core",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": true,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/model_registry.py",
+      "name": "model_registry",
+      "category": "core",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": true,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/multiturn.py",
+      "name": "multiturn",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/orchestrator.py",
+      "name": "orchestrator",
+      "category": "core",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": true,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/p10_03_resource_audit.py",
+      "name": "p10_03_resource_audit",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/p10_06_smoke.py",
+      "name": "p10_06_smoke",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/p10_auto_diagnose.py",
+      "name": "p10_auto_diagnose",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/p10_final_report.py",
+      "name": "p10_final_report",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/p10_image_eval.py",
+      "name": "p10_image_eval",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/p10_image_report.py",
+      "name": "p10_image_report",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/p10_nlp_data.py",
+      "name": "p10_nlp_data",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/p10_nlp_report.py",
+      "name": "p10_nlp_report",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/p10_sync_manifest.py",
+      "name": "p10_sync_manifest",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/p11_license_audit.py",
+      "name": "p11_license_audit",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/p9_diagnostics.py",
+      "name": "p9_diagnostics",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/p9_external.py",
+      "name": "p9_external",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/plan_normalizer.py",
+      "name": "plan_normalizer",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/plan_schema.py",
+      "name": "plan_schema",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/planner.py",
+      "name": "planner",
+      "category": "core",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": true,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/pointcloud_eval.py",
+      "name": "pointcloud_eval",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/pointcloud_registration.py",
+      "name": "pointcloud_registration",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/prompt_builder.py",
+      "name": "prompt_builder",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/provenance.py",
+      "name": "provenance",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/reliability_eval.py",
+      "name": "reliability_eval",
+      "category": "core",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": true,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/replanner.py",
+      "name": "replanner",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/report.py",
+      "name": "report",
+      "category": "core",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": true,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/research_advice.py",
+      "name": "research_advice",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/research_diagnose.py",
+      "name": "research_diagnose",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/safety.py",
+      "name": "safety",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/span_runner.py",
+      "name": "span_runner",
+      "category": "core",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": true,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/studio_server.py",
+      "name": "studio_server",
+      "category": "core",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": true,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/studio_ui.py",
+      "name": "studio_ui",
+      "category": "core",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": true,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/task_graph.py",
+      "name": "task_graph",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/task_manifest.py",
+      "name": "task_manifest",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/task_parser.py",
+      "name": "task_parser",
+      "category": "core",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": true,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/task_wizard.py",
+      "name": "task_wizard",
+      "category": "core",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": true,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/tool_inventory.py",
+      "name": "tool_inventory",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/tool_registry.py",
+      "name": "tool_registry",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/trial.py",
+      "name": "trial",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/visual_report.py",
+      "name": "visual_report",
+      "category": "core",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": true,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "agent/workbench.py",
+      "name": "workbench",
+      "category": "core",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": true,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/ab_seeds.py",
+      "name": "ab_seeds",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/abstain_audit.py",
+      "name": "abstain_audit",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/acceptance.py",
+      "name": "acceptance",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/aggregate.py",
+      "name": "aggregate",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/aggregate_audit.py",
+      "name": "aggregate_audit",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/agreement.py",
+      "name": "agreement",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/annotate_kit.py",
+      "name": "annotate_kit",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/api_backend.py",
+      "name": "api_backend",
+      "category": "core",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": true,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/archive_sweep.py",
+      "name": "archive_sweep",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/audit_data.py",
+      "name": "audit_data",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/audit_plan.py",
+      "name": "audit_plan",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/backend_preflight.py",
+      "name": "backend_preflight",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/branch_align.py",
+      "name": "branch_align",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/build_showcase.py",
+      "name": "build_showcase",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/bundle.py",
+      "name": "bundle",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/calib_audit_report.py",
+      "name": "calib_audit_report",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/calib_auto.py",
+      "name": "calib_auto",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/calib_check.py",
+      "name": "calib_check",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/calib_policy.py",
+      "name": "calib_policy",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/calib_report.py",
+      "name": "calib_report",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/calib_service.py",
+      "name": "calib_service",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/capability_card.py",
+      "name": "capability_card",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/cfever_to_samples.py",
+      "name": "cfever_to_samples",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/check_examples.py",
+      "name": "check_examples",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/collab_gate.py",
+      "name": "collab_gate",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/compare_models.py",
+      "name": "compare_models",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/compose.py",
+      "name": "compose",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/config_matrix.py",
+      "name": "config_matrix",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/consensus.py",
+      "name": "consensus",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/contamination_audit.py",
+      "name": "contamination_audit",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/counterfactual_build.py",
+      "name": "counterfactual_build",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/cross_model_agree.py",
+      "name": "cross_model_agree",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/data_admission_audit.py",
+      "name": "data_admission_audit",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/decision_rule.py",
+      "name": "decision_rule",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/demo.py",
+      "name": "demo",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/difficulty.py",
+      "name": "difficulty",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/domain_breakdown.py",
+      "name": "domain_breakdown",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/emc_select.py",
+      "name": "emc_select",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/ensemble_eval.py",
+      "name": "ensemble_eval",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/error_anatomy.py",
+      "name": "error_anatomy",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/error_attrib.py",
+      "name": "error_attrib",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/error_decomp.py",
+      "name": "error_decomp",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/eval_report.py",
+      "name": "eval_report",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/evidence_stress.py",
+      "name": "evidence_stress",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/g1_eval.py",
+      "name": "g1_eval",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/gate_fit.py",
+      "name": "gate_fit",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/gen_compose_demo.py",
+      "name": "gen_compose_demo",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/gen_judge_eval.py",
+      "name": "gen_judge_eval",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/gen_report_demo.py",
+      "name": "gen_report_demo",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/gen_studio_demo.py",
+      "name": "gen_studio_demo",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/holdout_gap_audit.py",
+      "name": "holdout_gap_audit",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/human_loop.py",
+      "name": "human_loop",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/infer_worker.py",
+      "name": "infer_worker",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/knob_audit.py",
+      "name": "knob_audit",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/lang_calib.py",
+      "name": "lang_calib",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/lang_report.py",
+      "name": "lang_report",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/local_checkpoint_backend.py",
+      "name": "local_checkpoint_backend",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/make_stress_pairs.py",
+      "name": "make_stress_pairs",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/model_adapter.py",
+      "name": "model_adapter",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/model_compare_report.py",
+      "name": "model_compare_report",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/multiseed_compare.py",
+      "name": "multiseed_compare",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/native_baseline.py",
+      "name": "native_baseline",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/pair_audit.py",
+      "name": "pair_audit",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/paired_test.py",
+      "name": "paired_test",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/paper_tables.py",
+      "name": "paper_tables",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/per_class_diag.py",
+      "name": "per_class_diag",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/pilot_pack.py",
+      "name": "pilot_pack",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/power.py",
+      "name": "power",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/pr_metrics.py",
+      "name": "pr_metrics",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/preds_normalize.py",
+      "name": "preds_normalize",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/prior_adjust.py",
+      "name": "prior_adjust",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/quality_route.py",
+      "name": "quality_route",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/quickstart_check.py",
+      "name": "quickstart_check",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/real_backend_check.py",
+      "name": "real_backend_check",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/recipe_transfer.py",
+      "name": "recipe_transfer",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/record_select.py",
+      "name": "record_select",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/redact.py",
+      "name": "redact",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/regression_summary.py",
+      "name": "regression_summary",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/rel_evid_stress.py",
+      "name": "rel_evid_stress",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/report_html.py",
+      "name": "report_html",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/repro_audit.py",
+      "name": "repro_audit",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/rerank_select.py",
+      "name": "rerank_select",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/results_dashboard.py",
+      "name": "results_dashboard",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/review_pack.py",
+      "name": "review_pack",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/robust_screen.py",
+      "name": "robust_screen",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/rule_select.py",
+      "name": "rule_select",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/scenario_demo.py",
+      "name": "scenario_demo",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/scenario_sheet.py",
+      "name": "scenario_sheet",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/seed_stability.py",
+      "name": "seed_stability",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/select_riskcov.py",
+      "name": "select_riskcov",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/service_config.py",
+      "name": "service_config",
+      "category": "core",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": true,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/service_pipeline.py",
+      "name": "service_pipeline",
+      "category": "core",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": true,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/service_preflight.py",
+      "name": "service_preflight",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/service_select_judge.py",
+      "name": "service_select_judge",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/slot_features.py",
+      "name": "slot_features",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/slot_num.py",
+      "name": "slot_num",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/smoke_ci.py",
+      "name": "smoke_ci",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/source_screen.py",
+      "name": "source_screen",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/span_calib.py",
+      "name": "span_calib",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/span_context_audit.py",
+      "name": "span_context_audit",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/span_dump.py",
+      "name": "span_dump",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/span_eval.py",
+      "name": "span_eval",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/span_evid_stress.py",
+      "name": "span_evid_stress",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/span_pool_audit.py",
+      "name": "span_pool_audit",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/span_probe.py",
+      "name": "span_probe",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/span_route.py",
+      "name": "span_route",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/span_service.py",
+      "name": "span_service",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/split_provenance_audit.py",
+      "name": "split_provenance_audit",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/stratified_eval.py",
+      "name": "stratified_eval",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/stress_build.py",
+      "name": "stress_build",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/stress_kit.py",
+      "name": "stress_kit",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/stress_report.py",
+      "name": "stress_report",
+      "category": "professional",
+      "status": "beta",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/studio_rc7.py",
+      "name": "studio_rc7",
+      "category": "core",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": true,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/studio_server.py",
+      "name": "studio_server",
+      "category": "core",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": true,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/studio_ui_v7.py",
+      "name": "studio_ui_v7",
+      "category": "core",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": true,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/studio_workbench.py",
+      "name": "studio_workbench",
+      "category": "core",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": true,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/task_stress.py",
+      "name": "task_stress",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/threshold_transfer.py",
+      "name": "threshold_transfer",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/ui_click_acceptance.py",
+      "name": "ui_click_acceptance",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/version_regression.py",
+      "name": "version_regression",
+      "category": "foundation",
+      "status": "stable",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    },
+    {
+      "path": "tools/xling_probe.py",
+      "name": "xling_probe",
+      "category": "experimental",
+      "status": "experimental",
+      "preserved": true,
+      "ui_exposed": false,
+      "notes": "existing module preserved; do not delete or rename without a compatibility shim"
+    }
+  ]
+}

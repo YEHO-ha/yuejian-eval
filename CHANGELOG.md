@@ -1,3 +1,19 @@
+## 1.0.0b1 - 2026-12-31 (Beta candidate)
+
+- P12-01: audited metric protocols and denominators; 506-pair FMR full 0.3083004 vs valid 0.42048518; official 3DMatch RR 1/506 with covariance-based RMSE; P11 evidence preserved.
+- P12-02: deep point-cloud probe BLOCKED_NO_LEGAL_PRETRAINED_WEIGHTS; FPFH+RANSAC baseline retained.
+- P12-03: explicit plugin authorization, separate worker process, timeout/resource limits and network blocking; not represented as a sandbox.
+- P12-04: six real runner artifacts for five scientific scenarios; LLM planner arm BLOCKED_NO_AUTHORIZED_LLM_ENDPOINT.
+- P12-05: Studio remains 14 pages; results now expose real image heatmap/mask and point-cloud protocol artifacts.
+- P12-06: independent three-scenario trial package; real human feedback BLOCKED_NO_REAL_PARTICIPANT.
+- P12-07: license/SBOM/clean-candidate inventory; public release pending explicit user confirmation.
+- P12-08: wheel 1.0.0b1, Windows and Linux clean-install verification, rollback documented; frozen engine remains 0.6.0rc1 byte-identical.
+- P13-01: 功能台账覆盖 190 个 agent/tools 模块（core 33 / professional 49 / foundation 45 / experimental 63），首页收敛为模型诊断、数据诊断、可靠性评测三个核心入口，14 个既有页面保留。
+- P13-02: 新增真实 model_diagnostics / data_diagnostics / data_versions / reliability_eval；RAGTruth 50 条真实验收：lettuce-large 0.92 对 mDeBERTa 0.68（n=50，McNemar p=0.007538）；数据诊断导出 10 条复核队列；字符级 char F1 0.64265。
+- P13-03: 可选 yuejian-specialty 插件默认关闭、独立安装、无内部路径依赖；provenance 区分 real_model_prediction / human_gold / weak_label / unverified。
+- P13-04: 真实 Chrome CDP 点击三入口、截图与 trace；点云复用真实 before/after SVG，图像保留真实 heatmap/mask。
+- P13-05: 1.0.0b1 候选 wheel、Windows/Linux 安装与私有仓同步；无真实参与者的人工试用仍 BLOCKED_NO_REAL_PARTICIPANT。
+
 ## 0.8.0rc1 - 2026-12-31 (Evaluation Agent 0.8 候选)
 
 - P11-01：哈希校验的第三方插件加载器（允许根目录、SHA256、清单校验、kind 类校验、注册表），外部 fixture 加载通过，冻结引擎字节不变。

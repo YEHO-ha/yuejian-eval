@@ -212,8 +212,8 @@ def validate_inventory(data=None):
     data = data or load_inventory()
     tools = data.get("tools") or []
     agent_tools = data.get("agent_tools") or []
-    if len(tools) != 120:
-        raise AgentError("tool inventory must contain 120 existing tools, got %d" % len(tools))
+    if len(tools) < 120:
+        raise AgentError("tool inventory must preserve at least 120 existing tools, got %d" % len(tools))
     ids = [str(t.get("tool_id")) for t in tools]
     if len(ids) != len(set(ids)):
         raise AgentError("tool inventory has duplicate tool_id")

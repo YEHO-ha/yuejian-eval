@@ -1,0 +1,15 @@
+{
+  "tasks": {
+    "trial_text": {
+      "kind": "classification",
+      "dataset": "fixtures/text_en.jsonl",
+      "fields": {"id": "id", "text": "claim", "context": "evidence", "label": "gold"},
+      "input_template": "CLAIM:\n{text}\n\nEVIDENCE:\n{context}",
+      "adapter": {"type": "builtin", "name": "lexical_overlap_classifier", "params": {"threshold": 0.5}},
+      "labels": {"mapping": {"0": "supports", "1": "refutes"}, "positive": "supports"},
+      "inference": {"batch_size": 8},
+      "protocol": {"metrics": ["accuracy", "macro_f1"], "kind": "classification"},
+      "output_dir": "runs/trial_text"
+    }
+  }
+}

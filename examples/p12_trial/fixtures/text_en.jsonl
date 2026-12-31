@@ -1,0 +1,8 @@
+{"id": "T01", "claim": "Water boils at 100 degrees Celsius at standard pressure.", "evidence": "At standard pressure water boils at 100 degrees Celsius.", "gold": "supports"}
+{"id": "T02", "claim": "The Earth is the largest planet in the solar system.", "evidence": "Jupiter is the largest planet in the solar system by volume.", "gold": "refutes"}
+{"id": "T03", "claim": "This drug is effective for every patient.", "evidence": "The trial enrolled only adult patients and did not include children.", "gold": "refutes"}
+{"id": "T04", "claim": "Light travels at about 300 thousand kilometers per second in vacuum.", "evidence": "The speed of light in vacuum is about 299792 kilometers per second.", "gold": "supports"}
+{"id": "T05", "claim": "All birds can fly.", "evidence": "Penguins and ostriches are birds but they cannot fly.", "gold": "refutes"}
+{"id": "T06", "claim": "The chemical formula of water is H2O.", "evidence": "A water molecule contains two hydrogen atoms and one oxygen atom.", "gold": "supports"}
+{"id": "T07", "claim": "The bridge was built in 1900.", "evidence": "Local records say the bridge was started in 1898 and completed in 1901.", "gold": "refutes"}
+{"id": "T08", "claim": "The chemical formula of water is H2O and a water molecule contains hydrogen and oxygen.", "evidence": "A water molecule contains two hydrogen atoms and one oxygen atom.", "gold": "supports"}

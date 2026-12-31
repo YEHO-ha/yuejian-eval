@@ -1,0 +1,23 @@
+{
+  "schema": "yuejian.plugin.v1",
+  "id": "yuejian-specialty",
+  "name": "粤鉴 AI 专项插件",
+  "version": "1.0.0b1",
+  "kind": "model_and_contract_adapter",
+  "description": "可选的粤鉴模型/数据契约/诊断适配器；不安装不影响通用软件。",
+  "entrypoint": "yuejian_plugin.py",
+  "default_enabled": false,
+  "requires": ["python>=3.9"],
+  "optional_dependencies": ["yuejian-eval"],
+  "config": {
+    "model_path": "YJ_YUEJIAN_MODEL_PATH",
+    "data_contract": "YJ_YUEJIAN_DATA_CONTRACT",
+    "label_map": "YJ_YUEJIAN_LABEL_MAP"
+  },
+  "capabilities": ["model_adapter", "data_contract", "diagnosis_bridge"],
+  "security": {
+    "executes_external_code": false,
+    "network": false,
+    "reads_internal_paths_by_default": false
+  }
+}

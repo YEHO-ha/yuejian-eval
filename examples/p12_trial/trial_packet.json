@@ -1,0 +1,15 @@
+{
+  "schema": "yuejian.p12_trial_packet.v1",
+  "version": "1.0.0b1",
+  "trial_fixture": true,
+  "not_benchmark": true,
+  "requires_server": false,
+  "requires_network": false,
+  "requires_gpu": false,
+  "scenarios": [
+    {"id": "text_model_evaluation", "runner": "run_trial.py", "fixture": "fixtures/text_en.jsonl"},
+    {"id": "image_anomaly_detection", "runner": "run_trial.py", "fixture": "fixtures/image_scores.jsonl"},
+    {"id": "pointcloud_result_evaluation", "runner": "run_trial.py", "fixture": "fixtures/pointcloud_pairs.jsonl"}
+  ],
+  "human_feedback": {"status": "BLOCKED_NO_REAL_PARTICIPANT", "form": "feedback_survey.md"}
+}

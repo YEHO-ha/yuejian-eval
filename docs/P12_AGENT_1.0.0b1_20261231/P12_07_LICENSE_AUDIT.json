@@ -1,0 +1,27 @@
+{
+  "schema": "yuejian.p12_license_audit.v1",
+  "status": "PARTIAL_PRIVATE_CANDIDATE",
+  "project_license": {"license": "MIT", "file": "LICENSE", "copyright": "Copyright (c) 2026 YueJian Eval contributors"},
+  "authorship_evidence": {
+    "git_authors_observed": ["Dafeiyu", "YEHO", "YEHO-ha", "YueJian", "YueJian Agent", "大肥鱼"],
+    "note": "Repository history inventory, not a legal ownership opinion; verify with owner before public release."
+  },
+  "third_party_code": [
+    {"name": "DTSNet", "license": "MIT", "copyright": "Copyright (c) 2025 Shuyuan Lin", "use": "image anomaly-map formula adapted", "weights_bundled": false},
+    {"name": "MCINet", "license": "MIT", "use": "official 3DMatch evaluation protocol reference", "weights_bundled": false},
+    {"name": "RAGTruth / RAGTruth_Eval", "license": "MIT", "copyright": "Copyright (c) 2023 Particle Media", "use": "derived public sample only"}
+  ],
+  "restricted_data": [
+    {"name": "Open3D DemoICPPointClouds", "status": "OPEN3D_SAMPLE_DATA_TERMS_VERIFY", "bundled": false},
+    {"name": "7-Scenes redkitchen", "status": "NON_COMMERCIAL_RESEARCH_ONLY", "bundled": false},
+    {"name": "SUN3D", "status": "LICENSE_UNVERIFIED", "bundled": false},
+    {"name": "MVTec AD", "status": "SEPARATE_DATASET_TERMS", "bundled": false},
+    {"name": "YueJian internal weights/data/internal paths", "status": "EXCLUDED_FROM_CLEAN_CANDIDATE", "bundled": false}
+  ],
+  "clean_candidate": {
+    "policy": "git tracked source + allowlisted generated text; exclude raw datasets, model weights, internal addresses, accounts and credentials",
+    "trial_fixtures": "self-owned synthetic; trial_fixture=true; not_benchmark=true",
+    "public_release": "BLOCKED_PENDING_USER_CONFIRMATION"
+  },
+  "artifacts": ["LICENSE", "LICENSE_INVENTORY.md", "THIRD_PARTY_NOTICES.md", "SECURITY.md", "docs/P12_AGENT_1.0.0b1_20261231/P12_07_SBOM.json"]
+}

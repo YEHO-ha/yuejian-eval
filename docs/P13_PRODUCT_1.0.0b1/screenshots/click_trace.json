@@ -1,0 +1,33 @@
+{
+  "schema": "yuejian.ui_click_trace.v1",
+  "base_url": "http://127.0.0.1:8901",
+  "screenshots": [
+    "docs\\P13_PRODUCT_1.0.0b1\\screenshots\\01_home.png",
+    "docs\\P13_PRODUCT_1.0.0b1\\screenshots\\02_model_entry.png",
+    "docs\\P13_PRODUCT_1.0.0b1\\screenshots\\03_model_diagnostics.png",
+    "docs\\P13_PRODUCT_1.0.0b1\\screenshots\\04_data_diagnostics.png",
+    "docs\\P13_PRODUCT_1.0.0b1\\screenshots\\05_reliability.png"
+  ],
+  "steps": [
+    {
+      "step": "home",
+      "page": "page-home"
+    },
+    {
+      "step": "model_diagnostics",
+      "page": "page-results",
+      "result": "92.00%\nacc · n=50\n68.00%\nacc · n=50\n配对 n=50 · Δ-24pp · 净修复 -12 · McNemar p=0.007538\n高置信错误\navailable\nmDeBERTa-v3-base-mnli-xnli / 45 · faithful→hallucinated · 0.98973292\nmDeBERTa-v3-base-mnli-xnli / 8321 · faithful→hallucinated · 0.96843094\nmDeBERTa-v3-base-mnli-xnli / 8666 · faithful→hallucinated · 0.96194702\nmDeBERTa-v3-base-mnli-xnli / 589 · faithful→hallucinated · 0.95487118\nmDeBERTa-v3-base-mnli-xnli / 1339 · faithful→hallucinated · 0.94118237\nmDeBERTa-v3-base-mnli-xnli / 857 · faithful→hall"
+    },
+    {
+      "step": "data_diagnostics",
+      "page": "page-datasets",
+      "result": "50\ndataset\n10\nreview queue\n{\n  \"audit\": {\n    \"n\": 50,\n    \"parse_errors\": 0,\n    \"duplicate_ids\": [],\n    \"duplicate_id_count\": 0,\n    \"missing\": {\n      \"id\": 0,\n      \"claim\": 0,\n      \"evidence\": 0\n    },\n    \"label_counts\": {\n      \"0\": 25,\n      \"1\": 25\n    },\n    \"imbalanced\": false,\n    \"text_len\": {\n      \"min\": 722,\n      \"max\": 8292,\n      \"mean\": 1692.6,\n      \"median\": 1423\n    },\n    \"near_duplicate_groups\": 2,\n    \"verdict\": \"OK\",\n    \"conflict_items\": [\n      {\n        \"id\": \"705"
+    },
+    {
+      "step": "reliability",
+      "page": "page-compare",
+      "result": "{\n  \"schema\": \"yuejian.reliability_report.v1\",\n  \"status\": \"COMPLETED\",\n  \"claim_level\": {\n    \"status\": \"COMPLETED\",\n    \"source\": \"C:\\\\Users\\\\YEHO\\\\Documents\\\\ChatGPT\\\\粤鉴AI\\\\yuejian-eval\\\\docs\\\\P2_EVIDENCE_20261229\\\\ragtruth_cls_model\",\n    \"model\": \"lettuce-large\",\n    \"dataset\": \"C:\\\\Users\\\\YEHO\\\\Documents\\\\ChatGPT\\\\粤鉴AI\\\\yuejian-eval\\\\examples\\\\ragtruth_generic\\\\ragtruth_generic_dev.jsonl\",\n    \"metrics\": {\n      \"total\": 50,\n      \"scored\": 50,\n      \"coverage\": 1,\n      \"accuracy\": 0.92,\n"
+    }
+  ],
+  "status": "COMPLETED"
+}

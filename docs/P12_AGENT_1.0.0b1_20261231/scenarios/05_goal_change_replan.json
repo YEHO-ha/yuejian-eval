@@ -1,0 +1,112 @@
+{
+  "scenario": "goal_change_replan",
+  "status": "COMPLETED",
+  "initial_plan": {
+    "task": "relation_eval",
+    "model": "m1",
+    "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\examples\\ragtruth_generic\\ragtruth_generic_dev.jsonl",
+    "labels": [
+      "supports",
+      "refutes",
+      "insufficient"
+    ]
+  },
+  "changed_plan": {
+    "task": "compare",
+    "models": [
+      "m1",
+      "m2"
+    ],
+    "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\examples\\ragtruth_generic\\ragtruth_generic_dev.jsonl",
+    "labels": [
+      "supports",
+      "refutes"
+    ]
+  },
+  "executed_after_change": {
+    "classification": {
+      "kind": "classification",
+      "total": 50,
+      "scored": 50,
+      "coverage": 1.0,
+      "total_rows": 50,
+      "scored_rows": 50,
+      "missing_predictions": 0,
+      "invalid_gold": 0,
+      "invalid_pred": 0,
+      "accuracy": 0.66,
+      "accuracy_scored": 0.66,
+      "accuracy_full_as_wrong": 0.66,
+      "macro_f1": 0.648615,
+      "macro_f1_gold_labels": 0.648615,
+      "per_class": {
+        "faithful": {
+          "precision": 0.617647,
+          "recall": 0.84,
+          "f1": 0.711864,
+          "support": 25
+        },
+        "hallucinated": {
+          "precision": 0.75,
+          "recall": 0.48,
+          "f1": 0.585366,
+          "support": 25
+        }
+      },
+      "confusion": {
+        "faithful": {
+          "faithful": 21,
+          "hallucinated": 4
+        },
+        "hallucinated": {
+          "faithful": 13,
+          "hallucinated": 12
+        }
+      }
+    },
+    "character_span": {
+      "kind": "character_span",
+      "total": 50,
+      "scored": 50,
+      "coverage": 1.0,
+      "total_rows": 50,
+      "scored_rows": 50,
+      "invalid_span_count": 0,
+      "rows_with_invalid_spans": 0,
+      "char_precision": 0.040318,
+      "char_recall": 0.955598,
+      "char_f1": 0.077372,
+      "exact_match": 0,
+      "exact_match_valid": 0,
+      "exact_match_full_as_wrong": 0
+    },
+    "comparison": {
+      "model_a": {
+        "n": 145,
+        "acc": 0.9103,
+        "recall_supports": 0.9149,
+        "recall_refutes": 0.8333,
+        "recall_insufficient": 0.98,
+        "macro_f1": 0.9089,
+        "auto_n": 139,
+        "coverage": 0.9586,
+        "auto_acc": 0.9281
+      },
+      "model_b": {
+        "n": 145,
+        "acc": 0.8552,
+        "recall_supports": 0.9149,
+        "recall_refutes": 0.6458,
+        "recall_insufficient": 1.0,
+        "macro_f1": 0.8474,
+        "auto_n": 114,
+        "coverage": 0.7862,
+        "auto_acc": 0.9211
+      }
+    }
+  },
+  "artifacts": [
+    "docs\\P12_AGENT_1.0.0b1_20261231\\scenarios\\runs\\goal_cls\\metrics.json",
+    "docs\\P12_AGENT_1.0.0b1_20261231\\scenarios\\runs\\goal_span\\metrics.json"
+  ]
+}

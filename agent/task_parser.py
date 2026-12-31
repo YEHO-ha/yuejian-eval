@@ -85,6 +85,11 @@ def parse_task(text, cfg=None, context=None):
     cfg = cfg or load_config()
     context = context or {}
     task = _target_task(text)
+    # An explicit comparison phrase must win over the mere presence of
+    # "supports/refutes" in the same sentence.  "换成" is intentionally excluded
+    # here: it is an elliptical follow-up that may inherit a non-compare task.
+    if any(x in text.lower() for x in ("比较", "对比", "相比", "compare", "comparison")):
+        task = "compare"
     # Elliptical follow-up turns often contain no model/dataset token at all.
     # They inherit an explicitly selected value from the previous turn, never a
     # global default and never an invented alias.
@@ -148,9 +153,14 @@ def parse_task(text, cfg=None, context=None):
             raise AgentError("compare needs at least two configured model aliases")
         if not dataset:
             raise AgentError("compare needs a dataset alias or .jsonl path")
+        labels = list(context.get("labels") or ["supports", "refutes", "insufficient"])
+        binary_hint = bool(re.search(r"二分类|binary|两类|兩類|supports\s*(?:/|和|与|、)\s*refutes", text, re.IGNORECASE))
+        trinary_hint = bool(re.search(r"三分类|三分類|三态|三態|three-way|trinary|insufficient", text, re.IGNORECASE))
+        if binary_hint and not trinary_hint:
+            labels = ["supports", "refutes"]
         return validate_task_spec({"task": "compare", "dataset": dataset,
                                    "models": [{"name": n, "path": n} for n in found],
-                                   "labels": ["supports", "refutes", "insufficient"],
+                                   "labels": labels,
                                    "max_length": 384, "device": "cuda",
                                    "source_text": text, "plan": ["compare_models"],
                                    "requires_confirmation": True})

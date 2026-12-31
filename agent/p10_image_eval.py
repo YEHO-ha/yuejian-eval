@@ -66,6 +66,10 @@ def main(argv=None):
     ap.add_argument("--out", required=True)
     ap.add_argument("--max-images", type=int, default=0)
     ap.add_argument("--image-size", type=int, default=256)
+    ap.add_argument("--encoder-weights", default=None,
+                    help="local torchvision wide_resnet50_2 weights; required for offline evaluation")
+    ap.add_argument("--calib-json", default=None,
+                    help="optional external calibration thresholds {'image_threshold':..,'pixel_threshold':..}")
     args = ap.parse_args(argv)
     os.makedirs(args.out, exist_ok=True)
     device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -108,20 +112,35 @@ def main(argv=None):
 
         def __getitem__(self, idx):
             p = self.img_paths[idx]
-            img = cv2.cvtColor(cv2.imread(p), cv2.COLOR_BGR2RGB)
+            raw = cv2.imread(p)
+            if raw is None:
+                raise ValueError("IMAGE_READ_ERROR: %s" % p)
+            img = cv2.cvtColor(raw, cv2.COLOR_BGR2RGB)
             img = cv2.resize(img.astype(np.float32) / 255.0, self.resize)
             img = self.transform(img).float()
             gt = self.gt_paths[idx]
             if gt == 0:
                 mask = torch.zeros([1, img.shape[-1], img.shape[-1]])
             else:
-                mask = self.gt_transform(Image.open(gt))
+                mask = self.gt_transform(Image.open(gt).convert("L"))
             return img, mask, self.labels[idx], self.types[idx], p
 
-    ckpt = torch.load(args.checkpoint, map_location="cpu")
-    encoder, bn = wide_resnet50_2(pretrained=True)
+    try:
+        ckpt = torch.load(args.checkpoint, map_location="cpu", weights_only=True)
+    except Exception as exc:
+        raise SystemExit("UNSAFE_CHECKPOINT_REJECTED: %s (P12 does not load arbitrary pickle objects)" % exc)
+    encoder, bn = wide_resnet50_2(pretrained=False)
+    if args.encoder_weights:
+        if not os.path.isfile(args.encoder_weights):
+            raise SystemExit("ENCODER_WEIGHTS_UNAVAILABLE: %s" % args.encoder_weights)
+        state = torch.load(args.encoder_weights, map_location="cpu", weights_only=True)
+        encoder.load_state_dict(state)
     decoder = de_wide_resnet50_2(pretrained=False)
     rec = APR(base=64, temp=0.5, sigma=0.1)
+    if "encoder" in ckpt:
+        encoder.load_state_dict(ckpt["encoder"])
+    elif not args.encoder_weights:
+        raise SystemExit("ENCODER_WEIGHTS_UNAVAILABLE: pass --encoder-weights or use a checkpoint containing an encoder state")
     if "bn" in ckpt:
         bn.load_state_dict(ckpt["bn"])
     if "decoder" in ckpt:
@@ -187,31 +206,61 @@ def main(argv=None):
     pix_score = np.concatenate(pixel_scores)
     neg = s[y_true == 0]
     pos = s[y_true == 1]
-    threshold = float(np.percentile(neg, 95)) if len(neg) else None
+    calib = {}
+    if args.calib_json:
+        with open(args.calib_json, encoding="utf-8-sig") as fh:
+            calib = json.load(fh)
+    threshold = (float(calib["image_threshold"]) if calib.get("image_threshold") is not None
+                 else (float(np.percentile(neg, 95)) if len(neg) else None))
     neg_pix = pix_score[pix_true == 0]
     pos_pix = pix_score[pix_true == 1]
-    pixel_threshold = float(np.percentile(neg_pix, 95)) if len(neg_pix) else None
+    pixel_threshold = (float(calib["pixel_threshold"]) if calib.get("pixel_threshold") is not None
+                       else (float(np.percentile(neg_pix, 95)) if len(neg_pix) else None))
+    threshold_source = "external_calib" if args.calib_json else "in_sample_normal_p95"
+
+    def _safe_auc(y, score):
+        try:
+            return float(roc_auc_score(y, score))
+        except ValueError:
+            return None
+
+    def _safe_ap(y, score):
+        try:
+            return float(average_precision_score(y, score))
+        except ValueError:
+            return None
+
     metrics = {
-        "schema": "yuejian.p10_image_anomaly.v1",
+        "schema": "yuejian.image_anomaly.v2",
         "category": args.category,
         "dataset": category_dir,
         "dataset_path": args.dataset_path,
         "checkpoint": os.path.abspath(args.checkpoint),
         "checkpoint_sha256": _sha(args.checkpoint),
-        "n_images": int(len(rows)),
+        "n_total": int(len(rows)), "n_images": int(len(rows)), "n_scored": int(len(rows)),
+        "n_failed": 0, "failure_counts": {},
         "n_normal": int((y_true == 0).sum()),
         "n_anomalous": int((y_true == 1).sum()),
-        "image_auroc": float(roc_auc_score(y_true, s)),
-        "image_ap": float(average_precision_score(y_true, s)),
-        "pixel_auroc": float(roc_auc_score(pix_true, pix_score)),
-        "pixel_ap": float(average_precision_score(pix_true, pix_score)),
+        "n_pos": int((y_true == 1).sum()), "n_neg": int((y_true == 0).sum()),
+        "prevalence": round(float((y_true == 1).mean()), 8) if len(y_true) else None,
+        "image_auroc": _safe_auc(y_true, s),
+        "image_ap": _safe_ap(y_true, s),
+        "pixel_auroc": _safe_auc(pix_true, pix_score),
+        "pixel_ap": _safe_ap(pix_true, pix_score),
+        "n_pos_pixels": int((pix_true == 1).sum()),
+        "n_neg_pixels": int((pix_true == 0).sum()),
         "image_threshold_normal_p95": threshold,
         "pixel_threshold_normal_p95": pixel_threshold,
         "fpr_at_threshold": float((neg >= threshold).mean()) if threshold is not None and len(neg) else None,
         "miss_rate_at_threshold": float((pos < threshold).mean()) if threshold is not None and len(pos) else None,
         "pixel_fpr_at_threshold": float((neg_pix >= pixel_threshold).mean()) if pixel_threshold is not None and len(neg_pix) else None,
         "pixel_miss_rate_at_threshold": float((pos_pix < pixel_threshold).mean()) if pixel_threshold is not None and len(pos_pix) else None,
-        "threshold_policy": "normal-image / normal-pixel 95th percentile from the same real test split; documented, not hidden",
+        "threshold_source": threshold_source,
+        "calibration_split": args.calib_json or "same_test_split",
+        "threshold_is_operational": True,
+        "generalization_claim": bool(args.calib_json),
+        "threshold_policy": ("external calibration JSON" if args.calib_json
+                             else "normal-image / normal-pixel 95th percentile from the same real test split; operational only, not a generalization estimate"),
         "training": False,
     }
     with open(os.path.join(args.out, "metrics.json"), "w", encoding="utf-8", newline="\n") as fh:

@@ -1,0 +1,6 @@
+{"id": "IMG000", "image": "fixtures/images/img_000.png", "mask": "fixtures/masks/img_000.png", "label": 0, "score": 0.1, "note": "trial_fixture=true; not_benchmark=true"}
+{"id": "IMG001", "image": "fixtures/images/img_001.png", "mask": "fixtures/masks/img_001.png", "label": 0, "score": 0.1, "note": "trial_fixture=true; not_benchmark=true"}
+{"id": "IMG002", "image": "fixtures/images/img_002.png", "mask": "fixtures/masks/img_002.png", "label": 0, "score": 0.1, "note": "trial_fixture=true; not_benchmark=true"}
+{"id": "IMG003", "image": "fixtures/images/img_003.png", "mask": "fixtures/masks/img_003.png", "label": 1, "score": 0.9, "note": "trial_fixture=true; not_benchmark=true"}
+{"id": "IMG004", "image": "fixtures/images/img_004.png", "mask": "fixtures/masks/img_004.png", "label": 1, "score": 0.9, "note": "trial_fixture=true; not_benchmark=true"}
+{"id": "IMG005", "image": "fixtures/images/img_005.png", "mask": "fixtures/masks/img_005.png", "label": 1, "score": 0.9, "note": "trial_fixture=true; not_benchmark=true"}

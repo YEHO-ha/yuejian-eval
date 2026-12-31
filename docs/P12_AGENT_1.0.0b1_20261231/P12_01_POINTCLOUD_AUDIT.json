@@ -1,0 +1,104 @@
+{
+  "schema": "yuejian.p12_pointcloud_audit.v1",
+  "status": "PASS",
+  "source": {
+    "p11_dir": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\docs\\P11_AGENT_0.8.0_20261231\\pointcloud\\redkitchen_506_bounded",
+    "predictions_sha256": "867f91364af3a4e3c5b4465a40cc4d62d5c8c8c3c5fd1978c060a31ce224ec99",
+    "historical_metrics_sha256": "2c0baec5ce6e78fdf0e7e06ba608fcbedea3bfe8a4aa1a0d5bb4499f8fcbcc40",
+    "gt_info": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\data\\p11_pointcloud\\raw\\3dmatch\\7-scenes-redkitchen-evaluation\\7-scenes-redkitchen-evaluation\\gt.info",
+    "n_pairs": 506,
+    "n_pairs_with_covariance": 506
+  },
+  "historical_p11": {
+    "n": 506,
+    "n_rre_rte": 506,
+    "n_inlier_ratio": 371,
+    "n_feature_matching": 371,
+    "inlier_ratio": 0.17645438,
+    "feature_matching_recall": 0.42048518,
+    "rotation_error_deg": 80.03377707,
+    "translation_error": 2.12153647,
+    "registration_recall": 0.0,
+    "rmse": 0.03645819
+  },
+  "recomputed_custom": {
+    "inlier_ratio": 0.17645438,
+    "rmse": 0.03645819,
+    "rotation_error_deg": 80.03377707,
+    "translation_error": 2.12153647,
+    "registration_recall_custom": 0.0,
+    "feature_matching_recall_valid": 0.42048518
+  },
+  "denominator": {
+    "n_pairs_total": 506,
+    "n_with_gt_transform": 506,
+    "n_with_pred_transform": 506,
+    "n_with_pred_correspondences": 0,
+    "n_with_pred_correspondence_evidence": 371,
+    "n_computed_inlier_ratio": 0,
+    "n_supplied_inlier_ratio": 371,
+    "n_invalid_correspondences": 0,
+    "n_missing_correspondences": 135,
+    "n_inlier_ratio": 371,
+    "n_processed": 506,
+    "n_excluded": 0
+  },
+  "failure_counts": {
+    "NO_PREDICTED_CORRESPONDENCES": 135,
+    "NO_REFERENCE_TRANSFORM": 0,
+    "NO_PREDICTED_TRANSFORM": 0,
+    "CORRESPONDENCE_ERROR": 0,
+    "CORRESPONDENCE_INDEX_OUT_OF_RANGE": 0,
+    "INVALID_GT_TRANSFORM": 0,
+    "INVALID_PRED_TRANSFORM": 0,
+    "UNIT_NOT_METERS": 0,
+    "DIRECTION_SUSPECT": 0
+  },
+  "fmr": {
+    "full": 0.3083004,
+    "valid_only": 0.42048518,
+    "computed_only_full": 0.0,
+    "computed_only_valid": null,
+    "denominator_full": 506,
+    "denominator_valid": 371,
+    "denominator_computed": 0,
+    "n_hits": 156,
+    "n_missing_correspondences": 135,
+    "missing_as_failure": true,
+    "threshold_ratio": 0.05,
+    "definition": "FMR_full = hits / all pairs (missing correspondences count as failure); FMR_valid = hits / pairs with inlier_ratio"
+  },
+  "fmr_official": {
+    "full": 0.0,
+    "valid_only": null,
+    "denominator_full": 506,
+    "denominator_valid": 0,
+    "n_hits": 0,
+    "acceptance_radius_m": 0.1,
+    "inlier_ratio_threshold": 0.05,
+    "status": "NOT_COMPUTED_MISSING_CORRESPONDENCES"
+  },
+  "official_registration_recall": {
+    "value": 0.00197628,
+    "threshold_rmse_m": 0.2,
+    "denominator": 506,
+    "n_pairs_total": 506,
+    "status": "COMPUTED"
+  },
+  "checks": {
+    "n_total_506": true,
+    "n_with_gt_506": true,
+    "n_valid_ir_371": true,
+    "n_missing_correspondence_135": true,
+    "fmr_full_156_of_506": true,
+    "fmr_valid_156_of_371": true,
+    "custom_metrics_reproduced": true,
+    "official_rr_has_covariance": true
+  },
+  "notes": [
+    "No P11 file is modified; this is a new audit artifact.",
+    "FMR_full treats the 135 missing-correspondence rows as failures; FMR_valid uses 371.",
+    "Official RR uses gt.info 6x6 covariance and sqrt(compute_transform_error) < 0.2 m.",
+    "Official FMR cannot be recomputed from this archive because raw correspondence points were not saved; the custom FMR is the audited FMR here."
+  ]
+}

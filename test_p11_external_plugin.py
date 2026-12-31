@@ -24,7 +24,7 @@ class ExternalPluginTest(unittest.TestCase):
         loaded = load_external_plugin(
             path, allowed_roots=[os.path.join(ROOT, "examples", "p11_plugins")],
             approved_sha256=hashlib.sha256(open(path, "rb").read()).hexdigest(),
-            expected_kind="metric")
+            expected_kind="metric", allow_execution=True)
         self.assertEqual(loaded["manifest"]["id"], "p11_demo_exact_match")
         result = loaded["plugin"].compute([("a", "a"), ("a", "b")])
         self.assertAlmostEqual(result["exact_match"], 0.5)
@@ -46,7 +46,7 @@ class ExternalPluginTest(unittest.TestCase):
         loaded = load_external_plugin(
             path, allowed_roots=[os.path.join(ROOT, "examples", "p11_plugins")],
             approved_sha256=hashlib.sha256(open(path, "rb").read()).hexdigest(),
-            expected_kind="metric", register_into=reg)
+            expected_kind="metric", register_into=reg, allow_execution=True)
         self.assertEqual(reg.get("p11_demo_exact_match", "metric"), loaded["plugin"])
         self.assertIn("p11_demo_exact_match", [x["id"] for x in reg.list("metric")])
 

@@ -229,6 +229,12 @@ def main(argv=None):
     pl.add_argument("--sha256", required=True)
     pl.add_argument("--kind", choices=("task", "dataset", "model", "metric", "diagnostic", "report"))
     pl.add_argument("--class-name", default="Plugin")
+    pl.add_argument("--allow-exec", action="store_true",
+                    help="explicitly authorize running this plugin in a worker process")
+    pl.add_argument("--trust-store", default=None)
+    pl.add_argument("--timeout-seconds", type=float, default=None)
+    pl.add_argument("--memory-mb", type=int, default=None)
+    pl.add_argument("--allow-network", action="store_true")
     pl.add_argument("--out")
 
     p = sub.add_parser("doctor", help="first-use diagnostics: frozen engine, plugins, optional deps")
@@ -467,9 +473,14 @@ def main(argv=None):
                                               approved_sha256=a.sha256,
                                               expected_kind=a.kind,
                                               class_name=a.class_name,
-                                              register_into=registry)
+                                              register_into=registry,
+                                              allow_execution=a.allow_exec,
+                                              trust_store_path=a.trust_store,
+                                              timeout_seconds=a.timeout_seconds,
+                                              memory_mb=a.memory_mb,
+                                              allow_network=a.allow_network)
                 _dump({"loaded": loaded["manifest"], "sha256": loaded["sha256"],
-                       "validation": registry.validate()}, a.out)
+                       "policy": loaded.get("policy"), "validation": registry.validate()}, a.out)
             return 0
         if a.cmd == "doctor":
             from .doctor import run_doctor

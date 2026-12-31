@@ -727,3 +727,17 @@
 | 单元测试 | **963 passed**（新增 test_ensemble_eval 7 项） |
 | 新增 | `tools/ensemble_eval.py`（第 101 个工具）：N 个模型概率 dump 同 id → 各成员 acc/macro-F1/per-class recall + 等权概率平均集成 + 集成−成员均值Δ；`--mode binary` 分组；order/长度不一致即拒（不按位对齐） |
 | E2E | R-Drop@4500 三 seed dev2 真实 probs → 集成 acc .8507 / macro .8257，member_mean .8482，Δ+0.25pp（复现 r523） |
+## 1.0.0b1 — 2026-12-31（P13 产品收敛：模型诊断 / 数据诊断 / 可靠性评测）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 1.0.0b1（冻结引擎 0.6.0rc1） |
+| 单元测试 | **1391 passed**（skipped=1） |
+| 功能台账 | 190 个 agent/tools 模块：core 33 / professional 49 / foundation 45 / experimental 63，audit.ok=true |
+| 首页 | 三核心入口；14 个既有页面保留 |
+| 真实模型 | RAGTruth 50 条：lettuce-large 0.92 vs mDeBERTa 0.68；配对 n=50 Δ=-24.0pp，McNemar p=.007538 |
+| 数据诊断 | 50 行；2 个近似重复组；10 条复核队列导出；源文件字节未改动 |
+| 可靠性 | 声明级 acc .92；字符级 char F1 .64265；缺层 NOT_PROVIDED |
+| 候选 wheel | `dist_p13/yuejian_eval-1.0.0b1-py3-none-any.whl` 1,234,242 B SHA256 `84f5652c…9372` |
+| 验证 | Windows venv + Linux --target 安装并真实跑通数据/模型/可靠性路径 |
+| 边界 | 人工试用 BLOCKED_NO_REAL_PARTICIPANT；仅私有仓，不公开推送 |

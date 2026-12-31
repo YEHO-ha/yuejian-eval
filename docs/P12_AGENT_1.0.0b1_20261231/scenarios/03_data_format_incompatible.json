@@ -1,0 +1,99 @@
+{
+  "scenario": "data_format_incompatible",
+  "status": "RECOVERED",
+  "detected": [
+    {
+      "field": "text",
+      "expected": "text",
+      "available": [
+        "claim",
+        "evidence",
+        "gold",
+        "id"
+      ]
+    },
+    {
+      "field": "label",
+      "expected": "label",
+      "available": [
+        "claim",
+        "evidence",
+        "gold",
+        "id"
+      ]
+    },
+    {
+      "field": "context",
+      "expected": "context",
+      "available": [
+        "claim",
+        "evidence",
+        "gold",
+        "id"
+      ]
+    },
+    {
+      "field": "spans",
+      "expected": "gold_spans",
+      "available": [
+        "claim",
+        "evidence",
+        "gold",
+        "id"
+      ]
+    }
+  ],
+  "proposed_fix": {
+    "fields": {
+      "id": "id",
+      "text": "claim",
+      "context": "evidence",
+      "label": "gold"
+    },
+    "reason": "claim/evidence/gold columns need explicit field mapping"
+  },
+  "fixed_run": {
+    "kind": "classification",
+    "total": 4,
+    "scored": 4,
+    "coverage": 1.0,
+    "total_rows": 4,
+    "scored_rows": 4,
+    "missing_predictions": 0,
+    "invalid_gold": 0,
+    "invalid_pred": 0,
+    "accuracy": 0.5,
+    "accuracy_scored": 0.5,
+    "accuracy_full_as_wrong": 0.5,
+    "macro_f1": 0.333334,
+    "macro_f1_gold_labels": 0.333334,
+    "per_class": {
+      "faithful": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 2
+      },
+      "hallucinated": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.666667,
+        "support": 2
+      }
+    },
+    "confusion": {
+      "faithful": {
+        "faithful": 0,
+        "hallucinated": 2
+      },
+      "hallucinated": {
+        "faithful": 0,
+        "hallucinated": 2
+      }
+    }
+  },
+  "artifacts": [
+    "docs\\P12_AGENT_1.0.0b1_20261231\\scenarios\\runs\\incompatible_fixed\\metrics.json",
+    "docs\\P12_AGENT_1.0.0b1_20261231\\scenarios\\runs\\incompatible_fixed\\run.json"
+  ]
+}

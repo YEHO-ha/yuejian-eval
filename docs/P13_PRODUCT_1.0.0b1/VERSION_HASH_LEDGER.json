@@ -1,0 +1,38 @@
+{
+  "schema": "yuejian.version_hash_ledger.v1",
+  "version": "1.0.0b1",
+  "date": "2026-12-31",
+  "baseline": {
+    "reference": "P11 0.8.0rc1 / commit 530f170",
+    "wheel": "dist_p11/yuejian_eval-0.8.0rc1-py3-none-any.whl",
+    "sha256": "b250cf1825a7707c12eb4c8067b82a6b0a4108cb2582afce4f1cca548013f212"
+  },
+  "final_wheel": {
+    "path": "dist_p13/yuejian_eval-1.0.0b1-py3-none-any.whl",
+    "size_bytes": 1234242,
+    "sha256": "84f5652cc6632f2921e8e92e63d6d12c7a9eb853d9084edf75fbc173329b9372"
+  },
+  "frozen_engine": {
+    "version": "0.6.0rc1",
+    "files": {
+      "yuejian_eval.py": "175c88a9d9526aa8e7544735692742bba2d6e3c378c639fa357fd49825780f09",
+      "backends.py": "9608ff67a4e1f3c928e1a1779a40523e31382d4acdf56436e3d263b523988b6c",
+      "span_backend.py": "70ddf7877b8a679b79001f05b432520d6af9eec68bcd3841b3929aa41285b28c"
+    }
+  },
+  "test_count": 1391,
+  "acceptance": {
+    "status": "COMPLETED",
+    "path": "docs/P13_PRODUCT_1.0.0b1/acceptance.json",
+    "model_paired_n": 50,
+    "model_delta_pp": -24.0,
+    "review_queue_n": 10,
+    "claim_accuracy": 0.92,
+    "char_f1": 0.64265
+  },
+  "notes": [
+    "P11 dist_p11 wheel retained for rollback.",
+    "No public push; private archive sync only.",
+    "Human trial remains BLOCKED_NO_REAL_PARTICIPANT."
+  ]
+}

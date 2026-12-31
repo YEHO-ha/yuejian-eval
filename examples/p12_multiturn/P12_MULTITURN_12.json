@@ -1,0 +1,17 @@
+{
+  "schema": "yuejian.p12_multiturn_cases.v1",
+  "cases": [
+    {"id": "MT01", "turns": ["用 m1 在 dev 上做三态评测", "换成二分类，只保留 supports/refutes"], "expected": {"task": "relation_eval", "model": "m1", "dataset": "d", "labels": ["supports", "refutes"]}},
+    {"id": "MT02", "turns": ["用 m_span 在 dev 上做 span 评测", "模型不变，数据集不变"], "expected": {"task": "span_eval", "model": "m_span", "dataset": "d"}},
+    {"id": "MT03", "turns": ["比较 m1 和 m2 在 dev 上", "换成 smoke12，模型不变"], "expected": {"task": "compare", "models": ["m1", "m2"], "dataset": "smoke12", "labels": ["supports", "refutes", "insufficient"]}},
+    {"id": "MT04", "turns": ["比较 m2 和 m1 在 dev 上", "换成 smoke12，模型不变"], "expected": {"task": "compare", "models": ["m2", "m1"], "dataset": "smoke12", "labels": ["supports", "refutes", "insufficient"]}},
+    {"id": "MT05", "turns": ["检查 dev 数据质量", "然后用 m1 做三态评测"], "expected": {"task": "relation_eval", "model": "m1", "dataset": "d"}},
+    {"id": "MT06", "turns": ["用 m1 在 dev 上评测", "再比较 m1 和 m2"], "expected": {"task": "compare", "models": ["m1", "m2"], "dataset": "d", "labels": ["supports", "refutes", "insufficient"]}},
+    {"id": "MT07", "turns": ["用 m1 在 dev 上做关系评测", "数据集换成 smoke12"], "expected": {"task": "relation_eval", "model": "m1", "dataset": "smoke12"}},
+    {"id": "MT08", "turns": ["用 m2 在 dev 上做关系评测", "标签改成 supports/refutes/insufficient"], "expected": {"task": "relation_eval", "model": "m2", "dataset": "d", "labels": ["supports", "refutes", "insufficient"]}},
+    {"id": "MT09", "turns": ["比较 m1 和 m2 在 dev 上", "只看 supports/refutes"], "expected": {"task": "compare", "models": ["m1", "m2"], "dataset": "d", "labels": ["supports", "refutes"]}},
+    {"id": "MT10", "turns": ["用 m1 在 dev 上做三态评测", "模型改成 m2"], "expected": {"task": "relation_eval", "model": "m2", "dataset": "d"}},
+    {"id": "MT11", "turns": ["用 m2 在 dev 上做三态评测", "数据集不变，模型改成 m1"], "expected": {"task": "relation_eval", "model": "m1", "dataset": "d"}},
+    {"id": "MT12", "turns": ["比较 m1 和 m2 在 dev 上", "换成 smoke12"], "expected": {"task": "compare", "models": ["m1", "m2"], "dataset": "smoke12", "labels": ["supports", "refutes", "insufficient"]}}
+  ]
+}

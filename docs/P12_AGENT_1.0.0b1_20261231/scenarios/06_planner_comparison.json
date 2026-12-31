@@ -1,0 +1,186 @@
+{
+  "scenario": "planner_fair_comparison",
+  "status": "COMPLETED",
+  "note": "rule and auto run offline; llm is blocked if no endpoint is authorized; auto reports rule_fallback with llm_calls=0",
+  "arms": {
+    "rule": [
+      {
+        "text": "比较 m1 和 m2 在 dev 上",
+        "ok": true,
+        "task": "compare",
+        "planner": {
+          "kind": "rule",
+          "status": "offline_rule",
+          "llm_verified": false,
+          "reason": "deterministic parser; not an LLM"
+        },
+        "planner_kind": null,
+        "llm_calls": 0,
+        "latency_s": 0.0019
+      },
+      {
+        "text": "用 m1 在 dev 上做三态评测",
+        "ok": true,
+        "task": "relation_eval",
+        "planner": {
+          "kind": "rule",
+          "status": "offline_rule",
+          "llm_verified": false,
+          "reason": "deterministic parser; not an LLM"
+        },
+        "planner_kind": null,
+        "llm_calls": 0,
+        "latency_s": 0.0017
+      },
+      {
+        "text": "检查 broken 数据质量",
+        "ok": true,
+        "task": "data_quality",
+        "planner": {
+          "kind": "rule",
+          "status": "offline_rule",
+          "llm_verified": false,
+          "reason": "deterministic parser; not an LLM"
+        },
+        "planner_kind": null,
+        "llm_calls": 0,
+        "latency_s": 0.0017
+      },
+      {
+        "text": "用 m1 在 dev 上做关系评测",
+        "ok": true,
+        "task": "relation_eval",
+        "planner": {
+          "kind": "rule",
+          "status": "offline_rule",
+          "llm_verified": false,
+          "reason": "deterministic parser; not an LLM"
+        },
+        "planner_kind": null,
+        "llm_calls": 0,
+        "latency_s": 0.0012
+      },
+      {
+        "text": "用 m1 在 dev 上做三态评测",
+        "ok": true,
+        "task": "relation_eval",
+        "planner": {
+          "kind": "rule",
+          "status": "offline_rule",
+          "llm_verified": false,
+          "reason": "deterministic parser; not an LLM"
+        },
+        "planner_kind": null,
+        "llm_calls": 0,
+        "latency_s": 0.0011
+      }
+    ],
+    "auto": [
+      {
+        "text": "比较 m1 和 m2 在 dev 上",
+        "ok": true,
+        "task": "compare",
+        "planner": {
+          "kind": "rule",
+          "status": "rule_fallback_unverified",
+          "llm_verified": false,
+          "reason": "no configured LLM backend (no endpoint/command)"
+        },
+        "planner_kind": null,
+        "llm_calls": 0,
+        "latency_s": 0.0017
+      },
+      {
+        "text": "用 m1 在 dev 上做三态评测",
+        "ok": true,
+        "task": "relation_eval",
+        "planner": {
+          "kind": "rule",
+          "status": "rule_fallback_unverified",
+          "llm_verified": false,
+          "reason": "no configured LLM backend (no endpoint/command)"
+        },
+        "planner_kind": null,
+        "llm_calls": 0,
+        "latency_s": 0.0016
+      },
+      {
+        "text": "检查 broken 数据质量",
+        "ok": true,
+        "task": "data_quality",
+        "planner": {
+          "kind": "rule",
+          "status": "rule_fallback_unverified",
+          "llm_verified": false,
+          "reason": "no configured LLM backend (no endpoint/command)"
+        },
+        "planner_kind": null,
+        "llm_calls": 0,
+        "latency_s": 0.0015
+      },
+      {
+        "text": "用 m1 在 dev 上做关系评测",
+        "ok": true,
+        "task": "relation_eval",
+        "planner": {
+          "kind": "rule",
+          "status": "rule_fallback_unverified",
+          "llm_verified": false,
+          "reason": "no configured LLM backend (no endpoint/command)"
+        },
+        "planner_kind": null,
+        "llm_calls": 0,
+        "latency_s": 0.0017
+      },
+      {
+        "text": "用 m1 在 dev 上做三态评测",
+        "ok": true,
+        "task": "relation_eval",
+        "planner": {
+          "kind": "rule",
+          "status": "rule_fallback_unverified",
+          "llm_verified": false,
+          "reason": "no configured LLM backend (no endpoint/command)"
+        },
+        "planner_kind": null,
+        "llm_calls": 0,
+        "latency_s": 0.0016
+      }
+    ],
+    "llm": {
+      "status": "BLOCKED_NO_AUTHORIZED_LLM_ENDPOINT",
+      "rows": [
+        {
+          "text": "比较 m1 和 m2 在 dev 上",
+          "ok": false,
+          "error": "AgentError: LLM planner unavailable: no configured LLM backend (no endpoint/command)",
+          "latency_s": 0.0003
+        },
+        {
+          "text": "用 m1 在 dev 上做三态评测",
+          "ok": false,
+          "error": "AgentError: LLM planner unavailable: no configured LLM backend (no endpoint/command)",
+          "latency_s": 0.0001
+        },
+        {
+          "text": "检查 broken 数据质量",
+          "ok": false,
+          "error": "AgentError: LLM planner unavailable: no configured LLM backend (no endpoint/command)",
+          "latency_s": 0.0
+        },
+        {
+          "text": "用 m1 在 dev 上做关系评测",
+          "ok": false,
+          "error": "AgentError: LLM planner unavailable: no configured LLM backend (no endpoint/command)",
+          "latency_s": 0.0001
+        },
+        {
+          "text": "用 m1 在 dev 上做三态评测",
+          "ok": false,
+          "error": "AgentError: LLM planner unavailable: no configured LLM backend (no endpoint/command)",
+          "latency_s": 0.0
+        }
+      ]
+    }
+  }
+}

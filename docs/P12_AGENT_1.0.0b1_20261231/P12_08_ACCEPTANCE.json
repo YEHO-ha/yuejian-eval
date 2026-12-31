@@ -1,0 +1,28 @@
+{
+  "schema": "yuejian.p12.acceptance.v1",
+  "wheel": {
+    "path": "dist_p12\\yuejian_eval-1.0.0b1-py3-none-any.whl",
+    "size": 1211956,
+    "sha256": "4eb3f65ee27efdb334766fb47021e9789a23de71c5eceeaa309805bbb1f9af28"
+  },
+  "versions": {
+    "package": "1.0.0b1",
+    "agent": "1.0.0b1",
+    "engine": "0.6.0rc1"
+  },
+  "frozen_engine_sha256": {
+    "yuejian_eval.py": "175c88a9d9526aa8e7544735692742bba2d6e3c378c639fa357fd49825780f09",
+    "backends.py": "9608ff67a4e1f3c928e1a1779a40523e31382d4acdf56436e3d263b523988b6c",
+    "span_backend.py": "70ddf7877b8a679b79001f05b432520d6af9eec68bcd3841b3929aa41285b28c"
+  },
+  "items": {
+    "P12-01": "PASS",
+    "P12-02": "BLOCKED_NO_LEGAL_PRETRAINED_WEIGHTS",
+    "P12-03": "PASS",
+    "P12-04": "PASS_LLM_BLOCKED_NO_ENDPOINT",
+    "P12-05": "PASS_NO_REAL_MODEL_CLICKTHROUGH",
+    "P12-06": "PASS_HUMAN_TRIAL_BLOCKED_NO_PARTICIPANT",
+    "P12-07": "PARTIAL_PRIVATE_CANDIDATE",
+    "P12-08": "PASS"
+  }
+}

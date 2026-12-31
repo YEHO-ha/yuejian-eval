@@ -155,21 +155,35 @@ class AnomalyDetectionMetricPlugin(MetricPlugin):
 
     @staticmethod
     def _ap(scored):
+        """Tie-aware average precision (step-wise recall increments)."""
         pos = [s for s, y in scored if int(y) == 1]
         neg = [s for s, y in scored if int(y) == 0]
         if not pos:
             return None
-        # average precision over descending score order (tie-aware)
+        if not neg:
+            return 1.0
         ordered = sorted(scored, key=lambda x: x[0], reverse=True)
+        total_pos = len(pos)
         tp = fp = 0
-        points = []
-        for score, label in ordered:
-            if int(label) == 1:
-                tp += 1
-            else:
-                fp += 1
-            points.append((tp / float(tp + fp), tp / float(len(pos))))
-        return sum(p for _, p in points) / len(points) if points else None
+        prev_recall = 0.0
+        ap = 0.0
+        i = 0
+        while i < len(ordered):
+            score = ordered[i][0]
+            group_tp = group_fp = 0
+            while i < len(ordered) and ordered[i][0] == score:
+                if int(ordered[i][1]) == 1:
+                    group_tp += 1
+                else:
+                    group_fp += 1
+                i += 1
+            tp += group_tp
+            fp += group_fp
+            recall = tp / float(total_pos)
+            precision = tp / float(tp + fp) if (tp + fp) else 0.0
+            ap += (recall - prev_recall) * precision
+            prev_recall = recall
+        return ap
 
     def compute(self, pairs, task=None):
         scored = []
@@ -194,11 +208,18 @@ class AnomalyDetectionMetricPlugin(MetricPlugin):
                    if negatives else None)
             miss = (sum(1 for s in positives if s < float(threshold)) / float(len(positives))
                     if positives else None)
+        n_pos = sum(1 for _, y in scored if int(y) == 1)
+        n_neg = sum(1 for _, y in scored if int(y) == 0)
+        n_pos_pix = sum(1 for _, y in pixel_scored if int(y) == 1)
+        n_neg_pix = sum(1 for _, y in pixel_scored if int(y) == 0)
         return {"image_auroc": self._auroc(scored), "image_ap": self._ap(scored),
                 "pixel_auroc": self._auroc(pixel_scored), "pixel_ap": self._ap(pixel_scored),
                 "fpr_at_threshold": fpr, "miss_rate_at_threshold": miss,
                 "threshold": threshold, "n_scored": len(scored), "n_pixels": len(pixel_scored),
-                "note": "image/pixel metrics use external scores and reference labels; masks are not fabricated."}
+                "n_pos": n_pos, "n_neg": n_neg,
+                "prevalence": round(n_pos / float(n_pos + n_neg), 8) if (n_pos + n_neg) else None,
+                "n_pos_pixels": n_pos_pix, "n_neg_pixels": n_neg_pix,
+                "note": "image/pixel metrics use external scores and reference labels; masks are not fabricated; AP is tie-aware and requires both classes."}
 
 
 class PointCloudRegistrationMetricPlugin(MetricPlugin):
@@ -211,28 +232,40 @@ class PointCloudRegistrationMetricPlugin(MetricPlugin):
         provenance="deterministic registration metric; no text logic")
 
     def compute(self, pairs, task=None):
-        rows = [r for r in pairs or [] if isinstance(r, dict)]
-        if not rows:
-            return {"rmse": None, "inlier_ratio": None, "registration_recall": None,
-                    "feature_matching_recall": None, "rotation_error_deg": None,
-                    "translation_error": None, "n": 0}
-        def mean(key):
-            values = [float(r[key]) for r in rows if r.get(key) is not None]
-            return round(sum(values) / len(values), 6) if values else None
-        registered = [bool(r.get("registered")) for r in rows if r.get("registered") is not None]
-        if not registered:
-            eligible = [r for r in rows
-                        if r.get("rotation_error_deg") is not None and r.get("translation_error") is not None]
-            registered = [float(r["rotation_error_deg"]) < 5.0 and float(r["translation_error"]) < 0.3
-                          for r in eligible]
-        return {"rmse": mean("rmse"),
-                "inlier_ratio": mean("inlier_ratio"),
-                "feature_matching_recall": mean("feature_matching_recall"),
-                "rotation_error_deg": mean("rotation_error_deg"),
-                "translation_error": mean("translation_error"),
-                "registration_recall": (round(sum(1 for x in registered if x) / float(len(registered)), 6)
-                                         if registered else None),
-                "n": len(rows)}
+        """Delegate to the single strict metric core; no second aggregation path."""
+        from ...pointcloud_registration import evaluate_rows
+        rows = []
+        for item in pairs or []:
+            if not isinstance(item, dict):
+                continue
+            row = dict(item)
+            # Pure prediction tables (score files) may provide precomputed
+            # registered flags; mark them explicitly instead of inventing a
+            # transform-based result.
+            if row.get("pred_transform") is None and row.get("gt_transform") is None \
+                    and (row.get("registered") is not None
+                         or row.get("rotation_error_deg") is not None
+                         or row.get("translation_error") is not None):
+                row["registration_source"] = "supplied"
+                if row.get("registered") is None and row.get("rotation_error_deg") is not None \
+                        and row.get("translation_error") is not None:
+                    row["registered"] = bool(float(row["rotation_error_deg"]) < 5.0
+                                             and float(row["translation_error"]) < 0.3)
+            rows.append(row)
+        metrics = evaluate_rows(rows, rows_are_evaluated=False)
+        return {
+            "rmse": metrics["rmse"],
+            "inlier_ratio": metrics["inlier_ratio"],
+            "feature_matching_recall": metrics["feature_matching_recall"],
+            "rotation_error_deg": metrics["rotation_error_deg"],
+            "translation_error": metrics["translation_error"],
+            "registration_recall": metrics["registration_recall"],
+            "n": metrics["n"],
+            "denominator": metrics["denominator"],
+            "failure_counts": metrics["failure_counts"],
+            "fmr": metrics["fmr"],
+            "official_registration_recall": metrics["official_registration_recall"],
+        }
 
 
 class TextRelationDiagnosticPlugin(DiagnosticPlugin):

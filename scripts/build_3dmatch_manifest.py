@@ -63,9 +63,48 @@ def find_gt_log(eval_dir):
     return candidates[0]
 
 
+def find_gt_info(eval_dir):
+    eval_dir = Path(eval_dir)
+    candidates = sorted(eval_dir.rglob("gt.info"))
+    return candidates[0] if candidates else None
+
+
+def parse_gt_info(path):
+    """Parse the 3DMatch 6x6 covariance blocks keyed by (source, target)."""
+    if not path or not Path(path).is_file():
+        return {}
+    lines = [line.rstrip("\n\r") for line in Path(path).read_text(encoding="utf-8-sig").splitlines()
+             if line.strip()]
+    out = {}
+    i = 0
+    while i < len(lines):
+        head = lines[i].split()
+        if len(head) < 2 or not head[0].lstrip("-").isdigit() or not head[1].lstrip("-").isdigit():
+            i += 1
+            continue
+        if i + 6 >= len(lines):
+            break
+        try:
+            source, target = int(head[0]), int(head[1])
+            cov = []
+            for row in lines[i + 1:i + 7]:
+                vals = [float(x) for x in row.replace(",", " ").split()]
+                if len(vals) != 6:
+                    raise ValueError("covariance row needs 6 values")
+                cov.append(vals)
+            out[(source, target)] = cov
+        except ValueError:
+            # Keep parsing other blocks; an invalid block is reported by absence.
+            pass
+        i += 7
+    return out
+
+
 def build(scene_dir, eval_dir, out_path, scene_name=None):
     scene_root = find_scene_root(scene_dir)
     gt_log = find_gt_log(eval_dir)
+    gt_info = find_gt_info(eval_dir)
+    covariance = parse_gt_info(gt_info)
     pairs = parse_gt_log(gt_log)
     name = scene_name or scene_root.name
     rows = []
@@ -80,6 +119,9 @@ def build(scene_dir, eval_dir, out_path, scene_name=None):
                      "scene": name, "source": str(source.resolve()),
                      "target": str(target.resolve()),
                      "gt_transform": pair["gt_transform"],
+                     "gt_transform_direction": "source_to_target",
+                     "gt_covariance": covariance.get((pair["source_id"], pair["target_id"])),
+                     "units": "m",
                      "transform_convention": "source_to_target"})
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -87,8 +129,10 @@ def build(scene_dir, eval_dir, out_path, scene_name=None):
         for row in rows:
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")
     payload = {"scene": name, "gt_log": str(gt_log.resolve()),
+               "gt_info": str(gt_info.resolve()) if gt_info else None,
                "scene_root": str(scene_root.resolve()), "expected_pairs": len(pairs),
                "written_pairs": len(rows), "missing_pairs": missing,
+               "pairs_with_covariance": sum(1 for row in rows if row.get("gt_covariance")),
                "out": str(out_path.resolve())}
     return payload
 

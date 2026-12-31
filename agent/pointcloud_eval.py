@@ -20,7 +20,7 @@ import time
 
 import numpy as np
 
-from .pointcloud_registration import as_transform, evaluate_pair, evaluate_rows
+from .pointcloud_registration import as_transform, evaluate_pair, evaluate_rows, apply_transform
 
 SCHEMA = "yuejian.pointcloud.manifest.v1"
 RESULT_SCHEMA = "yuejian.pointcloud.result.v1"
@@ -221,7 +221,9 @@ def _write_visuals(pairs, results, out_dir):
 def run_manifest(manifest_path, out_dir, method="fpfh_ransac", voxel_size=0.05,
                  max_correspondence_distance=0.075, max_iter=40000,
                  max_pairs=0, inlier_threshold=0.05, fmr_threshold=0.05,
-                 rr_rot_deg=5.0, rr_trans=0.3, force=False):
+                 rr_rot_deg=5.0, rr_trans=0.3,
+                 official_rr_rmse_m=0.2, units="m", forced_direction=None,
+                 force=False):
     if os.path.isdir(out_dir) and os.listdir(out_dir) and not force:
         raise ValueError("output directory is not empty; refusing to overwrite: %s" % out_dir)
     os.makedirs(out_dir, exist_ok=True)
@@ -258,24 +260,52 @@ def run_manifest(manifest_path, out_dir, method="fpfh_ransac", voxel_size=0.05,
                         result_rows.append({"id": item["id"], "status": "error",
                                             "errors": ["EMPTY_POINT_CLOUD"]})
                         continue
+                    row_units = str(item.get("units") or units or "m").lower()
+                    if row_units not in ("m", "meter", "meters"):
+                        result_rows.append({
+                            "id": item["id"], "status": "error",
+                            "errors": ["UNIT_NOT_METERS: %s; provide meter-scaled points or a separate conversion step" % row_units],
+                        })
+                        continue
                     src = _prepare(src_raw, o3d, voxel_size)
                     tgt = _prepare(tgt_raw, o3d, voxel_size)
+                    src_raw_points = np.asarray(src_raw.points)
+                    tgt_raw_points = np.asarray(tgt_raw.points)
                     gt = item.get("gt_transform")
                     gt_list = as_transform(gt, "gt_transform").tolist() if gt is not None else None
                     try:
                         if item.get("pred_transform") is not None:
                             pred = as_transform(item["pred_transform"], "pred_transform")
+                            frame = str(item.get("correspondence_frame") or "raw").lower()
+                            if frame == "manifest_points":
+                                corr_src = item.get("source_points")
+                                corr_tgt = item.get("target_points")
+                                if corr_src is None or corr_tgt is None:
+                                    raise ValueError("correspondence_frame=manifest_points needs source_points/target_points")
+                            elif frame == "downsampled":
+                                corr_src = np.asarray(src.points)
+                                corr_tgt = np.asarray(tgt.points)
+                            else:
+                                frame = "raw"
+                                corr_src = src_raw_points
+                                corr_tgt = tgt_raw_points
                             if item.get("pred_correspondences"):
                                 corr = item["pred_correspondences"]
                                 row_extra = {
                                     "pred_transform": pred.tolist(),
+                                    "pred_transform_direction": item.get("pred_transform_direction", "source_to_target"),
                                     "pred_correspondences": corr,
-                                    "source_points": np.asarray(src.points).tolist(),
-                                    "target_points": np.asarray(tgt.points).tolist(),
+                                    "correspondence_frame": frame,
+                                    "source_points": np.asarray(corr_src).tolist(),
+                                    "target_points": np.asarray(corr_tgt).tolist(),
                                 }
                             else:
-                                row_extra = {"pred_transform": pred.tolist()}
-                            row = {"id": item["id"], "gt_transform": gt_list, **row_extra}
+                                row_extra = {"pred_transform": pred.tolist(),
+                                             "pred_transform_direction": item.get("pred_transform_direction", "source_to_target")}
+                            row = {"id": item["id"], "gt_transform": gt_list,
+                                   "gt_transform_direction": item.get("gt_transform_direction", "source_to_target"),
+                                   "gt_covariance": item.get("gt_covariance"),
+                                   **row_extra}
                             row["method"] = "provided"
                         else:
                             if method == "icp":
@@ -288,11 +318,15 @@ def run_manifest(manifest_path, out_dir, method="fpfh_ransac", voxel_size=0.05,
                                                        max_correspondence_distance,
                                                        max_iter=max_iter)
                             row = _result_row(item, reg, src.points, tgt.points, gt_list, method)
+                            row["correspondence_frame"] = "downsampled"
+                            row["gt_transform_direction"] = item.get("gt_transform_direction", "source_to_target")
+                            row["gt_covariance"] = item.get("gt_covariance")
                         # evaluate_pair consumes the geometric point arrays; remove them
                         # from the written row after metrics are computed.
                         item_out = evaluate_pair(row, inlier_threshold=inlier_threshold,
                                                  fmr_threshold=fmr_threshold,
-                                                 rr_rot_deg=rr_rot_deg, rr_trans=rr_trans)
+                                                 rr_rot_deg=rr_rot_deg, rr_trans=rr_trans,
+                                                 official_rr_rmse_m=official_rr_rmse_m)
                         item_out["_source_points"] = np.asarray(src.points).tolist()
                         item_out["_target_points"] = np.asarray(tgt.points).tolist()
                         item_out["source"] = item["source"]
@@ -307,17 +341,18 @@ def run_manifest(manifest_path, out_dir, method="fpfh_ransac", voxel_size=0.05,
                                             if not k.startswith("_")})
                     except Exception as exc:
                         result_rows.append({"id": item["id"], "status": "error", "errors": [str(exc)]})
-                metrics = evaluate_rows([{k: v for k, v in r.items() if not k.startswith("_")}
-                                         for r in rows], inlier_threshold=inlier_threshold,
+                metrics = evaluate_rows(rows, inlier_threshold=inlier_threshold,
                                         fmr_threshold=fmr_threshold, rr_rot_deg=rr_rot_deg,
-                                        rr_trans=rr_trans)
+                                        rr_trans=rr_trans, official_rr_rmse_m=official_rr_rmse_m,
+                                        rows_are_evaluated=True)
                 result = {
                     "schema": RESULT_SCHEMA, "status": "PASS" if rows else "BLOCKED",
                     "manifest": os.path.abspath(manifest_path),
                     "manifest_sha256": _sha(manifest_path),
                     "method": method, "voxel_size": voxel_size,
                     "max_correspondence_distance": max_correspondence_distance,
-                    "max_iter": int(max_iter),
+                    "max_iter": int(max_iter), "units": units,
+                    "official_rr_rmse_m": float(official_rr_rmse_m),
                     "n_expected_pairs": len(items), "n_processed_pairs": len(selected),
                     "subset": bool(max_pairs and int(max_pairs) > 0 and len(selected) < len(items)),
                     "started_at": started, "finished_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
@@ -344,7 +379,14 @@ def run_manifest(manifest_path, out_dir, method="fpfh_ransac", voxel_size=0.05,
     if not result.get("metrics"):
         metrics = {"rows": [], "n": 0, "inlier_ratio": None, "feature_matching_recall": None,
                    "rotation_error_deg": None, "translation_error": None,
-                   "registration_recall": None, "rmse": None}
+                   "registration_recall": None, "rmse": None,
+                   "denominator": {"n_pairs_total": 0, "n_with_gt_transform": 0,
+                                   "n_with_pred_transform": 0, "n_with_pred_correspondences": 0,
+                                   "n_missing_correspondences": 0, "n_processed": 0, "n_excluded": 0},
+                   "failure_counts": {}, "fmr": {"full": None, "valid_only": None,
+                                                "denominator_full": 0, "denominator_valid": 0,
+                                                "missing_as_failure": True},
+                   "official_registration_recall": {"value": None, "status": "NO_PAIRS"}}
         result["metrics"] = metrics
         with open(os.path.join(out_dir, "metrics.json"), "w", encoding="utf-8", newline="\n") as fh:
             json.dump(metrics, fh, ensure_ascii=False, indent=2)
@@ -368,6 +410,9 @@ def main(argv=None):
     ap.add_argument("--fmr-threshold", type=float, default=0.05)
     ap.add_argument("--recall-rot-deg", type=float, default=5.0)
     ap.add_argument("--recall-trans-m", type=float, default=0.3)
+    ap.add_argument("--official-rr-rmse", type=float, default=0.2)
+    ap.add_argument("--units", choices=("m", "cm", "mm"), default="m",
+                    help="point-cloud units; only meters are evaluated directly")
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args(argv)
     result = run_manifest(args.manifest, args.out, method=args.method, voxel_size=args.voxel_size,
@@ -375,6 +420,7 @@ def main(argv=None):
                           max_iter=args.max_iter, max_pairs=args.max_pairs,
                           inlier_threshold=args.inlier_threshold_m, fmr_threshold=args.fmr_threshold,
                           rr_rot_deg=args.recall_rot_deg, rr_trans=args.recall_trans_m,
+                          official_rr_rmse_m=args.official_rr_rmse, units=args.units,
                           force=args.force)
     print(json.dumps({k: result.get(k) for k in ("status", "n_expected_pairs", "n_processed_pairs",
                                                   "metrics", "visual_html")},

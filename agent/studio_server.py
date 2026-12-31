@@ -57,15 +57,48 @@ def _new_run_dir(cfg, requested=""):
     return os.path.join(root, name)
 
 
+def _optional_plugins():
+    import json
+    root = os.environ.get("YJ_PLUGIN_STATE_DIR") or os.path.join(os.path.expanduser("~"), ".yuejian")
+    from agent.plugins.state import is_enabled
+    out = []
+    plugin_dir = os.path.join(root, "plugins")
+    if not os.path.isdir(plugin_dir):
+        return out
+    for name in sorted(os.listdir(plugin_dir)):
+        manifest_path = os.path.join(plugin_dir, name, "manifest.json")
+        if not os.path.isfile(manifest_path):
+            continue
+        try:
+            with open(manifest_path, encoding="utf-8") as fh:
+                data = json.load(fh)
+            data["enabled"] = is_enabled(data.get("id") or name, root)
+            data["installed_path"] = os.path.join(plugin_dir, name)
+            out.append(data)
+        except (OSError, ValueError):
+            continue
+    return out
+
+
 def _plugins_summary():
     try:
         from agent.plugins import default_registry
         registry = default_registry()
         plugins = registry.list()
-        return {"ok": True, "plugins": plugins, "validation": registry.validate(),
-                "n": len(plugins)}
+        return {"ok": True, "plugins": plugins, "optional_plugins": _optional_plugins(),
+                "validation": registry.validate(), "n": len(plugins)}
     except Exception as exc:
-        return {"ok": False, "plugins": [], "error": "%s: %s" % (type(exc).__name__, exc)}
+        return {"ok": False, "plugins": [], "optional_plugins": [], "error": "%s: %s" % (type(exc).__name__, exc)}
+
+
+def _feature_catalog_summary():
+    try:
+        from agent.feature_catalog import summary
+        data = summary()
+        return {"ok": data["audit"]["ok"], "total": data["total"],
+                "categories": data["categories"], "errors": data["audit"]["errors"]}
+    except Exception as exc:
+        return {"ok": False, "error": "%s: %s" % (type(exc).__name__, exc)}
 
 
 def _wizard(dataset, task="relation_eval", model_id=None):
@@ -88,10 +121,12 @@ def _bootstrap():
             "planners": {mode: planner_status(mode, cfg) for mode in ("auto", "rule", "local_llm", "compatible_api")},
             "runs_root": cfg.get("runs_root"),
             "project": cfg.get("project") or "default",
-            "version": "0.6.0", "bind": "127.0.0.1",
+            "version": "1.0.0b1", "bind": "127.0.0.1",
             "pages": ["home", "agent", "datasets", "models", "plan", "running", "results",
                       "compare", "errors", "memory", "export", "settings", "plugins", "wizard"],
             "plugins": _plugins_summary(),
+            "product_modes": ["model_diagnosis", "data_diagnosis", "reliability"],
+            "feature_catalog_summary": _feature_catalog_summary(),
             "capabilities": {"real_backend": True, "plan_confirmation": True,
                              "live_progress": True, "resume": True,
                              "experiment_memory": True, "memory_api": "/api/agent/memory",
@@ -342,9 +377,125 @@ def _result(job_id):
     span = _span_rows(state)
     return {"ok": True, "state": state, "run": run, "report": report,
             "diagnosis": diagnosis, "acceptance": acceptance, "span": span,
+            "artifacts": _artifact_entries(state),
             "errors": (diagnosis.get("errors") or [])[:50],
             "failure": {"status": state.get("status"), "error": state.get("error")}
             if state.get("status") in ("failed", "cancelled", "budget_exhausted", "paused") else None}
+
+
+def _artifact_entries(state):
+    """Expose real image/point-cloud artifacts without synthesizing any result."""
+    evaldir = (state.get("artifacts") or {}).get("eval_dir")
+    if not evaldir or not os.path.isdir(evaldir):
+        return {}
+    entries = {}
+    metrics_path = os.path.join(evaldir, "metrics.json")
+    metrics = {}
+    if os.path.isfile(metrics_path):
+        try:
+            metrics = load_state(metrics_path)
+        except (OSError, ValueError):
+            metrics = {}
+    schema = str(metrics.get("schema") or "")
+    if schema.startswith("yuejian.image_anomaly"):
+        visuals = []
+        vdir = os.path.join(evaldir, "visuals")
+        if os.path.isdir(vdir):
+            for name in sorted(os.listdir(vdir)):
+                if name.lower().endswith((".png", ".jpg", ".jpeg")):
+                    visuals.append({"name": name, "path": os.path.join("visuals", name)})
+        entries["image"] = {"kind": "image_anomaly", "metrics": metrics, "visuals": visuals[:24],
+                            "note": "heatmap/overlay/mask are real files from the run; no synthetic image is shown"}
+    if schema.startswith("yuejian.pointcloud") or os.path.isfile(os.path.join(evaldir, "predictions.jsonl")):
+        preds = os.path.join(evaldir, "predictions.jsonl")
+        sample = []
+        if os.path.isfile(preds):
+            try:
+                with open(preds, encoding="utf-8-sig") as fh:
+                    for _ in range(20):
+                        line = fh.readline()
+                        if not line.strip():
+                            break
+                        sample.append(json.loads(line))
+            except (OSError, ValueError):
+                sample = []
+        visual = os.path.join(evaldir, "visuals", "index.html")
+        entries["pointcloud"] = {"kind": "pointcloud_registration", "metrics": metrics.get("metrics") or metrics,
+                                 "predictions_sample": sample,
+                                 "visual_html": "visuals/index.html" if os.path.isfile(visual) else None,
+                                 "note": "before/after transforms are shown from the run's real prediction rows"}
+    return entries
+
+
+def _model_diagnostics(body):
+    from agent.model_diagnostics import diagnose_runs
+    run_dirs = body.get("run_dirs") or body.get("runs") or []
+    if isinstance(run_dirs, str):
+        run_dirs = [x.strip() for x in run_dirs.split(",") if x.strip()]
+    return diagnose_runs(run_dirs, high_conf_threshold=float(body.get("high_conf_threshold") or 0.9),
+                         weak_min_support=int(body.get("weak_min_support") or 3))
+
+
+def _data_diagnostics(body):
+    from agent.data_diagnostics import diagnose_dataset
+    cfg = load_config()
+    dataset = _resolve_dataset(body.get("dataset") or body.get("dataset_alias"))
+    if not dataset:
+        raise AgentError("dataset is required")
+    version_root = body.get("version_root") or os.path.join(cfg["runs_root"], "_data_versions")
+    result = diagnose_dataset(dataset, train_path=body.get("train_path"),
+                              version_root=version_root,
+                              text_field=body.get("text_field") or "evidence",
+                              claim_field=body.get("claim_field"),
+                              evidence_field=body.get("evidence_field"),
+                              label_field=body.get("label_field"))
+    from agent.data_diagnostics import export_review_queue
+    review_dir = os.path.join(cfg["runs_root"], "_review")
+    os.makedirs(review_dir, exist_ok=True)
+    review_path = os.path.join(review_dir, time.strftime("%Y%m%d-%H%M%S") + "-review.jsonl")
+    export_review_queue(result, review_path)
+    result["review_queue"]["export_path"] = review_path
+    return result
+
+
+def _reliability(body):
+    from agent.reliability_eval import build_report
+    span = None
+    if body.get("span_gold") and body.get("span_pred"):
+        span = (body["span_gold"], body["span_pred"])
+    error_rows = None
+    if body.get("error_rows_path"):
+        from agent.reliability_eval import _read_jsonl
+        error_rows = _read_jsonl(body["error_rows_path"])
+    return build_report(run_dir=body.get("run_dir"), span=span, error_rows=error_rows,
+                        span_run_dir=body.get("span_run"))
+
+
+def _artifact(job_id, rel_path):
+    view = _job_view(job_id)
+    state = view.get("state") or {}
+    evaldir = (state.get("artifacts") or {}).get("eval_dir")
+    if not evaldir:
+        raise AgentError("run has no eval directory")
+    root = os.path.realpath(evaldir)
+    target = os.path.realpath(os.path.join(root, str(rel_path or "")))
+    try:
+        inside = os.path.commonpath([target, root]) == root
+    except ValueError:
+        inside = False
+    if not inside or not os.path.isfile(target):
+        raise AgentError("artifact not found under this run")
+    ext = os.path.splitext(target)[1].lower()
+    if ext == ".png":
+        ctype = "image/png"
+    elif ext in (".jpg", ".jpeg"):
+        ctype = "image/jpeg"
+    elif ext in (".html", ".htm"):
+        ctype = "text/html; charset=utf-8"
+    else:
+        ctype = "application/json; charset=utf-8"
+    with open(target, "rb") as fh:
+        return fh.read(), ctype
 
 
 def _span_rows(state):
@@ -440,6 +591,25 @@ class Handler(BaseHTTPRequestHandler):
             self._json(200, _job_view(q.get("id")))
         elif path == "/api/agent/result":
             self._json(200, _result(q.get("id")))
+        elif path == "/api/agent/model-diagnostics":
+            try:
+                self._json(200, {"ok": True, "report": _model_diagnostics(q)})
+            except AgentError as exc:
+                self._json(400, {"ok": False, "error": str(exc)})
+        elif path == "/api/agent/data-versions":
+            try:
+                from agent.data_versions import list_versions
+                cfg = load_config()
+                self._json(200, {"ok": True, "versions": list_versions(
+                    q.get("version_root") or os.path.join(cfg["runs_root"], "_data_versions"))})
+            except Exception as exc:
+                self._json(400, {"ok": False, "error": str(exc)})
+        elif path == "/api/agent/artifact":
+            try:
+                data, ctype = _artifact(q.get("id"), q.get("path"))
+                self._send(200, data, ctype)
+            except AgentError as exc:
+                self._json(404, {"ok": False, "error": str(exc)})
         elif path == "/api/agent/export":
             payload = _result(q.get("id"))
             fmt = q.get("format", "md")
@@ -458,6 +628,27 @@ class Handler(BaseHTTPRequestHandler):
             body = json.loads(raw or "{}")
             if self.path == "/api/agent/plan":
                 return self._json(200, {"ok": True, "plan": _plan(body)})
+            if self.path == "/api/agent/model-diagnostics":
+                try:
+                    return self._json(200, {"ok": True, "report": _model_diagnostics(body)})
+                except AgentError as exc:
+                    return self._json(400, {"ok": False, "error": str(exc)})
+            if self.path == "/api/agent/data-diagnostics":
+                try:
+                    return self._json(200, {"ok": True, "report": _data_diagnostics(body)})
+                except (AgentError, OSError, ValueError) as exc:
+                    return self._json(400, {"ok": False, "error": str(exc)})
+            if self.path == "/api/agent/reliability":
+                try:
+                    return self._json(200, {"ok": True, "report": _reliability(body)})
+                except (AgentError, OSError, ValueError) as exc:
+                    return self._json(400, {"ok": False, "error": str(exc)})
+            if self.path == "/api/agent/plugins/toggle":
+                from agent.plugins.state import set_enabled
+                if not body.get("id"):
+                    return self._json(400, {"ok": False, "error": "plugin id is required"})
+                return self._json(200, {"ok": True, "state": set_enabled(
+                    body["id"], bool(body.get("enabled")))})
             if self.path == "/api/agent/run":
                 return self._json(200, _start_run(body))
             if self.path == "/api/agent/control":

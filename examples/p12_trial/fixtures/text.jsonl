@@ -1,0 +1,8 @@
+{"id": "T01", "claim": "水在标准大气压下100摄氏度沸腾。", "evidence": "在标准大气压下，纯水的沸点为100摄氏度。", "gold": "supports"}
+{"id": "T02", "claim": "地球是太阳系中最大的行星。", "evidence": "木星是太阳系中体积最大的行星。", "gold": "refutes"}
+{"id": "T03", "claim": "该药物对所有人都有效。", "evidence": "临床试验只覆盖了成年受试者，未包含儿童数据。", "gold": "insufficient"}
+{"id": "T04", "claim": "光在真空中的速度约为每秒30万公里。", "evidence": "真空光速约为299792458米每秒。", "gold": "supports"}
+{"id": "T05", "claim": "所有鸟类都会飞。", "evidence": "企鹅和鸵鸟属于鸟类，但不会飞。", "gold": "refutes"}
+{"id": "T06", "claim": "该地区明天下雨概率为80%。", "evidence": "气象台发布了降水概率预报，但未给出具体数值。", "gold": "insufficient"}
+{"id": "T07", "claim": "水的化学式是H2O。", "evidence": "一个水分子由两个氢原子和一个氧原子组成。", "gold": "supports"}
+{"id": "T08", "claim": "这座桥建于1900年。", "evidence": "地方志记载该桥始建于1898年，1901年完工。", "gold": "insufficient"}
