@@ -100,7 +100,7 @@ function addCards15(){
 async function loadYueJianModels15(){
   const sel=$15('#p15YjModel'); if(!sel) return;
   try{const r=await json15('/api/agent/bootstrap');
-    const models=(r.models||[]).filter(m=>(m.kind==='local_hf'||m.family==='local_hf'||m.path)&&m.path);
+    const models=(r.models||[]).filter(m=>(m.kind==='local_hf'||m.family==='local_hf')&&m.path);
     sel.innerHTML='<option value="">不选（只用规则）</option>'+models.map(m=>`<option value="${esc15(m.alias)}">${esc15(m.alias)} · ${esc15((m.labels||[]).join('/')||m.kind||'model')}</option>`).join('');
   }catch(e){/* bootstrap error is surfaced by the main app */}
 }

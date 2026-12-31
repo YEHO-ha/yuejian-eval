@@ -775,6 +775,6 @@
 | 真实回答级 | P13 mDeBERTa RAGTruth50 n=50 acc .68，保留原结果 |
 | 真实 Chrome | 9 张截图 + acceptance.json，8 步 COMPLETED；dark 对比度 8.81–16.08:1，light 5.93–16.5:1；白底像素 dark ≤1.1% |
 | Windows/Linux | wheel 安装后 HTTP/API 11 步全部 COMPLETED |
-| 候选 wheel | `dist_p15/yuejian_eval-1.0.0b3-py3-none-any.whl` 1,291,301 B SHA256 `fb3a610d6445f83656fcec56aacefaea5364e49ec6edf18d467e0f547cf77dcc` |
+| 候选 wheel | `dist_p15/yuejian_eval-1.0.0b3-py3-none-any.whl` 1,291,301 B SHA256 `fdcdb174c36ac097b5a8db7e45e7471d7db47c53c4eda3cfba8184317afce887` |
 | 回滚 | P11/P13 b1/P14 b2 wheel 与 SHA256 保留；P14 历史文档与结果不改 |
 | 边界 | 人工试用 BLOCKED_NO_REAL_PARTICIPANT；无真实粤语人工金标；仅两 seed 检查点对比，不称模型能力优越；公开待用户确认 |

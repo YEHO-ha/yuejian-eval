@@ -4,7 +4,7 @@
 
 - P13：`dist_p13/yuejian_eval-1.0.0b1-py3-none-any.whl`，`1,233,739` B，SHA256 `8f56e40c32191405f2ebe09ac92e8ca47920b4c9355459b911f9a33ae75ea930`。
 - P14：`dist_p14/yuejian_eval-1.0.0b2-py3-none-any.whl`，`1,265,680` B，SHA256 `b8cc75e7f0742a0f9bbd5ffce850115050244358922e35249e5a061e35d510b4`。
-- P15：`dist_p15/yuejian_eval-1.0.0b3-py3-none-any.whl`，`1,291,301` B，SHA256 `fb3a610d6445f83656fcec56aacefaea5364e49ec6edf18d467e0f547cf77dcc`。
+- P15：`dist_p15/yuejian_eval-1.0.0b3-py3-none-any.whl`，`1,291,301` B，SHA256 `fdcdb174c36ac097b5a8db7e45e7471d7db47c53c4eda3cfba8184317afce887`。
 
 ## 回滚步骤
 

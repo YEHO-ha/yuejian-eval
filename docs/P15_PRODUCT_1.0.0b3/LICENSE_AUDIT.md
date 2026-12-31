@@ -6,7 +6,7 @@
 
 - wheel：`dist_p15/yuejian_eval-1.0.0b3-py3-none-any.whl`
 - 大小：`1,291,301` B
-- SHA256：`fb3a610d6445f83656fcec56aacefaea5364e49ec6edf18d467e0f547cf77dcc`
+- SHA256：`fdcdb174c36ac097b5a8db7e45e7471d7db47c53c4eda3cfba8184317afce887`
 - 版本：package/Agent `1.0.0b3`；冻结引擎 `0.6.0rc1`
 - 包内文件：`293` 个；含 P15 新增 `agent/eval_alignment.py`、`agent/claim_semantics.py`、`agent/yuejian_config.py`、`agent/yuejian_pipeline.py`、`agent/studio_p15_ui.py`。
 - 包内扫描：`C:\Users\YEHO`、`/data/audio/yehaochuan`、内部服务器地址命中 `0`；无账号/凭证。
