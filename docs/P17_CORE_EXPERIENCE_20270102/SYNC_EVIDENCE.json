@@ -1,12 +1,12 @@
 {
   "schema": "yuejian.p17.sync_evidence.v1",
-  "checked_at": "2027-01-02T17:00:00+08:00",
+  "checked_at": "2027-01-02T17:20:00+08:00",
   "software_repo": "yuejian-eval",
   "p16_baseline_head": "434ca0aa",
   "p17_source_head": "118276057ea911ac4478c3356a077bbcb347e5d4",
   "remote_refs": {
-    "origin/feature/evaluation-agent-0.8.0": "PENDING_FINAL_COMMIT",
-    "private/agent/evaluation-agent-1.0.0": "PENDING_FINAL_COMMIT"
+    "origin/feature/evaluation-agent-0.8.0": "1fe008873004061ea29992d35334858e53b673ed",
+    "private/agent/evaluation-agent-1.0.0": "1fe008873004061ea29992d35334858e53b673ed"
   },
   "tags": {
     "p17-1.0.0b5-final": "118276057ea911ac4478c3356a077bbcb347e5d4"
@@ -18,13 +18,14 @@
   },
   "readback": {
     "method": "git clone --depth 1 --branch agent/evaluation-agent-1.0.0 https://github.com/YEHO-ha/yuejian-v7-archive.git",
-    "head": "118276057ea911ac4478c3356a077bbcb347e5d4",
+    "head": "1fe008873004061ea29992d35334858e53b673ed",
     "wheel_bytes_in_git_blob": 1298605,
     "wheel_sha256_from_git_blob": "6617c0ae058c9e37bb32eb70dce536e0d2c35b5003001d9ea50c20e46feffa7d",
     "p17_readme_present": true,
     "p17_acceptance_present": true,
     "p17_screenshots_present": true,
-    "final_acceptance_present": true
+    "final_acceptance_present": true,
+    "note": "verified branch HEAD before this SYNC_EVIDENCE-only commit"
   },
   "p16_preserved": {
     "wheel": "dist_p16/yuejian_eval-1.0.0b4-py3-none-any.whl",
