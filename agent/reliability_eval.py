@@ -33,11 +33,21 @@ def _answer_rows(run_dir):
 
 def evaluate_answer_level(run_dir):
     run, overall = _answer_rows(run_dir)
+    source_record = run.get("source_run") or {}
     return {
         "status": "COMPLETED",
         "source": os.path.abspath(run_dir),
+        "run_id": run.get("run_id"),
+        "run_dir": os.path.abspath(run_dir),
+        "app_version": source_record.get("app_version"),
         "model": run["model"],
         "dataset": run["dataset"],
+        "dataset_sha256": run.get("dataset_sha256"),
+        "dataset_alias": source_record.get("dataset_alias"),
+        "prediction_alias": source_record.get("prediction_alias"),
+        "label_order": source_record.get("label_order"),
+        "label_order_source": source_record.get("label_order_source"),
+        "label_mapping": source_record.get("label_mapping"),
         "metrics": overall,
         "n": len(run["rows"]),
         "samples": [{k: r.get(k) for k in ("id", "gold", "prediction", "confidence", "margin", "claim", "evidence")}
@@ -145,6 +155,11 @@ def build_report(run_dir=None, span=None, error_rows=None, robustness_rows=None,
         out["robustness"] = robustness(robustness_rows)
     else:
         out["robustness"] = {"status": "NOT_PROVIDED"}
+    answer = out.get("answer_level") or {}
+    for key in ("run_id", "run_dir", "app_version", "model", "dataset", "dataset_sha256", "dataset_alias",
+                "prediction_alias", "label_order", "label_order_source", "label_mapping"):
+        if answer.get(key) is not None:
+            out[key] = answer.get(key)
     out["limitations"] = ["answer_level and claim_level are separate; a missing layer is NOT_PROVIDED",
                           "claim-level heuristic output is experimental unless a real NLI model is configured",
                           "character-level metrics do not imply claim-level verdict accuracy"]

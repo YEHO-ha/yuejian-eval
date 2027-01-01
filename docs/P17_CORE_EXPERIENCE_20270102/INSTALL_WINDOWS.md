@@ -39,5 +39,5 @@ _p17_venv\Scripts\python.exe -m unittest -q
 
 ## 已验证事实
 
-- 隔离 venv 安装 wheel 真实启动 Studio；`windows_walkthrough/acceptance.json` 为真实 Chrome 9 张截图、48 项布局审计、`overflow_count=0`。
+- 隔离 venv 安装 wheel 真实启动 Studio；`windows_walkthrough/acceptance.json` 为真实 Chrome 13 张截图、48 项布局审计、`overflow_count=0`。
 - 真实模型推理的 Linux 证据见 `ACCEPTANCE.md`；Windows 机器没有该 GPU 模型权重时，UI 会明确显示规则回退，不会伪造 `REAL_MODEL`。

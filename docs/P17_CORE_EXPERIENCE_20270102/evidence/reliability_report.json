@@ -1,0 +1,2054 @@
+{
+  "schema": "yuejian.reliability_report.v2",
+  "status": "COMPLETED",
+  "answer_level": {
+    "status": "COMPLETED",
+    "source": "/tmp/p17_final_ws/runs/import-20270101-164349-93a4f6",
+    "run_id": "import-20270101-164349-93a4f6",
+    "run_dir": "/tmp/p17_final_ws/runs/import-20270101-164349-93a4f6",
+    "app_version": "1.0.0b5",
+    "model": "real_s17",
+    "dataset": "/tmp/p17_final_ws/imports/20270101-164346-nat_tristate_dev2.jsonl",
+    "dataset_sha256": "36bbdd37a7cf7fd4df1e1755e5c784344166e5927648970908d9a2b4a730db9c",
+    "dataset_alias": "real_dev2",
+    "prediction_alias": "real_s17",
+    "label_order": [
+      "supports",
+      "refutes",
+      "insufficient"
+    ],
+    "label_order_source": "prediction_row_order",
+    "label_mapping": {
+      "source_order": [
+        "supports",
+        "refutes",
+        "insufficient"
+      ],
+      "canonical_order": [
+        "supports",
+        "refutes",
+        "insufficient"
+      ]
+    },
+    "metrics": {
+      "total": 2800,
+      "dataset_total_rows": 2800,
+      "valid_scored_rows": 2800,
+      "scored": 2800,
+      "coverage": 1.0,
+      "accuracy": 0.844286,
+      "accuracy_valid": 0.844286,
+      "accuracy_full_as_wrong": 0.844286,
+      "macro_f1": 0.817211,
+      "per_class": {
+        "insufficient": {
+          "precision": 0.866152,
+          "recall": 0.961429,
+          "f1": 0.911307,
+          "support": 1400
+        },
+        "refutes": {
+          "precision": 0.758242,
+          "recall": 0.805,
+          "f1": 0.780922,
+          "support": 600
+        },
+        "supports": {
+          "precision": 0.878489,
+          "recall": 0.66875,
+          "f1": 0.759404,
+          "support": 800
+        }
+      },
+      "label_set": [
+        "insufficient",
+        "refutes",
+        "supports"
+      ],
+      "confusion_matrix": {
+        "labels": [
+          "insufficient",
+          "refutes",
+          "supports"
+        ],
+        "matrix": [
+          [
+            1346,
+            37,
+            17
+          ],
+          [
+            60,
+            483,
+            57
+          ],
+          [
+            148,
+            117,
+            535
+          ]
+        ],
+        "rows": [
+          {
+            "gold": "insufficient",
+            "support": 1400,
+            "counts": {
+              "insufficient": 1346,
+              "refutes": 37,
+              "supports": 17
+            }
+          },
+          {
+            "gold": "refutes",
+            "support": 600,
+            "counts": {
+              "insufficient": 60,
+              "refutes": 483,
+              "supports": 57
+            }
+          },
+          {
+            "gold": "supports",
+            "support": 800,
+            "counts": {
+              "insufficient": 148,
+              "refutes": 117,
+              "supports": 535
+            }
+          }
+        ]
+      },
+      "error_breakdown": [
+        {
+          "gold": "supports",
+          "prediction": "insufficient",
+          "count": 148
+        },
+        {
+          "gold": "supports",
+          "prediction": "refutes",
+          "count": 117
+        },
+        {
+          "gold": "refutes",
+          "prediction": "insufficient",
+          "count": 60
+        },
+        {
+          "gold": "refutes",
+          "prediction": "supports",
+          "count": 57
+        },
+        {
+          "gold": "insufficient",
+          "prediction": "refutes",
+          "count": 37
+        },
+        {
+          "gold": "insufficient",
+          "prediction": "supports",
+          "count": 17
+        }
+      ],
+      "missing_predictions": 0,
+      "invalid_gold": 0,
+      "n_errors": 436
+    },
+    "n": 2800,
+    "samples": [
+      {
+        "id": "CFEVER::29681|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.665877,
+        "margin": 0.375332,
+        "claim": "出生於中國黑龍江省的孫明明的身高未達到籃球運動員需要的標準。",
+        "evidence": "| position =[[中鋒 (籃球)|中锋]]"
+      },
+      {
+        "id": "CFEVER::10440|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.864659,
+        "margin": 0.756869,
+        "claim": "蘭陵笑笑生， 是「 四大奇書 」 中的章回小說 《 金瓶梅 》 作者的筆名，作者有可能是山東人，爲明代商人 。",
+        "evidence": "#REDIRECT [[兰陵笑笑生]]{{簡繁重定向}}"
+      },
+      {
+        "id": "CFEVER::8815",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.928674,
+        "margin": 0.87936,
+        "claim": "元智大學創辦人與現任董事長爲陌生人。",
+        "evidence": "創辦人爲遠東集團創辦人徐有庠先生 ， 現任董事長爲其子遠東企業董事長徐旭東先生 。"
+      },
+      {
+        "id": "CFEVER::3863|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.691912,
+        "margin": 0.419297,
+        "claim": "軌道共振不會作用在太陽系的天體中。",
+        "evidence": "#REDIRECT [[轨道共振]]{{簡繁重定向}}"
+      },
+      {
+        "id": "CFEVER::27968",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.890818,
+        "margin": 0.829662,
+        "claim": "木衛十七是離木星最近的衛星，以河神的女兒命名。",
+        "evidence": "木衛十七又稱爲 「 卡利羅厄 」 （ S / 1999 J 1 , Callirrhoe ） ， 是環繞木星運行的一顆衛星 ， 是所有有名稱的木星的衛星最遠的 ， 它在1999年10月6日被太空監視發現 ， 剛開始以爲是一個小行星 ， 因此把它命名爲 （ 1999UX18 ） 。"
+      },
+      {
+        "id": "CFEVER::2880",
+        "gold": "supports",
+        "prediction": "refutes",
+        "confidence": 0.828385,
+        "margin": 0.717338,
+        "claim": "天衛一的質量比天衛二的質量要小。",
+        "evidence": "天衛二的直徑比天衛一大10公里 ， 但密度相同 。"
+      },
+      {
+        "id": "CFEVER::27329|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.762191,
+        "margin": 0.548409,
+        "claim": "1月29日在太陽曆平年無記載。",
+        "evidence": "{{DayInMonth|1}}"
+      },
+      {
+        "id": "CFEVER::22422",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.849637,
+        "margin": 0.718303,
+        "claim": "鍾祥市是北京著名的長壽地區。",
+        "evidence": "鍾祥市是中華人民共和國湖北省中部的一個縣級市 ， 由荊門市代管轄 。"
+      },
+      {
+        "id": "CFEVER::19980|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.971883,
+        "margin": 0.957255,
+        "claim": "2004年成立的郡上市位於日本的群馬縣，長良川是位於郡上市的河川。",
+        "evidence": "{{unreferenced|time=2015-11-10T01:47:53+00:00}}"
+      },
+      {
+        "id": "CFEVER::2335",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.966808,
+        "margin": 0.942687,
+        "claim": "家庭結構中，核心家庭要不就是一個社會中唯一主要的家庭形式，要不就是更大型的家庭當中的基本單元。",
+        "evidence": "儘管不同社會中的家庭結構可能有所不同 ， 但所有的人類社會都有某種形式的家庭 ， 也就是說 ， 家庭是普世文化通則之一 ； 另外美國人類學家默多克 （ George P. Murdock ） 在1949年指出 ， 核心家庭存在於所有的人類社會當中 ， 核心家庭要不就是一個社會中唯一主要的家庭形式 ， 要不就是更大型的家庭當中的基礎單位 ， 在所有的人類社會中 ， 核心家庭都是顯著且具有強大作用的團體 。"
+      },
+      {
+        "id": "CFEVER::24505|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.965112,
+        "margin": 0.939816,
+        "claim": "陳時憲爲福建人，是清朝政治人物。",
+        "evidence": "| 出生日期 = 天順元年丁丑八月初十日"
+      },
+      {
+        "id": "CFEVER::25778",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.949231,
+        "margin": 0.91801,
+        "claim": "成立於2003年的臺中市婦女福利服務中心，其經費是以募款爲主。",
+        "evidence": "臺中市婦女福利服務中心成立於2003年 ， 是臺中市政府提撥經費 ， 以公辦民營方式 ， 由民間組織機構承接的社會福利業務 。"
+      },
+      {
+        "id": "CFEVER::23277|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.983543,
+        "margin": 0.973379,
+        "claim": "位於臺南市的臺南左鎮化石園區的前身爲菜寮化石館，由於發現的新穎化石衆多而成立。",
+        "evidence": "{{Infobox Museum"
+      },
+      {
+        "id": "CFEVER::17999|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.868468,
+        "margin": 0.798661,
+        "claim": "美國導演羅賓斯在1995年的作品《越過死亡線》獲得了奧斯卡提名，同年的柏林影展上也獲得大獎。",
+        "evidence": "#REDIRECT [[蒂姆·罗宾斯]]{{簡繁重定向}}"
+      },
+      {
+        "id": "CFEVER::5974",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.941176,
+        "margin": 0.898155,
+        "claim": "果實是由子房所發育而成，可以傳播種子。",
+        "evidence": "果實 ， 是被子植物 （ 也稱開花植物 ） 花的部份組織衍生成的生殖器官 ， 通常在開花授粉之後 ， 以子房爲主體而形成 ， 其中包含有種子 。"
+      },
+      {
+        "id": "CFEVER::21530",
+        "gold": "refutes",
+        "prediction": "supports",
+        "confidence": 0.724183,
+        "margin": 0.568976,
+        "claim": "比嘉幹貴是日本職棒選手，沖繩縣出身，位置是啦啦隊。",
+        "evidence": "比嘉幹貴  是日本沖繩縣沖繩市出身的職業棒球選手 ， 司職投手 ， 效力於日本職棒歐力士野牛 。"
+      },
+      {
+        "id": "CFEVER::5426",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.966537,
+        "margin": 0.946807,
+        "claim": "泰坦神忒堤斯與海神俄刻阿諾斯是陌生人。",
+        "evidence": "忒堤斯 （ 古希臘語 ： Τηθύς ） 希臘神話中的提坦神之一 ， 海神俄刻阿諾斯的姐姐與妻子 。"
+      },
+      {
+        "id": "CFEVER::5405|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.976181,
+        "margin": 0.961503,
+        "claim": "香港大學的主要教學系統爲英文。",
+        "evidence": "{{redirect|HKU|港鐵車站|香港大學站|其他意思|HKU (消歧義)}}"
+      },
+      {
+        "id": "CFEVER::1490",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.987745,
+        "margin": 0.981301,
+        "claim": "暗殺是一種政治軍事策略，目的爲藉由結束敵對勢力首腦的性命，以期短時間內恫嚇或瓦解敵方士氣 、 混亂或癱瘓敵方指揮系統 。",
+        "evidence": "在政治與軍事策略上 ， 暗殺的目的是藉由結束敵對勢力首腦的生命 ， 以期能在短時間內達到恫嚇或瓦解敵方士氣 、 混亂或癱瘓敵方指揮系統 。"
+      },
+      {
+        "id": "CFEVER::27884|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.984838,
+        "margin": 0.975759,
+        "claim": "韓國總統的職能會因爲罷免議案通過而暫時被取消，並由總理代替執行總統職務。",
+        "evidence": "| G1 = 朝鮮半島用語"
+      },
+      {
+        "id": "CFEVER::4804|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.98349,
+        "margin": 0.973435,
+        "claim": "有四種民族生活於新月沃土上，而新月沃土裏可食用種子的產量多於多年生植物。",
+        "evidence": "|1=zh-cn:杰里科;zh-tw:耶利哥;"
+      },
+      {
+        "id": "CFEVER::25249|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.985421,
+        "margin": 0.976812,
+        "claim": "韓國總統彈劾議案若有三分之二的人民代表同意，則總統的職務會由總理代理。",
+        "evidence": "| G1 = 朝鮮半島用語"
+      },
+      {
+        "id": "CFEVER::4730",
+        "gold": "supports",
+        "prediction": "insufficient",
+        "confidence": 0.946351,
+        "margin": 0.906849,
+        "claim": "爲政清廉的韓國政治家高建曾被推舉爲韓國 “ 反腐敗國民聯合會 ” 會長，歷任韓國內政部部長、交通部部長、農林水產部部長、首爾特別市市長、明知大學校長，被監察貪污腐敗的國際非政府組織透明國際授予 “ 世界廉正獎章 ”。",
+        "evidence": "2001年 ， 透明國際馬來西亞分會授予了他 “ 世界廉正獎章 ” （ Global Integrity Medal ） 。"
+      },
+      {
+        "id": "CFEVER::11808",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.976883,
+        "margin": 0.964941,
+        "claim": "細野正文的孫子是知名的畫家家細野晴臣 。",
+        "evidence": "孫子是知名的音樂家細野晴臣 。"
+      },
+      {
+        "id": "CFEVER::8242",
+        "gold": "refutes",
+        "prediction": "insufficient",
+        "confidence": 0.82137,
+        "margin": 0.675248,
+        "claim": "詞曲作家及作曲家把贗品的版權分配給音樂出版社，讓音樂出版社監察作品的使用 、 收取版稅並分配給作曲家 。",
+        "evidence": "在音樂產業裏 ， 當詞曲作家及作曲家的音樂創作被用於商業用途 ， 音樂出版社或出版公司負責確保他們的收益 。"
+      },
+      {
+        "id": "CFEVER::11914",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.966311,
+        "margin": 0.944774,
+        "claim": "發生於南宋的和尚原之戰，是宋軍在車站擊敗金軍的一次著名戰鬥。",
+        "evidence": "和尚原之戰 ， 發生於南宋紹興元年 （ 金天會九年 ， 1131年 ） ， 宋軍在和尚原 （ 今陝西寶雞西南 ） 擊敗金軍的一次著名戰鬥 。"
+      },
+      {
+        "id": "CFEVER::11907|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.939751,
+        "margin": 0.892343,
+        "claim": "文學的一種樣式稱作小說，而小說一詞的出處無從得知。",
+        "evidence": "#REDIRECT [[小说]]{{簡繁重定向}}"
+      },
+      {
+        "id": "CFEVER::2135",
+        "gold": "supports",
+        "prediction": "insufficient",
+        "confidence": 0.794032,
+        "margin": 0.598207,
+        "claim": "豫劇，又稱河南謳，其唱腔生動活潑且具高度藝術性。",
+        "evidence": "豫劇以唱腔鏗鏘大氣 、 抑揚有度 、 行腔酣暢 、 吐字清晰 、 韻味醇美 、 生動活潑 、 善於表達人物內心情感著稱 ， 憑藉其高度的藝術性而廣受歡迎 。"
+      },
+      {
+        "id": "CFEVER::31184",
+        "gold": "refutes",
+        "prediction": "supports",
+        "confidence": 0.553671,
+        "margin": 0.219937,
+        "claim": "猴痘在2022年五月前已在英國傳播，同年八月出現第二起人傳狗的通報。",
+        "evidence": "2022年猴痘疫情標誌著非洲以外地區首次發生廣泛的社區傳播 ， 該疫情約2022年5月在英國開始傳播 ， 隨後在超過100個國家 （ 包括歐洲 、 北美洲 、 南美洲 、 亞洲 、 非洲和澳大利亞 ） 都出現了確診病例 。"
+      },
+      {
+        "id": "CFEVER::1843|ins",
+        "gold": "insufficient",
+        "prediction": "refutes",
+        "confidence": 0.91596,
+        "margin": 0.855928,
+        "claim": "英超是蘇格蘭足球聯賽系統的組成部分。",
+        "evidence": "#REDIRECT[[英格兰足球超级联赛]]{{簡繁重定向}}"
+      },
+      {
+        "id": "CFEVER::1091",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.939757,
+        "margin": 0.896018,
+        "claim": "泉州市總土地面積有11287平方公里。",
+        "evidence": "全市總面積 11,287 平方公里 ， 人口 878.23 萬 ， 市人民政府駐豐澤區東海街道 。"
+      },
+      {
+        "id": "CFEVER::19620",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.911435,
+        "margin": 0.853424,
+        "claim": "塞爾多維亞村是位於美國阿拉斯加州基奈半島自治市鎮的一個露營區，從2010年美國人口普查可得知該地人口爲165人。",
+        "evidence": "塞爾多維亞村  是位於美國阿拉斯加州基奈半島自治市鎮的一個非建制地區和人口普查指定地區 。"
+      },
+      {
+        "id": "CFEVER::22709|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.890909,
+        "margin": 0.826435,
+        "claim": "起司又名奶酪、乾酪，根據種類不同在常溫時也有不同的軟硬程度，高溫時則會融化，變成黏稠的半液態。",
+        "evidence": "{{redirect|奶酪|其他名為奶酪的事物|奶酪 (消歧義)}}"
+      },
+      {
+        "id": "CFEVER::2336|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.962527,
+        "margin": 0.941876,
+        "claim": "家庭結構中，核心家庭存在於所有的人類社會當中，要不就是一個社會中唯一主要的家庭形式，要不就是更大型的家庭當中的基礎單位。",
+        "evidence": "{{About|關於人類共同生活單位|其他相關主題的條目|家 (消歧義)}}"
+      },
+      {
+        "id": "CFEVER::11805|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.710578,
+        "margin": 0.459185,
+        "claim": "知名的音樂家細野晴臣的爺爺是細野正文。",
+        "evidence": "{{Infobox person"
+      },
+      {
+        "id": "CFEVER::8058|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.779723,
+        "margin": 0.601791,
+        "claim": "伊斯蘭曆在希吉拉之前記成BH，這樣的代號類似於主歷的AD。",
+        "evidence": "#REDIRECT [[伊斯兰历]]{{簡繁重定向}}"
+      },
+      {
+        "id": "CFEVER::6546|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.983025,
+        "margin": 0.972965,
+        "claim": "飼養率僅次於狗的貓是世界百大外來入侵種之一，威脅着很多原生鳥類 、 齧齒類的生存。",
+        "evidence": "#REDIRECT [[猫]]{{簡繁重定向}}"
+      },
+      {
+        "id": "CFEVER::3301",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.849598,
+        "margin": 0.726453,
+        "claim": "野果相對於供人類生食的植物果實，是指生在野地或非人工農業用地的植物所生的果實。",
+        "evidence": "“ 野果 ” 則是相對於水果 ， 生長於非果園或野地植物所結的果實 ， 有些可食但水分不多 ， 有些則具毒性 。"
+      },
+      {
+        "id": "CFEVER::1842|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.797078,
+        "margin": 0.633762,
+        "claim": "英超是英格蘭足球聯賽系統的組成部分。",
+        "evidence": "#REDIRECT[[英格兰足球超级联赛]]{{簡繁重定向}}"
+      },
+      {
+        "id": "CFEVER::3839",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.992708,
+        "margin": 0.988514,
+        "claim": "墨家邏輯是中國古代第一個邏輯學體系，主要以故、理、類爲代表。",
+        "evidence": "墨家邏輯是中國古代第一個邏輯學體系 ， 全球三大古典邏輯體系之一 ， 主要以三物論爲代表 ， 三物分別爲故 、 理 、 類 。"
+      },
+      {
+        "id": "CFEVER::4759|ins",
+        "gold": "insufficient",
+        "prediction": "refutes",
+        "confidence": 0.868557,
+        "margin": 0.779937,
+        "claim": "巴哈歐如今已去世。",
+        "evidence": "#重定向 [[巴哈欧拉]]{{簡繁重定向}}"
+      },
+      {
+        "id": "CFEVER::11866|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.850524,
+        "margin": 0.71628,
+        "claim": "位於新北市的臺北基督學院，是臺灣第一所立案的基督教博雅教育學院，也被美國聯邦教育部承認。",
+        "evidence": "{{distinguish|基督書院}}"
+      },
+      {
+        "id": "CFEVER::23909",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.974481,
+        "margin": 0.961074,
+        "claim": "阿氏絲鰭脂鯉體長可達 3.4 公尺，生活習性不明。",
+        "evidence": "阿氏絲鰭脂鯉又名阿氏短頜鮰脂鯉 ， 爲輻鰭魚綱脂鯉目脂鯉亞目鱂脂鯉科的其一種 ， 分佈於南美洲亞馬遜河下游及法屬圭亞那沿岸淡水流域 ， 體長可達 3.4 公分 ， 棲息底中層水域 ， 以蠕蟲 、 甲殼類及昆蟲爲食 ， 生活習性不明 ， 可作爲觀賞魚 。"
+      },
+      {
+        "id": "CFEVER::12704|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.981147,
+        "margin": 0.968577,
+        "claim": "三白草科爲穗狀花序，多爲心狀葉。",
+        "evidence": "{{Automatic taxobox"
+      },
+      {
+        "id": "CFEVER::513",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.98296,
+        "margin": 0.973925,
+        "claim": "鐒是由美國加利福尼亞柏克萊的阿伯特 · 吉奧索合成的。",
+        "evidence": "鐒是在1961年 ， 由阿伯特 · 吉奧索等人在美國加利福尼亞柏克萊的勞倫斯放射實驗室中 ， 利用硼轟擊鐦合成 。"
+      },
+      {
+        "id": "CFEVER::18954",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.965042,
+        "margin": 0.947384,
+        "claim": "分佈在哥倫比亞西部及厄瓜多的長耳垂傘鳥喫雜草及果實，屬於易危物種。",
+        "evidence": "長耳垂傘鳥喫昆蟲及果實 。"
+      },
+      {
+        "id": "CFEVER::7129",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.892436,
+        "margin": 0.826898,
+        "claim": "總面積約470平方公尺的北马里亞納群島是熱帶海洋性氣候，Saipan屬於北马里亞納群島之一。",
+        "evidence": "北马里亞納群島總面積爲 463.63 平方公里 （ 179.01 平方哩 ） ， 包括了塞班島 、 羅塔島和天寧島等 。"
+      },
+      {
+        "id": "CFEVER::1093|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.965721,
+        "margin": 0.94451,
+        "claim": "泉州市大小一萬多平方公里。",
+        "evidence": "{{Redirect-multi|2|泉州|温陵}}{{Distinguish|全州市}}{{Infobox CnCity"
+      },
+      {
+        "id": "CFEVER::26743|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.971391,
+        "margin": 0.950345,
+        "claim": "臺灣茶中的珍珠奶茶在1980年代於歐洲發明， 在21世紀初國際間尚未盛行。",
+        "evidence": "{{refimprove|time=2026-03-05}}"
+      },
+      {
+        "id": "CFEVER::24709|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.980975,
+        "margin": 0.969938,
+        "claim": "臺北市私立薇閣國民小學位在臺北市，設有小學部與幼稚園。",
+        "evidence": "{{Refimprove|time=2021-06-27T14:58:39+00:00}}"
+      },
+      {
+        "id": "CFEVER::31368|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.935245,
+        "margin": 0.893972,
+        "claim": "猴痘病毒的人傳人途徑少見，可以透過血液傳播。",
+        "evidence": "|2=zh-cn:猴痘;zh-tw:M痘;zh-hk:猴痘"
+      },
+      {
+        "id": "CFEVER::19638",
+        "gold": "supports",
+        "prediction": "refutes",
+        "confidence": 0.704037,
+        "margin": 0.455566,
+        "claim": "赤足可以增進血液循環，放鬆身體增加壓力，和唱歌時可以使音域擴展等。",
+        "evidence": "據研究顯示 ， 赤腳可以增進血液循環 、 減少足癬的發生率 、 放鬆身體舒解壓力 、 增進食慾 、 降低扁平的發生率 、 促進足弓的成形 、 增加平衡感 、 使頭腦清醒 、 唱歌時可以使音域擴展 、 符合人體工學 。"
+      },
+      {
+        "id": "CFEVER::10003",
+        "gold": "supports",
+        "prediction": "insufficient",
+        "confidence": 0.882624,
+        "margin": 0.778755,
+        "claim": "畢業於赫爾辛基大學天文學系的芬蘭物理宇宙學家發現了小行星5153。",
+        "evidence": "1940年4月9日 ， 爾約 · 維薩拉在圖爾庫發現了此天體 。"
+      },
+      {
+        "id": "CFEVER::17379",
+        "gold": "supports",
+        "prediction": "insufficient",
+        "confidence": 0.942936,
+        "margin": 0.900936,
+        "claim": "巴西總統路易斯·伊納西奧·魯拉·達席爾瓦爲貧窮出生，是南美洲第一位贏得第三個任期的總統。",
+        "evidence": "2023年就任後 ， 盧拉也將成爲該國第一位獲得第三個任期的總統 ， 也是第一位在卸任後再度當選總統的人物 。"
+      },
+      {
+        "id": "CFEVER::6381|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.981778,
+        "margin": 0.97103,
+        "claim": "大豆含有大量亞洲人無法消化的肌醇六磷酸。",
+        "evidence": "{{Speciesbox"
+      },
+      {
+        "id": "CFEVER::10780",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.965566,
+        "margin": 0.947409,
+        "claim": "新月沃土是一片爲在西亞、北非地區的沙漠荒地。",
+        "evidence": "新月沃土或稱肥沃月彎 （ 英語 ： Fertile Crescent ） ， 是指西亞 、 北非地區兩河流域及附近一連串肥沃的土地 ， 包括累範特 、 米索不達米亞和古埃及 ， 位於今日的以色列 、 西岸 、 黎巴嫩 、 約旦部分地區 、 敘利亞 ， 以及伊拉克和土耳其的東南部 、 埃及東北部 。"
+      },
+      {
+        "id": "CFEVER::5185",
+        "gold": "supports",
+        "prediction": "insufficient",
+        "confidence": 0.953605,
+        "margin": 0.929615,
+        "claim": "在1968年4月4日，馬丁·路德·金恩於美國田納西州孟菲斯旅館內遭人暗殺去世。",
+        "evidence": "金遇刺後 ， 。"
+      },
+      {
+        "id": "CFEVER::7932",
+        "gold": "supports",
+        "prediction": "insufficient",
+        "confidence": 0.809441,
+        "margin": 0.64677,
+        "claim": "很多早期數學家用過的證明完畢，是爲了顯示證明所需的結論已經完整。",
+        "evidence": "很多早期數學家用過 ， 包括歐幾里得和阿基米德 。"
+      },
+      {
+        "id": "CFEVER::21599|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.976571,
+        "margin": 0.958737,
+        "claim": "2018年比利時羽毛球國際賽的總獎金爲 2.5 萬美元 ，卻未在比利時舉行。",
+        "evidence": "{{noteTA|G1=Badminton}}"
+      },
+      {
+        "id": "CFEVER::5974|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.844003,
+        "margin": 0.762769,
+        "claim": "果實是由子房所發育而成，可以傳播種子。",
+        "evidence": "#REDIRECT [[果实]]{{簡繁重定向}}"
+      },
+      {
+        "id": "CFEVER::5481",
+        "gold": "supports",
+        "prediction": "refutes",
+        "confidence": 0.765101,
+        "margin": 0.629392,
+        "claim": "位於西太平洋上的北马里亞納群島邦是美國的一個自治邦，意思是北马里亞納群島還沒成爲美國正式的國土 。",
+        "evidence": "北马里亞納群島自由邦 （ Sankattan Siha Na Islas Mariånas ； Commonwealth of the Northern Mariana Islands ， 縮寫爲CNMI ） 是美國的一個自治邦 ， 位於西太平洋上的戰略要地 。"
+      },
+      {
+        "id": "CFEVER::29025",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.961609,
+        "margin": 0.937097,
+        "claim": "陸羽著有天下首部爲茶葉專門著作的《茶經》而聲名遠揚，有茶聖之稱。",
+        "evidence": "因著有世界第一部茶葉專著 《 茶經 》 而聞名於世 ， 對茶文化出了卓越貢獻 ， 被譽爲茶聖 ， 奉爲茶仙 ， 祀爲茶神 。"
+      },
+      {
+        "id": "CFEVER::29192",
+        "gold": "supports",
+        "prediction": "insufficient",
+        "confidence": 0.507918,
+        "margin": 0.0662,
+        "claim": "西方哲學先驅蘇格拉底沒有任何小說留下。",
+        "evidence": "他被認爲是西方哲學的奠基者 。"
+      },
+      {
+        "id": "CFEVER::7241",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.992182,
+        "margin": 0.987887,
+        "claim": "臺北製糖所因太平洋戰爭導致的人力短缺而被廢止。",
+        "evidence": "昭和十八年 （ 1943年 ） 太平洋戰爭戰況緊張 ， 因甘蔗原料供應不足 ， 且人手短缺而廢除臺北製糖所 ， 廠房與機器設備隨之逐漸被拆毀 。"
+      },
+      {
+        "id": "CFEVER::1497|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.981246,
+        "margin": 0.969789,
+        "claim": "伊斯蘭教法是一套依據宗教書籍的內容，來規範人民日常生活和行爲的法律。",
+        "evidence": "|1=zh-cn:伊斯兰教;zh-hk:伊斯蘭教;zh-mo:伊斯蘭教;zh-sg:回教;zh-tw:伊斯蘭教;zh-my:伊斯兰教;"
+      },
+      {
+        "id": "CFEVER::21465|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.981758,
+        "margin": 0.970216,
+        "claim": "蔣經國曾經是行政院院長，他是蔣中正的獨子。",
+        "evidence": "| 1 = zh-hans:乌拉尔; zh-hant:烏拉;"
+      },
+      {
+        "id": "CFEVER::27871",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.680045,
+        "margin": 0.388132,
+        "claim": "Yahoo! Messenger會出現新郵件提示給用戶，使用戶知道Yahoo! 網路電子郵件有新信件。",
+        "evidence": "Messenger中也集成了部分其他服務的功能 ， 例如在用戶的Yahoo!郵箱中有新信件時Yahoo !"
+      },
+      {
+        "id": "CFEVER::8999",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.645652,
+        "margin": 0.298029,
+        "claim": "截至2018年全球分行共有162間的臺灣土地銀行位於臺北市，爲臺灣「八大行庫」之一。",
+        "evidence": "截至2018年全球分行共有162間 。"
+      },
+      {
+        "id": "CFEVER::26605|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.879183,
+        "margin": 0.794232,
+        "claim": "黃種人對於可達到某特定目的工具的運用稱作技術。",
+        "evidence": "#REDIRECT [[技术]]{{簡繁重定向}}"
+      },
+      {
+        "id": "CFEVER::17336",
+        "gold": "supports",
+        "prediction": "insufficient",
+        "confidence": 0.929067,
+        "margin": 0.870979,
+        "claim": "穿過聖格雷戈爾區和樹木繁茂的南部山脊後，兩個小時內能到達山頂的奧法克山，很容易通過森林和遠足徑攀登。",
+        "evidence": "奧法克峯大部分被森林覆蓋 ， 很容易通過森林和遠足徑攀登 。"
+      },
+      {
+        "id": "CFEVER::30168",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.762822,
+        "margin": 0.617554,
+        "claim": "哈佛大學的圖書館系統既是全美國最古老，亦是全世界最具規模的私立及大學圖書館系統，館藏冊數達八位數。",
+        "evidence": "哈佛擁有全美最古老的圖書館系統 ， 這同時也是全球最具規模的私立及大學圖書館系統 ， 館藏量逾 1,600 萬冊 。"
+      },
+      {
+        "id": "CFEVER::22367",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.951806,
+        "margin": 0.923482,
+        "claim": "英雄與將軍是以玩家的第一人稱視角爲主視角進行的射擊電影，以二次世界大戰作爲題材。",
+        "evidence": "是一款結合第一人稱射擊以及即時戰略的二戰模擬遊戲 。"
+      },
+      {
+        "id": "CFEVER::26727",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.9716,
+        "margin": 0.954369,
+        "claim": "主要演出者皆是男子團體成員的偶像戲劇工作團是於2017年播出的綜藝節目。",
+        "evidence": "《 偶像戲劇工作團 》  或譯 《 偶像電視劇工作團 》 ， 爲韓國KBS於2017年5月起播出的真人實境綜藝節目 ， 主要演出者爲七位女子團體成員 ， 分別爲Mamamoo的玟星 （ 隊長 ） 、 Red Velvet的瑟琪 、 企劃團體I.B.I的昭希 、 SONAMOO的D.ana 、 Oh My Girl的YooA 、 Lovelyz的洙正和企劃團體I.O.I的昭彌 。"
+      },
+      {
+        "id": "CFEVER::8946",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.601336,
+        "margin": 0.25568,
+        "claim": "寶石級別的剛玉如果有參雜紅顏料呈紅色，則稱爲紅寶石，反之爲藍寶石。",
+        "evidence": "寶石級剛玉之中 ， 摻有金屬鉻的剛玉顏色鮮紅 ， 一般稱之爲紅寶石 ； 而藍色或沒有色的剛玉 ， 普遍都會被歸入藍寶石的類別 。"
+      },
+      {
+        "id": "CFEVER::31509|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.98117,
+        "margin": 0.969601,
+        "claim": "羽球選手戴資穎曾參加2018年全國運動會，並獲臺灣全國運史上第一面羽球金牌。",
+        "evidence": "{{NoteTA|G1=Badminton"
+      },
+      {
+        "id": "CFEVER::31182",
+        "gold": "supports",
+        "prediction": "refutes",
+        "confidence": 0.880373,
+        "margin": 0.800539,
+        "claim": "猴痘在2022年五月開始在英國傳播，同年八月出現首起人傳狗的通報。",
+        "evidence": "2022年猴痘疫情標誌著非洲以外地區首次發生廣泛的社區傳播 ， 該疫情約2022年5月在英國開始傳播 ， 隨後在超過100個國家 （ 包括歐洲 、 北美洲 、 南美洲 、 亞洲 、 非洲和澳大利亞 ） 都出現了確診病例 。"
+      },
+      {
+        "id": "CFEVER::26006",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.988318,
+        "margin": 0.981698,
+        "claim": "原臺南公會堂位於南臺灣，爲臺南市市定古蹟。",
+        "evidence": "原臺南公會堂 ， 位於臺灣台南市中西區 ， 爲臺灣日治時期時臺南第一座具公共集會功能的現代建築物 ， 戰後曾長期作爲臺南社教館使用 ， 於民國八十七年 （ 1998年 ） 6月26日公告爲臺南市市定古蹟 ， 目前與吳園和柳下食堂作爲 「 吳園藝文中心 」 的一部分開放民衆參觀 。"
+      },
+      {
+        "id": "CFEVER::4670",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.946593,
+        "margin": 0.900455,
+        "claim": "鍾祥市並非一個歷史悠久的城市，於2020年剛成立。",
+        "evidence": "是中國的國家歷史文化名城之一 。"
+      },
+      {
+        "id": "CFEVER::16695|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.898197,
+        "margin": 0.803955,
+        "claim": "沙伊斯塔汗未曾到過孟加拉。",
+        "evidence": "{{No footnotes|time=2018-11-02T00:54:10+00:00}}"
+      },
+      {
+        "id": "CFEVER::13792",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.915666,
+        "margin": 0.852512,
+        "claim": "倪尚達是中國上海人，於1921年赴美國就讀麻省理工學院，並於1925年回國赴約，於1988年9月17日在南京逝世。",
+        "evidence": "1925年12月回國 ， 先後任教於杭州浙江工業專科學校 、 上海南洋大學 、 天津北洋大學 。"
+      },
+      {
+        "id": "CFEVER::1114|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.901624,
+        "margin": 0.815119,
+        "claim": "馬薩諸塞州在19世紀末不存在籃球與排球這兩項運動。",
+        "evidence": "|G1=USState"
+      },
+      {
+        "id": "CFEVER::12605",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.972273,
+        "margin": 0.957767,
+        "claim": "種子含有豐富蛋白質的大豆是西亞的原生種植物，種皮顏色有黃色、淡綠色、黑色、棕色。",
+        "evidence": "大豆是東亞的原生種植物 ， 果實呈橢圓形 、 球形 。"
+      },
+      {
+        "id": "CFEVER::22055",
+        "gold": "supports",
+        "prediction": "insufficient",
+        "confidence": 0.882793,
+        "margin": 0.787773,
+        "claim": "增值稅是一種消費稅，增值稅小規模納稅人是中國在增值稅規劃的徵收對象。",
+        "evidence": "增值稅小規模納稅人是中國大陸稅種 — — 增值稅劃定的開徵對象之一 。"
+      },
+      {
+        "id": "CFEVER::29272",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.559931,
+        "margin": 0.142197,
+        "claim": "位於法國洛林梅斯中心的福煦大街開闢於德國兼併阿爾薩斯-洛林期間，曾經命名爲威廉皇帝環城路。",
+        "evidence": "福煦大街 （ Avenue Foch ） 是法國洛林梅斯中心梅斯城站地區的一條街道 ， 始於霞飛大街 （ avenue Joffre ） 和雷蒙德 · 蒙東廣場 （ Place Raymond - Mondon ） ， 止於若望二十三世大街 （ Avenue Jean XXIII ） 。"
+      },
+      {
+        "id": "CFEVER::8817|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.97937,
+        "margin": 0.966336,
+        "claim": "元智大學創辦人的長子是現任董事長。",
+        "evidence": "{{Infobox University"
+      },
+      {
+        "id": "CFEVER::30536",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.952879,
+        "margin": 0.923451,
+        "claim": "班固的爸爸是東漢的史學專家。",
+        "evidence": "班固  ， 字孟堅 ， 扶風安陵 （ 今陝西咸陽 ） 人 ， 東漢史學家班彪之子 ， 東漢歷史學家 ， 《 漢書 》 作者 。"
+      },
+      {
+        "id": "CFEVER::19282",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.842643,
+        "margin": 0.698131,
+        "claim": "臺南縣爲臺灣開發最早的地方，人口約有 110.4 萬。",
+        "evidence": "而此地區同時也是臺灣開發最早的地方 。"
+      },
+      {
+        "id": "CFEVER::14360",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.973724,
+        "margin": 0.95575,
+        "claim": "愛爾蘭搖滾樂團U2的專輯《難忘之火》中，缺少紀念馬丁·路德·金恩及追掉貓王的歌曲。",
+        "evidence": "專輯的代表作 〈 Pride ( In the Name of Love ) 〉 是紀念馬丁 · 路德 · 金恩博士 ， 和另一首歌曲 〈 MLK 〉 也是以馬丁 · 路德 · 金恩名字簡稱悼念的抒情曲 。"
+      },
+      {
+        "id": "CFEVER::2604|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.95947,
+        "margin": 0.938622,
+        "claim": "麻省理工學院在嚴重特殊傳染性肺炎疫情期間，致力於應用科學與工程學的技能。",
+        "evidence": "#REDIRECT [[麻省理工学院]]{{簡繁重定向}}"
+      },
+      {
+        "id": "CFEVER::21326",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.962865,
+        "margin": 0.939886,
+        "claim": "拉巴斯縣是美國的一個縣，與加利福尼亞州相隔甚遠。",
+        "evidence": "拉巴斯縣  是美國亞利桑那州西部的一個縣 ， 西鄰加利福尼亞州 。"
+      },
+      {
+        "id": "CFEVER::1173",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.993191,
+        "margin": 0.988492,
+        "claim": "普路託是羅馬神話中的冥王。",
+        "evidence": "普路託 （ 拉丁語 ： Pluto ） ， 羅馬神話中的冥王 ， 陰間的主宰 。"
+      },
+      {
+        "id": "CFEVER::5174|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.942254,
+        "margin": 0.908727,
+        "claim": "擁有「平等之州」美譽的懷俄明州，於西元1869年州議會通過賦予女性投票權的法案，是全世界第一個女性擁有投票權的政府。",
+        "evidence": "#REDIRECT [[怀俄明州]]{{簡繁重定向}}"
+      },
+      {
+        "id": "CFEVER::15607",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.955805,
+        "margin": 0.925704,
+        "claim": "日本海命名爭議在第六屆聯合國地名標準化會議上由北朝鮮和韓國首次打擊，而日本海是朝鮮民主主義人民共和國、大韓民國、日本國和俄羅斯聯邦環繞之海域。",
+        "evidence": "1992年 ， 此爭議在第六屆聯合國地名標準化會議上由北朝鮮和韓國首次提出 。"
+      },
+      {
+        "id": "CFEVER::10783|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.984252,
+        "margin": 0.974863,
+        "claim": "新月沃土指北亞、北非地區兩河流域及附近一連串肥沃的土地，其中匯聚了約旦河、幼發拉底河和底格里斯河。",
+        "evidence": "|1=zh-cn:杰里科;zh-tw:耶利哥;"
+      },
+      {
+        "id": "CFEVER::18956",
+        "gold": "supports",
+        "prediction": "insufficient",
+        "confidence": 0.808958,
+        "margin": 0.631903,
+        "claim": "屬於易危物種的長耳垂傘鳥喫昆蟲及果實，並分佈在哥倫比亞西部及厄瓜多。",
+        "evidence": "牠們受到失去棲息地的影響 ， 加上體型龐大而容易被獵殺 ， 故現被列爲易危 。"
+      },
+      {
+        "id": "CFEVER::4857",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.959241,
+        "margin": 0.936966,
+        "claim": "古代人很少崇拜普路託，在古羅馬沒有一座神廟是專門祭祀普路託的，不過在古希臘拜占庭有一座普路託雕像。",
+        "evidence": "但在拜佔廷卻有一座普路託神廟 。"
+      },
+      {
+        "id": "CFEVER::27384|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.981395,
+        "margin": 0.971594,
+        "claim": "元智大學由遠東集團創辦人徐旭東所創辦，校園建築多以清水模製作。",
+        "evidence": "{{Infobox University"
+      },
+      {
+        "id": "CFEVER::25678|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.969582,
+        "margin": 0.950474,
+        "claim": "位於浙江省的雁蕩山被列爲中國十大名山之一，聯合國在2005年宣佈其爲世界地質公園。",
+        "evidence": "#REDIRECT [[雁荡山]]"
+      },
+      {
+        "id": "CFEVER::15211",
+        "gold": "supports",
+        "prediction": "insufficient",
+        "confidence": 0.693019,
+        "margin": 0.400006,
+        "claim": "臺灣女演員蔣黎麗有兩個孩子，她的長子林威利也參與過連續劇的演出。",
+        "evidence": "蔣黎麗  ， 臺灣女演員 ， 畢業於文化大學戲劇系 。"
+      },
+      {
+        "id": "CFEVER::12286",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.991855,
+        "margin": 0.987459,
+        "claim": "始於何時已不可考的臺灣鹽業史，是到明鄭時期陳永華重建「瀨口鹽田」，纔開啓到2002年爲止三百多年的鹽業史。",
+        "evidence": "臺灣鹽業史始於何時已不可考 ， 最初僅爲居民各自煮海水爲鹽 ， 後來荷蘭東印度公司一度想要引入曬鹽技術在臺產鹽 ， 但因所產之鹽品質欠佳 ， 故此時期臺灣所需用鹽仍從中國大陸進口 ， 直到明鄭時期陳永華 「 改煎爲曬 」 ， 重建 「 瀨口鹽田 」 （ 今臺南市南區鹽埕裏南側 ） ， 纔開啓了臺灣到民國九十一年 （ 2002年 ） 爲止三百多年的鹽業史 。"
+      },
+      {
+        "id": "CFEVER::21309|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.979872,
+        "margin": 0.968148,
+        "claim": "天主教拉塞雷納總教區成立於1840年7月1日，2004年時教友僅有400000 人。",
+        "evidence": "{{Infobox Roman Catholic diocese"
+      },
+      {
+        "id": "CFEVER::6456",
+        "gold": "refutes",
+        "prediction": "supports",
+        "confidence": 0.750492,
+        "margin": 0.598948,
+        "claim": "威廉·華茲華斯是生活在蘇格蘭湖區的詩人代表。",
+        "evidence": "威廉 · 華茲渥斯 （ William Wordsworth ) ， 英國浪漫主義詩人 ， 與雪萊 、 拜倫齊名 ， 也是湖畔詩人的代表 ， 曾當上桂冠詩人 。"
+      },
+      {
+        "id": "CFEVER::7554|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.865358,
+        "margin": 0.779299,
+        "claim": "臺灣醫界聯盟基金會在2016年舉辦記者會來呼籲政府特赦前總統陳水扁。",
+        "evidence": "{{advert|time=2016-08-04T14:04:38+00:00}}"
+      },
+      {
+        "id": "CFEVER::12303|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.927092,
+        "margin": 0.87853,
+        "claim": "由於參加過法國支持的王寶游擊隊而受到兩國追殺迫害的苗族蒙人，是越南法定少數民族之一。",
+        "evidence": "{{Distinguish|苗族}}{{ethnic group"
+      },
+      {
+        "id": "CFEVER::29508|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.982028,
+        "margin": 0.971423,
+        "claim": "鐒是阿伯特·吉奧索等人在美國的勞倫斯放射實驗室中，利用硼加入鉲合成。",
+        "evidence": "{{expand language|en|time=2020-10-02T11:53:51+00:00}}"
+      },
+      {
+        "id": "CFEVER::1554",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.939108,
+        "margin": 0.896224,
+        "claim": "宋仁宗13歲即帝位，在位長達41年，是北宋在位最久的皇帝。",
+        "evidence": "幹興元年 （ 1022年 ） 二月 ， 真宗崩 ， 仁宗即帝位 ， 時年13歲 ， 由嫡母劉太后攝政 ； 1023年改年號爲天聖 ； 1033年 ， 劉太后歸政 ， 仁宗親政 ； 1063年駕崩於汴梁皇宮中 ， 享年54歲 ， 在位41年 ， 爲宋朝在位時間最長的皇帝 。"
+      },
+      {
+        "id": "CFEVER::12282",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.904349,
+        "margin": 0.851452,
+        "claim": "臺灣鹽業史始於何時學界中已經有確切的時間跟地點判斷了。",
+        "evidence": "臺灣鹽業史始於何時已不可考 ， 最初僅爲居民各自煮海水爲鹽 ， 後來荷蘭東印度公司一度想要引入曬鹽技術在臺產鹽 ， 但因所產之鹽品質欠佳 ， 故此時期臺灣所需用鹽仍從中國大陸進口 ， 直到明鄭時期陳永華 「 改煎爲曬 」 ， 重建 「 瀨口鹽田 」 （ 今臺南市南區鹽埕裏南側 ） ， 纔開啓了臺灣到民國九十一年 （ 2002年 ） 爲止三百多年的鹽業史 。"
+      },
+      {
+        "id": "CFEVER::9909",
+        "gold": "refutes",
+        "prediction": "insufficient",
+        "confidence": 0.904433,
+        "margin": 0.824843,
+        "claim": "臺灣原住民中只有達悟族是以補習爲主，是男性族人的任務。",
+        "evidence": "一般來說 ， 漁業是男性的任務 ， 而農業則由女性負責 ， 並以漁團 、 農團等經濟生產單位運作 。"
+      },
+      {
+        "id": "CFEVER::18910|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.976388,
+        "margin": 0.95847,
+        "claim": "君王爲了表彰魏絳的功績賜安邑，但魏絳並未收下。",
+        "evidence": "|姓     = [[姬姓|姬]]"
+      },
+      {
+        "id": "CFEVER::27500",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.921788,
+        "margin": 0.849643,
+        "claim": "由兄妹組成的JS是一個音樂組合，從1999年活躍至今，曾在電視原聲帶中發表演唱作品。",
+        "evidence": "JS是由哥哥陳忠義 （ Justin ） 和妹妹陳綺萱 （ Sophia ） 組成的音樂組合 。"
+      },
+      {
+        "id": "CFEVER::30331",
+        "gold": "supports",
+        "prediction": "insufficient",
+        "confidence": 0.538892,
+        "margin": 0.230902,
+        "claim": "朱麗安娜女王在位時期，荷蘭王國使印尼地區恢復獨立與自治。",
+        "evidence": "朱麗安娜女王在位時見證荷蘭王國隨去殖民化高潮 ， 由荷蘭帝國迴歸中型國家 ， 從而出現根本架構上變動 。"
+      },
+      {
+        "id": "CFEVER::3649",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.970412,
+        "margin": 0.953402,
+        "claim": "遠東集團創辦人徐有庠創立了多所體育場。",
+        "evidence": "經營版圖橫跨紡織 、 百貨 、 水泥等產業 ， 並創立遠東集團及多所學校 ， 遠東集團更是臺灣三大工業集團之一 ， 爲高度多角化經營的成功典範 。"
+      },
+      {
+        "id": "CFEVER::6455|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.904408,
+        "margin": 0.835782,
+        "claim": "威廉·華茲華斯是生活在英格蘭湖區的詩人代表。",
+        "evidence": "#REDIRECT [[威廉·华兹华斯]]{{簡繁重定向}}"
+      },
+      {
+        "id": "CFEVER::18955",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.969862,
+        "margin": 0.952029,
+        "claim": "分佈在羅馬西部及厄瓜多的長耳垂傘鳥喫昆蟲及果實，屬於易危物種。",
+        "evidence": "長耳垂傘鳥 （ Cephalopterus penduliger ） 是一種分佈在哥倫比亞西部及厄瓜多爾的傘鳥科鳥類 。"
+      },
+      {
+        "id": "CFEVER::22580",
+        "gold": "supports",
+        "prediction": "insufficient",
+        "confidence": 0.745261,
+        "margin": 0.563738,
+        "claim": "位於美國科羅拉多州的非建制地區展望谷，面積和人口皆未知。",
+        "evidence": "展望谷  是位於美國科羅拉多州韋爾德縣的一個非建制地區 。"
+      },
+      {
+        "id": "CFEVER::28462|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.891398,
+        "margin": 0.794084,
+        "claim": "出生於康乃狄克州的福斯特·弗克洛有大學學歷，並擔任過美國國會民主黨議員，且在1995年時於劍橋逝世。",
+        "evidence": "先后担担任过[[美国国会]][[民主黨 (美國)|民主党]][[议员]]、[[马萨诸塞州]]财政部出纳局长、马萨诸塞州州长、马萨诸塞州[[米德塞县]]地方助理检察官、美国首席检查官麻醉品咨询委员会主席、美国职业安全与健康评审委员会行政裁判员等职务。"
+      },
+      {
+        "id": "CFEVER::15692|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.855853,
+        "margin": 0.768933,
+        "claim": "四川人封從德是示威運動的學生運動領袖，現在已與妻子離婚，居住於美國。",
+        "evidence": "#REDIRECT [[封从德]]{{簡繁重定向}}"
+      },
+      {
+        "id": "CFEVER::7309",
+        "gold": "supports",
+        "prediction": "refutes",
+        "confidence": 0.906848,
+        "margin": 0.858669,
+        "claim": "玉山所在的南投縣，擁有水果、酒、茶等特產。",
+        "evidence": "南投縣 （ ； 布農語 ： Nantu ； 客家話 ： Nàm - thèu - yen ） ， 是中華民國臺灣省的縣 ， 位處臺灣中部 ， 坐落在本島正中央 ， 是全臺唯一的內陸縣 。"
+      },
+      {
+        "id": "CFEVER::28463|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.910814,
+        "margin": 0.832232,
+        "claim": "出生於麻薩諸塞州的福斯特·弗克洛畢業於耶魯大學，並擔任過美國國會民主黨議員，且在1995年時於劍橋逝世。",
+        "evidence": "先后担担任过[[美国国会]][[民主黨 (美國)|民主党]][[议员]]、[[马萨诸塞州]]财政部出纳局长、马萨诸塞州州长、马萨诸塞州[[米德塞县]]地方助理检察官、美国首席检查官麻醉品咨询委员会主席、美国职业安全与健康评审委员会行政裁判员等职务。"
+      },
+      {
+        "id": "CFEVER::15468|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.962434,
+        "margin": 0.938032,
+        "claim": "北門交流道位於臺灣，從2014年9月通車以來已發生四起大型車在匝道失控翻車事件。",
+        "evidence": "{{Infobox Taiwan Highway IC"
+      },
+      {
+        "id": "CFEVER::26569",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.863999,
+        "margin": 0.768447,
+        "claim": "最早源於中東肥沃月灣的小麥是鍾祥市主要加工產品。",
+        "evidence": "主要的農產品有稻穀 、 小麥 、 棉花 、 芝麻等 。"
+      },
+      {
+        "id": "CFEVER::31862",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.670905,
+        "margin": 0.410347,
+        "claim": "猴痘感染早期淋巴結的大小或硬度與正常人一樣。",
+        "evidence": "感染猴痘的早期症狀包括髮燒 、 頭痛 、 肌肉疼痛 、 淋巴結腫大 、 發冷和疲倦 ， 其後身上出現類似水泡的皮疹並癒合 ； 有些患者會先出現皮疹 ， 或者只出現皮疹 。"
+      },
+      {
+        "id": "CFEVER::25332",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.992242,
+        "margin": 0.988001,
+        "claim": "加州卷爲壽司的一種，其實是由加拿大廚師發明。",
+        "evidence": "加州卷 ， 壽司的一種 ， 曾被認爲由加州人 、 實由加拿大廚師發明 。"
+      },
+      {
+        "id": "CFEVER::24844",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.964953,
+        "margin": 0.946754,
+        "claim": "動物戀的人類定義是對於人類之外的動物出現跨物種的性固著，若有性行爲則稱爲人獸交。",
+        "evidence": "動物戀 （ Zoophilia ， 或戀獸 ） 是指人類對人類以外的動物的性固著 ， 屬性偏離的一種 。"
+      },
+      {
+        "id": "CFEVER::5494|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.943365,
+        "margin": 0.909003,
+        "claim": "新生代時， 哺乳動物已經是佔據各個生態圈的優勢動物群，而在被子植物成爲優勢種時，使裸子植物等植物墜落。",
+        "evidence": "{{Other uses list|显生宙的一个代|2000年代期间出生的人口世代|00后|1990年末至2000年代左右出生的人口世代|Z世代|澳門的綜合性刊物|新生代 (雜誌)}}"
+      },
+      {
+        "id": "CFEVER::14553",
+        "gold": "supports",
+        "prediction": "insufficient",
+        "confidence": 0.761298,
+        "margin": 0.543023,
+        "claim": "可能是固定式的，也可能是活動式的機槍通常備有兩腳架及可安裝在三腳架或固定槍座上，以滿足連續發射全威力步槍彈的穩定需要。",
+        "evidence": "機槍爲了滿足連續射擊的穩定需要 ， 通常備有兩腳架及可安裝在三腳架或固定槍座上 ， 主要發射步槍彈或更大口徑 （ 10 - 20 mm ） 專用機槍子彈 ， 能快速連續射擊 ， 以掃射爲主要攻擊方式 ， 透過綿密火網壓制對方火力點或掩護己方進攻 。"
+      },
+      {
+        "id": "CFEVER::24244",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.930054,
+        "margin": 0.88917,
+        "claim": "南興村人口600人，與安朔村相鄰。",
+        "evidence": "人口643人 ， 與尚武村 、 達仁鄉安朔村相鄰 。"
+      },
+      {
+        "id": "CFEVER::1741|ins",
+        "gold": "insufficient",
+        "prediction": "supports",
+        "confidence": 0.639859,
+        "margin": 0.345404,
+        "claim": "中華人民共和國勞動人事部後來被其他部門取代。",
+        "evidence": "#REDIRECT [[中华人民共和国劳动人事部]]{{簡繁重定向}}"
+      },
+      {
+        "id": "CFEVER::6793",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.993814,
+        "margin": 0.989562,
+        "claim": "茲德內克·莫拉維克以發現大量小行星聞名，是一位捷克學者。",
+        "evidence": "茲德內克 · 莫拉維克  ， 捷克天文學家 ， 以發現大量小行星聞名 。"
+      },
+      {
+        "id": "CFEVER::9747",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.991345,
+        "margin": 0.985802,
+        "claim": "石達開是太平天國有傳奇色彩的人物之一 ，生前用兵神出鬼沒 ， 死後仍令對手心有餘悸 ， 在石達開身後數十年中都不斷有人打着他的旗號從事反清運動。",
+        "evidence": "石達開是太平天國有傳奇色彩的人物之一 ， 十六歲 “ 被訪出山 ” ， 十九歲統帥千軍 ， 二十歲封王 ， 從容赴死時年僅三十二歲 ， 他生前用兵神出鬼沒 ， 死後仍令對手心有餘悸 ， 在他身後數十年中都不斷有人打着他的旗號從事反清運動 ， 辛亥革命黨人曾通過詩歌 、 小說 、 繪畫等各種媒介宣傳他的事蹟以激勵民氣 ， 號召志士 ， 鼓吹革命 。"
+      },
+      {
+        "id": "CFEVER::5942|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.923949,
+        "margin": 0.87711,
+        "claim": "由於人類的馴化使得雞超重，飛行能力不如一般野生火雞屬 。",
+        "evidence": "#REDIRECT [[鸡]]{{簡繁重定向}}"
+      },
+      {
+        "id": "CFEVER::27099",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.752788,
+        "margin": 0.515913,
+        "claim": "位於美國蒙大拿州的丹尼爾斯縣成立於1920年，北鄰加拿大。",
+        "evidence": "丹尼爾斯縣  是美國蒙大拿州東北部的一個縣 ， 北鄰加拿大沙士吉萬 。"
+      },
+      {
+        "id": "CFEVER::15690",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.818923,
+        "margin": 0.711136,
+        "claim": "四川人封從德是六四天安門事件的學生運動領袖，現在已與妻子生孩子，居住於美國。",
+        "evidence": "1988年5月已與另一學生領袖柴玲結婚 ， 八九學潮遭到鎮壓後二人共同前往法國避難 ； 後柴玲又輾轉到了美國 ， 二人隨即離婚 ， 封從德則繼續留在法國讀完了博士學位 。"
+      },
+      {
+        "id": "CFEVER::18893",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.772465,
+        "margin": 0.571054,
+        "claim": "伊江島內有追悼美國記者恩尼·派爾在沖繩島戰役中去世的紀念碑，。",
+        "evidence": "美國記者恩尼 · 派爾在沖繩島戰役中死於伊江島 。"
+      },
+      {
+        "id": "CFEVER::28907|ins",
+        "gold": "insufficient",
+        "prediction": "refutes",
+        "confidence": 0.608705,
+        "margin": 0.292527,
+        "claim": "於1926年成立的全國廣播公司已經倒閉。",
+        "evidence": "#重定向 [[全国广播公司]]{{簡繁重定向}}"
+      },
+      {
+        "id": "CFEVER::6872|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.957481,
+        "margin": 0.925241,
+        "claim": "臺中市西大墩婦女中心位在臺灣屏東縣。",
+        "evidence": "為[[臺中市政府]]提撥經費，委託[[天主教聖母聖心修女會]]承辦<ref>{{Cite journal|title=台中市婦女福利福利中心公設民營過程之研究|author=李婉瑄|url=https://hdl.handle.net/11296/mqheny|journal=亞洲大學社會工作學系碩士論文|issue=|doi=|others=|year=|volume=|page=|pmid=}}</ref>。"
+      },
+      {
+        "id": "CFEVER::272",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.804851,
+        "margin": 0.678804,
+        "claim": "查理 · 卓別林在倫敦度過了狄更斯式的青少年期。",
+        "evidence": "從狄更斯式的倫敦童年一直達到了電影工業的世界頂端 ， 查理 · 卓別林已成爲了一個文化偶像 。"
+      },
+      {
+        "id": "CFEVER::16520|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.876837,
+        "margin": 0.790399,
+        "claim": "於1905年在南非發現的卡利南鑽石，是已被發現的最大的天然鑽石原石。",
+        "evidence": "|T= zh-hans:库里南钻石;zh-hant:卡利南鑽石;"
+      },
+      {
+        "id": "CFEVER::998|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.883492,
+        "margin": 0.81033,
+        "claim": "馬丁·路德·金是浸禮宗的牧師，他在美國的聯合抵制蒙哥馬利巴士運動中擔任守門員。",
+        "evidence": "#REDIRECT [[马丁·路德·金]]{{簡繁重定向}}"
+      },
+      {
+        "id": "CFEVER::2337",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.98595,
+        "margin": 0.977527,
+        "claim": "核心家庭存在於人類社會當中。",
+        "evidence": "儘管不同社會中的家庭結構可能有所不同 ， 但所有的人類社會都有某種形式的家庭 ， 也就是說 ， 家庭是普世文化通則之一 ； 另外美國人類學家默多克 （ George P. Murdock ） 在1949年指出 ， 核心家庭存在於所有的人類社會當中 ， 核心家庭要不就是一個社會中唯一主要的家庭形式 ， 要不就是更大型的家庭當中的基礎單位 ， 在所有的人類社會中 ， 核心家庭都是顯著且具有強大作用的團體 。"
+      },
+      {
+        "id": "CFEVER::21482|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.933224,
+        "margin": 0.877398,
+        "claim": "臺灣原創流行音樂大獎的目的是培養國外語言歌曲創作人才。",
+        "evidence": "{{Infobox award"
+      },
+      {
+        "id": "CFEVER::9409",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.975076,
+        "margin": 0.962547,
+        "claim": "咸陽市於2005年列爲非洲宜居城市前十名。",
+        "evidence": "有兩千多年的建城史的咸陽 ， 是中國國家歷史文化名城 、 中國優秀旅遊城市 、 中國甲級對外開放城市 、 全國雙擁模範城 、 國家衛生城市 ； 2004年 ， 被評爲首屆中國魅力城市 ； 2005年當選中國十佳宜居地級市 。"
+      },
+      {
+        "id": "CFEVER::509",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.644128,
+        "margin": 0.310448,
+        "claim": "鐒是在1961年被發現的。",
+        "evidence": "鐒是在1961年 ， 由阿伯特 · 吉奧索等人在美國加利福尼亞柏克萊的勞倫斯放射實驗室中 ， 利用硼轟擊鐦合成 。"
+      },
+      {
+        "id": "CFEVER::20309",
+        "gold": "supports",
+        "prediction": "refutes",
+        "confidence": 0.93112,
+        "margin": 0.892406,
+        "claim": "越戰結束後，由於許多的苗族蒙人曾經參加美利堅共和國支持的苗族雄獅游擊隊，因此受到越南與寮國兩國的迫害，許多人通過泰國的難民營進入美利堅共和國。",
+        "evidence": "在越戰結束後以及老撾人民民主共和國建立後 ， 許多苗族蒙人由於參加過美國支持的王寶游擊隊而受到越南和老撾兩國的嚴重追殺迫害 ， 通過泰國難民營進入美國 。"
+      },
+      {
+        "id": "CFEVER::5404|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.975633,
+        "margin": 0.9606,
+        "claim": "香港大學的主要教學語言爲德文。",
+        "evidence": "{{redirect|HKU|港鐵車站|香港大學站|其他意思|HKU (消歧義)}}"
+      },
+      {
+        "id": "CFEVER::21331",
+        "gold": "supports",
+        "prediction": "refutes",
+        "confidence": 0.559862,
+        "margin": 0.190177,
+        "claim": "拉巴斯縣是北美洲的一個縣，西鄰加利福尼亞州。",
+        "evidence": "拉巴斯縣  是美國亞利桑那州西部的一個縣 ， 西鄰加利福尼亞州 。"
+      },
+      {
+        "id": "CFEVER::16694|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.98491,
+        "margin": 0.975786,
+        "claim": "沙伊斯塔汗曾擔任莫臥兒王朝駐孟加拉的統治者，跟皇帝奧朗則布有親屬關係。",
+        "evidence": "{{No footnotes|time=2018-11-02T00:54:10+00:00}}"
+      },
+      {
+        "id": "CFEVER::957",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.54943,
+        "margin": 0.317354,
+        "claim": "南陽郡西鄂縣的侍中張衡是漢賦四大家，曾發明渾天儀與羅盤，在天文學方面發現了日、月蝕，繪製了兩千五百個星體的星圖。",
+        "evidence": "張衡一生成就不凡 ， 曾製作以水力推動的渾天儀 、 發明能夠探測震源方向的地動儀和指南車 、 發現日食及月食的原因 、 繪製記錄 2,500 顆星體的星圖 、 計算圓周率準確至小數點後一個位 、 解釋和確立渾天說的宇宙論 ； 在文學方面 ， 他創作了 《 二京賦 》 及 《 歸田賦 》 等辭賦名篇 ， 拓展了漢賦的文體與題材 ， 被列爲 「 漢賦四大家 」 之一 。"
+      },
+      {
+        "id": "CFEVER::27924",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.952249,
+        "margin": 0.925681,
+        "claim": "心宿二是黃道最亮的四顆恆星之一，代表天蠍座的肝臟。",
+        "evidence": "它與畢宿五 、 角宿一 、 和軒轅十四是靠近黃道最亮的四顆恆星 ， 也是天蠍座內最亮的恆星 ， 代表著 \" 蠍子的心臟 \" 。"
+      },
+      {
+        "id": "CFEVER::9439|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.490429,
+        "margin": 0.048012,
+        "claim": "新生代以前的古生代未出現滅絕事件。",
+        "evidence": "{{Other uses list|显生宙的一个代|2000年代期间出生的人口世代|00后|1990年末至2000年代左右出生的人口世代|Z世代|澳門的綜合性刊物|新生代 (雜誌)}}"
+      },
+      {
+        "id": "CFEVER::3810",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.63313,
+        "margin": 0.277282,
+        "claim": "2013年時，全世界總產量最高和第二高的重要糧食作物都是禾本科植物，世界上總產量第三的糧食作物則是小麥。",
+        "evidence": "2013年 ， 小麥是世界上總產量第三的糧食作物 （ 7.13 億噸 ） ， 僅次於玉米 （ 8.44 億噸 ） 和稻 （ 7.45 億噸 ） 。"
+      },
+      {
+        "id": "CFEVER::9914",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.808749,
+        "margin": 0.65592,
+        "claim": "漁業是臺灣原住民達悟族的主要產業，男性族人負責。",
+        "evidence": "達悟族是中華民國原住民族中唯一以漁業爲主的民族 ， 但也會種植小米 、 番薯 、 芋頭 、 蘋果等農作物 。"
+      },
+      {
+        "id": "CFEVER::28310|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.974384,
+        "margin": 0.961263,
+        "claim": "隸屬於臺中市政府的臺中市政府地方稅務局位於臺中市西南部，負責臺中市地方稅稽徵的相關業務。",
+        "evidence": "{{coord|24|09|31.5|N|120|38|46.2|E|display=title}}"
+      },
+      {
+        "id": "CFEVER::12574|ins",
+        "gold": "insufficient",
+        "prediction": "refutes",
+        "confidence": 0.75661,
+        "margin": 0.569603,
+        "claim": "位於吉林省東北部的婺源州是徽州文化的發祥地之一，位在江西省轄內。",
+        "evidence": "'''婺源州'''，[[元朝]]时设置的[[州]]。"
+      },
+      {
+        "id": "CFEVER::14897|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.982812,
+        "margin": 0.971624,
+        "claim": "斯密約瑟譯本，縮寫是JST，是由摩爾門教創始人Joseph Smith指定翻譯內容，也被稱作《聖經》靈感本。",
+        "evidence": "|G1=PoliticiansUK"
+      },
+      {
+        "id": "CFEVER::26786",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.77942,
+        "margin": 0.646888,
+        "claim": "屬於香港女子團體成員鍾欣桐個人歌曲的慣性冬眠於2013年釋放。",
+        "evidence": "〈 慣性冬眠 〉 ， 是香港女子團體Twins成員鍾欣潼個人全新國語單曲 ， 亦是首張國語專輯首波主打歌 。"
+      },
+      {
+        "id": "CFEVER::3005|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.983426,
+        "margin": 0.973537,
+        "claim": "網頁郵件是Google開發並提供基於互聯網的產品與服務之一。",
+        "evidence": "{{Onesource|time=2025-06-19T15:56:12+00:00}}"
+      },
+      {
+        "id": "CFEVER::31866|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.827469,
+        "margin": 0.672901,
+        "claim": "淋巴結的外觀出現異常爲猴痘感染早期的症狀。",
+        "evidence": "|2=zh-cn:猴痘;zh-tw:M痘;zh-hk:猴痘"
+      },
+      {
+        "id": "CFEVER::15609",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.802854,
+        "margin": 0.703439,
+        "claim": "日本海命名爭議主要是俄羅斯跟韓國之間的爭議。",
+        "evidence": "1992年 ， 此爭議在第六屆聯合國地名標準化會議上由北朝鮮和韓國首次提出 。"
+      },
+      {
+        "id": "CFEVER::9196",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.949524,
+        "margin": 0.90647,
+        "claim": "可分爲平衡態統計力學與非平衡態統計力學的統計力學，其中有許多理論影響著其他的學門。",
+        "evidence": "通常可分爲平衡態統計力學 ， 與非平衡態統計力學 。"
+      },
+      {
+        "id": "CFEVER::4215",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.92612,
+        "margin": 0.87864,
+        "claim": "基因工程是一種使用烹飪技術直接操縱有機體調味組、用於改變細胞遺傳物質的工程，以基因轉移產生改良的或新的料理。",
+        "evidence": "基因工程 （ Gene engineering ） 又稱遺傳工程 （ Genetic engineering ） 、 基因操作 、 基因修飾 、 重組核酸技術 ， 是一種使用生物技術直接操縱有機體基因組 、 用於改變細胞遺傳物質的工程 ； 此工程技術可以通過使用分子克隆技術分離和複製需要的遺傳物質以產生核酸序列 ， 也可以藉由生物工程學方法設計併合成核酸序列 ， 然後以此 “ 外源DNA或RNA ” 將新的遺傳物質插入宿主基因組中 ， 使同一物種或跨物種的基因轉移 ， 以產生改良的或新的生物體 。"
+      },
+      {
+        "id": "CFEVER::2131",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.781299,
+        "margin": 0.607986,
+        "claim": "豫劇是一種戲曲，爲中國六大劇種之一，其唱腔生動活潑且具高度藝術性，又有河南謳的稱號。",
+        "evidence": "豫劇是發源於中國河南省的一個戲曲劇種 ， 中國的五大劇種之一 ， 中國第一大地方劇種 ， 居中國各地域戲曲之首 。"
+      },
+      {
+        "id": "CFEVER::1611|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.903115,
+        "margin": 0.850931,
+        "claim": "冰淇淋通常以乳製品爲原料，是一種甜味食物。",
+        "evidence": "{{About|3=Ice cream}}"
+      },
+      {
+        "id": "CFEVER::21470",
+        "gold": "refutes",
+        "prediction": "insufficient",
+        "confidence": 0.565786,
+        "margin": 0.159061,
+        "claim": "蔣經國曾經是行政院院長，他是蔣中正的妻子。",
+        "evidence": "爲蔣中正與毛福梅的獨子 。"
+      },
+      {
+        "id": "CFEVER::26264|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.979868,
+        "margin": 0.965405,
+        "claim": "楊禮壽是現代人，爲成大的醫生。",
+        "evidence": "|1=zh-hans:朴; zh-hant:朴;"
+      },
+      {
+        "id": "CFEVER::5245",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.850261,
+        "margin": 0.738431,
+        "claim": "伊利諾伊大學厄巴納香檳分校是一所公立圖書館，位於美國伊利諾州厄巴納的香檳市，創建於1867年且目前設有芝加哥分校和春田分校。",
+        "evidence": "伊利諾伊大學厄巴納 － 香檳分校 （ University of Illinois Urbana - Champaign ， 簡稱U of I ， 亦簡稱作UIUC ） 位於美國伊利諾州厄巴納 － 香檳市 ， 是一所公立研究型大學 。"
+      },
+      {
+        "id": "CFEVER::25157|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.983557,
+        "margin": 0.972894,
+        "claim": "CG是以 《 偶像大師 》 的世界觀爲主題的社群網路遊戲。",
+        "evidence": "|1=zh-tw:電腦;zh-cn:计算机;"
+      },
+      {
+        "id": "CFEVER::10004",
+        "gold": "supports",
+        "prediction": "insufficient",
+        "confidence": 0.858892,
+        "margin": 0.728918,
+        "claim": "畢業於高等學府天文學系的芬蘭天文學家發現了小行星5153。",
+        "evidence": "1940年4月9日 ， 爾約 · 維薩拉在圖爾庫發現了此天體 。"
+      },
+      {
+        "id": "CFEVER::3300|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.960614,
+        "margin": 0.937031,
+        "claim": "相對於供應人類生食用途的植物果實，野果是指生於非人爲用地的植物所結的果實。",
+        "evidence": "#REDIRECT [[果实]]{{簡繁重定向}}"
+      },
+      {
+        "id": "CFEVER::18013|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.877588,
+        "margin": 0.77647,
+        "claim": "2003年10月28日出版的《 血夜頌歌 》 爲美國作家安 · 萊絲的小說 「 吸血鬼紀事 」 第十部。",
+        "evidence": "|T=zh-tw:血夜頌歌; zh-cn:血颂;"
+      },
+      {
+        "id": "CFEVER::8947|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.984227,
+        "margin": 0.975493,
+        "claim": "寶石級別的剛玉如果有參雜金屬鉻呈紅色，則稱爲紅寶石，反之爲東方藍巨人。",
+        "evidence": "{{Infobox mineral"
+      },
+      {
+        "id": "CFEVER::21828|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.828841,
+        "margin": 0.672153,
+        "claim": "默爾姆山海拔高度小於2000米，是在中歐的山峯。",
+        "evidence": "{{Infobox Mountain"
+      },
+      {
+        "id": "CFEVER::11217|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.937267,
+        "margin": 0.889145,
+        "claim": "國際足協室內五人足球世界錦標賽是FIFA的相關賽事，於2004年時在巴西舉行。",
+        "evidence": "{{Infobox 國際足球賽事"
+      },
+      {
+        "id": "CFEVER::23675|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.921259,
+        "margin": 0.853802,
+        "claim": "最高點海拔高度爲 2,308 米的泰勒阿特拉斯山脈屬於阿特拉斯山脈的一部分。",
+        "evidence": "[[Image:Atlas-Mountains-Labeled-2.jpg|right|thumb]]"
+      },
+      {
+        "id": "CFEVER::28280",
+        "gold": "supports",
+        "prediction": "insufficient",
+        "confidence": 0.554879,
+        "margin": 0.161219,
+        "claim": "白色與綠色是巴基斯坦國旗組成色。",
+        "evidence": "左側是白色豎長方形 ， 寬度佔整個旗面的1 / 4 ； 右側爲深綠色長方形 ， 中央有一顆白色五角星和一彎白色新月 。"
+      },
+      {
+        "id": "CFEVER::25675|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.961216,
+        "margin": 0.939413,
+        "claim": "被列爲中國十大名山之一的雁蕩山位於浙江省，在2005年被聯合國宣佈爲世界地質公園。",
+        "evidence": "#REDIRECT [[雁荡山]]"
+      },
+      {
+        "id": "CFEVER::31005",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.98662,
+        "margin": 0.978,
+        "claim": "強尼·戴普最成功的電影是《 神鬼奇航 》系列。",
+        "evidence": "他主演的 《 神鬼奇航 》 系列電影是他最成功的商業電影 ； 此外 ， 《 巧克力冒險工廠 》 、 《 魔境夢遊 》 等影片也都有很高的票房 。"
+      },
+      {
+        "id": "CFEVER::25776",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.810357,
+        "margin": 0.635746,
+        "claim": "成立於2003年的臺中市婦女福利服務中心，是由市政府提撥經費，其服務包含法律諮詢。",
+        "evidence": "臺中市婦女福利服務中心成立於2003年 ， 是臺中市政府提撥經費 ， 以公辦民營方式 ， 由民間組織機構承接的社會福利業務 。"
+      },
+      {
+        "id": "CFEVER::194",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.973037,
+        "margin": 0.957447,
+        "claim": "尼克·貝爾格在2004年3月前往伊朗尋找通訊生意商機",
+        "evidence": "他在2004年3月前往伊拉克尋找通訊生意商機 ， 自2004年4月9日失蹤 。"
+      },
+      {
+        "id": "CFEVER::24158|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.659812,
+        "margin": 0.348671,
+        "claim": "臺北基督學院位於關渡大橋旁，於2012年5月尚未立案。",
+        "evidence": "{{distinguish|基督書院}}"
+      },
+      {
+        "id": "CFEVER::1162",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.992577,
+        "margin": 0.988759,
+        "claim": "雞的總數量超過190億隻，高於世界上其他鳥類的總和。",
+        "evidence": "據統計 ， 雞的總數於2011年超過190億隻 ， 高於世界上其他鳥類的總和 。"
+      },
+      {
+        "id": "CFEVER::12705",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.882113,
+        "margin": 0.798934,
+        "claim": "三白草科爲花朵退化的植物，葉子心形。",
+        "evidence": "花成穗狀 。"
+      },
+      {
+        "id": "CFEVER::13784",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.850786,
+        "margin": 0.710296,
+        "claim": "位在日本京都府京都市山科區的勸修寺與皇室和藤原氏淵源很深，創立者爲醍醐天皇。",
+        "evidence": "勸修寺 （ かじゅうじ ） 是位在日本京都府京都市山科區的寺院 ， 真言宗山階派大本山 。"
+      },
+      {
+        "id": "CFEVER::12066|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.973181,
+        "margin": 0.957604,
+        "claim": "臺灣窗弄蝶十分鮮見，在臺灣只有一副於南投縣仁愛鄉收集到的雄蝶標本。",
+        "evidence": "|G1=Butterfly"
+      },
+      {
+        "id": "CFEVER::20239",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.803591,
+        "margin": 0.616778,
+        "claim": "曾獲得奧斯卡最佳男配角獎的皮特·烏斯蒂諾夫是英國電影演員，得獎作品之一是1960年的《風雲群英會》。",
+        "evidence": "曾因出演 《 風雲群英會 》 和 《 託普卡匹 》 ， 而兩次榮獲奧斯卡最佳男配角獎 。"
+      },
+      {
+        "id": "CFEVER::8059|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.882458,
+        "margin": 0.809239,
+        "claim": "在希吉拉之前，伊斯蘭曆記成BH，這樣的代號類似於主歷的AD。",
+        "evidence": "#REDIRECT [[伊斯兰历]]{{簡繁重定向}}"
+      },
+      {
+        "id": "CFEVER::20797",
+        "gold": "supports",
+        "prediction": "insufficient",
+        "confidence": 0.797491,
+        "margin": 0.621405,
+        "claim": "《萬夫莫敵》是由美國電影導演執導，曾被金球獎最佳戲劇類影片提名。",
+        "evidence": "風雲群英會 ， 又稱 《 萬夫莫敵 》 《 斯巴達克斯 》 ， 電影"
+      },
+      {
+        "id": "CFEVER::24710",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.963764,
+        "margin": 0.943917,
+        "claim": "臺北市私立薇閣國民小學位在臺南市，設有小學部與幼稚園。",
+        "evidence": "臺北市私立薇閣小學是一所位於臺灣台北市北投區的私立小學 ， 設有小學部與幼稚園 ， 佔地8892平方公分 。"
+      },
+      {
+        "id": "CFEVER::30699",
+        "gold": "supports",
+        "prediction": "supports",
+        "confidence": 0.972678,
+        "margin": 0.955942,
+        "claim": "外源核酸可透過基因工程插入宿主的基因組。",
+        "evidence": "基因工程 （ Gene engineering ） 又稱遺傳工程 （ Genetic engineering ） 、 基因操作 、 基因修飾 、 重組核酸技術 ， 是一種使用生物技術直接操縱有機體基因組 、 用於改變細胞遺傳物質的工程 ； 此工程技術可以通過使用分子克隆技術分離和複製需要的遺傳物質以產生核酸序列 ， 也可以藉由生物工程學方法設計併合成核酸序列 ， 然後以此 “ 外源DNA或RNA ” 將新的遺傳物質插入宿主基因組中 ， 使同一物種或跨物種的基因轉移 ， 以產生改良的或新的生物體 。"
+      },
+      {
+        "id": "CFEVER::26268",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.974862,
+        "margin": 0.960088,
+        "claim": "楊禮壽是朝鮮人，爲清朝中期的醫官。",
+        "evidence": "楊禮壽  ， 本貫河陰楊氏 ， 字敬甫 ， 是朝鮮王朝中期的醫官 。"
+      },
+      {
+        "id": "CFEVER::22215",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.975797,
+        "margin": 0.962214,
+        "claim": "培根勒韋是一個位於英國的地區，該地的面積和人口皆未知。",
+        "evidence": "培根勒韋  是一個位於美國阿拉巴馬州蘭道夫縣的非建制地區 。"
+      },
+      {
+        "id": "CFEVER::21815|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.981481,
+        "margin": 0.968696,
+        "claim": "截至2018年臺灣土地銀行在全球分行共有162間。",
+        "evidence": "{{Refimprove|time=2023-05-29T09:10:08+00:00}}"
+      },
+      {
+        "id": "CFEVER::10842|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.982563,
+        "margin": 0.972208,
+        "claim": "大眼澳鱸是輻鰭魚綱鱸形目鱸亞目澳鱸科的其中一種 ， 它分佈於大西洋，成魚體的上半部是綠色，下半部是銀白色。",
+        "evidence": "{{Speciesbox"
+      },
+      {
+        "id": "CFEVER::30560|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.885831,
+        "margin": 0.810773,
+        "claim": "日本搞笑藝人鈴木崇大在20多歲有增重成功，衣櫃裏很少有獅子圖案的衣服。",
+        "evidence": "|羅馬拼音 = Suzuki Takahiro"
+      },
+      {
+        "id": "CFEVER::4920|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.919722,
+        "margin": 0.868464,
+        "claim": "皮特·烏斯蒂諾夫爵士有瑞士、埃塞俄比亞、意大利以及法國的血統，在1990年被法國女王伊麗莎白二世授予爵士稱號，曾兩次榮獲奧斯卡獎。",
+        "evidence": "#REDIRECT [[皮特·乌斯蒂诺夫]]{{簡繁重定向}}"
+      },
+      {
+        "id": "CFEVER::21819",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.970442,
+        "margin": 0.955194,
+        "claim": "截至2018年臺灣土地銀行在全球分行小於160間。",
+        "evidence": "截至2018年全球分行共有162間 。"
+      },
+      {
+        "id": "CFEVER::13708|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.984986,
+        "margin": 0.974846,
+        "claim": "郭杲是明朝的政治人物，曾逼光宗退位並扶持宋寧宗繼位。",
+        "evidence": "{{article issues"
+      },
+      {
+        "id": "CFEVER::22366|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.980557,
+        "margin": 0.967884,
+        "claim": "英雄與將軍是以NPC的第一人稱視角爲主視角進行的射擊遊戲，以二次世界大戰作爲題材。",
+        "evidence": "{{Infobox video game"
+      },
+      {
+        "id": "CFEVER::5490",
+        "gold": "refutes",
+        "prediction": "refutes",
+        "confidence": 0.949395,
+        "margin": 0.917537,
+        "claim": "新生代時的哺乳動物和魚類相比並非是強勢族群。",
+        "evidence": "在新生代中 ， 哺乳動物已經是佔據各個生態圈的優勢動物群 。"
+      },
+      {
+        "id": "CFEVER::6673|ins",
+        "gold": "insufficient",
+        "prediction": "insufficient",
+        "confidence": 0.974623,
+        "margin": 0.95925,
+        "claim": "赤足在家不穿布鞋是有些人的習慣。",
+        "evidence": "{{multiple issues|"
+      }
+    ],
+    "layer": "answer_level",
+    "note": "classification metrics over answer/hallucination labels; NOT claim-level verification"
+  },
+  "claim_level": {
+    "status": "NOT_PROVIDED",
+    "reason": "provide answer/claim + evidence to run claim extraction and comparison"
+  },
+  "character_level": {
+    "status": "NOT_PROVIDED"
+  },
+  "error_taxonomy": {
+    "n_rows": 2800,
+    "categories": {
+      "all": {
+        "n": 2800,
+        "n_scored": 2800,
+        "n_errors": 436,
+        "error_rate": 0.155714,
+        "top_confusions": [
+          {
+            "confusion": "supports->insufficient",
+            "count": 148
+          },
+          {
+            "confusion": "supports->refutes",
+            "count": 117
+          },
+          {
+            "confusion": "refutes->insufficient",
+            "count": 60
+          },
+          {
+            "confusion": "refutes->supports",
+            "count": 57
+          },
+          {
+            "confusion": "insufficient->refutes",
+            "count": 37
+          },
+          {
+            "confusion": "insufficient->supports",
+            "count": 17
+          }
+        ],
+        "example_ids": [
+          "CFEVER::2880",
+          "CFEVER::21530",
+          "CFEVER::4730",
+          "CFEVER::8242",
+          "CFEVER::2135",
+          "CFEVER::31184",
+          "CFEVER::1843|ins",
+          "CFEVER::4759|ins",
+          "CFEVER::19638",
+          "CFEVER::10003"
+        ],
+        "n_unscored_or_failed": 0
+      }
+    }
+  },
+  "robustness": {
+    "status": "NOT_PROVIDED"
+  },
+  "run_id": "import-20270101-164349-93a4f6",
+  "run_dir": "/tmp/p17_final_ws/runs/import-20270101-164349-93a4f6",
+  "app_version": "1.0.0b5",
+  "model": "real_s17",
+  "dataset": "/tmp/p17_final_ws/imports/20270101-164346-nat_tristate_dev2.jsonl",
+  "dataset_sha256": "36bbdd37a7cf7fd4df1e1755e5c784344166e5927648970908d9a2b4a730db9c",
+  "dataset_alias": "real_dev2",
+  "prediction_alias": "real_s17",
+  "label_order": [
+    "supports",
+    "refutes",
+    "insufficient"
+  ],
+  "label_order_source": "prediction_row_order",
+  "label_mapping": {
+    "source_order": [
+      "supports",
+      "refutes",
+      "insufficient"
+    ],
+    "canonical_order": [
+      "supports",
+      "refutes",
+      "insufficient"
+    ]
+  },
+  "limitations": [
+    "answer_level and claim_level are separate; a missing layer is NOT_PROVIDED",
+    "claim-level heuristic output is experimental unless a real NLI model is configured",
+    "character-level metrics do not imply claim-level verdict accuracy"
+  ]
+}

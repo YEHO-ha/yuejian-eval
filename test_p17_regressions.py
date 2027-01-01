@@ -92,6 +92,11 @@ class P17RegressionTest(unittest.TestCase):
         metrics = run["record"]["metrics"]
         self.assertEqual(metrics["valid_scored_rows"], 2)
         self.assertEqual(metrics["accuracy"], 1.0)
+        self.assertEqual(run["record"]["label_order"], ["supports", "refutes", "insufficient"])
+        self.assertEqual(run["record"]["label_order_source"], "prediction_row_order")
+        self.assertEqual(run["record"]["label_mapping"]["canonical_order"],
+                         ["supports", "refutes", "insufficient"])
+        self.assertEqual(run["record"]["app_version"], "1.0.0b5")
         model_dir = os.path.join(tmp, "model")
         os.makedirs(model_dir)
         with open(os.path.join(model_dir, "config.json"), "w", encoding="utf-8", newline="\n") as fh:

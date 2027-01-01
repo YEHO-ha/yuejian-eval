@@ -267,9 +267,27 @@ def register_predictions(alias, dataset_alias, source_path=None, data=None, file
     from . import eval_alignment
     alignment = eval_alignment.align_predictions(ds_rows, rows)
     overlap = alignment.get("matched_rows", 0)
+    orders = []
+    for row in rows:
+        order = row.get("order") or row.get("labels") if isinstance(row, dict) else None
+        if isinstance(order, dict):
+            order = [order.get(str(i), order.get(i)) for i in range(len(order))]
+        if isinstance(order, (list, tuple)) and order:
+            normalized = [str(x) for x in order]
+            if normalized not in orders:
+                orders.append(normalized)
+        elif isinstance(row.get("probs") or row.get("probabilities"), dict):
+            normalized = [str(x) for x in (row.get("probs") or row.get("probabilities")).keys()]
+            if normalized not in orders:
+                orders.append(normalized)
+    label_order = orders[0] if len(orders) == 1 else None
     item = {"alias": alias, "dataset": dataset_alias, "path": target,
             "sha256": _sha256_file(target), "n_rows": len(rows), "n_ids": len(set(ids)),
             "n_dataset_rows": len(ds_rows), "n_dataset_ids": len(ds_ids),
+            "label_order": label_order,
+            "label_order_source": "prediction_row_order" if label_order else None,
+            "label_mapping": {"source_order": label_order,
+                              "canonical_order": ["supports", "refutes", "insufficient"]} if label_order else None,
             "duplicate_dataset_ids": alignment.get("dataset_duplicate_ids") or {},
             "duplicate_prediction_ids": alignment.get("prediction_duplicate_ids") or {},
             "n_overlap": overlap,

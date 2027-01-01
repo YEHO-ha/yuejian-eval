@@ -6,10 +6,15 @@
     {
       "version": "1.0.0b5",
       "path": "dist_p17/yuejian_eval-1.0.0b5-py3-none-any.whl",
-      "size": 1297128,
-      "sha256": "2c6ecb0a23faafaeb2e3b2b868fe3a5bf95b3165551bf5d0da2c9ec077ac5cf2",
+      "size": 1298605,
+      "sha256": "6617c0ae058c9e37bb32eb70dce536e0d2c35b5003001d9ea50c20e46feffa7d",
       "status": "current_private_candidate",
-      "tests": "1442 tests OK (skipped=1)"
+      "tests": "1442 tests OK (skipped=1)",
+      "previous_p17_wheel": {
+        "size": 1297128,
+        "sha256": "2c6ecb0a23faafaeb2e3b2b868fe3a5bf95b3165551bf5d0da2c9ec077ac5cf2",
+        "note": "superseded by final acceptance build"
+      }
     },
     {
       "version": "1.0.0b4",
@@ -43,7 +48,7 @@
   "source": {
     "p16_baseline_head": "434ca0aa",
     "p16_tag": "p16-1.0.0b4-final",
-    "p17_source": "6dcc87945829a15d06b2bf91d3413b3cde4aa81c",
+    "p17_source": "PENDING_FINAL_COMMIT",
     "p17_tag": "p17-1.0.0b5-final"
   },
   "evidence": {
@@ -52,7 +57,14 @@
     "chrome_pixel_audit": "screenshots/visual_audit.json",
     "windows_walkthrough": "windows_walkthrough/acceptance.json",
     "real_model": "screenshots/06c_yuejian_real_model_dark.png",
-    "p16_errata": "../P16_CORE_ACCEPTANCE_20270101/ERRATA_20270102.md"
+    "p16_errata": "../P16_CORE_ACCEPTANCE_20270101/ERRATA_20270102.md",
+    "independent_recompute": "evidence/independent_recompute.json",
+    "label_order_audit": "evidence/model_label_audit.json",
+    "run_s17": "evidence/runs_s17/run.json",
+    "run_s29": "evidence/runs_s29/run.json",
+    "review_export": "evidence/review_export.jsonl",
+    "reliability_report": "evidence/reliability_report.json",
+    "final_acceptance": "FINAL_ACCEPTANCE.json"
   },
   "public_release": "PUBLIC_RELEASE_PENDING_USER_CONFIRMATION",
   "human_trial": "BLOCKED_NO_REAL_PARTICIPANT",

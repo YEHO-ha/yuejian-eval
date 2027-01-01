@@ -940,17 +940,42 @@ class Handler(BaseHTTPRequestHandler):
                     return self._json(200, {"ok": True, "report": _reliability(body)})
                 except (AgentError, OSError, ValueError) as exc:
                     return self._json(400, {"ok": False, "error": str(exc)})
+            if self.path == "/api/agent/reliability/export":
+                try:
+                    report = _reliability(body)
+                    root = p14_workspace.workspace_root(load_config())
+                    reports = os.path.join(root, "reports")
+                    os.makedirs(reports, exist_ok=True)
+                    path = os.path.join(reports, "reliability-" + time.strftime("%Y%m%d-%H%M%S") + ".json")
+                    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+                        json.dump(report, fh, ensure_ascii=False, indent=2)
+                        fh.write("\n")
+                    return self._json(200, {"ok": True, "report": report, "report_path": path})
+                except (AgentError, OSError, ValueError) as exc:
+                    return self._json(400, {"ok": False, "error": str(exc)})
             if self.path == "/api/agent/yuejian/run":
                 from agent.yuejian_pipeline import run_pipeline
+                from agent import __version__ as _app_version
                 cfg = load_config()
                 model_dir = _resolve_yuejian_model(body, cfg)
                 use_model = body.get("use_model")
                 if use_model is None:
                     use_model = bool(model_dir)
-                return self._json(200, {"ok": True, "report": run_pipeline(
+                order = _parse_label_order(body.get("label_order"))
+                report = run_pipeline(
                     body.get("claim") or body.get("answer") or "", body.get("evidence") or "",
-                    cfg=cfg, use_model=bool(use_model), model_dir=model_dir,
-                    label_order=_parse_label_order(body.get("label_order")))})
+                    cfg=cfg, use_model=bool(use_model), model_dir=model_dir, label_order=order)
+                relation = (report.get("stages") or {}).get("relation_verifier") or {}
+                report["provenance"] = {
+                    "software_version": _app_version,
+                    "model_alias": str(body.get("model_alias") or body.get("model") or ""),
+                    "model_dir": model_dir,
+                    "label_order": order or (relation.get("model") or {}).get("label_order"),
+                    "label_order_source": (relation.get("model") or {}).get("label_order_source"),
+                    "actual_method": report.get("actual_method"),
+                    "model_status": report.get("model_status"),
+                }
+                return self._json(200, {"ok": True, "report": report})
             if self.path == "/api/agent/yuejian/compare":
                 from agent.yuejian_pipeline import compare_baseline
                 from agent.data_diagnostics import _read_jsonl

@@ -76,11 +76,35 @@ def _normalize_predictions(path, dataset_path):
             "gold": item.get("gold", item.get("label", item.get("relation"))),
             "prediction": pred,
         }
-        for key in ("confidence", "conf", "score", "margin", "probs", "probabilities"):
+        for key in ("confidence", "conf", "score", "margin", "probs", "probabilities", "order", "labels"):
             if key in pred_row:
                 row[key] = pred_row[key]
         out.append(row)
     return out, alignment
+
+
+def _label_order_from_rows(rows):
+    """Return a stable source label order when prediction rows declare one."""
+    seen = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        order = row.get("order") or row.get("labels")
+        if isinstance(order, dict):
+            order = [order.get(str(i), order.get(i)) for i in range(len(order))]
+        if isinstance(order, (list, tuple)) and order:
+            normalized = [str(x) for x in order]
+            if normalized not in seen:
+                seen.append(normalized)
+        elif isinstance(row.get("probs") or row.get("probabilities"), dict):
+            normalized = [str(x) for x in (row.get("probs") or row.get("probabilities")).keys()]
+            if normalized not in seen:
+                seen.append(normalized)
+    if len(seen) == 1:
+        return seen[0], "prediction_row_order"
+    if len(seen) > 1:
+        return seen[0], "prediction_row_order_inconsistent"
+    return None, None
 
 
 def create_prediction_run(alias, dataset_alias=None, model_name=None, cfg=None, out_dir=None):
@@ -107,14 +131,21 @@ def create_prediction_run(alias, dataset_alias=None, model_name=None, cfg=None, 
         for row in rows:
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")
     from .eval_alignment import classification_metrics_v3
+    from . import __version__ as app_version
     metrics = classification_metrics_v3(alignment)
+    label_order, label_order_source = _label_order_from_rows(rows)
     alignment_path = os.path.join(target, "alignment.json")
     with open(alignment_path, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(alignment, fh, ensure_ascii=False, indent=2)
     record = {
         "run_id": name, "task": "external_predictions", "kind": "classification",
+        "app_version": app_version,
         "status": "completed", "dataset": ds["path"], "dataset_sha256": ds["sha256"],
+        "dataset_alias": dataset_alias, "prediction_alias": alias,
         "adapter": "external_predictions", "model": {"name": model_name or pred.get("model_name") or alias},
+        "label_order": label_order, "label_order_source": label_order_source,
+        "label_mapping": {"source_order": label_order,
+                          "canonical_order": ["supports", "refutes", "insufficient"]} if label_order else None,
         "n_rows": alignment.get("dataset_total_rows", len(rows)),
         "n_matched_rows": len(rows), "metrics": metrics,
         "predictions": pred_path, "alignment": alignment_path,

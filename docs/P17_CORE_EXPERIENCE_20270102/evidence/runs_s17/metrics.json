@@ -1,0 +1,53 @@
+{
+  "kind": "classification",
+  "metrics_version": "3.0",
+  "total": 2800,
+  "dataset_total_rows": 2800,
+  "valid_scored_rows": 2800,
+  "coverage": 1.0,
+  "accuracy": 0.844286,
+  "accuracy_valid": 0.844286,
+  "accuracy_scored": 0.844286,
+  "accuracy_full_as_wrong": 0.844286,
+  "macro_f1": 0.817211,
+  "macro_f1_valid": 0.817211,
+  "macro_f1_full_as_wrong": 0.817211,
+  "per_class": {
+    "insufficient": {
+      "precision": 0.866152,
+      "recall": 0.961429,
+      "f1": 0.911307,
+      "support": 1400
+    },
+    "refutes": {
+      "precision": 0.758242,
+      "recall": 0.805,
+      "f1": 0.780922,
+      "support": 600
+    },
+    "supports": {
+      "precision": 0.878489,
+      "recall": 0.66875,
+      "f1": 0.759404,
+      "support": 800
+    }
+  },
+  "missing_predictions": 0,
+  "missing_prediction_rows": 0,
+  "ambiguous_predictions": 0,
+  "invalid_gold": 0,
+  "invalid_pred": 0,
+  "invalid_gold_rows": 0,
+  "invalid_prediction_rows": 0,
+  "label_space": [
+    "insufficient",
+    "refutes",
+    "supports"
+  ],
+  "alignment_status": "OK",
+  "trustworthy_pairing": true,
+  "duplicate_dataset_ids": {},
+  "duplicate_prediction_ids": {},
+  "missing_row_keys": [],
+  "ambiguous_row_keys": []
+}

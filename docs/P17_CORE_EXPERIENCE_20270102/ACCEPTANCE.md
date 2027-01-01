@@ -1,8 +1,8 @@
 # P17 验收记录
 
-状态：`P17_CORE_EXPERIENCE_ACCEPTANCE_COMPLETED_WITH_BOUNDARIES`
+状态：`BETA_CANDIDATE_READY_FOR_USER_REVIEW`（正式人工验收未完成）
 版本：`1.0.0b5`（P16 `1.0.0b4` 基线保留）
-源码/标签：`6dcc87945829a15d06b2bf91d3413b3cde4aa81c` / `p17-1.0.0b5-final`
+源码/标签：最终 P17 代码提交见 `VERSION_HASH_LEDGER.json`；本文件随后续文档提交更新
 日期：2027-01-02
 原则：真实输入优先；不编造指标；不把夹具、计划、未提交草案或自动截图写成人工验收成功。
 
@@ -32,8 +32,8 @@ P17 只收敛三个核心工作台：
 
 ## 3. 真实模型 GUI 循环（核心验收）
 
-- 构建并安装 `dist_p17/yuejian_eval-1.0.0b5-py3-none-any.whl`（1,297,128 B，SHA256 `2c6ecb0a23faafaeb2e3b2b868fe3a5bf95b3165551bf5d0da2c9ec077ac5cf2`）。
-- Linux 远端 Python 3.10，`PYTHONPATH=/tmp/p17_pkg:/data/audio/yehaochuan/v84libs:/data/audio/yehaochuan/v84libs51`，`CUDA_VISIBLE_DEVICES=4`，启动真实 `agent.studio_server --port 8879 --no-open`。
+- 构建并安装最终 `dist_p17/yuejian_eval-1.0.0b5-py3-none-any.whl`（1,298,605 B，SHA256 `6617c0ae058c9e37bb32eb70dce536e0d2c35b5003001d9ea50c20e46feffa7d`）。
+- Linux 远端 Python 3.10，`PYTHONPATH=/tmp/p17_final_pkg:/data/audio/yehaochuan/v84libs:/data/audio/yehaochuan/v84libs51`，`CUDA_VISIBLE_DEVICES=4`，真实 `agent.studio_server --port 8879 --no-open`，工作区 `/tmp/p17_final_ws`。
 - 在真实 Chrome 中登记模型 `g25s4500_s17`，目录 `/data/audio/yehaochuan/v84work/g25s4500_s17`，任务 `relation_eval`，标签顺序 `supports,refutes,insufficient`。
 - 点击「用真实模型核验」后，结果实际返回：
   - `verdict=insufficient`
@@ -50,18 +50,27 @@ P17 只收敛三个核心工作台：
 - 真实预测：`s17_dev2_pos.jsonl`、`s29_dev2_pos.jsonl`，均 2,800 行，coverage 100%；导入后 `valid_scored_rows=2800`。
 - s17：acc `0.844286`、macro F1 `0.817211`；s29：acc `0.842143`、macro F1 `0.815505`。
 - 配对方向固定 `s17→s29`：修复 `57`、退化 `63`、净变化 `-6`；s17 独对 `63`、s29 独对 `57`；McNemar p `0.6482600518`。
+- 独立重算（不调用项目 metric 代码）复核 s17/s29 的 accuracy 与 macro F1，全部匹配：`evidence/independent_recompute.json`。
+- 标签顺序：训练脚本 `POS=['supports','refutes','insufficient']` 与评测器规范顺序一致；`config.json` 的通用 id2label 不作为训练顺序，审计见 `evidence/model_label_audit.json`。
 - 结论边界：这是同配方不同 seed 的稳定性基线，不是架构优劣；不把 -0.21pp 解释为真实能力下降。
 
 ## 5. 自动化与安装包
 
-- 全量测试：`1442 tests OK (skipped=1)`（P17 新增回归覆盖混淆矩阵/宏 F1/错误分布、复核筛选/状态统计、只读源/扫描覆盖、probs 预测对齐、模型 alias）。
-- Windows：隔离 `_p17_venv` 安装 wheel，启动真实 Studio；`windows_walkthrough/acceptance.json` 9 张截图、48 项布局审计、0 溢出。
-- Linux：远端安装 wheel 并启动真实 Studio；`screenshots/` 10 张截图（含真实模型）48 项布局审计、0 溢出。
+- 全量测试：`1442 tests OK (skipped=1)`（P17 新增回归覆盖混淆矩阵/宏 F1/错误分布、复核筛选/状态统计、只读源/扫描覆盖、probs 预测对齐、模型 alias、标签顺序/版本溯源）。
+- Windows：隔离 `_p17_venv_final` 安装最终 wheel，启动真实 Studio；`windows_walkthrough/acceptance.json` 13 张截图、48 项布局审计、0 溢出；无本地 GPU，真实模型步骤明确 `BLOCKED_REAL_MODEL_NOT_PROVIDED`。
+- Linux：远端安装最终 wheel 并启动真实 Studio；`screenshots/` 15 张截图（含真实模型）48 项布局审计、0 溢出；业务闭环含模型登记、错误样本原文、全量复核导出、可靠性报告导出。
 - 真实 Chrome：CDP 驱动，真实文件上传、真实 API、真实模型推理；不是静态 HTML 截图。
 - 视觉：本模型无图输入，`read_image` 不可用；像素审计仅验证非空/非全黑白屏。最终状态 `VISUAL_DEFECTS_FIXED_PENDING_USER_CONFIRMATION`，需用户开图确认。
 
-## 6. 总体验收判定
+## 6. 四项门禁与总体验收判定
 
-`P17_CORE_EXPERIENCE_ACCEPTANCE_COMPLETED_WITH_BOUNDARIES`
+| 门禁 | 状态 |
+|---|---|
+| 工程测试 | `PASS`：1442 tests OK；最终 wheel 安装/启动/真实 API 均通过 |
+| 视觉复核 | `AUTOMATED_LAYOUT_PASS_HUMAN_PENDING`：15 张真实截图、48 项布局 0 溢出、无 `[object Object]`/JSON 墙；人工逐张确认仍为 `VISUAL_DEFECTS_FIXED_PENDING_USER_CONFIRMATION` |
+| 真实模型调用 | `PASS`：`REAL_NLI_MODEL / REAL_MODEL / RAW_MODEL_SCORE_UNCALIBRATED` |
+| 人工试用 | `BLOCKED_NO_REAL_PARTICIPANT`：没有真人使用记录 |
+
+总体：`BETA_CANDIDATE_READY_FOR_USER_REVIEW`，**不是正式用户验收完成**。
 
 三个核心工作台已形成真实数据→真实预测→真实模型→诊断/治理/核验的可操作闭环；P0 视觉/交互缺陷有真实 Chrome 证据；真实模型 GUI 循环真实返回 `REAL_MODEL`；数据方向与哈希一致。未完成项保留边界：人工视觉逐张确认、自然粤语人工 gold、真人试用、公开发布授权。

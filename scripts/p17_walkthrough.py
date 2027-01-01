@@ -116,6 +116,14 @@ def run(base_url, out_dir, chrome, dataset_file, pred_a, pred_b, model_alias=Non
         _eval(ws, "document.querySelector('#p14DiagResult').scrollIntoView({block:'start'})")
         time.sleep(0.3)
         trace["screenshots"].append(_shot(ws, os.path.join(out_dir, "05_model_diagnostics_dark.png")))
+        _eval(ws, "var e=document.querySelector('#p14SampleErrors'); if(e){e.checked=true; filterSamples14();}")
+        time.sleep(0.3)
+        _eval(ws, "var r=document.querySelector('#p14SampleTable tbody tr'); if(r)r.click()")
+        time.sleep(0.4)
+        error_detail = _eval(ws, "!!document.querySelector('#p14SampleDetail') && document.querySelector('#p14SampleDetail').innerText.indexOf('claim 原文')>=0 && document.querySelector('#p14SampleDetail').innerText.indexOf('evidence 原文')>=0")
+        trace["steps"].append({"step": "model_error_sample", "has_claim_and_evidence": bool(error_detail),
+                               "detail": _eval(ws, "document.querySelector('#p14SampleDetail').innerText.slice(0,500)")})
+        trace["screenshots"].append(_shot(ws, os.path.join(out_dir, "05b_error_sample_dark.png")))
 
         _eval(ws, "showPage('compare')")
         time.sleep(0.3)
@@ -137,6 +145,8 @@ def run(base_url, out_dir, chrome, dataset_file, pred_a, pred_b, model_alias=Non
             _eval(ws, "showPage('models')")
             _eval(ws, "document.querySelector('#p14ModelAlias').value='%s'; document.querySelector('#p14ModelPath').value='%s'; document.querySelector('#p14ModelTask').value='relation_eval'; importModel14()" % (model_alias, model_dir))
             wait(ws, "document.querySelector('#p14ModelStatus').innerText.indexOf('已登记')>=0", timeout=60)
+            trace["steps"].append({"step": "model_register", "status": _eval(ws, "document.querySelector('#p14ModelStatus').innerText")})
+            trace["screenshots"].append(_shot(ws, os.path.join(out_dir, "06a_model_register_dark.png")))
             _eval(ws, "showPage('compare')")
             wait(ws, "Array.from(document.querySelectorAll('#p15YjModel option')).some(x=>x.value==='%s')" % model_alias, timeout=40)
             _eval(ws, "document.querySelector('#p15YjModel').value='%s'; loadYueJianStatus15()" % model_alias)
@@ -160,6 +170,25 @@ def run(base_url, out_dir, chrome, dataset_file, pred_a, pred_b, model_alias=Non
         time.sleep(0.8)
         trace["steps"].append({"step": "data_review_detail", "has_detail": _eval(ws, "!!document.querySelector('#p15RowDetailBox') && (document.querySelector('#p15RowDetailBox').innerText.indexOf('行号')>=0 || document.querySelector('#p15RowDetailBox').innerText.indexOf('row_key')>=0)")})
         trace["screenshots"].append(_shot(ws, os.path.join(out_dir, "07_data_review_detail_dark.png")))
+        _eval(ws, "document.querySelector('#p14ReviewExport').click()")
+        wait(ws, "document.querySelector('#p14-toast').innerText.indexOf('已导出')>=0", timeout=40)
+        trace["steps"].append({"step": "data_review_export", "status": _eval(ws, "document.querySelector('#p14-toast').innerText")})
+        trace["screenshots"].append(_shot(ws, os.path.join(out_dir, "07b_data_review_export_dark.png")))
+
+        # Reliability report: answer-level tab -> select a real run -> export JSON report.
+        _eval(ws, "showPage('compare')")
+        time.sleep(0.3)
+        _eval(ws, "p14ClaimTab('answer',document.querySelectorAll('#p14ClaimCard .p14-tab')[2])")
+        time.sleep(0.3)
+        _eval(ws, "var s=document.querySelector('#p14AnswerRuns'); if(s&&s.options.length>1){s.selectedIndex=1;}")
+        _eval(ws, "void runAnswerLevel14()")
+        wait(ws, "document.querySelector('#p14AnswerResult').innerText.indexOf('answer_level')>=0", timeout=60)
+        trace["steps"].append({"step": "reliability_report", "result": _eval(ws, "document.querySelector('#p14AnswerResult').innerText.slice(0,700)")})
+        trace["screenshots"].append(_shot(ws, os.path.join(out_dir, "09_reliability_report_dark.png")))
+        _eval(ws, "void exportReliability14()")
+        wait(ws, "document.querySelector('#p14AnswerResult').innerText.indexOf('报告已生成')>=0", timeout=60)
+        trace["steps"].append({"step": "reliability_report_export", "status": _eval(ws, "document.querySelector('#p14AnswerResult').innerText.slice(0,500)")})
+        trace["screenshots"].append(_shot(ws, os.path.join(out_dir, "09b_reliability_report_export_dark.png")))
 
         # Responsive audit: all core pages x four widths x two themes.
         widths = [1280, 1440, 1600, 1920]
@@ -182,9 +211,12 @@ def run(base_url, out_dir, chrome, dataset_file, pred_a, pred_b, model_alias=Non
         page_by_file = {
             "01_home_dark.png": ("home", "dark"), "02_dataset_import_dark.png": ("datasets", "dark"),
             "03_data_governance_dark.png": ("datasets", "dark"), "04_prediction_import_dark.png": ("models", "dark"),
-            "05_model_diagnostics_dark.png": ("results", "dark"), "06_claim_check_dark.png": ("compare", "dark"),
+            "05_model_diagnostics_dark.png": ("results", "dark"), "05b_error_sample_dark.png": ("results", "dark"),
+            "06_claim_check_dark.png": ("compare", "dark"), "06a_model_register_dark.png": ("models", "dark"),
             "06b_yuejian_pipeline_dark.png": ("compare", "dark"), "06c_yuejian_real_model_dark.png": ("compare", "dark"),
-            "07_data_review_detail_dark.png": ("datasets", "dark"), "08_home_light.png": ("home", "light"),
+            "07_data_review_detail_dark.png": ("datasets", "dark"), "07b_data_review_export_dark.png": ("datasets", "dark"),
+            "08_home_light.png": ("home", "light"), "09_reliability_report_dark.png": ("compare", "dark"),
+            "09b_reliability_report_export_dark.png": ("compare", "dark"),
         }
         trace["screenshot_map"] = []
         for path in trace["screenshots"]:

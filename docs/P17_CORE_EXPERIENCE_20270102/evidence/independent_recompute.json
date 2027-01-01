@@ -1,0 +1,115 @@
+{
+  "schema": "yuejian.p17.independent_recompute.v1",
+  "method": "independent Python implementation; not agent.eval_alignment",
+  "dataset": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\docs\\P15_PRODUCT_1.0.0b3\\evidence\\real\\nat_tristate_dev2.jsonl",
+  "dataset_rows": 2800,
+  "dataset_sha256": "36bbdd37a7cf7fd4df1e1755e5c784344166e5927648970908d9a2b4a730db9c",
+  "pred_a": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\docs\\P15_PRODUCT_1.0.0b3\\evidence\\real\\s17_dev2_pos.jsonl",
+  "pred_a_sha256": "d14cee1005a1b25d330c80f1d70c30f1b3c2a5f149b6431cfb06a2d9c9007947",
+  "pred_b": "C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\docs\\P15_PRODUCT_1.0.0b3\\evidence\\real\\s29_dev2_pos.jsonl",
+  "pred_b_sha256": "f1cc88ea359b17d810eeb291746cc62b0da614be1dcb9f1e2db39ff7c37ea1ca",
+  "s17": {
+    "total": 2800,
+    "correct": 2364,
+    "accuracy": 0.844286,
+    "macro_f1": 0.817211,
+    "label_order_values": [
+      [
+        "supports",
+        "refutes",
+        "insufficient"
+      ]
+    ],
+    "label_order_consistent": true,
+    "label_order": [
+      "supports",
+      "refutes",
+      "insufficient"
+    ],
+    "per_class": {
+      "insufficient": {
+        "precision": 0.866152,
+        "recall": 0.961429,
+        "f1": 0.911307,
+        "support": 1400
+      },
+      "refutes": {
+        "precision": 0.758242,
+        "recall": 0.805,
+        "f1": 0.780922,
+        "support": 600
+      },
+      "supports": {
+        "precision": 0.878489,
+        "recall": 0.66875,
+        "f1": 0.759404,
+        "support": 800
+      }
+    }
+  },
+  "s29": {
+    "total": 2800,
+    "correct": 2358,
+    "accuracy": 0.842143,
+    "macro_f1": 0.815505,
+    "label_order_values": [
+      [
+        "supports",
+        "refutes",
+        "insufficient"
+      ]
+    ],
+    "label_order_consistent": true,
+    "label_order": [
+      "supports",
+      "refutes",
+      "insufficient"
+    ],
+    "per_class": {
+      "insufficient": {
+        "precision": 0.859885,
+        "recall": 0.96,
+        "f1": 0.907189,
+        "support": 1400
+      },
+      "refutes": {
+        "precision": 0.761146,
+        "recall": 0.796667,
+        "f1": 0.778502,
+        "support": 600
+      },
+      "supports": {
+        "precision": 0.880131,
+        "recall": 0.67,
+        "f1": 0.760823,
+        "support": 800
+      }
+    }
+  },
+  "expected": {
+    "a": {
+      "accuracy": 0.844286,
+      "macro_f1": 0.817211
+    },
+    "b": {
+      "accuracy": 0.842143,
+      "macro_f1": 0.815505
+    }
+  },
+  "checks": {
+    "a": {
+      "accuracy_matches": true,
+      "macro_f1_matches": true
+    },
+    "b": {
+      "accuracy_matches": true,
+      "macro_f1_matches": true
+    }
+  },
+  "all_checks_pass": true,
+  "canonical_label_order": [
+    "supports",
+    "refutes",
+    "insufficient"
+  ]
+}

@@ -1,11 +1,19 @@
 {
-  "schema": "yuejian.p17.summary.v1",
+  "schema": "yuejian.p17.summary.v2",
   "version": "1.0.0b5",
   "tests": "1442 tests OK (skipped=1)",
   "wheel": {
     "path": "dist_p17/yuejian_eval-1.0.0b5-py3-none-any.whl",
-    "bytes": 1297128,
-    "sha256": "2c6ecb0a23faafaeb2e3b2b868fe3a5bf95b3165551bf5d0da2c9ec077ac5cf2"
+    "bytes": 1298605,
+    "sha256": "6617c0ae058c9e37bb32eb70dce536e0d2c35b5003001d9ea50c20e46feffa7d"
+  },
+  "gates": {
+    "engineering": {"status": "PASS", "tests": "1442 tests OK (skipped=1)"},
+    "visual_review": {"status": "AUTOMATED_LAYOUT_PASS_HUMAN_PENDING", "screenshots": 15,
+                     "layout_checks": 48, "layout_overflows": 0},
+    "real_model_call": {"status": "PASS", "actual_method": "REAL_NLI_MODEL",
+                        "model_status": "REAL_MODEL"},
+    "human_trial": {"status": "BLOCKED_NO_REAL_PARTICIPANT"}
   },
   "real_model_gui": {
     "model_alias": "g25s4500_s17",
@@ -16,6 +24,13 @@
     "scores": {"supports": 0.2997, "refutes": 0.0346, "insufficient": 0.6658},
     "evidence": "screenshots/acceptance.json#real_model_gui"
   },
+  "label_order_audit": {
+    "training_label_order": ["supports", "refutes", "insufficient"],
+    "evaluator_canonical_order": ["supports", "refutes", "insufficient"],
+    "prediction_order_consistent": true,
+    "config_id2label": {"0": "entailment", "1": "neutral", "2": "contradiction"},
+    "evidence": "evidence/model_label_audit.json"
+  },
   "model_diagnostics": {
     "s17": {"accuracy": 0.844286, "macro_f1": 0.817211},
     "s29": {"accuracy": 0.842143, "macro_f1": 0.815505},
@@ -23,7 +38,25 @@
     "fixed": 57,
     "regressed": 63,
     "net_change": -6,
-    "mcnemar_p": 0.6482600518
+    "mcnemar_p": 0.6482600518,
+    "independent_recompute": "evidence/independent_recompute.json"
+  },
+  "business_loop": {
+    "dataset_import": "screenshots/02_dataset_import_dark.png",
+    "model_register": "screenshots/06a_model_register_dark.png",
+    "real_model_inference": "screenshots/06c_yuejian_real_model_dark.png",
+    "external_predictions": "screenshots/04_prediction_import_dark.png",
+    "confusion_matrix": "screenshots/05_model_diagnostics_dark.png",
+    "error_sample_original": "screenshots/05b_error_sample_dark.png",
+    "data_review_detail": "screenshots/07_data_review_detail_dark.png",
+    "full_review_export": "screenshots/07b_data_review_export_dark.png",
+    "reliability_report": "screenshots/09_reliability_report_dark.png",
+    "reliability_report_export": "screenshots/09b_reliability_report_export_dark.png",
+    "review_export_rows": 2322,
+    "review_export_sha256": "a2e0ad42da5b11bdbed39b65d02110b53b38d30f2a5d156d5ef376431ca5f9a8",
+    "run_s17": "evidence/runs_s17/run.json",
+    "run_s29": "evidence/runs_s29/run.json",
+    "reliability_report_file": "evidence/reliability_report.json"
   },
   "data_governance": {
     "total_rows": 2800,
@@ -32,10 +65,13 @@
     "conflict_signal": 2136,
     "quick_coverage": 0.8561,
     "uncovered_rows": 403,
-    "review_detail": true
+    "review_detail": true,
+    "full_export_rows": 2322
   },
   "layout_audit": {"checks": 48, "overflow_count": 0},
-  "visual_audit": {"screenshots": 10, "all_non_blank": true, "light_mean_luminance": 244.82},
+  "visual_audit": {"screenshots": 15, "all_non_blank": true, "light_mean_luminance": 244.72},
+  "windows_walkthrough": {"screenshots": 13, "layout_checks": 48, "layout_overflows": 0,
+                          "real_model_status": "BLOCKED_REAL_MODEL_NOT_PROVIDED"},
   "boundaries": {
     "visual_review": "VISUAL_DEFECTS_FIXED_PENDING_USER_CONFIRMATION",
     "human_trial": "BLOCKED_NO_REAL_PARTICIPANT",

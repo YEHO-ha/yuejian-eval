@@ -32,7 +32,7 @@
       "file": "04_prediction_import_dark.png",
       "width": 1582,
       "height": 1004,
-      "mean_luminance": 28.4,
+      "mean_luminance": 28.51,
       "white_fraction": 0.0,
       "black_fraction": 0.0,
       "non_blank": true
@@ -41,8 +41,17 @@
       "file": "05_model_diagnostics_dark.png",
       "width": 1582,
       "height": 1004,
-      "mean_luminance": 41.17,
+      "mean_luminance": 41.37,
       "white_fraction": 0.0033,
+      "black_fraction": 0.0,
+      "non_blank": true
+    },
+    {
+      "file": "05b_error_sample_dark.png",
+      "width": 1582,
+      "height": 1004,
+      "mean_luminance": 41.49,
+      "white_fraction": 0.0035,
       "black_fraction": 0.0,
       "non_blank": true
     },
@@ -52,6 +61,15 @@
       "height": 1004,
       "mean_luminance": 36.3,
       "white_fraction": 0.0008,
+      "black_fraction": 0.0,
+      "non_blank": true
+    },
+    {
+      "file": "06a_model_register_dark.png",
+      "width": 1582,
+      "height": 1004,
+      "mean_luminance": 28.73,
+      "white_fraction": 0.0,
       "black_fraction": 0.0,
       "non_blank": true
     },
@@ -83,16 +101,43 @@
       "non_blank": true
     },
     {
+      "file": "07b_data_review_export_dark.png",
+      "width": 1582,
+      "height": 1004,
+      "mean_luminance": 35.06,
+      "white_fraction": 0.0022,
+      "black_fraction": 0.0,
+      "non_blank": true
+    },
+    {
       "file": "08_home_light.png",
       "width": 1582,
       "height": 1004,
-      "mean_luminance": 244.82,
+      "mean_luminance": 244.72,
       "white_fraction": 0.3552,
+      "black_fraction": 0.0,
+      "non_blank": true
+    },
+    {
+      "file": "09_reliability_report_dark.png",
+      "width": 1582,
+      "height": 1004,
+      "mean_luminance": 38.58,
+      "white_fraction": 0.0024,
+      "black_fraction": 0.0,
+      "non_blank": true
+    },
+    {
+      "file": "09b_reliability_report_export_dark.png",
+      "width": 1582,
+      "height": 1004,
+      "mean_luminance": 38.37,
+      "white_fraction": 0.0023,
       "black_fraction": 0.0,
       "non_blank": true
     }
   ],
-  "count": 10,
+  "count": 15,
   "all_non_blank": true,
   "note": "Pixel/non-blank audit only. Not a substitute for human visual review; this model has no image input."
 }

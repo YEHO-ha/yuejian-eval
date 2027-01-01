@@ -1,0 +1,63 @@
+{
+  "schema": "yuejian.p17.final_acceptance.v1",
+  "version": "1.0.0b5",
+  "overall": "BETA_CANDIDATE_READY_FOR_USER_REVIEW",
+  "formal_user_acceptance": "NOT_COMPLETED",
+  "gates": {
+    "engineering_tests": {
+      "status": "PASS",
+      "evidence": "1442 tests OK (skipped=1); wheel installed and real Chrome/API exercised"
+    },
+    "visual_review": {
+      "status": "AUTOMATED_LAYOUT_PASS_HUMAN_PENDING",
+      "layout_checks": 48,
+      "layout_overflows": 0,
+      "screenshots": 15,
+      "object_object": false,
+      "json_wall": false,
+      "human_visual": "VISUAL_DEFECTS_FIXED_PENDING_USER_CONFIRMATION",
+      "note": "Model has no image input; cannot claim per-image human visual PASS."
+    },
+    "real_model_call": {
+      "status": "PASS",
+      "actual_method": "REAL_NLI_MODEL",
+      "model_status": "REAL_MODEL",
+      "score_type": "RAW_MODEL_SCORE_UNCALIBRATED",
+      "model_alias": "g25s4500_s17",
+      "scores": {"supports": 0.2997, "refutes": 0.0346, "insufficient": 0.6658}
+    },
+    "human_trial": {
+      "status": "BLOCKED_NO_REAL_PARTICIPANT",
+      "participants": 0
+    }
+  },
+  "p0": {
+    "total": 7,
+    "fixed": 7,
+    "extra_corrections": ["P0-8 placeholder max text", "P0-9 P16 direction wording"],
+    "evidence": "screenshots/acceptance.json"
+  },
+  "data": {
+    "dev2_rows": 2800,
+    "dataset_sha256": "36bbdd37a7cf7fd4df1e1755e5c784344166e5927648970908d9a2b4a730db9c",
+    "s17": {"accuracy": 0.844286, "macro_f1": 0.817211},
+    "s29": {"accuracy": 0.842143, "macro_f1": 0.815505},
+    "paired": {"direction": "s17->s29", "fixed": 57, "regressed": 63, "net_change": -6, "mcnemar_p": 0.6482600518},
+    "label_order": ["supports", "refutes", "insufficient"],
+    "label_order_consistent": true
+  },
+  "exports": {
+    "review_export_rows": 2322,
+    "review_export_sha256": "a2e0ad42da5b11bdbed39b65d02110b53b38d30f2a5d156d5ef376431ca5f9a8",
+    "reliability_report": "evidence/reliability_report.json",
+    "run_s17": "evidence/runs_s17/run.json",
+    "run_s29": "evidence/runs_s29/run.json"
+  },
+  "wheel": {
+    "path": "dist_p17/yuejian_eval-1.0.0b5-py3-none-any.whl",
+    "bytes": 1298605,
+    "sha256": "6617c0ae058c9e37bb32eb70dce536e0d2c35b5003001d9ea50c20e46feffa7d"
+  },
+  "release": "PUBLIC_RELEASE_PENDING_USER_CONFIRMATION",
+  "natural_cantonese_tristate": "UNVERIFIED_NO_HUMAN_GOLD"
+}

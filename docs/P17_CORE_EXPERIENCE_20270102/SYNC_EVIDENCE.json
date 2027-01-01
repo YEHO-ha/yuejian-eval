@@ -1,29 +1,30 @@
 {
   "schema": "yuejian.p17.sync_evidence.v1",
-  "checked_at": "2027-01-02T04:40:00+08:00",
+  "checked_at": "2027-01-02T17:00:00+08:00",
   "software_repo": "yuejian-eval",
   "p16_baseline_head": "434ca0aa",
-  "p17_source_head": "6dcc87945829a15d06b2bf91d3413b3cde4aa81c",
+  "p17_source_head": "PENDING_FINAL_COMMIT",
   "remote_refs": {
-    "origin/feature/evaluation-agent-0.8.0": "6dcc87945829a15d06b2bf91d3413b3cde4aa81c",
-    "private/agent/evaluation-agent-1.0.0": "6dcc87945829a15d06b2bf91d3413b3cde4aa81c"
+    "origin/feature/evaluation-agent-0.8.0": "PENDING_FINAL_COMMIT",
+    "private/agent/evaluation-agent-1.0.0": "PENDING_FINAL_COMMIT"
   },
   "tags": {
-    "p17-1.0.0b5-final": "6dcc87945829a15d06b2bf91d3413b3cde4aa81c"
+    "p17-1.0.0b5-final": "PENDING_FINAL_COMMIT"
   },
   "wheel": {
     "path": "dist_p17/yuejian_eval-1.0.0b5-py3-none-any.whl",
-    "bytes": 1297128,
-    "sha256": "2c6ecb0a23faafaeb2e3b2b868fe3a5bf95b3165551bf5d0da2c9ec077ac5cf2"
+    "bytes": 1298605,
+    "sha256": "6617c0ae058c9e37bb32eb70dce536e0d2c35b5003001d9ea50c20e46feffa7d"
   },
   "readback": {
     "method": "git clone --depth 1 --branch agent/evaluation-agent-1.0.0 https://github.com/YEHO-ha/yuejian-v7-archive.git",
-    "head": "6dcc87945829a15d06b2bf91d3413b3cde4aa81c",
-    "wheel_bytes_in_git_blob": 1297128,
-    "wheel_sha256_from_git_blob": "2c6ecb0a23faafaeb2e3b2b868fe3a5bf95b3165551bf5d0da2c9ec077ac5cf2",
+    "head": "PENDING_FINAL_COMMIT",
+    "wheel_bytes_in_git_blob": 1298605,
+    "wheel_sha256_from_git_blob": "6617c0ae058c9e37bb32eb70dce536e0d2c35b5003001d9ea50c20e46feffa7d",
     "p17_readme_present": true,
     "p17_acceptance_present": true,
-    "p17_screenshots_present": true
+    "p17_screenshots_present": true,
+    "final_acceptance_present": true
   },
   "p16_preserved": {
     "wheel": "dist_p16/yuejian_eval-1.0.0b4-py3-none-any.whl",
@@ -36,5 +37,11 @@
     "human trial BLOCKED_NO_REAL_PARTICIPANT",
     "natural Cantonese tri-state UNVERIFIED_NO_HUMAN_GOLD",
     "visual review needs user confirmation because this model has no image input"
-  ]
+  ],
+  "gates": {
+    "engineering": "PASS",
+    "visual_review": "VISUAL_DEFECTS_FIXED_PENDING_USER_CONFIRMATION",
+    "real_model_call": "PASS",
+    "human_trial": "BLOCKED_NO_REAL_PARTICIPANT"
+  }
 }

@@ -1,0 +1,68 @@
+{
+  "model_dir": "/data/audio/yehaochuan/v84work/g25s4500_s17",
+  "config_sha256": "826ea690694759ca7cc151e41d418833af14b019dec7742f633f756023f0879f",
+  "architectures": [
+    "DebertaV2ForSequenceClassification"
+  ],
+  "id2label": {
+    "0": "entailment",
+    "1": "neutral",
+    "2": "contradiction"
+  },
+  "label2id": {
+    "contradiction": 2,
+    "entailment": 0,
+    "neutral": 1
+  },
+  "weights": [
+    {
+      "name": "model.safetensors",
+      "bytes": 1115271284,
+      "sha256": "8128f0827416b46f82785817c590524b85904d2c7324fe500b0b4f5e81fcae55"
+    }
+  ],
+  "manifest_files": [
+    "manifest.json"
+  ],
+  "manifest": {
+    "checkpoint": "/data/audio/yehaochuan/v84work/g25s4500_s17",
+    "created": "2026-12-27T05:05:07",
+    "weights": {
+      "file": "model.safetensors",
+      "bytes": 1115271284,
+      "sha256": "8128f0827416b46f82785817c590524b85904d2c7324fe500b0b4f5e81fcae55"
+    },
+    "training_data": {
+      "path": "/tmp/yj_soft/zhcanto/g25_train.jsonl",
+      "bytes": 9654928,
+      "sha256": "18dc593d5ce87601f64765c5e31a76d2663e599f71bea5db3beb8f4205076b85",
+      "rows": 28235,
+      "label_dist": {
+        "supports": 8538,
+        "insufficient": 11159,
+        "refutes": 8538
+      }
+    },
+    "base_model": {
+      "path": "/data/audio/yehaochuan/v84work/g05_canto_model_v4",
+      "weights_sha256": "27e093f75b23b739842a9e1131f90042f3bab168ef1c4465b73e906ac39bc2f2",
+      "role": "init/base model (Cantonese-adapted g05v4)"
+    },
+    "train_script": "train_g25s.py (DATA=TRAIN_DATA||g25_train.jsonl; BASE=g05_canto_model_v4; OUT=TRAIN_OUT=g25s4500_s17)",
+    "provenance_verified_by": "r653 write_manifest.py (data path confirmed from training script; base from script BASE/lineage)"
+  },
+  "training_script": "/tmp/yj_soft/train_g25s.py",
+  "training_script_sha256": "24868a51e3b969bbe126c20101460c0a77536658b2dcb6a63c5528eb5bfe048b",
+  "training_label_order": [
+    "supports",
+    "refutes",
+    "insufficient"
+  ],
+  "evaluator_canonical_label_order": [
+    "supports",
+    "refutes",
+    "insufficient"
+  ],
+  "label_order_match": true,
+  "label_order_note": "config.json id2label is inherited generic Deberta labels; train_g25s.py defines POS=[supports,refutes,insufficient], so index order is the evaluator canonical order and the UI must pass this order explicitly."
+}

@@ -7,9 +7,13 @@
     "docs\\P17_CORE_EXPERIENCE_20270102\\windows_walkthrough\\03_data_governance_dark.png",
     "docs\\P17_CORE_EXPERIENCE_20270102\\windows_walkthrough\\04_prediction_import_dark.png",
     "docs\\P17_CORE_EXPERIENCE_20270102\\windows_walkthrough\\05_model_diagnostics_dark.png",
+    "docs\\P17_CORE_EXPERIENCE_20270102\\windows_walkthrough\\05b_error_sample_dark.png",
     "docs\\P17_CORE_EXPERIENCE_20270102\\windows_walkthrough\\06_claim_check_dark.png",
     "docs\\P17_CORE_EXPERIENCE_20270102\\windows_walkthrough\\06b_yuejian_pipeline_dark.png",
     "docs\\P17_CORE_EXPERIENCE_20270102\\windows_walkthrough\\07_data_review_detail_dark.png",
+    "docs\\P17_CORE_EXPERIENCE_20270102\\windows_walkthrough\\07b_data_review_export_dark.png",
+    "docs\\P17_CORE_EXPERIENCE_20270102\\windows_walkthrough\\09_reliability_report_dark.png",
+    "docs\\P17_CORE_EXPERIENCE_20270102\\windows_walkthrough\\09b_reliability_report_export_dark.png",
     "docs\\P17_CORE_EXPERIENCE_20270102\\windows_walkthrough\\08_home_light.png"
   ],
   "steps": [
@@ -28,13 +32,18 @@
     },
     {
       "step": "prediction_imports",
-      "status": "完成：2800 / 2800 行可评分 · acc 84.21% · macro F1 0.8155 · 覆盖 100.00% · 运行记录 C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_p17_install_ws_final\\runs\\import-20270101-043234-ce7f1d\n查看原始指标 JSON"
+      "status": "完成：2800 / 2800 行可评分 · acc 84.21% · macro F1 0.8155 · 覆盖 100.00% · 运行记录 C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_p17_win_ws_final\\runs\\import-20270101-164539-dbf40f · 标签顺序 supports,refutes,insufficient · 版本 1.0.0b5\n查看原始指标 JSON"
     },
     {
       "step": "model_diagnostics",
-      "result": "real_s17\n84.43% acc · 0.8172 macro F1\ncoverage 100.00% · n=2800 · 错误 436\nimport-20270101-043234-115bcf\nreal_s29\n84.21% acc · 0.8155 macro F1\ncoverage 100.00% · n=2800 · 错误 442\nimport-20270101-043234-ce7f1d\n比较协议：COMPARABLE\nreal_s17 → real_s29\nn=2800 · Δ -0.21pp · 修复 57 · 退化 63 · 净变化 -6\n修复=B正确且A错；退化=A正确且B错。McNemar p=0.64826\nreal_s17 · 混淆矩阵\ngold \\ pred\tinsufficient\trefutes\tsupports\ninsufficient\nn=1400\n\t1346\n96%\n\t37\n3%\n\t17\n1%\n\nrefutes\nn=600\n\t60\n10%\n\t483\n81%\n\t57\n10%\n\nsupports\nn=800\n\t148\n19%\n\t117\n15%\n\t535\n67%\n行=gold，列=pred；百分比为该 gold 行内的占比。最大值 1346 仅用于热度显示，不改变原始计数。\nreal_s17 · 逐类指标\n类别\tprecision\trecall\tF1\tsupport\ninsufficient\t0.8662\t0.9614\t0.9113\t1400\nrefutes\t0.7582\t0.8050\t0.7809\t600\nsupports\t0.8785\t0.6687\t0.7594\t800\nreal_s29 · 混淆矩阵\ngold \\ pred\tinsufficient\trefutes\tsupports\ninsufficient\nn=1400\n\t1344\n96%\n\t40\n3%\n\t16\n1%\n\nrefutes\nn=600\n\t65\n11%\n\t478\n80%\n\t57\n10%\n\nsupports\nn=800\n\t154\n19%\n\t110\n14%\n\t536\n67%\n行=gold，列=pred；百分比为该 gold 行内的占比。最大值 1344 仅用于热度显示，不改变原始计数。\nreal_s29 · 逐类指标\n类别\tprecision\trecall\tF1\t",
+      "result": "real_s17\n84.43% acc · 0.8172 macro F1\ncoverage 100.00% · n=2800 · 错误 436\n运行 import-20270101-164539-d0bb0a · 数据集 C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_p17_win_ws_final\\imports\\20270101-164537-nat_tristate_dev2.jsonl · SHA 36bbdd37a7cf\nreal_s29\n84.21% acc · 0.8155 macro F1\ncoverage 100.00% · n=2800 · 错误 442\n运行 import-20270101-164539-dbf40f · 数据集 C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_p17_win_ws_final\\imports\\20270101-164537-nat_tristate_dev2.jsonl · SHA 36bbdd37a7cf\n比较协议：COMPARABLE\nreal_s17 → real_s29\nn=2800 · Δ -0.21pp · 修复 57 · 退化 63 · 净变化 -6\n修复=B正确且A错；退化=A正确且B错。McNemar p=0.64826\nreal_s17 · 混淆矩阵\ngold \\ pred\tinsufficient\trefutes\tsupports\ninsufficient\nn=1400\n\t1346\n96%\n\t37\n3%\n\t17\n1%\n\nrefutes\nn=600\n\t60\n10%\n\t483\n81%\n\t57\n10%\n\nsupports\nn=800\n\t148\n19%\n\t117\n15%\n\t535\n67%\n行=gold，列=pred；百分比为该 gold 行内的占比。最大值 1346 仅用于热度显示，不改变原始计数。\nreal_s17 · 逐类指标\n类别\tprecision\trecall\tF1\tsupport\ninsufficient\t0.8662\t0.9614\t0.9113\t1400\nrefutes\t0.7582\t0.8050\t0.7809\t600\nsupports\t0.8785\t0.6687\t0.75",
       "has_matrix": true,
       "has_error_chart": true
+    },
+    {
+      "step": "model_error_sample",
+      "has_claim_and_evidence": true,
+      "detail": "id\nCFEVER::10002\nrow_key CFEVER::10002\ngold\nsupports\nlanguage unknown · category unknown\nreal_s17\ninsufficient · confidence 0.864749\ncorrect=false · margin=0.741245\nreal_s29\ninsufficient · confidence 0.833028\ncorrect=false · margin=0.676583\nclaim 原文\n於赫爾辛基大學天文學系獲得學位的芬蘭天文學家發現了小行星5153。\nevidence 原文\n1940年4月9日 ， 爾約 · 維薩拉在圖爾庫發現了此天體 。\n原始样本 JSON"
     },
     {
       "step": "claim_check",
@@ -53,6 +62,18 @@
     {
       "step": "data_review_detail",
       "has_detail": true
+    },
+    {
+      "step": "data_review_export",
+      "status": "已导出全部 2322 项 · C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_p17_win_ws_final\\reviews\\exports\\20270101-164543-review.jsonl"
+    },
+    {
+      "step": "reliability_report",
+      "result": "answer_level：COMPLETED · acc 84.43% · 版本 1.0.0b5\n运行记录：import-20270101-164539-d0bb0a · C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_p17_win_ws_final\\imports\\20270101-164537-nat_tristate_dev2.jsonl\n模型 real_s17 · dataset_sha256 36bbdd37a7cf7fd4df1e1755e5c784344166e5927648970908d9a2b4a730db9c\nclaim_level：NOT_PROVIDED（回答级分类不等于声明级核验）\n完整可靠性分析 JSON"
+    },
+    {
+      "step": "reliability_report_export",
+      "status": "可靠性分析报告已生成：C:\\Users\\YEHO\\Documents\\ChatGPT\\粤鉴AI\\yuejian-eval\\_p17_win_ws_final\\reports\\reliability-20270101-164544.json\nrun_id：import-20270101-164539-d0bb0a · answer_level：COMPLETED\n报告 JSON"
     }
   ],
   "layout_audit": [
@@ -677,6 +698,11 @@
       "theme": "dark"
     },
     {
+      "file": "05b_error_sample_dark.png",
+      "page": "results",
+      "theme": "dark"
+    },
+    {
       "file": "06_claim_check_dark.png",
       "page": "compare",
       "theme": "dark"
@@ -689,6 +715,21 @@
     {
       "file": "07_data_review_detail_dark.png",
       "page": "datasets",
+      "theme": "dark"
+    },
+    {
+      "file": "07b_data_review_export_dark.png",
+      "page": "datasets",
+      "theme": "dark"
+    },
+    {
+      "file": "09_reliability_report_dark.png",
+      "page": "compare",
+      "theme": "dark"
+    },
+    {
+      "file": "09b_reliability_report_export_dark.png",
+      "page": "compare",
       "theme": "dark"
     },
     {

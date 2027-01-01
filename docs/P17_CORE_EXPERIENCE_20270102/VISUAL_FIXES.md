@@ -22,11 +22,16 @@
 | 数据治理 | 总行数 2,800、问题总数 2,322、quick 覆盖 85.61%、近重复 186、未覆盖 403；概览+分页队列 | `03_data_governance_dark.png` |
 | 预测导入 | 人类可读摘要：`2800/2800 行可评分 · acc 84.21% · macro F1 0.8155 · 覆盖 100%`；原始 JSON 折叠 | `04_prediction_import_dark.png` |
 | 模型诊断 | s17 84.43%/0.8172、s29 84.21%/0.8155；混淆矩阵、逐类、错误分布、配对净收益 | `05_model_diagnostics_dark.png` |
+| 错误样本 | 点击错误行显示 claim/evidence 原文、gold、两 seed 预测、原始 JSON 折叠 | `05b_error_sample_dark.png` |
 | 单条核验 | claim 结果、实际方法、分数类型、依据分段、疑点 | `06_claim_check_dark.png` |
 | 粤鉴规则回退 | `RULE_HEURISTIC / NOT_PROVIDED / HEURISTIC_UNCALIBRATED`，不伪装真实模型 | `06b_yuejian_pipeline_dark.png` |
+| 模型登记 | 真实 `g25s4500_s17` 已登记、任务 `relation_eval`、别名/路径可见 | `06a_model_register_dark.png` |
 | 粤鉴真实模型 | `REAL_NLI_MODEL / REAL_MODEL / RAW_MODEL_SCORE_UNCALIBRATED`，原始分数与逐阶段方法 | `06c_yuejian_real_model_dark.png` |
 | 复核详情 | 原始样本 claim/evidence/gold/行号可见 | `07_data_review_detail_dark.png` |
-| light theme | 真实浅色首页，平均亮度 244.82 | `08_home_light.png` |
+| 复核全量导出 | 2,322 项完整导出，显示返回路径 | `07b_data_review_export_dark.png` |
+| 可靠性报告 | 运行记录/模型/版本/dataset_sha256/answer_level 显示 | `09_reliability_report_dark.png` |
+| 可靠性报告导出 | 生成 JSON 报告并显示路径与 run_id | `09b_reliability_report_export_dark.png` |
+| light theme | 真实浅色首页，平均亮度 244.72 | `08_home_light.png` |
 
 ## 自动布局审计
 

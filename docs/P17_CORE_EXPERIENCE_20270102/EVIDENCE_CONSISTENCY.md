@@ -6,8 +6,8 @@
 |---|---|
 | 候选版本 | `1.0.0b5` |
 | wheel | `dist_p17/yuejian_eval-1.0.0b5-py3-none-any.whl` |
-| 大小 | `1,297,128` B |
-| SHA256 | `2c6ecb0a23faafaeb2e3b2b868fe3a5bf95b3165551bf5d0da2c9ec077ac5cf2` |
+| 大小 | `1,298,605` B |
+| SHA256 | `6617c0ae058c9e37bb32eb70dce536e0d2c35b5003001d9ea50c20e46feffa7d` |
 | 全量测试 | `1442 tests OK (skipped=1)` |
 | P16 基线 wheel | `dist_p16/yuejian_eval-1.0.0b4-py3-none-any.whl`，`1,291,776` B，`9df66771c4fac52167a72ef9e220c4900b5f4b57f737a289a9247f4a257ad87a`（保留不动） |
 
@@ -27,10 +27,15 @@
 
 | 证据 | 路径 | 关键结果 |
 |---|---|---|
-| 真实 Linux 安装包 + 真实模型 Chrome 走查 | `screenshots/acceptance.json` | `status=COMPLETED`；10 张截图；`real_model_gui.real=true`；48 项布局审计 0 溢出 |
+| 真实 Linux 安装包 + 真实模型 Chrome 走查 | `screenshots/acceptance.json` | `status=COMPLETED`；15 张截图；`real_model_gui.real=true`；48 项布局审计 0 溢出；含错误样本原文、全量复核导出、可靠性报告导出 |
 | P17 布局审计 | `screenshots/layout_audit.json` | `overflow_count=0` |
-| P17 像素审计 | `screenshots/visual_audit.json` | 10/10 非空；light 平均亮度 244.82；不是人工视觉验收 |
-| Windows 隔离 venv 走查 | `windows_walkthrough/acceptance.json` | 9 张截图；48 项布局审计 0 溢出 |
+| P17 像素审计 | `screenshots/visual_audit.json` | 15/15 非空；light 平均亮度 244.72；不是人工视觉验收 |
+| Windows 隔离 venv 走查 | `windows_walkthrough/acceptance.json` | 13 张截图；48 项布局审计 0 溢出；无 GPU 时真实模型 `BLOCKED_REAL_MODEL_NOT_PROVIDED` |
+| 独立重算 | `evidence/independent_recompute.json` | s17/s29 accuracy 与 macro F1 全部匹配 |
+| 标签顺序审计 | `evidence/model_label_audit.json` | 训练/评测/UI 顺序均为 `supports,refutes,insufficient` |
+| 真实运行记录 | `evidence/runs_s17/run.json`、`evidence/runs_s29/run.json` | `app_version`、数据集/预测别名、`label_order`、SHA |
+| 全量复核导出 | `evidence/review_export.jsonl` | 2,322 行，SHA256 `a2e0ad42...a5f9a8` |
+| 可靠性报告 | `evidence/reliability_report.json` | 报告含 run/model/dataset/version/标签顺序 |
 | P16 勘误 | `../P16_CORE_ACCEPTANCE_20270101/ERRATA_20270102.md` | 方向文字修正，原始指标文件未改 |
 
 ## 4. 口径检查
